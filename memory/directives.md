@@ -38,3 +38,29 @@ Le point 2 du message de l'humain demande d'intégrer ces corrections plus tard,
 > « 3 en fait ça sera toi qui fusionnera les PR, mais pour l'instant il y a un problème avec les hooks sur socle qui t'empêche de le faire, je t'y autorise, et la mise a jour qui permettra de le faire arrive »
 
 Réponse à la troisième question de départ (D-0001). Tant que les hooks du socle refusent la fusion à l'agent, l'humain fusionne : l'agent ne contourne pas le refus.
+
+## C-0005 — Fusion par gh api refusée malgré ses trois conditions : rapporter à l'humain la commande et le refus mot pour mot
+
+> statut : en vigueur · source : J-2026-11-30-H · date : 2026-11-30
+
+> « Si une fusion par gh api t'est refusée alors que les trois conditions tiennent, rapporte-moi la commande et le refus mot pour mot. »
+
+Les trois conditions, du même message : le propriétaire et le dépôt sont ceux de l'origine, écrits en toutes lettres ; le champ `sha` est unique et vaut en entier le commit de tête ; le clone a poussé ce commit.
+
+## C-0006 — La pull request de la mise à jour du socle (note 2026-11-30-a) se fusionne par l'humain seul, après le compte rendu
+
+> statut : en vigueur · source : J-2026-11-30-H · date : 2026-11-30
+
+> « Ne fusionne pas cette pull request : elle change des fichiers protégés, je la fusionne après avoir lu ton compte rendu. »
+
+Une exception à C-0004@fa1a07ae pour cette seule pull request, celle de la branche `ccr-7a04459e-udq30d` qui porte la mise à jour du socle.
+
+## C-0007 — À chaque mise à jour du socle, l'adaptateur Python posé à tort se retire, sans corriger le moteur protégé
+
+> statut : en vigueur · source : J-2026-11-30-J · date : 2026-11-30
+
+> « Ne le corrige pas toi-même : le moteur est protégé. »
+>
+> « D'ici là, à chaque mise à jour, retire l'adaptateur Python que l'installeur pose, comme cette fois. »
+
+« Le » est le défaut de détection de B-0019, que le socle corrige de son côté ; « d'ici là », jusqu'à la mise à jour du socle qui apporte ce correctif. Le retrait, comme le 30 novembre : le fichier `python.toml` que l'installeur pose dans le dossier des adaptateurs supplémentaires, supprimé avant tout commit. Le message entier est au journal.

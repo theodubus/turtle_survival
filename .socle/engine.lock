@@ -3,7 +3,12 @@
 version = "0.2.0"
 mode = "projet"
 engine_dir = ".socle/engine"
-fingerprint = "sha256:f175409d1fdc9935da8b884088a3863459e2119a72b3ed8cb13caa6899103ae3"
-copied = "sha256:f175409d1fdc9935da8b884088a3863459e2119a72b3ed8cb13caa6899103ae3"
+fingerprint = "sha256:bf0e2dbc7eae658e3cd514ef99ef89ac7fb1283a72c6678ffef6883d0fad4ca1"
+copied = "sha256:bf0e2dbc7eae658e3cd514ef99ef89ac7fb1283a72c6678ffef6883d0fad4ca1"
 files = 106
 format = 4
+
+# Les fichiers protégés que l'installeur a posés hors du moteur, et l'empreinte de chacun : tant qu'ils l'ont, la fin de tour les compte à la mise à jour.
+[installed]
+".claude/skills/socle-batch/SKILL.md" = "sha256:e355c751c10505648c5756d5ac4a3ef8689967c0ead9e3a1e9253c8d05e7de3b"
+".socle/adapters/python.toml" = "sha256:a468c2d3b91e3257b275dbe76c45fbc79b185471bebfc96a8424f2c32a826ba6"

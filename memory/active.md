@@ -5,10 +5,17 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
+La mise à jour du socle, note 2026-11-30-a (J-2026-11-30-I), sur la branche
+`ccr-7a04459e-udq30d`, pull request #7 : ses onze fichiers protégés sont
+approuvés (D-0010@62ad4636, validée), et la politique que l'humain a
+changée, la ligne `tools` décommentée, aussi (D-0012@f366035d, en séance,
+J-2026-11-30-K). Reste : lancer la porte `python3 .socle/socle ci` et en
+donner la durée. La pull request #7 ne se
+fusionne que par l'humain (C-0006@53ae512e) ; une fois fusionnée, la lever
+par D-0011@e2c7af7e.
+
 JA-0001. Livré : `AGENTS.md` décrit le jeu (L-0001). Les questions de
-départ sont répondues (J-2026-11-30-F) : le but, la mémoire publique, la
-livraison et les contraintes sont des faits validés ; la fusion par l'agent
-attend la mise à jour du socle (C-0004@fa1a07ae).
+départ sont répondues (J-2026-11-30-F).
 
 ## Prochaines étapes
 

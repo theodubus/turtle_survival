@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0011-c-0006-se-leve-une-fois-la-pull-request-7-fusionne.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-11-30"
+canal = "conversation"
+citation = "Enfin, C-0006 ne valait que pour la pull request #7 : lève-la une fois que je l'aurai fusionnée."
+empreinte = "sha256:3b67831fa8c81e2f2047a2d5c38bdcf774a1dafe09ec6f6df41a1e381cbaf929"
