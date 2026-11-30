@@ -43,7 +43,7 @@ export function getRandomPointInCircle(x, y, r) {
     // Générer un angle aléatoire entre 0 et 2 * pi
     let theta = Math.random() * 2 * Math.PI;
     
-    // Générer une distance aléatoire radiale (racine carrée pour uniformité)
+    // Générer une distance aléatoire radiale (exposant 0.3 < 0.5 : points volontairement biaisés vers le bord du cercle)
     let distance = Math.pow(Math.random(), 0.3) * r;
     
     // Calculer les coordonnées cibles en utilisant les coordonnées polaires

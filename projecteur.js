@@ -181,11 +181,7 @@ export function updateProjecteurs(){
             let x_ref = player.x - world.x;
             let y_ref = player.y - world.y;
             let dx_player = x_ref - projecteur.x;
-            let dy_player = y_ref - projecteur.y; 
-            distance_to_target = Math.sqrt(
-                Math.pow(projecteur.target_X - projecteur.x, 2) +
-                Math.pow(projecteur.target_Y - projecteur.y, 2)
-            );
+            let dy_player = y_ref - projecteur.y;
 
             let r = Math.max(0, generateNormalRandom(180, 30));
             let theta = Math.atan2(dy_player, dx_player) + (Math.random() - 0.5) * thetaError;

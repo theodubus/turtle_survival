@@ -8,7 +8,7 @@ import { checkPause } from './pause.js';
 
 // Tableau pour stocker les ennemis
 let enemies = [];
-let timeoutIDs = [];
+let timeoutIDs = new Set();
 let nextFood = undefined;
 let nextStar = undefined;
 let nextGhost = undefined;
@@ -71,7 +71,7 @@ const elementSpawnRadiusGhost = {
 
 export function deleteTimeouts(){
     timeoutIDs.forEach((timeoutID) => { clearTimeout(timeoutID); });
-    timeoutIDs.length = 0;
+    timeoutIDs.clear();
 }
 
 // Fonction pour générer une vague d'ennemis, 10 par defaut, sinon n (parametre)
@@ -84,7 +84,12 @@ export function waveEnemy() {
     }
     for (let i = 0; i < n; i++) {
         // wait 0.1 second before spawning the next enemy
-        timeoutIDs.push(setTimeout(spawnEnemy, i * 100));        
+        // (l'ID est retiré une fois le timeout exécuté, sinon le tableau grossit indéfiniment)
+        const timeoutID = setTimeout(() => {
+            timeoutIDs.delete(timeoutID);
+            spawnEnemy();
+        }, i * 100);
+        timeoutIDs.add(timeoutID);
     }
 }
 
@@ -673,12 +678,7 @@ export function updateEnemies() {
 
                 if (distance < 5) {
                     if (enemy.timeLeaveTarget < 0) {
-                        if (enemy.type == 'food'){
-                            enemy.timeLeaveTarget = now() + 1500;
-                        }
-                        else {
-                            enemy.timeLeaveTarget = now() + 1500;
-                        }
+                        enemy.timeLeaveTarget = now() + 1500;
                     }
                     else if (now() > enemy.timeLeaveTarget) {
                         [enemy.targetX, enemy.targetY] = getRandomPointInCircle(enemy.baseX, enemy.baseY, radius);
