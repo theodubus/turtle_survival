@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0004 — Changer l'adaptateur en une fois, par l'installeur relancé et une demande
 
-> statut : ouvert · origine : J-2026-11-30-D · besoin : B-0018 · lu : backlog@6c497773 · après : T-0002, T-0003
+> statut : ouvert · origine : J-2026-11-30-D · besoin : B-0018 · lu : backlog@6c497773 · après : T-0002, T-0003, D-0013
 
 Écrire, hors du dépôt, l'adaptateur nouveau, à partir de celui du projet
 et de l'adaptateur JavaScript maintenu : les capacités `tests` et

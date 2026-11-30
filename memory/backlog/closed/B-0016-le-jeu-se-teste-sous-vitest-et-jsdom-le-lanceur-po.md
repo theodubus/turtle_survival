@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0016 — Le jeu se teste sous vitest et jsdom : le lanceur posé, et le jeu entier qui se charge
 
-> statut : ouvert · origine : J-2026-11-30-D · lu : backlog@6c497773
+> statut : fait · origine : J-2026-11-30-D · lu : backlog@6c497773 · ref : ce commit
 
 Le projet n'a ni test ni lanceur. L'humain a décidé de tester sous vitest,
 jsdom pour environnement, en dépendances de développement seulement
@@ -19,6 +19,6 @@ n'implémente pas.
 
 ## Satisfait quand
 
-- [ ] sur un clone neuf, `npm ci` puis `npm test` lancent les tests sous jsdom et passent
-- [ ] un test charge le jeu entier par son entrée, et échoue si un module lève une erreur à son chargement ou pendant la boucle du menu
-- [ ] le jeu se sert toujours tel quel : aucun fichier du jeu ne dépend du lanceur
+- [x] sur un clone neuf, `npm ci` puis `npm test` lancent les tests sous jsdom et passent
+- [x] un test charge le jeu entier par son entrée, et échoue si un module lève une erreur à son chargement ou pendant la boucle du menu
+- [x] le jeu se sert toujours tel quel : aucun fichier du jeu ne dépend du lanceur

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0014 — Un test de fumée joue le jeu dans un navigateur sans écran et échoue sur toute erreur de la console
 
-> statut : ouvert · origine : J-2026-11-30-C · lu : backlog@09598492
+> statut : ouvert · origine : J-2026-11-30-C · lu : backlog@09598492 · après : D-0013
 
 Les tests sous jsdom ne disent pas si la partie se joue : jsdom n'a ni
 moteur de rendu ni contexte 2D. L'agent ne voit pas non plus le jeu
@@ -30,5 +30,5 @@ Le test s'écrit dans T-0003.
 
 ## Satisfait quand
 
-- [ ] un test charge le jeu dans Chromium sans écran, clique sur Play, joue cinq secondes, et échoue si la console affiche une erreur
+- [x] un test charge le jeu dans Chromium sans écran, clique sur Play, joue cinq secondes, et échoue si la console affiche une erreur
 - [ ] il tourne en CI, hors de `verify --fast`, et il a échoué au moins une fois sur une erreur injectée

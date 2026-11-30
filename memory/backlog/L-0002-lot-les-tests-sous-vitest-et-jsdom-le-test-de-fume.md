@@ -12,3 +12,9 @@ l'installeur et une seule demande (D-0006@2d6a7231). Les trois touchent
 les mêmes fichiers (`package.json`, son verrou, le dossier des tests) et
 se relisent ensemble ; l'adaptateur changé en fait un lot à revue
 adversariale. T-0004 se termine sur une demande à l'humain.
+
+## Revues
+
+### Passe 1 — 2026-11-30
+
+Commits : c6be53d..c9f4de4
