@@ -18,3 +18,5 @@ adversariale. T-0004 se termine sur une demande à l'humain.
 ### Passe 1 — 2026-11-30
 
 Commits : c6be53d..c9f4de4
+
+- Ouvre : rien

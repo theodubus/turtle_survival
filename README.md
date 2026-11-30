@@ -41,6 +41,7 @@ python3 -m http.server
 # tester (Node 22 ; les dépendances ne servent qu'aux tests)
 npm ci
 npm test              # vitest, sous jsdom
+npx playwright install chromium   # une fois : le navigateur du test de fumée
 npm run test:fumee    # une partie de cinq secondes dans Chromium (Playwright)
 ```
 
