@@ -48,10 +48,7 @@ function etatDuJeu(page) {
     });
 }
 
-// La partie de cinq secondes. Elle prend `page` à part : Playwright exige que
-// le test déstructure ses fixtures, et le lecteur de tests du socle prendrait
-// cette accolade pour le corps du test, qu'il croirait alors sans assertion.
-async function jouerCinqSecondes(page) {
+test('le jeu se charge, Play lance la partie, et cinq secondes passent sans erreur', async ({ page }) => {
     const erreurs = [];
     page.on('console', (message) => {
         if (message.type() === 'error') erreurs.push(`console : ${message.text()}`);
@@ -75,6 +72,4 @@ async function jouerCinqSecondes(page) {
     expect(erreurs).toEqual([]);
     expect(fin.etape).toBe('game');
     expect(fin.chrono).toBeGreaterThan(3);
-}
-
-test('le jeu se charge, Play lance la partie, et cinq secondes passent sans erreur', ({ page }) => jouerCinqSecondes(page));
+});

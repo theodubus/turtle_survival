@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0020 — Le lecteur de tests du socle trouve le corps d'un test de Playwright qui déstructure ses fixtures
 
-> statut : ouvert · origine : J-2026-11-30-O · pour : humain · lu : backlog@a3311b72 · réserve : défaut du socle lui-même, que seul l'humain corrige dans son dépôt public · trié : L-0002
+> statut : fait · origine : J-2026-11-30-O · pour : humain · lu : backlog@a3311b72 · réserve : défaut du socle lui-même, que seul l'humain corrige dans son dépôt public · trié : L-0002 · ref : J-2026-11-30-AA
 
 Au commit de T-0003, le contrôle `tests.creux` a refusé le test de fumée
 comme « sans assertion », alors que son corps en compte trois. La cause,
@@ -22,4 +22,4 @@ habituelle et fermer ce besoin.
 
 ## Satisfait quand
 
-- [ ] un test écrit `test('…', async ({ page }) => { … })`, dont le corps affirme par `expect`, passe le contrôle `tests.creux`
+- [x] un test écrit `test('…', async ({ page }) => { … })`, dont le corps affirme par `expect`, passe le contrôle `tests.creux`
