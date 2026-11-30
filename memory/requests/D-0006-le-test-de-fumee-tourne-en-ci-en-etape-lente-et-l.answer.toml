@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0006-le-test-de-fumee-tourne-en-ci-en-etape-lente-et-l.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-11-30"
+canal = "conversation"
+citation = "2. Le test de fumée : en CI. Il charge le jeu, clique sur Play, joue cinq secondes et échoue sur toute erreur de la console. En étape lente, hors de verify --fast. Fais un seul changement d'adaptateur avec celui des tests : une seule relance de l'installeur, une seule demande à valider."
+empreinte = "sha256:ba1447f6b98742c0f1143c1b25211dde450ec91c17d61f6f105ef732cd066dc9"
