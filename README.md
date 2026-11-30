@@ -40,7 +40,8 @@ python3 -m http.server
 
 # tester (Node 22 ; les dépendances ne servent qu'aux tests)
 npm ci
-npm test
+npm test              # vitest, sous jsdom
+npm run test:fumee    # une partie de cinq secondes dans Chromium (Playwright)
 ```
 
 <div align="right" style="display: flex">

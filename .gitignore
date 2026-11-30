@@ -10,3 +10,6 @@ __pycache__/
 
 # Les dépendances de développement (tests), installées par `npm ci`
 node_modules/
+# Les sorties du test de fumée (Playwright)
+/test-results/
+/playwright-report/
