@@ -5,14 +5,12 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-Remplir JA-0001 (J-2026-11-30-C). Posés : B-0013 et sa tâche T-0001
-(`AGENTS.md`), B-0014 (le test de fumée, conception non tranchée), B-0015 en
-réserve (Stryker). Suspendus : les besoins des tests et de l'adaptateur, la
-sonde sous jsdom contredisant la décision D-0004 sur deux points (le
-journal le détaille). B-0012 cite la branche des corrections d'avant le
-socle et son commit.
+JA-0001. Le lot L-0001 est livré (J-2026-11-30-E) : `AGENTS.md` décrit le
+jeu. Les besoins des tests sont posés (J-2026-11-30-D) : B-0016 et T-0002,
+B-0017, T-0003 pour B-0014, B-0018 et T-0004. Les questions de départ
+(D-0001) attendent les cinq réponses de l'humain, dans un même message.
 
 ## Prochaines étapes
 
-Après la réponse de l'humain sur la sonde : poser les besoins des tests et
-de l'adaptateur. Après sa réponse d'intention : la spécification de B-0014.
+Le prochain lot, à proposer à l'humain : T-0002, puis T-0003, puis
+T-0004, l'adaptateur changé en une fois.
