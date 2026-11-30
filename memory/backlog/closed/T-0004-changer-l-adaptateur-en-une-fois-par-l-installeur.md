@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0004 — Changer l'adaptateur en une fois, par l'installeur relancé et une demande
 
-> statut : ouvert · origine : J-2026-11-30-D · besoin : B-0018 · lu : backlog@6c497773 · après : T-0002, T-0003, D-0013
+> statut : fait · origine : J-2026-11-30-D · besoin : B-0018 · lu : backlog@6c497773 · après : T-0002, T-0003, D-0013 · ref : ce commit
 
 Écrire, hors du dépôt, l'adaptateur nouveau, à partir de celui du projet
 et de l'adaptateur JavaScript maintenu : les capacités `tests` et
@@ -13,5 +13,5 @@ donner le lien.
 
 ## Fait quand
 
-- [ ] `python3 .socle/socle verify --fast` lance vitest et passe ; `python3 .socle/socle verify` lance aussi le test de fumée et passe
-- [ ] la demande qui cite chaque fichier protégé changé est posée, et la réponse de l'humain consignée au journal
+- [x] `python3 .socle/socle verify --fast` lance vitest et passe ; `python3 .socle/socle verify` lance aussi le test de fumée et passe
+- [x] la demande qui cite chaque fichier protégé changé est posée, et la réponse de l'humain consignée au journal
