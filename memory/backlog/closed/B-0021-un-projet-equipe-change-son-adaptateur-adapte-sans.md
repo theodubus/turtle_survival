@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0021 — Un projet équipé change son adaptateur adapté sans que l'humain ait à retirer le fichier à la main
 
-> statut : ouvert · origine : J-2026-11-30-P · pour : humain · lu : backlog@ad8b7af5 · réserve : défaut du socle lui-même, que seul l'humain corrige dans son dépôt public · trié : L-0002
+> statut : fait · origine : J-2026-11-30-P · pour : humain · lu : backlog@ad8b7af5 · réserve : défaut du socle lui-même, que seul l'humain corrige dans son dépôt public · trié : L-0002 · ref : J-2026-11-30-AA
 
 Pour T-0004, l'installeur a été relancé avec `--adapter <fichier>` sur ce
 projet équipé ; il a gardé `.socle/adapter.toml`, adapté par le projet, et
@@ -26,4 +26,4 @@ ce besoin à la mise à jour qui l'apporte.
 
 ## Satisfait quand
 
-- [ ] sur un projet équipé, en session cloud, l'adaptateur adapté se remplace par une relance de l'installeur et une demande validée, sans que l'humain écrive ou supprime le fichier lui-même
+- [x] sur un projet équipé, en session cloud, l'adaptateur adapté se remplace par une relance de l'installeur et une demande validée, sans que l'humain écrive ou supprime le fichier lui-même
