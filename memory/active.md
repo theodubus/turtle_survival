@@ -5,17 +5,12 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-La mise à jour du socle, note 2026-11-30-a (J-2026-11-30-I), sur la branche
-`ccr-7a04459e-udq30d`, pull request #7 : ses onze fichiers protégés sont
-approuvés (D-0010@62ad4636, validée), et la politique que l'humain a
-changée, la ligne `tools` décommentée, aussi (D-0012@f366035d, en séance,
-J-2026-11-30-K). Reste : lancer la porte `python3 .socle/socle ci` et en
-donner la durée. La pull request #7 ne se
-fusionne que par l'humain (C-0006@53ae512e) ; une fois fusionnée, la lever
-par D-0011@e2c7af7e.
-
-JA-0001. Livré : `AGENTS.md` décrit le jeu (L-0001). Les questions de
-départ sont répondues (J-2026-11-30-F).
+JA-0001. Livré : `AGENTS.md` décrit le jeu (L-0001) ; le socle est à jour
+(note 2026-11-30-a, pull request #7 fusionnée, J-2026-11-30-L), et la
+politique permet à l'agent de fusionner ses propres pull requests
+(D-0012@f366035d). Les questions de départ sont répondues
+(J-2026-11-30-F). B-0019 attend la mise à jour du socle qui corrige la
+détection de l'adaptateur Python (C-0007@028bcd81).
 
 ## Prochaines étapes
 

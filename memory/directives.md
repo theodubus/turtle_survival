@@ -49,7 +49,7 @@ Les trois conditions, du même message : le propriétaire et le dépôt sont ceu
 
 ## C-0006 — La pull request de la mise à jour du socle (note 2026-11-30-a) se fusionne par l'humain seul, après le compte rendu
 
-> statut : en vigueur · source : J-2026-11-30-H · date : 2026-11-30
+> statut : levée · levée-par : D-0011 · source : J-2026-11-30-H · date : 2026-11-30
 
 > « Ne fusionne pas cette pull request : elle change des fichiers protégés, je la fusionne après avoir lu ton compte rendu. »
 
