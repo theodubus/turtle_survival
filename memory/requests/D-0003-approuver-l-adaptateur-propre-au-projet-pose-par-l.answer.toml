@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0003-approuver-l-adaptateur-propre-au-projet-pose-par-l.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-11-30"
+canal = "conversation"
+citation = "2 ok"
+empreinte = "sha256:6e22f8c5fd35bd544be48fb3ae0b6d2fc841edc55c6e05da92dad8614d1a595d"
