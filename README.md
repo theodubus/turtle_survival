@@ -37,6 +37,10 @@ par direction, apparitions aléatoires par échantillonnage gaussien, interface 
 # lancer en local
 python3 -m http.server
 # puis ouvrir http://localhost:8000
+
+# tester (Node 22 ; les dépendances ne servent qu'aux tests)
+npm ci
+npm test
 ```
 
 <div align="right" style="display: flex">

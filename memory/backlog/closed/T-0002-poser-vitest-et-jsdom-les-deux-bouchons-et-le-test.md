@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0002 — Poser vitest et jsdom, les deux bouchons, et le test qui charge le jeu par game.js
 
-> statut : ouvert · origine : J-2026-11-30-D · besoin : B-0016 · lu : backlog@6c497773
+> statut : fait · origine : J-2026-11-30-D · besoin : B-0016 · lu : backlog@6c497773 · ref : ce commit
 
 Un commit : le package.json privé (script `test` : `vitest run`), son
 verrou, vitest et jsdom en dépendances de développement, la configuration
@@ -13,6 +13,6 @@ fait tourner ces bouchons.
 
 ## Fait quand
 
-- [ ] `npm ci` puis `npm test` passent sur un clone neuf, sous jsdom
-- [ ] le test de chargement échoue quand une erreur est injectée au chargement d'un module du jeu, puis passe une fois l'erreur retirée
-- [ ] `git status` ne montre pas `node_modules/` après `npm ci`
+- [x] `npm ci` puis `npm test` passent sur un clone neuf, sous jsdom
+- [x] le test de chargement échoue quand une erreur est injectée au chargement d'un module du jeu, puis passe une fois l'erreur retirée
+- [x] `git status` ne montre pas `node_modules/` après `npm ci`
