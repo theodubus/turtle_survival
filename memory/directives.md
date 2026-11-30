@@ -72,3 +72,11 @@ Une exception à C-0004@fa1a07ae pour cette seule pull request, celle de la bran
 > « Donne le temps en heure de paris, pas en UTC quand tu donnes des heures »
 
 Toute heure que lit l'humain (récap, demande, titre d'une session programmée, heure d'un réveil ou d'une attente) se dit à l'heure de Paris, heure d'hiver ou d'été selon la date. Les heures que le moteur écrit lui-même (passation, métadonnées) restent en UTC.
+
+## C-0009 — L'agent suit lui-même ses pull requests, et les fusionne
+
+> statut : en vigueur · source : J-2026-11-30-S · date : 2026-11-30
+
+> « Oui c'est toi qui suit le PR et les fusionne »
+
+Réponse à la question de l'agent : suivre la pull request #8 dans la session (ses commentaires, ses revues, sa CI). « Les » vaut pour ses pull requests en général : l'agent s'abonne à l'activité de chacune qu'il ouvre, et la fusionne lui-même aux conditions du skill `socle-batch`, comme le dit déjà C-0004@fa1a07ae.
