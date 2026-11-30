@@ -11,6 +11,9 @@ la partie reprend avec eux déjà placés.
 
 Constat de lecture du code, non reproduit en partie.
 
+La cinquième correction de B-0012 touche les mêmes minuteries : elles
+s'intègrent ensemble.
+
 À reconfirmer avec l'humain avant toute correction : l'agent le réexplique,
 ils le reconfirment ensemble, puis l'humain valide (C-0001@4df9d44b).
 
