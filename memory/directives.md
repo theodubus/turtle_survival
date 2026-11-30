@@ -64,3 +64,11 @@ Une exception à C-0004@fa1a07ae pour cette seule pull request, celle de la bran
 > « D'ici là, à chaque mise à jour, retire l'adaptateur Python que l'installeur pose, comme cette fois. »
 
 « Le » est le défaut de détection de B-0019, que le socle corrige de son côté ; « d'ici là », jusqu'à la mise à jour du socle qui apporte ce correctif. Le retrait, comme le 30 novembre : le fichier `python.toml` que l'installeur pose dans le dossier des adaptateurs supplémentaires, supprimé avant tout commit. Le message entier est au journal.
+
+## C-0008 — Les heures données à l'humain se disent à l'heure de Paris, pas en UTC
+
+> statut : en vigueur · source : J-2026-11-30-Q · date : 2026-11-30
+
+> « Donne le temps en heure de paris, pas en UTC quand tu donnes des heures »
+
+Toute heure que lit l'humain (récap, demande, titre d'une session programmée, heure d'un réveil ou d'une attente) se dit à l'heure de Paris, heure d'hiver ou d'été selon la date. Les heures que le moteur écrit lui-même (passation, métadonnées) restent en UTC.
