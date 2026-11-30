@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0022 — Le socle du projet est mis à jour avec les correctifs de ses défauts relevés ici, avant le prochain lot
 
-> statut : bloqué · origine : J-2026-11-30-X · lu : backlog@664a26b2
+> statut : en cours · origine : J-2026-11-30-X · lu : backlog@664a26b2
 
 L'humain veut, avant le prochain lot, une mise à jour du socle qui
 corrige ses défauts relevés dans ce projet (J-2026-11-30-X) : B-0019 (un
