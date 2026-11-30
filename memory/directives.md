@@ -17,12 +17,6 @@ l'humain, une demande qu'il a validée, lève une consigne.
 
 Les besoins du jalon de correction des bugs se posent sans être corrigés : avant d'en corriger un, l'agent le réexplique à l'humain, ils le reconfirment ensemble, puis l'humain valide.
 
-## C-0002 — L'agent ne fusionne jamais ses pull requests : l'humain les fusionne
-
-> statut : levée · levée-par : D-0008 · source : J-2026-11-30-C · date : 2026-11-30
-
-> « C'est moi qui fusionne tes pull requests : n'essaie pas de les fusionner. »
-
 ## C-0003 — La branche ccr-30553fdd-xcu3cm ne se modifie ni ne se supprime : elle garde les corrections d'avant le socle
 
 > statut : en vigueur · source : J-2026-11-30-C · date : 2026-11-30
@@ -46,14 +40,6 @@ Réponse à la troisième question de départ (D-0001). Tant que les hooks du so
 > « Si une fusion par gh api t'est refusée alors que les trois conditions tiennent, rapporte-moi la commande et le refus mot pour mot. »
 
 Les trois conditions, du même message : le propriétaire et le dépôt sont ceux de l'origine, écrits en toutes lettres ; le champ `sha` est unique et vaut en entier le commit de tête ; le clone a poussé ce commit.
-
-## C-0006 — La pull request de la mise à jour du socle (note 2026-11-30-a) se fusionne par l'humain seul, après le compte rendu
-
-> statut : levée · levée-par : D-0011 · source : J-2026-11-30-H · date : 2026-11-30
-
-> « Ne fusionne pas cette pull request : elle change des fichiers protégés, je la fusionne après avoir lu ton compte rendu. »
-
-Une exception à C-0004@fa1a07ae pour cette seule pull request, celle de la branche `ccr-7a04459e-udq30d` qui porte la mise à jour du socle.
 
 ## C-0007 — À chaque mise à jour du socle, l'adaptateur Python posé à tort se retire, sans corriger le moteur protégé
 

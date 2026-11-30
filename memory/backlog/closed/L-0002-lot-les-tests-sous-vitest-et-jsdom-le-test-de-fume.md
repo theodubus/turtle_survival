@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0002 — Lot — les tests sous vitest et jsdom, le test de fumée, l'adaptateur
 
-> statut : en cours · origine : J-2026-11-30-M · lu : backlog@c4cd3a28 · après : L-0001, T-0002, T-0003, T-0004 · utilisation-début : 23 %, 3 %
+> statut : fait · origine : J-2026-11-30-M · lu : backlog@c4cd3a28 · après : L-0001, T-0002, T-0003, T-0004 · utilisation-début : 23 %, 3 % · ref : ce commit · utilisation-fin : 75 %, 10 %
 
 Le deuxième lot de JA-0001 : l'outillage de test du projet, de bout en
 bout. T-0002 pose le lanceur (`package.json`, son verrou, vitest, jsdom,
