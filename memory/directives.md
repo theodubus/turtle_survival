@@ -54,3 +54,13 @@ Les trois conditions, du même message : le propriétaire et le dépôt sont ceu
 > « Ne fusionne pas cette pull request : elle change des fichiers protégés, je la fusionne après avoir lu ton compte rendu. »
 
 Une exception à C-0004@fa1a07ae pour cette seule pull request, celle de la branche `ccr-7a04459e-udq30d` qui porte la mise à jour du socle.
+
+## C-0007 — À chaque mise à jour du socle, l'adaptateur Python posé à tort se retire, sans corriger le moteur protégé
+
+> statut : en vigueur · source : J-2026-11-30-J · date : 2026-11-30
+
+> « Ne le corrige pas toi-même : le moteur est protégé. »
+>
+> « D'ici là, à chaque mise à jour, retire l'adaptateur Python que l'installeur pose, comme cette fois. »
+
+« Le » est le défaut de détection de B-0019, que le socle corrige de son côté ; « d'ici là », jusqu'à la mise à jour du socle qui apporte ce correctif. Le retrait, comme le 30 novembre : le fichier `python.toml` que l'installeur pose dans le dossier des adaptateurs supplémentaires, supprimé avant tout commit. Le message entier est au journal.
