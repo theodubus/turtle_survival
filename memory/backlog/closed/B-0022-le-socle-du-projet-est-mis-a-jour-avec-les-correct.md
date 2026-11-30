@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0022 — Le socle du projet est mis à jour avec les correctifs de ses défauts relevés ici, avant le prochain lot
 
-> statut : en cours · origine : J-2026-11-30-X · lu : backlog@664a26b2
+> statut : fait · origine : J-2026-11-30-X · lu : backlog@664a26b2 · ref : J-2026-11-30-AB
 
 L'humain veut, avant le prochain lot, une mise à jour du socle qui
 corrige ses défauts relevés dans ce projet (J-2026-11-30-X) : B-0019 (un
@@ -19,4 +19,4 @@ Playwright (B-0020).
 
 ## Satisfait quand
 
-- [ ] le socle du projet est à une version qui corrige B-0019, B-0020 et B-0021, installée et approuvée par l'humain, avant que le prochain lot commence
+- [x] le socle du projet est à une version qui corrige B-0019, B-0020 et B-0021, installée et approuvée par l'humain, avant que le prochain lot commence
