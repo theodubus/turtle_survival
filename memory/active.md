@@ -5,11 +5,14 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-L'installation du socle et les quatre jalons demandés par l'humain
-(J-2026-11-30-B), sur la branche de l'installation. Aucun code du jeu n'est
-touché.
+Remplir JA-0001 (J-2026-11-30-C). Posés : B-0013 et sa tâche T-0001
+(`AGENTS.md`), B-0014 (le test de fumée, conception non tranchée), B-0015 en
+réserve (Stryker). Suspendus : les besoins des tests et de l'adaptateur, la
+sonde sous jsdom contredisant la décision D-0004 sur deux points (le
+journal le détaille). B-0012 cite la branche des corrections d'avant le
+socle et son commit.
 
 ## Prochaines étapes
 
-Dans une session neuve : les questions de départ (D-0001), puis les besoins
-du premier jalon (JA-0001), à poser avec l'humain.
+Après la réponse de l'humain sur la sonde : poser les besoins des tests et
+de l'adaptateur. Après sa réponse d'intention : la spécification de B-0014.
