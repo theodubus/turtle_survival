@@ -37,6 +37,12 @@ par direction, apparitions aléatoires par échantillonnage gaussien, interface 
 # lancer en local
 python3 -m http.server
 # puis ouvrir http://localhost:8000
+
+# tester (Node 22 ; les dépendances ne servent qu'aux tests)
+npm ci
+npm test              # vitest, sous jsdom
+npx playwright install chromium   # une fois : le navigateur du test de fumée
+npm run test:fumee    # une partie de cinq secondes dans Chromium (Playwright)
 ```
 
 <div align="right" style="display: flex">

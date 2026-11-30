@@ -1,65 +1,96 @@
 # Adaptateur propre au projet Turtle Survival : un jeu en JavaScript pour
-# navigateur (modules ES servis tels quels, canvas 2D), sans aucun outillage.
+# navigateur (modules ES servis tels quels, canvas 2D), testé sous vitest et
+# jsdom, avec un test de fumée sous Playwright.
 #
-# Écrit depuis l'adaptateur maintenu `javascript` (vitest, Stryker). Ce que le
-# dépôt a montré à l'installation, et qui l'en écarte :
-# - aucun `package.json`, aucun verrou, aucune dépendance : rien à installer,
-#   d'où l'absence de `ci_setup` (ni `actions/setup-node`, ni `npm ci`) ;
-# - aucun `.nvmrc` ni champ `engines` : le projet ne fixe pas de version de
-#   Node, et ne lance pas Node du tout ;
-# - aucun test, aucun lanceur (ni vitest, ni jest, ni mocha, ni `node --test`) :
-#   les capacités `tests` et `regression` sont absentes. Les modules touchent
-#   le DOM dès leur chargement (`document`, `canvas`, `Image`) : ils ne se
-#   chargent pas sous Node sans un DOM simulé ;
-# - pas de Stryker : la capacité `mutation` est absente, sans balayage
-#   hebdomadaire ;
+# Écrit depuis l'adaptateur maintenu `javascript` (vitest, Stryker) et depuis
+# celui que l'installation avait posé, sans outillage. Ce que le dépôt a
+# montré, et qui l'en écarte encore :
+# - un `package.json` privé et son verrou ne portent que des dépendances de
+#   développement (vitest, jsdom, `@playwright/test`) : le jeu se sert tel
+#   quel, sans étape de construction (D-0004) ;
+# - les modules touchent le DOM dès leur chargement et s'importent en boucle :
+#   `tests/preparation.js` pose deux bouchons (`FontFace`, un contexte 2D
+#   factice) et le canvas d'`index.html`, et un test charge le jeu par
+#   `game.js` (D-0005) ;
+# - le test de fumée (`npm run test:fumee`) joue cinq secondes dans Chromium
+#   sans écran ; il est une étape lente, hors de `verify --fast`, que la CI
+#   lance (D-0006). `@playwright/test` est fixé à la version installée dans
+#   les sessions cloud avec son Chromium ;
+# - pas de Stryker : la capacité `mutation` reste absente (B-0015, en réserve) ;
 # - aucun linter, formateur ni `tsc` configuré : `format` et `lint` restent
-#   absents, comme dans l'adaptateur maintenu, avec un remplacement qui ne
-#   s'appuie plus sur les tests.
-# Les sections `[code]` et `[tests]` sont celles de l'adaptateur maintenu : elles
-# servent dès que le projet aura ses premiers tests. Le choix d'un lanceur
-# (`node --test`, sans dépendance, ou vitest) revient à l'humain ; il se
-# déclare ici, par une demande.
+#   absents, comme dans l'adaptateur maintenu.
 
 language = "javascript"
-name = "Turtle Survival (JavaScript navigateur, sans outillage)"
+name = "Turtle Survival (JavaScript navigateur ; vitest sous jsdom, fumée sous Playwright)"
 maintained = false
 sources = ["**/*.js", "**/*.mjs", "**/*.cjs", "**/*.jsx", "**/*.ts", "**/*.mts", "**/*.tsx"]
 
+# Étapes ajoutées au workflow de CI avant le socle (indentation YAML de six) :
+# Node 22, les dépendances de développement, puis le Chromium de la version
+# de Playwright du verrou, avec les bibliothèques du système qu'il demande.
+# Chacune attend `package.json` (B-0179).
+ci_setup = """
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Dépendances
+        if: hashFiles('package.json') != ''
+        run: npm ci
+      - name: Chromium pour le test de fumée
+        if: hashFiles('package.json') != ''
+        run: npx playwright install --with-deps chromium
+"""
+
 [capabilities.format]
 absent = "aucun formateur dans le projet ; un projet qui adopte prettier le déclare ici (`npx prettier --check .`)"
-replacement = "relecture du diff"
+replacement = "relecture du diff, et la capacité `tests`, qui charge le jeu entier"
 
 [capabilities.lint]
 absent = "aucun linter dans le projet ; un projet qui adopte eslint le déclare ici (`npx eslint .`)"
-replacement = "relecture du diff, et la partie jouée dans un navigateur : un module qui ne se charge pas l'arrête"
+replacement = "la capacité `tests` : un module qui ne se charge pas sous jsdom fait échouer le test de chargement"
 
 [capabilities.build]
 absent = "langage interprété, servi tel quel au navigateur (modules ES), sans étape de construction"
-replacement = "la partie jouée dans un navigateur (`python3 -m http.server`, voir le README)"
+replacement = "capacité `tests`, et l'étape lente `fumee`, qui charge le jeu dans Chromium"
 
 [capabilities.tests]
-absent = "aucun test ni lanceur de tests dans le projet (pas de `package.json`) ; les modules touchent le DOM dès leur chargement et ne se chargent pas sous Node"
-replacement = "la partie jouée dans un navigateur (`python3 -m http.server`, voir le README), et relecture du diff ; le choix d'un lanceur revient à l'humain"
+command = "npx vitest run"
+fast = true
 
 [capabilities.mutation]
-absent = "ni Stryker ni test dans le projet : aucun test à éprouver"
-replacement = "relecture du diff"
+absent = "pas encore de Stryker dans le projet (B-0015, en réserve)"
+replacement = "relecture du diff, et une erreur injectée qui fait échouer chaque test nouveau"
 
 [capabilities.coverage]
 absent = "signal secondaire, jamais un garde-fou"
 replacement = "capacité `mutation`, ou son remplacement"
 
 [capabilities.regression]
-absent = "aucun lanceur de tests : un test ne peut pas être rejoué sur le commit d'avant"
-replacement = "le correctif dit comment reproduire le défaut dans le navigateur, et le diff se relit"
+# Les dépendances installées, partagées avec le worktree où le test se rejoue.
+shared = ["node_modules"]
+command = "npx vitest run {test_args}"
+test_arg = "{file}"
+# Les seuls tests de vitest (`vitest.config.js`) : le test de fumée ne se
+# rejoue pas par lui.
+test_paths = ["tests/**/*.test.js"]
+# Ce qui, dans la sortie, dit que le test ne s'est pas chargé sur le parent (une
+# compilation cassée, un import manquant) : il y échoue pour une autre raison
+# que le défaut corrigé.
+load_error = 'Cannot find module|ERR_MODULE_NOT_FOUND|SyntaxError:|Failed to load url|Test suite failed to run'
+
+# Le test de fumée : une partie de cinq secondes dans Chromium sans écran,
+# qui échoue sur toute erreur de la console. Étape lente : `verify` et la CI
+# la lancent, pas `verify --fast`.
+[[steps]]
+name = "fumee"
+command = "npm run test:fumee"
 
 [code]
 # Une fonction qu'un module n'exporte pas est privée : elle se teste par les
 # fonctions exportées qui l'appellent.
 paths = ["**/*.js", "**/*.mjs", "**/*.cjs", "**/*.jsx", "**/*.ts", "**/*.mts", "**/*.tsx"]
 exclude = ["**/*.test.*", "**/*.spec.*", "test/**", "tests/**", "node_modules/**", "dist/**", "coverage/**",
-           "reports/**", "*.config.*", ".stryker-tmp/**"]
+           "reports/**", "*.config.*", ".stryker-tmp/**", "test-results/**", "playwright-report/**"]
 private = '^(?!\s*export\b)'
 
 [tests]

@@ -5,7 +5,13 @@ JavaScript pur, canvas 2D, modules ES servis tels quels, sans dépendance ni
 construction ; publié sur GitHub Pages.
 
 **Lancer** : un serveur statique à la racine (`python3 -m http.server`, puis
-http://localhost:8000). Pas encore de tests.
+http://localhost:8000).
+
+**Tester** : `npm ci`, puis `npm test` (vitest, jsdom) et `npm run
+test:fumee` (Playwright) ; ces dépendances ne servent qu'aux tests.
+`tests/preparation.js` bouche ce que jsdom n'a pas (`FontFace`, un contexte
+2D qui compte ses appels) et crée le canvas d'`index.html` ; un test charge
+le jeu par `game.js`.
 
 **Structure** : `index.html` crée le canvas et charge `game.js`, l'entrée.
 

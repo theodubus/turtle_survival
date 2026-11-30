@@ -20,6 +20,6 @@ l'humain valide.
 
 ## Satisfait quand
 
-- [ ] `python3 .socle/socle verify --fast` lance les tests sous vitest, et la CI lance aussi le test de fumée
+- [x] `python3 .socle/socle verify --fast` lance les tests sous vitest, et la CI lance aussi le test de fumée
 - [ ] un correctif est rejoué par vitest sur le commit d'avant
-- [ ] l'humain a validé la demande qui cite les fichiers protégés changés
+- [x] l'humain a validé la demande qui cite les fichiers protégés changés

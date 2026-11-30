@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0017 — La logique de jeu indépendante de l'affichage est testée
 
-> statut : ouvert · origine : J-2026-11-30-D · lu : backlog@6c497773 · après : B-0016
+> statut : ouvert · origine : J-2026-11-30-D · lu : backlog@6c497773 · après : B-0016, B-0022
 
 Les premiers tests après le chargement, selon la décision de l'humain
 (D-0004@46a000f1) : la logique de jeu qui ne dépend pas de l'affichage, les

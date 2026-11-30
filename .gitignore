@@ -7,3 +7,9 @@ __pycache__/
 
 # Les worktrees des sous-agents de Claude Code
 /.claude/worktrees/
+
+# Les dépendances de développement (tests), installées par `npm ci`
+node_modules/
+# Les sorties du test de fumée (Playwright)
+/test-results/
+/playwright-report/

@@ -5,20 +5,19 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-La mise à jour du socle, note 2026-11-30-a (J-2026-11-30-I), sur la branche
-`ccr-7a04459e-udq30d`, pull request #7 : ses onze fichiers protégés sont
-approuvés (D-0010@62ad4636, validée), et la politique que l'humain a
-changée, la ligne `tools` décommentée, aussi (D-0012@f366035d, en séance,
-J-2026-11-30-K). Reste : lancer la porte `python3 .socle/socle ci` et en
-donner la durée. La pull request #7 ne se
-fusionne que par l'humain (C-0006@53ae512e) ; une fois fusionnée, la lever
-par D-0011@e2c7af7e.
-
-JA-0001. Livré : `AGENTS.md` décrit le jeu (L-0001). Les questions de
-départ sont répondues (J-2026-11-30-F).
+JA-0001. Le lot L-0002 est clos (J-2026-11-30-W) : le jeu se teste sous
+vitest et jsdom, le test de fumée joue cinq secondes dans Chromium, et
+l'adaptateur les fait lancer par le socle et par la CI. La pull request
+#8 porte le lot ; l'agent la fusionne, sa CI verte (C-0004@fa1a07ae,
+C-0009@7c7ee770). Après la fusion, aucun lot ne s'enchaîne : passation
+manuelle, reprise par « reprends » (D-0014@455cc9dc).
 
 ## Prochaines étapes
 
-Le prochain lot de JA-0001, à annoncer : T-0002 (vitest, jsdom, les deux
-bouchons, le test qui charge le jeu), T-0003 (le test de fumée), T-0004
-(l'adaptateur changé en une fois, une demande à faire valider).
+1. La session qui reprend : retirer la passation, puis attendre la mise à
+   jour du socle (B-0022, bloqué), que l'humain demandera ; la mener comme
+   celle du 30 novembre (J-2026-11-30-I), et fermer B-0019, B-0020 et
+   B-0021 si leurs critères tiennent.
+2. Seulement après : le prochain lot de JA-0001, B-0017 à découper (la
+   logique de jeu indépendante de l'affichage, testée) ; B-0018 attend le
+   rejeu d'un premier correctif.

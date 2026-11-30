@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0003 — Écrire le test de fumée sous Playwright
 
-> statut : ouvert · origine : J-2026-11-30-D · besoin : B-0014 · lu : backlog@6c497773 · après : T-0002
+> statut : fait · origine : J-2026-11-30-D · besoin : B-0014 · lu : backlog@6c497773 · après : T-0002 · ref : ce commit
 
 Un commit : Playwright en dépendance de développement, un script npm qui
 lance le test de fumée, et le test. Il sert les fichiers du dépôt sans
@@ -13,6 +13,6 @@ T-0004.
 
 ## Fait quand
 
-- [ ] le script npm du test de fumée passe sur le jeu tel qu'il est
-- [ ] il échoue quand une erreur est injectée dans la boucle de jeu, puis passe une fois l'erreur retirée
-- [ ] `npm test` ne le lance pas
+- [x] le script npm du test de fumée passe sur le jeu tel qu'il est
+- [x] il échoue quand une erreur est injectée dans la boucle de jeu, puis passe une fois l'erreur retirée
+- [x] `npm test` ne le lance pas

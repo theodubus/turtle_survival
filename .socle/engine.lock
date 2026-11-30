@@ -11,4 +11,5 @@ format = 4
 # Les fichiers protégés que l'installeur a posés hors du moteur, et l'empreinte de chacun : tant qu'ils l'ont, la fin de tour les compte à la mise à jour.
 [installed]
 ".claude/skills/socle-batch/SKILL.md" = "sha256:e355c751c10505648c5756d5ac4a3ef8689967c0ead9e3a1e9253c8d05e7de3b"
-".socle/adapters/python.toml" = "sha256:a468c2d3b91e3257b275dbe76c45fbc79b185471bebfc96a8424f2c32a826ba6"
+".github/workflows/socle.yml" = "sha256:199a1e9fba5a610ce72f06e74d39b40843cb04c04f68b181d2658168dbbd3e65"
+".socle/adapter.toml" = "sha256:d74eb85c1dcda551a8163a8d790034fa9679f489f2e64b29741bfeae8ebfbc2a"

@@ -1,0 +1,16 @@
+{
+  "name": "turtle-survival",
+  "private": true,
+  "type": "module",
+  "description": "Jeu de survie pour navigateur : le jeu se sert tel quel, ces dépendances ne servent qu'aux tests.",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "test:fumee": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "jsdom": "31.0.1",
+    "vitest": "5.1.2"
+  }
+}

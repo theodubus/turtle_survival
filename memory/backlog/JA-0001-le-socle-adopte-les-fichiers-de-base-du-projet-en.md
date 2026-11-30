@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # JA-0001 — Le socle adopté : les fichiers de base du projet en place
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · après : D-0001, B-0013, B-0014, B-0016, B-0017, B-0018
+> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · après : D-0001, B-0013, B-0014, B-0016, B-0017, B-0018, B-0022
 
 Le premier des quatre jalons que l'humain a demandés (J-2026-11-30-B) :
 adopter le socle, et poser les fichiers de base qui manquent au projet et

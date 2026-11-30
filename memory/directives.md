@@ -17,12 +17,6 @@ l'humain, une demande qu'il a validée, lève une consigne.
 
 Les besoins du jalon de correction des bugs se posent sans être corrigés : avant d'en corriger un, l'agent le réexplique à l'humain, ils le reconfirment ensemble, puis l'humain valide.
 
-## C-0002 — L'agent ne fusionne jamais ses pull requests : l'humain les fusionne
-
-> statut : levée · levée-par : D-0008 · source : J-2026-11-30-C · date : 2026-11-30
-
-> « C'est moi qui fusionne tes pull requests : n'essaie pas de les fusionner. »
-
 ## C-0003 — La branche ccr-30553fdd-xcu3cm ne se modifie ni ne se supprime : elle garde les corrections d'avant le socle
 
 > statut : en vigueur · source : J-2026-11-30-C · date : 2026-11-30
@@ -47,14 +41,6 @@ Réponse à la troisième question de départ (D-0001). Tant que les hooks du so
 
 Les trois conditions, du même message : le propriétaire et le dépôt sont ceux de l'origine, écrits en toutes lettres ; le champ `sha` est unique et vaut en entier le commit de tête ; le clone a poussé ce commit.
 
-## C-0006 — La pull request de la mise à jour du socle (note 2026-11-30-a) se fusionne par l'humain seul, après le compte rendu
-
-> statut : en vigueur · source : J-2026-11-30-H · date : 2026-11-30
-
-> « Ne fusionne pas cette pull request : elle change des fichiers protégés, je la fusionne après avoir lu ton compte rendu. »
-
-Une exception à C-0004@fa1a07ae pour cette seule pull request, celle de la branche `ccr-7a04459e-udq30d` qui porte la mise à jour du socle.
-
 ## C-0007 — À chaque mise à jour du socle, l'adaptateur Python posé à tort se retire, sans corriger le moteur protégé
 
 > statut : en vigueur · source : J-2026-11-30-J · date : 2026-11-30
@@ -64,3 +50,19 @@ Une exception à C-0004@fa1a07ae pour cette seule pull request, celle de la bran
 > « D'ici là, à chaque mise à jour, retire l'adaptateur Python que l'installeur pose, comme cette fois. »
 
 « Le » est le défaut de détection de B-0019, que le socle corrige de son côté ; « d'ici là », jusqu'à la mise à jour du socle qui apporte ce correctif. Le retrait, comme le 30 novembre : le fichier `python.toml` que l'installeur pose dans le dossier des adaptateurs supplémentaires, supprimé avant tout commit. Le message entier est au journal.
+
+## C-0008 — Les heures données à l'humain se disent à l'heure de Paris, pas en UTC
+
+> statut : en vigueur · source : J-2026-11-30-Q · date : 2026-11-30
+
+> « Donne le temps en heure de paris, pas en UTC quand tu donnes des heures »
+
+Toute heure que lit l'humain (récap, demande, titre d'une session programmée, heure d'un réveil ou d'une attente) se dit à l'heure de Paris, heure d'hiver ou d'été selon la date. Les heures que le moteur écrit lui-même (passation, métadonnées) restent en UTC.
+
+## C-0009 — L'agent suit lui-même ses pull requests, et les fusionne
+
+> statut : en vigueur · source : J-2026-11-30-S · date : 2026-11-30
+
+> « Oui c'est toi qui suit le PR et les fusionne »
+
+Réponse à la question de l'agent : suivre la pull request #8 dans la session (ses commentaires, ses revues, sa CI). « Les » vaut pour ses pull requests en général : l'agent s'abonne à l'activité de chacune qu'il ouvre, et la fusionne lui-même aux conditions du skill `socle-batch`, comme le dit déjà C-0004@fa1a07ae.
