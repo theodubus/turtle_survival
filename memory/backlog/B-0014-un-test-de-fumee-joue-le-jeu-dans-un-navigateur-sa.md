@@ -15,16 +15,20 @@ Avant l'installation du socle, un essai l'a montré faisable sans serveur :
 Playwright servait les fichiers du dépôt en interceptant les requêtes du
 navigateur, cliquait sur Play, et menait la partie jusqu'à l'écran de fin.
 
-## Conception non tranchée
+## Spécification
 
-La question d'intention, posée à l'humain dans la conversation : où le
-test tourne (en CI, ce qui ajoute Playwright aux dépendances de
-développement et Chromium à la CI, ou seulement en session), et ce qu'il
-vérifie (le chargement et quelques secondes de menu, ou une partie lancée
-jusqu'à l'écran de fin). Sa réponse se consigne en séance, puis la
-spécification et le code se font dans le même lot.
+Tranchée par l'humain sur sa question d'intention (D-0006@2d6a7231) :
+
+- il tourne en CI, en étape lente, hors de `verify --fast` ;
+- il charge le jeu, clique sur Play, joue cinq secondes, et échoue sur
+  toute erreur de la console ;
+- Playwright entre aux dépendances de développement, Chromium à la CI ;
+- sa place dans la CI vient du changement de l'adaptateur, fait en une
+  fois avec celui des tests (B-0018).
+
+Le test s'écrit dans T-0003.
 
 ## Satisfait quand
 
-- [ ] un test lance le jeu dans un navigateur sans écran, le fait tourner, et échoue si la console affiche une erreur
-- [ ] il tourne là où l'humain l'a choisi, et il a échoué au moins une fois sur une erreur injectée
+- [ ] un test charge le jeu dans Chromium sans écran, clique sur Play, joue cinq secondes, et échoue si la console affiche une erreur
+- [ ] il tourne en CI, hors de `verify --fast`, et il a échoué au moins une fois sur une erreur injectée

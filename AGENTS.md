@@ -1,6 +1,33 @@
 # turtle_survival
 
-À compléter : ce que fait le projet, sa structure, ses commandes.
+Jeu de survie pour navigateur : une tortue survit à des vagues d'ennemis.
+JavaScript pur, canvas 2D, modules ES servis tels quels, sans dépendance ni
+construction ; publié sur GitHub Pages.
+
+**Lancer** : un serveur statique à la racine (`python3 -m http.server`, puis
+http://localhost:8000). Pas encore de tests.
+
+**Structure** : `index.html` crée le canvas et charge `game.js`, l'entrée.
+
+- `game.js` : les boucles (menu, transition, partie, mort, fin), le temps, la difficulté ;
+- `settings.js` : toutes les constantes du jeu ;
+- `player.js` : la tortue, ses barres, le score, le mode fantôme ;
+- `elements.js` : ennemis, nourriture, étoile, fantôme (apparitions, déplacements, collisions, flèches) ;
+- `projecteur.js` : les projecteurs du mode fantôme ;
+- `world.js` : le décor qui défile ; `canvas.js` : le canvas, le chrono, le score ;
+- `input.js`, `joystick.js` : le clavier, le joystick tactile et la souris ;
+- `menu.js`, `pause.js` : le menu, la pause, leurs boutons ;
+- `utils.js` : le temps de jeu, les tirages aléatoires, la géométrie.
+
+**Conventions** :
+
+- la tortue reste au centre, le monde bouge (`world.x`, `world.y`) ; deux
+  repères : une entité est à l'écran en `x - world.x`, un projecteur en
+  `x + world.x` ;
+- `now()` donne le temps de jeu, gelé pendant la pause : les durées s'y mesurent ;
+- les modules s'importent en boucle et agissent dès leur chargement : hors
+  `settings.js`, seul `game.js` se charge en premier ;
+- les commentaires du code sont en français.
 
 <!-- socle:debut — section posée par l'installeur, régénérée à chaque mise à jour -->
 

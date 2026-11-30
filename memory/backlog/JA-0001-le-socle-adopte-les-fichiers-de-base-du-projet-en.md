@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # JA-0001 — Le socle adopté : les fichiers de base du projet en place
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · après : D-0001, B-0013, B-0014
+> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · après : D-0001, B-0013, B-0014, B-0016, B-0017, B-0018
 
 Le premier des quatre jalons que l'humain a demandés (J-2026-11-30-B) :
 adopter le socle, et poser les fichiers de base qui manquent au projet et
@@ -15,13 +15,14 @@ le DOM dès leur chargement.
 
 Son contenu, précisé par l'humain (J-2026-11-30-C) :
 
-- les tests, sous vitest et jsdom (décision D-0004@46a000f1), puis
-  l'adaptateur aligné sur eux : leurs besoins attendent la réponse de
-  l'humain à ce qu'une sonde a montré, le code contredisant la décision sur
-  deux points (le journal, J-2026-11-30-C) ;
+- les tests, sous vitest et jsdom (décision D-0004@46a000f1), le jeu
+  chargé par deux bouchons et par `game.js` (D-0005@54791534) : B-0016,
+  puis la logique de jeu testée, B-0017 ;
 - la section propre au projet d'`AGENTS.md` : B-0013 ;
-- le test de fumée dans un navigateur sans écran : B-0014, dont la
-  conception attend sa question d'intention ;
+- le test de fumée dans un navigateur sans écran, en CI et en étape
+  lente (D-0006@2d6a7231) : B-0014 ;
+- l'adaptateur aligné sur les tests et le test de fumée, en un seul
+  changement : B-0018 ;
 - les skills : aucun d'avance, une procédure devenant un skill la deuxième
   fois qu'elle se refait ;
 - hors du jalon, en réserve : la mutation par Stryker, B-0015.

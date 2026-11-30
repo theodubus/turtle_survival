@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0013 — La section propre au projet d'AGENTS.md dit ce qu'est le jeu, comment le lancer, sa structure et ses conventions
 
-> statut : ouvert · origine : J-2026-11-30-C · lu : backlog@09598492
+> statut : fait · origine : J-2026-11-30-C · lu : backlog@09598492 · ref : ce commit
 
 `AGENTS.md` commence par « À compléter : ce que fait le projet, sa
 structure, ses commandes. », au-dessus de la section du socle. Une session
@@ -21,4 +21,4 @@ section doit dire, en peu de lignes (le budget d'`AGENTS.md` compte) :
 
 ## Satisfait quand
 
-- [ ] une session neuve sait, en lisant `AGENTS.md`, ce qu'est le jeu, comment le lancer, quel module fait quoi et quelles conventions tenir, sans lire le code
+- [x] une session neuve sait, en lisant `AGENTS.md`, ce qu'est le jeu, comment le lancer, quel module fait quoi et quelles conventions tenir, sans lire le code
