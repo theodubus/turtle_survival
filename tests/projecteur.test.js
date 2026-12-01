@@ -157,10 +157,12 @@ describe('projectorDamage', () => {
         projecteur.projectorDamage();
         expect(player.ghostHp).toBe(depart - 1);
         projecteur.projectorDamage();
-        avancer(100);
+        // Les images sont de 16 ms : le point suivant tombe à 250 ms, à une
+        // image près.
+        avancer(220);
         projecteur.projectorDamage();
         expect(player.ghostHp).toBe(depart - 1);
-        avancer(200);
+        avancer(60);
         projecteur.projectorDamage();
         expect(player.ghostHp).toBe(depart - 2);
     });
@@ -180,6 +182,27 @@ describe('projectorDamage', () => {
         placer(p, [0, 3 * p.r_x]);
         projecteur.projectorDamage();
         expect(player.ghostHp).toBe(depart);
+    });
+
+    // Le bord s'éprouve en des points du même côté de l'ellipse dessinée et de
+    // celle des dégâts, centrée un demi petit axe plus haut (J-2026-12-01-E) :
+    // cet écart ne s'affirme pas.
+    test("la tortue perd un point juste en deçà du bord de l'ellipse, et rien juste au-delà", () => {
+        const p = ajouter();
+        const { r_x: a, r_y: b } = p;
+        function perte(decalage) {
+            placer(p, decalage);
+            p.pauseUntil = 0;
+            const depart = player.ghostHp;
+            projecteur.projectorDamage();
+            return depart - player.ghostHp;
+        }
+        for (const dedans of [[0.9 * a, b / 4], [-0.9 * a, b / 4], [0, 0.9 * b], [0, -0.45 * b]]) {
+            expect(perte(dedans)).toBe(1);
+        }
+        for (const dehors of [[1.05 * a, b / 4], [-1.05 * a, b / 4], [0, 1.6 * b], [0, -1.1 * b]]) {
+            expect(perte(dehors)).toBe(0);
+        }
     });
 
     test('à zéro point de fantôme, la tortue sort du mode fantôme', () => {

@@ -15,3 +15,9 @@ plupart des bugs connus de JA-0002, sautés et nommés (ADR-0001).
 ### Passe 1 — 2026-12-01
 
 Commits : 860979f..ffb5ef1
+
+- Bloquant : « une fois par seconde » non cerné (un délai de 600 ms passait)
+- Bloquant : « au plus tous les 250 ms » non cerné (120 à 300 ms passaient)
+- Bloquant : le bord de l'ellipse des dégâts jamais éprouvé (une ellipse double passait)
+- Bloquant : la place qu'un contact libère jamais vue (sans la baisse du compteur, tout passait)
+- Ouvre : rien

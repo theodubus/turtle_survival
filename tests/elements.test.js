@@ -70,7 +70,9 @@ function tournerJusqua(condition, limite) {
     for (let temps = 0; temps < limite && !condition(); temps += 1000) avancer(1000);
 }
 
-const filtrer = (type) => elements.getEntities().filter((entite) => entite.type === type);
+// Une entité arrêtée (`stop`) disparaît à la mise à jour suivante : elle ne
+// compte plus.
+const filtrer = (type) => elements.getEntities().filter((entite) => entite.type === type && !entite.stop);
 const compter = (type) => filtrer(type).length;
 const presente = (entite) => elements.getEntities().includes(entite);
 const maintenant = () => utils.now();
@@ -136,6 +138,22 @@ describe("à l'ouverture, en mode fantôme", () => {
 
 describe('le fantôme', () => {
     const limite = attente(ghost.meanSpawnRate + ghost.firstSpawnAddition, ghost.stdSpawnRate);
+
+    // Le test précédent est sorti du mode fantôme, ce qui appelle resetGhost
+    // pour la première fois : le délai du premier fantôme ne compte plus.
+    test("resetGhost oublie l'heure du prochain fantôme et le délai du premier : le suivant vient à la moyenne des réglages", () => {
+        expect(compter('ghost')).toBe(0);
+        elements.resetGhost();
+        // Un tirage normal centré (u1 = 1) : l'attente vaut sa moyenne.
+        tirages(1, 0);
+        elements.spawnGhost();
+        Math.random.mockRestore();
+        const moyenne = (ghost.meanSpawnRate - ghost.meanSpawnRateReduction * jeu.gameDifficulty()) * 1000;
+        avancer(moyenne - 100);
+        expect(compter('ghost')).toBe(0);
+        avancer(200);
+        expect(compter('ghost')).toBe(1);
+    });
 
     test("hors du mode fantôme, apparaît à son heure, dans son anneau, jusqu'au plafond des réglages", () => {
         tournerJusqua(() => compter('ghost') === ghost.max, (ghost.max + 1) * limite);
@@ -214,6 +232,62 @@ describe('les étoiles', () => {
         }
         tournerJusqua(() => compter('star') === star.max, limite);
         expect(compter('star')).toBe(star.max);
+    });
+});
+
+describe('au contact, une entité née à son heure libère sa place', () => {
+    const limites = {
+        food: attente(food.meanSpawnRate, food.stdSpawnRate),
+        star: attente(Math.max(star.meanSpawnRate, star.meanGhostSpawnRate) + star.minimumWaitTime / 1000, star.stdSpawnRate),
+        ghost: attente(ghost.meanSpawnRate + ghost.firstSpawnAddition, ghost.stdSpawnRate),
+    };
+    const plafonds = { food: food.max, star: star.max, ghost: ghost.max };
+    const modes = {
+        normal: () => {},
+        invincible: () => {
+            player.InvincibleUntil = maintenant() + 1;
+        },
+        fantome: () => {
+            joueur.activateGhost();
+            // Les projecteurs ne doivent pas faire sortir la tortue du mode.
+            player.ghostHp = Infinity;
+        },
+    };
+
+    afterEach(() => {
+        if (joueur.getGhostStatus()) joueur.deactivateGhost();
+        Object.assign(player, { InvincibleUntil: 0, speedUntil: 0 });
+    });
+
+    test.each([
+        ['food', 'normal'],
+        ['food', 'invincible'],
+        ['food', 'fantome'],
+        ['star', 'normal'],
+        ['star', 'invincible'],
+        ['star', 'fantome'],
+        ['ghost', 'normal'],
+        ['ghost', 'invincible'],
+        ['ghost', 'fantome'],
+    ])('%s, en mode %s', (type, mode) => {
+        const [plafond, limite] = [plafonds[type], limites[type]];
+        tournerJusqua(() => compter(type) === plafond, (plafond + 1) * limite);
+        modes[mode]();
+        // L'entrée en mode fantôme retire les étoiles : la boucle en repose.
+        tournerJusqua(() => compter(type) === plafond, (plafond + 1) * limite);
+        expect(compter(type)).toBe(plafond);
+
+        const entite = filtrer(type)[0];
+        [entite.x, entite.y] = tortue();
+        elements.updateEnemies();
+        expect(presente(entite)).toBe(false);
+        expect(compter(type)).toBe(plafond - 1);
+
+        // Le contact a pu changer de mode : la place se mesure hors des modes.
+        if (joueur.getGhostStatus()) joueur.deactivateGhost();
+        player.InvincibleUntil = 0;
+        tournerJusqua(() => compter(type) === plafond, limite);
+        expect(compter(type)).toBe(plafond);
     });
 });
 
@@ -330,10 +404,11 @@ describe('updateEnemies : les collisions', () => {
                 elements.updateEnemies();
                 expect(player.hp).toBe(depart - enemy.damage);
                 elements.updateEnemies();
-                // La boucle de partie le met à jour à chaque image.
-                avancer(500);
+                // La boucle de partie le met à jour à chaque image, de 16 ms :
+                // le second coup vient à la seconde, à une image près.
+                avancer(950);
                 expect(player.hp).toBe(depart - enemy.damage);
-                avancer(600);
+                avancer(100);
                 expect(player.hp).toBe(depart - 2 * enemy.damage);
                 expect(presente(ennemi)).toBe(true);
             } finally {
