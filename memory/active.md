@@ -9,8 +9,8 @@ L-0003 (J-2026-12-01-B) attend D-0016 : l'humain valide les valeurs
 attendues de cinq tests de `tests/player.test.js`, changées par la revue.
 Leur correction reste dans l'arbre, non commitée, jusqu'à la réponse
 (skill `socle-request`) ; une copie est sur la branche locale
-`sauvegarde-L-0003` (commit:3fd60fd, non poussé), au cas où le conteneur
-serait remplacé, elle se perdrait avec lui.
+`sauvegarde-L-0003`, non poussée ; si le conteneur
+était remplacé, elle se perdrait avec lui.
 
 ## Prochaines étapes
 
