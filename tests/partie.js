@@ -4,12 +4,11 @@
 import { vi } from 'vitest';
 import { getSettings } from '../settings.js';
 
-// Charge le jeu par `game.js` (D-0005), sous faux minuteurs, sans apparition :
-// ni vague d'ennemis, ni nourriture, ni étoile, ni fantôme. Seule exception,
-// l'étoile que l'entrée en mode fantôme pose près de la tortue, sans plafond.
-// Ces plafonds sont lus au chargement des modules : ils se changent dans
-// `settings.js` avant l'import de `game.js`, seul module chargé avant lui.
-export async function chargerPartieVide() {
+// Charge le jeu par `game.js` (D-0005), sous faux minuteurs. `regler` reçoit
+// les réglages avant l'import : un réglage lu au chargement d'un module (les
+// plafonds d'entités, par exemple) se change là, dans `settings.js`, seul
+// module chargé avant `game.js`.
+export async function chargerPartie(regler = () => {}) {
     vi.useFakeTimers({
         toFake: [
             'Date',
@@ -21,14 +20,22 @@ export async function chargerPartieVide() {
             'cancelAnimationFrame',
         ],
     });
-    const { entities } = getSettings();
-    entities.maxEnemiesPerWave = 0;
-    entities.food.max = 0;
-    entities.star.max = 0;
-    entities.ghost.max = 0;
+    regler(getSettings());
     // La transition écrit chaque image en console : le test la fait taire.
     vi.spyOn(console, 'log').mockImplementation(() => {});
     return import('../game.js');
+}
+
+// Charge le jeu sans apparition : ni vague d'ennemis, ni nourriture, ni
+// étoile, ni fantôme. Seule exception, l'étoile que l'entrée en mode fantôme
+// pose près de la tortue, sans plafond.
+export function chargerPartieVide() {
+    return chargerPartie(({ entities }) => {
+        entities.maxEnemiesPerWave = 0;
+        entities.food.max = 0;
+        entities.star.max = 0;
+        entities.ghost.max = 0;
+    });
 }
 
 // Passe du menu à la partie, comme le bouton du menu : la transition, puis
