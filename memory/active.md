@@ -5,13 +5,14 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-L-0003 livré (J-2026-12-01-C), D-0016 validée : la pull request #10, sa CI,
-puis la fusion par l'agent (C-0009@7c7ee770). La conversation de la session
-dépasse le seuil de contexte des lots : après la fusion, elle passe la main.
+L-0003 livré (J-2026-12-01-C), D-0016 validée. La session passe la main
+(J-2026-12-01-D) : la passation est le dernier commit de la pull request
+#10, que l'agent fusionne, sa CI verte (C-0009@7c7ee770) ; la session
+suivante, programmée, mène L-0004.
 
 ## Prochaines étapes
 
-1. La fusion de la pull request #10, puis la passation.
+1. La session suivante : retirer la passation, puis annoncer et mener L-0004.
 2. L-0004, le second lot de B-0017 (T-0008 `elements.js`, T-0009
    `projecteur.js`, T-0010 `input.js`, `joystick.js`, `world.js`), sur les
    façons de faire d'ADR-0001 et l'aide `tests/partie.js` (son étoile du
