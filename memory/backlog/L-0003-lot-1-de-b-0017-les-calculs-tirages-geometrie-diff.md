@@ -9,3 +9,9 @@ le temps de jeu et la pause (`game.js`, `pause.js`), le joueur et son score
 (`player.js`). Trois fichiers de test neufs sous `tests/`, aucun code du jeu
 changé ; ils posent ensemble les façons de faire d'ADR-0001 (réglages,
 hasard, faux minuteurs), que le lot 2 reprend.
+
+## Revues
+
+### Passe 1 — 2026-12-01
+
+Commits : d7e1c8a..b75207f
