@@ -29,6 +29,19 @@ afterAll(() => {
     vi.restoreAllMocks();
 });
 
+// Le repas avance d'une image à chaque `animationSpeed` (un réglage) : le test
+// fait tourner la partie jusqu'à sa fin, plutôt que d'en supposer la durée.
+function finirRepas() {
+    for (let i = 0; i < 1000 && player.eating; i++) avancer(50);
+    expect(player.eating).toBe(false);
+}
+
+// Le score attendu, par la formule entière et les facteurs des réglages.
+function scoreAttendu(secondes, tues) {
+    const { timeFactor, killCountFactor } = reglages.score;
+    return Math.round(Math.floor(secondes) * timeFactor + tues * killCountFactor);
+}
+
 beforeEach(() => {
     if (joueur.getGhostStatus()) joueur.deactivateGhost();
     Object.assign(player, {
@@ -61,16 +74,14 @@ describe('eat', () => {
         expect(player.currentImage).toBe(1);
         expect(player.hp).toBe(player.maxHp - 5);
 
-        avancer(3000);
-        expect(player.eating).toBe(false);
+        finirRepas();
         expect(player.hp).toBe(player.maxHp - 2);
     });
 
     test('à la fin du repas, les points rendus ne dépassent pas le maximum', () => {
         player.hp = player.maxHp - 1;
         joueur.eat(4);
-        avancer(3000);
-        expect(player.eating).toBe(false);
+        finirRepas();
         expect(player.hp).toBe(player.maxHp);
     });
 
@@ -81,7 +92,7 @@ describe('eat', () => {
         expect(player.hp).toBe(player.maxHp - 7);
         expect(player.pendingHp).toBe(4);
         expect(player.eating).toBe(true);
-        avancer(3000);
+        finirRepas();
         expect(player.hp).toBe(player.maxHp - 3);
     });
 
@@ -128,26 +139,26 @@ describe('invinciblePlayer et updatePlayer', () => {
 });
 
 describe('getScore', () => {
-    const { timeFactor, killCountFactor } = reglages.score;
-
     test('compte les secondes entières de jeu et les ennemis tués, par les facteurs des réglages', () => {
         avancer(2300);
         player.enemyKillCount = 7;
-        const attendu = Math.round(Math.floor(jeu.timerTime) * timeFactor + 7 * killCountFactor);
-        expect(joueur.getScore()).toBe(attendu);
+        expect(joueur.getScore()).toBe(scoreAttendu(jeu.timerTime, 7));
     });
 
     test("chaque ennemi tué ajoute son facteur, et le score ne bouge pas dans la seconde", () => {
         // Se placer au début d'une seconde de jeu.
         avancer((Math.ceil(jeu.timerTime) - jeu.timerTime) * 1000 + 50);
-        const base = joueur.getScore();
+        const seconde = Math.floor(jeu.timerTime);
+        expect(joueur.getScore()).toBe(scoreAttendu(seconde, 0));
         player.enemyKillCount = 1;
-        expect(joueur.getScore()).toBe(Math.round(base + killCountFactor));
+        expect(joueur.getScore()).toBe(scoreAttendu(seconde, 1));
         player.enemyKillCount = 0;
         avancer(500);
-        expect(joueur.getScore()).toBe(base);
+        expect(Math.floor(jeu.timerTime)).toBe(seconde);
+        expect(joueur.getScore()).toBe(scoreAttendu(seconde, 0));
         avancer(600);
-        expect(joueur.getScore()).toBe(Math.round(base + timeFactor));
+        expect(Math.floor(jeu.timerTime)).toBe(seconde + 1);
+        expect(joueur.getScore()).toBe(scoreAttendu(seconde + 1, 0));
     });
 });
 
@@ -172,6 +183,8 @@ describe('activateGhost et deactivateGhost', () => {
         joueur.deactivateGhost();
     });
 
+    // Le bonus de vitesse (`speedUntil`) qui survit à la sortie du mode
+    // fantôme est un défaut connu (B-0011) : il ne s'affirme dans aucun sens.
     test('en sortir vide les projecteurs, écarte les ennemis hors de l\'écran et retire du chrono le temps passé', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0.5);
         try {

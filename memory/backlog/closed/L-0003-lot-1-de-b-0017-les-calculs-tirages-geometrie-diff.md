@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0003 — Lot 1 de B-0017 : les calculs — tirages, géométrie, difficulté, temps, score
 
-> statut : en cours · origine : J-2026-12-01-A · lu : backlog@60bba0cc · après : L-0002, T-0005, T-0006, T-0007 · utilisation-début : 5 %, 32 %
+> statut : fait · origine : J-2026-12-01-A · lu : backlog@60bba0cc · après : L-0002, T-0005, T-0006, T-0007 · utilisation-début : 5 %, 32 % · ref : ce commit · utilisation-fin : 11 %, 37 %
 
 Le premier lot de B-0017 : les fonctions qui calculent sans toucher aux
 entités — les tirages aléatoires et la géométrie (`utils.js`), la difficulté,
