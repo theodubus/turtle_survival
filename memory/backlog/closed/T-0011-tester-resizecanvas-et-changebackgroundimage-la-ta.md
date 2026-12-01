@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0011 — Tester resizeCanvas et changeBackgroundImage : la taille du canvas, la tortue recentrée, le décor
 
-> statut : ouvert · origine : J-2026-12-01-E · besoin : B-0017 · lu : backlog@1782b752
+> statut : fait · origine : J-2026-12-01-E · besoin : B-0017 · lu : backlog@1782b752 · ref : J-2026-12-01-I
 
 Des tests, en un commit, selon ADR-0001, dans un fichier neuf sous `tests/`
 ou dans `tests/deplacements.test.js` : les deux fonctions exportées qui
@@ -14,6 +14,6 @@ bug connu (B-0005) : ils ne s'affirment pas.
 
 ## Fait quand
 
-- [ ] `resizeCanvas` donne au canvas la taille que la page lui donne au chargement, pour plusieurs tailles de fenêtre, et place la tortue en son centre
-- [ ] `changeBackgroundImage` change l'image du décor
-- [ ] `npm test` passe
+- [x] `resizeCanvas` donne au canvas la taille que la page lui donne au chargement, pour plusieurs tailles de fenêtre, et place la tortue en son centre
+- [x] `changeBackgroundImage` change l'image du décor
+- [x] `npm test` passe
