@@ -4,8 +4,9 @@
 import { vi } from 'vitest';
 import { getSettings } from '../settings.js';
 
-// Charge le jeu par `game.js` (D-0005), sous faux minuteurs, sans aucune
-// apparition : ni vague d'ennemis, ni nourriture, ni étoile, ni fantôme.
+// Charge le jeu par `game.js` (D-0005), sous faux minuteurs, sans apparition :
+// ni vague d'ennemis, ni nourriture, ni étoile, ni fantôme. Seule exception,
+// l'étoile que l'entrée en mode fantôme pose près de la tortue, sans plafond.
 // Ces plafonds sont lus au chargement des modules : ils se changent dans
 // `settings.js` avant l'import de `game.js`, seul module chargé avant lui.
 export async function chargerPartieVide() {

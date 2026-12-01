@@ -118,22 +118,36 @@ describe('la difficulté', () => {
     });
 
     test.runIf(initialDifficulty < 0.5)('croît, passe 0,5 au milieu de la logistique et reste sous 1', () => {
+        // Le temps déjà passé dépend des tests d'avant : le ramener au quart
+        // du milieu, en reculant le départ, quels que soient les réglages.
+        const recul = jeu.timerTime - MILIEU / 4;
+        if (recul > 0) jeu.addDeltaTimeDifficulty(recul * 1000);
+        else avancer(-recul * 1000);
+        avancer(20);
+        expect(jeu.timerTime).toBeLessThan(MILIEU / 2);
+
+        // Par huitièmes du milieu, jusqu'aux sept huitièmes : sous 0,5, et croissante.
+        const pas = Math.max(50, (MILIEU * 1000) / 8);
         let precedente = jeu.gameDifficulty();
-        // Jusqu'à une demi-seconde avant le milieu : sous 0,5, et croissante.
-        while (jeu.timerTime < MILIEU - 0.5) {
-            avancer(Math.min(5000, (MILIEU - 0.5 - jeu.timerTime) * 1000 + 20));
+        while (jeu.timerTime + pas / 1000 < (MILIEU * 7) / 8) {
+            avancer(pas);
             const d = jeu.gameDifficulty();
             expect(d).toBeGreaterThan(precedente);
             precedente = d;
         }
+        expect(jeu.timerTime).toBeLessThan(MILIEU);
         expect(jeu.gameDifficulty()).toBeLessThan(0.5);
-        avancer(1000);
+
+        avancer((MILIEU - jeu.timerTime) * 1000 + pas);
         expect(jeu.timerTime).toBeGreaterThan(MILIEU);
         expect(jeu.gameDifficulty()).toBeGreaterThan(0.5);
         expect(jeu.gameDifficulty()).toBeLessThan(1);
     });
 });
 
+// Les ennemis d'une vague qui apparaissent pendant la pause sont un défaut
+// connu (B-0010) : la partie de ces tests n'a pas de vague, et ce cas ne
+// s'affirme dans aucun sens.
 describe('la pause', () => {
     test('pauseGame arrête le temps de jeu ; unpauseGame le reprend sans compter la pause', () => {
         const debut = jeu.timerTime;
