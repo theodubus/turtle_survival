@@ -9,3 +9,9 @@ fantôme (`projecteur.js`), les commandes et le monde qui défile (`input.js`,
 `joystick.js`, `world.js`). Trois fichiers de test neufs sous `tests/`, qui
 reprennent les façons de faire du lot 1 ; c'est là que se rencontrent la
 plupart des bugs connus de JA-0002, sautés et nommés (ADR-0001).
+
+## Revues
+
+### Passe 1 — 2026-12-01
+
+Commits : 860979f..ffb5ef1
