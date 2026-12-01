@@ -1,0 +1,11 @@
+<!-- socle: couche=backlog zone=publique -->
+# L-0003 — Lot 1 de B-0017 : les calculs — tirages, géométrie, difficulté, temps, score
+
+> statut : en cours · origine : J-2026-12-01-A · lu : backlog@60bba0cc · après : L-0002, T-0005, T-0006, T-0007 · utilisation-début : 5 %, 32 %
+
+Le premier lot de B-0017 : les fonctions qui calculent sans toucher aux
+entités — les tirages aléatoires et la géométrie (`utils.js`), la difficulté,
+le temps de jeu et la pause (`game.js`, `pause.js`), le joueur et son score
+(`player.js`). Trois fichiers de test neufs sous `tests/`, aucun code du jeu
+changé ; ils posent ensemble les façons de faire d'ADR-0001 (réglages,
+hasard, faux minuteurs), que le lot 2 reprend.
