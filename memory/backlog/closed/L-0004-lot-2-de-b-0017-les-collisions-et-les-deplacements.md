@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0004 — Lot 2 de B-0017 : les collisions et les déplacements — entités, projecteurs, commandes
 
-> statut : en cours · origine : J-2026-12-01-A · lu : backlog@60bba0cc · après : L-0003, T-0008, T-0009, T-0010 · utilisation-début : 18 %, 38 %
+> statut : fait · origine : J-2026-12-01-A · lu : backlog@60bba0cc · après : L-0003, T-0008, T-0009, T-0010 · utilisation-début : 18 %, 38 % · ref : ce commit · utilisation-fin : 53 %, 43 %
 
 Le second lot de B-0017 : les collisions et les déplacements — les entités,
 leurs apparitions et leurs contacts (`elements.js`), les projecteurs du mode
