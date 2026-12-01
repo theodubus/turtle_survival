@@ -1,0 +1,349 @@
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+// `settings.js` est le seul module qui se charge avant `game.js` (ADR-0001).
+import { getSettings } from '../settings.js';
+import { chargerPartieVide, lancerPartie } from './partie.js';
+
+// Une même partie, sans apparition, sert à tous les tests. Les touches
+// passent par les écouteurs que la partie pose sur la fenêtre, le joystick
+// par les évènements de la souris sur le canvas ; chaque test appelle
+// lui-même les fonctions qu'il observe, entre deux images.
+//
+// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) : le
+// joystick pointé pile à droite (B-0001), d'angle nul, dont aucun test ne
+// mesure le déplacement ; les touches qui restent enfoncées avec Shift,
+// Verr. Maj ou hors de la fenêtre (B-0002), chaque touche étant relâchée
+// telle qu'enfoncée ; le clic relâché hors du canvas (B-0003) ; le toucher
+// au coin (0, 0) du canvas (B-0011), le joystick étant posé ailleurs.
+
+const { entities } = getSettings();
+
+let jeu;
+let joueur;
+let player;
+let input;
+let joystick;
+let monde;
+let elements;
+let projecteur;
+let canvas;
+
+beforeAll(async () => {
+    jeu = await chargerPartieVide();
+    joueur = await import('../player.js');
+    input = await import('../input.js');
+    joystick = await import('../joystick.js');
+    monde = await import('../world.js');
+    elements = await import('../elements.js');
+    projecteur = await import('../projecteur.js');
+    canvas = await import('../canvas.js');
+    player = joueur.player;
+    lancerPartie(jeu);
+});
+
+afterAll(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+});
+
+const TOUCHES = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'd', 'q', 'z', 's'];
+
+const appuyer = (...touches) => {
+    for (const key of touches) window.dispatchEvent(new KeyboardEvent('keydown', { key }));
+};
+const relacher = (...touches) => {
+    for (const key of touches) window.dispatchEvent(new KeyboardEvent('keyup', { key }));
+};
+
+// Le joystick se pose où la souris s'enfonce, et pointe où elle va.
+const souris = (type, x, y) => canvas.canvas.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y }));
+const CENTRE = [200, 200];
+function pousserJoystick([dx, dy]) {
+    souris('mousedown', ...CENTRE);
+    souris('mousemove', CENTRE[0] + dx, CENTRE[1] + dy);
+}
+const leverJoystick = () => souris('mouseup', ...CENTRE);
+
+beforeEach(() => {
+    if (joueur.getGhostStatus()) joueur.deactivateGhost();
+    Object.assign(player, { InvincibleUntil: 0, speedUntil: 0, eating: false });
+});
+
+afterEach(() => {
+    relacher(...TOUCHES);
+    leverJoystick();
+});
+
+const maintenant = () => jeu.elapsedTime * 1000;
+
+// Le déplacement du monde par un appel à `updateMovement`.
+function deplacement() {
+    const [x, y] = [monde.world.x, monde.world.y];
+    input.updateMovement();
+    return [monde.world.x - x, monde.world.y - y];
+}
+
+// La distance que parcourt la tortue en une image, multipliée par `facteur`.
+function pas(facteur = 1) {
+    const pasDeTemps = jeu.getDeltaTime();
+    expect(pasDeTemps).toBeGreaterThan(0);
+    return player.speed * facteur * pasDeTemps;
+}
+
+function verifierDeplacement([dx, dy], [ex, ey]) {
+    expect(dx).toBeCloseTo(ex, 9);
+    expect(dy).toBeCloseTo(ey, 9);
+}
+
+describe('le clavier : updateMovement, keyDownHandler et keyUpHandler', () => {
+    // Le monde glisse à l'opposé de la tortue, qui reste au centre.
+    test.each([
+        ['ArrowRight', 'la droite', [-1, 0]],
+        ['d', 'la droite', [-1, 0]],
+        ['ArrowLeft', 'la gauche', [1, 0]],
+        ['q', 'la gauche', [1, 0]],
+        ['ArrowUp', 'le haut', [0, 1]],
+        ['z', 'le haut', [0, 1]],
+        ['ArrowDown', 'le bas', [0, -1]],
+        ['s', 'le bas', [0, -1]],
+    ])('« %s » fait aller la tortue vers %s, à sa vitesse', (touche, _sens, [ux, uy]) => {
+        appuyer(touche);
+        const v = pas();
+        verifierDeplacement(deplacement(), [ux * v, uy * v]);
+    });
+
+    test.each([
+        [['ArrowUp', 'ArrowRight'], [-1, 1]],
+        [['ArrowUp', 'ArrowLeft'], [1, 1]],
+        [['ArrowDown', 'ArrowRight'], [-1, -1]],
+        [['ArrowDown', 'ArrowLeft'], [1, -1]],
+        [['z', 'd'], [-1, 1]],
+        [['z', 'q'], [1, 1]],
+        [['s', 'd'], [-1, -1]],
+        [['s', 'q'], [1, -1]],
+    ])('%j : la diagonale va à la même vitesse', (touches, [ux, uy]) => {
+        appuyer(...touches);
+        const v = pas() / Math.SQRT2;
+        verifierDeplacement(deplacement(), [ux * v, uy * v]);
+    });
+
+    test('deux touches opposées se compensent ; une touche relâchée ne déplace plus', () => {
+        appuyer('ArrowRight', 'ArrowLeft');
+        verifierDeplacement(deplacement(), [0, 0]);
+        relacher('ArrowLeft');
+        verifierDeplacement(deplacement(), [-pas(), 0]);
+        relacher('ArrowRight');
+        verifierDeplacement(deplacement(), [0, 0]);
+    });
+
+    test("pendant l'invincibilité, la vitesse est multipliée par celle de l'étoile", () => {
+        player.InvincibleUntil = maintenant() + 10000;
+        appuyer('ArrowLeft');
+        verifierDeplacement(deplacement(), [pas(entities.star.speedMultiplier), 0]);
+    });
+
+    test("en mode fantôme, par celle du fantôme ; accélérée par une étoile, par celle de l'étoile en mode fantôme", () => {
+        joueur.activateGhost();
+        try {
+            appuyer('ArrowUp');
+            verifierDeplacement(deplacement(), [0, pas(entities.ghost.speedMultiplier)]);
+            player.speedUntil = maintenant() + 10000;
+            verifierDeplacement(deplacement(), [0, pas(entities.star.speedMultiplierGhost)]);
+        } finally {
+            joueur.deactivateGhost();
+        }
+    });
+});
+
+describe('le clavier : updateDirection', () => {
+    test.each([
+        [['ArrowRight'], 'd'],
+        [['ArrowLeft'], 'g'],
+        [['ArrowUp'], 'h'],
+        [['ArrowDown'], 'b'],
+        [['ArrowUp', 'ArrowRight'], 'hd'],
+        [['ArrowUp', 'ArrowLeft'], 'hg'],
+        [['ArrowDown', 'ArrowRight'], 'bd'],
+        [['ArrowDown', 'ArrowLeft'], 'bg'],
+        [['z', 'd'], 'hd'],
+        [['s', 'q'], 'bg'],
+    ])('%j tourne la tortue vers « %s »', (touches, direction) => {
+        player.direction = 'x';
+        appuyer(...touches);
+        input.updateDirection();
+        expect(player.direction).toBe(direction);
+    });
+
+    test('sans touche, la tortue garde sa direction', () => {
+        player.direction = 'hg';
+        input.updateDirection();
+        expect(player.direction).toBe('hg');
+    });
+});
+
+describe('updateStatic', () => {
+    test("à l'arrêt, la tortue prend son image immobile ; en marche, elle repart de la première", () => {
+        player.currentImage = 3;
+        input.updateStatic();
+        expect(player.currentImage).toBe(0);
+        appuyer('q');
+        input.updateStatic();
+        expect(player.currentImage).toBe(1);
+        relacher('q');
+        pousserJoystick([0, -40]);
+        player.currentImage = 0;
+        input.updateStatic();
+        expect(player.currentImage).toBe(1);
+    });
+
+    test("pendant un repas ou en mode fantôme, l'image ne change pas", () => {
+        player.eating = true;
+        player.currentImage = 3;
+        input.updateStatic();
+        expect(player.currentImage).toBe(3);
+        player.eating = false;
+
+        joueur.activateGhost();
+        try {
+            player.currentImage = 2;
+            input.updateStatic();
+            expect(player.currentImage).toBe(2);
+        } finally {
+            joueur.deactivateGhost();
+        }
+    });
+});
+
+describe('le joystick : getAngle et getDirection', () => {
+    test('sans clic, le joystick ne donne ni angle ni direction', () => {
+        expect(joystick.getAngle()).toBeUndefined();
+        expect(joystick.getDirection()).toBeUndefined();
+    });
+
+    // L'axe vertical de l'écran descend : l'angle du joystick monte.
+    test.each([
+        [[100, 0], 'd'],
+        [[-100, 0], 'g'],
+        [[0, -100], 'h'],
+        [[0, 100], 'b'],
+        [[100, -100], 'hd'],
+        [[-100, -100], 'hg'],
+        [[100, 100], 'bd'],
+        [[-100, 100], 'bg'],
+    ])('poussé de %j, il pointe vers « %s », et la tortue s\'y tourne', (decalage, direction) => {
+        pousserJoystick(decalage);
+        expect(joystick.getAngle()).toBeCloseTo(-Math.atan2(decalage[1], decalage[0]), 12);
+        expect(joystick.getDirection()).toBe(direction);
+        appuyer('ArrowDown');
+        input.updateDirection();
+        expect(player.direction).toBe(direction);
+    });
+
+    test('relâché, il ne donne plus ni angle ni direction', () => {
+        pousserJoystick([30, -60]);
+        expect(joystick.getAngle()).toBeTypeOf('number');
+        leverJoystick();
+        expect(joystick.getAngle()).toBeUndefined();
+        expect(joystick.getDirection()).toBeUndefined();
+    });
+});
+
+describe('le joystick : updateMovement', () => {
+    // Le joystick pointé pile à droite, d'angle nul, est un défaut connu
+    // (B-0001) : les sept autres directions valent leurs touches.
+    test.each([
+        [[-100, 0], ['ArrowLeft']],
+        [[0, -100], ['ArrowUp']],
+        [[0, 100], ['ArrowDown']],
+        [[100, -100], ['ArrowUp', 'ArrowRight']],
+        [[-100, -100], ['ArrowUp', 'ArrowLeft']],
+        [[100, 100], ['ArrowDown', 'ArrowRight']],
+        [[-100, 100], ['ArrowDown', 'ArrowLeft']],
+    ])('poussé de %j, il déplace le monde comme %j', (decalage, touches) => {
+        appuyer(...touches);
+        const parTouches = deplacement();
+        relacher(...touches);
+        pousserJoystick(decalage);
+        verifierDeplacement(deplacement(), parTouches);
+    });
+
+    test('dans toute direction, la tortue va à sa vitesse vers où il pointe, quelles que soient les touches', () => {
+        for (const decalage of [[37, -12], [-5, 80], [64, 64], [-90, -20]]) {
+            pousserJoystick(decalage);
+            appuyer('ArrowRight');
+            const v = pas() / Math.hypot(...decalage);
+            verifierDeplacement(deplacement(), [-decalage[0] * v, -decalage[1] * v]);
+            relacher('ArrowRight');
+            leverJoystick();
+        }
+    });
+});
+
+describe('updateWorldPosition, avec updateEnemiesPosition et updateTargets', () => {
+    // Une entité est à l'écran en `x - world.x`, un projecteur en `x + world.x`.
+    const ecranEntite = (x, y) => [x - monde.world.x, y - monde.world.y];
+    const ecranProjecteur = (x, y) => [x + monde.world.x, y + monde.world.y];
+
+    test("déplace le monde, et à l'écran chaque entité, sa base et sa cible, d'autant", () => {
+        const [x, y] = [player.x + monde.world.x, player.y + monde.world.y];
+        elements.spawnEnemy('food', [x + 120, y - 80]);
+        const nourriture = elements.getEntities().at(-1);
+        elements.spawnEnemy('enemy', [x - 150, y + 60]);
+        const ennemi = elements.getEntities().at(-1);
+        [nourriture.targetX, nourriture.targetY] = [x + 140, y - 70];
+        try {
+            const monde0 = [monde.world.x, monde.world.y];
+            const avant = (e) => [ecranEntite(e.x, e.y), ecranEntite(e.baseX, e.baseY)];
+            const [n0, e0] = [avant(nourriture), avant(ennemi)];
+            const cible0 = ecranEntite(nourriture.targetX, nourriture.targetY);
+
+            monde.updateWorldPosition(7, -3);
+            expect([monde.world.x - monde0[0], monde.world.y - monde0[1]]).toEqual([7, -3]);
+            for (const [entite, [position, base]] of [[nourriture, n0], [ennemi, e0]]) {
+                verifierDeplacement(ecranEntite(entite.x, entite.y), [position[0] + 7, position[1] - 3]);
+                verifierDeplacement(ecranEntite(entite.baseX, entite.baseY), [base[0] + 7, base[1] - 3]);
+            }
+            verifierDeplacement(ecranEntite(nourriture.targetX, nourriture.targetY), [cible0[0] + 7, cible0[1] - 3]);
+            expect(ennemi.targetX).toBeUndefined();
+            expect(ennemi.targetY).toBeUndefined();
+        } finally {
+            nourriture.stop = true;
+            ennemi.stop = true;
+        }
+    });
+
+    test("à l'écran, chaque projecteur glisse avec le monde ; la cible d'un projecteur loin de la tortue reste près d'elle", () => {
+        for (let i = 0; i < 30 && projecteur.getProjecteurs().length < 2; i++) projecteur.addProjecteur();
+        const [loin, pres] = projecteur.getProjecteurs();
+        try {
+            const [x, y] = [player.x - monde.world.x, player.y - monde.world.y];
+            const cote = Math.max(canvas.getWidth(), canvas.getHeight());
+            [loin.x, loin.y] = [x + cote, y];
+            [pres.x, pres.y] = [x + 100, y];
+            [loin.target_X, loin.target_Y] = [x + 30, y];
+            [pres.target_X, pres.target_Y] = [x + 40, y];
+            const avant = [loin, pres].map((p) => [ecranProjecteur(p.x, p.y), ecranProjecteur(p.target_X, p.target_Y)]);
+
+            monde.updateWorldPosition(-5, 9);
+            const apres = [loin, pres].map((p) => [ecranProjecteur(p.x, p.y), ecranProjecteur(p.target_X, p.target_Y)]);
+            for (const i of [0, 1]) verifierDeplacement(apres[i][0], [avant[i][0][0] - 5, avant[i][0][1] + 9]);
+            verifierDeplacement(apres[0][1], avant[0][1]);
+            verifierDeplacement(apres[1][1], [avant[1][1][0] - 5, avant[1][1][1] + 9]);
+        } finally {
+            projecteur.emptyProjecteurs();
+        }
+    });
+
+    test("updateMovement déplace les entités à l'écran à l'opposé de la tortue", () => {
+        const [x, y] = [player.x + monde.world.x, player.y + monde.world.y];
+        elements.spawnEnemy('enemy', [x + 200, y]);
+        const ennemi = elements.getEntities().at(-1);
+        try {
+            const avant = ecranEntite(ennemi.x, ennemi.y);
+            appuyer('ArrowRight');
+            input.updateMovement();
+            verifierDeplacement(ecranEntite(ennemi.x, ennemi.y), [avant[0] - pas(), avant[1]]);
+        } finally {
+            ennemi.stop = true;
+        }
+    });
+});

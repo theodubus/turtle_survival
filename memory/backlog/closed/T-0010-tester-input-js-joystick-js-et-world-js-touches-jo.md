@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0010 — Tester input.js, joystick.js et world.js : touches, joystick, direction, déplacement du monde
 
-> statut : ouvert · origine : J-2026-12-01-A · besoin : B-0017 · lu : backlog@60bba0cc
+> statut : fait · origine : J-2026-12-01-A · besoin : B-0017 · lu : backlog@60bba0cc · ref : ce commit
 
 Un fichier de test neuf sous `tests/`, nommé deplacements.test.js, en un commit, selon ADR-0001 : le jeu chargé par `game.js`, les valeurs attendues tirées de `settings.js`, le hasard et le temps fixés, les bugs connus de JA-0002 sautés et nommés.
 
@@ -16,7 +16,7 @@ joystick pointé pile à droite (B-0001), les touches qui restent enfoncées
 
 ## Fait quand
 
-- [ ] chaque touche et chaque diagonale déplace le monde à la vitesse de la tortue, multipliée en invincibilité et en mode fantôme
-- [ ] la direction de la tortue suit les touches et le joystick, dans les huit secteurs
-- [ ] déplacer le monde déplace les entités et les cibles des projecteurs
-- [ ] `npm test` passe
+- [x] chaque touche et chaque diagonale déplace le monde à la vitesse de la tortue, multipliée en invincibilité et en mode fantôme
+- [x] la direction de la tortue suit les touches et le joystick, dans les huit secteurs
+- [x] déplacer le monde déplace les entités et les cibles des projecteurs
+- [x] `npm test` passe
