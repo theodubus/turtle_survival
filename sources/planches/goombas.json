@@ -8,11 +8,12 @@
         },
         {
             "nom": "goomba_cage",
-            "etats": ["fermee", "tordue", "cassee"],
+            "etats": ["fermee", "tordue", "cassee", "libre"],
             "grilles": [
                 { "x": 5, "y": 266, "largeur": 70, "hauteur": 64, "pasX": 82, "colonnes": 14, "lignes": 1 },
                 { "x": 5, "y": 333, "largeur": 70, "hauteur": 63, "pasX": 82, "colonnes": 14, "lignes": 1 },
-                { "x": 5, "y": 398, "largeur": 70, "hauteur": 59, "pasX": 82, "colonnes": 14, "lignes": 1 }
+                { "x": 5, "y": 398, "largeur": 70, "hauteur": 59, "pasX": 82, "colonnes": 14, "lignes": 1 },
+                { "x": 5, "y": 200, "largeur": 70, "hauteur": 64, "pasX": 82, "colonnes": 14, "lignes": 1 }
             ]
         }
     ]

@@ -186,7 +186,7 @@ describe('les noms et l’extraction', () => {
         expect(marche).toHaveLength(64);
         expect(marche.slice(0, 8).map((f) => f.nom)).toEqual(nomsDesFrames(8, ['h']));
         expect(new Set(marche.map((f) => `${f.image.largeur}×${f.image.hauteur}`))).toEqual(new Set(['22×24']));
-        expect(cage).toHaveLength(42);
+        expect(cage).toHaveLength(56);
         expect([cage[0].nom, cage[13].nom, cage[14].nom, cage[41].nom]).toEqual([
             'fermee_1.png',
             'fermee_14.png',
@@ -194,5 +194,48 @@ describe('les noms et l’extraction', () => {
             'cassee_14.png',
         ]);
         expect(new Set(cage.map((f) => `${f.image.largeur}×${f.image.hauteur}`))).toEqual(new Set(['63×64']));
+    });
+
+    it('les goombas de l’état libre tombent, frame par frame, sur ceux de la cage fermée', () => {
+        const recette = JSON.parse(planche('goombas.json'));
+        const cage = extraireAnimation(lirePng(planche('goombas.png')), recette.animations[1]);
+        const frame = (nom) => cage.find((f) => f.nom === nom).image;
+        expect(cage.slice(42).map((f) => f.nom)).toEqual(nomsDesFrames(14, ['libre']));
+        // Les pixels du groupe libre, décalé de (dx, dy), égaux à ceux de la
+        // cage fermée : sans décalage, il y en a plus que pour tout autre.
+        const egaux = (libre, fermee, dx, dy) => {
+            let n = 0;
+            for (let y = 0; y < libre.hauteur; y++) {
+                for (let x = 0; x < libre.largeur; x++) {
+                    const xx = x + dx;
+                    const yy = y + dy;
+                    if (xx < 0 || yy < 0 || xx >= fermee.largeur || yy >= fermee.hauteur) continue;
+                    const a = pixel(libre, x, y);
+                    if (a[3] !== 0 && a.join() === pixel(fermee, xx, yy).join()) n++;
+                }
+            }
+            return n;
+        };
+        for (let n = 1; n <= 14; n++) {
+            const libre = frame(`libre_${n}.png`);
+            const fermee = frame(`fermee_${n}.png`);
+            const cale = egaux(libre, fermee, 0, 0);
+            for (const [dx, dy] of [[-2, 0], [-1, 0], [1, 0], [2, 0], [0, -2], [0, -1], [0, 1], [0, 2]]) {
+                expect(egaux(libre, fermee, dx, dy), `libre_${n} décalé de (${dx}, ${dy})`).toBeLessThan(cale);
+            }
+        }
+    });
+
+    it('la recette des goombas redonne, à l’octet, les frames versées dans assets', () => {
+        const recette = JSON.parse(planche('goombas.json'));
+        const goombas = lirePng(planche('goombas.png'));
+        const ASSETS = join(PLANCHES, '..', '..', 'assets');
+        for (const animation of recette.animations) {
+            const frames = extraireAnimation(goombas, animation);
+            expect(readdirSync(join(ASSETS, animation.nom)).sort()).toEqual(frames.map((f) => f.nom).sort());
+            for (const { nom, image: im } of frames) {
+                expect(ecrirePng(im).equals(readFileSync(join(ASSETS, animation.nom, nom))), `${animation.nom}/${nom}`).toBe(true);
+            }
+        }
     });
 });
