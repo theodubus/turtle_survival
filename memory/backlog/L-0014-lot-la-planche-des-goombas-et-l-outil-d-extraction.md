@@ -8,3 +8,9 @@ d'extraction (ADR-0002), puis les animations des goombas que l'humain a
 demandées (D-0038@24291305), montrées, validées, versées dans `assets/`.
 Fichiers : `outils/`, `tests/planches.test.js`,
 `sources/planches/goombas.json` et les dossiers goomba et goomba_cage sous `assets/`.
+
+## Revues
+
+### Passe 1 — 2026-12-02
+
+Commits : 4948414..1473e8a
