@@ -10,3 +10,9 @@ composé des quatre premières rangées qui monte, ralentit et retombe
 (T-0033). Fichiers : `sources/planches/goomba-storm.json`,
 `tests/planches.test.js`, les dossiers des nouvelles animations sous
 `assets/`.
+
+## Revues
+
+### Passe 1 — 2026-12-02
+
+Commits : 1a05ffe..2723d7f
