@@ -8,8 +8,9 @@ La pull request #21 est fusionnée, et la branche
 contenue dans la branche de travail `ccr-b526ec47-9ah6cd`.
 `python3 .socle/socle prune-branches` devait la supprimer à la reprise ;
 l'origine l'a refusé à cette session (HTTP 403), comme pour B-0023. Seul
-l'humain peut la supprimer : sur GitHub, dans la liste des branches du
-dépôt, ou dans la pull request #21 (« Delete branch »).
+l'humain peut la supprimer, dans la liste des branches du dépôt :
+https://github.com/theodubus/turtle_survival/branches. La pull request #21
+ne lui en offre pas le bouton (J-2026-12-02-AU).
 
 ## Satisfait quand
 

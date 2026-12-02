@@ -134,6 +134,20 @@ describe('les noms et l’extraction', () => {
         expect(() => nomsDesFrames(5, ['h', 'b'])).toThrow('ne se partagent pas');
     });
 
+    it('extraireAnimation nomme les frames par leurs états comme par des directions, et refuse les deux ensemble', () => {
+        const im = image(5, 1, BLEU, [[1, 0, ROUGE], [2, 0, ROUGE], [3, 0, ROUGE], [4, 0, ROUGE]]);
+        const grilles = [{ x: 1, y: 0, largeur: 1, hauteur: 1, colonnes: 4, lignes: 1 }];
+        expect(extraireAnimation(im, { etats: ['fermee', 'cassee'], grilles }).map((f) => f.nom)).toEqual([
+            'fermee_1.png',
+            'fermee_2.png',
+            'cassee_1.png',
+            'cassee_2.png',
+        ]);
+        expect(() => extraireAnimation(im, { nom: 'x', directions: ['g', 'd'], etats: ['a', 'b'], grilles })).toThrow(
+            'pas les deux',
+        );
+    });
+
     it('extraireAnimation découpe, détoure, cale et nomme les frames d’une recette', () => {
         const im = image(6, 2, BLEU, [[1, 1, ROUGE], [4, 0, ROUGE]]);
         const frames = extraireAnimation(im, {
@@ -173,6 +187,12 @@ describe('les noms et l’extraction', () => {
         expect(marche.slice(0, 8).map((f) => f.nom)).toEqual(nomsDesFrames(8, ['h']));
         expect(new Set(marche.map((f) => `${f.image.largeur}×${f.image.hauteur}`))).toEqual(new Set(['22×24']));
         expect(cage).toHaveLength(42);
+        expect([cage[0].nom, cage[13].nom, cage[14].nom, cage[41].nom]).toEqual([
+            'fermee_1.png',
+            'fermee_14.png',
+            'tordue_1.png',
+            'cassee_14.png',
+        ]);
         expect(new Set(cage.map((f) => `${f.image.largeur}×${f.image.hauteur}`))).toEqual(new Set(['63×64']));
     });
 });

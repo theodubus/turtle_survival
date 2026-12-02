@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0039-t-0029-la-marche-des-goombas-en-huit-directions-mo.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "Je valide l'animation de déplacement"
+empreinte = "sha256:26bec3b293e986b423a23d5ad3282a830ddb8c202e49bb6477ac424a15a9322a"

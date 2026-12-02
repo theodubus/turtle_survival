@@ -11,6 +11,11 @@ gauche, une ligne par direction (h, hd, d, bd, b, bg, g, hg, dans le sens
 des aiguilles d'une montre depuis le haut) ; la cage, les trois rangées
 fermée, tordue, cassée, de 14 frames chacune.
 
+La marche est validée (D-0039@1ff7f65e) et versée dans `assets/goomba/`.
+La cage se range en trois états, `fermee`, `tordue`, `cassee`, de 14
+frames calées ensemble (D-0040@03c31f62, ADR-0003) ; son nouvel aperçu
+attend la validation de l'humain.
+
 ## Fait quand
 
 - [x] un test montre que la recette donne 64 frames de marche de même taille, nommées par direction, et 42 frames de cage de même taille

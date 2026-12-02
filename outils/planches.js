@@ -214,16 +214,16 @@ export function caler(frames) {
     return posees.map((f) => decouper(f, { x: x0, y: y0, largeur: x1 - x0, hauteur: y1 - y0 }));
 }
 
-// Les noms des frames, selon la convention des assets : `<direction>_<n>.png`
-// pour une animation qui a des directions, les frames se partageant entre
-// elles dans l'ordre ; `<n>.png` sinon.
-export function nomsDesFrames(nombre, directions) {
-    if (!directions) return Array.from({ length: nombre }, (_, i) => `${i + 1}.png`);
-    if (nombre % directions.length !== 0) {
-        throw new Error(`${nombre} frames ne se partagent pas entre ${directions.length} directions`);
+// Les noms des frames, selon la convention des assets : `<série>_<n>.png`
+// pour une animation faite de séries, ses directions ou ses états (ADR-0003),
+// les frames se partageant entre elles dans l'ordre ; `<n>.png` sinon.
+export function nomsDesFrames(nombre, series) {
+    if (!series) return Array.from({ length: nombre }, (_, i) => `${i + 1}.png`);
+    if (nombre % series.length !== 0) {
+        throw new Error(`${nombre} frames ne se partagent pas entre ${series.length} séries`);
     }
-    const parDirection = nombre / directions.length;
-    return Array.from({ length: nombre }, (_, i) => `${directions[Math.floor(i / parDirection)]}_${(i % parDirection) + 1}.png`);
+    const parSerie = nombre / series.length;
+    return Array.from({ length: nombre }, (_, i) => `${series[Math.floor(i / parSerie)]}_${(i % parSerie) + 1}.png`);
 }
 
 // Les frames d'une animation de la recette, prêtes à écrire : { nom, image }.
@@ -232,7 +232,10 @@ export function extraireAnimation(planche, animation) {
     const frames = animation.grilles
         .flatMap(cellules)
         .map((cellule) => detourer(decouper(planche, cellule), fond));
-    const noms = nomsDesFrames(frames.length, animation.directions);
+    if (animation.directions && animation.etats) {
+        throw new Error(`l'animation ${animation.nom} a des directions ou des états, pas les deux`);
+    }
+    const noms = nomsDesFrames(frames.length, animation.directions ?? animation.etats);
     return caler(frames).map((image, i) => ({ nom: noms[i], image }));
 }
 
