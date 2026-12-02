@@ -19,6 +19,11 @@ au journal (J-2026-12-02-AP).
 Les tâches se découpent à la première planche reçue, sa disposition (une
 grille régulière, ou des sprites épars sur un fond uni) décidant de l'outil.
 
+Les onze planches que l'humain a données sont dans `sources/planches/`
+(J-2026-12-02-AR). Elles se traitent une à une, selon C-0014 : la
+réafficher, demander à l'humain ce qu'il veut en extraire, extraire,
+lui montrer l'animation, la lui faire valider.
+
 ## Satisfait quand
 
 - [ ] chaque planche que l'humain donne a ses frames extraites et rangées dans `assets/` selon la convention du jeu, chacune détourée sur un fond transparent et calée sur les autres frames de son animation

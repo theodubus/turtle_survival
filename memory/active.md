@@ -5,24 +5,24 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-JA-0002 est clos, et sa pull request #21 fusionnée (J-2026-12-02-AM).
-C-0011@53ad41cd est levée (D-0034). L'humain veut remplir JA-0003, puis JA-0004,
-avant de les commencer (D-0031) : l'inventaire de JA-0003 est en cours
-avec lui. B-0015, la mutation par Stryker, ouvre JA-0003 (D-0033) ;
-B-0025, le classement, suit.
+B-0028, la bibliothèque d'assets (D-0036), ouvre JA-0003 : l'humain veut
+ses animations avant B-0015 (D-0037), puis B-0025. Ses onze planches sont
+dans `sources/planches/` (J-2026-12-02-AR). Elles se traitent une à une
+selon C-0014 : la réafficher, demander ce qu'il veut en extraire,
+extraire, montrer l'animation, la faire valider. Le but : collecter des
+animations ; les fonctionnalités se décideront plus tard. Les sprites
+tirés de jeux existants restent (F-0007).
 
-Avant les fonctionnalités, l'humain enrichit la bibliothèque d'assets
-(D-0036, B-0028) : il donne des planches de sprites, l'agent en extrait
-les frames, ils regardent les animations, puis décident des
-fonctionnalités. Les sprites tirés de jeux existants restent (F-0007).
-Le relevé des assets inutilisés est au journal (J-2026-12-02-AP).
+Passation manuelle (J-2026-12-02-AR) : aucune pull request ouverte ; la
+branche porte la mémoire du jour et les planches.
 
 ## Prochaines étapes
 
-1. B-0028 : à la première planche reçue, découper ses tâches (l'outil
-   d'extraction selon sa disposition), extraire, montrer les animations.
-2. Découper B-0015 en tâches, puis son lot : les deux fichiers protégés
-   (l'adaptateur, le workflow hebdomadaire) reviennent à l'humain.
-3. Recueillir ensuite les idées de fonctionnalités de l'humain : un besoin
-   par idée dans JA-0003, la question d'intention d'abord.
-4. JA-0004, à remplir avec l'humain à son tour : B-0009, B-0026, B-0027.
+1. Demander à l'humain par quelle planche commencer, la lui réafficher,
+   lui demander quoi en extraire.
+2. Découper B-0028 en tâches sur cette planche : l'outil d'extraction
+   (son langage et sa forme en ADR, selon la disposition de la planche),
+   puis l'extraction ; montrer l'animation, la faire valider.
+3. Livrer par une pull request, avec la mémoire du jour et les planches.
+4. B-0015 après les animations, puis les fonctionnalités de JA-0003, puis
+   JA-0004, à remplir avec l'humain à son tour.

@@ -94,3 +94,15 @@ Elle précise C-0010@7d58e1e5, qui reste en vigueur : la confirmation avant corr
 > Je ne réponds donc pas maintenant : on verra ça en ja0004, pour l'instant on ne change rien »
 
 Une question sur un coefficient ou une formule du jeu (les déplacements des ennemis et des autres entités, les vagues d'apparition, la difficulté, le déplacement des projecteurs, la fréquence et la distance des apparitions…) n'est pas un bug : elle se range en JA-0004@16d4244a, où l'humain l'arbitrera, et d'ici là le jeu n'y change rien. Une correction de bug garde les coefficients et les formules tels qu'ils jouent aujourd'hui.
+
+## C-0014 — Planche par planche : la réafficher, demander quoi extraire, extraire, montrer l'animation, la faire valider
+
+> statut : en vigueur · source : J-2026-12-02-AR · date : 2026-12-02
+
+> « voici un zip contenant les planches qui contiennent les images que je veux extraire, tu peux garder les planches dans le repo
+>
+> je propose de travailler planche par planche, et pour chaque planche, tu me la raffiche, me demande ce que je veux en extraire, une fois que tu as ta réponse tu extrait (avec outil si on a jugé pertinent faire un outil), puis me montre l'animation et me fais valider l'animation
+>
+> le but est de "collecter"/"produire" des animations, on décidera des fonctionnalités associées plus tard »
+
+Le protocole de D-0036, précisé pour B-0028 : une planche à la fois, sans en enchaîner deux sans la réponse de l'humain ; une animation n'entre dans la bibliothèque qu'après qu'il l'a validée. Les fonctionnalités qui s'en servent se décident plus tard.

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0037-b-0015-les-tests-par-mutation-le-mener-entre-deux.md, dont l'empreinte suit.
+reponse = "apres"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "B0015 après, j'aimerais d'abord avoir mes animations"
+empreinte = "sha256:4829b80f406054cd93dc97c603166b1296f428e70187a59b75fc1917add9f1bd"
