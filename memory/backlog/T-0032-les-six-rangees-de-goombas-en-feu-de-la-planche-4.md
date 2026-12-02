@@ -10,8 +10,11 @@ six animations, de 6 frames chacune, sauf la rangée 6, de 3. Une recette,
 `sources/planches/goomba-storm.json`, les extrait par l'outil
 (ADR-0002) ; chaque animation a son dossier, ses frames nommées `<n>.png`.
 
+L'humain a voulu voir aussi la bouffée blanche, la rangée 11 (D-0046) :
+elle entre dans la recette en septième animation, `bouffee`, de 6 frames.
+
 ## Fait quand
 
-- [ ] un test montre que la recette donne six animations, de 6, 3, 6, 6, 6 et 6 frames, nommées `<n>.png`, de même taille dans chaque animation
-- [ ] l'humain a vu les six en mouvement et dit lesquelles garder, ou ce qu'il a demandé de changer est fait et revu
+- [ ] un test montre que la recette donne six animations de goombas en feu, de 6, 3, 6, 6, 6 et 6 frames, et un autre la bouffée, de 6 frames, nommées `<n>.png`, de même taille dans chaque animation
+- [ ] l'humain a vu les sept en mouvement et dit lesquelles garder, ou ce qu'il a demandé de changer est fait et revu
 - [ ] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet

@@ -10,12 +10,14 @@ B-0028 (D-0036), avant B-0015 (D-0037) puis B-0025 : les planches de
 de jeux existants restent (F-0007). La planche 1 (goombas) est faite.
 
 L-0016 en cours (J-2026-12-02-BD), la planche 4 (D-0044) : les six
-rangées de goombas en feu, recette `sources/planches/goomba-storm.json`
-et son test, montrées à l'humain en GIF, à valider avant d'entrer dans
-`assets/` (T-0032) ; l'essai du goomba qui monte, ralentit et retombe,
-en trois variantes (droit, parabole, depuis la tempête), sans feu puis
-embrasé (D-0045), montré à l'humain, hors du dépôt (T-0033). Le lot
-attend sa réponse.
+rangées de goombas en feu et la bouffée blanche, recette
+`sources/planches/goomba-storm.json` et son test, à valider avant
+d'entrer dans `assets/` (T-0032) ; les sauts, hors du dépôt : sans feu,
+embrasés (D-0045), avec la bouffée, et le saut complet depuis le goomba
+normal de la planche 1 (D-0046) (T-0033). Les cinq GIF de revue sont
+envoyés à l'humain (J-2026-12-02-BF) ; le lot attend sa réponse. Les
+scripts des sauts sont dans le dossier temporaire de la session : perdus,
+ils se refont d'après le journal.
 
 ## Prochaines étapes
 

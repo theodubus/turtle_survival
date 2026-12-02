@@ -16,7 +16,12 @@ L'humain a précisé (D-0045) que son saut était celui des « 1 2 3 4 de
 feu », les goombas en feu des rangées 5 à 8 : les variantes embrasées
 s'ajoutent aux sauts sans feu, gardés pour l'instant.
 
+Puis (D-0046) : le saut embrasé avec la bouffée blanche, et un saut
+complet, le goomba normal de face de la planche 1 qui prend feu, décolle
+et se pose ; à la fin, des GIF de toutes les animations du lot, pour sa
+revue.
+
 ## Fait quand
 
-- [ ] l'humain a vu en mouvement le goomba qui monte, ralentit et retombe, sans feu et embrasé, en ligne droite et en parabole, et dit ce qu'il en garde
+- [ ] l'humain a vu en mouvement le goomba qui monte, ralentit et retombe, sans feu, embrasé, avec la bouffée blanche, et depuis le goomba normal de la planche 1, en ligne droite et en parabole, et dit ce qu'il en garde
 - [ ] ce qu'il garde entre dans `assets/` par un script versionné qui le recompose, et un test montre qu'il redonne les frames versées à l'octet ; ou il n'en garde rien, et le journal le dit

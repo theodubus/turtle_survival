@@ -24,6 +24,10 @@
         {
             "nom": "goomba_feu_renverse",
             "grilles": [{ "x": 5, "y": 784, "largeur": 42, "hauteur": 56, "colonnes": 6, "lignes": 1 }]
+        },
+        {
+            "nom": "bouffee",
+            "grilles": [{ "x": 10, "y": 850, "largeur": 32, "hauteur": 32, "colonnes": 6, "lignes": 1 }]
         }
     ]
 }

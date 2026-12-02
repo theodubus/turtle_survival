@@ -229,7 +229,9 @@ describe('les noms et l’extraction', () => {
     it('la recette de la tempête de goombas donne six animations de goombas en feu, une par rangée', () => {
         const recette = JSON.parse(planche('goomba-storm.json'));
         const tempete = lirePng(planche('goomba-storm.png'));
-        const animations = recette.animations.map((a) => extraireAnimation(tempete, a));
+        const animations = recette.animations
+            .filter((a) => a.nom.startsWith('goomba_feu'))
+            .map((a) => extraireAnimation(tempete, a));
         expect(animations.map((frames) => frames.length)).toEqual([6, 3, 6, 6, 6, 6]);
         for (const frames of animations) {
             expect(frames.map((f) => f.nom)).toEqual(nomsDesFrames(frames.length));
@@ -248,6 +250,14 @@ describe('les noms et l’extraction', () => {
                 }
             }
         }
+    });
+
+    it('la recette de la tempête de goombas donne aussi la bouffée blanche, six frames de 30 × 30', () => {
+        const recette = JSON.parse(planche('goomba-storm.json'));
+        const bouffee = recette.animations.find((a) => a.nom === 'bouffee');
+        const frames = extraireAnimation(lirePng(planche('goomba-storm.png')), bouffee);
+        expect(frames.map((f) => f.nom)).toEqual(nomsDesFrames(6));
+        expect(new Set(frames.map((f) => `${f.image.largeur}×${f.image.hauteur}`))).toEqual(new Set(['30×30']));
     });
 
     it('la recette des goombas redonne, à l’octet, les frames versées dans assets', () => {
