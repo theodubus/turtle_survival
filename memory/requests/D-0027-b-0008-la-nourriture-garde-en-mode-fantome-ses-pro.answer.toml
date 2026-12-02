@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0027-b-0008-la-nourriture-garde-en-mode-fantome-ses-pro.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "B0008 ok je confirme bug"
+empreinte = "sha256:ac59337d676d46bc048c4027c301371a120b22a46aa6e71355a0e49eb60e2073"

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0026-b-0011-h-le-readme-annonce-le-classement-a-venir-l.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "3. A venir, ça fera partie des features a ajouter plus tard"
+empreinte = "sha256:933b572c5507fb53b77ae462b0bae6b15b2db16cc9573321dacf7ee7f216e329"

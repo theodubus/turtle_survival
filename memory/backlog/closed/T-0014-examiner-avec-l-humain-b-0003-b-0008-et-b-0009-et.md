@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0014 — Examiner avec l'humain B-0003, B-0008 et B-0009, et trancher les questions de conception des bugs confirmés
 
-> statut : ouvert · origine : J-2026-12-02-K · besoin : B-0024 · lu : backlog@a767e3a5
+> statut : fait · origine : J-2026-12-02-K · besoin : B-0024 · lu : backlog@a767e3a5 · ref : ce commit
 
 L'humain a confirmé huit bugs dans sa réponse à D-0022 et veut regarder
 « le reste » en détail avec l'agent avant de le confirmer ou de le réfuter :
@@ -15,5 +15,5 @@ mot pour mot (skill `socle-request`). Aucun code ne change.
 
 ## Fait quand
 
-- [ ] B-0003, B-0008 et B-0009 sont chacun jugés par l'humain, vrai bug ou choix voulu, après l'examen qu'il demande, et sa décision est consignée
-- [ ] les questions de conception de B-0002, B-0003, B-0007, B-0011 (h) et B-0012 (n° 7) sont tranchées par l'humain et consignées
+- [x] B-0003, B-0008 et B-0009 sont chacun jugés par l'humain, vrai bug ou choix voulu, après l'examen qu'il demande, et sa décision est consignée
+- [x] les questions de conception de B-0002, B-0003, B-0007, B-0011 (h) et B-0012 (n° 7) sont tranchées par l'humain et consignées

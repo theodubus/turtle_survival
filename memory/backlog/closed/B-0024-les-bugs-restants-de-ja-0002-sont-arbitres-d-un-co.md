@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0024 — Les bugs restants de JA-0002 sont arbitrés d'un coup par l'humain
 
-> statut : ouvert · origine : J-2026-12-02-F · lu : backlog@4edea5e7
+> statut : fait · origine : J-2026-12-02-F · lu : backlog@4edea5e7 · ref : ce commit
 
 L'humain veut arbitrer tous les bugs restants d'un coup, puis laisser
 l'agent enchaîner les corrections, regroupées quand les bugs sont proches
@@ -14,5 +14,5 @@ la direction du bord, comme aujourd'hui (J-2026-12-02-E).
 
 ## Satisfait quand
 
-- [ ] chaque bug restant de JA-0002 est jugé par l'humain, vrai bug ou choix voulu, et ses questions de conception sont tranchées
-- [ ] chaque vrai bug a sa tâche de correction, et les bugs proches sont regroupés en lots
+- [x] chaque bug restant de JA-0002 est jugé par l'humain, vrai bug ou choix voulu, et ses questions de conception sont tranchées
+- [x] chaque vrai bug a sa tâche de correction, et les bugs proches sont regroupés en lots
