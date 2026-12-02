@@ -372,6 +372,14 @@ export function drawArrows() {
             let dx = player.x + world.x - enemy.x;
             let dy = player.y + world.y - enemy.y;
 
+            // L'entité pile à la verticale de la tortue : la droite est
+            // verticale, sa pente infinie ; la flèche se pose au bord du haut
+            // ou du bas, là où la droite le coupe (B-0011)
+            if (dx === 0){
+                drawPin(ctx, enemy.x - world.x, dy > 0 ? 0 : getHeight(), dx, dy, enemy);
+                return;
+            }
+
             let m = dy/dx;
             let p = (enemy.y - world.y) - m * (enemy.x - world.x);
 

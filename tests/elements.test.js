@@ -828,3 +828,35 @@ describe('drawEnemy : la taille et le rythme des entités en mode fantôme', () 
         },
     );
 });
+
+describe('drawArrows', () => {
+    // La flèche d'une nourriture posée à `decalage` de la tortue, seule
+    // entité le temps de l'appel, sans passer par `spawnEnemy` : aucun
+    // plafond n'est touché. Rend le point où la flèche commence (`moveTo`).
+    function flechePour(decalage) {
+        const [x, y] = tortue();
+        const entites = elements.getEntities();
+        const autres = entites.splice(0);
+        const debut = vi.fn();
+        canvas.ctx.moveTo = debut;
+        try {
+            entites.push({ type: 'food', x: x + decalage[0], y: y + decalage[1] });
+            elements.drawArrows();
+        } finally {
+            delete canvas.ctx.moveTo;
+            entites.splice(0, entites.length, ...autres);
+        }
+        expect(debut).toHaveBeenCalledTimes(1);
+        return debut.mock.calls[0];
+    }
+
+    test("une entité pile à la verticale de la tortue garde sa flèche, au bord du haut ou du bas (B-0011)", () => {
+        const hauteur = canvas.getHeight();
+        expect(flechePour([0, -hauteur])).toEqual([player.x, 0]);
+        expect(flechePour([0, hauteur])).toEqual([player.x, hauteur]);
+        // Décalée d'un pixel, sa flèche est au même bord, à moins d'un pixel.
+        const [x, y] = flechePour([1, -hauteur]);
+        expect(Math.abs(x - player.x)).toBeLessThan(1);
+        expect(y).toBe(0);
+    });
+});
