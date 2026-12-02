@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0022-arbitrer-d-un-coup-les-bugs-restants-de-ja-0002-vr.md, dont l'empreinte suit.
+reponse = "par-bug"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "B0002, 4, 5, 6, 7, 10, 11, 12 \nEffectivement des bugs a corriger \n\nLe reste on regarde plus en détail ensemble pour confirmer ou réfuter"
+empreinte = "sha256:9f0f1f637fa6e36d6f49483c43c6fec82747da9c22c63063e5c19e3dae2cae97"

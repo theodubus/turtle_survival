@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0013 — Écrire la demande d'arbitrage des bugs restants de JA-0002 : comportement montré, avis, questions de conception, regroupements
 
-> statut : ouvert · origine : J-2026-12-02-F · besoin : B-0024 · lu : backlog@4edea5e7
+> statut : fait · origine : J-2026-12-02-F · besoin : B-0024 · lu : backlog@4edea5e7 · ref : ce commit
 
 Une demande (skill `socle-request`), commitée et poussée, son lien donné à
 l'humain ; rien n'est corrigé. Pour chaque bug restant, comme pour B-0001 et
@@ -18,5 +18,5 @@ par bug ; `valider` y vaut toutes les recommandations.
 
 ## Fait quand
 
-- [ ] la demande est poussée et son lien donné : pour chacun de B-0002, B-0004 à B-0012, le comportement mesuré ou vu, l'avis de l'agent avec sa confiance, ses questions de conception et sa recommandation ; la question de conception de B-0003 ; les regroupements proposés
-- [ ] la réponse de l'humain est consignée mot pour mot, et au journal
+- [x] la demande est poussée et son lien donné : pour chacun de B-0002, B-0004 à B-0012, le comportement mesuré ou vu, l'avis de l'agent avec sa confiance, ses questions de conception et sa recommandation ; la question de conception de B-0003 ; les regroupements proposés
+- [x] la réponse de l'humain est consignée mot pour mot, et au journal
