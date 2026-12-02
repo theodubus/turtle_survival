@@ -193,16 +193,9 @@ function transitionLoop() {
     
     clearCanvas();
     drawTransition(frame);
-    console.log(frame);
     frame++;
     if (getStage() == "transition"){
-        if (frame >= 4){
-            setTimeout(() => {requestAnimationFrame(transitionLoop)}, 75);
-        }
-        else {
-            setTimeout(() => {requestAnimationFrame(transitionLoop)}, 75);
-        }
-
+        setTimeout(() => {requestAnimationFrame(transitionLoop)}, 75);
     }
     else if (getStage() == "game"){
         frame = undefined;

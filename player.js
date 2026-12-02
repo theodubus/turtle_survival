@@ -92,10 +92,10 @@ export function drawInvincibilityBar() {
         const barY = player.y + player.radius + barHeight + barPadding;
 
         let timeRemaining = player.InvincibleUntil - now();
-        let maxTime = 10;
+        let maxTime = getSettings().entities.star.invincibleDuration;
         if (getGhostStatus()){
             timeRemaining = player.speedUntil - now();
-            maxTime = 15;
+            maxTime = getSettings().entities.star.speedDuration;
         }
 
         const barInnerWidth = (timeRemaining / (maxTime*1000)) * barWidth;
@@ -199,7 +199,7 @@ export function drawPlayer() {
                 else if (player.InvincibleUntil > now()){
                     player.currentImage = (player.currentImage + 1) % numBouleImages;
                 }
-                else if (!player.currentImage == 0){
+                else if (player.currentImage !== 0){
                     player.currentImage = Math.max(1, (player.currentImage + 1) % numImages);
                 }
             }
@@ -212,6 +212,7 @@ export function drawPlayer() {
                     player.eating = false;
                     player.currentImage = 1;
                     player.hp = Math.min(player.hp + player.pendingHp, player.maxHp);
+                    player.pendingHp = 0;
                 }
             }
             player.lastChange = now();
@@ -295,7 +296,6 @@ for (let i = 0; i < numDeathImages; i++) {
 }
 
 export function deathTransition(frame){
-    console.log(frame);
     if (frame > numDeathImages - 1) {
         frame = numDeathImages - 1;
     }

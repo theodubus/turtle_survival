@@ -713,12 +713,7 @@ export function updateEnemies() {
 
                 if (distance < 5) {
                     if (enemy.timeLeaveTarget < 0) {
-                        if (enemy.type == 'food'){
-                            enemy.timeLeaveTarget = now() + 1500;
-                        }
-                        else {
-                            enemy.timeLeaveTarget = now() + 1500;
-                        }
+                        enemy.timeLeaveTarget = now() + 1500;
                     }
                     else if (now() > enemy.timeLeaveTarget) {
                         [enemy.targetX, enemy.targetY] = getRandomPointInCircle(enemy.baseX, enemy.baseY, radius);
