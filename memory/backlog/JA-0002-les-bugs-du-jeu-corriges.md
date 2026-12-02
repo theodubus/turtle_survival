@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # JA-0002 — Les bugs du jeu corrigés
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · après : JA-0001, B-0001, B-0002, B-0003, B-0004, B-0005, B-0006, B-0007, B-0008, B-0009, B-0010, B-0011, B-0012
+> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · après : JA-0001, B-0001, B-0002, B-0003, B-0004, B-0005, B-0006, B-0007, B-0008, B-0009, B-0010, B-0011, B-0012, B-0024
 
 Le deuxième des quatre jalons que l'humain a demandés (J-2026-11-30-B) :
 corriger les bugs du jeu. Ses besoins viennent de l'analyse du code faite

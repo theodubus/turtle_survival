@@ -74,3 +74,13 @@ Réponse à la question de l'agent : suivre la pull request #8 dans la session (
 > « En fait pour chaque bug, je veux confirmer le comportement (as tu de quoi tester/voir ?), une fois confirmé je veux bien voir si c'est un vrai bug et pas une décision de développement (ex décalage pour respecter la perspective) et ensuite seulement si le comportement est confirmé et que c'est un vrai bug, le corriger »
 
 Pour chaque besoin de JA-0002, trois temps, dans l'ordre : l'agent montre le comportement, mesuré ou vu dans le jeu (un test, une partie dans un navigateur sans écran, une vidéo), et l'humain le confirme ; puis ils jugent si c'est un vrai bug ou un choix de développement voulu (un décalage pour respecter la perspective, par exemple) ; la correction ne vient qu'ensuite, et seulement si le comportement est confirmé et que c'est un vrai bug. Elle précise C-0001@4df9d44b, qui reste en vigueur.
+
+## C-0011 — Tous les bugs restants s'arbitrent d'un coup, puis les corrections s'enchaînent, regroupées si proches
+
+> statut : en vigueur · source : J-2026-12-02-F · date : 2026-12-02
+
+> « Je propose d'arbitrer tous les potentiels bug d'un coup au lieu de faire 1 arbitrage 1 correction
+>
+> Comme ça tu auras tous les arbitrages tu pourras enchaîner (et si certains bugs sont proches, regrouper) les corrections »
+
+Les étapes de C-0010@7d58e1e5 restent, mais par vagues : l'agent montre d'abord le comportement de chaque bug encore à arbitrer et dit son avis (vrai bug ou choix voulu, et les questions de conception), en une seule demande ; l'humain arbitre le tout ; puis l'agent enchaîne les corrections des vrais bugs sans revenir vers lui entre deux, en regroupant dans un même lot les bugs proches.
