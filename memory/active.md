@@ -5,15 +5,17 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-L-0005 livré (J-2026-12-01-I) : `tests/canvas.test.js`, la suite compte
-190 tests ; B-0017 est satisfait. La chaîne programmée s'arrête
-(J-2026-12-01-J) : la passation, en prompt à copier, est le dernier commit
-de la pull request, que l'agent fusionne, sa CI verte (C-0009@7c7ee770).
+B-0001, le premier bug de JA-0002, choisi par l'agent (D-0017@16d45f61) :
+son comportement est mesuré dans Chromium et montré à l'humain
+(J-2026-12-02-A). C-0010 fixe l'ordre : l'humain confirme le comportement,
+puis juge si c'est un vrai bug ou un choix voulu ; la correction ne vient
+qu'ensuite.
 
 ## Prochaines étapes
 
-1. Avec l'humain : choisir le premier bug de JA-0002 (B-0001 à B-0012) à
-   corriger ; l'agent le réexplique, ils le reconfirment, l'humain valide
-   (C-0001@4df9d44b). Rien n'est prêt avant.
-2. Ce premier correctif, rejoué par vitest sur le commit d'avant, satisfait
-   la dernière case de B-0018, puis JA-0001.
+1. Attendre la réponse de l'humain sur B-0001 : comportement confirmé, vrai
+   bug, et ce que fait le joystick ramené pile au centre.
+2. S'il valide : une tâche, le correctif et son test de régression, qui
+   échoue sur le commit d'avant ; il satisfait aussi la dernière case de
+   B-0018, puis JA-0001.
+3. Les autres bugs de JA-0002, un par un, de la même façon (C-0010).
