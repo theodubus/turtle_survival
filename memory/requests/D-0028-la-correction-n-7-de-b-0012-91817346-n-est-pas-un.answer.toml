@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0028-la-correction-n-7-de-b-0012-91817346-n-est-pas-un.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "7 de B-0012 : c'est pas un bug, ce genre de chose (coefs et formule) c'est typiquement le genre de choses qu'on arbitrera en Ja0004 \n(Formules de déplacement ennemis et autres entités, de vague d'apparition d'ennemis, difficultés, formule de déplacement de projecteurs, fréquence et distance apparition entités, etc)\n\nJe ne réponds donc pas maintenant : on verra ça en ja0004, pour l'instant on ne change rien"
+empreinte = "sha256:3511f03726c43a2d20e6fa0c439361c36896e33e6bc5edecfdc3fd4f25f16fe0"

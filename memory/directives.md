@@ -93,3 +93,14 @@ Les étapes de C-0010@7d58e1e5 restent, mais par vagues : l'agent montre d'abord
 > Si un bug est né après le socle a priori il n'y a pas de question sur la volonté humaine »
 
 Elle précise C-0010@7d58e1e5, qui reste en vigueur : la confirmation avant correction vaut pour les bugs d'avant le socle, que l'agent trouve dans le code, et qui peuvent être un bug ou une volonté de l'humain. Un bug que l'agent vient lui-même de créer se corrige sans elle. Un bug né après le socle ne pose pas, a priori, la question de la volonté humaine.
+
+## C-0013 — Les coefficients et les formules du jeu s'arbitrent en JA-0004, pas comme des bugs
+
+> statut : en vigueur · source : J-2026-12-02-M · date : 2026-12-02
+
+> « 7 de B-0012 : c'est pas un bug, ce genre de chose (coefs et formule) c'est typiquement le genre de choses qu'on arbitrera en Ja0004
+> (Formules de déplacement ennemis et autres entités, de vague d'apparition d'ennemis, difficultés, formule de déplacement de projecteurs, fréquence et distance apparition entités, etc)
+>
+> Je ne réponds donc pas maintenant : on verra ça en ja0004, pour l'instant on ne change rien »
+
+Une question sur un coefficient ou une formule du jeu (les déplacements des ennemis et des autres entités, les vagues d'apparition, la difficulté, le déplacement des projecteurs, la fréquence et la distance des apparitions…) n'est pas un bug : elle se range en JA-0004@16d4244a, où l'humain l'arbitrera, et d'ici là le jeu n'y change rien. Une correction de bug garde les coefficients et les formules tels qu'ils jouent aujourd'hui.

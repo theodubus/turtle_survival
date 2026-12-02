@@ -1,0 +1,7 @@
+<!-- socle: couche=backlog zone=publique -->
+# L-0013 — Lot 8 de JA-0002 : la page et le README
+
+> statut : ouvert · origine : J-2026-12-02-M · lu : backlog@20572e96 · après : L-0012, T-0027
+
+La page et le README (B-0011 f, g, h) : `index.html`, `README.md`. Le
+dernier lot de JA-0002.
