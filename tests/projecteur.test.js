@@ -7,10 +7,9 @@ import { avancer, chargerPartieVide, lancerPartie } from './partie.js';
 // fantôme, la boucle de partie dessine les projecteurs sans les déplacer :
 // chaque test les pose, puis appelle lui-même les fonctions qu'il observe.
 //
-// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) :
+// Bug connu, qui ne s'affirme dans aucun sens (ADR-0001, point 4) :
 // l'origine du faisceau (`x_ori`), qui se déplace dans le mauvais repère
-// (B-0007) ; le délai du premier projecteur, que `game.js` ne remet pas à
-// chaque passage en mode fantôme (B-0004).
+// (B-0007).
 
 const { projector } = getSettings();
 
@@ -292,5 +291,39 @@ describe('updateTargets', () => {
         expect([pres.target_X, pres.target_Y]).toEqual([30, 40]);
         expect(sansCible.target_X).toBeUndefined();
         expect(sansCible.target_Y).toBeUndefined();
+    });
+});
+
+describe('le premier projecteur du mode fantôme (game.js)', () => {
+    // La partie tourne en mode fantôme jusqu'au premier projecteur, et rend
+    // le temps qu'il a mis à venir, en millisecondes.
+    function attenteDuPremier() {
+        const debut = jeu.elapsedTime * 1000;
+        for (let i = 0; i < 1000 && projecteur.getProjecteurs().length === 0; i++) avancer(16);
+        expect(projecteur.getProjecteurs().length).toBe(1);
+        return jeu.elapsedTime * 1000 - debut;
+    }
+
+    test("attend le même délai à chaque entrée en mode fantôme, même longtemps après la précédente (B-0004)", () => {
+        // Hasard fixé : chaque délai tiré a la même valeur.
+        tirages();
+        try {
+            joueur.activateGhost();
+            const premiere = attenteDuPremier();
+            joueur.deactivateGhost();
+            // Plus longtemps hors du mode fantôme que l'attente d'un projecteur
+            // au suivant.
+            avancer(20000);
+            joueur.activateGhost();
+            const seconde = attenteDuPremier();
+            joueur.deactivateGhost();
+
+            // Le premier projecteur n'apparaît pas à l'entrée, mais des images
+            // plus tard ; à l'image près, après le même délai.
+            expect(premiere).toBeGreaterThan(100);
+            expect(Math.abs(seconde - premiere)).toBeLessThanOrEqual(32);
+        } finally {
+            if (joueur.getGhostStatus()) joueur.deactivateGhost();
+        }
     });
 });
