@@ -7,3 +7,9 @@ Les minuteries et le nettoyage : `elements.js`, `game.js`, `player.js`,
 `utils.js`. Les vagues au temps du jeu (B-0010), les corrections de la
 première analyse (B-0012, sans la n° 5, remplacée, ni la n° 7, reportée),
 la flèche et le logarithme de 0 (B-0011 a, b).
+
+## Revues
+
+### Passe 1 — 2026-12-02
+
+Commits : 8befa0b..955fadc
