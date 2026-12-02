@@ -1,10 +1,10 @@
 // La page `index.html`, lue par les tests. Ce fichier n'est pas un test : les
-// tests l'importent.
+// tests l'importent. `page` est le document qu'elle décrit, analysé tel quel.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const page = new DOMParser().parseFromString(
+export const page = new DOMParser().parseFromString(
     readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'index.html'), 'utf8'),
     'text/html',
 );

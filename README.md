@@ -16,8 +16,8 @@ dont la densité augmente au fil du temps.
 - 👻 **Le fantôme** : le toucher vous fait basculer dans le monde des fantômes —
   les ennemis y sont bien plus nombreux, des projecteurs vous traquent, et vous
   repartez avec une seconde barre de vie
-- 🏆 **Score** : combinaison du temps de survie et des ennemis éliminés, avec
-  classement des parties de la session
+- 🏆 **Score** : combinaison du temps de survie et des ennemis éliminés ; un
+  classement des parties est à venir
 
 ## Contrôles
 
