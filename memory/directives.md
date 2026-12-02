@@ -106,3 +106,14 @@ Une question sur un coefficient ou une formule du jeu (les déplacements des enn
 > le but est de "collecter"/"produire" des animations, on décidera des fonctionnalités associées plus tard »
 
 Le protocole de D-0036, précisé pour B-0028 : une planche à la fois, sans en enchaîner deux sans la réponse de l'humain ; une animation n'entre dans la bibliothèque qu'après qu'il l'a validée. Les fonctionnalités qui s'en servent se décident plus tard.
+
+## C-0015 — Au moment de choisir la planche suivante, réafficher les planches à l'humain
+
+> statut : en vigueur · source : J-2026-12-02-AV · date : 2026-12-02
+
+> « Raffiche moi les planches au moment de choisir la suivante »
+
+Chaque fois que l'humain choisit la planche suivante de B-0028, l'agent lui
+montre d'abord l'aperçu des planches, numérotées, celles déjà traitées
+marquées. Elle précise la première étape de C-0014@ff8d2779, qui reste en
+vigueur.

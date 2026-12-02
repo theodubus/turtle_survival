@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0014 — Lot — la planche des goombas, et l'outil d'extraction
 
-> statut : en cours · origine : J-2026-12-02-AT · lu : backlog@14b21e1c · après : L-0013, T-0028, T-0029 · utilisation-début : 3 %, 61 %
+> statut : fait · origine : J-2026-12-02-AT · lu : backlog@14b21e1c · après : L-0013, T-0028, T-0029 · utilisation-début : 3 %, 61 % · ref : ce commit · utilisation-fin : 20 %, 64 %
 
 La première planche de B-0028, selon C-0014@ff8d2779 : l'outil
 d'extraction (ADR-0002), puis les animations des goombas que l'humain a

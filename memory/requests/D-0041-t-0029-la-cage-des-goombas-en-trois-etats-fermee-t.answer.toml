@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0041-t-0029-la-cage-des-goombas-en-trois-etats-fermee-t.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "Ok je valide, et branche supprimée"
+empreinte = "sha256:fae07fe5a5f80d72ab83a742e439161d6a0a1089ad75432efd42a4f1d08048f0"

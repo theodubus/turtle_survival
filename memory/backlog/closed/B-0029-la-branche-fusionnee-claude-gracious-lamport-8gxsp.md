@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0029 — La branche fusionnée claude/gracious-lamport-8gxspf est supprimée de GitHub
 
-> statut : ouvert · origine : J-2026-12-02-AS · pour : humain · lu : backlog@b0020b08 · réserve : ménage sur GitHub, que seul l'humain peut faire : l'origine refuse la suppression à la session · trié : L-0013
+> statut : fait · origine : J-2026-12-02-AS · pour : humain · lu : backlog@b0020b08 · réserve : ménage sur GitHub, que seul l'humain peut faire : l'origine refuse la suppression à la session · trié : L-0013 · ref : ce commit
 
 La pull request #21 est fusionnée, et la branche
 `claude/gracious-lamport-8gxspf`, qui porte ensuite la passation, est
@@ -14,4 +14,4 @@ ne lui en offre pas le bouton (J-2026-12-02-AU).
 
 ## Satisfait quand
 
-- [ ] la branche `claude/gracious-lamport-8gxspf` n'existe plus sur GitHub
+- [x] la branche `claude/gracious-lamport-8gxspf` n'existe plus sur GitHub
