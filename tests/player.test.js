@@ -183,8 +183,6 @@ describe('activateGhost et deactivateGhost', () => {
         joueur.deactivateGhost();
     });
 
-    // Le bonus de vitesse (`speedUntil`) qui survit à la sortie du mode
-    // fantôme est un défaut connu (B-0011) : il ne s'affirme dans aucun sens.
     test('en sortir vide les projecteurs, écarte les ennemis hors de l\'écran et retire du chrono le temps passé', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0.5);
         try {

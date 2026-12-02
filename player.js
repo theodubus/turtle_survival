@@ -269,6 +269,9 @@ export function activateGhost(){
 
 export function deactivateGhost(){
     player.isGhost = false;
+    // Le bonus de vitesse d'une étoile prise en mode fantôme s'éteint à sa
+    // sortie (B-0011).
+    player.speedUntil = 0;
     changeBackgroundImage('assets/ground.jpeg');
     player.animationSpeed = player.baseAnimationSpeed;
     emptyProjecteurs();
