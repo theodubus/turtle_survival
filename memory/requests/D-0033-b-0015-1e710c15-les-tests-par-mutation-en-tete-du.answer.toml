@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0033-b-0015-1e710c15-les-tests-par-mutation-en-tete-du.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "ok pour B0015 en tête de jalon 3"
+empreinte = "sha256:29b60a58c8ffed4c108728f8a610b38b5b152819fd3b98d714d25a97e0821efd"
