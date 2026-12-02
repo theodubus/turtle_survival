@@ -84,3 +84,12 @@ Pour chaque besoin de JA-0002, trois temps, dans l'ordre : l'agent montre le com
 > Comme ça tu auras tous les arbitrages tu pourras enchaîner (et si certains bugs sont proches, regrouper) les corrections »
 
 Les étapes de C-0010@7d58e1e5 restent, mais par vagues : l'agent montre d'abord le comportement de chaque bug encore à arbitrer et dit son avis (vrai bug ou choix voulu, et les questions de conception), en une seule demande ; l'humain arbitre le tout ; puis l'agent enchaîne les corrections des vrais bugs sans revenir vers lui entre deux, en regroupant dans un même lot les bugs proches.
+
+## C-0012 — Confirmer un bug vaut pour ceux d'avant le socle ; un bug né depuis ne questionne pas la volonté humaine
+
+> statut : en vigueur · source : J-2026-12-02-I · date : 2026-12-02
+
+> « En revanche c0010 tient : on confirme chaque bug avant de corriger (evidemment si c'est pas un bug que toi meme vient de créer, je parle des bugs que tu trouves qui sont legacy et dont c'est potentiellement un bug ou potentiellement une volonté humaine)
+> Si un bug est né après le socle a priori il n'y a pas de question sur la volonté humaine »
+
+Elle précise C-0010@7d58e1e5, qui reste en vigueur : la confirmation avant correction vaut pour les bugs d'avant le socle, que l'agent trouve dans le code, et qui peuvent être un bug ou une volonté de l'humain. Un bug que l'agent vient lui-même de créer se corrige sans elle. Un bug né après le socle ne pose pas, a priori, la question de la volonté humaine.
