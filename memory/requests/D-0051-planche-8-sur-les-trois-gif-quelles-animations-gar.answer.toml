@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0051-planche-8-sur-les-trois-gif-quelles-animations-gar.md, dont l'empreinte suit.
+reponse = "changer"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "tes assemblages sont mauvais, regarde par ex ton wigglet profil colere et profil colere : les parties du corps ne sont pas toutes dans la bonne direction\n\net j'ai l'impression que la tête est un peu éloignée\n\naussi, parfois dans mario il y a l'effet de la vague avec les wigglers ou l'effet haut bas parcours le corps, si tu n'as pas déjà ça en tete de sur, tu pourrais chercher des images ou descriptions sur internet au besoin pour proposer un truc réaliste (je peux autoriser des sites comme google image ou autre dans le proxy d'environnement au besoin)\n\npour l'instant je valide rien, je veux juste revoir des animations qui prennent en compte mes retours\n\nmais pas dans cette session, on arrive au bout des 5h ici, prépare une passation manuelle pour que je puisse enchainer avec \"reprends\" sur une session sur un autre compte"
+empreinte = "sha256:3b5a79f1bd07f5fa6b9cd00d93daa14f445e84f9e02c32e62ba3273c2f4c5e5c"

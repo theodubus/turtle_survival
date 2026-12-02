@@ -19,9 +19,13 @@ trois GIF montrés sont dans `sources/apercus/wiggler/`.
 
 ## Prochaines étapes
 
-1. Le jugement de l'humain sur les trois GIF : ce qu'il garde se verse
-   dans `assets/` par la recette, un test à l'octet ; les écarts gardés des
-   assemblages s'écrivent là où le jeu les retrouvera, un test les lit.
-2. La revue du lot, sa pull request, sa fusion ; puis la planche suivante,
+1. Refaire les assemblages selon D-0051 (J-2026-12-02-BQ) : le sens de
+   chaque rangée revu (les anneaux de C et D seraient des directions, pas
+   quatre anneaux), la tête plus près, l'onde qui parcourt le corps ; les
+   remontrer à l'humain. Il ne valide rien avant.
+2. Puis ce qu'il garde se verse dans `assets/` par la recette, un test à
+   l'octet ; les écarts gardés des assemblages s'écrivent là où le jeu les
+   retrouvera, un test les lit.
+3. La revue du lot, sa pull request, sa fusion ; puis la planche suivante,
    l'aperçu réaffiché (C-0015@45082cb7).
-3. B-0015, puis les fonctionnalités de JA-0003, puis JA-0004.
+4. B-0015, puis les fonctionnalités de JA-0003, puis JA-0004.
