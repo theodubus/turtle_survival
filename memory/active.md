@@ -10,19 +10,20 @@ B-0028 (D-0036), avant B-0015 (D-0037) puis B-0025 : les planches de
 de jeux existants restent (F-0007). Les planches 1 (goombas) et 4
 (tempête de goombas) sont faites.
 
-L-0018, en cours : la planche 8, la chenille (D-0049, D-0050, « fais
-tout ce que tu arrives à faire, je jugerai en fonction des résultats »).
+L-0018, en cours : la planche 8, la chenille (D-0049, D-0050).
 T-0035 : la recette `sources/planches/wiggler.json`, quatorze animations
 dans le cadre `wiggler` (J-2026-12-02-BO). T-0036 et T-0037 : la chenille
-assemblée de profil et dans les huit directions (J-2026-12-02-BP). Les
-trois GIF montrés sont dans `sources/apercus/wiggler/`.
+assemblée de profil et dans les huit directions (J-2026-12-02-BP),
+refaite selon D-0051 (J-2026-12-02-BS) : les rangées C et D sont une pose
+enroulée (anneaux `bd`, `bd`, `b`, `b`), donc la chenille droite prend
+les rangées `d` et `g` des blocs B ; la tête plus près ; l'onde proposée.
+Les cinq GIF montrés sont dans `sources/apercus/wiggler/`.
 
 ## Prochaines étapes
 
-1. Refaire les assemblages selon D-0051 (J-2026-12-02-BQ) : le sens de
-   chaque rangée revu (les anneaux de C et D seraient des directions, pas
-   quatre anneaux), la tête plus près, l'onde qui parcourt le corps ; les
-   remontrer à l'humain. Il ne valide rien avant.
+1. Le jugement de l'humain sur `4-chenille-profil-refaite.gif` et
+   `5-chenille-huit-directions-refaite.gif` : ce qu'il garde (directions,
+   écarts, onde), ou ce qu'il faut encore changer.
 2. Puis ce qu'il garde se verse dans `assets/` par la recette, un test à
    l'octet ; les écarts gardés des assemblages s'écrivent là où le jeu les
    retrouvera, un test les lit.
