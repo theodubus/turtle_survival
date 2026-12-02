@@ -8,11 +8,9 @@ import { chargerPartieVide, lancerPartie } from './partie.js';
 // par les évènements de la souris sur le canvas ; chaque test appelle
 // lui-même les fonctions qu'il observe, entre deux images.
 //
-// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) : les
-// touches qui restent enfoncées avec Shift,
-// Verr. Maj ou hors de la fenêtre (B-0002), chaque touche étant relâchée
-// telle qu'enfoncée ; le clic relâché hors du canvas (B-0003) ; le toucher
-// au coin (0, 0) du canvas (B-0011), le joystick étant posé ailleurs.
+// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) : le
+// clic relâché hors du canvas (B-0003) ; le toucher au coin (0, 0) du canvas
+// (B-0011), le joystick étant posé ailleurs.
 
 const { entities } = getSettings();
 
@@ -46,11 +44,16 @@ afterAll(() => {
 
 const TOUCHES = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'd', 'q', 'z', 's'];
 
+// Une touche, telle que l'envoie un clavier AZERTY : son caractère (`key`) et
+// sa place (`code`), celle d'un clavier QWERTY, où « z » est à la place du W.
+const AZERTY = { z: 'KeyW', q: 'KeyA', s: 'KeyS', d: 'KeyD' };
+const toucheAzerty = (type, key) => new KeyboardEvent(type, { key, code: AZERTY[key] ?? key });
+
 const appuyer = (...touches) => {
-    for (const key of touches) window.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    for (const key of touches) window.dispatchEvent(toucheAzerty('keydown', key));
 };
 const relacher = (...touches) => {
-    for (const key of touches) window.dispatchEvent(new KeyboardEvent('keyup', { key }));
+    for (const key of touches) window.dispatchEvent(toucheAzerty('keyup', key));
 };
 
 // Le joystick se pose où la souris s'enfonce, et pointe où elle va.
@@ -176,6 +179,62 @@ describe('le clavier : updateDirection', () => {
         player.direction = 'hg';
         input.updateDirection();
         expect(player.direction).toBe('hg');
+    });
+});
+
+describe('le clavier : les touches par leur place, et releaseAllKeys quand la fenêtre perd la main (B-0002)', () => {
+    // Une touche se reconnaît par sa place (`code`), pas par son caractère
+    // (`key`), que Maj et Verr. Maj changent (D-0024).
+    const touche = (type, key, code, options = {}) =>
+        window.dispatchEvent(new KeyboardEvent(type, { key, code, ...options }));
+
+    test.each([
+        ['Maj', { shiftKey: true }],
+        ['Verr. Maj', { modifierCapsLock: true }],
+    ])('relâchée sous %s, une lettre de déplacement arrête la tortue', (_cas, options) => {
+        touche('keydown', 'd', 'KeyD');
+        verifierDeplacement(deplacement(), [-pas(), 0]);
+        touche('keyup', 'D', 'KeyD', options);
+        verifierDeplacement(deplacement(), [0, 0]);
+        player.currentImage = 2;
+        input.updateStatic();
+        expect(player.currentImage).toBe(0);
+    });
+
+    // Aux places de ZQSD d'un clavier AZERTY : Z, Q, S, D sous Verr. Maj, et
+    // W, A, S, D sur un clavier QWERTY.
+    test.each([
+        ['Z', 'KeyW', [0, 1], 'h'],
+        ['w', 'KeyW', [0, 1], 'h'],
+        ['Q', 'KeyA', [1, 0], 'g'],
+        ['a', 'KeyA', [1, 0], 'g'],
+        ['S', 'KeyS', [0, -1], 'b'],
+        ['D', 'KeyD', [-1, 0], 'd'],
+    ])('« %s », à la place %s, déplace et tourne la tortue comme ZQSD', (key, code, [ux, uy], direction) => {
+        touche('keydown', key, code, { modifierCapsLock: key !== key.toLowerCase() });
+        const v = pas();
+        verifierDeplacement(deplacement(), [ux * v, uy * v]);
+        player.direction = 'x';
+        input.updateDirection();
+        expect(player.direction).toBe(direction);
+        touche('keyup', key, code);
+    });
+
+    test("le caractère « z » ailleurs qu'à sa place AZERTY, comme sur un clavier QWERTY, ne déplace pas la tortue", () => {
+        touche('keydown', 'z', 'KeyZ');
+        verifierDeplacement(deplacement(), [0, 0]);
+        touche('keyup', 'z', 'KeyZ');
+    });
+
+    test('la fenêtre qui perd la main relâche toutes les touches', () => {
+        appuyer('ArrowUp', 'q');
+        const v = pas() / Math.SQRT2;
+        verifierDeplacement(deplacement(), [v, v]);
+        window.dispatchEvent(new FocusEvent('blur'));
+        verifierDeplacement(deplacement(), [0, 0]);
+        player.currentImage = 2;
+        input.updateStatic();
+        expect(player.currentImage).toBe(0);
     });
 });
 

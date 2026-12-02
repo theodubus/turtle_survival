@@ -5,8 +5,26 @@ import { getDeltaTime } from "./game.js";
 import { getSettings } from './settings.js';
 import { now } from './utils.js';
 
-// Gestion des touches enfoncées
+// Les touches enfoncées, notées par leur place sur le clavier (`e.code`), pas
+// par le caractère qu'elles produisent (`e.key`), que Maj et Verr. Maj
+// changent entre l'appui et le relâchement (B-0002) : les lettres sont à la
+// place de ZQSD sur un clavier AZERTY, de WASD sur un QWERTY (D-0024).
 let keysPressed = {};
+
+const DROITE = ['ArrowRight', 'KeyD'];
+const GAUCHE = ['ArrowLeft', 'KeyA'];
+const HAUT = ['ArrowUp', 'KeyW'];
+const BAS = ['ArrowDown', 'KeyS'];
+
+// Vrai si l'une de ces touches est enfoncée.
+function pressed(codes) {
+    return codes.some((code) => keysPressed[code]);
+}
+
+// Vrai si une touche de déplacement est enfoncée.
+function movementKeyPressed() {
+    return pressed(DROITE) || pressed(GAUCHE) || pressed(HAUT) || pressed(BAS);
+}
 
 // Met à jour la position du monde en fonction des touches appuyées
 export function updateMovement() {
@@ -32,16 +50,16 @@ export function updateMovement() {
         dy = Math.sin(angle) * player.speed * multiplicator;
     }
     else {
-        if (keysPressed['ArrowRight'] || keysPressed['d']) {
+        if (pressed(DROITE)) {
             dx -= player.speed * multiplicator;
         }
-        if (keysPressed['ArrowLeft'] || keysPressed['q']) {
+        if (pressed(GAUCHE)) {
             dx += player.speed * multiplicator;
         }
-        if (keysPressed['ArrowUp'] || keysPressed['z']) {
+        if (pressed(HAUT)) {
             dy += player.speed * multiplicator;
         }
-        if (keysPressed['ArrowDown'] || keysPressed['s']) {
+        if (pressed(BAS)) {
             dy -= player.speed * multiplicator;
         }
         
@@ -69,16 +87,16 @@ export function updateDirection() {
 
     let dx = 0;
     let dy = 0;
-    if (keysPressed['ArrowRight'] || keysPressed['d']) {
+    if (pressed(DROITE)) {
         dx -= 1;
     }
-    if (keysPressed['ArrowLeft'] || keysPressed['q']) {
+    if (pressed(GAUCHE)) {
         dx += 1;
     }
-    if (keysPressed['ArrowUp'] || keysPressed['z']) {
+    if (pressed(HAUT)) {
         dy += 1;
     }
-    if (keysPressed['ArrowDown'] || keysPressed['s']) {
+    if (pressed(BAS)) {
         dy -= 1;
     }
 
@@ -109,12 +127,12 @@ export function updateDirection() {
 export function updateStatic() {
     if (!player.eating && !getGhostStatus()){
         if (!player.currentImage == 0) {
-            if (!getDirection() && !keysPressed['ArrowRight'] && !keysPressed['ArrowLeft'] && !keysPressed['ArrowUp'] && !keysPressed['ArrowDown'] && !keysPressed['d'] && !keysPressed['q'] && !keysPressed['z'] && !keysPressed['s']) {
+            if (!getDirection() && !movementKeyPressed()) {
                 player.currentImage = 0;
             }
         }
         else {
-            if (getDirection() || keysPressed['ArrowRight'] || keysPressed['ArrowLeft'] || keysPressed['ArrowUp'] || keysPressed['ArrowDown'] || keysPressed['d'] || keysPressed['q'] || keysPressed['z'] || keysPressed['s']) {
+            if (getDirection() || movementKeyPressed()) {
                 player.currentImage = 1;
             }
         }
@@ -124,10 +142,16 @@ export function updateStatic() {
 
 // Gestion des touches du clavier (pression)
 export function keyDownHandler(e) {
-    keysPressed[e.key] = true;  // Enregistre la touche enfoncée
+    keysPressed[e.code] = true;  // Enregistre la touche enfoncée
 }
 
 // Gestion des touches du clavier (relâchement)
 export function keyUpHandler(e) {
-    keysPressed[e.key] = false;  // Supprime la touche lorsqu'elle est relâchée
+    keysPressed[e.code] = false;  // Supprime la touche lorsqu'elle est relâchée
+}
+
+// Relâche toutes les touches : la fenêtre qui perd la main ne reçoit pas le
+// relâchement de celles qu'on tenait (B-0002).
+export function releaseAllKeys() {
+    keysPressed = {};
 }

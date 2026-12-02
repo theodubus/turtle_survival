@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0009 — Lot 4 de JA-0002 : les entrées, clavier, souris et tactile
 
-> statut : ouvert · origine : J-2026-12-02-M · lu : backlog@20572e96 · après : L-0008, T-0015, T-0016, T-0017, T-0018
+> statut : en cours · origine : J-2026-12-02-M · lu : backlog@20572e96 · après : L-0008, T-0015, T-0016, T-0017, T-0018 · utilisation-début : 1 %, 55 %
 
 Les entrées du joueur : `input.js` et `joystick.js`. Le clavier par
 position (B-0002), la souris hors du canvas (B-0003), le doigt sous le

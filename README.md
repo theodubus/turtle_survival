@@ -23,7 +23,7 @@ dont la densité augmente au fil du temps.
 
 | Action | Ordinateur | Mobile |
 |---|---|---|
-| Se déplacer | flèches directionnelles ou `ZQSD` | joystick tactile |
+| Se déplacer | flèches directionnelles, ou les touches à la place de `ZQSD` sur un clavier AZERTY (`WASD` sur un QWERTY) | joystick tactile |
 | Pause / quitter | boutons à l'écran | boutons à l'écran |
 
 ## Sous le capot
