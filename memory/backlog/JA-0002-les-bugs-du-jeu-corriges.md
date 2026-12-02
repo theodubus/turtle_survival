@@ -10,3 +10,6 @@ avant l'installation du socle : chaque bug constaté qui n'a pas été corrigé.
 Aucun ne se corrige sans l'humain : avant d'en corriger un, l'agent le lui
 réexplique, ils le reconfirment ensemble, puis l'humain valide (consigne
 C-0001@4df9d44b).
+
+À sa clôture, l'agent lève C-0011@6fe2d7d9, l'arbitrage de tous les bugs
+d'un coup, qui ne vaut que pour ce jalon (D-0021@034da499).

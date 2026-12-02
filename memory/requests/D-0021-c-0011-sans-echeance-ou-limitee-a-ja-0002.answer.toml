@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0021-c-0011-sans-echeance-ou-limitee-a-ja-0002.md, dont l'empreinte suit.
+reponse = "limiter"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "Oui d'autres bugs apparaîtront, mais 1. probablement pas 10 d'un coup (ici le but etait d'éviter de faire plein d'aller retour)\n2. Les bugs qu'on trouvera seront soit du legacy qu'on trouvera petit à petit donc arbitrage au fur et a mesure non gênant, soit des nouveaux bugs liés au nouveau développement, dont il n'y aura pas de doute sur la volonté humaine (car bug datant d'apres le socle)"
+empreinte = "sha256:0a313d36b6bf2a9ee023b737f22c42154a8be67aa9e74446b21fd3656d6c3ea9"
