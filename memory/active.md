@@ -19,7 +19,8 @@ L-0011 : l'agent la fusionne, sa CI verte (C-0009@7c7ee770).
 
 ## Prochaines étapes
 
-1. L-0012, le redimensionnement (T-0026, B-0005), revu à froid ; puis
+1. L-0012, le redimensionnement (T-0026, B-0005), revu à froid, dans la
+   session programmée par la passation (J-2026-12-02-AE) ; puis
    L-0013, la page et le README (T-0027, B-0011 f à h). JA-0002 se clôt
    avec le dernier, et C-0011@6fe2d7d9 se lève alors (D-0021@034da499).
 2. B-0015 reste en réserve jusqu'avant JA-0003 (D-0019@2d15be56).
