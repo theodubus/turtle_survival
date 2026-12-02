@@ -395,4 +395,82 @@ describe('les noms et l’extraction', () => {
             }
         }
     });
+
+    it('la recette de la chenille donne sa tête et ses quatre anneaux en huit directions, leurs versions rouges et la chenille de profil, dans un même cadre', () => {
+        const recette = JSON.parse(planche('wiggler.json'));
+        const animations = extraireRecette(recette, (f) => lirePng(planche(f)));
+        const huit = ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg'];
+        const etats = ['tete', 'anneau1', 'anneau2', 'anneau3', 'anneau4'];
+        const attendu = [
+            ['wiggler_tete', nomsDesFrames(64, huit)],
+            ['wiggler_tete_colere', nomsDesFrames(8, ['g'])],
+            ...[1, 2, 3, 4].map((k) => [`wiggler_anneau_${k}`, nomsDesFrames(64, huit)]),
+            ...[1, 2, 3, 4].map((k) => [`wiggler_anneau_colere_${k}`, nomsDesFrames(8, ['g'])]),
+            ['wiggler_colere', nomsDesFrames(40, etats)],
+            ['wiggler_profil_colere', nomsDesFrames(80, etats)],
+            ['wiggler_profil', nomsDesFrames(40, etats)],
+            ['wiggler_profil_pose', nomsDesFrames(5, etats)],
+        ];
+        expect(animations.map(({ animation, frames }) => [animation.nom, frames.map((f) => f.nom)])).toEqual(attendu);
+        const toutes = animations.flatMap(({ frames }) => frames);
+        expect(new Set(toutes.map((f) => `${f.image.largeur}×${f.image.hauteur}`))).toEqual(new Set(['60×51']));
+        // Le cadre commun pose l'appui en (30, 50) : la tête et les anneaux ont
+        // le sol sur la même ligne, la plus basse de leurs frames en médiane.
+        for (const { animation, frames } of animations) {
+            const bas = frames.map(({ image: im }) => {
+                const b = boite(im);
+                return b.y + b.hauteur - 1;
+            });
+            bas.sort((a, b) => a - b);
+            expect(bas[Math.floor(bas.length / 2)], animation.nom).toBe(49);
+        }
+    });
+
+    it('les cellules de la chenille ne coupent aucun sprite, et chaque pixel de la planche tombe dans une seule, hors des deux rangées de têtes en double', () => {
+        const recette = JSON.parse(planche('wiggler.json'));
+        const sa = lirePng(planche('wiggler.png'));
+        const fond = couleurDeFond(sa);
+        const plein = (x, y) => pixel(sa, x, y).some((v, i) => v !== fond[i]);
+        const couverture = new Uint8Array(sa.largeur * sa.hauteur);
+        for (const animation of recette.animations) {
+            animation.grilles.forEach((grille, g) => {
+                // Les têtes de profil se touchent, nez contre nuque, au pas exact
+                // de leurs cellules : la rangée les remplit d'un bord à l'autre.
+                const jointive = animation.etats && g === 0 && grille.colonnes > 1;
+                const liste = cellules(grille);
+                for (const c of liste) {
+                    for (let x = c.x; x < c.x + c.largeur; x++) {
+                        for (const y of [c.y, c.y + c.hauteur - 1]) expect(plein(x, y), `${animation.nom} (${c.x}, ${c.y})`).toBe(false);
+                        for (let y = c.y; y < c.y + c.hauteur; y++) couverture[y * sa.largeur + x] += 1;
+                    }
+                    for (const x of [c.x, c.x + c.largeur - 1]) {
+                        // une cellule posée contre le bord de la planche y touche le sprite
+                        if (jointive || x === 0) continue;
+                        for (let y = c.y; y < c.y + c.hauteur; y++) expect(plein(x, y), `${animation.nom} (${c.x}, ${c.y})`).toBe(false);
+                    }
+                }
+                if (jointive) {
+                    const avant = liste[0].x - 1;
+                    const apres = liste.at(-1).x + grille.largeur;
+                    for (let y = grille.y; y < grille.y + grille.hauteur; y++) {
+                        expect(plein(avant, y) || plein(apres, y), `${animation.nom} : la rangée déborde`).toBe(false);
+                    }
+                }
+            });
+        }
+        // Les rangées 10 et 11 des têtes (y 506 à 612) redisent les rangées 7 et 8,
+        // à une centaine de pixels près : elles ne sont pas prises.
+        const enDouble = (x, y) => x < 445 && y >= 506 && y <= 612;
+        let hors = 0;
+        let deux = 0;
+        for (let y = 0; y < sa.hauteur; y++) {
+            for (let x = 0; x < sa.largeur; x++) {
+                if (!plein(x, y)) continue;
+                const n = couverture[y * sa.largeur + x];
+                if (n === 0 && !enDouble(x, y)) hors += 1;
+                if (n > 1) deux += 1;
+            }
+        }
+        expect([hors, deux]).toEqual([0, 0]);
+    });
 });
