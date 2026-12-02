@@ -46,3 +46,12 @@ développement ; pas de pull request par tâche.
 La licence MIT ; des dépendances de développement seulement, le jeu servi
 tel quel, sans construction (D-0004) ; les navigateurs d'ordinateur et de
 mobile ; aucun délai.
+
+## F-0007 — Le jeu est gratuit, publié sur GitHub Pages pour l'humain et ses amis, sans visée commerciale ; ses sprites tirés de jeux existants restent
+
+> statut : validé · validation : D-0035 · source : J-2026-12-02-AQ · date : 2026-12-02
+
+Le jeu n'a pas d'autre destination que GitHub Pages, gratuit, pour
+l'humain et ses amis : aucune visée commerciale, aucune diffusion plus
+large. Les sprites qui reprennent des personnages de jeux existants
+restent donc, sans besoin pour les remplacer (D-0035).

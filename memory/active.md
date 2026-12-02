@@ -11,14 +11,18 @@ avant de les commencer (D-0031) : l'inventaire de JA-0003 est en cours
 avec lui. B-0015, la mutation par Stryker, ouvre JA-0003 (D-0033) ;
 B-0025, le classement, suit.
 
-L'humain a demandé les assets graphiques inutilisés avant de donner ses
-idées : relevé au journal (J-2026-12-02-AP).
+Avant les fonctionnalités, l'humain enrichit la bibliothèque d'assets
+(D-0036, B-0028) : il donne des planches de sprites, l'agent en extrait
+les frames, ils regardent les animations, puis décident des
+fonctionnalités. Les sprites tirés de jeux existants restent (F-0007).
+Le relevé des assets inutilisés est au journal (J-2026-12-02-AP).
 
 ## Prochaines étapes
 
-1. Recueillir les idées de l'humain pour JA-0003 : un besoin par idée,
-   dans le jalon ; la question d'intention d'abord pour celles dont la
-   conception n'est pas tranchée.
+1. B-0028 : à la première planche reçue, découper ses tâches (l'outil
+   d'extraction selon sa disposition), extraire, montrer les animations.
 2. Découper B-0015 en tâches, puis son lot : les deux fichiers protégés
    (l'adaptateur, le workflow hebdomadaire) reviennent à l'humain.
-3. JA-0004, à remplir avec l'humain à son tour : B-0009, B-0026, B-0027.
+3. Recueillir ensuite les idées de fonctionnalités de l'humain : un besoin
+   par idée dans JA-0003, la question d'intention d'abord.
+4. JA-0004, à remplir avec l'humain à son tour : B-0009, B-0026, B-0027.

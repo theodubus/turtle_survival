@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0036-avant-les-fonctionnalites-la-bibliotheque-d-assets.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "avant de penser à des fonctionnalités, j'aimerais dans un premier temps enrichir ma bibliothèque d'assets. \n\nvoici le protocole que je te propose, je te donne des sprite ou il faut extraire certaines frames, tu les extrait (si pertinent pourquoi pas se build un outil pour le faire correctement), puis ensuite on regarde l'animation / les animations que ça peut produire, et enfin en fonction de ça on décide de potentielles fonctionnalités, good ?"
+empreinte = "sha256:bb97a250fb0653058ffdb993a3c7a8e4f6b50a6af5ed1d79ce238b6bde30b0c6"
