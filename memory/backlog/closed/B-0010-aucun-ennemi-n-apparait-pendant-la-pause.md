@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0010 — Aucun ennemi n'apparaît pendant la pause
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442
+> statut : fait · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · ref : ce commit
 
 Dans `elements.js` (ligne 87), une vague d'ennemis est programmée par une
 suite de `setTimeout`, un ennemi toutes les 0,1 seconde, sur plusieurs
@@ -19,4 +19,4 @@ ils le reconfirment ensemble, puis l'humain valide (C-0001@4df9d44b).
 
 ## Satisfait quand
 
-- [ ] aucun ennemi n'apparaît pendant que le jeu est en pause, et la vague reprend où elle en était à la reprise
+- [x] aucun ennemi n'apparaît pendant que le jeu est en pause, et la vague reprend où elle en était à la reprise
