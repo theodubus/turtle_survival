@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0015 — La mutation par Stryker mesure la force des tests
 
-> statut : ouvert · origine : J-2026-11-30-C · lu : backlog@09598492 · réserve : à reconsidérer avant JA-0003 (décision de l'humain, D-0019@2d15be56) · trié : L-0006
+> statut : ouvert · origine : J-2026-11-30-C · lu : backlog@09598492 · réserve : à reconsidérer avec l'humain au cadrage de JA-0003, avant ses besoins (D-0019@2d15be56) · trié : L-0013
 
 La mutation modifie le code exprès (un `+` en `-`, un `<` en `<=`) et
 vérifie qu'un test au moins échoue : un mutant qui survit montre du code
