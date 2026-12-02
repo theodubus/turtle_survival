@@ -7,3 +7,9 @@ Les entrées du joueur : `input.js` et `joystick.js`. Le clavier par
 position (B-0002), la souris hors du canvas (B-0003), le doigt sous le
 joystick (B-0006), le coin (0, 0) et le second doigt (B-0011 c, d). Chaque
 correctif a son test qui échoue avant lui.
+
+## Revues
+
+### Passe 1 — 2026-12-02
+
+Commits : 71e0416..466401a
