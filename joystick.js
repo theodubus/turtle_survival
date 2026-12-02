@@ -12,6 +12,16 @@ var positions = {
 
 var angle = undefined;
 
+// Vrai pendant un glisser de la souris commencé dans le canvas.
+var mouseHeld = false;
+
+// La position d'un évènement dans le canvas, en pixels du dessin, où qu'il
+// ait lieu sur la page : le canvas y est centré, et bordé.
+function canvasPosition(e) {
+    const rect = canvas.getBoundingClientRect();
+    return [e.clientX - rect.left - canvas.clientLeft, e.clientY - rect.top - canvas.clientTop];
+}
+
 export function getDirection() {
     if (angle === undefined) return undefined;
     var radianAngle = -angle;
@@ -73,6 +83,7 @@ function touchMove(x, y) {
 }
 
 function touchEndOrCancel() {
+    mouseHeld = false;
     positions.fixedX
     = positions.fixedY
     = positions.innerX
@@ -92,16 +103,28 @@ canvas.addEventListener("touchmove", function(e) {
 canvas.addEventListener("touchend", touchEndOrCancel);
 canvas.addEventListener("touchcancel", touchEndOrCancel);
 
-// TODO: test mouse on pc
+// À la souris, le joystick se pose dans le canvas, puis se suit sur toute la
+// page, et se relâche où que ce soit (B-0003, D-0023).
 canvas.addEventListener("mousedown", function (e) {
-    touchStart(e.offsetX, e.offsetY);
+    if (positions.fixedX || positions.fixedY) return;
+    mouseHeld = true;
+    touchStart(...canvasPosition(e));
 });
 
-canvas.addEventListener("mousemove", function (e) {
-    touchMove(e.offsetX, e.offsetY);
+window.addEventListener("mousemove", function (e) {
+    if (!mouseHeld) return;
+    // Sans bouton enfoncé, le glisser est fini, même si son relâchement
+    // s'est perdu hors de la fenêtre.
+    if (e.buttons === 0) {
+        touchEndOrCancel();
+        return;
+    }
+    touchMove(...canvasPosition(e));
 });
 
-canvas.addEventListener("mouseup", touchEndOrCancel);
+window.addEventListener("mouseup", function () {
+    if (mouseHeld) touchEndOrCancel();
+});
 
 export function renderJoystick() {
     // Invert Y axis and turn into positive

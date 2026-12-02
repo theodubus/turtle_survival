@@ -5,12 +5,11 @@ import { chargerPartieVide, lancerPartie } from './partie.js';
 
 // Une même partie, sans apparition, sert à tous les tests. Les touches
 // passent par les écouteurs que la partie pose sur la fenêtre, le joystick
-// par les évènements de la souris sur le canvas ; chaque test appelle
+// par les évènements de la souris, posés sur le canvas ; chaque test appelle
 // lui-même les fonctions qu'il observe, entre deux images.
 //
-// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) : le
-// clic relâché hors du canvas (B-0003) ; le toucher au coin (0, 0) du canvas
-// (B-0011), le joystick étant posé ailleurs.
+// Bug connu, qui ne s'affirme dans aucun sens (ADR-0001, point 4) : le
+// toucher au coin (0, 0) du canvas (B-0011), le joystick étant posé ailleurs.
 
 const { entities } = getSettings();
 
@@ -56,8 +55,11 @@ const relacher = (...touches) => {
     for (const key of touches) window.dispatchEvent(toucheAzerty('keyup', key));
 };
 
-// Le joystick se pose où la souris s'enfonce, et pointe où elle va.
-const souris = (type, x, y) => canvas.canvas.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y }));
+// Le joystick se pose où la souris s'enfonce, et pointe où elle va. Ses
+// évènements, comme ceux d'un navigateur, remontent jusqu'à la fenêtre et
+// disent les boutons enfoncés (`buttons`) : le gauche, sauf au relâchement.
+const souris = (type, x, y, { cible = canvas.canvas, buttons = type === 'mouseup' ? 0 : 1 } = {}) =>
+    cible.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, buttons, bubbles: true }));
 const CENTRE = [200, 200];
 function pousserJoystick([dx, dy]) {
     souris('mousedown', ...CENTRE);
@@ -343,6 +345,47 @@ describe('le joystick : updateMovement', () => {
         pousserJoystick([40, 10]);
         expect(joystick.getAngle()).toBeTypeOf('number');
         souris('mousemove', ...CENTRE);
+        expect(joystick.getAngle()).toBeUndefined();
+        verifierDeplacement(deplacement(), [0, 0]);
+    });
+});
+
+describe('le joystick à la souris, hors du canvas (B-0003)', () => {
+    // Un glisser commencé dans le canvas se suit sur toute la page, et finit
+    // au relâchement, où qu'il ait lieu (D-0023).
+    const page = { cible: document.body };
+    const aDroiteDuCanvas = () => [canvas.getWidth() + 200, CENTRE[1]];
+
+    test('relâchée hors du canvas, la souris arrête la tortue', () => {
+        pousserJoystick([40, 0]);
+        souris('mousemove', ...aDroiteDuCanvas(), page);
+        souris('mouseup', ...aDroiteDuCanvas(), page);
+        expect(joystick.getAngle()).toBeUndefined();
+        verifierDeplacement(deplacement(), [0, 0]);
+    });
+
+    test('pendant un glisser sorti du canvas, la tortue suit la direction de la souris', () => {
+        pousserJoystick([40, 0]);
+        souris('mousemove', CENTRE[0], -200, page);
+        expect(joystick.getDirection()).toBe('h');
+        verifierDeplacement(deplacement(), [0, pas()]);
+        souris('mousemove', CENTRE[0] + 500, canvas.getHeight() + 300, page);
+        expect(joystick.getDirection()).toBe('bd');
+    });
+
+    test('relâchée dehors, la souris qui repasse sur le canvas sans bouton ne dirige pas la tortue', () => {
+        pousserJoystick([40, 0]);
+        souris('mousemove', ...aDroiteDuCanvas(), page);
+        souris('mouseup', ...aDroiteDuCanvas(), page);
+        souris('mousemove', CENTRE[0], CENTRE[1] + 40, { buttons: 0 });
+        expect(joystick.getAngle()).toBeUndefined();
+        verifierDeplacement(deplacement(), [0, 0]);
+    });
+
+    test("sans bouton, la souris ne dirige pas la tortue, même quand son relâchement s'est perdu", () => {
+        pousserJoystick([40, 0]);
+        souris('mousemove', ...aDroiteDuCanvas(), page);
+        souris('mousemove', CENTRE[0], CENTRE[1] + 40, { buttons: 0 });
         expect(joystick.getAngle()).toBeUndefined();
         verifierDeplacement(deplacement(), [0, 0]);
     });
