@@ -1,0 +1,17 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0032 — Les six rangées de goombas en feu de la planche 4 extraites, une animation par rangée
+
+> statut : ouvert · origine : J-2026-12-02-BD · besoin : B-0028 · lu : backlog@b0020b08
+
+Ce que l'humain veut de la planche 4, `sources/planches/goomba-storm.png`
+(D-0044) : « les goombas en feu », « une animation par ligne ». Les
+rangées 5 à 10 de la planche (J-2026-12-02-BD), au pas de 42 pixels :
+six animations, de 6 frames chacune, sauf la rangée 6, de 3. Une recette,
+`sources/planches/goomba-storm.json`, les extrait par l'outil
+(ADR-0002) ; chaque animation a son dossier, ses frames nommées `<n>.png`.
+
+## Fait quand
+
+- [ ] un test montre que la recette donne six animations, de 6, 3, 6, 6, 6 et 6 frames, nommées `<n>.png`, de même taille dans chaque animation
+- [ ] l'humain a vu les six en mouvement et dit lesquelles garder, ou ce qu'il a demandé de changer est fait et revu
+- [ ] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet

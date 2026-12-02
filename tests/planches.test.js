@@ -226,6 +226,30 @@ describe('les noms et l’extraction', () => {
         }
     });
 
+    it('la recette de la tempête de goombas donne six animations de goombas en feu, une par rangée', () => {
+        const recette = JSON.parse(planche('goomba-storm.json'));
+        const tempete = lirePng(planche('goomba-storm.png'));
+        const animations = recette.animations.map((a) => extraireAnimation(tempete, a));
+        expect(animations.map((frames) => frames.length)).toEqual([6, 3, 6, 6, 6, 6]);
+        for (const frames of animations) {
+            expect(frames.map((f) => f.nom)).toEqual(nomsDesFrames(frames.length));
+            expect(new Set(frames.map((f) => `${f.image.largeur}×${f.image.hauteur}`)).size).toBe(1);
+        }
+        // Aucune cellule ne coupe un sprite : leur bord n'a que le fond.
+        const fond = couleurDeFond(tempete);
+        for (const animation of recette.animations) {
+            for (const cellule of animation.grilles.flatMap(cellules)) {
+                const im = decouper(tempete, cellule);
+                for (let x = 0; x < im.largeur; x++) {
+                    for (const y of [0, im.hauteur - 1]) expect(pixel(im, x, y), `${animation.nom} (${cellule.x}, ${cellule.y})`).toEqual(fond);
+                }
+                for (let y = 0; y < im.hauteur; y++) {
+                    for (const x of [0, im.largeur - 1]) expect(pixel(im, x, y), `${animation.nom} (${cellule.x}, ${cellule.y})`).toEqual(fond);
+                }
+            }
+        }
+    });
+
     it('la recette des goombas redonne, à l’octet, les frames versées dans assets', () => {
         const recette = JSON.parse(planche('goombas.json'));
         const goombas = lirePng(planche('goombas.png'));
