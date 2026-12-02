@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0031-avant-de-commencer-le-jalon-3-puis-le-4-on-les-rem.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "ok, avant de commencer le jalon 3, on va le remplir (idem pour le 4 il faudra le remplir) ou on va lister un peu tout ce qu'on veut faire dedans"
+empreinte = "sha256:3c344daf9b2e4495b0f36e5e155200376c432fed773a22476307ef688cc58200"
