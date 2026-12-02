@@ -1,0 +1,18 @@
+{
+    "planche": "goombas.png",
+    "animations": [
+        {
+            "nom": "goomba",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [{ "x": 0, "y": 0, "largeur": 30, "hauteur": 24, "colonnes": 8, "lignes": 8 }]
+        },
+        {
+            "nom": "goomba_cage",
+            "grilles": [
+                { "x": 5, "y": 266, "largeur": 70, "hauteur": 64, "pasX": 82, "colonnes": 14, "lignes": 1 },
+                { "x": 5, "y": 333, "largeur": 70, "hauteur": 63, "pasX": 82, "colonnes": 14, "lignes": 1 },
+                { "x": 5, "y": 398, "largeur": 70, "hauteur": 59, "pasX": 82, "colonnes": 14, "lignes": 1 }
+            ]
+        }
+    ]
+}
