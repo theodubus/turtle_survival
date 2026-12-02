@@ -14,12 +14,16 @@ ADR-0003) ; la marche des goombas dans `assets/goomba/`, la cage en trois
 états dans `assets/goomba_cage/`, validées, livrées par la pull request
 #22, fusionnée.
 
-Reprise dans une session neuve (J-2026-12-02-AX) : l'aperçu des planches,
-numérotées (la 1 faite), réaffiché à l'humain (C-0015@45082cb7) ; il
-choisit la suivante et dit quoi en extraire.
+L-0015 en cours (D-0042) : la planche 1 reprise. T-0030, le groupe sans
+cage en état `libre` de `goomba_cage`, calé sur la cage, extrait hors du
+dépôt ; T-0031, l'enchaînement jusqu'à la dispersion, montré
+(J-2026-12-02-AZ). Attendu de l'humain : valider `libre`, et le test de la
+recette des goombas qui passerait de 42 à 56 frames de cage.
 
 ## Prochaines étapes
 
-1. La planche que l'humain choisit : sa réponse consignée en séance, puis
-   un lot par planche, sa recette, ses aperçus, sa validation.
-2. B-0015, puis les fonctionnalités de JA-0003, puis JA-0004.
+1. Sur sa réponse : la recette et son test commités, les 14 frames
+   `libre` versées dans `assets/goomba_cage/`, L-0015 relu et clos ; ce
+   qu'il dit de l'enchaînement, au journal.
+2. La planche suivante, l'aperçu réaffiché (C-0015@45082cb7).
+3. B-0015, puis les fonctionnalités de JA-0003, puis JA-0004.
