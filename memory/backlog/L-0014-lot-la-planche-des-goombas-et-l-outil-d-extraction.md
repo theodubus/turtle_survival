@@ -14,3 +14,6 @@ Fichiers : `outils/`, `tests/planches.test.js`,
 ### Passe 1 — 2026-12-02
 
 Commits : 4948414..1473e8a
+
+- Revue adversariale par un sous-agent (opus) : aucun bloquant, rien au backlog, huit constats écartés (journal J-2026-12-02-AT).
+- Ouvre : rien
