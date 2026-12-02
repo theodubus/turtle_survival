@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0043-valider-l-etat-libre-de-goomba-cage-et-le-test-la.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "je valide libre et le changement du test\n\nl'enchainement est propre"
+empreinte = "sha256:2c44d6f346d91328f911bdc16b05354c7e2f734646e3089a657484c8e85230c5"
