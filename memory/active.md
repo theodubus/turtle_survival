@@ -10,20 +10,18 @@ B-0028 (D-0036), avant B-0015 (D-0037) puis B-0025 : les planches de
 de jeux existants restent (F-0007). Les planches 1 (goombas) et 4
 (tempête de goombas) sont faites.
 
-L-0018, en cours : la planche 8, la chenille (D-0049, D-0050).
-T-0035 : la recette `sources/planches/wiggler.json`, quatorze animations
-dans le cadre `wiggler` (J-2026-12-02-BO). T-0036 et T-0037 : la chenille
-assemblée de profil et dans les huit directions (J-2026-12-02-BP),
-refaite selon D-0051 (J-2026-12-02-BS) : les rangées C et D sont une pose
-enroulée (anneaux `bd`, `bd`, `b`, `b`), donc la chenille droite prend
-les rangées `d` et `g` des blocs B ; la tête plus près ; l'onde proposée.
-Les cinq GIF montrés sont dans `sources/apercus/wiggler/`.
+L-0018, en cours : la planche 8, la chenille (D-0049, D-0050). T-0035 :
+la recette `sources/planches/wiggler.json` (J-2026-12-02-BO). T-0036,
+T-0037 : la chenille assemblée, refaite deux fois (D-0051, D-0052) : la
+chenille droite prend les rangées `d` et `g` des blocs B
+(J-2026-12-02-BS) ; la tête relevée de 17 px et l'onde de Super Mario
+World (J-2026-12-02-BT). T-0038 : la chenille qui s'énerve. Les GIF
+montrés sont dans `sources/apercus/wiggler/`.
 
 ## Prochaines étapes
 
-1. Le jugement de l'humain sur `4-chenille-profil-refaite.gif` et
-   `5-chenille-huit-directions-refaite.gif` : ce qu'il garde (directions,
-   écarts, onde), ou ce qu'il faut encore changer.
+1. Le jugement de l'humain sur les GIF 6, 7 et 8 : ce qu'il garde (tête,
+   onde, rythme, transition), ou ce qu'il faut encore changer.
 2. Puis ce qu'il garde se verse dans `assets/` par la recette, un test à
    l'octet ; les écarts gardés des assemblages s'écrivent là où le jeu les
    retrouvera, un test les lit.
