@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0042-b-0028-quelle-planche-de-l-apercu-reaffiche-traite.md, dont l'empreinte suit.
+reponse = "1"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "en fait, je voudrais une autre animation pour la 1\n\nprendre les images du pack de goombas sans cage (a aligner donc sur les différentes versions avec les cages)\n\n---\n\net aussi, la position 0 des goombas sans cage n'a que des goombas en position neutre, je me demande si ça serait possible de partir de la position neutre, puis faire une substritution par des goombas front en position neutre, puis ensuite que ces goombas se dispersent\n\nl'idéal serait même d'avoir un enchainement : cage qui se casse sur plusieurs vague et qui change d'état a certains moments (pas forcément à l'état 0, puis jusqu'à se casser (donc goombas sans cage), puis dispertion\n\nce dernier gif ne nécessiterai pas plus d'images que celles qu'on a déjà découpées (a part les goombas sans cage à faire) donc pas besoin d'extract en plus mais j'aimerais juste voir ce que donnerait l'enchainement\n\nnon pas les goombas tournés, les goombas de face juste au dessus des cages"
+empreinte = "sha256:c6d54cbd89544ff37a0e467a83ab3c6f5860b876c4f2b33d8be29f33fbff6879"
