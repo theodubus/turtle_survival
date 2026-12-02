@@ -7,3 +7,9 @@ Le mode fantôme : `game.js`, `projecteur.js`, `elements.js`, `player.js`.
 Le délai du premier projecteur (B-0004), la source du faisceau (B-0007), la
 nourriture (B-0008), le bonus de vitesse (B-0011 e). B-0009 est reporté en
 JA-0004 (D-0029@3114a1ec).
+
+## Revues
+
+### Passe 1 — 2026-12-02
+
+Commits : faaf5b8..2a832ba
