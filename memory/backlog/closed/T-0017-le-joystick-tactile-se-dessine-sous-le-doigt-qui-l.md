@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0017 — Le joystick tactile se dessine sous le doigt qui le pose
 
-> statut : ouvert · origine : J-2026-12-02-M · besoin : B-0006 · lu : backlog@20572e96
+> statut : fait · origine : J-2026-12-02-M · besoin : B-0006 · lu : backlog@20572e96 · ref : ce commit
 
 Un commit : `joystick.js` prend la position d'un doigt par rapport au canvas
 (`clientX` moins le bord du canvas), comme pour la souris ; mesuré avant :
@@ -10,5 +10,5 @@ Un commit : `joystick.js` prend la position d'un doigt par rapport au canvas
 
 ## Fait quand
 
-- [ ] un doigt posé dessine le joystick centré sous lui, le canvas étant décalé dans la page : un test, qui échoue avant
-- [ ] la direction donnée par un doigt qui glisse ne change pas : un test
+- [x] un doigt posé dessine le joystick centré sous lui, le canvas étant décalé dans la page : un test, qui échoue avant
+- [x] la direction donnée par un doigt qui glisse ne change pas : un test

@@ -391,6 +391,72 @@ describe('le joystick à la souris, hors du canvas (B-0003)', () => {
     });
 });
 
+describe('le joystick tactile : renderJoystick, getAngle et getDirection (B-0006)', () => {
+    // Un évènement tactile, tel que l'envoie un écran : `touches`, les doigts
+    // posés, `changedTouches`, ceux qu'il concerne. jsdom n'a pas `Touch` : un
+    // doigt est un objet qui en porte les champs que lit le jeu.
+    const doigt = (identifier, clientX, clientY) => ({ identifier, clientX, clientY });
+    function toucher(type, concernes, poses) {
+        const evenement = new TouchEvent(type, { bubbles: true, cancelable: true });
+        Object.defineProperty(evenement, 'changedTouches', { value: concernes });
+        Object.defineProperty(evenement, 'touches', { value: poses });
+        canvas.canvas.dispatchEvent(evenement);
+    }
+
+    // Le canvas, centré dans la page, n'en touche pas le coin : son bord est
+    // à (150, 50) de celui de l'écran.
+    const BORD = [150, 50];
+    const surEcran = ([x, y]) => [x + BORD[0], y + BORD[1]];
+    beforeEach(() => {
+        vi.spyOn(canvas.canvas, 'getBoundingClientRect').mockReturnValue({
+            x: BORD[0], y: BORD[1], left: BORD[0], top: BORD[1],
+            right: BORD[0] + canvas.getWidth(), bottom: BORD[1] + canvas.getHeight(),
+            width: canvas.getWidth(), height: canvas.getHeight(),
+        });
+    });
+    afterEach(() => {
+        toucher('touchcancel', [doigt(0, 0, 0)], []);
+        canvas.canvas.getBoundingClientRect.mockRestore();
+    });
+
+    // Les centres des deux cercles que dessine `renderJoystick` : le fixe,
+    // puis celui qui bouge.
+    function centresDessines() {
+        const centres = [];
+        canvas.ctx.arc = (x, y) => centres.push([x, y]);
+        try {
+            joystick.renderJoystick();
+        } finally {
+            delete canvas.ctx.arc;
+        }
+        return centres;
+    }
+
+    test('un doigt posé dessine le joystick centré sous lui, et le doigt qui glisse y entraîne le cercle mobile', () => {
+        const pose = surEcran(CENTRE);
+        toucher('touchstart', [doigt(0, ...pose)], [doigt(0, ...pose)]);
+        expect(centresDessines()).toEqual([CENTRE, CENTRE]);
+        const glisse = surEcran([CENTRE[0] + 20, CENTRE[1] - 10]);
+        toucher('touchmove', [doigt(0, ...glisse)], [doigt(0, ...glisse)]);
+        expect(centresDessines()).toEqual([CENTRE, [CENTRE[0] + 20, CENTRE[1] - 10]]);
+    });
+
+    test.each([
+        [[40, -40], 'hd'],
+        [[-60, 0], 'g'],
+        [[0, 70], 'b'],
+    ])('un doigt qui glisse de %j dirige la tortue vers « %s », à sa vitesse', ([dx, dy], direction) => {
+        const pose = surEcran(CENTRE);
+        const glisse = surEcran([CENTRE[0] + dx, CENTRE[1] + dy]);
+        toucher('touchstart', [doigt(0, ...pose)], [doigt(0, ...pose)]);
+        toucher('touchmove', [doigt(0, ...glisse)], [doigt(0, ...glisse)]);
+        expect(joystick.getDirection()).toBe(direction);
+        expect(joystick.getAngle()).toBeCloseTo(-Math.atan2(dy, dx), 12);
+        const v = pas() / Math.hypot(dx, dy);
+        verifierDeplacement(deplacement(), [-dx * v, -dy * v]);
+    });
+});
+
 describe('updateWorldPosition, avec updateEnemiesPosition et updateTargets', () => {
     // Une entité est à l'écran en `x - world.x`, un projecteur en `x + world.x`.
     const ecranEntite = (x, y) => [x - monde.world.x, y - monde.world.y];

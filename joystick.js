@@ -15,11 +15,12 @@ var angle = undefined;
 // Vrai pendant un glisser de la souris commencé dans le canvas.
 var mouseHeld = false;
 
-// La position d'un évènement dans le canvas, en pixels du dessin, où qu'il
-// ait lieu sur la page : le canvas y est centré, et bordé.
-function canvasPosition(e) {
+// La position d'un évènement de souris ou d'un doigt dans le canvas, en
+// pixels du dessin, où qu'il soit sur la page : le canvas y est centré, et
+// bordé.
+function canvasPosition(point) {
     const rect = canvas.getBoundingClientRect();
-    return [e.clientX - rect.left - canvas.clientLeft, e.clientY - rect.top - canvas.clientTop];
+    return [point.clientX - rect.left - canvas.clientLeft, point.clientY - rect.top - canvas.clientTop];
 }
 
 export function getDirection() {
@@ -92,12 +93,14 @@ function touchEndOrCancel() {
     = undefined;
 }
 
+// Un doigt se prend dans le canvas, comme la souris : le joystick se dessine
+// sous lui (B-0006).
 canvas.addEventListener("touchstart", function(e) {
-    touchStart(e.touches[0].clientX, e.touches[0].clientY);
+    touchStart(...canvasPosition(e.touches[0]));
 });
 
 canvas.addEventListener("touchmove", function(e) {
-    touchMove(e.touches[0].clientX, e.touches[0].clientY)
+    touchMove(...canvasPosition(e.touches[0]));
 });
 
 canvas.addEventListener("touchend", touchEndOrCancel);
