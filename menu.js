@@ -22,18 +22,21 @@ for (let i = 0; i < numImages; i++) {
 }
 
 
+// La place et la largeur des boutons se calculent à chaque lecture, à la
+// taille du canvas : après un redimensionnement, la zone cliquable est celle
+// du bouton dessiné (B-0005).
 let leaderboardRect = {
-    x: getWidth() / 8 - 5,
-    y: 39*getHeight()/48,
-    width: getWidth() - getWidth() / 4,
+    get x() { return getWidth() / 8 - 5; },
+    get y() { return 39*getHeight()/48; },
+    get width() { return getWidth() - getWidth() / 4; },
     height: 70,
     isHovered: false
 }
 
 let playRect = {
-    x: getWidth() / 8 - 5,
-    y: 32*getHeight()/48,
-    width: getWidth() - getWidth() / 4,
+    get x() { return getWidth() / 8 - 5; },
+    get y() { return 32*getHeight()/48; },
+    get width() { return getWidth() - getWidth() / 4; },
     height: 70,
     isHovered: false
 }

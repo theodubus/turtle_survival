@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0005 — Les boutons et les distances d'apparition suivent le redimensionnement de la fenêtre
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442
+> statut : fait · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · ref : J-2026-12-02-AI
 
 Plusieurs dimensions sont calculées une seule fois, au chargement, à partir
 de la taille du canvas : les zones cliquables des boutons (`pause.js`,
@@ -20,5 +20,5 @@ ils le reconfirment ensemble, puis l'humain valide (C-0001@4df9d44b).
 
 ## Satisfait quand
 
-- [ ] après un redimensionnement de la fenêtre ou une rotation, dans le menu comme en partie, chaque bouton répond au clic là où il est dessiné
-- [ ] les ennemis et les objets apparaissent à des distances adaptées à la nouvelle taille
+- [x] après un redimensionnement de la fenêtre ou une rotation, dans le menu comme en partie, chaque bouton répond au clic là où il est dessiné
+- [x] les ennemis et les objets apparaissent à des distances adaptées à la nouvelle taille

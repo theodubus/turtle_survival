@@ -53,22 +53,27 @@ export function updateEnemiesPosition(dx, dy) {
 export const enemySpawnInterval = getSettings().entities.enemySpawnInterval;
 
 
+// Les rayons d'apparition se calculent à chaque lecture, à la taille du
+// canvas : ils suivent le redimensionnement de la fenêtre (B-0005).
+
 // Rayon minimal et maximal autour du joueur où les ennemis peuvent apparaître
 const enemySpawnRadius = {
-    min: Math.round(Math.max(getWidth(), getHeight())*0.80) / dividerRadius,
-    max: Math.round(Math.max(getWidth(), getHeight())*1) / dividerRadius,
+    get min() { return Math.round(Math.max(getWidth(), getHeight())*0.80) / dividerRadius; },
+    get max() { return Math.round(Math.max(getWidth(), getHeight())*1) / dividerRadius; },
 };
 
-// Rayon minimal et maximal autour du joueur où les ennemis peuvent apparaître
+// Rayon minimal et maximal autour du joueur où la nourriture, les étoiles et
+// les fantômes peuvent apparaître
 const elementSpawnRadius = {
-    min: Math.round(Math.max(getWidth(), getHeight())*0.9) / dividerRadius,
-    max: Math.round(Math.max(getWidth(), getHeight())*2) / dividerRadius,
+    get min() { return Math.round(Math.max(getWidth(), getHeight())*0.9) / dividerRadius; },
+    get max() { return Math.round(Math.max(getWidth(), getHeight())*2) / dividerRadius; },
 };
 
-// Rayon minimal et maximal autour du joueur où les ennemis peuvent apparaître
+// Rayon minimal et maximal autour du joueur où les étoiles peuvent apparaître
+// en mode fantôme
 const elementSpawnRadiusGhost = {
-    min: Math.round(Math.max(getWidth(), getHeight())*0.8) / dividerRadius,
-    max: Math.round(Math.max(getWidth(), getHeight())*1.2) / dividerRadius,
+    get min() { return Math.round(Math.max(getWidth(), getHeight())*0.8) / dividerRadius; },
+    get max() { return Math.round(Math.max(getWidth(), getHeight())*1.2) / dividerRadius; },
 };
 
 // Délai entre deux ennemis d'une même vague, en millisecondes
