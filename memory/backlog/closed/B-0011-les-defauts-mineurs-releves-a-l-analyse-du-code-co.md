@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0011 — Les défauts mineurs relevés à l'analyse du code corrigés
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442
+> statut : fait · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · ref : J-2026-12-02-AK
 
 Des défauts mineurs relevés à l'analyse du code, chacun peu visible :
 
@@ -33,4 +33,4 @@ ils le reconfirment ensemble, puis l'humain valide (C-0001@4df9d44b).
 
 ## Satisfait quand
 
-- [ ] chacun de ces défauts est corrigé, ou écarté par l'humain
+- [x] chacun de ces défauts est corrigé, ou écarté par l'humain
