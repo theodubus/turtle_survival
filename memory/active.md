@@ -5,17 +5,15 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-B-0001, le premier bug de JA-0002, choisi par l'agent (D-0017@16d45f61) :
-son comportement est mesuré dans Chromium et montré à l'humain
-(J-2026-12-02-A). C-0010 fixe l'ordre : l'humain confirme le comportement,
-puis juge si c'est un vrai bug ou un choix voulu ; la correction ne vient
-qu'ensuite.
+L-0006 livré (J-2026-12-02-C, J-2026-12-02-D) : B-0001 corrigé, B-0018 et
+JA-0001 satisfaits. Sa pull request se fusionne par l'agent, sa CI verte
+(C-0009@7c7ee770).
 
 ## Prochaines étapes
 
-1. Attendre la réponse de l'humain sur B-0001 : comportement confirmé, vrai
-   bug, et ce que fait le joystick ramené pile au centre.
-2. S'il valide : une tâche, le correctif et son test de régression, qui
-   échoue sur le commit d'avant ; il satisfait aussi la dernière case de
-   B-0018, puis JA-0001.
-3. Les autres bugs de JA-0002, un par un, de la même façon (C-0010).
+1. JA-0002, bug par bug, selon C-0010@7d58e1e5 : l'agent montre le
+   comportement (mesure, vidéo), l'humain le confirme et juge si c'est un
+   vrai bug, puis la correction. Le prochain : l'agent en propose un, comme
+   l'humain l'a laissé choisir le premier (D-0017@16d45f61).
+2. B-0015 (la mutation par Stryker) : sa condition de réserve est atteinte ;
+   la question revient à l'humain.
