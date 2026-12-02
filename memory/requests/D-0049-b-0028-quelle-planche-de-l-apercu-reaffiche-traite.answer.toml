@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0049-b-0028-quelle-planche-de-l-apercu-reaffiche-traite.md, dont l'empreinte suit.
+reponse = "8"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "wigler, 8"
+empreinte = "sha256:3251049ba34274b693ca0555b28a3190c0b482aa6c95659814599843f19eba30"
