@@ -13,8 +13,10 @@ extraire, montrer l'animation, la faire valider. Le but : collecter des
 animations ; les fonctionnalités se décideront plus tard. Les sprites
 tirés de jeux existants restent (F-0007).
 
-Passation manuelle (J-2026-12-02-AR) : aucune pull request ouverte ; la
-branche porte la mémoire du jour et les planches.
+Reprise de la passation (J-2026-12-02-AS) sur `ccr-b526ec47-9ah6cd` :
+aucune pull request ouverte ; la branche porte la mémoire du jour et les
+planches. L'aperçu des onze planches est montré à l'humain, qui choisit la
+première. B-0029 : la branche d'avant à supprimer, par l'humain.
 
 ## Prochaines étapes
 
