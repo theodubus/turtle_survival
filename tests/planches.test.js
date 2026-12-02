@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
     boite,
     caler,
+    calerParAppui,
     cellules,
     couleurDeFond,
     creerImage,
@@ -17,6 +18,7 @@ import {
     ecrirePng,
     extraireAnimation,
     extrairePlanche,
+    extraireRecette,
     lirePng,
     nomsDesFrames,
 } from '../outils/planches.js';
@@ -127,6 +129,64 @@ describe('le calage', () => {
     });
 });
 
+describe('le calage par appui (ADR-0004)', () => {
+    it('calerParAppui pose chaque frame par son appui dans un cadre commun, centré en largeur sur lui', () => {
+        const a = image(3, 4, VIDE, [[0, 2, ROUGE]]);
+        const b = image(6, 6, VIDE, [[4, 1, ROUGE], [4, 4, ROUGE]]);
+        const { frames, appui } = calerParAppui([[{ image: a, appui: [2, 3] }], [{ image: b, appui: [4, 5] }]]);
+        // Le pixel de a, deux colonnes à gauche de son appui, élargit le cadre
+        // des deux côtés : l'appui reste au milieu.
+        expect(appui).toEqual([2, 4]);
+        const [[a2], [b2]] = frames;
+        expect([a2.largeur, a2.hauteur, b2.largeur, b2.hauteur]).toEqual([4, 4, 4, 4]);
+        expect(boite(a2)).toEqual({ x: 0, y: 3, largeur: 1, hauteur: 1 });
+        expect(boite(b2)).toEqual({ x: 2, y: 0, largeur: 1, hauteur: 4 });
+        expect([pixel(a2, 0, 3), pixel(b2, 2, 0), pixel(b2, 2, 3)]).toEqual([ROUGE, ROUGE, ROUGE]);
+    });
+
+    it('calerParAppui refuse une frame vide', () => {
+        expect(() => calerParAppui([[{ image: image(2, 2, VIDE), appui: [1, 2] }]])).toThrow(/vide/);
+    });
+
+    it('extraireRecette cale ensemble un cadre, prend la planche de chaque animation, et refuse un cadre sans appui ou un appui sans cadre', () => {
+        const VERT = [30, 200, 30, 255];
+        const planches = {
+            'a.png': image(4, 3, BLEU, [[1, 1, ROUGE], [3, 0, ROUGE], [3, 1, ROUGE], [3, 2, ROUGE]]),
+            'b.png': image(2, 2, BLEU, [[1, 1, VERT]]),
+        };
+        const lus = [];
+        const lire = (f) => {
+            lus.push(f);
+            return planches[f];
+        };
+        const recette = {
+            planche: 'a.png',
+            animations: [
+                { nom: 'x', cadre: 'c', grilles: [{ x: 0, y: 0, largeur: 2, hauteur: 3, colonnes: 1, lignes: 1, appui: [1, 2] }] },
+                { nom: 'y', planche: 'b.png', cadre: 'c', grilles: [{ x: 0, y: 0, largeur: 2, hauteur: 2, colonnes: 1, lignes: 1, appui: [1, 2] }] },
+                { nom: 'z', grilles: [{ x: 2, y: 0, largeur: 2, hauteur: 3, colonnes: 1, lignes: 1 }] },
+            ],
+        };
+        const [x, y, z] = extraireRecette(recette, lire);
+        expect([x.animation.nom, y.animation.nom, z.animation.nom]).toEqual(['x', 'y', 'z']);
+        expect(lus).toContain('b.png');
+        // x et y, d'un même cadre, ont la même taille et leurs pixels sur l'appui.
+        const [fx] = x.frames.map((f) => f.image);
+        const [fy] = y.frames.map((f) => f.image);
+        expect([fx.largeur, fx.hauteur, fy.largeur, fy.hauteur]).toEqual([2, 1, 2, 1]);
+        expect(pixel(fx, 1, 0)).toEqual(ROUGE);
+        expect(pixel(fy, 1, 0)).toEqual(VERT);
+        // z, sans cadre, se cale seule : sa colonne rouge, serrée.
+        expect([z.frames[0].nom, z.frames[0].image.largeur, z.frames[0].image.hauteur]).toEqual(['1.png', 1, 3]);
+        const sansAppui = structuredClone(recette);
+        delete sansAppui.animations[1].grilles[0].appui;
+        expect(() => extraireRecette(sansAppui, lire)).toThrow(/chaque grille doit donner son appui/);
+        const sansCadre = structuredClone(recette);
+        delete sansCadre.animations[0].cadre;
+        expect(() => extraireRecette(sansCadre, lire)).toThrow(/un appui sans cadre/);
+    });
+});
+
 describe('les noms et l’extraction', () => {
     it('nomsDesFrames suit la convention des assets, avec ou sans directions', () => {
         expect(nomsDesFrames(3)).toEqual(['1.png', '2.png', '3.png']);
@@ -222,6 +282,103 @@ describe('les noms et l’extraction', () => {
             const cale = egaux(libre, fermee, 0, 0);
             for (const [dx, dy] of [[-2, 0], [-1, 0], [1, 0], [2, 0], [0, -2], [0, -1], [0, 1], [0, 2]]) {
                 expect(egaux(libre, fermee, dx, dy), `libre_${n} décalé de (${dx}, ${dy})`).toBeLessThan(cale);
+            }
+        }
+    });
+
+    it('la recette de la tempête de goombas donne six animations de goombas en feu, une par rangée', () => {
+        const recette = JSON.parse(planche('goomba-storm.json'));
+        const tempete = lirePng(planche('goomba-storm.png'));
+        const animations = recette.animations
+            .filter((a) => a.nom.startsWith('goomba_feu'))
+            .map((a) => extraireAnimation(tempete, a));
+        expect(animations.map((frames) => frames.length)).toEqual([6, 3, 6, 6, 6, 6]);
+        for (const frames of animations) {
+            expect(frames.map((f) => f.nom)).toEqual(nomsDesFrames(frames.length));
+            expect(new Set(frames.map((f) => `${f.image.largeur}×${f.image.hauteur}`)).size).toBe(1);
+        }
+        // Aucune cellule ne coupe un sprite : leur bord n'a que le fond, sur la
+        // planche de son animation.
+        for (const animation of recette.animations) {
+            const sa = lirePng(planche(animation.planche ?? recette.planche));
+            const fond = couleurDeFond(sa);
+            for (const cellule of animation.grilles.flatMap(cellules)) {
+                const im = decouper(sa, cellule);
+                for (let x = 0; x < im.largeur; x++) {
+                    for (const y of [0, im.hauteur - 1]) expect(pixel(im, x, y), `${animation.nom} (${cellule.x}, ${cellule.y})`).toEqual(fond);
+                }
+                for (let y = 0; y < im.hauteur; y++) {
+                    for (const x of [0, im.largeur - 1]) expect(pixel(im, x, y), `${animation.nom} (${cellule.x}, ${cellule.y})`).toEqual(fond);
+                }
+            }
+        }
+    });
+
+    it('la recette de la tempête de goombas donne aussi la bouffée blanche, six frames de 30 × 30', () => {
+        const recette = JSON.parse(planche('goomba-storm.json'));
+        const bouffee = recette.animations.find((a) => a.nom === 'bouffee');
+        const frames = extraireAnimation(lirePng(planche('goomba-storm.png')), bouffee);
+        expect(frames.map((f) => f.nom)).toEqual(nomsDesFrames(6));
+        expect(new Set(frames.map((f) => `${f.image.largeur}×${f.image.hauteur}`))).toEqual(new Set(['30×30']));
+    });
+
+    it('la famille du goomba en feu se cale dans un même cadre, les pieds du goomba au même point', () => {
+        const recette = JSON.parse(planche('goomba-storm.json'));
+        const animations = extraireRecette(recette, (f) => lirePng(planche(f)));
+        const famille = animations.filter(({ animation }) => animation.cadre === 'goomba_feu');
+        expect(famille.map(({ animation }) => animation.nom)).toEqual([
+            'goomba_feu',
+            'goomba_feu_envol',
+            'goomba_feu_monte',
+            'goomba_feu_tombe',
+            'goomba_feu_bascule',
+            'goomba_feu_renverse',
+            'bouffee',
+            'goomba_face',
+        ]);
+        const tailles = new Set(famille.flatMap(({ frames }) => frames.map((f) => `${f.image.largeur}×${f.image.hauteur}`)));
+        expect(tailles.size).toBe(1);
+        const face = famille.find(({ animation }) => animation.nom === 'goomba_face').frames;
+        expect(face.map((f) => f.nom)).toEqual(nomsDesFrames(9, ['fermee', 'entrouverte', 'ouverte']));
+        // Le corps du goomba, ses pixels sombres : son milieu et le bas de ses
+        // pieds, au même point debout, en feu, qui monte, qui tombe, et normal ;
+        // le milieu au milieu du cadre, que le retournement garde en place.
+        const pieds = (im) => {
+            let x0 = Infinity;
+            let x1 = -1;
+            let y1 = -1;
+            for (let y = 0; y < im.hauteur; y++) {
+                for (let x = 0; x < im.largeur; x++) {
+                    const [r, g, b, a] = pixel(im, x, y);
+                    if (a !== 0 && r < 190 && g < 120 && b < 100) {
+                        x0 = Math.min(x0, x);
+                        x1 = Math.max(x1, x);
+                        y1 = Math.max(y1, y);
+                    }
+                }
+            }
+            return [(x0 + x1 + 1) / 2, y1 + 1];
+        };
+        const premiere = (nom, frame = '1.png') =>
+            famille.find(({ animation }) => animation.nom === nom).frames.find((f) => f.nom === frame).image;
+        const debout = premiere('goomba_feu');
+        expect(debout.largeur % 2).toBe(0);
+        const [mx, bas] = pieds(debout);
+        expect(mx).toBe(debout.largeur / 2);
+        for (const im of [premiere('goomba_feu_monte'), premiere('goomba_feu_tombe'), premiere('goomba_face', 'fermee_2.png')]) {
+            const [x, y] = pieds(im);
+            expect(Math.abs(x - mx)).toBeLessThanOrEqual(1);
+            expect(Math.abs(y - bas)).toBeLessThanOrEqual(1);
+        }
+    });
+
+    it('la recette de la tempête de goombas redonne, à l’octet, les frames versées dans assets', () => {
+        const recette = JSON.parse(planche('goomba-storm.json'));
+        const ASSETS = join(PLANCHES, '..', '..', 'assets');
+        for (const { animation, frames } of extraireRecette(recette, (f) => lirePng(planche(f)))) {
+            expect(readdirSync(join(ASSETS, animation.nom)).sort()).toEqual(frames.map((f) => f.nom).sort());
+            for (const { nom, image: im } of frames) {
+                expect(ecrirePng(im).equals(readFileSync(join(ASSETS, animation.nom, nom))), `${animation.nom}/${nom}`).toBe(true);
             }
         }
     });

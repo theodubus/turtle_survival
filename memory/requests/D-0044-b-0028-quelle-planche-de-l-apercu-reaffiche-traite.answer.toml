@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0044-b-0028-quelle-planche-de-l-apercu-reaffiche-traite.md, dont l'empreinte suit.
+reponse = "4"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "la 4 goomba-storm, je veux qu'on découpe les goombas en feu\n\nfais une animation par ligne de goomba en feu\n\net en utilisant des frames goombas des lignes 1, 2, 3, 4, essaye de me faire une animation de goomba qui part vert le haut, ralentis, puis retombe (haut->bas droit ou parabole)"
+empreinte = "sha256:d87b04347276c07bc51dcdc958160b8ef43158dc7612c7206e874c8fc005d900"

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0048-les-animations-des-sauts-composes-se-gardent-dans.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "oui garde les animations dans un dossier au dépôt\n\nune fois que tu as fini d'enregistrer et tout et que c'est prêt lance la session suivante pour que je puisse travailler sur la planche suivante, je déciderai de la planche en question dans la session"
+empreinte = "sha256:c7a3a416eb4f301c320d7ca1b3ea71755edab8f6eef95cb3b4ee1b8e6bad1f44"

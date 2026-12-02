@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0046-le-lot-montre-aussi-la-bouffee-blanche-et-un-goomb.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "je veux aussi voir ce que ça peut donner avec la bouffée blanche\n\naussi, ça serait envisageable de prendre des frames de goomba qui sautent dans la planche 1 (voir image, récupérer les vraies dans la planche originale) pour faire un goomba normal -> prend feu et décole -> atteris\n\nessaye de faire de ton mieux et à la fin du tout me donner un / des gifs avec toutes les animations qu'on a produites ce lot pour que je puisse tout voir et review"
+empreinte = "sha256:3ee4025b8e0179d5701e71a6418610c8ca80f47a03c2e60d05065925d2b14ff9"
