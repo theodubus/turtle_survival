@@ -1,16 +1,12 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { tailleAuChargement } from './page.js';
 import { chargerPartieVide } from './partie.js';
 
 // Le redimensionnement du canvas et l'image du décor. Le jeu se charge par
 // `game.js`, sous faux minuteurs : la partie ne se lance pas, ces deux
-// fonctions s'appellent directement.
-//
-// Bug connu, qui ne s'affirme dans aucun sens (ADR-0001, point 4) : les
-// boutons et les distances d'apparition ne suivent pas le redimensionnement,
-// qui n'est écouté qu'une fois la partie lancée (B-0005).
+// fonctions s'appellent directement. Ce que le redimensionnement de la
+// fenêtre entraîne, les boutons et les distances d'apparition, se teste dans
+// `redimensionnement.test.js` (B-0005).
 
 let canvas;
 let joueur;
@@ -27,32 +23,6 @@ afterAll(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
 });
-
-// La taille que la page donne au canvas, à son chargement, dans une fenêtre
-// de cette taille : le script en ligne d'`index.html`, exécuté tel quel sur
-// une page et une fenêtre fictives. Aucune borne n'est recopiée ici.
-const page = new DOMParser().parseFromString(
-    readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'index.html'), 'utf8'),
-    'text/html',
-);
-const scriptsEnLigne = [...page.querySelectorAll('script:not([src])')].map((script) => script.textContent);
-
-function tailleAuChargement(innerWidth, innerHeight) {
-    const crees = [];
-    const documentFictif = {
-        createElement: () => {
-            const element = {};
-            crees.push(element);
-            return element;
-        },
-        body: { appendChild() {} },
-    };
-    for (const script of scriptsEnLigne) {
-        new Function('document', 'window', script)(documentFictif, { innerWidth, innerHeight });
-    }
-    expect(crees).toHaveLength(1);
-    return { width: crees[0].width, height: crees[0].height };
-}
 
 describe('resizeCanvas', () => {
     const fenetreInitiale = { innerWidth: window.innerWidth, innerHeight: window.innerHeight };

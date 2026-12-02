@@ -9,24 +9,27 @@ let paused = false;
 let timePause = 0;
 
 
+// La place et la largeur des boutons se calculent à chaque lecture, à la
+// taille du canvas : après un redimensionnement, la zone cliquable est celle
+// du bouton dessiné (B-0005).
 let menuRect = {
-    x: 11*getWidth() / 80,
-    y: 2*getHeight()/3,
-    width: getWidth()/3,
+    get x() { return 11*getWidth() / 80; },
+    get y() { return 2*getHeight()/3; },
+    get width() { return getWidth()/3; },
     height: 60,
     isHovered: false
 }
 
 let resumeRect = {
-    x: (69*getWidth() / 80) - (getWidth()/3),
-    y: 2*getHeight()/3,
-    width: getWidth()/3,
+    get x() { return (69*getWidth() / 80) - (getWidth()/3); },
+    get y() { return 2*getHeight()/3; },
+    get width() { return getWidth()/3; },
     height: 60,
     isHovered: false
 }
 
 let pauseRect = {
-    x: getWidth() - 80,
+    get x() { return getWidth() - 80; },
     y: 0,
     width: 80,
     height: 30,

@@ -326,10 +326,13 @@ export function deathTransition(frame){
 
 }
 
+// La place et la largeur du bouton se calculent à chaque lecture, à la
+// taille du canvas : après un redimensionnement, la zone cliquable est celle
+// du bouton dessiné (B-0005).
 let reloadRect = {
-    x: getWidth() / 8 - 5,
-    y: 7*getHeight()/10,
-    width: getWidth() - getWidth() / 4,
+    get x() { return getWidth() / 8 - 5; },
+    get y() { return 7*getHeight()/10; },
+    get width() { return getWidth() - getWidth() / 4; },
     height: 70,
     isHovered: false
 }

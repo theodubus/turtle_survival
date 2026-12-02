@@ -238,10 +238,12 @@ function launchGame(waitTime) {
     window.addEventListener('keydown', keyDownHandler);
     window.addEventListener('keyup', keyUpHandler);
     window.addEventListener('blur', releaseAllKeys);
-    window.addEventListener('resize', resizeCanvas);
     startTime = Date.now();
     waveEnemy();
     setTimeout(() => {requestAnimationFrame(gameLoop)}, waitTime);
 }
 
+// Le canvas suit la taille de la fenêtre dès le menu, pas seulement en partie
+// (B-0005).
+window.addEventListener('resize', resizeCanvas);
 menuLoop();
