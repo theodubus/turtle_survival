@@ -11,6 +11,7 @@ let player;
 let elements;
 let projecteur;
 let monde;
+let canvas;
 
 const reglages = getSettings();
 
@@ -20,6 +21,7 @@ beforeAll(async () => {
     elements = await import('../elements.js');
     projecteur = await import('../projecteur.js');
     monde = await import('../world.js');
+    canvas = await import('../canvas.js');
     player = joueur.player;
     lancerPartie(jeu);
 });
@@ -94,6 +96,13 @@ describe('eat', () => {
         expect(player.eating).toBe(true);
         finirRepas();
         expect(player.hp).toBe(player.maxHp - 3);
+    });
+
+    test("drawPlayer, à la fin du repas, ne laisse plus aucun point en attente (B-0012, correction n° 4)", () => {
+        player.hp = player.maxHp - 5;
+        joueur.eat(3);
+        finirRepas();
+        expect(player.pendingHp).toBe(0);
     });
 
     test("pendant l'invincibilité, rend les points aussitôt, sans animation", () => {
@@ -211,5 +220,59 @@ describe('activateGhost et deactivateGhost', () => {
         } finally {
             Math.random.mockRestore();
         }
+    });
+});
+
+describe("drawInvincibilityBar : la barre d'invincibilité et de vitesse", () => {
+    const { star } = reglages.entities;
+
+    // Les largeurs des rectangles que la barre dessine : son fond, puis la
+    // part de la durée qui reste.
+    function largeurs() {
+        const rectangles = vi.fn();
+        canvas.ctx.fillRect = rectangles;
+        try {
+            joueur.drawInvincibilityBar();
+        } finally {
+            delete canvas.ctx.fillRect;
+        }
+        return rectangles.mock.calls.map(([, , largeur]) => largeur);
+    }
+
+    // Double le réglage `nom` de l'étoile le temps de `faire`, qui le reçoit.
+    function doubler(nom, faire) {
+        const avant = star[nom];
+        star[nom] = 2 * avant;
+        try {
+            faire(star[nom]);
+        } finally {
+            star[nom] = avant;
+        }
+    }
+
+    test("part pleine, puis se vide au rythme de la durée d'invincibilité des réglages (B-0012, correction n° 2)", () => {
+        doubler('invincibleDuration', (duree) => {
+            joueur.invinciblePlayer(duree);
+            const [fond, reste] = largeurs();
+            expect(fond).toBeGreaterThan(0);
+            expect(reste).toBeCloseTo(fond, 9);
+            avancer(duree * 500);
+            const [, moitie] = largeurs();
+            expect(Math.abs(moitie / fond - 0.5)).toBeLessThan(0.02);
+        });
+    });
+
+    test('en mode fantôme, part pleine pour la durée de vitesse des réglages (B-0012, correction n° 2)', () => {
+        doubler('speedDuration', (duree) => {
+            joueur.activateGhost();
+            try {
+                player.speedUntil = jeu.elapsedTime * 1000 + duree * 1000;
+                const [fond, reste] = largeurs();
+                expect(fond).toBeGreaterThan(0);
+                expect(reste).toBeCloseTo(fond, 9);
+            } finally {
+                joueur.deactivateGhost();
+            }
+        });
     });
 });

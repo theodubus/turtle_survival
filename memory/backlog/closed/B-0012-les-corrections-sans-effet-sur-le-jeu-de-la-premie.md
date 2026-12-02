@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0012 — Les corrections sans effet sur le jeu de la première analyse intégrées
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442
+> statut : fait · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · ref : ce commit
 
 Avant l'installation du socle, une première analyse du code a corrigé sept
 erreurs sans effet sur le jeu. Elles vivent sur la branche
@@ -44,7 +44,12 @@ interface, mais n'ont pas été relues sous le socle. Rien ne s'intègre avant
 que l'agent les ait réexpliquées à l'humain, qu'ils les aient reconfirmées
 ensemble, et que l'humain l'ait validé (C-0001@4df9d44b).
 
+Bilan, à la clôture de L-0011 : les corrections 1, 2, 3, 4 et 6 sont
+intégrées par T-0024 ; la n° 5 n'a plus d'objet, T-0023 retirant la liste
+des minuteries qu'elle vidait ; la n° 7 est sortie des bugs par l'humain
+(D-0028@c60f8cb1).
+
 ## Satisfait quand
 
-- [ ] chacune des sept corrections est intégrée à la branche par défaut, ou écartée par l'humain
-- [ ] la partie se joue comme avant, de la mise en route à l'écran de fin
+- [x] chacune des sept corrections est intégrée à la branche par défaut, ou écartée par l'humain
+- [x] la partie se joue comme avant, de la mise en route à l'écran de fin

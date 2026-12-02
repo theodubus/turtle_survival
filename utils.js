@@ -5,8 +5,18 @@ export function now() {
     return elapsedTime * 1000;
 }
 
+// Un tirage uniforme dans ]0, 1[ : un tirage nul se refait, son logarithme
+// étant infini (B-0011)
+function randomNonZero() {
+    let u = Math.random();
+    while (u === 0) {
+        u = Math.random();
+    }
+    return u;
+}
+
 export function generateNormalRandom(mean, stdDev) {
-    let u1 = Math.random(); // Un nombre aléatoire entre 0 et 1
+    let u1 = randomNonZero(); // Un nombre aléatoire entre 0 (exclu) et 1
     let u2 = Math.random(); // Un autre nombre aléatoire entre 0 et 1
     let z0 = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
     
@@ -33,7 +43,7 @@ export function getExponentialRandom(lambda) {
 }
 
 export function getNormalRandom(mean, stdDev) {
-    let U1 = Math.random();
+    let U1 = randomNonZero();
     let U2 = Math.random();
     let Z0 = Math.sqrt(-2.0 * Math.log(U1)) * Math.cos(2.0 * Math.PI * U2);
     return Z0 * stdDev + mean;

@@ -145,9 +145,8 @@ describe('la difficulté', () => {
     });
 });
 
-// Les ennemis d'une vague qui apparaissent pendant la pause sont un défaut
-// connu (B-0010) : la partie de ces tests n'a pas de vague, et ce cas ne
-// s'affirme dans aucun sens.
+// La partie de ces tests n'a pas de vague : qu'aucun ennemi d'une vague ne
+// naisse pendant la pause s'affirme avec les vagues (`elements.test.js`).
 describe('la pause', () => {
     test('pauseGame arrête le temps de jeu ; unpauseGame le reprend sans compter la pause', () => {
         const debut = jeu.timerTime;

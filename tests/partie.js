@@ -21,8 +21,6 @@ export async function chargerPartie(regler = () => {}) {
         ],
     });
     regler(getSettings());
-    // La transition écrit chaque image en console : le test la fait taire.
-    vi.spyOn(console, 'log').mockImplementation(() => {});
     return import('../game.js');
 }
 

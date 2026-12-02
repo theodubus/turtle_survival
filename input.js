@@ -130,7 +130,7 @@ export function updateDirection() {
 
 export function updateStatic() {
     if (!player.eating && !getGhostStatus()){
-        if (!player.currentImage == 0) {
+        if (player.currentImage !== 0) {
             if (!getDirection() && !movementKeyPressed()) {
                 player.currentImage = 0;
             }

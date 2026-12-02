@@ -57,7 +57,7 @@ describe('now', () => {
 
 // Box-Muller : z = √(−2 ln u1) · cos(2π u2), puis z · écart type + moyenne.
 // u1 = e^(−1/2) donne √(−2 ln u1) = 1 : z vaut alors cos(2π u2).
-// Le cas u1 = 0, un logarithme de 0, est un défaut connu (B-0011) : sauté.
+// Un tirage u1 nul, dont le logarithme est infini, se refait (B-0011).
 describe.each([
     ['generateNormalRandom', generateNormalRandom],
     ['getNormalRandom', getNormalRandom],
@@ -87,6 +87,13 @@ describe.each([
     test('ne s\'écarte pas de la moyenne quand l\'écart type est nul', () => {
         tirages(0.3, 0.7);
         expect(tirer(42, 0)).toBe(42);
+    });
+
+    test('refait un tirage u1 nul : la valeur reste finie, tirée du tirage suivant (B-0011)', () => {
+        tirages(0, U1_UNITE, 0);
+        expect(tirer(2000, 500)).toBeCloseTo(2500, 9);
+        tirages(0, 0, Math.exp(-2), 0);
+        expect(tirer(10, 1.5)).toBeCloseTo(13, 9);
     });
 });
 

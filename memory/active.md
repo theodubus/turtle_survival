@@ -11,15 +11,16 @@ revenir vers l'humain (C-0011@6fe2d7d9). Chaque correction garde les
 coefficients et les formules (C-0013@45b73f9b). B-0009 et B-0026 attendent
 JA-0004.
 
-L-0009, les entrées, et L-0010, le mode fantôme, sont clos (J-2026-12-02-T,
-J-2026-12-02-Y) : B-0002, B-0003, B-0004, B-0006, B-0007 et B-0008 sont
-satisfaits ; B-0011 garde ses points a, b et f à h.
+L-0009, les entrées, L-0010, le mode fantôme, et L-0011, les minuteries et
+le nettoyage, sont clos (J-2026-12-02-T, J-2026-12-02-Y, J-2026-12-02-AD) :
+B-0002, B-0003, B-0004, B-0006, B-0007, B-0008, B-0010 et B-0012 sont
+satisfaits ; B-0011 garde ses points f à h. La pull request #19 porte
+L-0011 : l'agent la fusionne, sa CI verte (C-0009@7c7ee770).
 
 ## Prochaines étapes
 
-1. L-0011, les minuteries et le nettoyage (T-0023 à T-0025), quand
-   l'humain demande la reprise dans une session neuve : la chaîne s'est
-   arrêtée après L-0010, deux lots menés sans son message.
-2. Puis L-0012 (revu à froid), L-0013 ; JA-0002 se clôt avec le dernier, et
-   C-0011@6fe2d7d9 se lève alors (D-0021@034da499).
-3. B-0015 reste en réserve jusqu'avant JA-0003 (D-0019@2d15be56).
+1. L-0012, le redimensionnement (T-0026, B-0005), revu à froid, dans la
+   session programmée par la passation (J-2026-12-02-AE) ; puis
+   L-0013, la page et le README (T-0027, B-0011 f à h). JA-0002 se clôt
+   avec le dernier, et C-0011@6fe2d7d9 se lève alors (D-0021@034da499).
+2. B-0015 reste en réserve jusqu'avant JA-0003 (D-0019@2d15be56).
