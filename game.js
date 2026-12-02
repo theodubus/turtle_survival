@@ -104,6 +104,11 @@ function projectorHandle(){
         updateProjecteurs();
         projectorDamage();
     }
+    else {
+        // Hors du mode fantôme, l'heure du prochain projecteur s'efface : à
+        // chaque entrée, le premier attend son délai (B-0004).
+        nextProjecteur = undefined;
+    }
 }
 
 function gameLoop() {

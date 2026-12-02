@@ -486,7 +486,8 @@ export function drawEnemy(enemy) {
     let addGreen = 0;
     let reduceScale = 1;
     if (getGhostStatus()){
-        if (enemy.heightMultiplier != 1){
+        // Seuls les ennemis, verts en mode fantôme, s'allongent (B-0008).
+        if (enemy.type == 'enemy'){
             addGreen = getSettings().entities.greenEnemy.heightAddition;
         }
         reduceScale = getSettings().entities.ghost.reduceScale;
@@ -532,7 +533,10 @@ export function drawEnemy(enemy) {
     // if (true){
         // temps depuis lequel on a changé l'image
         const timeSinceChange = now() - enemy.lastChange;
-        if (timeSinceChange > enemy.animationSpeed || (getGhostStatus() && timeSinceChange > enemy.greenAnimationSpeed)) {
+        // En mode fantôme, seuls les ennemis verts prennent leur rythme ; les
+        // autres entités gardent le leur (B-0008).
+        let greenEnemy = getGhostStatus() && enemy.type == 'enemy';
+        if (timeSinceChange > enemy.animationSpeed || (greenEnemy && timeSinceChange > enemy.greenAnimationSpeed)) {
             // Mettez à jour l'index de l'image actuelle, max entre 1 et le resultat 
             if (!checkPause()){
                 if (enemy.type == "ghost"){

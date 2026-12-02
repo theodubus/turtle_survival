@@ -6,11 +6,6 @@ import { avancer, chargerPartieVide, lancerPartie } from './partie.js';
 // Une même partie, sans apparition, sert à tous les tests. Hors du mode
 // fantôme, la boucle de partie dessine les projecteurs sans les déplacer :
 // chaque test les pose, puis appelle lui-même les fonctions qu'il observe.
-//
-// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) :
-// l'origine du faisceau (`x_ori`), qui se déplace dans le mauvais repère
-// (B-0007) ; le délai du premier projecteur, que `game.js` ne remet pas à
-// chaque passage en mode fantôme (B-0004).
 
 const { projector } = getSettings();
 
@@ -278,6 +273,95 @@ describe('updateProjecteurs', () => {
     });
 });
 
+describe('updateProjecteurs : la source du faisceau', () => {
+    // Fait tourner la partie `duree` ms à `hz` images par seconde, comme un
+    // écran de cette fréquence, et appelle `chaqueImage` après chacune. Les
+    // faux minuteurs donnent une image toutes les 16 ms : le temps de
+    // l'appel, le test les remplace par des images à la milliseconde la plus
+    // proche de k / hz s ; la partie mesure la durée de chacune.
+    function tourner(hz, duree, chaqueImage) {
+        const imageSuivante = globalThis.requestAnimationFrame;
+        let actif = true;
+        let debut;
+        let k = 0;
+        globalThis.requestAnimationFrame = (rappel) => {
+            debut ??= Date.now();
+            k += 1;
+            return setTimeout(() => {
+                rappel(Date.now());
+                if (actif) chaqueImage();
+            }, debut + Math.round((k * 1000) / hz) - Date.now());
+        };
+        try {
+            avancer(duree);
+        } finally {
+            actif = false;
+            globalThis.requestAnimationFrame = imageSuivante;
+        }
+    }
+
+    // Pose un projecteur, la source de son faisceau à `ecart` px à sa gauche
+    // à l'écran, et sa cible loin de lui.
+    function poserASource(ecart) {
+        const p = ajouter();
+        placer(p, [0, 0]);
+        p.x_ori = p.x + monde.world.x - ecart;
+        [p.target_X, p.target_Y] = [p.x + 1000, p.y];
+        return p;
+    }
+
+    // Une mise à jour, le projecteur tenu immobile : sa vitesse remise à zéro.
+    function mettreAJourImmobile(p) {
+        p.speed = 0;
+        projecteur.updateProjecteurs();
+    }
+
+    // La vitesse que l'humain a choisie, en px par seconde de jeu (D-0025).
+    const VITESSE_SOURCE = 30;
+
+    test.each([60, 120])('avance de 30 px/s à %i images par seconde (D-0025)', (hz) => {
+        const p = poserASource(500);
+        const releves = [];
+        tourner(hz, 2000, () => {
+            mettreAJourImmobile(p);
+            releves.push([jeu.elapsedTime, p.x_ori]);
+        });
+        // Les premières images mettent la cadence en route : la mesure part
+        // de la dixième.
+        expect(releves.length).toBeGreaterThan(hz);
+        const [t0, x0] = releves[10];
+        const [t1, x1] = releves.at(-1);
+        expect(x1).toBeLessThan(p.x + monde.world.x);
+        expect((x1 - x0) / (t1 - t0)).toBeCloseTo(VITESSE_SOURCE, 1);
+    });
+
+    test("s'arrête près de la position du projecteur à l'écran, sans osciller, la tortue ayant bougé", () => {
+        // La tortue a bougé : le monde a glissé sous elle.
+        const depart = { ...monde.world };
+        monde.world.x += 400;
+        monde.world.y -= 150;
+        try {
+            const p = poserASource(20);
+            const ecran = p.x + monde.world.x;
+            const positions = [];
+            tourner(60, 2000, () => {
+                mettreAJourImmobile(p);
+                positions.push(p.x_ori);
+            });
+            // Elle avance vers le projecteur sans le dépasser, puis s'arrête à
+            // un pixel au plus, et ne bouge plus.
+            positions.forEach((x, i) => {
+                expect(x).toBeLessThanOrEqual(ecran);
+                if (i > 0) expect(x).toBeGreaterThanOrEqual(positions[i - 1]);
+            });
+            expect(ecran - positions.at(-1)).toBeLessThanOrEqual(1);
+            expect(new Set(positions.slice(positions.length / 2)).size).toBe(1);
+        } finally {
+            Object.assign(monde.world, depart);
+        }
+    });
+});
+
 describe('updateTargets', () => {
     test('loin de la tortue, la cible recule du déplacement du monde ; près, elle reste ; sans cible, rien', () => {
         const [loin, pres, sansCible] = jusqua(3);
@@ -292,5 +376,39 @@ describe('updateTargets', () => {
         expect([pres.target_X, pres.target_Y]).toEqual([30, 40]);
         expect(sansCible.target_X).toBeUndefined();
         expect(sansCible.target_Y).toBeUndefined();
+    });
+});
+
+describe('le premier projecteur du mode fantôme (game.js)', () => {
+    // La partie tourne en mode fantôme jusqu'au premier projecteur, et rend
+    // le temps qu'il a mis à venir, en millisecondes.
+    function attenteDuPremier() {
+        const debut = jeu.elapsedTime * 1000;
+        for (let i = 0; i < 1000 && projecteur.getProjecteurs().length === 0; i++) avancer(16);
+        expect(projecteur.getProjecteurs().length).toBe(1);
+        return jeu.elapsedTime * 1000 - debut;
+    }
+
+    test("attend le même délai à chaque entrée en mode fantôme, même longtemps après la précédente (B-0004)", () => {
+        // Hasard fixé : chaque délai tiré a la même valeur.
+        tirages();
+        try {
+            joueur.activateGhost();
+            const premiere = attenteDuPremier();
+            joueur.deactivateGhost();
+            // Plus longtemps hors du mode fantôme que l'attente d'un projecteur
+            // au suivant.
+            avancer(20000);
+            joueur.activateGhost();
+            const seconde = attenteDuPremier();
+            joueur.deactivateGhost();
+
+            // Le premier projecteur n'apparaît pas à l'entrée, mais des images
+            // plus tard ; à l'image près, après le même délai.
+            expect(premiere).toBeGreaterThan(100);
+            expect(Math.abs(seconde - premiere)).toBeLessThanOrEqual(32);
+        } finally {
+            if (joueur.getGhostStatus()) joueur.deactivateGhost();
+        }
     });
 });

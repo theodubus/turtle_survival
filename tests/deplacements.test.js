@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 // `settings.js` est le seul module qui se charge avant `game.js` (ADR-0001).
 import { getSettings } from '../settings.js';
-import { chargerPartieVide, lancerPartie } from './partie.js';
+import { avancer, chargerPartieVide, lancerPartie } from './partie.js';
 
 // Une même partie, sans apparition, sert à tous les tests. Les touches
 // passent par les écouteurs que la partie pose sur la fenêtre, le joystick
@@ -167,6 +167,29 @@ describe('le clavier : updateMovement, keyDownHandler et keyUpHandler', () => {
             joueur.deactivateGhost();
         }
     });
+
+    test.runIf(entities.star.speedMultiplierGhost !== entities.ghost.speedMultiplier)(
+        "le bonus d'une étoile prise en mode fantôme s'éteint à sa sortie : rentrée avant son terme, la tortue va à la vitesse du fantôme (B-0011)",
+        () => {
+            joueur.activateGhost();
+            try {
+                appuyer('ArrowUp');
+                // Une étoile prise en mode fantôme accélère la tortue pour
+                // la durée des réglages (elements.js).
+                const terme = maintenant() + entities.star.speedDuration * 1000;
+                player.speedUntil = terme;
+                verifierDeplacement(deplacement(), [0, pas(entities.star.speedMultiplierGhost)]);
+
+                joueur.deactivateGhost();
+                avancer(1000);
+                joueur.activateGhost();
+                expect(maintenant()).toBeLessThan(terme);
+                verifierDeplacement(deplacement(), [0, pas(entities.ghost.speedMultiplier)]);
+            } finally {
+                joueur.deactivateGhost();
+            }
+        },
+    );
 });
 
 describe('le clavier : updateDirection', () => {

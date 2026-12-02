@@ -15,6 +15,9 @@ else {
 }
 
 let baseSpeed = playerSpeed * getSettings().projector.playerSpeedRatio;
+// Vitesse de la source du faisceau, en px/s : celle qu'elle avait à 60 images
+// par seconde, 0,5 px par image (D-0025).
+const sourceSpeed = 30;
 let thetaError = Math.PI;
 let maxProjecteurs = 1;
 
@@ -228,14 +231,13 @@ export function updateProjecteurs(){
             projecteur.speed = baseSpeed;
         }
 
-        // rapprocher l'origine du projecteur de sa position actuelle
-        if (Math.abs(projecteur.x_ori - projecteur.x) > 1){
-            if (projecteur.x_ori < projecteur.x + world.x){
-                projecteur.x_ori += 0.5;
-            }
-            else {
-                projecteur.x_ori -= 0.5;
-            }
+        // Rapproche la source du faisceau de la position du projecteur à
+        // l'écran, toutes deux dans ce repère, à vitesse fixe quelle que soit
+        // la cadence, sans la dépasser (B-0007).
+        let ecart = projecteur.x + world.x - projecteur.x_ori;
+        if (Math.abs(ecart) > 1){
+            let pas = Math.min(Math.abs(ecart), sourceSpeed * getDeltaTime());
+            projecteur.x_ori += Math.sign(ecart) * pas;
         }
 
         return;
