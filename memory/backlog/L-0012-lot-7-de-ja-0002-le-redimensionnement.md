@@ -6,3 +6,9 @@
 Le redimensionnement (B-0005) : `game.js`, `canvas.js`, `menu.js`,
 `pause.js`, `player.js`, `elements.js`. Le plus gros correctif, seul dans
 son lot ; revu à froid.
+
+## Revues
+
+### Passe 1 — 2026-12-02
+
+Commits : 3fd9a45..b1d697a
