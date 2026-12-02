@@ -5,10 +5,13 @@ import { getDeltaTime } from "./game.js";
 import { getSettings } from './settings.js';
 import { now } from './utils.js';
 
-// Les touches enfoncées, notées par leur place sur le clavier (`e.code`), pas
-// par le caractère qu'elles produisent (`e.key`), que Maj et Verr. Maj
-// changent entre l'appui et le relâchement (B-0002) : les lettres sont à la
-// place de ZQSD sur un clavier AZERTY, de WASD sur un QWERTY (D-0024).
+// Les touches enfoncées : à la place de chacune sur le clavier (`e.code`), ce
+// qu'elle commande, noté à son appui. Une lettre commande par sa place, pas
+// par son caractère (`e.key`), que Maj et Verr. Maj changent entre l'appui
+// et le relâchement (B-0002) : à la place de ZQSD sur un clavier AZERTY, de
+// WASD sur un QWERTY (D-0024). Une flèche commande par ce qu'elle produit :
+// le pavé numérique, Verr. Num éteint, en donne à ses propres places. Chaque
+// touche se relâche par sa place.
 let keysPressed = {};
 
 const DROITE = ['ArrowRight', 'KeyD'];
@@ -16,9 +19,10 @@ const GAUCHE = ['ArrowLeft', 'KeyA'];
 const HAUT = ['ArrowUp', 'KeyW'];
 const BAS = ['ArrowDown', 'KeyS'];
 
-// Vrai si l'une de ces touches est enfoncée.
+// Vrai si une touche enfoncée commande l'une de celles-ci.
 function pressed(codes) {
-    return codes.some((code) => keysPressed[code]);
+    const commands = Object.values(keysPressed);
+    return codes.some((code) => commands.includes(code));
 }
 
 // Vrai si une touche de déplacement est enfoncée.
@@ -142,12 +146,12 @@ export function updateStatic() {
 
 // Gestion des touches du clavier (pression)
 export function keyDownHandler(e) {
-    keysPressed[e.code] = true;  // Enregistre la touche enfoncée
+    keysPressed[e.code] = e.key?.startsWith('Arrow') ? e.key : e.code;
 }
 
 // Gestion des touches du clavier (relâchement)
 export function keyUpHandler(e) {
-    keysPressed[e.code] = false;  // Supprime la touche lorsqu'elle est relâchée
+    delete keysPressed[e.code];
 }
 
 // Relâche toutes les touches : la fenêtre qui perd la main ne reçoit pas le

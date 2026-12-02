@@ -13,3 +13,6 @@ correctif a son test qui échoue avant lui.
 ### Passe 1 — 2026-12-02
 
 Commits : 71e0416..466401a
+
+- Bloquant : le pavé numérique, Verr. Num éteint, ne déplaçait plus la tortue (constat écarté par le relecteur, requalifié par l'agent : une régression)
+- Ouvre : rien

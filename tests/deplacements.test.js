@@ -239,6 +239,24 @@ describe('le clavier : les touches par leur place, et releaseAllKeys quand la fe
         touche('keyup', 'z', 'KeyZ');
     });
 
+    // Verr. Num éteint, le pavé numérique envoie des flèches, à ses propres
+    // places ; allumé, des chiffres, qui ne déplacent pas la tortue.
+    test.each([
+        ['Numpad6', 'ArrowRight', '6', [-1, 0]],
+        ['Numpad4', 'ArrowLeft', '4', [1, 0]],
+        ['Numpad8', 'ArrowUp', '8', [0, 1]],
+        ['Numpad2', 'ArrowDown', '2', [0, -1]],
+    ])('la touche %s du pavé numérique, qui envoie « %s », déplace la tortue, et se relâche par sa place', (code, fleche, chiffre, [ux, uy]) => {
+        touche('keydown', fleche, code);
+        const v = pas();
+        verifierDeplacement(deplacement(), [ux * v, uy * v]);
+        touche('keyup', chiffre, code);
+        verifierDeplacement(deplacement(), [0, 0]);
+        touche('keydown', chiffre, code);
+        verifierDeplacement(deplacement(), [0, 0]);
+        touche('keyup', chiffre, code);
+    });
+
     test('la fenêtre qui perd la main relâche toutes les touches', () => {
         appuyer('ArrowUp', 'q');
         const v = pas() / Math.SQRT2;
