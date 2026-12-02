@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0026 — L'exposant des promenades de la nourriture et du fantôme arbitré, et son commentaire mis d'accord
 
-> statut : ouvert · origine : J-2026-12-02-M · lu : backlog@4f55ab0a
+> statut : ouvert · origine : J-2026-12-02-M · lu : backlog@436555bd
 
 `getRandomPointInCircle` (`utils.js`) tire les points que visent la
 nourriture (cercle de 75 px) et le fantôme (150 px) à une distance du
