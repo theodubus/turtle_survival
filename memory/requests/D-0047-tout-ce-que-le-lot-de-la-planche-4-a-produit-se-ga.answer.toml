@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0047-tout-ce-que-le-lot-de-la-planche-4-a-produit-se-ga.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "ok on garde tout dans le doute\nmais certains éléments ne seront pour l'instant inutilisés (on garde juste comme le travail est déjà fait, mais pour l'instant je n'y vois aucun usage)\nce que je vois comme utile :\n\n* toutes les animations avec du feu\n* la bouffée\n* la transition normal -> feu\n\net pas utile pour l'instant\n\n* la boule\n* ce qui sert à faire des sauts sans feu\n\nLes cas que j'imagine :\n\n* goomba qui décole/monte enflammé\n* goomba qui descend (après un saut ou non)\n* parabole (pas saut droit ni boule)\n* bouffée en option (pas encore décidé des condition, mais ça peut être par exemple si on tombe sur un ennemi)\n\nles cas que je viens de citer ne changent logiquement pas la liste des images à prendre (pour ça normalement ce que j'ai dit plus haut suffit), mais je le dis ici pour un peu se projeter au niveau de l'usage (et si jamais ça a une importance sur comment on stocke les images/animations pour l'instant)\n\n\naussi, potentiellement prévoir une version symétrique des animations feu pour faire des paraboles dans l'autre sens, je sais pas si c'est mieux de prévoir les frames d'avance ou de retourner dynamiquement quand on aura besoin de l'animation"
+empreinte = "sha256:cfa327c30a4830a7c58f699455db2562f2343fc3dc6dabce9b667fd7ffaf6c27"

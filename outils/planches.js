@@ -226,35 +226,120 @@ export function nomsDesFrames(nombre, series) {
     return Array.from({ length: nombre }, (_, i) => `${series[Math.floor(i / parSerie)]}_${(i % parSerie) + 1}.png`);
 }
 
-// Les frames d'une animation de la recette, prêtes à écrire : { nom, image }.
-export function extraireAnimation(planche, animation) {
-    const fond = animation.fond ?? couleurDeFond(planche);
-    const frames = animation.grilles
-        .flatMap(cellules)
-        .map((cellule) => detourer(decouper(planche, cellule), fond));
+// Les noms des frames d'une animation, selon ses directions ou ses états.
+function nomsDeLAnimation(animation, nombre) {
     if (animation.directions && animation.etats) {
         throw new Error(`l'animation ${animation.nom} a des directions ou des états, pas les deux`);
     }
-    const noms = nomsDesFrames(frames.length, animation.directions ?? animation.etats);
+    return nomsDesFrames(nombre, animation.directions ?? animation.etats);
+}
+
+// Les cellules d'une animation, détourées, chacune avec l'appui de sa grille.
+function decouperAnimation(planche, animation) {
+    const fond = animation.fond ?? couleurDeFond(planche);
+    return animation.grilles.flatMap((grille) =>
+        cellules(grille).map((cellule) => ({ image: detourer(decouper(planche, cellule), fond), appui: grille.appui })),
+    );
+}
+
+// Les frames d'une animation de la recette, prêtes à écrire : { nom, image }.
+export function extraireAnimation(planche, animation) {
+    const frames = decouperAnimation(planche, animation).map((f) => f.image);
+    const noms = nomsDeLAnimation(animation, frames.length);
     return caler(frames).map((image, i) => ({ nom: noms[i], image }));
 }
 
-// Lit la recette et sa planche, puis écrit chaque animation sous
+// Cale ensemble les frames de plusieurs animations par leur point d'appui
+// (ADR-0004) : chaque frame, { image, appui: [x, y] }, se pose de sorte que
+// son appui tombe sur un même point d'un cadre commun, qui contient toutes
+// les frames et dont le milieu, en largeur, passe par l'appui ; un
+// retournement en miroir le garde donc en place. Rend les groupes de frames
+// calées, dans le même ordre, et l'appui dans le cadre.
+export function calerParAppui(groupes) {
+    let gauche = 0;
+    let droite = 0;
+    let haut = 0;
+    let bas = 0;
+    for (const { image, appui } of groupes.flat()) {
+        const b = boite(image);
+        if (!b) throw new Error('une frame est vide : la grille ne tombe pas sur les sprites');
+        const [x, y] = appui;
+        gauche = Math.max(gauche, x - b.x);
+        droite = Math.max(droite, b.x + b.largeur - x);
+        haut = Math.max(haut, y - b.y);
+        bas = Math.max(bas, b.y + b.hauteur - y);
+    }
+    const demi = Math.max(gauche, droite);
+    const largeur = 2 * demi;
+    const hauteur = haut + bas;
+    const frames = groupes.map((groupe) =>
+        groupe.map(({ image, appui: [x, y] }) => {
+            const cadre = creerImage(largeur, hauteur);
+            const dx = demi - x;
+            const dy = haut - y;
+            for (let l = 0; l < image.hauteur; l++) {
+                for (let c = 0; c < image.largeur; c++) {
+                    const o = (l * image.largeur + c) * 4;
+                    if (image.pixels[o + 3] === 0) continue;
+                    cadre.pixels.set(image.pixels.subarray(o, o + 4), ((l + dy) * largeur + c + dx) * 4);
+                }
+            }
+            return cadre;
+        }),
+    );
+    return { frames, appui: [demi, haut] };
+}
+
+// Les animations d'une recette, prêtes à écrire, dans son ordre :
+// { animation, frames: [{ nom, image }] }. `lire(fichier)` rend une planche ;
+// une animation prend la sienne (`planche`), sinon celle de la recette. Les
+// animations d'un même `cadre` se calent ensemble par leur appui (ADR-0004) ;
+// les autres, chacune de son côté.
+export function extraireRecette(recette, lire) {
+    const planche = (animation) => lire(animation.planche ?? recette.planche);
+    const sorties = recette.animations.map((animation) => {
+        const avecAppui = animation.grilles.filter((g) => g.appui).length;
+        if (animation.cadre && avecAppui < animation.grilles.length) {
+            throw new Error(`l'animation ${animation.nom} est dans le cadre ${animation.cadre} : chaque grille doit donner son appui`);
+        }
+        if (!animation.cadre && avecAppui > 0) {
+            throw new Error(`l'animation ${animation.nom} donne un appui sans cadre`);
+        }
+        return animation.cadre ? null : { animation, frames: extraireAnimation(planche(animation), animation) };
+    });
+    const cadres = [...new Set(recette.animations.filter((a) => a.cadre).map((a) => a.cadre))];
+    for (const cadre of cadres) {
+        const indices = recette.animations.flatMap((a, i) => (a.cadre === cadre ? [i] : []));
+        const { frames } = calerParAppui(indices.map((i) => decouperAnimation(planche(recette.animations[i]), recette.animations[i])));
+        indices.forEach((i, k) => {
+            const animation = recette.animations[i];
+            const noms = nomsDeLAnimation(animation, frames[k].length);
+            sorties[i] = { animation, frames: frames[k].map((image, n) => ({ nom: noms[n], image })) };
+        });
+    }
+    return sorties;
+}
+
+// Lit la recette et ses planches, puis écrit chaque animation sous
 // `<sortie>/<nom>/`. Un dossier d'animation qui existe déjà est refusé, sauf
 // avec `remplacer`, pour ne jamais écraser un asset par mégarde. Rend les
 // chemins écrits.
 export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {}) {
     const recette = JSON.parse(readFileSync(cheminRecette, 'utf8'));
-    const planche = lirePng(readFileSync(resolve(dirname(cheminRecette), recette.planche)));
+    const lues = new Map();
+    const lire = (fichier) => {
+        if (!lues.has(fichier)) lues.set(fichier, lirePng(readFileSync(resolve(dirname(cheminRecette), fichier))));
+        return lues.get(fichier);
+    };
     const dossiers = recette.animations.map((animation) => join(sortie, animation.nom));
     const deja = dossiers.filter((d) => existsSync(d));
     if (deja.length > 0 && !remplacer) {
         throw new Error(`existe déjà, rien n'est écrit : ${deja.join(', ')} (--remplacer pour écraser)`);
     }
     const ecrits = [];
-    recette.animations.forEach((animation, i) => {
+    extraireRecette(recette, lire).forEach(({ frames }, i) => {
         mkdirSync(dossiers[i], { recursive: true });
-        for (const { nom, image } of extraireAnimation(planche, animation)) {
+        for (const { nom, image } of frames) {
             const chemin = join(dossiers[i], nom);
             writeFileSync(chemin, ecrirePng(image));
             ecrits.push(chemin);

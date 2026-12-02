@@ -3,31 +3,61 @@
     "animations": [
         {
             "nom": "goomba_feu",
-            "grilles": [{ "x": 5, "y": 361, "largeur": 42, "hauteur": 36, "colonnes": 6, "lignes": 1 }]
+            "cadre": "goomba_feu",
+            "grilles": [{ "x": 5, "y": 361, "largeur": 42, "hauteur": 36, "colonnes": 6, "lignes": 1, "appui": [22, 35] }]
         },
         {
             "nom": "goomba_feu_envol",
-            "grilles": [{ "x": 5, "y": 456, "largeur": 42, "hauteur": 46, "colonnes": 3, "lignes": 1 }]
+            "cadre": "goomba_feu",
+            "grilles": [{ "x": 5, "y": 456, "largeur": 42, "hauteur": 46, "colonnes": 3, "lignes": 1, "appui": [22, 28] }]
         },
         {
             "nom": "goomba_feu_monte",
-            "grilles": [{ "x": 5, "y": 544, "largeur": 42, "hauteur": 48, "colonnes": 6, "lignes": 1 }]
+            "cadre": "goomba_feu",
+            "grilles": [{ "x": 5, "y": 544, "largeur": 42, "hauteur": 48, "colonnes": 6, "lignes": 1, "appui": [22, 29] }]
         },
         {
             "nom": "goomba_feu_tombe",
-            "grilles": [{ "x": 5, "y": 592, "largeur": 42, "hauteur": 72, "colonnes": 6, "lignes": 1 }]
+            "cadre": "goomba_feu",
+            "grilles": [{ "x": 5, "y": 592, "largeur": 42, "hauteur": 72, "colonnes": 6, "lignes": 1, "appui": [22, 71] }]
         },
         {
             "nom": "goomba_feu_bascule",
-            "grilles": [{ "x": 5, "y": 691, "largeur": 42, "hauteur": 59, "colonnes": 6, "lignes": 1 }]
+            "cadre": "goomba_feu",
+            "grilles": [{ "x": 5, "y": 691, "largeur": 42, "hauteur": 59, "colonnes": 6, "lignes": 1, "appui": [21, 57] }]
         },
         {
             "nom": "goomba_feu_renverse",
-            "grilles": [{ "x": 5, "y": 784, "largeur": 42, "hauteur": 56, "colonnes": 6, "lignes": 1 }]
+            "cadre": "goomba_feu",
+            "grilles": [{ "x": 5, "y": 784, "largeur": 42, "hauteur": 56, "colonnes": 6, "lignes": 1, "appui": [19, 55] }]
         },
         {
             "nom": "bouffee",
-            "grilles": [{ "x": 10, "y": 850, "largeur": 32, "hauteur": 32, "colonnes": 6, "lignes": 1 }]
+            "cadre": "goomba_feu",
+            "grilles": [{ "x": 10, "y": 850, "largeur": 32, "hauteur": 32, "colonnes": 6, "lignes": 1, "appui": [16, 28] }]
+        },
+        {
+            "nom": "goomba_face",
+            "planche": "goombas.png",
+            "cadre": "goomba_feu",
+            "etats": ["fermee", "entrouverte", "ouverte"],
+            "grilles": [{ "x": 243, "y": 110, "largeur": 22, "hauteur": 28, "colonnes": 3, "lignes": 3, "appui": [11, 26] }]
+        },
+        {
+            "nom": "goomba_tempete",
+            "grilles": [{ "x": 2, "y": 5, "largeur": 70, "hauteur": 66, "pasX": 74, "colonnes": 6, "lignes": 1 }]
+        },
+        {
+            "nom": "goomba_trois_quarts",
+            "grilles": [{ "x": 10, "y": 107, "largeur": 42, "hauteur": 26, "colonnes": 8, "lignes": 1 }]
+        },
+        {
+            "nom": "goomba_trois_quarts_immobile",
+            "grilles": [{ "x": 10, "y": 198, "largeur": 42, "hauteur": 23, "colonnes": 1, "lignes": 1 }]
+        },
+        {
+            "nom": "goomba_fache",
+            "grilles": [{ "x": 10, "y": 284, "largeur": 42, "hauteur": 25, "colonnes": 1, "lignes": 1 }]
         }
     ]
 }
