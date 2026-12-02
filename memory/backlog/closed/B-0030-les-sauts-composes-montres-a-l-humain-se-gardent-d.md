@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0030 — Les sauts composés montrés à l'humain se gardent dans le dépôt, ou l'humain accepte de ne garder que leur description
 
-> statut : ouvert · origine : J-2026-12-02-BH · pour : humain · lu : backlog@3e4f7f65
+> statut : fait · origine : J-2026-12-02-BH · pour : humain · lu : backlog@3e4f7f65 · ref : ce commit
 
 Ouvert par la revue de L-0016. Les sauts que l'humain a vus (sans feu,
 embrasés, avec la bouffée, le saut complet depuis la planche 1) ont été
@@ -15,4 +15,4 @@ le dépôt.
 
 ## Satisfait quand
 
-- [ ] l'humain a dit s'il veut les scripts des sauts ou leurs GIF dans le dépôt, et ce qu'il veut y est, ou sa réponse au journal dit que la description suffit
+- [x] l'humain a dit s'il veut les scripts des sauts ou leurs GIF dans le dépôt, et ce qu'il veut y est, ou sa réponse au journal dit que la description suffit
