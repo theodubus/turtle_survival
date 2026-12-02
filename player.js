@@ -3,7 +3,7 @@ import { isPhone, getScale, now, drawRoundedRect, isInsideRect } from './utils.j
 import { timerTime, gameDifficulty, addGhostTime, changeStage, getStage } from './game.js';
 import { changeBackgroundImage } from "./world.js";
 import { emptyProjecteurs } from "./projecteur.js";
-import { filterEnemies, resetStar, resetGhost, deleteTimeouts, resetLastWave } from "./elements.js";
+import { filterEnemies, resetStar, resetGhost, stopWaves, resetLastWave } from "./elements.js";
 import { getSettings } from './settings.js';
 import { checkPause } from "./pause.js";
 
@@ -278,7 +278,7 @@ export function deactivateGhost(){
     filterEnemies(0.1);
     resetGhost();
     addGhostTime((now()-timeGhost)/1000);
-    deleteTimeouts();
+    stopWaves();
     resetLastWave();
 }
 

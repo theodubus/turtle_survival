@@ -8,7 +8,9 @@ import { checkPause } from './pause.js';
 
 // Tableau pour stocker les ennemis
 let enemies = [];
-let timeoutIDs = [];
+// Les vagues en cours : chacune fait naître ses ennemis un par un, au temps
+// du jeu (B-0010).
+let waves = [];
 let nextFood = undefined;
 let nextStar = undefined;
 let nextGhost = undefined;
@@ -69,9 +71,17 @@ const elementSpawnRadiusGhost = {
     max: Math.round(Math.max(getWidth(), getHeight())*1.2) / dividerRadius,
 };
 
-export function deleteTimeouts(){
-    timeoutIDs.forEach((timeoutID) => { clearTimeout(timeoutID); });
-    timeoutIDs.length = 0;
+// Délai entre deux ennemis d'une même vague, en millisecondes
+const waveEnemyDelay = 100;
+
+// Arrête les vagues en cours : les ennemis qui restaient à naître ne naissent pas
+export function stopWaves(){
+    waves = [];
+}
+
+// Le nombre d'ennemis des vagues en cours qui restent à naître
+export function getPendingWaveEnemies(){
+    return waves.reduce((total, wave) => total + wave.total - wave.born, 0);
 }
 
 // Fonction pour générer une vague d'ennemis, 10 par defaut, sinon n (parametre)
@@ -82,13 +92,31 @@ export function waveEnemy() {
     if (getGhostStatus()){
         n *= getSettings().entities.ghostMultiplier;
     }
-    for (let i = 0; i < n; i++) {
-        // wait 0.1 second before spawning the next enemy
-        timeoutIDs.push(setTimeout(spawnEnemy, i * 100));        
+    // Les ennemis naissent au temps du jeu, un toutes les 0,1 seconde, à
+    // partir de maintenant : la pause, qui gèle ce temps, gèle la vague.
+    if (n > 0){
+        waves.push({ start: now(), total: n, born: 0 });
     }
 }
 
+// Fait naître les ennemis des vagues en cours dont l'heure est passée ; une
+// vague finie s'oublie. Des vagues peuvent se chevaucher (en mode fantôme,
+// une vague dure plus que l'intervalle entre deux vagues).
+function updateWaves(){
+    waves = waves.filter(wave => {
+        while (wave.born < wave.total && now() > wave.start + wave.born * waveEnemyDelay) {
+            spawnEnemy();
+            wave.born += 1;
+        }
+        return wave.born < wave.total;
+    });
+}
+
+// Appelée à chaque image de la partie, hors pause : fait avancer les vagues
+// en cours, et en lance une quand l'intervalle est passé ; son premier ennemi
+// naît dès que le temps du jeu a avancé
 export function getWaveEnemy(){
+    updateWaves();
     if (now() - lastWave > enemySpawnInterval){
         waveEnemy();
         lastWave = now();

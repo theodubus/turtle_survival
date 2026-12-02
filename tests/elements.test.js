@@ -13,10 +13,9 @@ import { avancer, chargerPartie, lancerPartie } from './partie.js';
 // `spawnStar` ou `spawnGhost`, puis touchée ou perdue, décompte une place
 // qu'elle n'avait pas prise, et fausse le plafond pour la suite.
 //
-// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) : les
+// Bug connu, qui ne s'affirme dans aucun sens (ADR-0001, point 4) : les
 // zones de contact du mode fantôme (B-0009), dont seul le contact franc, une
-// entité posée sur la tortue, s'affirme ; les vagues pendant la pause
-// (B-0010), qu'aucun test ne met en pause.
+// entité posée sur la tortue, s'affirme.
 
 const reglages = getSettings();
 const { food, star, ghost, enemy, greenEnemy } = reglages.entities;
@@ -30,6 +29,7 @@ let elements;
 let monde;
 let utils;
 let canvas;
+let pause;
 
 beforeAll(async () => {
     jeu = await chargerPartie(({ entities }) => {
@@ -40,6 +40,7 @@ beforeAll(async () => {
     monde = await import('../world.js');
     utils = await import('../utils.js');
     canvas = await import('../canvas.js');
+    pause = await import('../pause.js');
     player = joueur.player;
     lancerPartie(jeu);
 });
@@ -636,11 +637,11 @@ describe('les vagues', () => {
     test('waveEnemy fait apparaître ceil(maxEnemiesPerWave × difficulté) ennemis, un toutes les 100 ms, dans leur anneau', () => {
         const n = Math.ceil(PAR_VAGUE * jeu.gameDifficulty());
         expect(n).toBeGreaterThan(0);
-        const minuteries = vi.getTimerCount();
+        const aNaitre = elements.getPendingWaveEnemies();
         const avant = new Set(elements.getEntities());
         const nouveaux = () => elements.getEntities().filter((e) => !avant.has(e) && e.type === 'enemy');
         lancer(elements.waveEnemy);
-        expect(vi.getTimerCount() - minuteries).toBe(n);
+        expect(elements.getPendingWaveEnemies() - aNaitre).toBe(n);
         try {
             avancer(50);
             expect(nouveaux().length).toBe(1);
@@ -652,16 +653,16 @@ describe('les vagues', () => {
         }
     });
 
-    test('en mode fantôme, la vague est multipliée, et deleteTimeouts la défait', () => {
+    test('en mode fantôme, la vague est multipliée, et stopWaves la défait', () => {
         joueur.activateGhost();
         try {
             const n = Math.ceil(PAR_VAGUE * jeu.gameDifficulty()) * reglages.entities.ghostMultiplier;
-            const minuteries = vi.getTimerCount();
+            const aNaitre = elements.getPendingWaveEnemies();
             const avant = new Set(elements.getEntities());
             lancer(elements.waveEnemy);
-            expect(vi.getTimerCount() - minuteries).toBe(n);
-            elements.deleteTimeouts();
-            expect(vi.getTimerCount()).toBe(minuteries);
+            expect(elements.getPendingWaveEnemies() - aNaitre).toBe(n);
+            elements.stopWaves();
+            expect(elements.getPendingWaveEnemies()).toBe(0);
             avancer(500);
             expect(elements.getEntities().filter((e) => !avant.has(e) && e.type === 'enemy')).toEqual([]);
         } finally {
@@ -669,18 +670,89 @@ describe('les vagues', () => {
         }
     });
 
+    // Les ennemis nés depuis l'appel, et la fin d'un test qui lance une vague :
+    // la vague arrêtée, ses ennemis retirés.
+    function suivreVague() {
+        const avant = new Set(elements.getEntities());
+        const nouveaux = () => elements.getEntities().filter((e) => !avant.has(e) && e.type === 'enemy');
+        const finir = () => {
+            elements.stopWaves();
+            for (const ennemi of nouveaux()) ennemi.stop = true;
+        };
+        return { nouveaux, finir };
+    }
+
+    test('une vague garde son rythme : un ennemi de plus toutes les 100 ms du temps du jeu', () => {
+        const n = Math.ceil(PAR_VAGUE * jeu.gameDifficulty());
+        expect(n).toBeGreaterThan(5);
+        const { nouveaux, finir } = suivreVague();
+        lancer(elements.waveEnemy);
+        try {
+            avancer(50);
+            for (let k = 1; k <= 5; k++) {
+                expect(nouveaux().length).toBe(k);
+                avancer(100);
+            }
+        } finally {
+            finir();
+        }
+    });
+
+    test("aucun ennemi d'une vague ne naît pendant la pause, et la vague reprend où elle en était (B-0010)", () => {
+        const n = Math.ceil(PAR_VAGUE * jeu.gameDifficulty());
+        expect(n).toBeGreaterThan(5);
+        const { nouveaux, finir } = suivreVague();
+        lancer(elements.waveEnemy);
+        try {
+            avancer(250);
+            expect(nouveaux().length).toBe(3);
+            pause.pauseGame();
+            avancer(5000);
+            expect(nouveaux().length).toBe(3);
+            expect(elements.getPendingWaveEnemies()).toBe(n - 3);
+            pause.unpauseGame();
+            avancer(100);
+            expect(nouveaux().length).toBe(4);
+            avancer(n * 100);
+            expect(nouveaux().length).toBe(n);
+            expect(elements.getPendingWaveEnemies()).toBe(0);
+        } finally {
+            if (pause.checkPause()) pause.unpauseGame();
+            finir();
+        }
+    });
+
+    test('la sortie du mode fantôme arrête la vague en cours', () => {
+        joueur.activateGhost();
+        const { nouveaux, finir } = suivreVague();
+        try {
+            lancer(elements.waveEnemy);
+            avancer(250);
+            expect(nouveaux().length).toBeGreaterThan(0);
+            expect(elements.getPendingWaveEnemies()).toBeGreaterThan(0);
+            joueur.deactivateGhost();
+            expect(elements.getPendingWaveEnemies()).toBe(0);
+            const apres = suivreVague();
+            avancer(1000);
+            expect(apres.nouveaux()).toEqual([]);
+        } finally {
+            if (joueur.getGhostStatus()) joueur.deactivateGhost();
+            finir();
+        }
+    });
+
     test("getWaveEnemy lance une vague une fois l'intervalle des réglages passé depuis la dernière, que resetLastWave remet à zéro", () => {
         expect(elements.enemySpawnInterval).toBe(reglages.entities.enemySpawnInterval);
         expect(maintenant()).toBeGreaterThan(elements.enemySpawnInterval);
         const n = Math.ceil(PAR_VAGUE * jeu.gameDifficulty());
-        const minuteries = vi.getTimerCount();
+        const aNaitre = elements.getPendingWaveEnemies();
         elements.resetLastWave();
         lancer(elements.getWaveEnemy);
-        expect(vi.getTimerCount() - minuteries).toBe(n);
+        expect(elements.getPendingWaveEnemies() - aNaitre).toBe(n);
         lancer(elements.getWaveEnemy);
-        expect(vi.getTimerCount() - minuteries).toBe(n);
-        elements.deleteTimeouts();
-        expect(vi.getTimerCount()).toBe(minuteries);
+        expect(elements.getPendingWaveEnemies() - aNaitre).toBe(n);
+        elements.stopWaves();
+        expect(elements.getPendingWaveEnemies()).toBe(0);
     });
 });
 
