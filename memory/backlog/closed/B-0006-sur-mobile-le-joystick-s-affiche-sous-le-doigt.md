@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0006 — Sur mobile, le joystick s'affiche sous le doigt
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442
+> statut : fait · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · ref : ce commit
 
 Dans `joystick.js` (lignes 81 et 85), la position d'un doigt est prise par
 rapport à l'écran (`clientX`, `clientY`), alors que le joystick se dessine
@@ -17,4 +17,4 @@ ils le reconfirment ensemble, puis l'humain valide (C-0001@4df9d44b).
 
 ## Satisfait quand
 
-- [ ] sur un écran tactile, le joystick s'affiche centré sous le doigt qui le pose, et suit le doigt qui le déplace
+- [x] sur un écran tactile, le joystick s'affiche centré sous le doigt qui le pose, et suit le doigt qui le déplace

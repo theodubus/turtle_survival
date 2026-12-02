@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0003 — Relâcher le clic de la souris hors du canvas arrête la tortue
 
-> statut : ouvert · origine : J-2026-11-30-B · lu : backlog@e3b0c442
+> statut : fait · origine : J-2026-11-30-B · lu : backlog@e3b0c442 · ref : ce commit
 
 Dans `joystick.js` (ligne 100), le relâchement de la souris n'est écouté
 que sur le canvas. Un clic-glisser qui se termine hors du canvas laisse le
@@ -18,4 +18,4 @@ ils le reconfirment ensemble, puis l'humain valide (C-0001@4df9d44b).
 
 ## Satisfait quand
 
-- [ ] relâcher le clic de la souris, dans le canvas ou hors de lui, arrête le déplacement par le joystick
+- [x] relâcher le clic de la souris, dans le canvas ou hors de lui, arrête le déplacement par le joystick

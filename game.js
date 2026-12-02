@@ -1,7 +1,7 @@
 import { activateGhost, drawHealthBar, drawInvincibilityBar, drawGhostBar, drawPlayer, updatePlayer, getScore, getGhostStatus, player, deathTransition, drawEndInfo } from './player.js';
 import { drawWorld, createRadialGradient, world } from './world.js';
 import { getWaveEnemy, drawEnemy, updateEnemies, spawnFood, spawnStar, spawnGhost, drawArrows, getEntities, waveEnemy } from './elements.js';
-import { updateMovement, keyDownHandler, keyUpHandler, updateDirection, updateStatic } from './input.js';
+import { updateMovement, keyDownHandler, keyUpHandler, releaseAllKeys, updateDirection, updateStatic } from './input.js';
 import { drawTimer, clearCanvas, resizeCanvas } from './canvas.js';
 import { renderJoystick } from './joystick.js';
 import { generateNormalRandom, now } from "./utils.js";
@@ -239,6 +239,7 @@ function deathTransitionLoop() {
 function launchGame(waitTime) {
     window.addEventListener('keydown', keyDownHandler);
     window.addEventListener('keyup', keyUpHandler);
+    window.addEventListener('blur', releaseAllKeys);
     window.addEventListener('resize', resizeCanvas);
     startTime = Date.now();
     waveEnemy();

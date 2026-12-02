@@ -5,14 +5,9 @@ import { chargerPartieVide, lancerPartie } from './partie.js';
 
 // Une même partie, sans apparition, sert à tous les tests. Les touches
 // passent par les écouteurs que la partie pose sur la fenêtre, le joystick
-// par les évènements de la souris sur le canvas ; chaque test appelle
-// lui-même les fonctions qu'il observe, entre deux images.
-//
-// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) : les
-// touches qui restent enfoncées avec Shift,
-// Verr. Maj ou hors de la fenêtre (B-0002), chaque touche étant relâchée
-// telle qu'enfoncée ; le clic relâché hors du canvas (B-0003) ; le toucher
-// au coin (0, 0) du canvas (B-0011), le joystick étant posé ailleurs.
+// par les évènements de la souris et des doigts, posés sur le canvas ;
+// chaque test appelle lui-même les fonctions qu'il observe, entre deux
+// images.
 
 const { entities } = getSettings();
 
@@ -46,21 +41,41 @@ afterAll(() => {
 
 const TOUCHES = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'd', 'q', 'z', 's'];
 
+// Une touche, telle que l'envoie un clavier AZERTY : son caractère (`key`) et
+// sa place (`code`), celle d'un clavier QWERTY, où « z » est à la place du W.
+const AZERTY = { z: 'KeyW', q: 'KeyA', s: 'KeyS', d: 'KeyD' };
+const toucheAzerty = (type, key) => new KeyboardEvent(type, { key, code: AZERTY[key] ?? key });
+
 const appuyer = (...touches) => {
-    for (const key of touches) window.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    for (const key of touches) window.dispatchEvent(toucheAzerty('keydown', key));
 };
 const relacher = (...touches) => {
-    for (const key of touches) window.dispatchEvent(new KeyboardEvent('keyup', { key }));
+    for (const key of touches) window.dispatchEvent(toucheAzerty('keyup', key));
 };
 
-// Le joystick se pose où la souris s'enfonce, et pointe où elle va.
-const souris = (type, x, y) => canvas.canvas.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y }));
+// Le joystick se pose où la souris s'enfonce, et pointe où elle va. Ses
+// évènements, comme ceux d'un navigateur, remontent jusqu'à la fenêtre et
+// disent les boutons enfoncés (`buttons`) : le gauche, sauf au relâchement.
+const souris = (type, x, y, { cible = canvas.canvas, buttons = type === 'mouseup' ? 0 : 1 } = {}) =>
+    cible.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, buttons, bubbles: true }));
 const CENTRE = [200, 200];
 function pousserJoystick([dx, dy]) {
     souris('mousedown', ...CENTRE);
     souris('mousemove', CENTRE[0] + dx, CENTRE[1] + dy);
 }
 const leverJoystick = () => souris('mouseup', ...CENTRE);
+
+// Un évènement tactile, tel que l'envoie un écran : `touches`, les doigts
+// posés, `changedTouches`, ceux qu'il concerne. jsdom n'a pas `Touch` : un
+// doigt est un objet qui en porte les champs que lit le jeu.
+const doigt = (identifier, clientX, clientY) => ({ identifier, clientX, clientY });
+function toucher(type, concernes, poses) {
+    const evenement = new TouchEvent(type, { bubbles: true, cancelable: true });
+    Object.defineProperty(evenement, 'changedTouches', { value: concernes });
+    Object.defineProperty(evenement, 'touches', { value: poses });
+    canvas.canvas.dispatchEvent(evenement);
+}
+const leverDoigts = () => toucher('touchcancel', [doigt(0, 0, 0), doigt(1, 0, 0)], []);
 
 beforeEach(() => {
     if (joueur.getGhostStatus()) joueur.deactivateGhost();
@@ -70,6 +85,7 @@ beforeEach(() => {
 afterEach(() => {
     relacher(...TOUCHES);
     leverJoystick();
+    leverDoigts();
 });
 
 const maintenant = () => jeu.elapsedTime * 1000;
@@ -176,6 +192,80 @@ describe('le clavier : updateDirection', () => {
         player.direction = 'hg';
         input.updateDirection();
         expect(player.direction).toBe('hg');
+    });
+});
+
+describe('le clavier : les touches par leur place, et releaseAllKeys quand la fenêtre perd la main (B-0002)', () => {
+    // Une touche se reconnaît par sa place (`code`), pas par son caractère
+    // (`key`), que Maj et Verr. Maj changent (D-0024).
+    const touche = (type, key, code, options = {}) =>
+        window.dispatchEvent(new KeyboardEvent(type, { key, code, ...options }));
+
+    test.each([
+        ['Maj', { shiftKey: true }],
+        ['Verr. Maj', { modifierCapsLock: true }],
+    ])('relâchée sous %s, une lettre de déplacement arrête la tortue', (_cas, options) => {
+        touche('keydown', 'd', 'KeyD');
+        verifierDeplacement(deplacement(), [-pas(), 0]);
+        touche('keyup', 'D', 'KeyD', options);
+        verifierDeplacement(deplacement(), [0, 0]);
+        player.currentImage = 2;
+        input.updateStatic();
+        expect(player.currentImage).toBe(0);
+    });
+
+    // Aux places de ZQSD d'un clavier AZERTY : Z, Q, S, D sous Verr. Maj, et
+    // W, A, S, D sur un clavier QWERTY.
+    test.each([
+        ['Z', 'KeyW', [0, 1], 'h'],
+        ['w', 'KeyW', [0, 1], 'h'],
+        ['Q', 'KeyA', [1, 0], 'g'],
+        ['a', 'KeyA', [1, 0], 'g'],
+        ['S', 'KeyS', [0, -1], 'b'],
+        ['D', 'KeyD', [-1, 0], 'd'],
+    ])('« %s », à la place %s, déplace et tourne la tortue comme ZQSD', (key, code, [ux, uy], direction) => {
+        touche('keydown', key, code, { modifierCapsLock: key !== key.toLowerCase() });
+        const v = pas();
+        verifierDeplacement(deplacement(), [ux * v, uy * v]);
+        player.direction = 'x';
+        input.updateDirection();
+        expect(player.direction).toBe(direction);
+        touche('keyup', key, code);
+    });
+
+    test("le caractère « z » ailleurs qu'à sa place AZERTY, comme sur un clavier QWERTY, ne déplace pas la tortue", () => {
+        touche('keydown', 'z', 'KeyZ');
+        verifierDeplacement(deplacement(), [0, 0]);
+        touche('keyup', 'z', 'KeyZ');
+    });
+
+    // Verr. Num éteint, le pavé numérique envoie des flèches, à ses propres
+    // places ; allumé, des chiffres, qui ne déplacent pas la tortue.
+    test.each([
+        ['Numpad6', 'ArrowRight', '6', [-1, 0]],
+        ['Numpad4', 'ArrowLeft', '4', [1, 0]],
+        ['Numpad8', 'ArrowUp', '8', [0, 1]],
+        ['Numpad2', 'ArrowDown', '2', [0, -1]],
+    ])('la touche %s du pavé numérique, qui envoie « %s », déplace la tortue, et se relâche par sa place', (code, fleche, chiffre, [ux, uy]) => {
+        touche('keydown', fleche, code);
+        const v = pas();
+        verifierDeplacement(deplacement(), [ux * v, uy * v]);
+        touche('keyup', chiffre, code);
+        verifierDeplacement(deplacement(), [0, 0]);
+        touche('keydown', chiffre, code);
+        verifierDeplacement(deplacement(), [0, 0]);
+        touche('keyup', chiffre, code);
+    });
+
+    test('la fenêtre qui perd la main relâche toutes les touches', () => {
+        appuyer('ArrowUp', 'q');
+        const v = pas() / Math.SQRT2;
+        verifierDeplacement(deplacement(), [v, v]);
+        window.dispatchEvent(new FocusEvent('blur'));
+        verifierDeplacement(deplacement(), [0, 0]);
+        player.currentImage = 2;
+        input.updateStatic();
+        expect(player.currentImage).toBe(0);
     });
 });
 
@@ -286,6 +376,140 @@ describe('le joystick : updateMovement', () => {
         souris('mousemove', ...CENTRE);
         expect(joystick.getAngle()).toBeUndefined();
         verifierDeplacement(deplacement(), [0, 0]);
+    });
+});
+
+describe('le joystick à la souris, hors du canvas (B-0003)', () => {
+    // Un glisser commencé dans le canvas se suit sur toute la page, et finit
+    // au relâchement, où qu'il ait lieu (D-0023).
+    const page = { cible: document.body };
+    const aDroiteDuCanvas = () => [canvas.getWidth() + 200, CENTRE[1]];
+
+    test('relâchée hors du canvas, la souris arrête la tortue', () => {
+        pousserJoystick([40, 0]);
+        souris('mousemove', ...aDroiteDuCanvas(), page);
+        souris('mouseup', ...aDroiteDuCanvas(), page);
+        expect(joystick.getAngle()).toBeUndefined();
+        verifierDeplacement(deplacement(), [0, 0]);
+    });
+
+    test('pendant un glisser sorti du canvas, la tortue suit la direction de la souris', () => {
+        pousserJoystick([40, 0]);
+        souris('mousemove', CENTRE[0], -200, page);
+        expect(joystick.getDirection()).toBe('h');
+        verifierDeplacement(deplacement(), [0, pas()]);
+        souris('mousemove', CENTRE[0] + 500, canvas.getHeight() + 300, page);
+        expect(joystick.getDirection()).toBe('bd');
+    });
+
+    test('relâchée dehors, la souris qui repasse sur le canvas sans bouton ne dirige pas la tortue', () => {
+        pousserJoystick([40, 0]);
+        souris('mousemove', ...aDroiteDuCanvas(), page);
+        souris('mouseup', ...aDroiteDuCanvas(), page);
+        souris('mousemove', CENTRE[0], CENTRE[1] + 40, { buttons: 0 });
+        expect(joystick.getAngle()).toBeUndefined();
+        verifierDeplacement(deplacement(), [0, 0]);
+    });
+
+    test("sans bouton, la souris ne dirige pas la tortue, même quand son relâchement s'est perdu", () => {
+        pousserJoystick([40, 0]);
+        souris('mousemove', ...aDroiteDuCanvas(), page);
+        souris('mousemove', CENTRE[0], CENTRE[1] + 40, { buttons: 0 });
+        expect(joystick.getAngle()).toBeUndefined();
+        verifierDeplacement(deplacement(), [0, 0]);
+    });
+});
+
+describe('le joystick tactile : renderJoystick, getAngle et getDirection (B-0006)', () => {
+    // Le canvas, centré dans la page, n'en touche pas le coin : son bord est
+    // à (150, 50) de celui de l'écran.
+    const BORD = [150, 50];
+    const surEcran = ([x, y]) => [x + BORD[0], y + BORD[1]];
+    beforeEach(() => {
+        vi.spyOn(canvas.canvas, 'getBoundingClientRect').mockReturnValue({
+            x: BORD[0], y: BORD[1], left: BORD[0], top: BORD[1],
+            right: BORD[0] + canvas.getWidth(), bottom: BORD[1] + canvas.getHeight(),
+            width: canvas.getWidth(), height: canvas.getHeight(),
+        });
+    });
+    afterEach(() => {
+        canvas.canvas.getBoundingClientRect.mockRestore();
+    });
+
+    // Les centres des deux cercles que dessine `renderJoystick` : le fixe,
+    // puis celui qui bouge.
+    function centresDessines() {
+        const centres = [];
+        canvas.ctx.arc = (x, y) => centres.push([x, y]);
+        try {
+            joystick.renderJoystick();
+        } finally {
+            delete canvas.ctx.arc;
+        }
+        return centres;
+    }
+
+    test('un doigt posé dessine le joystick centré sous lui, et le doigt qui glisse y entraîne le cercle mobile', () => {
+        const pose = surEcran(CENTRE);
+        toucher('touchstart', [doigt(0, ...pose)], [doigt(0, ...pose)]);
+        expect(centresDessines()).toEqual([CENTRE, CENTRE]);
+        const glisse = surEcran([CENTRE[0] + 20, CENTRE[1] - 10]);
+        toucher('touchmove', [doigt(0, ...glisse)], [doigt(0, ...glisse)]);
+        expect(centresDessines()).toEqual([CENTRE, [CENTRE[0] + 20, CENTRE[1] - 10]]);
+    });
+
+    test.each([
+        [[40, -40], 'hd'],
+        [[-60, 0], 'g'],
+        [[0, 70], 'b'],
+    ])('un doigt qui glisse de %j dirige la tortue vers « %s », à sa vitesse', ([dx, dy], direction) => {
+        const pose = surEcran(CENTRE);
+        const glisse = surEcran([CENTRE[0] + dx, CENTRE[1] + dy]);
+        toucher('touchstart', [doigt(0, ...pose)], [doigt(0, ...pose)]);
+        toucher('touchmove', [doigt(0, ...glisse)], [doigt(0, ...glisse)]);
+        expect(joystick.getDirection()).toBe(direction);
+        expect(joystick.getAngle()).toBeCloseTo(-Math.atan2(dy, dx), 12);
+        const v = pas() / Math.hypot(dx, dy);
+        verifierDeplacement(deplacement(), [-dx * v, -dy * v]);
+    });
+});
+
+describe('le joystick : le coin (0, 0) du canvas et le second doigt (B-0011)', () => {
+    // Le coin du canvas est une position comme une autre : le joystick s'y
+    // pose, la souris comme le doigt.
+    test.each([
+        ['un clic', () => souris('mousedown', 0, 0), (x, y) => souris('mousemove', x, y)],
+        [
+            'un doigt',
+            () => toucher('touchstart', [doigt(0, 0, 0)], [doigt(0, 0, 0)]),
+            (x, y) => toucher('touchmove', [doigt(0, x, y)], [doigt(0, x, y)]),
+        ],
+    ])('%s posé au pixel (0, 0) du canvas pilote la tortue', (_cas, poser, glisser) => {
+        poser();
+        glisser(40, 0);
+        expect(joystick.getDirection()).toBe('d');
+        verifierDeplacement(deplacement(), [-pas(), 0]);
+        glisser(0, 40);
+        expect(joystick.getDirection()).toBe('b');
+    });
+
+    test('lever un second doigt laisse le premier diriger la tortue, que le second ne dirige pas', () => {
+        const premier = (x, y) => doigt(0, x, y);
+        const second = (x, y) => doigt(1, x, y);
+        toucher('touchstart', [premier(...CENTRE)], [premier(...CENTRE)]);
+        toucher('touchmove', [premier(CENTRE[0] + 40, CENTRE[1])], [premier(CENTRE[0] + 40, CENTRE[1])]);
+        toucher('touchstart', [second(600, 400)], [premier(CENTRE[0] + 40, CENTRE[1]), second(600, 400)]);
+        toucher('touchmove', [second(600, 100)], [premier(CENTRE[0] + 40, CENTRE[1]), second(600, 100)]);
+        expect(joystick.getDirection()).toBe('d');
+
+        toucher('touchend', [second(600, 100)], [premier(CENTRE[0] + 40, CENTRE[1])]);
+        expect(joystick.getDirection()).toBe('d');
+        verifierDeplacement(deplacement(), [-pas(), 0]);
+
+        toucher('touchmove', [premier(CENTRE[0], CENTRE[1] - 40)], [premier(CENTRE[0], CENTRE[1] - 40)]);
+        expect(joystick.getDirection()).toBe('h');
+        toucher('touchend', [premier(CENTRE[0], CENTRE[1] - 40)], []);
+        expect(joystick.getAngle()).toBeUndefined();
     });
 });
 
