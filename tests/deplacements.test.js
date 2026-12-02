@@ -8,9 +8,8 @@ import { chargerPartieVide, lancerPartie } from './partie.js';
 // par les évènements de la souris sur le canvas ; chaque test appelle
 // lui-même les fonctions qu'il observe, entre deux images.
 //
-// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) : le
-// joystick pointé pile à droite (B-0001), d'angle nul, dont aucun test ne
-// mesure le déplacement ; les touches qui restent enfoncées avec Shift,
+// Bugs connus, qui ne s'affirment dans aucun sens (ADR-0001, point 4) : les
+// touches qui restent enfoncées avec Shift,
 // Verr. Maj ou hors de la fenêtre (B-0002), chaque touche étant relâchée
 // telle qu'enfoncée ; le clic relâché hors du canvas (B-0003) ; le toucher
 // au coin (0, 0) du canvas (B-0011), le joystick étant posé ailleurs.
@@ -248,9 +247,11 @@ describe('le joystick : getAngle et getDirection', () => {
 });
 
 describe('le joystick : updateMovement', () => {
-    // Le joystick pointé pile à droite, d'angle nul, est un défaut connu
-    // (B-0001) : les sept autres directions valent leurs touches.
+    // Pile à droite, l'angle est nul : il vaut la flèche droite, au-dedans
+    // comme au-delà du rayon du joystick (B-0001).
     test.each([
+        [[100, 0], ['ArrowRight']],
+        [[30, 0], ['ArrowRight']],
         [[-100, 0], ['ArrowLeft']],
         [[0, -100], ['ArrowUp']],
         [[0, 100], ['ArrowDown']],
@@ -275,6 +276,16 @@ describe('le joystick : updateMovement', () => {
             relacher('ArrowRight');
             leverJoystick();
         }
+    });
+
+    // `Math.atan2(0, 0)` vaut 0, comme pile à droite : au centre, le joystick
+    // ne pointe nulle part, et la tortue reste immobile (B-0001, D-0018).
+    test('ramené pile au centre, il ne donne aucun angle et ne déplace pas le monde', () => {
+        pousserJoystick([40, 10]);
+        expect(joystick.getAngle()).toBeTypeOf('number');
+        souris('mousemove', ...CENTRE);
+        expect(joystick.getAngle()).toBeUndefined();
+        verifierDeplacement(deplacement(), [0, 0]);
     });
 });
 

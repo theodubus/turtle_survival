@@ -35,8 +35,12 @@ export function getDirection() {
     }
 }
 
+// L'angle où pointe le joystick, ou `undefined` s'il ne pointe nulle part :
+// relâché, ou pile au centre, où `Math.atan2(0, 0)` vaudrait 0, comme pile à
+// droite (B-0001).
 export function getAngle() {
-    if (angle === undefined) return undefined
+    if (angle === undefined) return undefined;
+    if (positions.innerX === positions.fixedX && positions.innerY === positions.fixedY) return undefined;
     return -angle;
 }
 
