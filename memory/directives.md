@@ -66,3 +66,11 @@ Toute heure que lit l'humain (récap, demande, titre d'une session programmée, 
 > « Oui c'est toi qui suit le PR et les fusionne »
 
 Réponse à la question de l'agent : suivre la pull request #8 dans la session (ses commentaires, ses revues, sa CI). « Les » vaut pour ses pull requests en général : l'agent s'abonne à l'activité de chacune qu'il ouvre, et la fusionne lui-même aux conditions du skill `socle-batch`, comme le dit déjà C-0004@fa1a07ae.
+
+## C-0010 — Chaque bug : comportement confirmé, puis jugé vrai bug ou choix voulu ; corrigé seulement s'il est les deux
+
+> statut : en vigueur · source : J-2026-12-02-A · date : 2026-12-02
+
+> « En fait pour chaque bug, je veux confirmer le comportement (as tu de quoi tester/voir ?), une fois confirmé je veux bien voir si c'est un vrai bug et pas une décision de développement (ex décalage pour respecter la perspective) et ensuite seulement si le comportement est confirmé et que c'est un vrai bug, le corriger »
+
+Pour chaque besoin de JA-0002, trois temps, dans l'ordre : l'agent montre le comportement, mesuré ou vu dans le jeu (un test, une partie dans un navigateur sans écran, une vidéo), et l'humain le confirme ; puis ils jugent si c'est un vrai bug ou un choix de développement voulu (un décalage pour respecter la perspective, par exemple) ; la correction ne vient qu'ensuite, et seulement si le comportement est confirmé et que c'est un vrai bug. Elle précise C-0001@4df9d44b, qui reste en vigueur.

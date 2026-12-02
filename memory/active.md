@@ -5,15 +5,15 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-L-0005 livré (J-2026-12-01-I) : `tests/canvas.test.js`, la suite compte
-190 tests ; B-0017 est satisfait. La chaîne programmée s'arrête
-(J-2026-12-01-J) : la passation, en prompt à copier, est le dernier commit
-de la pull request, que l'agent fusionne, sa CI verte (C-0009@7c7ee770).
+L-0006 livré (J-2026-12-02-C, J-2026-12-02-D) : B-0001 corrigé, B-0018 et
+JA-0001 satisfaits. Sa pull request se fusionne par l'agent, sa CI verte
+(C-0009@7c7ee770).
 
 ## Prochaines étapes
 
-1. Avec l'humain : choisir le premier bug de JA-0002 (B-0001 à B-0012) à
-   corriger ; l'agent le réexplique, ils le reconfirment, l'humain valide
-   (C-0001@4df9d44b). Rien n'est prêt avant.
-2. Ce premier correctif, rejoué par vitest sur le commit d'avant, satisfait
-   la dernière case de B-0018, puis JA-0001.
+1. JA-0002, bug par bug, selon C-0010@7d58e1e5 : l'agent montre le
+   comportement (mesure, vidéo), l'humain le confirme et juge si c'est un
+   vrai bug, puis la correction. Le prochain : l'agent en propose un, comme
+   l'humain l'a laissé choisir le premier (D-0017@16d45f61).
+2. B-0015 (la mutation par Stryker) : sa condition de réserve est atteinte ;
+   la question revient à l'humain.

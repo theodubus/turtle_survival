@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0018-b-0001-comportement-confirme-vrai-bug-tortue-immob.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "Confirmé, vrai bug, immobile au centre, corrige-le"
+empreinte = "sha256:867ebb9e4e5ebedf7074f91c7f02a6d4a5e14e747bbb1d845d538632c71c2101"

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0017-l-agent-choisit-lui-meme-le-premier-bug-a-traiter.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "Peu importe, prends en un"
+empreinte = "sha256:f384ef49123ed5720ef839114877ada60df7a084f1a6e23ebd8184513dbb8ea5"

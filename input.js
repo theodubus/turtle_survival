@@ -26,7 +26,8 @@ export function updateMovement() {
 
     const angle = getAngle();
 
-    if (angle) {
+    // Un angle nul, le joystick pointé pile à droite, est un angle (B-0001).
+    if (angle !== undefined) {
         dx = -Math.cos(angle) * player.speed * multiplicator;
         dy = Math.sin(angle) * player.speed * multiplicator;
     }
