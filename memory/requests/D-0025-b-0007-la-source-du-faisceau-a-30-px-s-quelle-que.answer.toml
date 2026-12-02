@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0025-b-0007-la-source-du-faisceau-a-30-px-s-quelle-que.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "2. 30"
+empreinte = "sha256:ce1dfd495a2b4499825f9b04ebdbbbb1b76603e8e10d1144088e14a83925f364"
