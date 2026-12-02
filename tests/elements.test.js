@@ -683,3 +683,76 @@ describe('les vagues', () => {
         expect(vi.getTimerCount()).toBe(minuteries);
     });
 });
+
+describe('drawEnemy : la taille et le rythme des entités en mode fantôme', () => {
+    afterEach(() => {
+        if (joueur.getGhostStatus()) joueur.deactivateGhost();
+    });
+
+    // La largeur et la hauteur de l'image que `drawEnemy` dessine.
+    function dessiner(entite) {
+        const tailles = [];
+        canvas.ctx.drawImage = (image, x, y, largeur, hauteur) => tailles.push([largeur, hauteur]);
+        try {
+            elements.drawEnemy(entite);
+        } finally {
+            delete canvas.ctx.drawImage;
+        }
+        expect(tailles.length).toBe(1);
+        return tailles[0];
+    }
+
+    // Pose, loin du contact, une entité de chaque type demandé ; `essai` les
+    // reçoit, puis elles s'arrêtent, sans compter dans les plafonds.
+    function avecEntites(types, essai) {
+        const entites = types.map((type, i) => poser(type, [80 + 60 * i, 60]));
+        try {
+            essai(...entites);
+        } finally {
+            for (const entite of entites) entite.stop = true;
+        }
+    }
+
+    test("la nourriture garde ses proportions, réduite comme les autres ; l'ennemi vert s'allonge (B-0008)", () => {
+        avecEntites(['food', 'enemy'], (nourriture, ennemi) => {
+            const [largeur, hauteur] = dessiner(nourriture);
+            expect(hauteur / largeur).toBeCloseTo(food.heightMultiplier, 9);
+            const [largeurEnnemi] = dessiner(ennemi);
+
+            joueur.activateGhost();
+            const [largeurFantome, hauteurFantome] = dessiner(nourriture);
+            expect(largeurFantome).toBeCloseTo(largeur / ghost.reduceScale, 9);
+            expect(hauteurFantome / largeurFantome).toBeCloseTo(food.heightMultiplier, 9);
+
+            const [largeurVert, hauteurVert] = dessiner(ennemi);
+            expect(largeurVert).toBeCloseTo(largeurEnnemi / ghost.reduceScale, 9);
+            expect(hauteurVert / largeurVert).toBeCloseTo(enemy.heightMultiplier + greenEnemy.heightAddition, 9);
+        });
+    });
+
+    // Une image change quand plus que son rythme s'est écoulé depuis la
+    // précédente : entre le rythme des ennemis verts et le sien, une entité
+    // garde son image.
+    test.runIf(greenEnemy.animationSpeed < Math.min(food.animationSpeed, ghost.animationSpeed))(
+        "la nourriture et le fantôme s'animent à leur rythme, l'ennemi vert au sien (B-0008)",
+        () => {
+            avecEntites(['food', 'ghost', 'enemy'], (nourriture, fantome, ennemi) => {
+                joueur.activateGhost();
+                for (const [entite, rythme] of [[nourriture, food.animationSpeed], [fantome, ghost.animationSpeed]]) {
+                    const image = entite.currentImage;
+                    entite.lastChange = maintenant() - (greenEnemy.animationSpeed + rythme) / 2;
+                    dessiner(entite);
+                    expect(entite.currentImage).toBe(image);
+                    entite.lastChange = maintenant() - rythme - 1;
+                    dessiner(entite);
+                    expect(entite.currentImage).not.toBe(image);
+                }
+
+                const image = ennemi.currentImage;
+                ennemi.lastChange = maintenant() - greenEnemy.animationSpeed - 1;
+                dessiner(ennemi);
+                expect(ennemi.currentImage).not.toBe(image);
+            });
+        },
+    );
+});
