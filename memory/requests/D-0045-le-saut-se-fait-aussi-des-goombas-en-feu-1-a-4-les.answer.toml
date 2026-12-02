@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0045-le-saut-se-fait-aussi-des-goombas-en-feu-1-a-4-les.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "attends avant de répondre, produis en plus des sauts mais embrasés\n\nà la base quand je parlais de saut je voulais parler des 1 2 3 4 de feu\n\nmais tes animations sont bien donc pour l'instant garde tout, juste produis les variantes pour un saut embrasé"
+empreinte = "sha256:276456d36c14f670fce92978e271f2e64e4ce458b2d27c8f1c944c946cb5ab40"

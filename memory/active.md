@@ -13,8 +13,9 @@ L-0016 en cours (J-2026-12-02-BD), la planche 4 (D-0044) : les six
 rangées de goombas en feu, recette `sources/planches/goomba-storm.json`
 et son test, montrées à l'humain en GIF, à valider avant d'entrer dans
 `assets/` (T-0032) ; l'essai du goomba qui monte, ralentit et retombe,
-en trois variantes (droit, parabole, depuis la tempête), montré à
-l'humain, hors du dépôt (T-0033). Le lot attend sa réponse.
+en trois variantes (droit, parabole, depuis la tempête), sans feu puis
+embrasé (D-0045), montré à l'humain, hors du dépôt (T-0033). Le lot
+attend sa réponse.
 
 ## Prochaines étapes
 

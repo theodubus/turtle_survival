@@ -12,7 +12,11 @@ le long d'une trajectoire où la vitesse décroît en montant et croît en
 retombant ; montré en aperçu hors du dépôt, en ligne droite et en
 parabole.
 
+L'humain a précisé (D-0045) que son saut était celui des « 1 2 3 4 de
+feu », les goombas en feu des rangées 5 à 8 : les variantes embrasées
+s'ajoutent aux sauts sans feu, gardés pour l'instant.
+
 ## Fait quand
 
-- [ ] l'humain a vu en mouvement le goomba qui monte, ralentit et retombe, en ligne droite et en parabole, et dit ce qu'il en garde
+- [ ] l'humain a vu en mouvement le goomba qui monte, ralentit et retombe, sans feu et embrasé, en ligne droite et en parabole, et dit ce qu'il en garde
 - [ ] ce qu'il garde entre dans `assets/` par un script versionné qui le recompose, et un test montre qu'il redonne les frames versées à l'octet ; ou il n'en garde rien, et le journal le dit
