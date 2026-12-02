@@ -5,11 +5,9 @@ import { chargerPartieVide, lancerPartie } from './partie.js';
 
 // Une même partie, sans apparition, sert à tous les tests. Les touches
 // passent par les écouteurs que la partie pose sur la fenêtre, le joystick
-// par les évènements de la souris, posés sur le canvas ; chaque test appelle
-// lui-même les fonctions qu'il observe, entre deux images.
-//
-// Bug connu, qui ne s'affirme dans aucun sens (ADR-0001, point 4) : le
-// toucher au coin (0, 0) du canvas (B-0011), le joystick étant posé ailleurs.
+// par les évènements de la souris et des doigts, posés sur le canvas ;
+// chaque test appelle lui-même les fonctions qu'il observe, entre deux
+// images.
 
 const { entities } = getSettings();
 
@@ -67,6 +65,18 @@ function pousserJoystick([dx, dy]) {
 }
 const leverJoystick = () => souris('mouseup', ...CENTRE);
 
+// Un évènement tactile, tel que l'envoie un écran : `touches`, les doigts
+// posés, `changedTouches`, ceux qu'il concerne. jsdom n'a pas `Touch` : un
+// doigt est un objet qui en porte les champs que lit le jeu.
+const doigt = (identifier, clientX, clientY) => ({ identifier, clientX, clientY });
+function toucher(type, concernes, poses) {
+    const evenement = new TouchEvent(type, { bubbles: true, cancelable: true });
+    Object.defineProperty(evenement, 'changedTouches', { value: concernes });
+    Object.defineProperty(evenement, 'touches', { value: poses });
+    canvas.canvas.dispatchEvent(evenement);
+}
+const leverDoigts = () => toucher('touchcancel', [doigt(0, 0, 0), doigt(1, 0, 0)], []);
+
 beforeEach(() => {
     if (joueur.getGhostStatus()) joueur.deactivateGhost();
     Object.assign(player, { InvincibleUntil: 0, speedUntil: 0, eating: false });
@@ -75,6 +85,7 @@ beforeEach(() => {
 afterEach(() => {
     relacher(...TOUCHES);
     leverJoystick();
+    leverDoigts();
 });
 
 const maintenant = () => jeu.elapsedTime * 1000;
@@ -392,17 +403,6 @@ describe('le joystick à la souris, hors du canvas (B-0003)', () => {
 });
 
 describe('le joystick tactile : renderJoystick, getAngle et getDirection (B-0006)', () => {
-    // Un évènement tactile, tel que l'envoie un écran : `touches`, les doigts
-    // posés, `changedTouches`, ceux qu'il concerne. jsdom n'a pas `Touch` : un
-    // doigt est un objet qui en porte les champs que lit le jeu.
-    const doigt = (identifier, clientX, clientY) => ({ identifier, clientX, clientY });
-    function toucher(type, concernes, poses) {
-        const evenement = new TouchEvent(type, { bubbles: true, cancelable: true });
-        Object.defineProperty(evenement, 'changedTouches', { value: concernes });
-        Object.defineProperty(evenement, 'touches', { value: poses });
-        canvas.canvas.dispatchEvent(evenement);
-    }
-
     // Le canvas, centré dans la page, n'en touche pas le coin : son bord est
     // à (150, 50) de celui de l'écran.
     const BORD = [150, 50];
@@ -415,7 +415,6 @@ describe('le joystick tactile : renderJoystick, getAngle et getDirection (B-0006
         });
     });
     afterEach(() => {
-        toucher('touchcancel', [doigt(0, 0, 0)], []);
         canvas.canvas.getBoundingClientRect.mockRestore();
     });
 
@@ -454,6 +453,45 @@ describe('le joystick tactile : renderJoystick, getAngle et getDirection (B-0006
         expect(joystick.getAngle()).toBeCloseTo(-Math.atan2(dy, dx), 12);
         const v = pas() / Math.hypot(dx, dy);
         verifierDeplacement(deplacement(), [-dx * v, -dy * v]);
+    });
+});
+
+describe('le joystick : le coin (0, 0) du canvas et le second doigt (B-0011)', () => {
+    // Le coin du canvas est une position comme une autre : le joystick s'y
+    // pose, la souris comme le doigt.
+    test.each([
+        ['un clic', () => souris('mousedown', 0, 0), (x, y) => souris('mousemove', x, y)],
+        [
+            'un doigt',
+            () => toucher('touchstart', [doigt(0, 0, 0)], [doigt(0, 0, 0)]),
+            (x, y) => toucher('touchmove', [doigt(0, x, y)], [doigt(0, x, y)]),
+        ],
+    ])('%s posé au pixel (0, 0) du canvas pilote la tortue', (_cas, poser, glisser) => {
+        poser();
+        glisser(40, 0);
+        expect(joystick.getDirection()).toBe('d');
+        verifierDeplacement(deplacement(), [-pas(), 0]);
+        glisser(0, 40);
+        expect(joystick.getDirection()).toBe('b');
+    });
+
+    test('lever un second doigt laisse le premier diriger la tortue, que le second ne dirige pas', () => {
+        const premier = (x, y) => doigt(0, x, y);
+        const second = (x, y) => doigt(1, x, y);
+        toucher('touchstart', [premier(...CENTRE)], [premier(...CENTRE)]);
+        toucher('touchmove', [premier(CENTRE[0] + 40, CENTRE[1])], [premier(CENTRE[0] + 40, CENTRE[1])]);
+        toucher('touchstart', [second(600, 400)], [premier(CENTRE[0] + 40, CENTRE[1]), second(600, 400)]);
+        toucher('touchmove', [second(600, 100)], [premier(CENTRE[0] + 40, CENTRE[1]), second(600, 100)]);
+        expect(joystick.getDirection()).toBe('d');
+
+        toucher('touchend', [second(600, 100)], [premier(CENTRE[0] + 40, CENTRE[1])]);
+        expect(joystick.getDirection()).toBe('d');
+        verifierDeplacement(deplacement(), [-pas(), 0]);
+
+        toucher('touchmove', [premier(CENTRE[0], CENTRE[1] - 40)], [premier(CENTRE[0], CENTRE[1] - 40)]);
+        expect(joystick.getDirection()).toBe('h');
+        toucher('touchend', [premier(CENTRE[0], CENTRE[1] - 40)], []);
+        expect(joystick.getAngle()).toBeUndefined();
     });
 });
 

@@ -12,8 +12,11 @@ var positions = {
 
 var angle = undefined;
 
-// Vrai pendant un glisser de la souris commencé dans le canvas.
-var mouseHeld = false;
+// Qui tient le joystick : `null` s'il est relâché, `'souris'` pendant un
+// glisser commencé dans le canvas, ou l'identifiant du doigt qui l'a posé.
+// Ses coordonnées ne le disent pas : le coin (0, 0) du canvas en est une
+// (B-0011).
+var holder = null;
 
 // La position d'un évènement de souris ou d'un doigt dans le canvas, en
 // pixels du dessin, où qu'il soit sur la page : le canvas y est centré, et
@@ -55,15 +58,16 @@ export function getAngle() {
     return -angle;
 }
 
-function touchStart(x, y) {
-    if (positions.fixedX || positions.fixedY) return;
+function touchStart(who, x, y) {
+    if (holder !== null) return;
+    holder = who;
     positions.fixedX = positions.innerX = x;
     positions.fixedY = positions.innerY = y;
 }
 
 function touchMove(x, y) {
-    if (!(positions.fixedX || positions.fixedY)) return;
-    
+    if (holder === null) return;
+
     positions.innerX = x;
     positions.innerY = y;
 
@@ -84,7 +88,7 @@ function touchMove(x, y) {
 }
 
 function touchEndOrCancel() {
-    mouseHeld = false;
+    holder = null;
     positions.fixedX
     = positions.fixedY
     = positions.innerX
@@ -93,29 +97,41 @@ function touchEndOrCancel() {
     = undefined;
 }
 
-// Un doigt se prend dans le canvas, comme la souris : le joystick se dessine
-// sous lui (B-0006).
+// Le doigt d'identifiant `id` parmi `touches`, ou `undefined`.
+function findTouch(touches, id) {
+    for (let i = 0; i < touches.length; i++) {
+        if (touches[i].identifier === id) return touches[i];
+    }
+}
+
+// Le premier doigt posé tient le joystick ; un autre ne le dirige ni ne le
+// relâche (B-0011). Un doigt se prend dans le canvas, comme la souris : le
+// joystick se dessine sous lui (B-0006).
 canvas.addEventListener("touchstart", function(e) {
-    touchStart(...canvasPosition(e.touches[0]));
+    const finger = e.changedTouches[0];
+    touchStart(finger.identifier, ...canvasPosition(finger));
 });
 
 canvas.addEventListener("touchmove", function(e) {
-    touchMove(...canvasPosition(e.touches[0]));
+    const finger = findTouch(e.changedTouches, holder);
+    if (finger) touchMove(...canvasPosition(finger));
 });
 
-canvas.addEventListener("touchend", touchEndOrCancel);
-canvas.addEventListener("touchcancel", touchEndOrCancel);
+function touchEnd(e) {
+    if (findTouch(e.changedTouches, holder)) touchEndOrCancel();
+}
+
+canvas.addEventListener("touchend", touchEnd);
+canvas.addEventListener("touchcancel", touchEnd);
 
 // À la souris, le joystick se pose dans le canvas, puis se suit sur toute la
 // page, et se relâche où que ce soit (B-0003, D-0023).
 canvas.addEventListener("mousedown", function (e) {
-    if (positions.fixedX || positions.fixedY) return;
-    mouseHeld = true;
-    touchStart(...canvasPosition(e));
+    touchStart('souris', ...canvasPosition(e));
 });
 
 window.addEventListener("mousemove", function (e) {
-    if (!mouseHeld) return;
+    if (holder !== 'souris') return;
     // Sans bouton enfoncé, le glisser est fini, même si son relâchement
     // s'est perdu hors de la fenêtre.
     if (e.buttons === 0) {
@@ -126,7 +142,7 @@ window.addEventListener("mousemove", function (e) {
 });
 
 window.addEventListener("mouseup", function () {
-    if (mouseHeld) touchEndOrCancel();
+    if (holder === 'souris') touchEndOrCancel();
 });
 
 export function renderJoystick() {
