@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0035-les-sprites-tires-de-jeux-existants-les-garder-san.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "sur les droits : pas besoin, je n'ai l'intention de faire de ce jeu qu'un jeu gratuit sur github pages pour moi et mes amis, aucune intention mercantile ni de distribution à plus grande échelle, je compte donc laisser ces sprites"
+empreinte = "sha256:ae5498fd9dc805bd368fa8b69402a4d4f3abf90c06b1de2e60bdc94bd422022c"

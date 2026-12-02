@@ -75,16 +75,6 @@ Réponse à la question de l'agent : suivre la pull request #8 dans la session (
 
 Pour chaque besoin de JA-0002, trois temps, dans l'ordre : l'agent montre le comportement, mesuré ou vu dans le jeu (un test, une partie dans un navigateur sans écran, une vidéo), et l'humain le confirme ; puis ils jugent si c'est un vrai bug ou un choix de développement voulu (un décalage pour respecter la perspective, par exemple) ; la correction ne vient qu'ensuite, et seulement si le comportement est confirmé et que c'est un vrai bug. Elle précise C-0001@4df9d44b, qui reste en vigueur.
 
-## C-0011 — Tous les bugs restants s'arbitrent d'un coup, puis les corrections s'enchaînent, regroupées si proches
-
-> statut : en vigueur · source : J-2026-12-02-F · date : 2026-12-02
-
-> « Je propose d'arbitrer tous les potentiels bug d'un coup au lieu de faire 1 arbitrage 1 correction
->
-> Comme ça tu auras tous les arbitrages tu pourras enchaîner (et si certains bugs sont proches, regrouper) les corrections »
-
-Les étapes de C-0010@7d58e1e5 restent, mais par vagues : l'agent montre d'abord le comportement de chaque bug encore à arbitrer et dit son avis (vrai bug ou choix voulu, et les questions de conception), en une seule demande ; l'humain arbitre le tout ; puis l'agent enchaîne les corrections des vrais bugs sans revenir vers lui entre deux, en regroupant dans un même lot les bugs proches.
-
 ## C-0012 — Confirmer un bug vaut pour ceux d'avant le socle ; un bug né depuis ne questionne pas la volonté humaine
 
 > statut : en vigueur · source : J-2026-12-02-I · date : 2026-12-02
@@ -104,3 +94,26 @@ Elle précise C-0010@7d58e1e5, qui reste en vigueur : la confirmation avant corr
 > Je ne réponds donc pas maintenant : on verra ça en ja0004, pour l'instant on ne change rien »
 
 Une question sur un coefficient ou une formule du jeu (les déplacements des ennemis et des autres entités, les vagues d'apparition, la difficulté, le déplacement des projecteurs, la fréquence et la distance des apparitions…) n'est pas un bug : elle se range en JA-0004@16d4244a, où l'humain l'arbitrera, et d'ici là le jeu n'y change rien. Une correction de bug garde les coefficients et les formules tels qu'ils jouent aujourd'hui.
+
+## C-0014 — Planche par planche : la réafficher, demander quoi extraire, extraire, montrer l'animation, la faire valider
+
+> statut : en vigueur · source : J-2026-12-02-AR · date : 2026-12-02
+
+> « voici un zip contenant les planches qui contiennent les images que je veux extraire, tu peux garder les planches dans le repo
+>
+> je propose de travailler planche par planche, et pour chaque planche, tu me la raffiche, me demande ce que je veux en extraire, une fois que tu as ta réponse tu extrait (avec outil si on a jugé pertinent faire un outil), puis me montre l'animation et me fais valider l'animation
+>
+> le but est de "collecter"/"produire" des animations, on décidera des fonctionnalités associées plus tard »
+
+Le protocole de D-0036, précisé pour B-0028 : une planche à la fois, sans en enchaîner deux sans la réponse de l'humain ; une animation n'entre dans la bibliothèque qu'après qu'il l'a validée. Les fonctionnalités qui s'en servent se décident plus tard.
+
+## C-0015 — Au moment de choisir la planche suivante, réafficher les planches à l'humain
+
+> statut : en vigueur · source : J-2026-12-02-AV · date : 2026-12-02
+
+> « Raffiche moi les planches au moment de choisir la suivante »
+
+Chaque fois que l'humain choisit la planche suivante de B-0028, l'agent lui
+montre d'abord l'aperçu des planches, numérotées, celles déjà traitées
+marquées. Elle précise la première étape de C-0014@ff8d2779, qui reste en
+vigueur.

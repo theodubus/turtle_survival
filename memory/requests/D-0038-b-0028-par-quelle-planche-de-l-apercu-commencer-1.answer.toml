@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0038-b-0028-par-quelle-planche-de-l-apercu-commencer-1.md, dont l'empreinte suit.
+reponse = "1"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "La 1 goomba \n\nJe veux dans cette planche les animations de deplacement dans les 8 direction, et aussi celle de la cage qui se casse\n\nNon, je me suis mal exprimé, quand je disais la cage qui se casse je parlais pas de la cage vide, mais de la cage avec les goombats dedans"
+empreinte = "sha256:82c3ee04bd31beae4f51b3fca21ba20c58e927d44b166b011378d92a4cfae621"

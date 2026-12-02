@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0040-la-cage-des-goombas-se-range-en-trois-animations-u.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-02"
+canal = "conversation"
+citation = "Pour la cage en fait je veux 3 animatilns differentes, 1 par état de la cage, comme ça l'etat de la cage est independant de la position des goombats (ce qui permet aussi plus tard de choisir de l'image de suite en fonction d'une action, ex tordue_3 => tordue_4 si on tape pas a ce moment la, et sinon tordue_3 => cassee_4) \n\nNormalement pas besoin de redécoupé ou quoi, c'est juste une question de comment on range les image, reprise moi un gif de la cage avec les 3 animations cage"
+empreinte = "sha256:23d36c109fa2f44fbd6d6f0e0e3e9203b01a31d829abeea21a3f46221e6ab1ff"
