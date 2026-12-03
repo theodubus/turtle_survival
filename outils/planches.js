@@ -320,10 +320,85 @@ export function extraireRecette(recette, lire) {
     return sorties;
 }
 
-// Lit la recette et ses planches, puis écrit chaque animation sous
-// `<sortie>/<nom>/`. Un dossier d'animation qui existe déjà est refusé, sauf
-// avec `remplacer`, pour ne jamais écraser un asset par mégarde. Rend les
-// chemins écrits.
+const enHex = (p, o) => [p[o], p[o + 1], p[o + 2]].map((v) => v.toString(16).padStart(2, '0')).join('');
+const deHex = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+
+// Une animation dérivée d'une autre de la recette (T-0039), qui n'existe pas
+// sur la planche : la chenille rouge dans les huit directions, que la planche
+// ne dessine que de profil. Elle part des frames de l'animation `depuis`,
+// garde leurs noms, et les transforme, série par série (une direction, un
+// état) :
+// - `remplacer` : la série est prise telle quelle dans une autre animation,
+//   `{ serie: { depuis, serie } }`, frame à frame, au même numéro ;
+// - sinon `palette`, le nom d'une palette de la recette (`'rrggbb'` →
+//   `'rrggbb'`), change chaque pixel de couleur listée, sauf sur les lignes
+//   au-dessus de `garderAuDessus` (la fleur de la tête) ;
+// - puis `motifs`, `{ serie: { decalages, couleurs, poses } }` : chaque pose
+//   `{ x, y, lignes }` se dessine par-dessus, `decalages[n - 1]` pixels plus
+//   bas sur la frame n (la tête rebondit) ; un caractère prend sa couleur
+//   dans `couleurs`, `.` garde le pixel, et un pixel transparent le reste.
+// `extraites` : les frames déjà produites, par nom d'animation.
+export function deriverAnimation(derivee, extraites, palettes = {}) {
+    const source = extraites.get(derivee.depuis);
+    if (!source) throw new Error(`l'animation dérivée ${derivee.nom} part de ${derivee.depuis}, absente de la recette`);
+    const palette = derivee.palette === undefined ? null : palettes[derivee.palette];
+    if (palette === undefined) throw new Error(`la palette ${derivee.palette} n'est pas dans la recette`);
+    return source.map(({ nom, image }) => {
+        const forme = nom.match(/^(?:(.+)_)?(\d+)\.png$/);
+        if (!forme) throw new Error(`${derivee.nom} : la frame ${nom} n'a pas un nom d'asset`);
+        const [serie, rang] = [forme[1] ?? '', forme[2]];
+        const autre = derivee.remplacer?.[serie];
+        if (autre) {
+            const frame = extraites.get(autre.depuis)?.find((f) => f.nom === `${autre.serie}_${rang}.png`);
+            if (!frame) throw new Error(`${derivee.nom} : pas de frame ${autre.serie}_${rang} dans ${autre.depuis}`);
+            return { nom, image: { ...frame.image, pixels: Uint8Array.from(frame.image.pixels) } };
+        }
+        const sortie = { ...image, pixels: Uint8Array.from(image.pixels) };
+        const p = sortie.pixels;
+        if (palette) {
+            for (let o = (derivee.garderAuDessus ?? 0) * image.largeur * 4; o < p.length; o += 4) {
+                const vers = p[o + 3] === 0 ? undefined : palette[enHex(p, o)];
+                if (vers) p.set(deHex(vers), o);
+            }
+        }
+        const motif = derivee.motifs?.[serie];
+        for (const { x, y, lignes } of motif?.poses ?? []) {
+            const dy = motif.decalages[Number(rang) - 1];
+            if (dy === undefined) throw new Error(`${derivee.nom} : pas de décalage pour la frame ${serie}_${rang}`);
+            lignes.forEach((ligne, l) => {
+                [...ligne].forEach((car, c) => {
+                    if (car === '.') return;
+                    const [px, py] = [x + c, y + l + dy];
+                    if (px >= image.largeur || py >= image.hauteur || px < 0 || py < 0) {
+                        throw new Error(`${derivee.nom} : le motif de ${serie} sort du cadre en (${px}, ${py})`);
+                    }
+                    const couleur = motif.couleurs[car];
+                    if (!couleur) throw new Error(`${derivee.nom} : le motif de ${serie} emploie « ${car} », sans couleur`);
+                    const o = (py * image.largeur + px) * 4;
+                    if (p[o + 3] !== 0) p.set(deHex(couleur), o);
+                });
+            });
+        }
+        return { nom, image: sortie };
+    });
+}
+
+// Les animations dérivées de la recette (`derivees`), dans son ordre, à
+// partir de celles qu'elle extrait : { animation, frames }. Une dérivée peut
+// partir d'une dérivée qui la précède.
+export function deriverRecette(recette, extraites) {
+    const parNom = new Map(extraites.map(({ animation, frames }) => [animation.nom, frames]));
+    return (recette.derivees ?? []).map((derivee) => {
+        const frames = deriverAnimation(derivee, parNom, recette.palettes);
+        parNom.set(derivee.nom, frames);
+        return { animation: derivee, frames };
+    });
+}
+
+// Lit la recette et ses planches, puis écrit chaque animation, extraite ou
+// dérivée, sous `<sortie>/<nom>/`. Un dossier d'animation qui existe déjà
+// est refusé, sauf avec `remplacer`, pour ne jamais écraser un asset par
+// mégarde. Rend les chemins écrits.
 export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {}) {
     const recette = JSON.parse(readFileSync(cheminRecette, 'utf8'));
     const lues = new Map();
@@ -331,13 +406,15 @@ export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {
         if (!lues.has(fichier)) lues.set(fichier, lirePng(readFileSync(resolve(dirname(cheminRecette), fichier))));
         return lues.get(fichier);
     };
-    const dossiers = recette.animations.map((animation) => join(sortie, animation.nom));
+    const toutes = [...recette.animations, ...(recette.derivees ?? [])];
+    const dossiers = toutes.map((animation) => join(sortie, animation.nom));
     const deja = dossiers.filter((d) => existsSync(d));
     if (deja.length > 0 && !remplacer) {
         throw new Error(`existe déjà, rien n'est écrit : ${deja.join(', ')} (--remplacer pour écraser)`);
     }
     const ecrits = [];
-    extraireRecette(recette, lire).forEach(({ frames }, i) => {
+    const extraites = extraireRecette(recette, lire);
+    [...extraites, ...deriverRecette(recette, extraites)].forEach(({ frames }, i) => {
         mkdirSync(dossiers[i], { recursive: true });
         for (const { nom, image } of frames) {
             const chemin = join(dossiers[i], nom);

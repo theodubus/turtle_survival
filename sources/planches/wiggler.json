@@ -1,0 +1,221 @@
+{
+    "planche": "wiggler.png",
+    "animations": [
+        {
+            "nom": "wiggler_tete",
+            "cadre": "wiggler",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [
+                { "x": 8, "y": 1, "largeur": 55, "hauteur": 52, "colonnes": 8, "lignes": 1, "appui": [19, 50] },
+                { "x": 8, "y": 57, "largeur": 55, "hauteur": 52, "colonnes": 8, "lignes": 1, "appui": [18, 50] },
+                { "x": 8, "y": 114, "largeur": 55, "hauteur": 51, "colonnes": 8, "lignes": 1, "appui": [17, 49] },
+                { "x": 8, "y": 169, "largeur": 55, "hauteur": 52, "colonnes": 8, "lignes": 1, "appui": [18, 50] },
+                { "x": 8, "y": 225, "largeur": 55, "hauteur": 53, "colonnes": 8, "lignes": 1, "appui": [19, 51] },
+                { "x": 2, "y": 281, "largeur": 55, "hauteur": 52, "colonnes": 8, "lignes": 1, "appui": [26, 50] },
+                { "x": 0, "y": 338, "largeur": 54, "hauteur": 51, "colonnes": 1, "lignes": 1, "appui": [29, 49] },
+                { "x": 54, "y": 338, "largeur": 55, "hauteur": 51, "colonnes": 7, "lignes": 1, "appui": [30, 49] },
+                { "x": 6, "y": 393, "largeur": 55, "hauteur": 52, "colonnes": 8, "lignes": 1, "appui": [22, 50] }
+            ]
+        },
+        {
+            "nom": "wiggler_tete_colere",
+            "cadre": "wiggler",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 0, "y": 450, "largeur": 54, "hauteur": 53, "colonnes": 1, "lignes": 1, "appui": [29, 51] },
+                { "x": 54, "y": 450, "largeur": 55, "hauteur": 53, "colonnes": 7, "lignes": 1, "appui": [30, 51] }
+            ]
+        },
+        {
+            "nom": "wiggler_anneau_1",
+            "cadre": "wiggler",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [
+                { "x": 447, "y": 3, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 42] },
+                { "x": 447, "y": 49, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 42] },
+                { "x": 447, "y": 95, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 42] },
+                { "x": 447, "y": 141, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 41] },
+                { "x": 447, "y": 187, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 42] },
+                { "x": 444, "y": 233, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [18, 41] },
+                { "x": 445, "y": 279, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [16, 42] },
+                { "x": 447, "y": 325, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 42] }
+            ]
+        },
+        {
+            "nom": "wiggler_anneau_2",
+            "cadre": "wiggler",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [
+                { "x": 446, "y": 422, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 44] },
+                { "x": 446, "y": 466, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 44] },
+                { "x": 446, "y": 510, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 44] },
+                { "x": 446, "y": 554, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 43] },
+                { "x": 446, "y": 598, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 44] },
+                { "x": 442, "y": 642, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 43] },
+                { "x": 443, "y": 686, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [16, 44] },
+                { "x": 445, "y": 730, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 44] }
+            ]
+        },
+        {
+            "nom": "wiggler_anneau_3",
+            "cadre": "wiggler",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [
+                { "x": 766, "y": 4, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 42] },
+                { "x": 767, "y": 46, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 42] },
+                { "x": 767, "y": 88, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 42] },
+                { "x": 767, "y": 130, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 41] },
+                { "x": 767, "y": 172, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 42] },
+                { "x": 767, "y": 214, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 41] },
+                { "x": 767, "y": 256, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 42] },
+                { "x": 767, "y": 298, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 42] }
+            ]
+        },
+        {
+            "nom": "wiggler_anneau_4",
+            "cadre": "wiggler",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [
+                { "x": 767, "y": 390, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 44] },
+                { "x": 767, "y": 437, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 44] },
+                { "x": 767, "y": 484, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 44] },
+                { "x": 767, "y": 531, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 43] },
+                { "x": 767, "y": 578, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 44] },
+                { "x": 767, "y": 625, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 43] },
+                { "x": 767, "y": 672, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 44] },
+                { "x": 767, "y": 719, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 44] }
+            ]
+        },
+        {
+            "nom": "wiggler_anneau_colere_1",
+            "cadre": "wiggler",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 445, "y": 371, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [16, 42] }
+            ]
+        },
+        {
+            "nom": "wiggler_anneau_colere_2",
+            "cadre": "wiggler",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 443, "y": 774, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [16, 44] }
+            ]
+        },
+        {
+            "nom": "wiggler_anneau_colere_3",
+            "cadre": "wiggler",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 767, "y": 340, "largeur": 40, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [20, 42] }
+            ]
+        },
+        {
+            "nom": "wiggler_anneau_colere_4",
+            "cadre": "wiggler",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 767, "y": 766, "largeur": 40, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [18, 44] }
+            ]
+        },
+        {
+            "nom": "wiggler_colere",
+            "cadre": "wiggler",
+            "etats": ["tete", "anneau1", "anneau2", "anneau3", "anneau4"],
+            "grilles": [
+                { "x": 1087, "y": 3, "largeur": 43, "hauteur": 53, "colonnes": 8, "lignes": 1, "appui": [13, 51] },
+                { "x": 1089, "y": 99, "largeur": 43, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 41] },
+                { "x": 1089, "y": 167, "largeur": 43, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 43] },
+                { "x": 1089, "y": 239, "largeur": 43, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 42] },
+                { "x": 1089, "y": 307, "largeur": 43, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 44] }
+            ]
+        },
+        {
+            "nom": "wiggler_profil_colere",
+            "cadre": "wiggler",
+            "etats": ["tete", "anneau1", "anneau2", "anneau3", "anneau4"],
+            "grilles": [
+                { "x": 1087, "y": 353, "largeur": 43, "hauteur": 51, "colonnes": 16, "lignes": 1, "appui": [13, 49] },
+                { "x": 1089, "y": 449, "largeur": 43, "hauteur": 43, "colonnes": 16, "lignes": 1, "appui": [14, 41] },
+                { "x": 1089, "y": 517, "largeur": 43, "hauteur": 45, "colonnes": 16, "lignes": 1, "appui": [14, 43] },
+                { "x": 1089, "y": 589, "largeur": 43, "hauteur": 43, "colonnes": 16, "lignes": 1, "appui": [14, 42] },
+                { "x": 1089, "y": 657, "largeur": 43, "hauteur": 45, "colonnes": 16, "lignes": 1, "appui": [14, 44] }
+            ]
+        },
+        {
+            "nom": "wiggler_profil",
+            "cadre": "wiggler",
+            "etats": ["tete", "anneau1", "anneau2", "anneau3", "anneau4"],
+            "grilles": [
+                { "x": 1801, "y": 5, "largeur": 43, "hauteur": 51, "colonnes": 8, "lignes": 1, "appui": [13, 49] },
+                { "x": 1803, "y": 101, "largeur": 43, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 41] },
+                { "x": 1803, "y": 169, "largeur": 43, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 43] },
+                { "x": 1803, "y": 241, "largeur": 43, "hauteur": 43, "colonnes": 8, "lignes": 1, "appui": [14, 42] },
+                { "x": 1803, "y": 309, "largeur": 43, "hauteur": 45, "colonnes": 8, "lignes": 1, "appui": [14, 44] }
+            ]
+        },
+        {
+            "nom": "wiggler_profil_pose",
+            "cadre": "wiggler",
+            "etats": ["tete", "anneau1", "anneau2", "anneau3", "anneau4"],
+            "grilles": [
+                { "x": 1800, "y": 355, "largeur": 45, "hauteur": 49, "colonnes": 1, "lignes": 1, "appui": [14, 48] },
+                { "x": 1803, "y": 451, "largeur": 28, "hauteur": 43, "colonnes": 1, "lignes": 1, "appui": [14, 42] },
+                { "x": 1803, "y": 519, "largeur": 28, "hauteur": 45, "colonnes": 1, "lignes": 1, "appui": [14, 44] },
+                { "x": 1803, "y": 591, "largeur": 28, "hauteur": 43, "colonnes": 1, "lignes": 1, "appui": [14, 42] },
+                { "x": 1803, "y": 659, "largeur": 28, "hauteur": 44, "colonnes": 1, "lignes": 1, "appui": [14, 43] }
+            ]
+        }
+    ],
+    "palettes": {
+        "rouge": {
+            "ffd500": "d52000", "de9c00": "9c0000", "ac6200": "6a0008", "ff7b08": "ffd500", "f64a00": "dea400",
+            "cd4100": "bd6a00", "411800": "bd6a00", "200800": "8b2900", "733100": "dea400"
+        }
+    },
+    "derivees": [
+        { "nom": "wiggler_anneau_rouge_1", "depuis": "wiggler_anneau_1", "palette": "rouge" },
+        { "nom": "wiggler_anneau_rouge_2", "depuis": "wiggler_anneau_2", "palette": "rouge" },
+        { "nom": "wiggler_anneau_rouge_3", "depuis": "wiggler_anneau_3", "palette": "rouge" },
+        { "nom": "wiggler_anneau_rouge_4", "depuis": "wiggler_anneau_4", "palette": "rouge" },
+        {
+            "nom": "wiggler_tete_rouge",
+            "depuis": "wiggler_tete",
+            "palette": "rouge",
+            "garderAuDessus": 16,
+            "remplacer": {
+                "d": { "depuis": "wiggler_colere", "serie": "tete" },
+                "g": { "depuis": "wiggler_tete_colere", "serie": "g" }
+            },
+            "motifs": {
+                "bd": {
+                    "decalages": [0, 1, 2, 1, 0, 1, 2, 1],
+                    "couleurs": { "#": "000000", "R": "d52000", "W": "ffffff", "w": "bdcdcd", "s": "94a4ac" },
+                    "poses": [
+                        { "x": 33, "y": 26, "lignes": ["#RR....", "R##RR..", "RWW##R.", "R#sWW#.", "RR###R."] },
+                        { "x": 39, "y": 27, "lignes": ["RR#.", "R##R", "#WWR", "###R"] },
+                        { "x": 34, "y": 42, "lignes": ["RRRRRRRRR", "#########", "#WsWsWsW#", "R#######R"] }
+                    ]
+                },
+                "b": {
+                    "decalages": [0, 1, 2, 1, 0, 1, 2, 1],
+                    "couleurs": { "#": "000000", "R": "d52000", "W": "ffffff", "w": "bdcdcd", "s": "94a4ac" },
+                    "poses": [
+                        { "x": 21, "y": 24, "lignes": ["#RRRRRR", "R##RRRR", "RWW##RR", "R#sWWw#", "RR#####"] },
+                        { "x": 33, "y": 24, "lignes": ["RRRRRR#", "RRRR##R", "RR##WWR", "#wWWs#R", "#####RR"] },
+                        { "x": 24, "y": 42, "lignes": ["R###########R", "R#WsWsWsWsW#R", "RR#########RR"] }
+                    ]
+                },
+                "bg": {
+                    "decalages": [0, 1, 2, 1, 0, 1, 2, 1],
+                    "couleurs": { "#": "000000", "R": "d52000", "W": "ffffff", "w": "bdcdcd", "s": "94a4ac" },
+                    "poses": [
+                        { "x": 20, "y": 26, "lignes": ["....RR#", "..RR##R", ".R##WWR", ".#WWs#R", ".R###RR"] },
+                        { "x": 17, "y": 27, "lignes": [".#RR", "R##R", "RWW#", "R###"] },
+                        { "x": 17, "y": 42, "lignes": ["RRRRRRRRR", "#########", "#WsWsWsW#", "R#######R"] }
+                    ]
+                }
+            }
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-02T22:37:31Z · branche : claude/practical-johnson-pzotd0 · chaîne : 0
+> écrite : 2026-12-03T01:06:36Z · branche : claude/tender-shannon-rsju2d · chaîne : 0
 
-Ce qui attend : la fusion de la pull request #24 par l'agent, sa CI verte ; puis la session neuve, que l'agent crée à la demande de l'humain.
+Ce qui attend : La fusion de la pull request de claude/tender-shannon-rsju2d (L-0018, L-0019, L-0020), par l'agent, sa CI passée ; puis la planche suivante, l'aperçu réaffiché (C-0015@45082cb7).

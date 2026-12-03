@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0053-planche-8-garder-la-tete-et-l-onde-de-la-chenille.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "c'est mieux, garde la tête et l'onde\n\njuste, j'ai l'impression que ça saccade un peu, et que c'est pas tout à fait naturel, est ce lié au framerate ? aux timings ? vitesse ? ou autre truc réglable ?\n\nou juste au nombre limité d'images qu'on a ? car j'ai l'impression que les autres animations qu'on a sont plus fluides / naturelles\n\naussi, de ce que je crois comprends on a un manque : les têtes rouges n'existent pas dans toutes les direction ? est ce que ça serait difficile soit de chercher ailleurs pour essayer d'en récupérer (mais j'ai pas trouvé perso), soit d'en construire soi même on a déjà les têtes non énervées toutes direction), ainsi la rouge pourra fonctionner dans toutes les directions"
+empreinte = "sha256:885a25649168c98c3f5eca43badcbb44a54bb87017ada83b698637a6c7147688"
