@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0025 — Lot — la rentrée du koopa dans les huit directions, créée par l'outil
 
-> statut : ouvert · origine : J-2026-12-03-AO · lu : backlog@5f217ec9 · après : L-0024, T-0050
+> statut : en cours · origine : J-2026-12-03-AO · lu : backlog@5f217ec9 · après : L-0024, T-0050 · utilisation-début : 1 %, 25 %
 
 La rentrée du koopa dans sa carapace, que la planche 5 ne dessine qu'en
 `bd`, créée dans les autres directions à la demande de l'humain

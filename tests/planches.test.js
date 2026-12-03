@@ -28,6 +28,7 @@ import {
     creerRecette,
 } from '../outils/planches.js';
 import { creer } from '../outils/creations/magikoopa.js';
+import { creer as creerKoopa } from '../outils/creations/koopa.js';
 
 const PLANCHES = join(dirname(fileURLToPath(import.meta.url)), '..', 'sources', 'planches');
 const planche = (nom) => readFileSync(join(PLANCHES, nom));
@@ -961,6 +962,94 @@ describe('le koopa (L-0024)', () => {
         expect(Math.abs(rentre.x + rentre.largeur - (debout.x + debout.largeur))).toBeLessThanOrEqual(2);
         // la rentrée finit sur la carapace, au pixel près, à sa place
         expect(frame('koopa_vert_rentre', 'bd_5.png').pixels).toEqual(frame('koopa_vert_carapace', '12.png').pixels);
+    });
+
+    // La rentrée dans les huit directions (T-0050, D-0078) : créée par
+    // outils/creations/koopa.js. La recette ne la nommera qu'une fois la
+    // rentrée validée par l'humain et versée (C-0014) ; d'ici là, ces tests
+    // prennent la recette avec sa création.
+    const avecCreation = { ...recette, creation: 'koopa' };
+    let cacheCree;
+    const creees = () => (cacheCree ??= new Map(animationsDeLaRecette(avecCreation, lire).map(({ animation, frames }) => [animation.nom, frames])));
+    const cree = (anim, nom) => creees().get(anim).find((f) => f.nom === nom).image;
+    // la frame de la carapace qui tourne où finit la rentrée de chaque direction
+    const CARAPACE = { h: 7, hd: 8, d: 10, bd: 12, b: 1 };
+
+    it('la recette, avec la création du koopa, donne la rentrée en h, hd, d, bd, b, de 5 frames chacune, dans le cadre koopa, en vert, rouge et bleu, bd inchangée', () => {
+        const parNom = creees();
+        expect([...parNom.keys()].sort()).toEqual([...toutes().keys()].sort());
+        for (const couleur of ['vert', 'rouge', 'bleu']) {
+            const nom = `koopa_${couleur}_rentre`;
+            const rentre = parNom.get(nom);
+            expect(rentre.map((f) => f.nom), couleur).toEqual(nomsDesFrames(25, CINQ));
+            for (const { nom: f, image: im } of rentre) {
+                expect(`${im.largeur}×${im.hauteur}`, `${nom}/${f}`).toBe('30×37');
+                expect(bas(im), `${nom}/${f}`).toBeGreaterThanOrEqual(34);
+                expect(bas(im), `${nom}/${f}`).toBeLessThanOrEqual(36);
+            }
+            // bd : les cinq frames de la planche 5, telles que la recette les extrait
+            for (const { nom: f, image: im } of toutes().get(nom)) expect(cree(nom, f).pixels, `${nom}/${f}`).toEqual(im.pixels);
+        }
+        // les autres animations ne changent pas
+        for (const [nom, frames] of toutes()) {
+            if (nom.endsWith('_rentre')) continue;
+            frames.forEach(({ nom: f, image: im }, i) => expect(parNom.get(nom)[i].image.pixels, `${nom}/${f}`).toEqual(im.pixels));
+        }
+    });
+
+    it('chaque direction de la rentrée part de la marche de sa direction et finit sur la carapace qui regarde dans cette direction', () => {
+        for (const couleur of ['vert', 'rouge', 'bleu']) {
+            const rentre = `koopa_${couleur}_rentre`;
+            for (const s of CINQ) {
+                const fin = cree(rentre, `${s}_5.png`).pixels;
+                expect(fin, `${couleur} ${s}`).toEqual(frame(`koopa_${couleur}_carapace`, `${CARAPACE[s]}.png`).pixels);
+                if (s === 'bd') continue;
+                // il s'accroupit : ses pieds restent ceux de la frame 1 de sa marche, le reste descend
+                const debout = frame(`koopa_${couleur}`, `${s}_1.png`);
+                for (const k of [1, 2]) {
+                    const im = cree(rentre, `${s}_${k}.png`);
+                    const lignes = (i, y0, y1) => i.pixels.subarray(y0 * i.largeur * 4, y1 * i.largeur * 4);
+                    expect(lignes(im, 30, 37), `${couleur} ${s}_${k}`).toEqual(lignes(debout, 30, 37));
+                    expect(boite(im).y, `${couleur} ${s}_${k}`).toBeGreaterThan(boite(debout).y);
+                }
+                // il plonge : les frames 3 et 4 sont la carapace de la fin, avec des pièces en plus
+                for (const k of [3, 4]) expect(cree(rentre, `${s}_${k}.png`).pixels, `${couleur} ${s}_${k}`).not.toEqual(fin);
+            }
+            expect(new Set(Object.values(CARAPACE)).size).toBe(CINQ.length);
+        }
+    });
+
+    it('la rentrée créée n’ajoute aucune couleur : la rouge et la bleue sont la verte recolorée par les palettes de la recette', () => {
+        const parNom = creees();
+        const couleurs = (frames) => {
+            const vues = new Set();
+            for (const { image: im } of frames) {
+                for (let o = 0; o < im.pixels.length; o += 4) if (im.pixels[o + 3]) vues.add(Array.from(im.pixels.subarray(o, o + 4)).join(','));
+            }
+            return vues;
+        };
+        for (const couleur of ['vert', 'rouge', 'bleu']) {
+            const sources = couleurs(['', '_rentre', '_carapace'].flatMap((suite) => toutes().get(`koopa_${couleur}${suite}`)));
+            for (const c of couleurs(parNom.get(`koopa_${couleur}_rentre`))) expect(sources.has(c), `${couleur} : ${c}`).toBe(true);
+        }
+        for (const couleur of ['rouge', 'bleu']) {
+            const [derivee] = deriverRecette(
+                { palettes: recette.palettes, derivees: [{ nom: 'essai', depuis: 'koopa_vert_rentre', palette: couleur }] },
+                [{ animation: { nom: 'koopa_vert_rentre' }, frames: parNom.get('koopa_vert_rentre') }],
+            ).map(({ frames }) => frames);
+            const cible = parNom.get(`koopa_${couleur}_rentre`);
+            expect(derivee.map((f) => f.nom)).toEqual(cible.map((f) => f.nom));
+            derivee.forEach(({ nom, image: im }, i) => expect(im.pixels, `${couleur} ${nom}`).toEqual(cible[i].image.pixels));
+        }
+    });
+
+    it('la création du koopa refuse une recette sans la marche, la rentrée en bd ou la carapace d’une couleur', () => {
+        const parNom = new Map(creees());
+        expect(creerKoopa(parNom).map(({ nom }) => nom)).toEqual(['koopa_vert_rentre', 'koopa_rouge_rentre', 'koopa_bleu_rentre']);
+        for (const manque of ['koopa_vert', 'koopa_rouge_rentre', 'koopa_bleu_carapace']) {
+            const sans = new Map([...parNom].filter(([nom]) => nom !== manque));
+            expect(() => creerKoopa(sans), manque).toThrow(manque);
+        }
     });
 
     it('la recette du koopa redonne, à l’octet, les frames versées dans assets (D-0078)', () => {
