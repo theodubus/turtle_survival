@@ -573,49 +573,41 @@ for s in ("h", "hd", "bd", "b"):
             miroir(im).save(os.path.join(dossier, f"{'hg' if s == 'hd' else 'bg'}_{i + 1}.png"))
 print("montée sur le balai créée (v5)")
 
-# --- Par devant (D-0067, D-0068, D-0069) : en bd (et bg, retournée), le balai passe devant lui au lieu de derrière : il sort
-# de ses mains, tenu devant son ventre, sous le bec, puis descend devant lui, et il s'assoit dessus. Il le faut entier
-# (dans le vol sur place, son milieu est caché par le corps), et droit : la paille dans l'axe du manche, vue sur sa
-# longueur, devant le corps avec lui ; la paille de la planche, qui monte derrière lui, n'y est plus prise.
-def paille_axe(xb, yb, pente, L=12, wb=2.4, wt=6.0, motif="aoaaoao", pointes=(1, 0, 2, 0, 1, 0, 2), sombre_bas=2):
-    """La paille vue sur sa longueur, couchée vers la gauche dans l'axe du manche : le lien en (xb, yb), les pointes
-    L pixels plus à gauche, chaque colonne relevée de `pente` pixel par pixel vers la gauche ; les brins clairs en
-    haut, un trait sombre entre deux brins une ligne sur deux, le contour noir, gris aux coins."""
-    N = len(motif); fill = {}
-    for dy in range(-L - 2, 1):
-        w = wb + (wt - wb) * min(1, max(0, -dy / L))
-        for dx in range(-8, 9):
-            s = (dx + 0.5) / w
-            if not -1 <= s < 1: continue
-            k = min(N - 1, int((s + 1) / 2 * N))
-            if dy < -L + 2 - pointes[k] - (0 if abs(s) < 0.85 else -1): continue
-            c = motif[k]
-            if (s + 1) / 2 * N - k < 1 / (2 * w / N + 0.01) and k > 0 and (dy + k) % 2 == 0: c = "o" if c == "a" else "r"
-            if s > 0.6 and c == "o" and dy % 3 == 0: c = "r"
-            if -dy < sombre_bas: c = "r" if c != "a" else "o"
-            X = xb + dy; Y = round(yb + dx + pente * dy)
-            if 0 <= X < W and 0 <= Y < H: fill[(X, Y)] = PAILLE[c]
-    lay = vide()
-    for q, c in fill.items(): lay.putpixel(q, c)
+# --- Par devant (D-0067 à D-0070) : en bd (et bg, retournée), le balai passe devant lui au lieu de derrière : il sort
+# de ses mains, tenu devant son ventre, puis descend devant lui, et il s'assoit dessus. Il le faut entier (dans le vol
+# sur place, son milieu est caché par le corps) et droit : le manche dessiné dans l'axe qui va du bout du manche au
+# centre de la paille ; la paille est celle du vol, telle que la planche la dessine, pour que le style ne casse pas
+# au milieu de l'animation (D-0070) ; tout le balai est devant le corps tant qu'il le tient.
+def paille_planche_bd():
+    """La paille du balai du vol sur place en bd, telle que la planche la dessine ; la robe la coupe d'un pixel :
+    chaque ligne qui ne finit pas par un contour en reçoit un."""
+    br = balai(ouvre("magikoopa_vol_arret", "bd_1.png"))
+    out = vide()
     for y in range(H):
         for x in range(W):
-            if (x, y) in fill: continue
-            if any((x + dx, y + dy) in fill for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): lay.putpixel((x, y), NOIR)
-            elif any((x + dx, y + dy) in fill for dx in (-1, 1) for dy in (-1, 1)): lay.putpixel((x, y), GRIS)
-    return lay
-def balai_complet_bd(pente=0.4, xl=30):
-    """Le balai bd entier et droit : le bout du manche du vol sur place (sans la main ni le soulier), le manche
-    dessiné dans son axe jusqu'au lien (quatre pixels entre deux contours), et la paille dans le même axe ; la pente
-    est proche de celle du balai de la planche quand il s'assoit dessus."""
+            c = br.getpixel((x, y))
+            if c[3] and x <= 30 and y <= 47: out.putpixel((x, y), c)
+    for y in range(H):
+        xs = [x for x in range(W) if out.getpixel((x, y))[3]]
+        if xs and out.getpixel((max(xs), y))[:3] not in (NOIR[:3], GRIS[:3]):
+            out.putpixel((max(xs) + 1, y), NOIR)
+    return out
+def balai_complet_bd(pente=0.4, x_paille=28):
+    """Le balai bd entier et droit : la paille de la planche ; le manche dessiné dans son axe (la pente qui va du bout
+    du manche au centre de la paille), quatre pixels entre deux contours, qui entre dans la paille dès x_paille ; le
+    bout du manche du vol sur place, sans la main ni le soulier."""
     br = balai(ouvre("magikoopa_vol_arret", "bd_1.png"))
     out = vide()
     yc = lambda x: 49.5 + pente * (x - 47)
-    colle(out, paille_axe(xl, yc(xl), pente))
-    for x in range(xl, 47):
+    colle(out, paille_planche_bd())
+    for x in range(x_paille, 47):
         y0 = round(yc(x) - 1.5)
         for k, c in enumerate((ORANGE_F, ORANGE, ORANGE, ROUGE_F)):
             out.putpixel((x, y0 + k), c)
-        out.putpixel((x, y0 - 1), NOIR); out.putpixel((x, y0 + 4), NOIR)
+        dessus = out.getpixel((x, y0 - 1))
+        if not dessus[3] or dessus[:3] in (NOIR[:3], GRIS[:3]):
+            out.putpixel((x, y0 - 1), NOIR)
+        out.putpixel((x, y0 + 4), NOIR)
     for y in range(47, H):
         for x in range(46, W):
             c = br.getpixel((x, y))
@@ -642,4 +634,4 @@ for i, im in enumerate(frames):
         bouche_noir(im)
     im.save(os.path.join(dossier, f"bd_{i + 1}.png"))
     miroir(im).save(os.path.join(dossier, f"bg_{i + 1}.png"))
-print("montée sur le balai par devant en bd et bg (v3)")
+print("montée sur le balai par devant en bd et bg (v4)")

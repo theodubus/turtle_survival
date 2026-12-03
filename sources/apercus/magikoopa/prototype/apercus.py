@@ -148,4 +148,35 @@ for t in range(len(seqs["g"])):
         src = "planche 3" if s == "g" else ("g retournée" if s == "d" else ("créée" if s in ("h", "hd", "b") else ("hd retournée" if s == "hg" else ("créée, balai devant" if s == "bd" else "bd retournée, balai devant"))))
         d.text((x0 + 6, y0 + 4), f"{s} — {src}", font=F, fill=ENC)
     images.append(c)
-ecrire(images, "54-montee-balai-huit-directions-v8.gif", MS)
+ecrire(images, "56-montee-balai-huit-directions-v9.gif", MS)
+
+# --- La marche et le vol en huit directions, dans le cadre actuel (74 × 65), pour leur validation (T-0042) :
+# deux tours de marche (8 frames à 100 ms), puis le vol (3 frames à 120 ms, quatre tours) ; ombre au sol.
+K4 = 2; PW4, PH4 = 120, 100
+seqs = {}
+for s in DIRS:
+    marche = [ouvre(E, "magikoopa", f"{s}_{i}.png") for i in range(1, 9)]
+    vol = [ouvre(E, "magikoopa_vol", f"{s}_{i}.png") for i in range(1, 4)]
+    seqs[s] = [(m, 0, 100) for m in marche * 2] + [(v, 8, 120) for v in vol * 4]
+images, durees = [], []
+for t in range(len(seqs["g"])):
+    c = Image.new("RGBA", (3 * PW4 * K4 + 40, 3 * PH4 * K4 + 50), FOND)
+    d = ImageDraw.Draw(c)
+    d.text((10, 8), "magikoopa — marche (8 × 100 ms), puis vol (3 × 120 ms)", font=FB, fill=ENC)
+    for s in DIRS:
+        im, haut, ms = seqs[s][t]
+        gx, gy = GRILLE[s]
+        p = Image.new("RGBA", (PW4, PH4), FOND)
+        dp = ImageDraw.Draw(p)
+        ox, oy = PW4 // 2 - W // 2, 22
+        ay = oy + 52
+        rw = 12 - haut // 3; rh = 3
+        dp.ellipse([PW4 // 2 - rw, ay - rh, PW4 // 2 + rw, ay + rh], fill=(205, 200, 190, 255))
+        p.alpha_composite(im, (ox, oy - haut))
+        x0 = 20 + gx * PW4 * K4; y0 = 36 + gy * PH4 * K4
+        c.alpha_composite(x2(p, K4), (x0, y0))
+        d.text((x0 + 6, y0 + 4), f"{s} — planche 3", font=F, fill=ENC)
+    images.append(c); durees.append(seqs["g"][t][2])
+q = [f.convert("RGB").quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE) for f in images]
+q[0].save(os.path.join(OUT, "58-marche-et-vol-huit-directions-v2.gif"), save_all=True, append_images=q[1:], duration=durees, loop=0, disposal=1)
+print("58-marche-et-vol-huit-directions-v2.gif", images[0].size, len(images))
