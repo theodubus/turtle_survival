@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0056-planche-8-garder-les-animations-de-la-chenille-mon.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "Ok je valide, je suis satisfait avec les animations, on garde ça\n\nEt pour l'assemblage des morceaux il bien garder en tête comment faire sur le repo pour que les sessions suivantes qui implementeront sachent faire (rythme, ou placer la tête, etc)\n\nAussi, je crois qu'on a pas fait de gif pour les premières planches (ex cage goomba qui casse, puis disparaît, et les goombats se dispersent), ajoute les\n\nLa session suivante se reprendra manuellement, n'en lance pas une toi meme après que tu aies fini"
+empreinte = "sha256:4391a2e70728c60b971cf61d7e4e5a18c63e57406c2f75cd7832da5071760c03"
