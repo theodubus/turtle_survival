@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0078-koopa-les-apercus-5-a-7-et-les-animations-valides.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "Ok pas besoin de stocker les 8 directions dans ce cas \n\n\nJe valide les aperçus et les animations \n\nEn revanche c'est pas fini : j'aimerais une rentrée de carapace dans les 8 directions, tu peux essayer de construire les frames manquantes ? (Sachant qu'avec la symétrie seules 5 sont suffisantes, on a deja côté bas, il manque bas, côté, côté haut et haut)"
+empreinte = "sha256:e32387842139cd5ef64c1e2fcc8e0730f6eaf86c8d317209d30b4b3d409b26de"

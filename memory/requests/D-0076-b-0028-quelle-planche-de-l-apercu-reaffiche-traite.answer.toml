@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0076-b-0028-quelle-planche-de-l-apercu-reaffiche-traite.md, dont l'empreinte suit.
+reponse = "plusieurs"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "2 et 5, koopa qui marche (pour les 3 couleurs), qui rentre sans sa carapace et carapace qui tourne \n\nEt une animation avec la suite marche, rentre et tourne\n\nMais fais le travail dans une autre session (que tu lances), le contexte est déjà trop rempli"
+empreinte = "sha256:e19f13c3d7b61f1af15fa24389a6a664fd0732db390b86cbc987b8182a8b806f"
