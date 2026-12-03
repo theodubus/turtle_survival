@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0058-b-0028-quelle-planche-de-l-apercu-reaffiche-traite.md, dont l'empreinte suit.
+reponse = "plusieurs"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "3 et 6 le magikoopa\n\nJ'aimerais le magikoopa qui se déplace en marchant, en volant, et aussi qui attaque (une version feu et une version formes magiques)\n\nPour l'attaque on a pas les 8 direction, faire dans un premier temps avec les frames existantes et si c'est bien je te demanderai de créer les frames manquantes pour faire toutes les directions"
+empreinte = "sha256:c048ac139b9d6ee685b829882b35631f88b180018094a226cd2e4857944f35f4"
