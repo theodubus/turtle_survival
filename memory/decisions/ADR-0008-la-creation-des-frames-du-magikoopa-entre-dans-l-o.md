@@ -51,8 +51,10 @@ lira, ou dans la décision qui le fixe (T-0046@d1a3b132).
   ceux de Python (arrondi au pair, division entière vers le bas) ; un
   ordre que le prototype tenait d'un ensemble Python devient un ordre
   explicite, vérifié sans effet sur ses frames. Les scripts d'aperçus
-  (`apercus.py`, `feuille.py`, `mains.py`) restent et lisent les frames
-  que l'outil écrit.
+  (`apercus.py`, `feuille.py`, `trous.py`) restent et lisent les frames
+  que l'outil écrit, `apercus.py` le rythme dans `settings.js` ;
+  `mains.py`, qui montrait la main de la baguette avant qu'elle soit
+  refaite, se retire avec le prototype.
 - **Les directions stockées.** Une direction dont la direction miroir est
   stockée dans la même animation, et en est le retournement, ne se stocke
   pas (ADR-0004) : la montée stocke `h`, `hd`, `bd`, `b`, `g`, et le jeu
