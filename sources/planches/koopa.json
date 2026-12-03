@@ -1,0 +1,54 @@
+{
+    "planche": "koopa-troopa.png",
+    "animations": [
+        {
+            "nom": "koopa_vert",
+            "cadre": "koopa",
+            "directions": ["h", "hd", "d", "bd", "b"],
+            "grilles": [
+                { "x": 0, "y": 0, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [14, 40] },
+                { "x": 0, "y": 40, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [14, 40] },
+                { "x": 0, "y": 80, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [15, 40] },
+                { "x": 0, "y": 120, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [15, 40] },
+                { "x": 0, "y": 160, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [14, 40] }
+            ]
+        },
+        {
+            "nom": "koopa_rouge",
+            "cadre": "koopa",
+            "directions": ["h", "hd", "d", "bd", "b"],
+            "grilles": [
+                { "x": 218, "y": 0, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [14, 40] },
+                { "x": 218, "y": 40, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [14, 40] },
+                { "x": 218, "y": 80, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [15, 40] },
+                { "x": 218, "y": 120, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [15, 40] },
+                { "x": 218, "y": 160, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [14, 40] }
+            ]
+        },
+        {
+            "nom": "koopa_bleu",
+            "cadre": "koopa",
+            "directions": ["h", "hd", "d", "bd", "b"],
+            "grilles": [
+                { "x": 436, "y": 0, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [13, 40] },
+                { "x": 436, "y": 40, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [13, 40] },
+                { "x": 436, "y": 80, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [14, 40] },
+                { "x": 436, "y": 120, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [14, 40] },
+                { "x": 436, "y": 160, "largeur": 27, "hauteur": 40, "colonnes": 8, "lignes": 1, "appui": [13, 40] }
+            ]
+        },
+        {
+            "nom": "koopa_vert_rentre",
+            "planche": "koopa-corps.png",
+            "cadre": "koopa",
+            "directions": ["bd"],
+            "grilles": [{ "x": 0, "y": 158, "largeur": 41, "hauteur": 42, "colonnes": 5, "lignes": 1, "appui": [19, 40] }]
+        },
+        {
+            "nom": "koopa_vert_carapace",
+            "planche": "koopa-corps.png",
+            "cadre": "koopa",
+            "grilles": [{ "x": 0, "y": 207, "largeur": 41, "hauteur": 42, "colonnes": 12, "lignes": 1, "appui": [19, 32] }]
+        }
+    ]
+}
