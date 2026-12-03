@@ -117,3 +117,15 @@ Chaque fois que l'humain choisit la planche suivante de B-0028, l'agent lui
 montre d'abord l'aperçu des planches, numérotées, celles déjà traitées
 marquées. Elle précise la première étape de C-0014@ff8d2779, qui reste en
 vigueur.
+
+## C-0016 — Les crédits ne limitent pas le travail : avancer au plus loin, l'humain finit le lot ailleurs près de la fin
+
+> statut : en vigueur · source : J-2026-12-03-P · date : 2026-12-03
+
+> « Et t'inquiète pas pour les credits, j'ai un autre compte pour continuer le travail, on avance autant qu'on peut ici, et si on s'approche vraiment de la fin, je terminerai le lot magikoopa dans une autre session »
+
+L'utilisation de la semaine n'arrête plus le travail à 90 % : l'agent
+avance autant que la session le permet, et ne range (chantier actif,
+journal, passation) que près de la vraie limite, avec la marge qu'il faut
+pour ranger. La suite du lot du magikoopa se fait alors dans une session
+neuve, que l'humain ouvre.

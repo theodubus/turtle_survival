@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0063-magikoopa-le-balai-sorti-de-derriere-lui-de-face-l.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "C'est mieux, mais il reste du travail\n\nLe balai quand il apparait pour les 3 versions de face on a l'impression qu'il lui traverse le corps et non qu'il le \"sort\"\n\nPour ce qui est des attaques, les traînées sont toutes un peu petite\n\nCelle de face à la bonne forme\nCelle de dos est un peu tordue bizarrement \n\nAussi les attaques de dos côté la levée de bras est pas naturelle, le bras termine pile a la verticale (et non un poil devant) et la levée du bras ne se fait pas par l'avant du corps\nLa descente aussi mériterait d'être un peu plus naturelle"
+empreinte = "sha256:8c4faaf662e6db6d326abbf5de6e6c3382b0eef32e5287ad71c2527d3c4ab86c"
