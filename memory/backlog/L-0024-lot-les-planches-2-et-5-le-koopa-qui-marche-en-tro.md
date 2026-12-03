@@ -1,0 +1,14 @@
+<!-- socle: couche=backlog zone=publique -->
+# L-0024 — Lot — les planches 2 et 5 : le koopa qui marche en trois couleurs, rentre dans sa carapace, et la carapace qui tourne
+
+> statut : ouvert · origine : J-2026-12-03-AL · lu : backlog@b0020b08 · après : L-0023, T-0047, T-0048, T-0049
+
+Les planches 2 et 5, `sources/planches/koopa-troopa.png` et
+`sources/planches/koopa-corps.png`, traitées à la demande de l'humain
+(D-0076@3cab9ef6), selon C-0014@ff8d2779 : la marche du koopa en trois
+couleurs (T-0047), sa rentrée dans la carapace et la carapace qui tourne
+(T-0048), puis leur enchaînement (T-0049). Une même recette, un même
+cadre : les animations s'enchaînent. Fichiers : une recette sous
+`sources/planches/`, `tests/planches.test.js`, le dossier `koopa` sous `sources/apercus/`,
+les dossiers des nouvelles animations sous `assets/`. L'humain a demandé
+que le lot se mène dans une session neuve, que l'agent lance.
