@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0072-magikoopa-la-paille-du-balai-en-bd-et-bg-trop-prol.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "La c'est l'inverse t'as un peu trop prolongé la paille et pas le manche, ducoup la paille est hyper longue ici\n\nIl faut trouver un entre deux"
+empreinte = "sha256:769e6d8504036a9e3c5465b515e58a03d149473152d7576de1d9e80c9efddab5"
