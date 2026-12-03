@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0080-koopa-la-rentree-en-huit-directions-t-0050-les-ape.md, dont l'empreinte suit.
+reponse = "changer"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "petite correction : pour la frame haut et bas de rentre dans sa carapace, les yeux étirés sont à droite et non au centre"
+empreinte = "sha256:cdbbd58307a3cec1397d7df3a42b0d33f942a63218cc65e0a4b6c19f9990884f"

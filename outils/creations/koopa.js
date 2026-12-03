@@ -5,8 +5,8 @@
 //    jambes pliées (des lignes retirées) et la tête qui descend, devant le
 //    corps quand il fait face, derrière la carapace quand il tourne le dos ;
 // 3, 4. il plonge : la carapace fermée de la direction, avec les pièces de la
-//    rentrée en bd (la tête qui entre, sa traînée, le pied) posées où sont
-//    ses ouvertures, devant la carapace ou derrière ;
+//    rentrée en bd (la tête qui entre, ses yeux étirés, le pied) posées où
+//    sont ses ouvertures, devant la carapace ou derrière ;
 // 5. la carapace fermée : la frame de la carapace qui tourne dont l'ouverture
 //    de la tête regarde la direction.
 // Tout vient des frames de la couleur : la marche, la rentrée en bd et la
@@ -108,20 +108,21 @@ function pieces(plonge, fermee) {
     return { pied, tete };
 }
 // Où vont les pièces, dans chaque direction : la tête et le pied, chacun
-// avec son décalage et s'il passe derrière la carapace ; `pieds2`, le pied
-// retourné, de l'autre côté.
+// avec son décalage et s'il passe derrière la carapace ; `pied2`, le pied
+// retourné, de l'autre côté. La tête, ses yeux étirés compris, reste à
+// droite, comme en bd (D-0080) ; elle se pose après les pieds.
 const PLONGE = {
-    h: { tete: [-7, -5, true], pied: [0, 0, false], pied2: [0, 0, false] },
+    h: { tete: [0, -5, true], pied: [0, 0, false], pied2: [0, 0, false] },
     hd: { tete: [0, -4, true], pied: [0, 1, false] },
     d: { tete: [1, 0, false], pied: [0, 0, false] },
-    b: { tete: [-7, 0, false], pied: [0, -1, false], pied2: [0, -1, false] },
+    b: { tete: [0, 0, false], pied: [0, -1, false], pied2: [0, -1, false] },
 };
 function plonge(fermee, { pied, tete }, reglage) {
     const sortie = copie(fermee);
     const pose = (p, [dx, dy, derriere]) => colle(sortie, p, dx, dy, derriere);
-    pose(tete, reglage.tete);
     pose(pied, reglage.pied);
     if (reglage.pied2) pose(miroir(pied), reglage.pied2);
+    pose(tete, reglage.tete);
     return sortie;
 }
 
