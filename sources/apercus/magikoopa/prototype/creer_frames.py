@@ -577,9 +577,9 @@ print("montée sur le balai créée (v5)")
 # de ses mains, tenu devant son ventre, puis descend devant lui, et il s'assoit dessus. Il le faut entier (dans le vol
 # sur place, la robe en cache le milieu) et droit, dans l'axe qui va du bout du manche au centre de la paille ; la
 # paille est celle du vol, telle que la planche la dessine, pour que le style ne casse pas (D-0070), prolongée vers le
-# manche, là où la robe la cachait, pour que le balai ait l'air naturel (D-0071) ; tout le balai est devant le corps
+# manche, là où la robe la cachait, pour que le balai ait l'air naturel (D-0071), sans trop (D-0072) ; tout le balai est devant le corps
 # tant qu'il le tient.
-def balai_complet_bd(x_lien=37, pente=0.4, periode=6, w1=2.0, sombre=2):
+def balai_complet_bd(x_lien=32, pente=0.4, periode=6, w1=2.0, sombre=2):
     """Le balai bd entier : la paille de la planche prolongée vers le manche jusqu'au lien (x_lien), sa texture
     répétée dans l'axe (le pixel de la paille `periode` pixels plus loin), amincie jusqu'au lien (demi-hauteur w1) et
     assombrie près de lui ; le contour refait autour ; puis le manche droit (quatre pixels entre deux contours) du
@@ -651,4 +651,4 @@ for i, im in enumerate(frames):
         bouche_noir(im)
     im.save(os.path.join(dossier, f"bd_{i + 1}.png"))
     miroir(im).save(os.path.join(dossier, f"bg_{i + 1}.png"))
-print("montée sur le balai par devant en bd et bg (v5)")
+print("montée sur le balai par devant en bd et bg (v6)")
