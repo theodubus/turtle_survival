@@ -10,3 +10,9 @@ et leur rythme tiré de sources (T-0046). Fichiers :
 `sources/planches/magikoopa.json`, `outils/planches.js` si la création
 entre dans l'outil, `tests/planches.test.js`,
 `sources/apercus/magikoopa/`, les dossiers sous `assets/`.
+
+## Revues
+
+### Passe 1 — 2026-12-03
+
+Commits : 05c8dbb..fe433e4
