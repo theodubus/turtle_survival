@@ -348,11 +348,12 @@ def directions():
         feu=SUITE, trace=None, dehors=(-1, 0))
     hg1 = ouvre("magikoopa", "hg_1.png")
     # de dos, tourné vers la gauche : la main droite est à droite, derrière le corps ; la baguette, comme de dos,
-    # monte de ce côté, le bras caché, et se tend vers la gauche au coup
+    # monte de ce côté, le bras caché ; au coup, le bras part devant lui, vers le haut à gauche, et passe derrière le
+    # bonnet, dont seule la boule dépasse (D-0068)
     D["hg"] = dict(repos=hg1, corps=hg1.copy(), baguette=wb, main=(27, 47), epaule=(41, 33),
         poses={"s1": ((45, 38), 0, True), "f1": ((46, 33), 0, True), "l2": ((46, 28), 0, True), "l3": ((45, 21), 0, True),
-               "ab": ((46, 29), 0, True), "te": ((46, 25), 0, True, -3), "r1": ((46, 31), 0, True), "r2": ((45, 37), 0, True)},
-        feu=SUITE, trace=((34, 3),), dehors=(1, -1))
+               "ab": ((40, 20), 0, True, -2), "te": ((37, 17), 0, True, -2), "r1": ((46, 31), 0, True), "r2": ((45, 37), 0, True)},
+        feu=SUITE, trace=((50, 6),), dehors=(-1, -1))
     return D
 
 def penche(p, main, k):
@@ -418,7 +419,59 @@ for attaque in ("magikoopa_attaque_feu", "magikoopa_attaque_magie"):
             if s in ("d", "bd", "hg") and k != "repos":
                 bouche_noir(im)
             im.save(os.path.join(dossier, f"{s}_{i + 1}.png"))
-print("attaques créées (v6)")
+print("attaques créées (v7)")
+
+# --- Proposition (D-0068) : en b, hd, d, bd, le bras qui attaque a une vraie manche, comme celle de la planche 6 (bg),
+# au lieu d'un trait bleu ; les versions actuelles restent, celles-ci vont à part (`…_manche`).
+GRIS_C = (0xa4, 0x94, 0x8b, 255)
+LUMIERE = (-0.6, -0.8)
+def manche2(im, a, b, r0=2.0, r1=2.7, rc=3.4, lc=2.0, dc=4.6, rm=1.8, dm=2.0):
+    """Une manche de robe de l'épaule a à la main b : large de 2·r0 à l'épaule, 2·r1 au revers, ombrée comme la robe
+    (claire du côté de la lumière, en haut à gauche) ; un revers de fourrure blanche plus large que la manche (une
+    ellipse de demi-largeur rc et de demi-épaisseur lc, centrée dc pixels avant la main), ombré de gris ; le poing
+    jaune (rayon rm, dm pixels avant la main, sous le manche de la baguette) ; le contour noir dehors, bleu foncé sur
+    le corps (gris autour du revers, orange foncé autour du poing)."""
+    ux, uy = b[0] - a[0], b[1] - a[1]; L = math.hypot(ux, uy) or 1; ux, uy = ux / L, uy / L
+    nx, ny = -uy, ux
+    cote = 1 if nx * LUMIERE[0] + ny * LUMIERE[1] >= 0 else -1
+    tc = L - dc
+    calque = {}
+    for y in range(int(min(a[1], b[1])) - 7, int(max(a[1], b[1])) + 8):
+        for x in range(int(min(a[0], b[0])) - 7, int(max(a[0], b[0])) + 8):
+            if not (0 <= x < W and 0 <= y < H): continue
+            t = (x - a[0]) * ux + (y - a[1]) * uy; s = (x - a[0]) * nx + (y - a[1]) * ny; e = s * cote
+            if (x - (b[0] - ux * dm)) ** 2 + (y - (b[1] - uy * dm)) ** 2 <= rm * rm:
+                calque[(x, y)] = ("main", JAUNE if e > -0.3 else ORANGE)
+            elif ((t - tc) / lc) ** 2 + (s / rc) ** 2 <= 1:
+                calque[(x, y)] = ("revers", BLANC if e > -0.2 * rc else (BLANC_G if e > -0.7 * rc else GRIS_C))
+            elif -0.5 <= t < tc:
+                r = r0 + (r1 - r0) * max(0, t) / max(1, tc)
+                if abs(s) <= r:
+                    calque[(x, y)] = ("manche", BLEU_C if e > 0.3 * r else (BLEU if e > -0.5 * r else BLEU_F))
+    bord = {}
+    for (x, y), (part, _) in calque.items():
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + dx, y + dy)
+            if q not in calque and 0 <= q[0] < W and 0 <= q[1] < H: bord.setdefault(q, part)
+    for q, part in bord.items():
+        c = im.getpixel(q)
+        im.putpixel(q, NOIR if not c[3] else {"manche": BLEU_F, "revers": GRIS, "main": ORANGE_F}[part])
+    for q, (_, c) in calque.items():
+        im.putpixel(q, c)
+manche_trait = manche
+manche = lambda im, a, b, epais=1.6: manche2(im, a, b)
+for attaque in ("magikoopa_attaque_feu", "magikoopa_attaque_magie"):
+    dossier = os.path.join(SORTIE, attaque + "_manche"); os.makedirs(dossier, exist_ok=True)
+    for s in ("b", "hd", "d", "bd"):
+        d = D[s]
+        suite = d["feu"] if attaque.endswith("feu") else [n for n in d["feu"] if n != "ab"]
+        for i, k in enumerate(suite):
+            im = pose(d, k, i)
+            if k != "repos":
+                bouche_noir(im)
+            im.save(os.path.join(dossier, f"{s}_{i + 1}.png"))
+manche = manche_trait
+print("attaques, la manche dessinée en b, hd, d, bd (v1)")
 # --- La montée sur le balai : il range sa baguette (1 à 3), sort son balai de ses mains (4 à 8), l'abaisse sous lui (9 à 12), s'assoit (13 à 16)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "balai_extrait.py")).read())
 bd1 = ouvre("magikoopa", "bd_1.png")
@@ -529,25 +582,46 @@ for s in ("h", "hd", "bd", "b"):
             miroir(im).save(os.path.join(dossier, f"{'hg' if s == 'hd' else 'bg'}_{i + 1}.png"))
 print("montée sur le balai créée (v5)")
 
-# --- Variante (D-0067) : en bd (et bg, retournée), le balai passe devant lui au lieu de derrière : il sort de ses
-# mains, tenu devant son ventre, sous le bec, puis descend devant lui, et il s'assoit dessus. Il le faut entier :
-# dans le vol sur place, son milieu est caché par le corps.
-def balai_complet_bd():
-    """Le balai du vol sur place en bd, entier : la paille, que la robe coupe d'un pixel, fermée d'un contour ;
-    le manche dessiné du lien de la paille au bout visible, quatre pixels entre deux contours ; le bout du manche
-    sans la main qui le tient, ni le soulier."""
-    br = balai(ouvre("magikoopa_vol_arret", "bd_1.png"))
-    out = vide()
+# --- Variante (D-0067, D-0068) : en bd (et bg, retournée), le balai passe devant lui au lieu de derrière : il sort
+# de ses mains, tenu devant son ventre, sous le bec, puis descend devant lui, et il s'assoit dessus. Il le faut entier
+# (dans le vol sur place, son milieu est caché par le corps), et droit : la paille dans l'axe du manche, vue sur sa
+# longueur, devant le corps avec lui ; la paille de la planche, qui monte derrière lui, n'y est plus prise.
+def paille_axe(xb, yb, pente, L=12, wb=2.4, wt=6.0, motif="aoaaoao", pointes=(1, 0, 2, 0, 1, 0, 2), sombre_bas=2):
+    """La paille vue sur sa longueur, couchée vers la gauche dans l'axe du manche : le lien en (xb, yb), les pointes
+    L pixels plus à gauche, chaque colonne relevée de `pente` pixel par pixel vers la gauche ; les brins clairs en
+    haut, un trait sombre entre deux brins une ligne sur deux, le contour noir, gris aux coins."""
+    N = len(motif); fill = {}
+    for dy in range(-L - 2, 1):
+        w = wb + (wt - wb) * min(1, max(0, -dy / L))
+        for dx in range(-8, 9):
+            s = (dx + 0.5) / w
+            if not -1 <= s < 1: continue
+            k = min(N - 1, int((s + 1) / 2 * N))
+            if dy < -L + 2 - pointes[k] - (0 if abs(s) < 0.85 else -1): continue
+            c = motif[k]
+            if (s + 1) / 2 * N - k < 1 / (2 * w / N + 0.01) and k > 0 and (dy + k) % 2 == 0: c = "o" if c == "a" else "r"
+            if s > 0.6 and c == "o" and dy % 3 == 0: c = "r"
+            if -dy < sombre_bas: c = "r" if c != "a" else "o"
+            X = xb + dy; Y = round(yb + dx + pente * dy)
+            if 0 <= X < W and 0 <= Y < H: fill[(X, Y)] = PAILLE[c]
+    lay = vide()
+    for q, c in fill.items(): lay.putpixel(q, c)
     for y in range(H):
         for x in range(W):
-            c = br.getpixel((x, y))
-            if c[3] and x <= 30 and y <= 47: out.putpixel((x, y), c)
-    for y in range(H):
-        xs = [x for x in range(W) if out.getpixel((x, y))[3]]
-        if xs and out.getpixel((max(xs), y))[:3] not in (NOIR[:3], GRIS[:3]):
-            out.putpixel((max(xs) + 1, y), NOIR)
-    for x in range(29, 47):
-        y0 = round(46.5 + 3 * (x - 29) / 17 - 1.5)
+            if (x, y) in fill: continue
+            if any((x + dx, y + dy) in fill for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): lay.putpixel((x, y), NOIR)
+            elif any((x + dx, y + dy) in fill for dx in (-1, 1) for dy in (-1, 1)): lay.putpixel((x, y), GRIS)
+    return lay
+def balai_complet_bd(pente=0.4, xl=30):
+    """Le balai bd entier et droit : le bout du manche du vol sur place (sans la main ni le soulier), le manche
+    dessiné dans son axe jusqu'au lien (quatre pixels entre deux contours), et la paille dans le même axe ; la pente
+    est proche de celle du balai de la planche quand il s'assoit dessus."""
+    br = balai(ouvre("magikoopa_vol_arret", "bd_1.png"))
+    out = vide()
+    yc = lambda x: 49.5 + pente * (x - 47)
+    colle(out, paille_axe(xl, yc(xl), pente))
+    for x in range(xl, 47):
+        y0 = round(yc(x) - 1.5)
         for k, c in enumerate((ORANGE_F, ORANGE, ORANGE, ROUGE_F)):
             out.putpixel((x, y0 + k), c)
         out.putpixel((x, y0 - 1), NOIR); out.putpixel((x, y0 + 4), NOIR)
@@ -576,4 +650,4 @@ for i, im in enumerate(frames):
         bouche_noir(im)
     im.save(os.path.join(dossier_devant, f"bd_{i + 1}.png"))
     miroir(im).save(os.path.join(dossier_devant, f"bg_{i + 1}.png"))
-print("montée sur le balai, variante par devant en bd et bg (v1)")
+print("montée sur le balai, variante par devant en bd et bg (v2)")
