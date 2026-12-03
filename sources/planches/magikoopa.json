@@ -21,14 +21,14 @@
             "cadre": "magikoopa",
             "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
             "grilles": [
-                { "x": 405, "y": 1, "largeur": 55, "hauteur": 55, "colonnes": 3, "lignes": 1, "appui": [25, 38] },
-                { "x": 405, "y": 56, "largeur": 55, "hauteur": 52, "colonnes": 3, "lignes": 1, "appui": [27, 39] },
-                { "x": 405, "y": 108, "largeur": 55, "hauteur": 52, "colonnes": 3, "lignes": 1, "appui": [25, 42] },
-                { "x": 405, "y": 160, "largeur": 55, "hauteur": 54, "colonnes": 3, "lignes": 1, "appui": [23, 43] },
-                { "x": 405, "y": 214, "largeur": 55, "hauteur": 55, "colonnes": 3, "lignes": 1, "appui": [25, 38] },
-                { "x": 405, "y": 269, "largeur": 55, "hauteur": 53, "colonnes": 3, "lignes": 1, "appui": [27, 42] },
-                { "x": 405, "y": 322, "largeur": 55, "hauteur": 54, "colonnes": 3, "lignes": 1, "appui": [25, 44] },
-                { "x": 405, "y": 376, "largeur": 55, "hauteur": 56, "colonnes": 3, "lignes": 1, "appui": [23, 43] }
+                { "x": 405, "y": 1, "largeur": 55, "hauteur": 55, "colonnes": 3, "lignes": 1, "appui": [26, 41] },
+                { "x": 405, "y": 56, "largeur": 55, "hauteur": 52, "colonnes": 3, "lignes": 1, "appui": [25, 42] },
+                { "x": 405, "y": 108, "largeur": 55, "hauteur": 52, "colonnes": 3, "lignes": 1, "appui": [23, 45] },
+                { "x": 405, "y": 160, "largeur": 55, "hauteur": 54, "colonnes": 3, "lignes": 1, "appui": [21, 46] },
+                { "x": 405, "y": 214, "largeur": 55, "hauteur": 55, "colonnes": 3, "lignes": 1, "appui": [25, 41] },
+                { "x": 405, "y": 269, "largeur": 55, "hauteur": 53, "colonnes": 3, "lignes": 1, "appui": [29, 45] },
+                { "x": 405, "y": 322, "largeur": 55, "hauteur": 54, "colonnes": 3, "lignes": 1, "appui": [28, 47] },
+                { "x": 405, "y": 376, "largeur": 55, "hauteur": 56, "colonnes": 3, "lignes": 1, "appui": [25, 46] }
             ]
         },
         {
@@ -36,14 +36,37 @@
             "cadre": "magikoopa",
             "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
             "grilles": [
-                { "x": 350, "y": 1, "largeur": 55, "hauteur": 55, "colonnes": 1, "lignes": 1, "appui": [24, 36] },
-                { "x": 350, "y": 56, "largeur": 55, "hauteur": 52, "colonnes": 1, "lignes": 1, "appui": [27, 37] },
-                { "x": 350, "y": 108, "largeur": 55, "hauteur": 52, "colonnes": 1, "lignes": 1, "appui": [25, 40] },
-                { "x": 350, "y": 160, "largeur": 55, "hauteur": 54, "colonnes": 1, "lignes": 1, "appui": [23, 41] },
-                { "x": 350, "y": 214, "largeur": 55, "hauteur": 55, "colonnes": 1, "lignes": 1, "appui": [24, 38] },
-                { "x": 350, "y": 269, "largeur": 55, "hauteur": 53, "colonnes": 1, "lignes": 1, "appui": [25, 40] },
-                { "x": 350, "y": 322, "largeur": 55, "hauteur": 54, "colonnes": 1, "lignes": 1, "appui": [23, 42] },
-                { "x": 350, "y": 376, "largeur": 55, "hauteur": 56, "colonnes": 1, "lignes": 1, "appui": [21, 41] }
+                { "x": 350, "y": 1, "largeur": 55, "hauteur": 55, "colonnes": 1, "lignes": 1, "appui": [25, 39] },
+                { "x": 350, "y": 56, "largeur": 55, "hauteur": 52, "colonnes": 1, "lignes": 1, "appui": [25, 40] },
+                { "x": 350, "y": 108, "largeur": 55, "hauteur": 52, "colonnes": 1, "lignes": 1, "appui": [23, 43] },
+                { "x": 350, "y": 160, "largeur": 55, "hauteur": 54, "colonnes": 1, "lignes": 1, "appui": [21, 44] },
+                { "x": 350, "y": 214, "largeur": 55, "hauteur": 55, "colonnes": 1, "lignes": 1, "appui": [24, 41] },
+                { "x": 350, "y": 269, "largeur": 55, "hauteur": 53, "colonnes": 1, "lignes": 1, "appui": [27, 43] },
+                { "x": 350, "y": 322, "largeur": 55, "hauteur": 54, "colonnes": 1, "lignes": 1, "appui": [26, 45] },
+                { "x": 350, "y": 376, "largeur": 55, "hauteur": 56, "colonnes": 1, "lignes": 1, "appui": [23, 44] }
+            ]
+        },
+        {
+            "nom": "magikoopa_monte_balai",
+            "cadre": "magikoopa",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 0, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [24, 47] },
+                { "x": 49, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 105, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 160, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 216, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 271, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 327, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 382, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 437, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 492, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 547, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 602, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 656, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 711, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 766, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 821, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] }
             ]
         },
         {

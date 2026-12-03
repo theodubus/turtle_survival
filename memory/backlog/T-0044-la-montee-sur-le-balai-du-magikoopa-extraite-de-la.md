@@ -1,0 +1,17 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0044 — La montée sur le balai du magikoopa extraite de la planche 3, dans son cadre
+
+> statut : ouvert · origine : J-2026-12-03-L · besoin : B-0028 · lu : backlog@eb734fbb
+
+Ce que l'humain demande (D-0059) : « Rajoute la montée du balai ». La
+rangée de 16 frames de la planche 3, de profil vers la gauche
+(J-2026-12-03-L), entre dans la recette `sources/planches/magikoopa.json`,
+`magikoopa_monte_balai`, direction `g`, dans le cadre `magikoopa` : elle
+s'enchaîne de la marche vers la gauche au vol, que le jeu retourne pour la
+droite (ADR-0004).
+
+## Fait quand
+
+- [ ] un test montre que la recette donne la montée sur le balai, 16 frames `g_<n>.png` de la taille du cadre `magikoopa`, et qu'aucune cellule de la recette ne coupe un sprite
+- [ ] l'humain a vu la montée enchaînée à la marche et au vol, et l'a gardée, ou ce qu'il a demandé de changer est fait et revu
+- [ ] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet
