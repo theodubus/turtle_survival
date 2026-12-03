@@ -11,3 +11,9 @@ dont les étapes et les durées s'écrivent avec l'assemblage de la chenille
 (`settings.js`, son ADR). Fichiers : `outils/planches.js`,
 `sources/planches/wiggler.json`, `tests/planches.test.js`, `settings.js`,
 `assets/wiggler_*_rouge*`.
+
+## Revues
+
+### Passe 1 — 2026-12-03
+
+Commits : 63afdaf..8977836
