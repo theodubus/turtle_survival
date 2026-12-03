@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0006 — La chenille s'assemble par le jeu, un seul jeu d'écarts le long du chemin, de profil compris ; elle remplace ADR-0005
 
-> statut : acceptee · date : 2026-12-03 · lu : decisions@8f87180d
+> statut : remplacee · date : 2026-12-03 · lu : decisions@8f87180d · remplacee-par : ADR-0007@7975a05f
 
 ## Contexte
 

@@ -615,7 +615,7 @@ describe('les animations dérivées (T-0039)', () => {
     });
 });
 
-describe('l’assemblage de la chenille (ADR-0006)', () => {
+describe('l’assemblage de la chenille (ADR-0007)', () => {
     const { wiggler } = getSettings().entities;
     const ASSETS = join(PLANCHES, '..', '..', 'assets');
     const frame = (anim, nom) => lirePng(readFileSync(join(ASSETS, anim, nom)));
@@ -646,6 +646,17 @@ describe('l’assemblage de la chenille (ADR-0006)', () => {
         const boule = basDuCorps(frame('wiggler_anneau_1', 'd_1.png'));
         expect(boule - tete).toBeGreaterThanOrEqual(0);
         expect(boule - tete).toBeLessThanOrEqual(5);
+    });
+
+    it('les anneaux, à 18 px l’un de l’autre, se recouvrent, et le premier entre dans la nuque sans cacher la tête (D-0057)', () => {
+        const xs = (anim) => ou(frame(anim, 'd_1.png'), CORPS).map(([x]) => x);
+        const nuque = wiggler.appui[0] - Math.min(...xs('wiggler_tete')); // la tête, de profil vers la droite
+        const boule = Math.max(...xs('wiggler_anneau_1')) - Math.min(...xs('wiggler_anneau_1')) + 1;
+        const pas = wiggler.ecarts.slice(1).map((e, k) => e - wiggler.ecarts[k]);
+        expect(new Set(pas)).toEqual(new Set([18]));
+        expect(pas[0]).toBeLessThan(boule);
+        expect(wiggler.ecarts[0]).toBeGreaterThan(nuque);
+        expect(wiggler.ecarts[0]).toBeLessThan(nuque + boule / 2);
     });
 
     it('le pas est la foulée : en deux images, le pied posé recule de deux pas', () => {
