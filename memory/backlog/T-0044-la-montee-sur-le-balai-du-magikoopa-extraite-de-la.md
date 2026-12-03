@@ -8,10 +8,14 @@ rangée de 16 frames de la planche 3, de profil vers la gauche
 (J-2026-12-03-L), entre dans la recette `sources/planches/magikoopa.json`,
 `magikoopa_monte_balai`, direction `g`, dans le cadre `magikoopa` : elle
 s'enchaîne de la marche vers la gauche au vol, que le jeu retourne pour la
-droite (ADR-0004).
+droite (ADR-0004). L'humain la veut dans toutes les directions (D-0060) :
+`h`, `hd`, `bd`, `b` créées, la bouffée blanche cachant le passage au
+balai, `hg` et `bg` retournées (J-2026-12-03-M) ; comme les attaques
+créées, elles entrent dans l'outil une fois validées (T-0045).
 
 ## Fait quand
 
 - [ ] un test montre que la recette donne la montée sur le balai, 16 frames `g_<n>.png` de la taille du cadre `magikoopa`, et qu'aucune cellule de la recette ne coupe un sprite
-- [ ] l'humain a vu la montée enchaînée à la marche et au vol, et l'a gardée, ou ce qu'il a demandé de changer est fait et revu
+- [ ] l'humain a vu la montée en huit directions, enchaînée à la marche et au vol, et l'a gardée, ou ce qu'il a demandé de changer est fait et revu
+- [ ] un test montre que la montée a ses huit directions de 16 frames, celles que la planche ne dessine pas créées par l'outil
 - [ ] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet
