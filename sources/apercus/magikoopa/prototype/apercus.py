@@ -66,8 +66,7 @@ def projectile(nom):
         fr.append(ouvre(E, nom, f"{n}.png")); n += 1
     return fr
 
-MANCHE = ("b", "hd", "d", "bd")   # D-0068 : les directions dont la proposition dessine la manche
-def gif_attaque(anim, titre, proj, ms_proj, fichier, manche=False):
+def gif_attaque(anim, titre, proj, ms_proj, fichier):
     pf = projectile(proj)
     K = 2
     PW, PH = 170, 150
@@ -75,7 +74,7 @@ def gif_attaque(anim, titre, proj, ms_proj, fichier, manche=False):
     GRILLE = {"hg": (0, 0), "h": (1, 0), "hd": (2, 0), "g": (0, 1), "d": (2, 1), "bg": (0, 2), "b": (1, 2), "bd": (2, 2)}
     donnees = {}
     for s in DIRS:
-        fr, tir = attaque(anim + ("_manche" if manche and s in MANCHE else ""), s)
+        fr, tir = attaque(anim, s)
         donnees[s] = (fr, tir, None, bout(fr[tir - 1], s))
     T = 150
     images = []
@@ -110,16 +109,13 @@ def gif_attaque(anim, titre, proj, ms_proj, fichier, manche=False):
             x0 = 20 + gx * PW * K; y0 = 40 + gy * PH * K
             c.alpha_composite(x2(p, K), (x0, y0))
             src = "créée" if s in ("h", "hd", "b", "hg", "d", "bd") else ("planche 3" if s == "g" else "bd (planche 6) retournée")
-            if manche and s in MANCHE: src += ", manche dessinée"
             d.text((x0 + 6, y0 + 4), f"{s} — {src}", font=F, fill=ENC)
         d.text((20 + PW * K + 20, 40 + PH * K + PH * K // 2 - 40), f"tir à {PREPARATION / 1000:.1f} s partout\npuis {APRES:.0f} ms par frame\nprojectile 150 px/s\n" + (f"formes : un tour en {TOUR_FORMES / 1000:.2f} s" if proj == "formes_magiques" else f"flamme : {FLAMME:.0f} ms par frame"), font=F, fill=ENC)
         images.append(c)
     ecrire(images, fichier, TICK)
 
-gif_attaque("magikoopa_attaque_feu", "magikoopa — attaque au feu, huit directions", "boule_de_feu", FLAMME, "45-attaque-feu-huit-directions-v9.gif")
-gif_attaque("magikoopa_attaque_magie", "magikoopa — attaque aux formes magiques, huit directions", "formes_magiques", TOUR_FORMES / 24, "46-attaque-magie-huit-directions-v9.gif")
-gif_attaque("magikoopa_attaque_feu", "magikoopa — attaque au feu, la manche dessinée en b, hd, d, bd (proposition)", "boule_de_feu", FLAMME, "47-attaque-feu-huit-directions-manche.gif", manche=True)
-gif_attaque("magikoopa_attaque_magie", "magikoopa — attaque aux formes magiques, la manche dessinée en b, hd, d, bd (proposition)", "formes_magiques", TOUR_FORMES / 24, "48-attaque-magie-huit-directions-manche.gif", manche=True)
+gif_attaque("magikoopa_attaque_feu", "magikoopa — attaque au feu, huit directions", "boule_de_feu", FLAMME, "52-attaque-feu-huit-directions-v10.gif")
+gif_attaque("magikoopa_attaque_magie", "magikoopa — attaque aux formes magiques, huit directions", "formes_magiques", TOUR_FORMES / 24, "53-attaque-magie-huit-directions-v10.gif")
 
 # --- La montée sur le balai, huit directions : debout, la montée (16 frames à 70 ms), puis le vol qui s'élève ; ombre au sol
 K = 2; PW, PH = 120, 110; MS = 70
@@ -149,37 +145,7 @@ for t in range(len(seqs["g"])):
         p.alpha_composite(im, (ox, oy - haut))
         x0 = 20 + gx * PW * K; y0 = 36 + gy * PH * K
         c.alpha_composite(x2(p, K), (x0, y0))
-        src = "planche 3" if s == "g" else ("g retournée" if s == "d" else ("créée" if s in ("h", "hd", "bd", "b") else ("hd retournée" if s == "hg" else "bd retournée")))
+        src = "planche 3" if s == "g" else ("g retournée" if s == "d" else ("créée" if s in ("h", "hd", "b") else ("hd retournée" if s == "hg" else ("créée, balai devant" if s == "bd" else "bd retournée, balai devant"))))
         d.text((x0 + 6, y0 + 4), f"{s} — {src}", font=F, fill=ENC)
     images.append(c)
-ecrire(images, "38-montee-balai-huit-directions-v7.gif", MS)
-
-# --- La variante de D-0067 (corrigée par D-0068) : en bd et bg, le balai passe devant lui ; à côté de la version
-# gardée, où il passe derrière
-PANNEAUX = [("bd", "magikoopa_monte_balai", "bd — derrière (gardée)"), ("bd", "magikoopa_monte_balai_devant", "bd — devant (variante)"),
-            ("bg", "magikoopa_monte_balai", "bg — derrière (gardée)"), ("bg", "magikoopa_monte_balai_devant", "bg — devant (variante)")]
-seqs = []
-for s, anim, titre in PANNEAUX:
-    vol = [ouvre(E, "magikoopa_vol", f"{s}_{i}.png") for i in range(1, 4)]
-    seqs.append([(ouvre(E, "magikoopa", f"{s}_1.png"), 0)] * 5 + [(ouvre(C, anim, f"{s}_{i}.png"), 0) for i in range(1, 17)]
-                + [(vol[i % 3], min(12, i + 1)) for i in range(18)])
-K3 = 3
-images = []
-for t in range(len(seqs[0])):
-    c = Image.new("RGBA", (4 * PW * K3 + 50, PH * K3 + 50), FOND)
-    d = ImageDraw.Draw(c)
-    d.text((10, 8), "magikoopa — montée sur le balai en bd et bg : le balai derrière lui (gardé) ou devant lui (variante)", font=FB, fill=ENC)
-    for j, (s, anim, titre) in enumerate(PANNEAUX):
-        im, haut = seqs[j][t]
-        p = Image.new("RGBA", (PW, PH), FOND)
-        dp = ImageDraw.Draw(p)
-        ox, oy = PW // 2 - W // 2, 30
-        ay = oy + 52
-        rw = 12 - haut // 3; rh = 3
-        dp.ellipse([PW // 2 - rw, ay - rh, PW // 2 + rw, ay + rh], fill=(205, 200, 190, 255))
-        p.alpha_composite(im, (ox, oy - haut))
-        x0 = 20 + j * (PW * K3 + 3); y0 = 36
-        c.alpha_composite(x2(p, K3), (x0, y0))
-        d.text((x0 + 6, y0 + 4), titre, font=F, fill=ENC)
-    images.append(c)
-ecrire(images, "50-montee-balai-bd-bg-devant-v2.gif", MS)
+ecrire(images, "54-montee-balai-huit-directions-v8.gif", MS)

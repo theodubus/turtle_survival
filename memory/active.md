@@ -12,20 +12,19 @@ L-0022 et L-0023 (D-0058 à D-0066) : le magikoopa des planches 3 et 6,
 marche, vol, montée sur le balai et attaques en huit directions, les
 directions que les planches ne dessinent pas créées par un prototype,
 `sources/apercus/magikoopa/prototype/` ; les aperçus montrés à l'humain
-(J-2026-12-03-K à Z), les derniers numérotés 45 à 51. Rien n'est dans
+(J-2026-12-03-K à AB), les derniers numérotés 52 à 55. Rien n'est dans
 `assets/` avant sa validation.
 
-Session de J-2026-12-03-U : la montée v5 est gardée (D-0067) ; sa
-variante en `bd` et `bg`, le balai droit par devant, l'attaque `hg` qui
-frappe devant, et la proposition de manches en `b`, `hd`, `d`, `bd` (les
-actuelles gardées) attendent le regard de l'humain (D-0068, aperçus 45 à
-51, J-2026-12-03-Z).
+Session de J-2026-12-03-U : la montée par devant en `bd` et `bg` et les
+manches en `b`, `hd`, `d`, `bd` sont adoptées (D-0069) ; le balai plus
+bas et le retrait du bras de `hg` attendent le regard de l'humain (aperçus
+52 à 55, J-2026-12-03-AB).
 
 ## Prochaines étapes
 
-1. La réponse de l'humain : la variante par devant ou la version gardée,
-   en `bd` et `bg` ; `hg` ; les manches, à mettre à la place ou non ; ses
-   retouches.
+1. La réponse de l'humain sur le balai plus bas et le retrait de `hg` ;
+   puis sa validation d'ensemble du magikoopa (marche, vol, montée,
+   attaques, rythme).
 2. Validé : la création entre dans l'outil (une décision), le stockage
    des attaques, les tests, `assets/`, la revue, la clôture des lots.
 3. La planche suivante (C-0015@45082cb7) ; B-0015, JA-0003, JA-0004.

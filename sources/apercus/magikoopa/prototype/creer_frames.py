@@ -349,10 +349,11 @@ def directions():
     hg1 = ouvre("magikoopa", "hg_1.png")
     # de dos, tourné vers la gauche : la main droite est à droite, derrière le corps ; la baguette, comme de dos,
     # monte de ce côté, le bras caché ; au coup, le bras part devant lui, vers le haut à gauche, et passe derrière le
-    # bonnet, dont seule la boule dépasse (D-0068)
+    # bonnet, dont seule la boule dépasse (D-0068) ; puis il se retire vers le bas, par devant, la baguette
+    # s'enfonçant derrière le bonnet et le corps jusqu'au repos, sans réapparaître à droite (D-0069)
     D["hg"] = dict(repos=hg1, corps=hg1.copy(), baguette=wb, main=(27, 47), epaule=(41, 33),
         poses={"s1": ((45, 38), 0, True), "f1": ((46, 33), 0, True), "l2": ((46, 28), 0, True), "l3": ((45, 21), 0, True),
-               "ab": ((40, 20), 0, True, -2), "te": ((37, 17), 0, True, -2), "r1": ((46, 31), 0, True), "r2": ((45, 37), 0, True)},
+               "ab": ((40, 20), 0, True, -2), "te": ((37, 17), 0, True, -2), "r1": ((37, 21), 0, True, -2), "r2": ((37, 30), 0, True, -2)},
         feu=SUITE, trace=((50, 6),), dehors=(-1, -1))
     return D
 
@@ -409,20 +410,8 @@ def pose(d, nom, i=0):
     if nom == "l3":
         scintille(im, p, dx, dy, i) if not cache else None
     return im
-D = directions()
-for attaque in ("magikoopa_attaque_feu", "magikoopa_attaque_magie"):
-    dossier = os.path.join(SORTIE, attaque); os.makedirs(dossier, exist_ok=True)
-    for s, d in D.items():
-        suite = d["feu"] if attaque.endswith("feu") else [n for n in d["feu"] if n != "ab"]
-        for i, k in enumerate(suite):
-            im = pose(d, k, i)
-            if s in ("d", "bd", "hg") and k != "repos":
-                bouche_noir(im)
-            im.save(os.path.join(dossier, f"{s}_{i + 1}.png"))
-print("attaques créées (v7)")
-
-# --- Proposition (D-0068) : en b, hd, d, bd, le bras qui attaque a une vraie manche, comme celle de la planche 6 (bg),
-# au lieu d'un trait bleu ; les versions actuelles restent, celles-ci vont à part (`…_manche`).
+# --- Sixième version (D-0068, adoptée par D-0069) : en b, hd, d, bd, le bras qui attaque a une vraie manche, comme
+# celle de la planche 6 (bg), au lieu d'un trait bleu ; h et hg, dont le bras est caché, gardent le trait.
 GRIS_C = (0xa4, 0x94, 0x8b, 255)
 LUMIERE = (-0.6, -0.8)
 def manche2(im, a, b, r0=2.0, r1=2.7, rc=3.4, lc=2.0, dc=4.6, rm=1.8, dm=2.0):
@@ -458,20 +447,22 @@ def manche2(im, a, b, r0=2.0, r1=2.7, rc=3.4, lc=2.0, dc=4.6, rm=1.8, dm=2.0):
         im.putpixel(q, NOIR if not c[3] else {"manche": BLEU_F, "revers": GRIS, "main": ORANGE_F}[part])
     for q, (_, c) in calque.items():
         im.putpixel(q, c)
+MANCHE = ("b", "hd", "d", "bd")
 manche_trait = manche
-manche = lambda im, a, b, epais=1.6: manche2(im, a, b)
+D = directions()
 for attaque in ("magikoopa_attaque_feu", "magikoopa_attaque_magie"):
-    dossier = os.path.join(SORTIE, attaque + "_manche"); os.makedirs(dossier, exist_ok=True)
-    for s in ("b", "hd", "d", "bd"):
-        d = D[s]
+    dossier = os.path.join(SORTIE, attaque); os.makedirs(dossier, exist_ok=True)
+    for s, d in D.items():
+        manche = (lambda im, a, b, epais=1.6: manche2(im, a, b)) if s in MANCHE else manche_trait
         suite = d["feu"] if attaque.endswith("feu") else [n for n in d["feu"] if n != "ab"]
         for i, k in enumerate(suite):
             im = pose(d, k, i)
-            if k != "repos":
+            if s in ("b", "hd", "d", "bd", "hg") and k != "repos":
                 bouche_noir(im)
             im.save(os.path.join(dossier, f"{s}_{i + 1}.png"))
 manche = manche_trait
-print("attaques, la manche dessinée en b, hd, d, bd (v1)")
+print("attaques créées (v8)")
+
 # --- La montée sur le balai : il range sa baguette (1 à 3), sort son balai de ses mains (4 à 8), l'abaisse sous lui (9 à 12), s'assoit (13 à 16)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "balai_extrait.py")).read())
 bd1 = ouvre("magikoopa", "bd_1.png")
@@ -582,7 +573,7 @@ for s in ("h", "hd", "bd", "b"):
             miroir(im).save(os.path.join(dossier, f"{'hg' if s == 'hd' else 'bg'}_{i + 1}.png"))
 print("montée sur le balai créée (v5)")
 
-# --- Variante (D-0067, D-0068) : en bd (et bg, retournée), le balai passe devant lui au lieu de derrière : il sort
+# --- Par devant (D-0067, D-0068, D-0069) : en bd (et bg, retournée), le balai passe devant lui au lieu de derrière : il sort
 # de ses mains, tenu devant son ventre, sous le bec, puis descend devant lui, et il s'assoit dessus. Il le faut entier
 # (dans le vol sur place, son milieu est caché par le corps), et droit : la paille dans l'axe du manche, vue sur sa
 # longueur, devant le corps avec lui ; la paille de la planche, qui monte derrière lui, n'y est plus prise.
@@ -631,7 +622,8 @@ def balai_complet_bd(pente=0.4, xl=30):
             if c[3]: out.putpixel((x, y), c)
     return out
 BALAI_BD = balai_complet_bd()
-dossier_devant = os.path.join(SORTIE, "magikoopa_monte_balai_devant"); os.makedirs(dossier_devant, exist_ok=True)
+# Adoptée par D-0069 : elle remplace, en bd et bg, la montée où le balai passe derrière lui, dont elle garde les
+# frames 1 à 3 (la baguette rangée) et 13 à 16 (assis) ; le balai apparaît à la hauteur qu'il avait à la frame 10.
 frames = [Image.open(os.path.join(dossier, f"bd_{i}.png")).convert("RGBA") for i in range(1, 17)]
 mx, my = MAINS["bd"]
 # 4 à 8 : le balai sort de ses mains, devant lui ; 9 à 12 : il descend devant lui
@@ -639,15 +631,15 @@ for i, r in enumerate((4, 8, 13, 20, 99)):
     im = D["bd"]["corps"].copy(); lev = vide()
     for y in range(H):
         for x in range(W):
-            c = BALAI_BD.getpixel((x, y)); X, Y = x + 2, y - 7
+            c = BALAI_BD.getpixel((x, y)); X, Y = x + 1, y - 3
             if c[3] and 0 <= X < W and 0 <= Y < H and (X - mx) ** 2 + (Y - my) ** 2 <= r * r:
                 lev.putpixel((X, Y), c)
     colle(im, lev); frames[3 + i] = im
-for i, (dx, dy) in enumerate(((1, -5), (1, -3), (0, -1), (0, 0))):
+for i, (dx, dy) in enumerate(((1, -3), (1, -2), (0, -1), (0, 0))):
     im = D["bd"]["corps"].copy(); colle(im, BALAI_BD, dx, dy); frames[8 + i] = im
 for i, im in enumerate(frames):
     if 3 <= i <= 11:
         bouche_noir(im)
-    im.save(os.path.join(dossier_devant, f"bd_{i + 1}.png"))
-    miroir(im).save(os.path.join(dossier_devant, f"bg_{i + 1}.png"))
-print("montée sur le balai, variante par devant en bd et bg (v2)")
+    im.save(os.path.join(dossier, f"bd_{i + 1}.png"))
+    miroir(im).save(os.path.join(dossier, f"bg_{i + 1}.png"))
+print("montée sur le balai par devant en bd et bg (v3)")
