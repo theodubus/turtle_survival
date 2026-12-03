@@ -11,13 +11,17 @@ B-0028 (D-0036), avant B-0015 (D-0037) puis B-0025 : les planches de
 
 L-0024 (D-0076), en cours : les planches 2 et 5, le koopa. La recette
 `sources/planches/koopa.json` extrait la marche en trois couleurs
-(T-0047), la rentrée en `bd` et la carapace qui tourne en vert (T-0048),
-dans le cadre commun `koopa` ; les aperçus, dont l'enchaînement (T-0049),
-sont dans `sources/apercus/koopa/` et montrés à l'humain
-(J-2026-12-03-AM). Attend sa réponse : les animations gardées, la lecture
-de « rentre sans sa carapace », et s'il veut la rentrée et la carapace
-en rouge et en bleu, dérivées par une palette. Rien n'est dans `assets/`
-avant sa validation.
+(T-0047), la rentrée en `bd`, la carapace qui tourne et qui tourne vite
+(T-0048), dans le cadre commun `koopa`, et dérive la rentrée et les
+carapaces en rouge et en bleu ; l'enchaînement (T-0049) et les autres
+aperçus sont dans `sources/apercus/koopa/`. D-0077 a validé la marche, la
+lecture « dans », la rentrée en 5 frames, le rouge et le bleu, et
+l'enchaînement, en demandant la carapace qui tourne vite
+(J-2026-12-03-AN). Attend sa réponse sur les aperçus 5 à 7, dont les
+reflets créés de la carapace rouge et bleue, et sur la liste d'animations
+attendue par le premier test du koopa (5 → 12) : la recette et les tests
+restent dans l'arbre, non commités, jusqu'à elle. Rien n'est dans
+`assets/` avant sa validation.
 
 ## Prochaines étapes
 

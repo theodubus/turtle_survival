@@ -1,10 +1,11 @@
 # Aperçus du koopa (planches 2 et 5, L-0024) : la marche en trois couleurs, la rentrée dans la
-# carapace, la carapace qui tourne, et leur enchaînement, lus dans les frames que l'outil écrit.
+# carapace, la carapace qui tourne, puis vite, et leur enchaînement, lus dans les frames que l'outil écrit.
 #   node outils/extraire-planche.js sources/planches/koopa.json <frames>   (ou les frames de assets/)
 #   python3 sources/apercus/koopa/apercus.py <frames> <sortie>
 # Les directions bg, g et hg ne sont pas stockées : ce sont les retournements de bd, d et hd
 # (ADR-0008), que l'aperçu retourne comme le jeu le fera, autour du milieu du cadre.
-# Les rythmes sont ceux de l'aperçu, pas encore ceux du jeu.
+# Les rythmes sont ceux de l'aperçu, pas encore ceux du jeu. La rentrée et les carapaces, rouges et
+# bleues, sont dérivées de la verte par les palettes de la recette.
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -56,6 +57,7 @@ def poser(toile, im, x, y):
 
 
 def ecrire(images, nom, ms):
+    """Écrit un GIF ; `ms`, la durée de chaque image, ou une liste, une durée par image."""
     q = [im.convert("RGB").quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE) for im in images]
     q[0].save(os.path.join(OUT, nom), save_all=True, append_images=q[1:], duration=ms, loop=0, disposal=1)
     print(nom, images[0].size, len(images), "images")
@@ -83,25 +85,43 @@ def marche_trois_couleurs():
     ecrire(images, "1-marche-trois-couleurs.gif", 100)
 
 
-def rentre_et_carapace():
-    """La rentrée, sa dernière frame tenue, puis la carapace qui tourne ; et la feuille des frames."""
-    rentre = serie("koopa_vert_rentre", "bd_")
-    tourne = serie("koopa_vert_carapace")
-    sequence = rentre + [rentre[-1]] * 3 + tourne * 3 + [tourne[-1]] * 4
-    PW, PH = W * K + 80, H * K + 60
-    images = []
-    for i, im in enumerate(sequence):
-        toile = Image.new("RGBA", (PW, PH), FOND)
+# Les rythmes de l'aperçu, en ms par frame.
+MS = {"marche": 100, "rentre": 90, "tourne": 90, "vite": 40}
+
+
+def phases(anim):
+    """La rentrée, sa dernière frame tenue, la carapace qui tourne deux tours, puis vite cinq tours :
+    des couples (frame, phase)."""
+    rentre = serie(f"{anim}_rentre", "bd_")
+    tourne = serie(f"{anim}_carapace")
+    vite = serie(f"{anim}_carapace_vite")
+    return ([(im, "rentre") for im in rentre] + [(rentre[-1], "rentre")] * 3
+            + [(im, "tourne") for im in tourne] * 2 + [(im, "vite") for im in vite] * 5)
+
+
+def rentre_et_carapaces():
+    """Les trois couleurs côte à côte : rentre, tourne, tourne vite ; et la feuille des frames."""
+    PW, PH = W * K + 60, H * K + 60
+    suites = [phases(anim) for anim, _ in COULEURS]
+    images, durees = [], []
+    for i in range(len(suites[0])):
+        toile = Image.new("RGBA", (3 * PW, PH + 24), FOND)
         d = ImageDraw.Draw(toile)
-        x, y = PW // 2, PH - 16
-        d.line((x - W * K, y, x + W * K, y), fill=SOL)
-        poser(toile, im, x, y)
-        phase = "rentre" if i < len(rentre) + 3 else "tourne"
-        d.text((8, 6), phase, font=FB, fill=ENCRE)
+        for c, (_, couleur) in enumerate(COULEURS):
+            im, phase = suites[c][i]
+            x, y = c * PW + PW // 2, PH
+            d.line((x - W * K // 2 - 10, y, x + W * K // 2 + 10, y), fill=SOL)
+            poser(toile, im, x, y)
+            d.text((c * PW + 8, 6), f"{couleur} — {phase}", font=FB, fill=ENCRE)
         images.append(toile)
-    ecrire(images, "2-rentre-et-carapace.gif", 90)
+        durees.append(MS[suites[0][i][1]])
+    ecrire(images, "5-rentre-tourne-vite-trois-couleurs.gif", durees)
     # la feuille des frames numérotées, telles que l'outil les écrit
-    lignes = [("koopa_vert_rentre (bd)", rentre), ("koopa_vert_carapace", tourne)]
+    lignes = []
+    for anim, couleur in COULEURS:
+        lignes += [(f"{anim}_rentre (bd)", serie(f"{anim}_rentre", "bd_")),
+                   (f"{anim}_carapace", serie(f"{anim}_carapace")),
+                   (f"{anim}_carapace_vite", serie(f"{anim}_carapace_vite"))]
     CW = W * K + 8
     feuille = Image.new("RGBA", (12 * CW + 16, len(lignes) * (H * K + 44) + 10), FOND)
     d = ImageDraw.Draw(feuille)
@@ -114,44 +134,39 @@ def rentre_et_carapace():
             d.rectangle((x - W * K // 2, y - H * K, x + W * K // 2 - 1, y - 1), outline=SOL)
             poser(feuille, im, x, y)
             d.text((x - 4, y + 2), str(n + 1), font=F, fill=ENCRE)
-    feuille.save(os.path.join(OUT, "3-rentre-et-carapace-frames.png"))
-    print("3-rentre-et-carapace-frames.png", feuille.size)
+    feuille.save(os.path.join(OUT, "6-rentre-et-carapaces-frames.png"))
+    print("6-rentre-et-carapaces-frames.png", feuille.size)
 
 
 def enchainement():
-    """Marche en bd (deux pas), arrêt, rentrée, la carapace tourne trois tours : le koopa au même point
-    d'une phase à l'autre, ce que le cadre commun et l'appui donnent."""
-    marche = direction("koopa_vert", "bd")
-    rentre = serie("koopa_vert_rentre", "bd_")
-    tourne = serie("koopa_vert_carapace")
-    PW, PH = 420, 300
-    x0, y0, pas = 90, 90, 4           # départ et pas en pixels de la toile, à chaque frame de marche
-    images = []
-
-    def image(im, x, y, phase):
-        toile = Image.new("RGBA", (PW, PH), FOND)
+    """Les trois couleurs côte à côte : marche en bd (deux pas), arrêt, rentrée, la carapace tourne,
+    puis vite ; le koopa au même point d'une phase à l'autre, ce que le cadre commun et l'appui donnent."""
+    PW, PH = 300, 250
+    x0, y0, pas = 70, 90, 4           # départ et pas en pixels de la toile, à chaque frame de marche
+    suites = []
+    for anim, _ in COULEURS:
+        marche = direction(anim, "bd")
+        x, y, suite = x0, y0, []
+        for n in range(16):
+            suite.append((marche[n % 8], x, y, "marche"))
+            x, y = x + pas, y + pas * 0.6
+        suite.append((marche[0], x, y, "marche"))
+        suite += [(im, x, y, phase) for im, phase in phases(anim)]
+        suite += [(serie(f"{anim}_carapace")[-1], x, y, "tourne")] * 8
+        suites.append(suite)
+    images, durees = [], []
+    for i in range(len(suites[0])):
+        toile = Image.new("RGBA", (3 * PW, PH), FOND)
         d = ImageDraw.Draw(toile)
-        d.text((8, 6), f"marche, rentre, tourne — {phase}", font=FB, fill=ENCRE)
-        poser(toile, im, int(x), int(y))
+        for c, (_, couleur) in enumerate(COULEURS):
+            im, x, y, phase = suites[c][i]
+            poser(toile, im, c * PW + int(x), int(y))
+            d.text((c * PW + 8, 6), f"{couleur} — {phase}", font=FB, fill=ENCRE)
         images.append(toile)
-
-    x, y = x0, y0
-    for n in range(16):
-        image(marche[n % 8], x, y, "marche")
-        x, y = x + pas, y + pas * 0.6
-    image(marche[0], x, y, "marche")
-    for im in rentre:
-        image(im, x, y, "rentre")
-    for _ in range(2):
-        image(rentre[-1], x, y, "rentre")
-    for _ in range(3):
-        for im in tourne:
-            image(im, x, y, "tourne")
-    for _ in range(6):
-        image(tourne[-1], x, y, "tourne")
-    ecrire(images, "4-marche-rentre-tourne.gif", 90)
+        durees.append(MS[suites[0][i][3]])
+    ecrire(images, "7-marche-rentre-tourne-vite.gif", durees)
 
 
 marche_trois_couleurs()
-rentre_et_carapace()
+rentre_et_carapaces()
 enchainement()

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0077-koopa-planches-2-et-5-les-cinq-questions-sur-les-a.md, dont l'empreinte suit.
+reponse = "changer"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "Il manque les frames ou koopa tourne vite\n\n1 oui on garde l'animation, mais que veux tu dire par \"3 directions retournées par le jeu\" ? On a deja toutes les frames des 8 direction, la vraie frame et version opposée retournée ne sont pas les même ?\n2 oui c'est \"dans\"\n3 oui\n4 oui\n5 oui, mais avec ensuite la version qui tourne vite ducoup"
+empreinte = "sha256:abe553dfa7a3d695bf73f374ccfeed1b0a4d2c42114149dc4924f927fe8d92e1"
