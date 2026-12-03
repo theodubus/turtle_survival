@@ -842,12 +842,73 @@ describe('le koopa (L-0024)', () => {
 
     it('la recette donne la marche en trois couleurs, cinq directions de 8 frames, la rentrée en bd de 5 frames et la carapace de 12, dans le cadre koopa', () => {
         const parNom = toutes();
-        expect([...parNom.keys()]).toEqual(['koopa_vert', 'koopa_rouge', 'koopa_bleu', 'koopa_vert_rentre', 'koopa_vert_carapace']);
+        expect([...parNom.keys()]).toEqual([
+            'koopa_vert',
+            'koopa_rouge',
+            'koopa_bleu',
+            'koopa_vert_rentre',
+            'koopa_vert_carapace',
+            'koopa_vert_carapace_vite',
+            'koopa_rouge_rentre',
+            'koopa_rouge_carapace',
+            'koopa_rouge_carapace_vite',
+            'koopa_bleu_rentre',
+            'koopa_bleu_carapace',
+            'koopa_bleu_carapace_vite',
+        ]);
         for (const nom of Object.keys(COULEURS)) expect(parNom.get(nom).map((f) => f.nom), nom).toEqual(nomsDesFrames(40, CINQ));
         expect(parNom.get('koopa_vert_rentre').map((f) => f.nom)).toEqual(nomsDesFrames(5, ['bd']));
         expect(parNom.get('koopa_vert_carapace').map((f) => f.nom)).toEqual(nomsDesFrames(12));
         const tailles = [...parNom.values()].flat().map(({ image: im }) => `${im.largeur}×${im.hauteur}`);
         expect(new Set(tailles)).toEqual(new Set(['30×37']));
+    });
+
+    it('la carapace tourne aussi vite, en 6 frames ; la rentrée et les deux carapaces existent en rouge et en bleu, aux mêmes frames que la verte', () => {
+        const parNom = toutes();
+        expect(parNom.get('koopa_vert_carapace_vite').map((f) => f.nom)).toEqual(nomsDesFrames(6));
+        for (const couleur of ['rouge', 'bleu']) {
+            for (const suite of ['rentre', 'carapace', 'carapace_vite']) {
+                const noms = parNom.get(`koopa_${couleur}_${suite}`).map((f) => f.nom);
+                expect(noms, `${couleur} ${suite}`).toEqual(parNom.get(`koopa_vert_${suite}`).map((f) => f.nom));
+            }
+        }
+    });
+
+    it('les palettes rouge et bleue de la recette sont celles de la planche 2 : sur la marche verte, elles redonnent la rouge et la bleue', () => {
+        const parNom = toutes();
+        for (const couleur of ['rouge', 'bleu']) {
+            const [derivee] = deriverRecette(
+                { palettes: recette.palettes, derivees: [{ nom: 'essai', depuis: 'koopa_vert', palette: couleur }] },
+                [{ animation: { nom: 'koopa_vert' }, frames: parNom.get('koopa_vert') }],
+            ).map(({ frames }) => frames);
+            const planche2 = parNom.get(`koopa_${couleur}`);
+            expect(derivee.map((f) => f.nom)).toEqual(planche2.map((f) => f.nom));
+            derivee.forEach(({ nom, image: im }, i) => expect(im.pixels, `${couleur} ${nom}`).toEqual(planche2[i].image.pixels));
+        }
+    });
+
+    it('la rentrée et les carapaces rouges et bleues sont les vertes recolorées : plus aucun vert, le reste intact', () => {
+        const parNom = toutes();
+        const verts = new Set(Object.keys(recette.palettes.rouge));
+        const hex = (p, o) => [p[o], p[o + 1], p[o + 2]].map((v) => v.toString(16).padStart(2, '0')).join('');
+        for (const couleur of ['rouge', 'bleu']) {
+            for (const suite of ['rentre', 'carapace', 'carapace_vite']) {
+                const source = parNom.get(`koopa_vert_${suite}`);
+                parNom.get(`koopa_${couleur}_${suite}`).forEach(({ nom, image: im }, i) => {
+                    const avant = source[i].image.pixels;
+                    let recolores = 0;
+                    for (let o = 0; o < im.pixels.length; o += 4) {
+                        expect(im.pixels[o + 3]).toBe(avant[o + 3]);
+                        if (avant[o + 3] === 0) continue;
+                        const vert = verts.has(hex(avant, o));
+                        expect(verts.has(hex(im.pixels, o)), `${couleur} ${suite} ${nom}`).toBe(false);
+                        if (vert) recolores++;
+                        else expect(hex(im.pixels, o)).toBe(hex(avant, o));
+                    }
+                    expect(recolores, `${couleur} ${suite} ${nom}`).toBeGreaterThan(0);
+                });
+            }
+        }
     });
 
     it('aucune cellule de la recette ne coupe un sprite : un sprite peut toucher son bord, pas le passer', () => {
@@ -900,5 +961,17 @@ describe('le koopa (L-0024)', () => {
         expect(Math.abs(rentre.x + rentre.largeur - (debout.x + debout.largeur))).toBeLessThanOrEqual(2);
         // la rentrée finit sur la carapace, au pixel près, à sa place
         expect(frame('koopa_vert_rentre', 'bd_5.png').pixels).toEqual(frame('koopa_vert_carapace', '12.png').pixels);
+    });
+
+    it('la recette du koopa redonne, à l’octet, les frames versées dans assets (D-0078)', () => {
+        const ASSETS = join(PLANCHES, '..', '..', 'assets');
+        const versees = readdirSync(ASSETS).filter((d) => d.startsWith('koopa_'));
+        expect(versees.sort()).toEqual([...toutes().keys()].sort());
+        for (const [nom, frames] of toutes()) {
+            expect(readdirSync(join(ASSETS, nom)).sort(), nom).toEqual(frames.map((f) => f.nom).sort());
+            for (const { nom: f, image: im } of frames) {
+                expect(ecrirePng(im).equals(readFileSync(join(ASSETS, nom, f))), `${nom}/${f}`).toBe(true);
+            }
+        }
     });
 });

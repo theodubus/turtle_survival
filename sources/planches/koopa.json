@@ -49,6 +49,24 @@
             "planche": "koopa-corps.png",
             "cadre": "koopa",
             "grilles": [{ "x": 0, "y": 207, "largeur": 41, "hauteur": 42, "colonnes": 12, "lignes": 1, "appui": [19, 32] }]
+        },
+        {
+            "nom": "koopa_vert_carapace_vite",
+            "planche": "koopa-corps.png",
+            "cadre": "koopa",
+            "grilles": [{ "x": 0, "y": 250, "largeur": 41, "hauteur": 36, "colonnes": 6, "lignes": 1, "appui": [19, 30] }]
         }
+    ],
+    "palettes": {
+        "rouge": { "108308": "ac0010", "10c510": "ff0820", "087b00": "ac0010", "10b410": "ff0820", "52de10": "ff5e6e", "9cff29": "ffa9b1" },
+        "bleu": { "108308": "0018d5", "10c510": "3952ff", "087b00": "0018d5", "10b410": "3952ff", "52de10": "7e8fff", "9cff29": "bac2ff" }
+    },
+    "derivees": [
+        { "nom": "koopa_rouge_rentre", "depuis": "koopa_vert_rentre", "palette": "rouge" },
+        { "nom": "koopa_rouge_carapace", "depuis": "koopa_vert_carapace", "palette": "rouge" },
+        { "nom": "koopa_rouge_carapace_vite", "depuis": "koopa_vert_carapace_vite", "palette": "rouge" },
+        { "nom": "koopa_bleu_rentre", "depuis": "koopa_vert_rentre", "palette": "bleu" },
+        { "nom": "koopa_bleu_carapace", "depuis": "koopa_vert_carapace", "palette": "bleu" },
+        { "nom": "koopa_bleu_carapace_vite", "depuis": "koopa_vert_carapace_vite", "palette": "bleu" }
     ]
 }
