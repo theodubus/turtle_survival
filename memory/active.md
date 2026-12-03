@@ -11,7 +11,7 @@ de jeux existants restent (F-0007). Les planches 1, 4 et 8 sont faites.
 
 La chenille (planche 8) est dans `assets/`, la rouge dérivée par l'outil ;
 son assemblage, pour qui l'implémentera, est dans `settings.js`,
-`entities.wiggler`, et ADR-0005. L-0018, L-0019 et L-0020 sont clos
+`entities.wiggler`, et ADR-0006. L-0018, L-0019 et L-0020 sont clos
 (J-2026-12-03-H) ; leur pull request se fusionne à la fin de la session
 qui les a menés.
 

@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0005 — La chenille s'assemble par le jeu : ses morceaux suivent le chemin de la tête, changent d'image et avancent ensemble, et s'énervent morceau par morceau
 
-> statut : acceptee · date : 2026-12-03 · lu : decisions@13a93217
+> statut : remplacee · date : 2026-12-03 · lu : decisions@13a93217 · remplacee-par : ADR-0006@b0a7f409
 
 ## Contexte
 
@@ -32,13 +32,7 @@ un test les vérifie contre les sprites (`tests/planches.test.js`,
   frame se pose par son appui.
 - **Le chemin** : la tête avance ; le jeu garde le chemin qu'elle a suivi,
   et pose l'anneau k à `ecarts[k - 1]` pixels derrière elle le long de ce
-  chemin (abscisse curviligne : 14, 27, 40, 53), dans toutes les
-  directions, de profil compris. Ce sont les écarts des GIF 7, 11, 14 et
-  15. Les GIF de profil 4, 6, 9, 10 et 13, sur lesquels l'humain a jugé
-  la tête, l'onde et la marche A, espaçaient les anneaux de 18 pixels
-  (17, 35, 53, 71) : cet espacement n'est pas repris, pour qu'un seul jeu
-  d'écarts vaille sur un chemin, où la direction change d'un morceau à
-  l'autre. Revenir aux 18 pixels ne change que `ecarts`.
+  chemin (abscisse curviligne : 14, 27, 40, 53).
 - **La direction** : chaque morceau prend celle de sa propre tangente, la
   plus proche des huit (secteurs de 45° centrés sur `h`, `hd`, `d`…). En
   virage, les morceaux ont donc des directions différentes.
@@ -72,16 +66,12 @@ un test les vérifie contre les sprites (`tests/planches.test.js`,
   morceaux sur leur image 1 ; puis elle clignote, une étape toutes les
   `clignotement.duree` (60) ms, rouge quand `clignotement.rouge` vaut 1,
   chaque morceau décalé de ±`tremblement` pixel en x (les pairs d'un
-  côté, les impairs de l'autre, le sens alterné à chaque étape ; la
-  dernière étape est jaune) ; puis le saut de rage, en rouge, une étape
-  toutes les `saut.duree` (50) ms, le morceau k levé de
-  `saut.hauteurs[p - k]` à l'étape p (0 hors de la liste), jusqu'à ce que
-  la queue retombe : 7 hauteurs + 5 morceaux − 1 = 11 étapes ; puis la
-  marche en colère. Chaque morceau garde la direction où il se trouve : la
-  colère ne change que les images, de même direction et de même appui (les
-  anneaux et les têtes rouges construits ont les silhouettes des jaunes ;
-  de profil, les vraies têtes en colère, un peu différentes) ; la chenille
-  peut donc s'énerver en plein virage.
+  côté, les impairs de l'autre, le sens alterné à chaque étape) ; puis le
+  saut de rage, une étape toutes les `saut.duree` (50) ms, le morceau k
+  levé de `saut.hauteurs[p - k]` à l'étape p ; puis la marche en colère.
+  Chaque morceau garde la direction où il se trouve : la colère ne change
+  que la couleur, les rouges ayant les silhouettes exactes des jaunes ; la
+  chenille peut donc s'énerver en plein virage.
 - **La chenille rouge** n'existe sur la planche que de profil ; les
   autres directions sont produites par l'outil des planches, section
   `derivees` de `sources/planches/wiggler.json` (T-0039@d85b46f5) : la palette

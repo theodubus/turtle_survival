@@ -128,14 +128,14 @@ const mySettings = {
             killPoints: 3, // number of points added to the score when killed
         },
         // La chenille de la planche 8 : comment ses morceaux s'assemblent
-        // (ADR-0005, validé par l'humain, D-0056). Les longueurs sont en pixels
+        // (ADR-0006, validé par l'humain, D-0056). Les longueurs sont en pixels
         // des frames, toutes dans le cadre `wiggler` (60 × 51, l'appui en
         // (30, 50) : sous les pieds, au milieu) ; les durées en millisecondes.
         wiggler: {
             appui: [30, 50],
             // les quatre anneaux, derrière l'appui de la tête, le long du
             // chemin qu'elle a suivi (abscisse curviligne), dans toutes les
-            // directions, de profil compris (ADR-0005)
+            // directions, de profil compris (ADR-0006)
             ecarts: [14, 27, 40, 53],
             // la tête ne touche pas le sol : relevée, son bas tombe au niveau
             // du bas des boules des anneaux

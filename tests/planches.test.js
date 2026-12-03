@@ -615,7 +615,7 @@ describe('les animations dérivées (T-0039)', () => {
     });
 });
 
-describe('l’assemblage de la chenille (ADR-0005)', () => {
+describe('l’assemblage de la chenille (ADR-0006)', () => {
     const { wiggler } = getSettings().entities;
     const ASSETS = join(PLANCHES, '..', '..', 'assets');
     const frame = (anim, nom) => lirePng(readFileSync(join(ASSETS, anim, nom)));
