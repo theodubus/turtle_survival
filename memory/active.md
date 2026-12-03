@@ -12,13 +12,13 @@ L-0022 et L-0023 (D-0058 à D-0066) : le magikoopa des planches 3 et 6,
 marche, vol, montée sur le balai et attaques en huit directions, les
 directions que les planches ne dessinent pas créées par un prototype,
 `sources/apercus/magikoopa/prototype/` ; les aperçus montrés à l'humain
-(J-2026-12-03-K à AD), les derniers numérotés 56 à 58. Rien n'est dans
+(J-2026-12-03-K à AE), les derniers numérotés 58 à 60. Rien n'est dans
 `assets/` avant sa validation.
 
 Session de J-2026-12-03-U : les attaques sont validées (D-0070) ; la
-montée, sa paille reprise du vol en `bd` et `bg`, et la marche et le vol
-(aperçu à jour) attendent la validation de l'humain (aperçus 56 à 58,
-J-2026-12-03-AD).
+montée, sa paille du vol prolongée jusqu'au manche en `bd` et `bg`
+(D-0071), et la marche et le vol (aperçu à jour) attendent la validation
+de l'humain (aperçus 58 à 60, J-2026-12-03-AE).
 
 ## Prochaines étapes
 

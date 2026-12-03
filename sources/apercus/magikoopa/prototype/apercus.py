@@ -148,7 +148,7 @@ for t in range(len(seqs["g"])):
         src = "planche 3" if s == "g" else ("g retournée" if s == "d" else ("créée" if s in ("h", "hd", "b") else ("hd retournée" if s == "hg" else ("créée, balai devant" if s == "bd" else "bd retournée, balai devant"))))
         d.text((x0 + 6, y0 + 4), f"{s} — {src}", font=F, fill=ENC)
     images.append(c)
-ecrire(images, "56-montee-balai-huit-directions-v9.gif", MS)
+ecrire(images, "59-montee-balai-huit-directions-v10.gif", MS)
 
 # --- La marche et le vol en huit directions, dans le cadre actuel (74 × 65), pour leur validation (T-0042) :
 # deux tours de marche (8 frames à 100 ms), puis le vol (3 frames à 120 ms, quatre tours) ; ombre au sol.
