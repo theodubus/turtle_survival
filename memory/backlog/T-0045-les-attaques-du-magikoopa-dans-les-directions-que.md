@@ -11,7 +11,9 @@ sa baguette déplacée, d'une manche dessinée et de l'arc de feu de la
 planche 3 ; `hg` est `hd` retournée (J-2026-12-03-L). Le prototype est
 hors du dépôt : une fois le rendu validé, la création entre dans l'outil
 (ADR-0002), pour que la recette redonne les frames, et une décision dit
-comment.
+comment. L'humain trouve les attaques bonnes ; la baguette
+étant toujours dans la main droite, le côté retourné et ses diagonales
+sont à refaire comme des versions à part (D-0066, J-2026-12-03-T).
 
 ## Fait quand
 

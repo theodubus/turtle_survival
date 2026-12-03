@@ -10,7 +10,10 @@ rangée de 16 frames de la planche 3, de profil vers la gauche
 s'enchaîne de la marche vers la gauche au vol, que le jeu retourne pour la
 droite (ADR-0004). L'humain la veut dans toutes les directions (D-0060) :
 `h`, `hd`, `bd`, `b` créées au geste de la planche, sans bouffée
-(D-0061), `hg` et `bg` retournées (J-2026-12-03-N) ; comme les attaques
+(D-0061), `hg` et `bg` retournées (J-2026-12-03-N) L'humain veut
+encore la paille du balai de face vue sur sa longueur, et, la baguette
+étant toujours dans la main droite, le côté retourné refait comme une
+version à part (D-0066, J-2026-12-03-T). ; comme les attaques
 créées, elles entrent dans l'outil une fois validées (T-0045).
 
 ## Fait quand
