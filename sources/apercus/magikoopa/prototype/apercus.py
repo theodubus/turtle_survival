@@ -148,7 +148,7 @@ for t in range(len(seqs["g"])):
         src = "planche 3" if s == "g" else ("g retournée" if s == "d" else ("créée" if s in ("h", "hd", "b") else ("hd retournée" if s == "hg" else ("créée, balai devant" if s == "bd" else "bd retournée, balai devant"))))
         d.text((x0 + 6, y0 + 4), f"{s} — {src}", font=F, fill=ENC)
     images.append(c)
-ecrire(images, "61-montee-balai-huit-directions-v11.gif", MS)
+ecrire(images, "64-montee-balai-huit-directions-v12.gif", MS)
 
 # --- La marche et le vol en huit directions, dans le cadre actuel (74 × 65), pour leur validation (T-0042) :
 # deux tours de marche (8 frames à 100 ms), puis le vol (3 frames à 120 ms, quatre tours) ; ombre au sol.
@@ -180,3 +180,68 @@ for t in range(len(seqs["g"])):
 q = [f.convert("RGB").quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE) for f in images]
 q[0].save(os.path.join(OUT, "58-marche-et-vol-huit-directions-v2.gif"), save_all=True, append_images=q[1:], duration=durees, loop=0, disposal=1)
 print("58-marche-et-vol-huit-directions-v2.gif", images[0].size, len(images))
+
+# --- Toutes les animations ensemble, pour la validation d'ensemble (D-0073) : une ligne par direction, une colonne
+# par animation (la marche, le vol, la montée sur le balai puis le vol, l'attaque au feu, l'attaque aux formes
+# magiques, avec leurs projectiles), chacune à son rythme, sur une boucle de 3 s.
+TICK5 = 40; T5 = 3000 // TICK5
+PW5, PH5, K5 = 104, 92, 2
+COLONNES = ["marche", "vol", "montée sur le balai", "attaque au feu", "attaque magique"]
+def cellule_attaque(anim, proj, ms_proj, s, t):
+    fr, tir = attaque(anim, s)
+    v = VEC[s]
+    p = Image.new("RGBA", (PW5, PH5), FOND)
+    ox = int(PW5 / 2 - W / 2 - v[0] * 16); oy = int(PH5 / 2 - H / 2 - v[1] * 14)
+    u = (t - 2) * TICK5; k = None
+    coup = COUP if "_feu" in anim else 0
+    if 0 <= u < PREPARATION - coup:
+        k = int(u * (tir - 1 - (1 if coup else 0)) // (PREPARATION - coup))
+    elif coup and PREPARATION - coup <= u < PREPARATION:
+        k = tir - 2
+    elif u >= PREPARATION:
+        k = tir - 1 + int((u - PREPARATION) // APRES)
+        if k >= len(fr): k = None
+    p.alpha_composite(fr[k] if k is not None else fr[0], (ox, oy))
+    t_tir = 2 + PREPARATION / TICK5
+    if t >= t_tir:
+        bx, by = bout(fr[tir - 1], s)
+        e = (t - t_tir) * TICK5 / 1000
+        cx = ox + bx + v[0] * VITESSE * e; cy = oy + by + v[1] * VITESSE * e
+        g = projectile(proj)[int((t - t_tir) * TICK5 / ms_proj) % len(projectile(proj))]
+        if -40 < cx < PW5 + 40 and -40 < cy < PH5 + 40:
+            p.alpha_composite(g, (int(cx - g.width / 2), int(cy - g.height / 2)))
+    return p
+def cellule_sol(im, haut):
+    p = Image.new("RGBA", (PW5, PH5), FOND)
+    dp = ImageDraw.Draw(p)
+    ox, oy = PW5 // 2 - W // 2, 18
+    ay = oy + 52; rw = 12 - haut // 3; rh = 3
+    dp.ellipse([PW5 // 2 - rw, ay - rh, PW5 // 2 + rw, ay + rh], fill=(205, 200, 190, 255))
+    p.alpha_composite(im, (ox, oy - haut))
+    return p
+marches = {s: [ouvre(E, "magikoopa", f"{s}_{i}.png") for i in range(1, 9)] for s in DIRS}
+vols = {s: [ouvre(E, "magikoopa_vol", f"{s}_{i}.png") for i in range(1, 4)] for s in DIRS}
+montees = {s: [(marches[s][0], 0)] * 5 + [(m, 0) for m in montee(s)] + [(vols[s][i % 3], min(12, i + 1)) for i in range(18)] for s in DIRS}
+cache_attaques = {}
+images = []
+LX = 44
+for t in range(T5):
+    c = Image.new("RGBA", (LX + len(COLONNES) * PW5 * K5 + 20, 64 + len(DIRS) * PH5 * K5 + 10), FOND)
+    d = ImageDraw.Draw(c)
+    d.text((10, 8), "magikoopa — toutes les animations, huit directions", font=FB, fill=ENC)
+    for j, titre in enumerate(COLONNES):
+        d.text((LX + j * PW5 * K5 + 8, 38), titre, font=FB, fill=ENC)
+    for i, s in enumerate(DIRS):
+        y0 = 60 + i * PH5 * K5
+        d.text((10, y0 + PH5 * K5 // 2 - 8), s, font=FB, fill=ENC)
+        ms = t * TICK5
+        cellules = [cellule_sol(marches[s][(ms // 100) % 8], 0),
+                    cellule_sol(vols[s][(ms // 120) % 3], 8),
+                    cellule_sol(*montees[s][min(ms // 70, len(montees[s]) - 1)]),
+                    cellule_attaque("magikoopa_attaque_feu", "boule_de_feu", FLAMME, s, t),
+                    cellule_attaque("magikoopa_attaque_magie", "formes_magiques", TOUR_FORMES / 24, s, t)]
+        for j, p in enumerate(cellules):
+            c.alpha_composite(x2(p, K5), (LX + j * PW5 * K5, y0))
+        d.line([(10, y0 + PH5 * K5 - 1), (c.width - 10, y0 + PH5 * K5 - 1)], fill=(215, 210, 200), width=1)
+    images.append(c)
+ecrire(images, "63-magikoopa-toutes-les-animations.gif", TICK5)

@@ -577,9 +577,9 @@ print("montée sur le balai créée (v5)")
 # de ses mains, tenu devant son ventre, puis descend devant lui, et il s'assoit dessus. Il le faut entier (dans le vol
 # sur place, la robe en cache le milieu) et droit, dans l'axe qui va du bout du manche au centre de la paille ; la
 # paille est celle du vol, telle que la planche la dessine, pour que le style ne casse pas (D-0070), prolongée vers le
-# manche, là où la robe la cachait, pour que le balai ait l'air naturel (D-0071), sans trop (D-0072) ; tout le balai est devant le corps
+# manche, là où la robe la cachait, pour que le balai ait l'air naturel (D-0071 à D-0073) ; tout le balai est devant le corps
 # tant qu'il le tient.
-def balai_complet_bd(x_lien=32, pente=0.4, periode=6, w1=2.0, sombre=2):
+def balai_complet_bd(x_lien=34, pente=0.4, periode=6, w1=2.0, sombre=2):
     """Le balai bd entier : la paille de la planche prolongée vers le manche jusqu'au lien (x_lien), sa texture
     répétée dans l'axe (le pixel de la paille `periode` pixels plus loin), amincie jusqu'au lien (demi-hauteur w1) et
     assombrie près de lui ; le contour refait autour ; puis le manche droit (quatre pixels entre deux contours) du
@@ -595,11 +595,19 @@ def balai_complet_bd(x_lien=32, pente=0.4, periode=6, w1=2.0, sombre=2):
     fins = {}
     for (x, y) in inter: fins[y] = max(fins.get(y, 0), x)
     xc = min(fins[y] for y in fins if abs(y - yc(fins[y])) <= 3)
-    w0 = max(abs(y - yc(xc)) for (x, y) in inter if x == xc) + 0.5
+    # la bande de la paille, au-dessus et au-dessous de l'axe, mesurée à la coupe puis amincie jusqu'au lien ;
+    # la pointe du bas de la paille de la planche, qui passait sous la robe, en sort et se coupe (D-0073)
+    haut0 = yc(xc) - min(y for (x, y) in inter if x == xc) + 0.5
+    bas0 = max(y for (x, y) in inter if x == xc) - yc(xc) + 0.5
+    def bande(x):
+        f = min(1, max(0, (x - xc) / (x_lien - xc)))
+        return haut0 + (w1 - haut0) * f, bas0 + (w1 - bas0) * f
+    for (x, y) in list(inter):
+        if x >= xc - 4 and y - yc(x) > bande(x)[1]: del inter[(x, y)]
     for x in range(xc, x_lien + 1):
-        w = w0 + (w1 - w0) * (x - xc) / (x_lien - xc)
-        for y in range(int(yc(x) - w) - 1, int(yc(x) + w) + 2):
-            if abs(y - yc(x)) > w or (x, y) in inter: continue
+        haut, bas = bande(x)
+        for y in range(int(yc(x) - haut) - 1, int(yc(x) + bas) + 2):
+            if not -haut <= y - yc(x) <= bas or (x, y) in inter: continue
             k = 1
             while True:
                 xs, ysrc = x - k * periode, round(y - pente * k * periode)
@@ -651,4 +659,4 @@ for i, im in enumerate(frames):
         bouche_noir(im)
     im.save(os.path.join(dossier, f"bd_{i + 1}.png"))
     miroir(im).save(os.path.join(dossier, f"bg_{i + 1}.png"))
-print("montée sur le balai par devant en bd et bg (v6)")
+print("montée sur le balai par devant en bd et bg (v7)")
