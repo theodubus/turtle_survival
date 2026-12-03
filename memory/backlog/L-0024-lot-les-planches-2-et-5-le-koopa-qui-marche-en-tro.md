@@ -12,3 +12,9 @@ cadre : les animations s'enchaînent. Fichiers : une recette sous
 `sources/planches/`, `tests/planches.test.js`, le dossier `koopa` sous `sources/apercus/`,
 les dossiers des nouvelles animations sous `assets/`. L'humain a demandé
 que le lot se mène dans une session neuve, que l'agent lance.
+
+## Revues
+
+### Passe 1 — 2026-12-03
+
+Commits : 6ae7435..934267d
