@@ -269,6 +269,38 @@ def colle_trace(im, lay, devant_apres=None):
     """La traînée : derrière le corps (dessous) ; si devant_apres, la part au-delà de cette fraction passe devant."""
     colle(im, lay, 0, 0, dessous=True)
 
+# --- Cinquième version (D-0067)
+def bouche_noir(im):
+    """Les pixels transparents enfermés (qu'aucun chemin ne relie au bord), entre deux contours, deviennent noirs."""
+    vu = set(); pile = [(x, y) for x in range(W) for y in (0, H - 1)] + [(x, y) for y in range(H) for x in (0, W - 1)]
+    pile = [q for q in pile if im.getpixel(q)[3] == 0]; vu.update(pile)
+    while pile:
+        x, y = pile.pop()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + dx, y + dy)
+            if 0 <= q[0] < W and 0 <= q[1] < H and q not in vu and im.getpixel(q)[3] == 0:
+                vu.add(q); pile.append(q)
+    for y in range(H):
+        for x in range(W):
+            if im.getpixel((x, y))[3] == 0 and (x, y) not in vu:
+                im.putpixel((x, y), NOIR)
+def robe_devant(im, y0, y1, xb):
+    """Redresse le devant de la robe, à droite, des lignes y0 à y1 : de son bord à la ligne y0 - 1 jusqu'à xb à la
+    ligne y1 + 1, interpolé ; remplit de robe, le dernier pixel en bleu foncé, puis refait le contour."""
+    def bord(y):
+        xs = [x for x in range(W) if im.getpixel((x, y))[3] and im.getpixel((x, y))[:3] in ROBE]
+        return max(xs) if xs else None
+    xa = bord(y0 - 1)
+    for y in range(y0, y1 + 1):
+        t = round(xa + (xb - xa) * (y - y0 + 1) / (y1 - y0 + 2))
+        e = bord(y) or 0
+        for x in range(e + 1, t + 1): im.putpixel((x, y), BLEU)
+        im.putpixel((t, y), BLEU_F)
+        for x in range(t + 1, W):
+            if im.getpixel((x, y))[3] and im.getpixel((x, y))[:3] in (NOIR[:3], GRIS[:3]): im.putpixel((x, y), (0, 0, 0, 0))
+    recontour(im)
+    return im
+
 def directions():
     D = {}
     b1 = ouvre("magikoopa", "b_1.png")
@@ -294,17 +326,45 @@ def directions():
                "ab": ((52, 35), 0, False, 2), "te": ((52, 32), 0, False, 2), "r1": ((49, 39), 0, False, 4), "r2": ((46, 42), 0, False, 0)},
         feu=["repos", "s1", "f1", "l2", "l2"] + ["l3"] * 9 + ["ab", "te", "te", "r1", "r2"],
         trace=("devant", (42, 6)), dehors=(1, -1))
+    # D-0067 : d, bd et hg tiennent la baguette de la main droite, comme dans la marche de la planche 3, au lieu
+    # d'être retournées (g, hd) ou tirées de la planche 6, dont le magikoopa la tient de l'autre main
+    SUITE = ["repos", "s1", "f1", "l2", "l2"] + ["l3"] * 9 + ["ab", "te", "te", "r1", "r2"]
+    d1 = ouvre("magikoopa", "d_1.png")
+    wd = contourne(piece(d1, 36, 40, 54, 50, lambda x, y, c: c[:3] not in ROBE and not (c[:3] in (NOIR[:3], GRIS[:3]) and y >= 50)))
+    # de profil, la main droite est celle de devant : le bras passe devant le corps, monte devant le capuchon,
+    # au-dessus du bec, et s'abat vers l'avant ; la robe, que le bras cachait, est redressée jusqu'en bas
+    D["d"] = dict(repos=d1, corps=robe_devant(corps_sans(d1, wd, 40, 50, 1), 40, 49, 45), baguette=wb, main=(27, 47),
+        epaule=(39, 37),
+        poses={"s1": ((46, 44), 1, False), "f1": ((50, 40), 1, False), "l2": ((50, 31), 0, False, 4), "l3": ((49, 23), 0, False),
+               "ab": ((52, 37), 1, False), "te": ((53, 38), 1, False), "r1": ((50, 41), 1, False), "r2": ((47, 44), 1, False)},
+        feu=SUITE, trace=("devant", (44, 6)), dehors=(1, -1))
+    bd1 = ouvre("magikoopa", "bd_1.png")
+    wbd = contourne(piece(bd1, 29, 40, 43, 50, lambda x, y, c: c[:3] not in ROBE and not (c[:3] in (NOIR[:3], GRIS[:3]) and (y >= 50 or x <= 29))))
+    # de trois quarts face : la main droite, devant à gauche, lève la baguette à gauche du capuchon, comme de face,
+    # puis l'abat devant lui, tendue vers la droite
+    D["bd"] = dict(repos=bd1, corps=corps_sans(bd1, wbd, 40, 50, -1), baguette=wb, main=(27, 47), epaule=(32, 39),
+        poses={"s1": ((31, 42), 0, False), "f1": ((30, 38), 0, False), "l2": ((29, 32), 0, False), "l3": ((29, 25), 0, False),
+               "ab": ((37, 44), 1, False), "te": ((39, 45), 1, False), "r1": ((34, 44), 0, False), "r2": ((32, 44), 0, False)},
+        feu=SUITE, trace=None, dehors=(-1, 0))
+    hg1 = ouvre("magikoopa", "hg_1.png")
+    # de dos, tourné vers la gauche : la main droite est à droite, derrière le corps ; la baguette, comme de dos,
+    # monte de ce côté, le bras caché, et se tend vers la gauche au coup
+    D["hg"] = dict(repos=hg1, corps=hg1.copy(), baguette=wb, main=(27, 47), epaule=(41, 33),
+        poses={"s1": ((45, 38), 0, True), "f1": ((46, 33), 0, True), "l2": ((46, 28), 0, True), "l3": ((45, 21), 0, True),
+               "ab": ((46, 29), 0, True), "te": ((46, 25), 0, True, -3), "r1": ((46, 31), 0, True), "r2": ((45, 37), 0, True)},
+        feu=SUITE, trace=((34, 3),), dehors=(1, -1))
     return D
 
 def penche(p, main, k):
-    """La pièce penchée vers la droite : chaque ligne au-dessus de la main décalée d'un pixel toutes les k lignes."""
+    """La pièce penchée : chaque ligne au-dessus de la main décalée d'un pixel toutes les |k| lignes, vers la droite
+    si k > 0, vers la gauche si k < 0 (D-0067)."""
     if not k: return p
-    q = vide()
+    q = vide(); sens = 1 if k > 0 else -1; k = abs(k)
     for y in range(H):
         for x in range(W):
             c = p.getpixel((x, y))
             if c[3]:
-                X = x + max(0, (main[1] - y)) // k
+                X = x + sens * (max(0, (main[1] - y)) // k)
                 if 0 <= X < W: q.putpixel((X, y), c)
     return q
 def place(d, main, quarts, k=0):
@@ -355,10 +415,10 @@ for attaque in ("magikoopa_attaque_feu", "magikoopa_attaque_magie"):
         suite = d["feu"] if attaque.endswith("feu") else [n for n in d["feu"] if n != "ab"]
         for i, k in enumerate(suite):
             im = pose(d, k, i)
+            if s in ("d", "bd", "hg") and k != "repos":
+                bouche_noir(im)
             im.save(os.path.join(dossier, f"{s}_{i + 1}.png"))
-            if s == "hd":
-                miroir(im).save(os.path.join(dossier, f"hg_{i + 1}.png"))
-print("attaques créées (v5)")
+print("attaques créées (v6)")
 # --- La montée sur le balai : il range sa baguette (1 à 3), sort son balai de ses mains (4 à 8), l'abaisse sous lui (9 à 12), s'assoit (13 à 16)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "balai_extrait.py")).read())
 bd1 = ouvre("magikoopa", "bd_1.png")
@@ -468,3 +528,52 @@ for s in ("h", "hd", "bd", "b"):
         if s in ("hd", "bd"):
             miroir(im).save(os.path.join(dossier, f"{'hg' if s == 'hd' else 'bg'}_{i + 1}.png"))
 print("montée sur le balai créée (v5)")
+
+# --- Variante (D-0067) : en bd (et bg, retournée), le balai passe devant lui au lieu de derrière : il sort de ses
+# mains, tenu devant son ventre, sous le bec, puis descend devant lui, et il s'assoit dessus. Il le faut entier :
+# dans le vol sur place, son milieu est caché par le corps.
+def balai_complet_bd():
+    """Le balai du vol sur place en bd, entier : la paille, que la robe coupe d'un pixel, fermée d'un contour ;
+    le manche dessiné du lien de la paille au bout visible, quatre pixels entre deux contours ; le bout du manche
+    sans la main qui le tient, ni le soulier."""
+    br = balai(ouvre("magikoopa_vol_arret", "bd_1.png"))
+    out = vide()
+    for y in range(H):
+        for x in range(W):
+            c = br.getpixel((x, y))
+            if c[3] and x <= 30 and y <= 47: out.putpixel((x, y), c)
+    for y in range(H):
+        xs = [x for x in range(W) if out.getpixel((x, y))[3]]
+        if xs and out.getpixel((max(xs), y))[:3] not in (NOIR[:3], GRIS[:3]):
+            out.putpixel((max(xs) + 1, y), NOIR)
+    for x in range(29, 47):
+        y0 = round(46.5 + 3 * (x - 29) / 17 - 1.5)
+        for k, c in enumerate((ORANGE_F, ORANGE, ORANGE, ROUGE_F)):
+            out.putpixel((x, y0 + k), c)
+        out.putpixel((x, y0 - 1), NOIR); out.putpixel((x, y0 + 4), NOIR)
+    for y in range(47, H):
+        for x in range(46, W):
+            c = br.getpixel((x, y))
+            if c[3]: out.putpixel((x, y), c)
+    return out
+BALAI_BD = balai_complet_bd()
+dossier_devant = os.path.join(SORTIE, "magikoopa_monte_balai_devant"); os.makedirs(dossier_devant, exist_ok=True)
+frames = [Image.open(os.path.join(dossier, f"bd_{i}.png")).convert("RGBA") for i in range(1, 17)]
+mx, my = MAINS["bd"]
+# 4 à 8 : le balai sort de ses mains, devant lui ; 9 à 12 : il descend devant lui
+for i, r in enumerate((4, 8, 13, 20, 99)):
+    im = D["bd"]["corps"].copy(); lev = vide()
+    for y in range(H):
+        for x in range(W):
+            c = BALAI_BD.getpixel((x, y)); X, Y = x + 2, y - 7
+            if c[3] and 0 <= X < W and 0 <= Y < H and (X - mx) ** 2 + (Y - my) ** 2 <= r * r:
+                lev.putpixel((X, Y), c)
+    colle(im, lev); frames[3 + i] = im
+for i, (dx, dy) in enumerate(((1, -5), (1, -3), (0, -1), (0, 0))):
+    im = D["bd"]["corps"].copy(); colle(im, BALAI_BD, dx, dy); frames[8 + i] = im
+for i, im in enumerate(frames):
+    if 3 <= i <= 11:
+        bouche_noir(im)
+    im.save(os.path.join(dossier_devant, f"bd_{i + 1}.png"))
+    miroir(im).save(os.path.join(dossier_devant, f"bg_{i + 1}.png"))
+print("montée sur le balai, variante par devant en bd et bg (v1)")

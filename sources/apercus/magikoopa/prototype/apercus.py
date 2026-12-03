@@ -31,18 +31,19 @@ FLAMME = 40                     # ms par frame de la boule de feu (hypothèse : 
 
 def attaque(anim, s):
     """Les frames d'une attaque dans une direction, et l'indice (1-based) du tir."""
-    if s in ("h", "hd", "b", "hg"):
+    # D-0067 : d, bd et hg créées, la baguette dans la main droite ; bg reste la bd de la planche 6 retournée
+    if s in ("h", "hd", "b", "hg", "d", "bd"):
         base, src, mir = C, s, False
-    elif s in ("g", "bd"):
+    elif s == "g":
         base, src, mir = E, s, False
     else:
-        base, src, mir = E, {"d": "g", "bg": "bd"}[s], True
+        base, src, mir = E, "bd", True
     n = 1
     frames = []
     while os.path.exists(os.path.join(base, anim, f"{src}_{n}.png")):
         im = ouvre(base, anim, f"{src}_{n}.png"); frames.append(miroir(im) if mir else im); n += 1
     feu = anim.endswith("feu")
-    if src == "bd":
+    if base == E and src == "bd":
         tir = 9 if feu else 10
     else:
         tir = 16 if feu else 15
@@ -107,14 +108,14 @@ def gif_attaque(anim, titre, proj, ms_proj, fichier):
                 p.alpha_composite(g, (int(cx - g.width / 2), int(cy - g.height / 2))) if -40 < cx < PW + 40 and -40 < cy < PH + 40 else None
             x0 = 20 + gx * PW * K; y0 = 40 + gy * PH * K
             c.alpha_composite(x2(p, K), (x0, y0))
-            src = "créée" if s in ("h", "hd", "b") else ("hd retournée" if s == "hg" else ("planche 3" if s == "g" else ("planche 6" if s == "bd" else ("g retournée" if s == "d" else "bd retournée"))))
+            src = "créée" if s in ("h", "hd", "b", "hg", "d", "bd") else ("planche 3" if s == "g" else "bd (planche 6) retournée")
             d.text((x0 + 6, y0 + 4), f"{s} — {src}", font=F, fill=ENC)
         d.text((20 + PW * K + 20, 40 + PH * K + PH * K // 2 - 40), f"tir à {PREPARATION / 1000:.1f} s partout\npuis {APRES:.0f} ms par frame\nprojectile 150 px/s\n" + (f"formes : un tour en {TOUR_FORMES / 1000:.2f} s" if proj == "formes_magiques" else f"flamme : {FLAMME:.0f} ms par frame"), font=F, fill=ENC)
         images.append(c)
     ecrire(images, fichier, TICK)
 
-gif_attaque("magikoopa_attaque_feu", "magikoopa — attaque au feu, huit directions", "boule_de_feu", FLAMME, "32-attaque-feu-huit-directions-v7.gif")
-gif_attaque("magikoopa_attaque_magie", "magikoopa — attaque aux formes magiques, huit directions", "formes_magiques", TOUR_FORMES / 24, "33-attaque-magie-huit-directions-v7.gif")
+gif_attaque("magikoopa_attaque_feu", "magikoopa — attaque au feu, huit directions", "boule_de_feu", FLAMME, "42-attaque-feu-huit-directions-v8.gif")
+gif_attaque("magikoopa_attaque_magie", "magikoopa — attaque aux formes magiques, huit directions", "formes_magiques", TOUR_FORMES / 24, "43-attaque-magie-huit-directions-v8.gif")
 
 # --- La montée sur le balai, huit directions : debout, la montée (16 frames à 70 ms), puis le vol qui s'élève ; ombre au sol
 K = 2; PW, PH = 120, 110; MS = 70
@@ -148,3 +149,32 @@ for t in range(len(seqs["g"])):
         d.text((x0 + 6, y0 + 4), f"{s} — {src}", font=F, fill=ENC)
     images.append(c)
 ecrire(images, "38-montee-balai-huit-directions-v7.gif", MS)
+
+# --- La variante de D-0067 : en bd et bg, le balai passe devant lui ; à côté de la version gardée, où il passe derrière
+PANNEAUX = [("bd", "magikoopa_monte_balai", "bd — derrière (gardée)"), ("bd", "magikoopa_monte_balai_devant", "bd — devant (variante)"),
+            ("bg", "magikoopa_monte_balai", "bg — derrière (gardée)"), ("bg", "magikoopa_monte_balai_devant", "bg — devant (variante)")]
+seqs = []
+for s, anim, titre in PANNEAUX:
+    vol = [ouvre(E, "magikoopa_vol", f"{s}_{i}.png") for i in range(1, 4)]
+    seqs.append([(ouvre(E, "magikoopa", f"{s}_1.png"), 0)] * 5 + [(ouvre(C, anim, f"{s}_{i}.png"), 0) for i in range(1, 17)]
+                + [(vol[i % 3], min(12, i + 1)) for i in range(18)])
+K3 = 3
+images = []
+for t in range(len(seqs[0])):
+    c = Image.new("RGBA", (4 * PW * K3 + 50, PH * K3 + 50), FOND)
+    d = ImageDraw.Draw(c)
+    d.text((10, 8), "magikoopa — montée sur le balai en bd et bg : le balai derrière lui (gardé) ou devant lui (variante)", font=FB, fill=ENC)
+    for j, (s, anim, titre) in enumerate(PANNEAUX):
+        im, haut = seqs[j][t]
+        p = Image.new("RGBA", (PW, PH), FOND)
+        dp = ImageDraw.Draw(p)
+        ox, oy = PW // 2 - W // 2, 30
+        ay = oy + 52
+        rw = 12 - haut // 3; rh = 3
+        dp.ellipse([PW // 2 - rw, ay - rh, PW // 2 + rw, ay + rh], fill=(205, 200, 190, 255))
+        p.alpha_composite(im, (ox, oy - haut))
+        x0 = 20 + j * (PW * K3 + 3); y0 = 36
+        c.alpha_composite(x2(p, K3), (x0, y0))
+        d.text((x0 + 6, y0 + 4), titre, font=F, fill=ENC)
+    images.append(c)
+ecrire(images, "40-montee-balai-bd-bg-devant.gif", MS)

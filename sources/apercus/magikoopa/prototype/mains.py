@@ -1,5 +1,6 @@
 # La main qui tient la baguette (D-0066) : pour chaque direction, la marche de la planche 3, puis les
 # attaques et la montée sur le balai telles qu'elles sont faites, avec ce qu'en lit l'agent.
+# L'état d'avant D-0067 (aperçu 37) : depuis, d, bd et hg sont créées (apercus.py dit d'où vient chaque direction).
 # python3 mains.py <frames extraites> <frames créées> <sortie.png>
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
