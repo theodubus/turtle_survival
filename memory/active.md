@@ -11,13 +11,13 @@ une selon C-0014@ff8d2779 ; les 1, 4 et 8 sont faites.
 L-0022, les planches 3 et 6 (D-0058) : le magikoopa qui marche et vole en
 huit directions (T-0042), et ses attaques au feu et aux formes magiques,
 dans les directions `bd` et `g` que dessinent les planches (T-0043). Puis
-L-0023 (D-0059, D-0060) : la montée sur le balai, créée aussi pour les
+L-0023 (D-0059 à D-0061) : la montée sur le balai, créée aussi pour les
 directions que la planche ne dessine pas (T-0044), les attaques créées
 pour `h`, `hd`, `b` (T-0045 ; prototype hors du dépôt) et leur rythme
 tiré du code de Super Mario World, minuté par phases (T-0046). La recette
 `sources/planches/magikoopa.json` ; les aperçus dans
 `sources/apercus/magikoopa/`, montrés à l'humain (J-2026-12-03-K,
-J-2026-12-03-L, J-2026-12-03-M). Rien n'est dans `assets/` avant sa validation.
+J-2026-12-03-L à N). Rien n'est dans `assets/` avant sa validation.
 
 ## Prochaines étapes
 

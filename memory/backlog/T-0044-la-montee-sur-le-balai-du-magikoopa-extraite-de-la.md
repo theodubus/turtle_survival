@@ -9,8 +9,8 @@ rangée de 16 frames de la planche 3, de profil vers la gauche
 `magikoopa_monte_balai`, direction `g`, dans le cadre `magikoopa` : elle
 s'enchaîne de la marche vers la gauche au vol, que le jeu retourne pour la
 droite (ADR-0004). L'humain la veut dans toutes les directions (D-0060) :
-`h`, `hd`, `bd`, `b` créées, la bouffée blanche cachant le passage au
-balai, `hg` et `bg` retournées (J-2026-12-03-M) ; comme les attaques
+`h`, `hd`, `bd`, `b` créées au geste de la planche, sans bouffée
+(D-0061), `hg` et `bg` retournées (J-2026-12-03-N) ; comme les attaques
 créées, elles entrent dans l'outil une fois validées (T-0045).
 
 ## Fait quand
