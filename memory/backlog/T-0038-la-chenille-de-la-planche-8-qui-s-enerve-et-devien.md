@@ -10,6 +10,9 @@ où les deux existent sans retournement. Un essai montré à l'humain, fait
 hors du dépôt ; ce qui se garde de la transition (ses étapes, leurs
 durées) s'écrit là où le jeu le retrouvera, comme pour T-0036.
 
+L'humain la demande ensuite dans les huit directions (D-0054) : elle se
+compose alors des rouges construits de T-0039.
+
 ## Fait quand
 
 - [ ] l'humain a vu la chenille s'énerver et devenir rouge, et dit ce qu'il en garde
