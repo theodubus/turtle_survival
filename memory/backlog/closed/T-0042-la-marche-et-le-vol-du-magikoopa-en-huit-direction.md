@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0042 — La marche et le vol du magikoopa en huit directions extraits de la planche 3
 
-> statut : en cours · origine : J-2026-12-03-K · besoin : B-0028 · lu : backlog@b0020b08 · utilisation-début : 29 %, 80 %
+> statut : fait · origine : J-2026-12-03-K · besoin : B-0028 · lu : backlog@b0020b08 · utilisation-début : 29 %, 80 % · ref : J-2026-12-03-AJ
 
 Ce que l'humain veut des planches 3 et 6 (D-0058) : « le magikoopa qui se
 déplace en marchant, en volant ». La planche 3,
@@ -16,6 +16,6 @@ appui (ADR-0004), pour s'enchaîner avec les attaques (T-0043).
 
 ## Fait quand
 
-- [ ] un test montre que la recette donne la marche en huit directions de 8 frames, le vol de 3 et le vol sur place de 1, toutes de la taille du cadre `magikoopa`, et qu'aucune cellule ne coupe un sprite
-- [ ] l'humain a vu les animations en mouvement et dit lesquelles garder, ou ce qu'il a demandé de changer est fait et revu
-- [ ] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet
+- [x] un test montre que la recette donne la marche en huit directions de 8 frames, le vol de 3 et le vol sur place de 1, toutes de la taille du cadre `magikoopa`, et qu'aucune cellule ne coupe un sprite
+- [x] l'humain a vu les animations en mouvement et dit lesquelles garder, ou ce qu'il a demandé de changer est fait et revu
+- [x] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet

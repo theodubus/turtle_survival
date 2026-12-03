@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0046 — Le rythme des attaques du magikoopa tiré de sources : préparation, vitesse, taille et rotation des projectiles
 
-> statut : ouvert · origine : J-2026-12-03-L · besoin : B-0028 · lu : backlog@eb734fbb
+> statut : fait · origine : J-2026-12-03-L · besoin : B-0028 · lu : backlog@eb734fbb · ref : J-2026-12-03-AJ
 
 Ce que l'humain demande (D-0059) : la vitesse du magikoopa, celle des
 projectiles, leur taille, leur rotation, cherchées en ligne pour un
@@ -15,6 +15,6 @@ toutes les directions (D-0060) : le minutage se fait par phases
 
 ## Fait quand
 
-- [ ] l'humain a vu les attaques à ce rythme et dit ce qu'il garde, ou ce qu'il a demandé de changer est fait et revu
-- [ ] un test montre que la durée d'une attaque et l'instant du tir ne dépendent pas de sa direction
-- [ ] les valeurs gardées sont écrites avec leur source là où le jeu les lira (`settings.js`), ou dans la décision qui les fixe si le magikoopa n'y entre pas encore
+- [x] l'humain a vu les attaques à ce rythme et dit ce qu'il garde, ou ce qu'il a demandé de changer est fait et revu
+- [x] un test montre que la durée d'une attaque et l'instant du tir ne dépendent pas de sa direction
+- [x] les valeurs gardées sont écrites avec leur source là où le jeu les lira (`settings.js`), ou dans la décision qui les fixe si le magikoopa n'y entre pas encore

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0043 — Les attaques du magikoopa, au feu et aux formes magiques, composées des frames existantes des planches 3 et 6
 
-> statut : ouvert · origine : J-2026-12-03-K · besoin : B-0028 · lu : backlog@b0020b08
+> statut : fait · origine : J-2026-12-03-K · besoin : B-0028 · lu : backlog@b0020b08 · ref : J-2026-12-03-AJ
 
 Ce que l'humain veut (D-0058) : le magikoopa « qui attaque (une version
 feu et une version formes magiques) », et, faute des huit directions,
@@ -19,8 +19,13 @@ frames d'une animation en parts égales entre ses directions : leur
 stockage se décide à la validation. Les frames des autres directions, si
 l'humain les demande ensuite, sont une tâche à part.
 
+Le stockage validé (ADR-0008@2fdf3b74) : la baguette étant toujours dans
+la main droite (D-0067), `bd` est créée, et l'attaque de la planche 6 est
+stockée en `bg`, retournée par l'outil ; le test le montre, avec `g` de la
+planche 3 et les deux projectiles.
+
 ## Fait quand
 
-- [ ] un test montre que la recette donne l'attaque au feu et l'attaque aux formes magiques en `bd` et en `g`, avec le nombre de frames validé, de la taille du cadre `magikoopa`, et les deux projectiles
-- [ ] l'humain a vu les attaques en mouvement, avec leurs projectiles, et dit lesquelles garder, ou ce qu'il a demandé de changer est fait et revu
-- [ ] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet
+- [x] un test montre que la recette donne l'attaque au feu et l'attaque aux formes magiques en `bd` et en `g`, avec le nombre de frames validé, de la taille du cadre `magikoopa`, et les deux projectiles
+- [x] l'humain a vu les attaques en mouvement, avec leurs projectiles, et dit lesquelles garder, ou ce qu'il a demandé de changer est fait et revu
+- [x] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet

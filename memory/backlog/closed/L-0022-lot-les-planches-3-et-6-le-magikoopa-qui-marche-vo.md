@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0022 — Lot — les planches 3 et 6 : le magikoopa qui marche, vole et attaque
 
-> statut : en cours · origine : J-2026-12-03-K · lu : backlog@b0020b08 · après : L-0021, T-0042, T-0043 · utilisation-début : 29 %, 80 %
+> statut : fait · origine : J-2026-12-03-K · lu : backlog@b0020b08 · après : L-0021, T-0042, T-0043 · utilisation-début : 29 %, 80 % · ref : J-2026-12-03-AJ · utilisation-fin : 22 %, 84 %
 
 Les planches 3 et 6, `sources/planches/magikoopa.png` et
 `sources/planches/magikoopa-mob.png`, traitées à la demande de l'humain

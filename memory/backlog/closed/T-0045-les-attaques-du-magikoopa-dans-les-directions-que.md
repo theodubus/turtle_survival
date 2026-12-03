@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0045 — Les attaques du magikoopa dans les directions que les planches ne dessinent pas, frames créées
 
-> statut : ouvert · origine : J-2026-12-03-L · besoin : B-0028 · lu : backlog@eb734fbb
+> statut : fait · origine : J-2026-12-03-L · besoin : B-0028 · lu : backlog@eb734fbb · ref : J-2026-12-03-AJ
 
 Ce que l'humain demande (D-0059) : « Créé les frame pour faire les
 attaques dans les directions manquantes ». Les planches dessinent les
@@ -17,6 +17,6 @@ sont à refaire comme des versions à part (D-0066, J-2026-12-03-T).
 
 ## Fait quand
 
-- [ ] l'humain a vu les attaques en huit directions en mouvement et a gardé les frames créées, ou ce qu'il a demandé de changer est fait et revu
-- [ ] la recette redonne les frames créées par l'outil, et un test le montre, à l'octet, sur celles versées dans `assets/`
-- [ ] un test montre que chaque attaque a ses directions `h`, `hd`, `b` créées, de la taille du cadre `magikoopa`, avec le nombre de frames validé
+- [x] l'humain a vu les attaques en huit directions en mouvement et a gardé les frames créées, ou ce qu'il a demandé de changer est fait et revu
+- [x] la recette redonne les frames créées par l'outil, et un test le montre, à l'octet, sur celles versées dans `assets/`
+- [x] un test montre que chaque attaque a ses directions `h`, `hd`, `b` créées, de la taille du cadre `magikoopa`, avec le nombre de frames validé
