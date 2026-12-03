@@ -5,8 +5,9 @@
 //    jambes pliées (des lignes retirées) et la tête qui descend, devant le
 //    corps quand il fait face, derrière la carapace quand il tourne le dos ;
 // 3, 4. il plonge : la carapace fermée de la direction, avec les pièces de la
-//    rentrée en bd (la tête qui entre, ses yeux étirés, le pied) posées où
-//    sont ses ouvertures, devant la carapace ou derrière ;
+//    rentrée en bd (la tête qui entre, ses yeux étirés, la main) posées où
+//    sont ses ouvertures, devant la carapace ou derrière ; de dos, ce sont
+//    ses chaussures qu'on voit rentrer ;
 // 5. la carapace fermée : la frame de la carapace qui tourne dont l'ouverture
 //    de la tête regarde la direction.
 // Tout vient des frames de la couleur : la marche, la rentrée en bd et la
@@ -107,22 +108,66 @@ function pieces(plonge, fermee) {
     }
     return { pied, tete };
 }
-// Où vont les pièces, dans chaque direction : la tête et le pied, chacun
-// avec son décalage et s'il passe derrière la carapace ; `pied2`, le pied
-// retourné, de l'autre côté. La tête, ses yeux étirés compris, reste à
-// droite, comme en bd (D-0080) ; elle se pose après les pieds.
+// La tête de face ou de dos : la pièce rendue symétrique autour de ses yeux
+// étirés (les pixels blancs et gris clair), son côté droit retourné à
+// gauche, puis centrée sur le cadre (D-0080) ; de trois quarts, ses yeux
+// sont à droite de la tête.
+const YEUX = new Set(['255,255,255', '189,189,189']);
+function centree(tete) {
+    let x0 = W;
+    let x1 = -1;
+    for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+            if (opaque(tete, x, y) && YEUX.has(lit(tete, x, y).slice(0, 3).join(','))) {
+                x0 = Math.min(x0, x);
+                x1 = Math.max(x1, x);
+            }
+        }
+    }
+    if (x1 < 0) throw new Error('la tête qui plonge, en bd, n’a pas de quoi faire ses yeux');
+    const axe2 = x0 + x1;
+    const sortie = vide();
+    for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+            if (2 * x < axe2 || !opaque(tete, x, y)) continue;
+            const c = lit(tete, x, y);
+            ecrit(sortie, x, y, c);
+            if (dedans(axe2 - x, y)) ecrit(sortie, axe2 - x, y, c);
+        }
+    }
+    const centre = vide();
+    colle(centre, sortie, Math.floor((W - 1 - axe2) / 2), 0);
+    return centre;
+}
+// Où vont les pièces, dans chaque direction : la tête, avec son décalage, et
+// si elle passe derrière la carapace, `centree` de face et de dos ; le pied
+// (la main) et `pied2`, le pied retourné, de l'autre côté ; ou, quand il
+// tourne le dos, `chaussures` : ce sont ses chaussures qu'on voit rentrer
+// (D-0080), celles de sa marche, sans la peau des jambes : entières à la
+// frame 3, devant la carapace ; leurs semelles seules à la frame 4.
 const PLONGE = {
-    h: { tete: [0, -5, true], pied: [0, 0, false], pied2: [0, 0, false] },
-    hd: { tete: [0, -4, true], pied: [0, 1, false] },
+    h: { tete: [0, -5, true], centree: true, chaussures: true },
+    hd: { tete: [0, -4, true], chaussures: true },
     d: { tete: [1, 0, false], pied: [0, 0, false] },
-    b: { tete: [0, 0, false], pied: [0, -1, false], pied2: [0, -1, false] },
+    b: { tete: [0, 0, false], centree: true, pied: [0, -1, false], pied2: [0, -1, false] },
 };
-function plonge(fermee, { pied, tete }, reglage) {
+const PIEDS = 31;
+const SEMELLES = 34;
+const PEAU = new Set(['255,238,0', '238,180,0', '213,115,0', '123,49,16']);
+function chaussures(debout, y0) {
+    const p = bande(debout, y0, H);
+    for (let y = y0; y < H; y++) {
+        for (let x = 0; x < W; x++) if (opaque(p, x, y) && PEAU.has(lit(p, x, y).slice(0, 3).join(','))) ecrit(p, x, y, TRANSPARENT);
+    }
+    return p;
+}
+function plonge(fermee, { pied, tete }, reglage, debout, k) {
     const sortie = copie(fermee);
     const pose = (p, [dx, dy, derriere]) => colle(sortie, p, dx, dy, derriere);
-    pose(pied, reglage.pied);
+    if (reglage.chaussures) pose(chaussures(debout, k === 3 ? PIEDS : SEMELLES), [0, 0, false]);
+    if (reglage.pied) pose(pied, reglage.pied);
     if (reglage.pied2) pose(miroir(pied), reglage.pied2);
-    pose(tete, reglage.tete);
+    pose(reglage.centree ? centree(tete) : tete, reglage.tete);
     return sortie;
 }
 
@@ -159,8 +204,8 @@ export function creer(frames) {
             series[s] = [
                 accroupi(debout, ACCROUPI[s], 0),
                 accroupi(debout, ACCROUPI[s], 1),
-                plonge(fermee, p3, PLONGE[s]),
-                plonge(fermee, p4, PLONGE[s]),
+                plonge(fermee, p3, PLONGE[s], debout, 3),
+                plonge(fermee, p4, PLONGE[s], debout, 4),
                 copie(fermee),
             ];
         }

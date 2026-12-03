@@ -1019,6 +1019,50 @@ describe('le koopa (L-0024)', () => {
         }
     });
 
+    it('quand il plonge (D-0080) : de face et de dos, ses yeux étirés sont au milieu ; de dos, ce sont ses chaussures qu’on voit rentrer, sans peau jaune', () => {
+        const rgb = (im, x, y) => pixel(im, x, y).slice(0, 3).join(',');
+        const PEAU = new Set(['255,238,0', '238,180,0', '213,115,0', '123,49,16']);
+        for (const couleur of ['vert', 'rouge', 'bleu']) {
+            const rentre = `koopa_${couleur}_rentre`;
+            // les yeux : les pixels blancs que la frame ajoute à la carapace fermée
+            const yeux = (s, k) => {
+                const [im, fin] = [cree(rentre, `${s}_${k}.png`), cree(rentre, `${s}_5.png`)];
+                const xs = [];
+                for (let y = 0; y < im.hauteur; y++) {
+                    for (let x = 0; x < im.largeur; x++) {
+                        if (pixel(im, x, y)[3] && rgb(im, x, y) === '255,255,255' && rgb(im, x, y) !== rgb(fin, x, y)) xs.push(x);
+                    }
+                }
+                return xs;
+            };
+            for (const k of [3, 4]) {
+                for (const s of ['h', 'b']) {
+                    // de dos, à la frame 4, la tête est déjà derrière la carapace : rien ne dépasse
+                    const xs = yeux(s, k);
+                    if (s === 'h' && k === 4) {
+                        expect(xs, `${couleur} h_4`).toEqual([]);
+                        continue;
+                    }
+                    expect(xs.length, `${couleur} ${s}_${k}`).toBeGreaterThan(0);
+                    expect(Math.abs(Math.min(...xs) + Math.max(...xs) - 29), `${couleur} ${s}_${k}`).toBeLessThanOrEqual(1);
+                }
+                // en bd, de trois quarts, ils sont à droite
+                expect(Math.min(...yeux('bd', k)), `${couleur} bd_${k}`).toBeGreaterThan(15);
+                for (const s of ['h', 'hd']) {
+                    const [im, fin] = [cree(rentre, `${s}_${k}.png`), cree(rentre, `${s}_5.png`)];
+                    const debout = frame(`koopa_${couleur}`, `${s}_1.png`);
+                    for (let y = 30; y < im.hauteur; y++) {
+                        for (let x = 0; x < im.largeur; x++) {
+                            if (!pixel(im, x, y)[3] || pixel(im, x, y).join() === pixel(fin, x, y).join()) continue;
+                            expect(PEAU.has(rgb(im, x, y)), `${couleur} ${s}_${k} (${x}, ${y})`).toBe(false);
+                            expect(pixel(im, x, y), `${couleur} ${s}_${k} (${x}, ${y})`).toEqual(pixel(debout, x, y));
+                        }
+                    }
+                }
+            }
+        }
+    });
+
     it('la rentrée créée n’ajoute aucune couleur : la rouge et la bleue sont la verte recolorée par les palettes de la recette', () => {
         const parNom = creees();
         const couleurs = (frames) => {

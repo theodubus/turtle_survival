@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0081-koopa-la-rentree-en-huit-directions-t-0050-les-ape.md, dont l'empreinte suit.
+reponse = "changer"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "mais non, tu as fait l'inverse, j'ai dit que dans TON animation les yeux n'étaient pas au centre mais qu'ils étaient à droite (et donc qu'il fallait les centrer), maintenant ils sont encore plus à droite et décentrés qu'avant\n\naussi pour le haut et haut+côté tu fais sortir des membres jaunes de la carapace pendant la rétractation, sauf que ce sont les chaussures qu'on voit se rétracter et non les mains"
+empreinte = "sha256:22e77a383ee8bd55e2601024c955298abb1d19825b19c5f5b4f6fe6bcd95b372"
