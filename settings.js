@@ -134,7 +134,8 @@ const mySettings = {
         wiggler: {
             appui: [30, 50],
             // les quatre anneaux, derrière l'appui de la tête, le long du
-            // chemin qu'elle a suivi (abscisse curviligne)
+            // chemin qu'elle a suivi (abscisse curviligne), dans toutes les
+            // directions, de profil compris (ADR-0005)
             ecarts: [14, 27, 40, 53],
             // la tête ne touche pas le sol : relevée, son bas tombe au niveau
             // du bas des boules des anneaux

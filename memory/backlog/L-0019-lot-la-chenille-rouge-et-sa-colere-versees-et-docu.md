@@ -17,3 +17,8 @@ dont les étapes et les durées s'écrivent avec l'assemblage de la chenille
 ### Passe 1 — 2026-12-03
 
 Commits : 63afdaf..8977836
+
+Elle couvre aussi L-0018, jamais relu, depuis la branche par défaut.
+
+- Bloquant : écarts de profil 17, 35, 53, 71 (GIF 6 et 13) remplacés sans le dire par 14, 27, 40, 53
+- Ouvre : rien
