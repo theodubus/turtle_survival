@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0019 — Lot — la chenille rouge et sa colère, versées et documentées
 
-> statut : en cours · origine : J-2026-12-03-D · lu : backlog@d2ef4a63 · après : L-0018, T-0038, T-0039 · utilisation-début : 18 %, 70 %
+> statut : fait · origine : J-2026-12-03-D · lu : backlog@d2ef4a63 · après : L-0018, T-0038, T-0039 · utilisation-début : 18 %, 70 % · ref : ce commit · utilisation-fin : 51 %, 75 %
 
 Les deux tâches ouvertes pendant L-0018 : la chenille rouge construite
 (T-0039), que l'outil des planches produit désormais depuis les frames
