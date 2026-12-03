@@ -166,5 +166,56 @@
                 { "x": 1803, "y": 659, "largeur": 28, "hauteur": 44, "colonnes": 1, "lignes": 1, "appui": [14, 43] }
             ]
         }
+    ],
+    "palettes": {
+        "rouge": {
+            "ffd500": "d52000", "de9c00": "9c0000", "ac6200": "6a0008", "ff7b08": "ffd500", "f64a00": "dea400",
+            "cd4100": "bd6a00", "411800": "bd6a00", "200800": "8b2900", "733100": "dea400"
+        }
+    },
+    "derivees": [
+        { "nom": "wiggler_anneau_rouge_1", "depuis": "wiggler_anneau_1", "palette": "rouge" },
+        { "nom": "wiggler_anneau_rouge_2", "depuis": "wiggler_anneau_2", "palette": "rouge" },
+        { "nom": "wiggler_anneau_rouge_3", "depuis": "wiggler_anneau_3", "palette": "rouge" },
+        { "nom": "wiggler_anneau_rouge_4", "depuis": "wiggler_anneau_4", "palette": "rouge" },
+        {
+            "nom": "wiggler_tete_rouge",
+            "depuis": "wiggler_tete",
+            "palette": "rouge",
+            "garderAuDessus": 16,
+            "remplacer": {
+                "d": { "depuis": "wiggler_colere", "serie": "tete" },
+                "g": { "depuis": "wiggler_tete_colere", "serie": "g" }
+            },
+            "motifs": {
+                "bd": {
+                    "decalages": [0, 1, 2, 1, 0, 1, 2, 1],
+                    "couleurs": { "#": "000000", "R": "d52000", "W": "ffffff", "w": "bdcdcd", "s": "94a4ac" },
+                    "poses": [
+                        { "x": 33, "y": 26, "lignes": ["#RR....", "R##RR..", "RWW##R.", "R#sWW#.", "RR###R."] },
+                        { "x": 39, "y": 27, "lignes": ["RR#.", "R##R", "#WWR", "###R"] },
+                        { "x": 34, "y": 42, "lignes": ["RRRRRRRRR", "#########", "#WsWsWsW#", "R#######R"] }
+                    ]
+                },
+                "b": {
+                    "decalages": [0, 1, 2, 1, 0, 1, 2, 1],
+                    "couleurs": { "#": "000000", "R": "d52000", "W": "ffffff", "w": "bdcdcd", "s": "94a4ac" },
+                    "poses": [
+                        { "x": 21, "y": 24, "lignes": ["#RRRRRR", "R##RRRR", "RWW##RR", "R#sWWw#", "RR#####"] },
+                        { "x": 33, "y": 24, "lignes": ["RRRRRR#", "RRRR##R", "RR##WWR", "#wWWs#R", "#####RR"] },
+                        { "x": 24, "y": 42, "lignes": ["R###########R", "R#WsWsWsWsW#R", "RR#########RR"] }
+                    ]
+                },
+                "bg": {
+                    "decalages": [0, 1, 2, 1, 0, 1, 2, 1],
+                    "couleurs": { "#": "000000", "R": "d52000", "W": "ffffff", "w": "bdcdcd", "s": "94a4ac" },
+                    "poses": [
+                        { "x": 20, "y": 26, "lignes": ["....RR#", "..RR##R", ".R##WWR", ".#WWs#R", ".R###RR"] },
+                        { "x": 17, "y": 27, "lignes": [".#RR", "R##R", "RWW#", "R###"] },
+                        { "x": 17, "y": 42, "lignes": ["RRRRRRRRR", "#########", "#WsWsWsW#", "R#######R"] }
+                    ]
+                }
+            }
+        }
     ]
 }

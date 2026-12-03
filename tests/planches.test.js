@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { getSettings } from '../settings.js';
 import {
     boite,
     caler,
@@ -14,6 +15,8 @@ import {
     couleurDeFond,
     creerImage,
     decouper,
+    deriverAnimation,
+    deriverRecette,
     detourer,
     ecrirePng,
     extraireAnimation,
@@ -472,5 +475,202 @@ describe('les noms et l’extraction', () => {
             }
         }
         expect([hors, deux]).toEqual([0, 0]);
+    });
+});
+
+describe('les animations dérivées (T-0039)', () => {
+    const JAUNE = [255, 213, 0, 255];
+    const ORANGE = [222, 156, 0, 255];
+    const NOIR = [0, 0, 0, 255];
+    const palettes = { rouge: { ffd500: 'd52000' } };
+
+    it('deriverAnimation recolore par la palette, sauf au-dessus de garderAuDessus, et garde les noms', () => {
+        const source = [{ nom: 'b_1.png', image: image(2, 3, JAUNE, [[0, 0, ORANGE], [1, 2, VIDE]]) }];
+        const [frame] = deriverAnimation(
+            { nom: 'rouge', depuis: 'jaune', palette: 'rouge', garderAuDessus: 1 },
+            new Map([['jaune', source]]),
+            palettes,
+        );
+        expect(frame.nom).toBe('b_1.png');
+        expect(pixel(frame.image, 1, 0)).toEqual(JAUNE); // au-dessus de la ligne 1 : gardé
+        expect(pixel(frame.image, 0, 0)).toEqual(ORANGE);
+        expect(pixel(frame.image, 0, 1)).toEqual([213, 32, 0, 255]);
+        expect(pixel(frame.image, 1, 2)).toEqual(VIDE);
+        expect(pixel(source[0].image, 0, 1)).toEqual(JAUNE); // la source ne change pas
+    });
+
+    it('deriverAnimation prend une série telle quelle dans une autre animation, au même numéro', () => {
+        const extraites = new Map([
+            ['jaune', [{ nom: 'd_1.png', image: image(1, 1, JAUNE) }, { nom: 'd_2.png', image: image(1, 1, JAUNE) }]],
+            ['vraie', [{ nom: 'tete_1.png', image: image(1, 1, NOIR) }, { nom: 'tete_2.png', image: image(1, 1, ORANGE) }]],
+        ]);
+        const frames = deriverAnimation(
+            { nom: 'rouge', depuis: 'jaune', palette: 'rouge', remplacer: { d: { depuis: 'vraie', serie: 'tete' } } },
+            extraites,
+            palettes,
+        );
+        expect(frames.map((f) => [f.nom, pixel(f.image, 0, 0)])).toEqual([
+            ['d_1.png', NOIR],
+            ['d_2.png', ORANGE],
+        ]);
+        expect(() => deriverAnimation({ nom: 'r', depuis: 'jaune', remplacer: { d: { depuis: 'vraie', serie: 'x' } } }, extraites)).toThrow(
+            /pas de frame x_1/,
+        );
+    });
+
+    it('deriverAnimation pose les motifs à leur décalage, sans peindre le transparent', () => {
+        const source = [1, 2].map((n) => ({ nom: `b_${n}.png`, image: image(3, 4, JAUNE, [[2, 1, VIDE]]) }));
+        const motif = { decalages: [0, 1], couleurs: { '#': '000000' }, poses: [{ x: 1, y: 0, lignes: ['#.#'.slice(0, 2), '##'] }] };
+        const [f1, f2] = deriverAnimation({ nom: 'r', depuis: 'j', motifs: { b: motif } }, new Map([['j', source]]));
+        expect([pixel(f1.image, 1, 0), pixel(f1.image, 2, 0), pixel(f1.image, 1, 1), pixel(f1.image, 2, 1)]).toEqual([NOIR, JAUNE, NOIR, VIDE]);
+        expect([pixel(f2.image, 1, 0), pixel(f2.image, 1, 1), pixel(f2.image, 1, 2), pixel(f2.image, 2, 2)]).toEqual([JAUNE, NOIR, NOIR, NOIR]);
+        const hors = { ...motif, poses: [{ x: 2, y: 3, lignes: ['##'] }] };
+        expect(() => deriverAnimation({ nom: 'r', depuis: 'j', motifs: { b: hors } }, new Map([['j', source]]))).toThrow(/sort du cadre/);
+        const sansCouleur = { ...motif, poses: [{ x: 0, y: 0, lignes: ['?'] }] };
+        expect(() => deriverAnimation({ nom: 'r', depuis: 'j', motifs: { b: sansCouleur } }, new Map([['j', source]]))).toThrow(/sans couleur/);
+        expect(() => deriverAnimation({ nom: 'r', depuis: 'j', palette: 'bleu' }, new Map([['j', source]]), palettes)).toThrow(/palette bleu/);
+        expect(() => deriverAnimation({ nom: 'r', depuis: 'absente' }, new Map())).toThrow(/absente de la recette/);
+    });
+
+    it('la palette rouge de la recette est celle de la planche : elle redonne les anneaux rouges de la rangée 9 depuis les jaunes', () => {
+        const recette = JSON.parse(planche('wiggler.json'));
+        const extraites = extraireRecette(recette, (f) => lirePng(planche(f)));
+        const parNom = new Map(extraites.map(({ animation, frames }) => [animation.nom, frames]));
+        const contour = [];
+        for (const k of [1, 2, 3, 4]) {
+            const recolores = deriverAnimation({ nom: 'essai', depuis: `wiggler_anneau_${k}`, palette: 'rouge' }, parNom, recette.palettes);
+            for (const vrai of parNom.get(`wiggler_anneau_colere_${k}`)) {
+                const recolore = recolores.find((f) => f.nom === vrai.nom).image;
+                for (let y = 0; y < vrai.image.hauteur; y++) {
+                    for (let x = 0; x < vrai.image.largeur; x++) {
+                        const [a, b] = [pixel(recolore, x, y), pixel(vrai.image, x, y)];
+                        // là où les deux dessinent, la palette donne exactement le rouge de la planche
+                        if (a[3] && b[3]) expect(a, `anneau ${k}, ${vrai.nom} (${x}, ${y})`).toEqual(b);
+                        else if (a[3] !== b[3]) contour.push(`${k}/${vrai.nom} (${x}, ${y})`);
+                    }
+                }
+            }
+        }
+        // la planche dessine un seul pixel de contour en plus sur l'anneau rouge 3
+        expect(contour).toEqual(['3/g_3.png (20, 33)']);
+    });
+
+    it('la chenille rouge dérivée : les vraies têtes en colère de profil, aucun jaune du corps ailleurs, la fleur intacte, un visage fâché de face', () => {
+        const recette = JSON.parse(planche('wiggler.json'));
+        const extraites = extraireRecette(recette, (f) => lirePng(planche(f)));
+        const derivees = deriverRecette(recette, extraites);
+        const huit = ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg'];
+        expect(derivees.map(({ animation, frames }) => [animation.nom, frames.length])).toEqual([
+            ...[1, 2, 3, 4].map((k) => [`wiggler_anneau_rouge_${k}`, 64]),
+            ['wiggler_tete_rouge', 64],
+        ]);
+        const parNom = new Map([...extraites, ...derivees].map(({ animation, frames }) => [animation.nom, frames]));
+        const tete = parNom.get('wiggler_tete_rouge');
+        const frame = (anim, nom) => parNom.get(anim).find((f) => f.nom === nom).image;
+        for (let n = 1; n <= 8; n++) {
+            expect(Buffer.from(frame('wiggler_tete_rouge', `d_${n}.png`).pixels).equals(Buffer.from(frame('wiggler_colere', `tete_${n}.png`).pixels))).toBe(true);
+            expect(Buffer.from(frame('wiggler_tete_rouge', `g_${n}.png`).pixels).equals(Buffer.from(frame('wiggler_tete_colere', `g_${n}.png`).pixels))).toBe(true);
+        }
+        const couleur = (im, x, y) => pixel(im, x, y).slice(0, 3).map((v) => v.toString(16).padStart(2, '0')).join('');
+        const couleurs = (frames, depuis = 0) => {
+            const vues = new Set();
+            for (const { image: im } of frames) {
+                for (let y = depuis; y < im.hauteur; y++) for (let x = 0; x < im.largeur; x++) if (pixel(im, x, y)[3]) vues.add(couleur(im, x, y));
+            }
+            return vues;
+        };
+        // les anneaux construits n'emploient que les couleurs des vrais anneaux rouges
+        const rouges = couleurs([1, 2, 3, 4].flatMap((k) => parNom.get(`wiggler_anneau_colere_${k}`)));
+        const construits = couleurs([1, 2, 3, 4].flatMap((k) => parNom.get(`wiggler_anneau_rouge_${k}`)));
+        expect([...construits].filter((c) => !rouges.has(c))).toEqual([]);
+        // sous la fleur, la tête ne garde aucun jaune du corps
+        for (const c of ['ffd500', 'de9c00', 'ac6200']) expect(couleurs(tete, 16).has(c), c).toBe(false);
+        for (const dir of huit) {
+            for (let n = 1; n <= 8; n++) {
+                const rouge = frame('wiggler_tete_rouge', `${dir}_${n}.png`);
+                const jaune = frame('wiggler_tete', `${dir}_${n}.png`);
+                if (dir !== 'd' && dir !== 'g') {
+                    // la fleur, au-dessus de la ligne 16, ne change pas
+                    expect(Buffer.from(rouge.pixels.subarray(0, 16 * 60 * 4)).equals(Buffer.from(jaune.pixels.subarray(0, 16 * 60 * 4))), `${dir}_${n}`).toBe(true);
+                }
+                let blancs = 0;
+                for (let y = 16; y < 51; y++) for (let x = 0; x < 60; x++) if (couleur(rouge, x, y) === 'ffffff' && pixel(rouge, x, y)[3]) blancs++;
+                // les yeux blancs et les dents : seulement là où le visage se voit
+                if (['bd', 'b', 'bg'].includes(dir)) expect(blancs, `${dir}_${n}`).toBeGreaterThanOrEqual(10);
+                if (['h', 'hd', 'hg'].includes(dir)) expect(blancs, `${dir}_${n}`).toBe(0);
+            }
+        }
+    });
+
+    it('la recette de la chenille redonne, à l’octet, ses frames extraites et dérivées versées dans assets', () => {
+        const recette = JSON.parse(planche('wiggler.json'));
+        const ASSETS = join(PLANCHES, '..', '..', 'assets');
+        const extraites = extraireRecette(recette, (f) => lirePng(planche(f)));
+        for (const { animation, frames } of [...extraites, ...deriverRecette(recette, extraites)]) {
+            expect(readdirSync(join(ASSETS, animation.nom)).sort()).toEqual(frames.map((f) => f.nom).sort());
+            for (const { nom, image: im } of frames) {
+                expect(ecrirePng(im).equals(readFileSync(join(ASSETS, animation.nom, nom))), `${animation.nom}/${nom}`).toBe(true);
+            }
+        }
+    });
+});
+
+describe('l’assemblage de la chenille (ADR-0005)', () => {
+    const { wiggler } = getSettings().entities;
+    const ASSETS = join(PLANCHES, '..', '..', 'assets');
+    const frame = (anim, nom) => lirePng(readFileSync(join(ASSETS, anim, nom)));
+    const hex = (im, x, y) => pixel(im, x, y).slice(0, 3).map((v) => v.toString(16).padStart(2, '0')).join('');
+    // les lignes et colonnes où une frame emploie l'une des couleurs données
+    const ou = (im, couleurs) => {
+        const pts = [];
+        for (let y = 0; y < im.hauteur; y++) for (let x = 0; x < im.largeur; x++) if (pixel(im, x, y)[3] && couleurs.has(hex(im, x, y))) pts.push([x, y]);
+        return pts;
+    };
+    const CORPS = new Set(['ffd500', 'de9c00', 'ac6200', 'cd4100', 'ff7b08', 'f64a00']);
+    const CHAUSSURES = new Set(['730031', 'b4004a']);
+
+    it('les animations nommées sont dans assets, en huit directions de huit frames, dans le cadre dont l’appui est donné', () => {
+        const { calme, colere } = wiggler.animations;
+        for (const nom of [calme.tete, ...calme.anneaux, colere.tete, ...colere.anneaux]) {
+            expect(readdirSync(join(ASSETS, nom)).sort(), nom).toEqual(nomsDesFrames(64, ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']).sort());
+            const im = frame(nom, 'd_1.png');
+            expect([im.largeur / 2, im.hauteur - 1], nom).toEqual(wiggler.appui);
+        }
+        expect(wiggler.ecarts).toHaveLength(calme.anneaux.length);
+        expect(wiggler.retard).toHaveLength(calme.anneaux.length + 1);
+    });
+
+    it('la tête relevée de leveeTete pose son bas au niveau du bas des boules, à quelques pixels au-dessus', () => {
+        const basDuCorps = (im) => Math.max(...ou(im, CORPS).map(([, y]) => y));
+        const tete = basDuCorps(frame('wiggler_tete', 'd_1.png')) - wiggler.leveeTete;
+        const boule = basDuCorps(frame('wiggler_anneau_1', 'd_1.png'));
+        expect(boule - tete).toBeGreaterThanOrEqual(0);
+        expect(boule - tete).toBeLessThanOrEqual(5);
+    });
+
+    it('le pas est la foulée : en deux images, le pied posé recule de deux pas', () => {
+        const gauche = (nom) => Math.min(...ou(frame('wiggler_anneau_1', nom), CHAUSSURES).map(([x]) => x));
+        expect(gauche('d_1.png') - gauche('d_3.png')).toBe(2 * wiggler.pas);
+    });
+
+    it('l’onde suit le rebond que les frames dessinent : période de quatre images, la tête opposée au premier anneau, une image de retard par anneau', () => {
+        const haut = (nom) => Math.min(...ou(frame('wiggler_anneau_1', nom), CORPS).map(([, y]) => y));
+        const hauts = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => haut(`d_${n}.png`));
+        hauts.forEach((h, i) => expect(h, `d_${i + 1}`).toBe(hauts[(i + 4) % 8]));
+        const enHaut = Math.min(...hauts);
+        const enBas = Math.max(...hauts);
+        hauts.forEach((h, i) => {
+            if (h === enHaut) expect(wiggler.leveeAnneaux[i]).toBe(Math.max(...wiggler.leveeAnneaux));
+            if (h === enBas) expect(wiggler.leveeAnneaux[i]).toBe(0);
+        });
+        expect(wiggler.retard[1] - wiggler.retard[0]).toBe(2);
+        for (let k = 1; k + 1 < wiggler.retard.length; k++) expect(wiggler.retard[k + 1] - wiggler.retard[k]).toBe(1);
+    });
+
+    it('le saut de rage part du sol et y revient, et la marche en colère va plus vite que la marche calme', () => {
+        const { saut } = wiggler.colere;
+        expect(saut.hauteurs[0]).toBe(0);
+        expect(saut.hauteurs.at(-1)).toBe(0);
+        expect(wiggler.cadence.colere).toBeLessThan(wiggler.cadence.calme);
     });
 });

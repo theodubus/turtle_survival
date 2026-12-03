@@ -126,7 +126,49 @@ const mySettings = {
             animationSpeed: 75, // in milliseconds
             heightAddition: 0.3, // addition to the height of the entity in reference to normal enemies
             killPoints: 3, // number of points added to the score when killed
-        }
+        },
+        // La chenille de la planche 8 : comment ses morceaux s'assemblent
+        // (ADR-0005, validé par l'humain, D-0056). Les longueurs sont en pixels
+        // des frames, toutes dans le cadre `wiggler` (60 × 51, l'appui en
+        // (30, 50) : sous les pieds, au milieu) ; les durées en millisecondes.
+        wiggler: {
+            appui: [30, 50],
+            // les quatre anneaux, derrière l'appui de la tête, le long du
+            // chemin qu'elle a suivi (abscisse curviligne)
+            ecarts: [14, 27, 40, 53],
+            // la tête ne touche pas le sol : relevée, son bas tombe au niveau
+            // du bas des boules des anneaux
+            leveeTete: 17,
+            // une image par cadence ; à chaque image, tous les morceaux
+            // changent d'image et avancent ensemble de `pas` (la foulée des
+            // pieds : le pied posé recule de 7 px en deux images)
+            cadence: { calme: 140, colere: 80 },
+            pas: 3.5,
+            // l'onde, de la tête vers la queue : le morceau k montre l'image
+            // de marche que la tête montrait `retard[k]` images plus tôt ; et
+            // chaque anneau se lève de `leveeAnneaux[i]` px sur son image i
+            // (0 à 7), au rythme du rebond que ses frames dessinent déjà
+            retard: [0, 2, 3, 4, 5],
+            leveeAnneaux: [3, 1.5, 0, 1.5, 3, 1.5, 0, 1.5],
+            // un morceau n'en couvre un plus proche de la tête que s'il est
+            // plus bas, à l'écran, de `ordre` px par rang d'écart
+            ordre: 4,
+            // s'énerver : l'arrêt, puis le clignotement (1 : rouge) en
+            // tremblant de ±1 px, puis le saut de rage (hauteurs, une étape
+            // de retard par morceau), puis la marche en colère
+            colere: {
+                arret: 280,
+                clignotement: { duree: 60, rouge: [0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0], tremblement: 1 },
+                saut: { duree: 50, hauteurs: [0, 4, 7, 8, 7, 4, 0] },
+            },
+            animations: {
+                calme: { tete: 'wiggler_tete', anneaux: ['wiggler_anneau_1', 'wiggler_anneau_2', 'wiggler_anneau_3', 'wiggler_anneau_4'] },
+                colere: {
+                    tete: 'wiggler_tete_rouge',
+                    anneaux: ['wiggler_anneau_rouge_1', 'wiggler_anneau_rouge_2', 'wiggler_anneau_rouge_3', 'wiggler_anneau_rouge_4'],
+                },
+            },
+        },
     }
 };
 

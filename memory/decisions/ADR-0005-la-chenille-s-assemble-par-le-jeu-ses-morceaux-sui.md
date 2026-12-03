@@ -1,0 +1,88 @@
+<!-- socle: couche=decisions zone=publique -->
+# ADR-0005 — La chenille s'assemble par le jeu : ses morceaux suivent le chemin de la tête, changent d'image et avancent ensemble, et s'énervent morceau par morceau
+
+> statut : acceptee · date : 2026-12-03 · lu : decisions@13a93217
+
+## Contexte
+
+La planche 8 ne dessine pas la chenille entière : elle dessine une tête et
+quatre anneaux, chacun dans huit directions, avec huit images de marche
+(J-2026-12-02-BO@d9a4b8ff), et la chenille rouge seulement de profil. L'humain a
+validé, essai après essai, une façon de les assembler (D-0051@e8ce0eaf à D-0056@87f5e0cf,
+J-2026-12-02-BS@5a7259c3 à J-2026-12-03-D@65a360bc), et demande que les sessions qui
+l'implémenteront dans le jeu sachent la refaire : le rythme, où poser la
+tête, l'onde, la colère. Les essais montrés sont dans
+`sources/apercus/wiggler/` ; ceux qui font foi : `7-chenille-huit-directions-tete-onde.gif`
+(la marche), `11-chenille-rouge-huit-directions.gif` (la chenille rouge),
+`14-chenille-s-enerve-huit-directions.gif` et
+`15-chenille-s-enerve-en-virage.gif` (la colère). Les cadres et appuis
+suivent ADR-0004@b5a4e860.
+
+## Décision
+
+Aucune chenille assemblée n'est stockée : le jeu pose chaque morceau à
+chaque image. Les valeurs sont dans `settings.js`, `entities.wiggler`, et
+un test les vérifie contre les sprites (`tests/planches.test.js`,
+« l'assemblage de la chenille »). Les longueurs sont en pixels des frames
+(cadre 60 × 51, appui en (30, 50), sous les pieds, au milieu).
+
+- **Les morceaux** : la tête, `wiggler_tete` (`wiggler_tete_rouge` en
+  colère), puis les anneaux `wiggler_anneau_1` à `_4`
+  (`wiggler_anneau_rouge_1` à `_4`), toujours dans cet ordre ; chaque
+  frame se pose par son appui.
+- **Le chemin** : la tête avance ; le jeu garde le chemin qu'elle a suivi,
+  et pose l'anneau k à `ecarts[k - 1]` pixels derrière elle le long de ce
+  chemin (abscisse curviligne : 14, 27, 40, 53).
+- **La direction** : chaque morceau prend celle de sa propre tangente, la
+  plus proche des huit (secteurs de 45° centrés sur `h`, `hd`, `d`…). En
+  virage, les morceaux ont donc des directions différentes.
+- **La tête ne touche pas le sol** : elle se dessine `leveeTete` (17)
+  pixels plus haut que son appui ; son bas tombe au niveau du bas des
+  boules des anneaux, comme sur l'image de Superstar Saga + Bowser's
+  Minions, du même dessin que la planche.
+- **Le rythme (la marche A, D-0055@d354d804)** : une image toutes les
+  `cadence.calme` (140) ms, `cadence.colere` (80) en colère, les durées de
+  la marche de Super Mario World. À chaque image, tous les morceaux
+  changent d'image et la chenille avance de `pas` (3,5) pixels, d'un coup :
+  la foulée de ses pieds, qui restent ainsi posés entre deux images. Ni
+  mouvement continu entre deux images (les pieds glissent, la chenille
+  rebondit : B et C, J-2026-12-03-B@0624211b), ni morceaux qui avancent chacun à son
+  tour (le corps se déforme sans cesse : D, J-2026-12-03-C@0323e966).
+- **L'onde, de la tête vers la queue** : la tête montre l'image de marche
+  n, l'anneau k l'image n − `retard[k]` (2, 3, 4, 5) : la tête est opposée
+  au premier anneau sur le rebond, puis chaque anneau a une image de
+  retard sur le précédent. Les frames dessinent déjà un rebond (4 pixels
+  pour la tête, 2 pour un anneau, deux fois par cycle) ; chaque anneau se
+  lève en plus de `leveeAnneaux[i]` pixels sur son image i (3 en haut du
+  rebond, 0 en bas). C'est l'onde de Super Mario World
+  (J-2026-12-02-BT@a19f22d9).
+- **L'ordre de dessin** : du plus haut au plus bas de l'écran ; un morceau
+  ne couvre un morceau plus proche de la tête que s'il est plus bas de
+  `ordre` (4) pixels par rang d'écart, sinon la tête passe devant (sur un
+  chemin presque horizontal, le premier anneau la mangeait).
+- **Retourner** : aucune frame retournée n'est nécessaire ; les huit
+  directions sont toutes stockées.
+- **S'énerver** (`colere`) : la chenille s'arrête `arret` (280) ms, les
+  morceaux sur leur image 1 ; puis elle clignote, une étape toutes les
+  `clignotement.duree` (60) ms, rouge quand `clignotement.rouge` vaut 1,
+  chaque morceau décalé de ±`tremblement` pixel en x (les pairs d'un
+  côté, les impairs de l'autre, le sens alterné à chaque étape) ; puis le
+  saut de rage, une étape toutes les `saut.duree` (50) ms, le morceau k
+  levé de `saut.hauteurs[p - k]` à l'étape p ; puis la marche en colère.
+  Chaque morceau garde la direction où il se trouve : la colère ne change
+  que la couleur, les rouges ayant les silhouettes exactes des jaunes ; la
+  chenille peut donc s'énerver en plein virage.
+- **La chenille rouge** n'existe sur la planche que de profil ; les
+  autres directions sont produites par l'outil des planches, section
+  `derivees` de `sources/planches/wiggler.json` (T-0039@d85b46f5) : la palette
+  jaune → rouge que la planche donne elle-même, les vraies têtes en colère
+  en `d` et `g`, et un visage fâché dessiné en `bd`, `b`, `bg`.
+
+## Conséquences
+
+Une session qui implémente la chenille lit `entities.wiggler` et cette
+décision, et n'a rien à mesurer. Changer une valeur se voit d'abord sur un
+GIF montré à l'humain, puis se change dans `settings.js` ; le test lie la
+tête relevée, le pas et l'onde aux sprites, et échoue s'ils ne vont plus
+ensemble. Défaire : supprimer `entities.wiggler`, son test et les
+dérivées de la recette ; les frames extraites restent.
