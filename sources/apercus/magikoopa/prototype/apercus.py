@@ -147,4 +147,4 @@ for t in range(len(seqs["g"])):
         src = "planche 3" if s == "g" else ("g retournée" if s == "d" else ("créée" if s in ("h", "hd", "bd", "b") else ("hd retournée" if s == "hg" else "bd retournée")))
         d.text((x0 + 6, y0 + 4), f"{s} — {src}", font=F, fill=ENC)
     images.append(c)
-ecrire(images, "34-montee-balai-huit-directions-v6.gif", MS)
+ecrire(images, "38-montee-balai-huit-directions-v7.gif", MS)

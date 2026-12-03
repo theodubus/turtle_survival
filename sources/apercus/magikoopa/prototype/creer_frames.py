@@ -380,23 +380,39 @@ def manche_tenu(lay, mains, rayon=6):
                 q.putpixel((x, y), c)
     return q
 # Le balai de face est à moitié caché par le corps dans le vol sur place : sa paille, derrière lui, manque.
-# Elle est complétée par la touffe du balai de dos (vue de face, elle s'ouvre vers le haut, derrière le manche).
-def balai_face():
-    br = balai(ouvre("magikoopa_vol_arret", "b_1.png"))
-    dos = balai(ouvre("magikoopa_vol_arret", "h_1.png"))
-    touffe = vide()
+# Elle est dessinée vue sur sa longueur (D-0066) : un éventail de brins qui part du lien, au-dessus du manche,
+# et s'évase vers ses pointes, en haut ; la touffe du balai de dos, vue par son bout, n'est plus prise.
+PAILLE = {"a": ORANGE, "o": ORANGE_F, "r": ROUGE_F}
+def paille_longueur(cx, yb, L=13, wb=2.6, wt=6.8, motif="oaoaoro", pointes=(1, 0, 2, 0, 1, 0, 2), sombre_bas=2):
+    """La paille vue sur sa longueur, pointes en haut : len(motif) brins, large de 2·wb au lien (ligne yb) et de
+    2·wt aux pointes (ligne yb - L) ; chaque brin sa couleur (motif), un trait sombre entre deux brins une ligne
+    sur deux, le bas assombri près du lien ; le contour noir, gris aux coins."""
+    N = len(motif); lay = vide(); yt = yb - L
+    for y in range(yt - 2, yb + 1):
+        w = wb + (wt - wb) * min(1, max(0, (yb - y) / L))
+        for x in range(W):
+            s = (x + 0.5 - cx) / w
+            if not -1 <= s < 1: continue
+            k = min(N - 1, int((s + 1) / 2 * N))
+            if y < yt + 2 - pointes[k] - (0 if abs(s) < 0.85 else -1): continue
+            c = motif[k]
+            if (s + 1) / 2 * N - k < 1 / (2 * w / N + 0.01) and k > 0 and (y + k) % 2 == 0: c = "r"
+            if yb - y < sombre_bas: c = "r" if c != "a" else "o"
+            lay.putpixel((x, y), PAILLE[c])
+    a = lay.copy()
     for y in range(H):
         for x in range(W):
-            c = dos.getpixel((x, y))
-            if c[3] and c[:3] in (ROUGE_F[:3], ORANGE_F[:3], NOIR[:3], GRIS[:3]):
-                touffe.putpixel((x, y), c)
-    garde_corps(touffe)
-    touffe = touffe.transpose(Image.FLIP_TOP_BOTTOM)
-    bb, tb = br.getbbox(), touffe.getbbox()
-    # le bas de la touffe sur le haut du balai de face, centrés
-    dx = (bb[0] + bb[2]) // 2 - (tb[0] + tb[2]) // 2
-    dy = bb[1] + 3 - tb[3]
-    complet = vide(); colle(complet, touffe, dx, dy); colle(complet, br)
+            if a.getpixel((x, y))[3]: continue
+            if any(px(a, x + dx, y + dy)[3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                lay.putpixel((x, y), NOIR)
+            elif any(px(a, x + dx, y + dy)[3] for dx in (-1, 1) for dy in (-1, 1)):
+                lay.putpixel((x, y), GRIS)
+    return lay
+def balai_face():
+    br = balai(ouvre("magikoopa_vol_arret", "b_1.png"))
+    bb = br.getbbox()
+    # le lien de la paille sur le haut du manche, centrés
+    complet = vide(); colle(complet, paille_longueur((bb[0] + bb[2]) / 2 + 0.5, bb[1] + 1)); colle(complet, br)
     return complet
 BALAI_FACE = balai_face()
 MAINS = {"b": (37, 41), "bd": (41, 41), "h": (37, 38), "hd": (45, 40)}
@@ -451,4 +467,4 @@ for s in ("h", "hd", "bd", "b"):
         im.save(os.path.join(dossier, f"{s}_{i + 1}.png"))
         if s in ("hd", "bd"):
             miroir(im).save(os.path.join(dossier, f"{'hg' if s == 'hd' else 'bg'}_{i + 1}.png"))
-print("montée sur le balai créée (v4)")
+print("montée sur le balai créée (v5)")
