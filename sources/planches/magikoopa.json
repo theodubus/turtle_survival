@@ -1,0 +1,131 @@
+{
+    "planche": "magikoopa.png",
+    "creation": "magikoopa",
+    "animations": [
+        {
+            "nom": "magikoopa",
+            "cadre": "magikoopa",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [
+                { "x": 0, "y": 2, "largeur": 43, "hauteur": 49, "colonnes": 8, "lignes": 1, "appui": [22, 42] },
+                { "x": 0, "y": 51, "largeur": 43, "hauteur": 49, "colonnes": 8, "lignes": 1, "appui": [21, 41] },
+                { "x": 0, "y": 100, "largeur": 43, "hauteur": 49, "colonnes": 8, "lignes": 1, "appui": [21, 40] },
+                { "x": 0, "y": 149, "largeur": 43, "hauteur": 49, "colonnes": 8, "lignes": 1, "appui": [21, 40] },
+                { "x": 0, "y": 198, "largeur": 43, "hauteur": 49, "colonnes": 8, "lignes": 1, "appui": [21, 40] },
+                { "x": 0, "y": 247, "largeur": 43, "hauteur": 49, "colonnes": 8, "lignes": 1, "appui": [21, 40] },
+                { "x": 0, "y": 296, "largeur": 43, "hauteur": 49, "colonnes": 8, "lignes": 1, "appui": [22, 40] },
+                { "x": 0, "y": 345, "largeur": 43, "hauteur": 49, "colonnes": 8, "lignes": 1, "appui": [21, 41] }
+            ]
+        },
+        {
+            "nom": "magikoopa_vol",
+            "cadre": "magikoopa",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [
+                { "x": 405, "y": 1, "largeur": 55, "hauteur": 55, "colonnes": 3, "lignes": 1, "appui": [26, 41] },
+                { "x": 405, "y": 56, "largeur": 55, "hauteur": 52, "colonnes": 3, "lignes": 1, "appui": [25, 42] },
+                { "x": 405, "y": 108, "largeur": 55, "hauteur": 52, "colonnes": 3, "lignes": 1, "appui": [23, 45] },
+                { "x": 405, "y": 160, "largeur": 55, "hauteur": 54, "colonnes": 3, "lignes": 1, "appui": [21, 46] },
+                { "x": 405, "y": 214, "largeur": 55, "hauteur": 55, "colonnes": 3, "lignes": 1, "appui": [25, 41] },
+                { "x": 405, "y": 269, "largeur": 55, "hauteur": 53, "colonnes": 3, "lignes": 1, "appui": [29, 45] },
+                { "x": 405, "y": 322, "largeur": 55, "hauteur": 54, "colonnes": 3, "lignes": 1, "appui": [28, 47] },
+                { "x": 405, "y": 376, "largeur": 55, "hauteur": 56, "colonnes": 3, "lignes": 1, "appui": [25, 46] }
+            ]
+        },
+        {
+            "nom": "magikoopa_vol_arret",
+            "cadre": "magikoopa",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [
+                { "x": 350, "y": 1, "largeur": 55, "hauteur": 55, "colonnes": 1, "lignes": 1, "appui": [25, 39] },
+                { "x": 350, "y": 56, "largeur": 55, "hauteur": 52, "colonnes": 1, "lignes": 1, "appui": [25, 40] },
+                { "x": 350, "y": 108, "largeur": 55, "hauteur": 52, "colonnes": 1, "lignes": 1, "appui": [23, 43] },
+                { "x": 350, "y": 160, "largeur": 55, "hauteur": 54, "colonnes": 1, "lignes": 1, "appui": [21, 44] },
+                { "x": 350, "y": 214, "largeur": 55, "hauteur": 55, "colonnes": 1, "lignes": 1, "appui": [24, 41] },
+                { "x": 350, "y": 269, "largeur": 55, "hauteur": 53, "colonnes": 1, "lignes": 1, "appui": [27, 43] },
+                { "x": 350, "y": 322, "largeur": 55, "hauteur": 54, "colonnes": 1, "lignes": 1, "appui": [26, 45] },
+                { "x": 350, "y": 376, "largeur": 55, "hauteur": 56, "colonnes": 1, "lignes": 1, "appui": [23, 44] }
+            ]
+        },
+        {
+            "nom": "magikoopa_monte_balai",
+            "cadre": "magikoopa",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 0, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [24, 47] },
+                { "x": 49, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 105, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 160, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 216, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 271, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 327, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 382, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 437, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 492, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 547, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 602, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 656, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 711, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 766, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] },
+                { "x": 821, "y": 432, "largeur": 52, "hauteur": 50, "colonnes": 1, "lignes": 1, "appui": [30, 47] }
+            ]
+        },
+        {
+            "nom": "magikoopa_attaque_feu",
+            "cadre": "magikoopa",
+            "planche": "magikoopa-mob.png",
+            "directions": ["bd"],
+            "grilles": [
+                { "x": 0, "y": 234, "largeur": 57, "hauteur": 54, "colonnes": 4, "lignes": 1, "appui": [20, 53] },
+                { "x": 0, "y": 288, "largeur": 57, "hauteur": 56, "colonnes": 3, "lignes": 1, "appui": [20, 53] },
+                { "x": 0, "y": 344, "largeur": 57, "hauteur": 56, "colonnes": 2, "lignes": 1, "appui": [20, 51] },
+                { "x": 0, "y": 404, "largeur": 57, "hauteur": 48, "colonnes": 1, "lignes": 1, "appui": [20, 45] },
+                { "x": 0, "y": 456, "largeur": 57, "hauteur": 48, "colonnes": 2, "lignes": 1, "appui": [20, 47] }
+            ]
+        },
+        {
+            "nom": "magikoopa_attaque_feu",
+            "cadre": "magikoopa",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 0, "y": 484, "largeur": 45, "hauteur": 46, "colonnes": 15, "lignes": 1, "appui": [31, 45] },
+                { "x": 0, "y": 534, "largeur": 45, "hauteur": 41, "colonnes": 2, "lignes": 1, "appui": [31, 39] },
+                { "x": 0, "y": 575, "largeur": 45, "hauteur": 44, "colonnes": 2, "lignes": 1, "appui": [31, 42] }
+            ]
+        },
+        {
+            "nom": "magikoopa_attaque_magie",
+            "cadre": "magikoopa",
+            "planche": "magikoopa-mob.png",
+            "directions": ["bd"],
+            "grilles": [
+                { "x": 0, "y": 234, "largeur": 57, "hauteur": 54, "colonnes": 2, "lignes": 1, "appui": [20, 53] },
+                { "x": 171, "y": 234, "largeur": 57, "hauteur": 54, "colonnes": 1, "lignes": 1, "appui": [20, 53] },
+                { "x": 0, "y": 504, "largeur": 57, "hauteur": 56, "colonnes": 6, "lignes": 1, "appui": [20, 53] },
+                { "x": 57, "y": 344, "largeur": 57, "hauteur": 56, "colonnes": 1, "lignes": 1, "appui": [20, 51] },
+                { "x": 0, "y": 404, "largeur": 57, "hauteur": 48, "colonnes": 1, "lignes": 1, "appui": [20, 45] },
+                { "x": 0, "y": 456, "largeur": 57, "hauteur": 48, "colonnes": 2, "lignes": 1, "appui": [20, 47] }
+            ]
+        },
+        {
+            "nom": "magikoopa_attaque_magie",
+            "cadre": "magikoopa",
+            "directions": ["g"],
+            "grilles": [
+                { "x": 0, "y": 484, "largeur": 45, "hauteur": 46, "colonnes": 14, "lignes": 1, "appui": [31, 45] },
+                { "x": 0, "y": 534, "largeur": 45, "hauteur": 41, "colonnes": 2, "lignes": 1, "appui": [31, 39] },
+                { "x": 0, "y": 575, "largeur": 45, "hauteur": 44, "colonnes": 2, "lignes": 1, "appui": [31, 42] }
+            ]
+        },
+        {
+            "nom": "boule_de_feu",
+            "planche": "magikoopa-mob.png",
+            "grilles": [{ "x": 0, "y": 626, "largeur": 32, "hauteur": 22, "colonnes": 10, "lignes": 1 }]
+        },
+        {
+            "nom": "formes_magiques",
+            "planche": "magikoopa-mob.png",
+            "grilles": [{ "x": 0, "y": 562, "largeur": 32, "hauteur": 28, "colonnes": 24, "lignes": 1 }]
+        }
+    ]
+}

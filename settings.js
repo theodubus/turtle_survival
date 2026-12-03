@@ -170,6 +170,54 @@ const mySettings = {
                 },
             },
         },
+        // Le magikoopa des planches 3 et 6 (ADR-0008, validé par l'humain,
+        // D-0074) : ses frames sont dans le cadre `magikoopa` (74 × 65, l'appui
+        // en (37, 52) : sous les pieds, au milieu). Le jeu dessine une direction
+        // par ses frames quand elles existent, sinon retourne celles de sa
+        // direction miroir (la montée sur le balai : d, hg, bg). Le rythme des
+        // attaques part du code de Super Mario World (désassemblage SMWDisX,
+        // bank_01.asm, à 60 images/s ; J-2026-12-03-L) : chaque valeur dit sa
+        // source, ou qu'elle n'en a pas. JA-0004 les arbitrera avec les autres
+        // coefficients. Les durées en millisecondes, les vitesses en pixels de
+        // frame par seconde.
+        magikoopa: {
+            appui: [37, 52],
+            attaques: {
+                // `preparation`, du début du geste au tir, répartie sur les
+                // frames d'avant le tir : SMW lève la baguette 48 images
+                // (0,8 s), ralenti de 25 % à la demande de l'humain (D-0060) ;
+                // `apres`, chaque frame après le tir : SMW alterne ses deux
+                // poses toutes les 8 images (133 ms), arrondi à 140 ms puis
+                // ralenti de 25 % (D-0060) ; `coup`, au feu, la frame du coup
+                // (la traînée) tient autant, juste avant le tir, pour qu'elle
+                // se voie (D-0062) ; `tir`, la frame du tir (numérotée depuis
+                // 1) : à 1 s, et l'attaque dure 1,7 s, dans toutes les
+                // directions ; bg, de la planche 6, a moins de frames
+                feu: {
+                    animation: 'magikoopa_attaque_feu',
+                    preparation: 1000,
+                    coup: 175,
+                    apres: 175,
+                    tir: { h: 16, hd: 16, d: 16, bd: 16, b: 16, bg: 9, g: 16, hg: 16 },
+                    // la boule de feu, sans source : la vitesse de la magie, et
+                    // 40 ms par frame, une hypothèse de l'agent que l'humain a
+                    // fait remettre après l'avoir vue changée (D-0061)
+                    projectile: { animation: 'boule_de_feu', vitesse: 150, image: 40 },
+                },
+                magie: {
+                    animation: 'magikoopa_attaque_magie',
+                    preparation: 1000,
+                    coup: 0,
+                    apres: 175,
+                    tir: { h: 15, hd: 15, d: 15, bd: 15, b: 15, bg: 10, g: 15, hg: 15 },
+                    // la magie : SMW 2 px par image, 120 px/s ; la planche dessine
+                    // le magikoopa à 40 px, celui de SMW à 32 : 150 px/s ; les
+                    // formes font un tour en 480 ms (SMW : 32 images, 533 ms ;
+                    // 24 frames à 20 ms, le pas d'un GIF), remis par l'humain (D-0061)
+                    projectile: { animation: 'formes_magiques', vitesse: 150, tour: 480 },
+                },
+            },
+        },
     }
 };
 

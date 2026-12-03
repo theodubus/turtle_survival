@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0059-magikoopa-la-montee-sur-le-balai-ajoutee-les-frame.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "Rajoute la montée du balai \n\nCréé les frame pour faire les attaques dans les directions manquantes \n\nAussi les attaques : entre vitesse du magikoopa, vitesse projectile, taille projectile, vitesse rotation etc, regarde sur internet (tu peux me demander accès environnement a des url avec proxy) dans des textes qui décrivent et/ou images/animations pour voir comment rendre ça le plus naturel possible"
+empreinte = "sha256:189d324da12b93d28596e575b4fc2a8f121a30d17de91ea2a8cf5126819e4bc1"

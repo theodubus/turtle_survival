@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0074-magikoopa-toutes-les-animations-marche-vol-montee.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "C'est parfait je valide tout"
+empreinte = "sha256:5e59431990030e98458bf6932d225b91117b1a8dac25cc84fba93a7c73ad55ab"

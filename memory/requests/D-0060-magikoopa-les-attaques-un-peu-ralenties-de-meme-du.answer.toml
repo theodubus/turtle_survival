@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0060-magikoopa-les-attaques-un-peu-ralenties-de-meme-du.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-03"
+canal = "conversation"
+citation = "Attaque :\n- fais tourner/enchainer les frames un petit peu moins vite\n- j'ai l'impression que le projectile part pas en meme temps selon la direction, c'est le cas ? Car ok y'a pas toujours autant de frame mais logiquement la direction devrait pas influer sur la duree d'attaque \n- quelques frames d'attaque ont des problèmes, regarde par ex h, hg, b 15\n\nTu peux faire la montée du balai dans toutes les directions (créer les frames)"
+empreinte = "sha256:c3081b38e1f0d8636a4b6cc359c37f0989b2377aa4eacf40faa0a382a335aab6"
