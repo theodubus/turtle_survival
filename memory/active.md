@@ -16,7 +16,7 @@ L-0021 sont clos (J-2026-12-03-H, J-2026-12-03-I).
 
 ## Prochaines étapes
 
-1. Session neuve, reprise par l'humain (« reprends », D-0056) : la
-   passation, puis la planche suivante, l'aperçu des planches réaffiché
-   (C-0015@45082cb7) ; l'humain choisit laquelle.
+1. La planche suivante : l'aperçu des planches réaffiché
+   (C-0015@45082cb7, J-2026-12-03-J) ; l'humain choisit laquelle et dit
+   quoi en extraire.
 2. B-0015, puis les fonctionnalités de JA-0003, puis JA-0004.
