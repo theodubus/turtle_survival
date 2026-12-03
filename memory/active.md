@@ -15,15 +15,17 @@ directions que les planches ne dessinent pas créées par un prototype,
 (J-2026-12-03-K à AG), les derniers numérotés 63 à 65. Rien n'est dans
 `assets/` avant sa validation.
 
-Session de J-2026-12-03-U : les attaques sont validées (D-0070) ; la
-paille de la montée en `bd` et `bg` est retouchée (D-0073) ; toutes les
-animations, montrées ensemble (aperçu 63), attendent la validation totale
-de l'humain (J-2026-12-03-AG).
+Le magikoopa est validé en entier (D-0074). Sa mise en place (la décision du correctif : le
+module de création dans l'outil, le rythme dans `settings.js`, les tests)
+est faite, mais pas relue : elle attend en correctif,
+`passation/0001-La-cr-ation-des-frames-du-magikoopa-entre-dans-l-out.patch`
+(J-2026-12-03-AI).
 
 ## Prochaines étapes
 
-1. La validation totale par l'humain, sur l'aperçu 63 ; ou ses
-   retouches.
-2. Validé : la création entre dans l'outil (une décision), le stockage
-   des attaques, les tests, `assets/`, la revue, la clôture des lots.
+1. Session neuve : appliquer le correctif (`git am`), retirer
+   `passation/`, verser les frames par l'outil dans `assets/`, `npm test`.
+2. Retirer le prototype Python, faire lire aux aperçus la sortie de
+   l'outil ; la revue sans contexte ; clore T-0042 à T-0046, L-0022 et
+   L-0023 ; la pull request, fusionnée par l'agent.
 3. La planche suivante (C-0015@45082cb7) ; B-0015, JA-0003, JA-0004.

@@ -1,0 +1,1271 @@
+From f217018ea05b06dd43a8b12c4757daa32b4a4fcd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 13:17:26 +0000
+Subject: [PATCH] =?UTF-8?q?La=20cr=C3=A9ation=20des=20frames=20du=20magiko?=
+ =?UTF-8?q?opa=20entre=20dans=20l'outil=20(ADR-0008),=20son=20rythme=20dan?=
+ =?UTF-8?q?s=20settings.js,=20ses=20tests?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Le module outils/creations/magikoopa.js porte le prototype pixel pour
+pixel : les 339 frames comparables sont identiques à celles du prototype.
+La recette nomme sa création ; l'outil écrit les 494 frames du magikoopa
+(node outils/extraire-planche.js sources/planches/magikoopa.json assets),
+que les tests comparent à l'octet une fois versées dans assets/.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01RJAVbeGhEpJg85dL5F11ay
+Socle-Agent: claude-code
+Socle-Hooks: SessionStart=5 PreToolUse=284 Stop=9
+Socle-Hooks-Since-Commit: PreToolUse=40
+---
+ ...-des-frames-du-magikoopa-entre-dans-l-o.md |  86 ++
+ outils/creations/magikoopa.js                 | 854 ++++++++++++++++++
+ outils/planches.js                            |  46 +-
+ settings.js                                   |  40 +
+ sources/planches/magikoopa.json               |   1 +
+ tests/planches.test.js                        | 128 +++
+ 6 files changed, 1145 insertions(+), 10 deletions(-)
+ create mode 100644 memory/decisions/ADR-0008-la-creation-des-frames-du-magikoopa-entre-dans-l-o.md
+ create mode 100644 outils/creations/magikoopa.js
+
+diff --git a/memory/decisions/ADR-0008-la-creation-des-frames-du-magikoopa-entre-dans-l-o.md b/memory/decisions/ADR-0008-la-creation-des-frames-du-magikoopa-entre-dans-l-o.md
+new file mode 100644
+index 0000000..fc5c6fd
+--- /dev/null
++++ b/memory/decisions/ADR-0008-la-creation-des-frames-du-magikoopa-entre-dans-l-o.md
+@@ -0,0 +1,86 @@
++<!-- socle: couche=decisions zone=publique -->
++# ADR-0008 — La création des frames du magikoopa entre dans l'outil : un module de création que la recette nomme, ses directions stockées, son rythme dans settings.js
++
++> statut : acceptee · date : 2026-12-03 · lu : decisions@d3f210d0
++
++## Contexte
++
++L'humain a validé toutes les animations du magikoopa (D-0074@441ddd1c), en huit
++directions. Une part vient des planches 3 et 6 par la recette
++`sources/planches/magikoopa.json` et l'outil (ADR-0002@033b2f58) : la
++marche, le vol, le vol sur place, la montée sur le balai vers la gauche,
++l'attaque vers la gauche (planche 3) et de trois quarts face (planche 6),
++les deux projectiles. L'autre part a été créée par un prototype en Python
++et Pillow, hors de l'outil, `sources/apercus/magikoopa/prototype/` :
++les attaques en `h`, `hd`, `d`, `bd`, `b`, `hg`, et la montée en `h`,
++`hd`, `bd`, `b`. T-0045@7c30d006 demande que la création entre dans
++l'outil, pour que la recette redonne ces frames à l'octet, et qu'une
++décision dise comment. L'outil est un script Node sans dépendance : le
++prototype ne peut pas y entrer tel quel.
++
++Le stockage des directions est à trancher aussi. ADR-0004@b5a4e860 ne
++stocke aucune frame retournée : le jeu retourne l'image d'une direction
++pour avoir sa direction miroir. Cela vaut pour la montée, dont `d`, `hg`
++et `bg` sont les retournements de `g`, `hd` et `bd`. Pas pour les
++attaques : `bd` y est créée, la baguette dans la main droite (D-0067@3e75beb5),
++alors que `bg` est l'attaque de la planche 6 retournée ; retourner la
++`bd` stockée donnerait la baguette dans la main gauche. Les attaques
++n'ont pas non plus le même nombre de frames partout : 19 au feu et 18
++aux formes magiques, sauf en `bg`, 12 et 13, ceux de la planche 6.
++
++Enfin le rythme des attaques, tiré du code de Super Mario World et
++ralenti à la demande de l'humain (D-0060@53526400), doit s'écrire là où le jeu le
++lira, ou dans la décision qui le fixe (T-0046@d1a3b132).
++
++## Décision
++
++- **Un module de création, que la recette nomme.** Une recette peut
++  donner `creation`, le nom d'un module `outils/creations/<nom>.js`. Il
++  exporte `creer(frames)` : il reçoit les frames que la recette extrait
++  et dérive, par nom d'animation (deux entrées de même nom mettent leurs
++  frames ensemble), et rend des animations `{ nom, frames }`. Chacune
++  remplace, à l'écriture, l'animation extraite de même nom, ou s'ajoute.
++  L'outil l'appelle après l'extraction et les dérivées ; le module ne lit
++  ni n'écrit de fichier.
++- **Le module du magikoopa porte le prototype pixel pour pixel.**
++  `outils/creations/magikoopa.js` refait, en JavaScript, ce que faisait
++  `creer_frames.py` : mêmes pièces, mêmes poses, mêmes manches, mêmes
++  traînées, même balai. Avant que le prototype se retire, chaque frame
++  créée par le module est comparée, pixel à pixel, à celle du prototype ;
++  elles doivent être identiques. Les arrondis et les divisions suivent
++  ceux de Python (arrondi au pair, division entière vers le bas) ; un
++  ordre que le prototype tenait d'un ensemble Python devient un ordre
++  explicite, vérifié sans effet sur ses frames. Les scripts d'aperçus
++  (`apercus.py`, `feuille.py`, `mains.py`) restent et lisent les frames
++  que l'outil écrit.
++- **Les directions stockées.** Une direction dont la direction miroir est
++  stockée dans la même animation, et en est le retournement, ne se stocke
++  pas (ADR-0004) : la montée stocke `h`, `hd`, `bd`, `b`, `g`, et le jeu
++  retourne `g`, `hd`, `bd` pour `d`, `hg`, `bg`. Une direction qui n'est
++  le retournement d'aucune direction stockée se stocke : les attaques
++  stockent leurs huit directions, `bg` étant l'attaque de la planche 6
++  retournée par l'outil. Le jeu dessine donc une direction par ses
++  propres frames quand elles existent, et sinon retourne celles de sa
++  direction miroir.
++- **Le rythme dans `settings.js`.** `entities.magikoopa` donne, pour
++  chaque attaque, la préparation (1 000 ms du début du geste au tir), la
++  frame du coup au feu (175 ms, juste avant le tir), la durée de chaque
++  frame après le tir (175 ms), l'image du tir dans chaque direction (la
++  16ᵉ au feu, la 15ᵉ aux formes magiques ; la 9ᵉ et la 10ᵉ en `bg`), la
++  vitesse des projectiles (150 px/s), l'image de la boule de feu (40 ms)
++  et le tour des formes (480 ms), chacun avec sa source. Le tir tombe à
++  1 s, et l'attaque dure 1,7 s, dans toutes les directions. Ces valeurs
++  sont celles que l'humain a vues et gardées ; JA-0004@16d4244a les arbitrera
++  avec les autres coefficients du jeu (C-0013@45b73f9b).
++
++## Conséquences
++
++La recette de la planche 3 nomme `creation: "magikoopa"` ; l'outil
++redonne les 311 frames que le module écrit (les créées et `bg` retournée) avec les autres, et les tests le montrent à
++l'octet sur celles versées dans `assets/`. Le prototype en Python se
++retire du dépôt une fois la parité vérifiée : le journal garde son
++histoire, et l'outil devient la seule source des frames. Une autre
++planche qui demande des frames créées ajoutera son module à
++`outils/creations/`. Défaire : retirer `outils/creations/`, la clé
++`creation` de la recette et l'appel dans l'outil ; les frames versées
++restent des PNG ordinaires.
+diff --git a/outils/creations/magikoopa.js b/outils/creations/magikoopa.js
+new file mode 100644
+index 0000000..c952954
+--- /dev/null
++++ b/outils/creations/magikoopa.js
+@@ -0,0 +1,854 @@
++// Les frames créées du magikoopa (ADR-0008) : les attaques dans les
++// directions que les planches ne dessinent pas, la baguette dans la main
++// droite, et la montée sur le balai en h, hd, bd, b. Le portage, pixel pour
++// pixel, du prototype qu'a validé l'humain (D-0074) : mêmes pièces, mêmes
++// poses, mêmes manches, mêmes traînées, même balai ; les arrondis et les
++// divisions suivent ceux de Python (arrondi au pair, division entière vers
++// le bas). Toutes les images sont dans le cadre `magikoopa`.
++//
++// `creer(frames)` reçoit les frames extraites par la recette, par nom
++// d'animation ; il rend les animations qu'il écrit, chacune complète :
++// l'attaque au feu et l'attaque aux formes magiques en huit directions
++// (`bg` : l'attaque de la planche 6 retournée), la montée sur le balai en
++// cinq (`d`, `hg`, `bg` : le jeu retourne `g`, `hd`, `bd`, ADR-0004).
++
++const hexa = (h) => [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), 255];
++const NOIR = hexa('000000');
++const GRIS = hexa('4a4a4a');
++const GRIS_C = hexa('a4948b');
++const BLEU_F = hexa('106a9c');
++const BLEU = hexa('208bd5');
++const BLEU_C = hexa('4ac5ff');
++const BLANC = hexa('ffffff');
++const BLANC_G = hexa('e6ded5');
++const JAUNE = hexa('ffde29');
++const ORANGE = hexa('eea431');
++const ORANGE_F = hexa('c55200');
++const ROUGE = hexa('cd0000');
++const ROUGE_F = hexa('7b2020');
++const TRANSPARENT = [0, 0, 0, 0];
++const rgbDe = (c) => (c[0] << 16) | (c[1] << 8) | c[2];
++const ROBE = new Set([BLEU_F, BLEU, BLEU_C].map(rgbDe));
++const SOMBRES = new Set([NOIR, GRIS].map(rgbDe));
++const FOURRURE = new Set([BLANC, BLANC_G].map(rgbDe));
++const BOIS = new Set([ORANGE_F, ROUGE_F, ORANGE, JAUNE, ROUGE].map(rgbDe));
++const BOULE = new Set([ROUGE, ROUGE_F].map(rgbDe));
++const PAILLE = { a: ORANGE, o: ORANGE_F, r: ROUGE_F };
++const TRACE6 = {
++    6: [ORANGE, JAUNE, JAUNE, ORANGE, ORANGE_F, ROUGE],
++    5: [ORANGE, JAUNE, ORANGE, ORANGE_F, ROUGE],
++    4: [ORANGE, JAUNE, ORANGE, ROUGE],
++    3: [ORANGE, ORANGE_F, ROUGE],
++    2: [ORANGE, ORANGE_F],
++    1: [ORANGE],
++};
++const LUMIERE = [-0.6, -0.8];
++
++// --- Python dans JavaScript : l'arrondi au pair, et une hypoténuse
++// correctement arrondie, comme `math.hypot`.
++function arrondi(v) {
++    const f = Math.floor(v);
++    const d = v - f;
++    if (d > 0.5) return f + 1;
++    if (d < 0.5) return f;
++    return f % 2 === 0 ? f : f + 1;
++}
++function produitExact(a, b) {
++    const p = a * b;
++    const SCINDE = 134217729;
++    let t = SCINDE * a;
++    const ah = t - (t - a);
++    const al = a - ah;
++    t = SCINDE * b;
++    const bh = t - (t - b);
++    const bl = b - bh;
++    return [p, ah * bh - p + ah * bl + al * bh + al * bl];
++}
++function hypot(x, y) {
++    x = Math.abs(x);
++    y = Math.abs(y);
++    if (x === 0) return y;
++    if (y === 0) return x;
++    const [p1, e1] = produitExact(x, x);
++    const [p2, e2] = produitExact(y, y);
++    const s = p1 + p2;
++    const v = s - p1;
++    const bas = p1 - (s - v) + (p2 - v) + e1 + e2;
++    const h = Math.sqrt(s + bas);
++    const [hh, he] = produitExact(h, h);
++    return h + (s - hh - he + bas) / (2 * h);
++}
++
++// --- Les images du cadre : { largeur, hauteur, pixels }, comme l'outil.
++let W = 0;
++let H = 0;
++const vide = () => ({ largeur: W, hauteur: H, pixels: new Uint8Array(W * H * 4) });
++const copie = (im) => ({ largeur: im.largeur, hauteur: im.hauteur, pixels: im.pixels.slice() });
++const dedans = (x, y) => x >= 0 && x < W && y >= 0 && y < H;
++const lit = (im, x, y) => {
++    const o = (y * W + x) * 4;
++    return [im.pixels[o], im.pixels[o + 1], im.pixels[o + 2], im.pixels[o + 3]];
++};
++const opaque = (im, x, y) => im.pixels[(y * W + x) * 4 + 3] !== 0;
++const ecrit = (im, x, y, c) => im.pixels.set(c, (y * W + x) * 4);
++const px = (im, x, y) => (dedans(x, y) ? lit(im, x, y) : TRANSPARENT);
++const estRobe = (c) => c[3] !== 0 && ROBE.has(rgbDe(c));
++const estSombre = (c) => c[3] !== 0 && SOMBRES.has(rgbDe(c));
++const QUATRE = [[1, 0], [-1, 0], [0, 1], [0, -1]];
++
++function miroir(im) {
++    const m = vide();
++    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) ecrit(m, W - 1 - x, y, lit(im, x, y));
++    return m;
++}
++function colle(im, p, dx = 0, dy = 0, dessous = false) {
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            const c = lit(p, x, y);
++            if (c[3] && dedans(x + dx, y + dy)) {
++                if (dessous && opaque(im, x + dx, y + dy)) continue;
++                ecrit(im, x + dx, y + dy, c);
++            }
++        }
++    }
++}
++// Les pixels transparents qu'aucun chemin ne relie au bord de l'image.
++function enfermes(im) {
++    const vu = new Uint8Array(W * H);
++    const pile = [];
++    const pousse = (x, y) => {
++        if (!opaque(im, x, y) && !vu[y * W + x]) {
++            vu[y * W + x] = 1;
++            pile.push([x, y]);
++        }
++    };
++    for (let x = 0; x < W; x++) [0, H - 1].forEach((y) => pousse(x, y));
++    for (let y = 0; y < H; y++) [0, W - 1].forEach((x) => pousse(x, y));
++    while (pile.length) {
++        const [x, y] = pile.pop();
++        for (const [dx, dy] of QUATRE) if (dedans(x + dx, y + dy)) pousse(x + dx, y + dy);
++    }
++    const res = [];
++    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!opaque(im, x, y) && !vu[y * W + x]) res.push([x, y]);
++    return res;
++}
++const boucheTrous = (im) => enfermes(im).forEach(([x, y]) => ecrit(im, x, y, BLEU));
++const boucheNoir = (im) => enfermes(im).forEach(([x, y]) => ecrit(im, x, y, NOIR));
++
++// Ne garde que la plus grande composante opaque (8-connexe).
++function gardeCorps(im) {
++    const vu = new Uint8Array(W * H);
++    const comps = [];
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            if (!opaque(im, x, y) || vu[y * W + x]) continue;
++            const pile = [[x, y]];
++            vu[y * W + x] = 1;
++            const comp = [];
++            while (pile.length) {
++                const q = pile.pop();
++                comp.push(q);
++                for (const dx of [-1, 0, 1]) {
++                    for (const dy of [-1, 0, 1]) {
++                        const rx = q[0] + dx;
++                        const ry = q[1] + dy;
++                        if (dedans(rx, ry) && !vu[ry * W + rx] && opaque(im, rx, ry)) {
++                            vu[ry * W + rx] = 1;
++                            pile.push([rx, ry]);
++                        }
++                    }
++                }
++            }
++            comps.push(comp);
++        }
++    }
++    comps.sort((a, b) => a.length - b.length);
++    for (const comp of comps.slice(0, -1)) for (const [x, y] of comp) ecrit(im, x, y, TRANSPARENT);
++}
++function piece(im, x0, y0, x1, y1, garder, seule = true) {
++    const p = vide();
++    for (let y = y0; y <= y1; y++) {
++        for (let x = x0; x <= x1; x++) {
++            const c = lit(im, x, y);
++            if (c[3] && garder(x, y, c)) ecrit(p, x, y, c);
++        }
++    }
++    if (seule) gardeCorps(p);
++    return p;
++}
++// Efface la pièce du corps : un pixel effacé entouré de robe redevient robe.
++function efface(im, p) {
++    const a = copie(im);
++    const robe = (x, y) => estRobe(px(a, x, y));
++    const op = (x, y) => opaque(p, x, y);
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            if (!op(x, y)) continue;
++            const gauche =
++                ([1, 2, 3].some((k) => robe(x - k, y)) && !op(Math.max(x - 1, 0), y)) ||
++                [1, 2].some((k) => robe(x - k, y) && !op(x - k, y));
++            const droite = [1, 2, 3].some((k) => robe(x + k, y) && !op(Math.min(x + k, W - 1), y));
++            const haut = [1, 2, 3].some((k) => robe(x, y - k) && !op(x, Math.max(y - k, 0)));
++            const bas = [1, 2, 3].some((k) => robe(x, y + k) && !op(x, Math.min(y + k, H - 1)));
++            ecrit(im, x, y, (gauche && droite) || (haut && bas && (gauche || droite)) ? BLEU : TRANSPARENT);
++        }
++    }
++}
++// Redresse le bord de la robe du côté de la main effacée, interpolé entre les lignes y0 - 1 et y1 + 1.
++function lisse(im, y0, y1, cote) {
++    const bord = (y) => {
++        const xs = [];
++        for (let x = 0; x < W; x++) if (estRobe(lit(im, x, y))) xs.push(x);
++        return xs.length ? (cote > 0 ? Math.max(...xs) : Math.min(...xs)) : null;
++    };
++    let ya = y0 - 1;
++    while (ya > 0 && bord(ya) === null) ya -= 1;
++    let yb = y1 + 1;
++    while (yb < H - 1 && bord(yb) === null) yb += 1;
++    const a = bord(ya);
++    let b = bord(yb);
++    if (b === null) {
++        const ys = [];
++        for (let y = y0; y <= y1; y++) if (bord(y) !== null) ys.push(y);
++        yb = Math.max(...ys) + 1;
++        b = bord(Math.max(...ys));
++    }
++    for (let y = y0; y <= Math.min(y1, yb - 1); y++) {
++        const cible = arrondi(a + ((b - a) * (y - ya)) / (yb - ya));
++        const e = bord(y);
++        if (e === null) continue;
++        if (cote > 0) for (let x = e + 1; x <= cible; x++) ecrit(im, x, y, BLEU);
++        else for (let x = cible; x < e; x++) ecrit(im, x, y, BLEU);
++    }
++}
++// Un pixel transparent qui touche la robe devient contour noir.
++function recontour(im) {
++    const a = copie(im);
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            if (opaque(a, x, y)) continue;
++            if (QUATRE.some(([dx, dy]) => estRobe(px(a, x + dx, y + dy)))) ecrit(im, x, y, NOIR);
++        }
++    }
++}
++function corpsSans(im, p, y0, y1, cote) {
++    const c = copie(im);
++    efface(c, p);
++    gardeCorps(c);
++    if (cote) lisse(c, y0, y1, cote);
++    boucheTrous(c);
++    recontour(c);
++    return c;
++}
++// Redresse le devant de la robe, à droite, des lignes y0 à y1, jusqu'à xb à la ligne y1 + 1.
++function robeDevant(im, y0, y1, xb) {
++    const bord = (y) => {
++        let m = null;
++        for (let x = 0; x < W; x++) if (estRobe(lit(im, x, y))) m = x;
++        return m;
++    };
++    const xa = bord(y0 - 1);
++    for (let y = y0; y <= y1; y++) {
++        const t = arrondi(xa + ((xb - xa) * (y - y0 + 1)) / (y1 - y0 + 2));
++        const e = bord(y) || 0;
++        for (let x = e + 1; x <= t; x++) ecrit(im, x, y, BLEU);
++        ecrit(im, t, y, BLEU_F);
++        for (let x = t + 1; x < W; x++) if (estSombre(lit(im, x, y))) ecrit(im, x, y, TRANSPARENT);
++    }
++    recontour(im);
++    return im;
++}
++// Complète le contour d'une pièce : un pixel transparent qui touche un de ses pixels colorés devient noir.
++function contourne(p) {
++    const a = copie(p);
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            if (opaque(a, x, y)) continue;
++            for (const [dx, dy] of QUATRE) {
++                const c = px(a, x + dx, y + dy);
++                if (c[3] && !SOMBRES.has(rgbDe(c))) {
++                    ecrit(p, x, y, NOIR);
++                    break;
++                }
++            }
++        }
++    }
++    return p;
++}
++
++// --- La baguette, ses poses, ses manches, sa traînée.
++function tourne(p, main, quarts) {
++    const q = vide();
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            const c = lit(p, x, y);
++            if (!c[3]) continue;
++            let dx = x - main[0];
++            let dy = y - main[1];
++            for (let n = 0; n < quarts % 4; n++) [dx, dy] = [-dy, dx];
++            if (dedans(main[0] + dx, main[1] + dy)) ecrit(q, main[0] + dx, main[1] + dy, c);
++        }
++    }
++    return q;
++}
++function penche(p, main, k) {
++    if (!k) return p;
++    const q = vide();
++    const sens = k > 0 ? 1 : -1;
++    const pas = Math.abs(k);
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            const c = lit(p, x, y);
++            if (!c[3]) continue;
++            const X = x + sens * Math.floor(Math.max(0, main[1] - y) / pas);
++            if (X >= 0 && X < W) ecrit(q, X, y, c);
++        }
++    }
++    return q;
++}
++function bouleCentre(p) {
++    let sx = 0;
++    let sy = 0;
++    let n = 0;
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            const c = lit(p, x, y);
++            if (c[3] && BOULE.has(rgbDe(c))) {
++                sx += x;
++                sy += y;
++                n += 1;
++            }
++        }
++    }
++    return [sx / n, sy / n];
++}
++function scintille(im, p, dx, dy, phase) {
++    if (phase % 2 === 0) return;
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            const c = lit(p, x, y);
++            if (!c[3] || !dedans(x + dx, y + dy)) continue;
++            if (rgbDe(c) === rgbDe(ROUGE)) ecrit(im, x + dx, y + dy, ORANGE);
++            else if (rgbDe(c) === rgbDe(ROUGE_F)) ecrit(im, x + dx, y + dy, ROUGE);
++        }
++    }
++}
++// La manche en trait (h, hg, dont le bras est caché) : bleue de l'épaule a à la main b, poignet blanc.
++function mancheTrait(im, a, b, epais = 1.6) {
++    const pts = new Set();
++    const n = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) * 3 + 1;
++    for (let i = 0; i <= n; i++) {
++        const t = i / n;
++        const cx = a[0] + (b[0] - a[0]) * t;
++        const cy = a[1] + (b[1] - a[1]) * t;
++        for (let y = Math.trunc(cy - 3); y < Math.trunc(cy + 4); y++) {
++            for (let x = Math.trunc(cx - 3); x < Math.trunc(cx + 4); x++) {
++                if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= epais * epais && dedans(x, y)) pts.add(y * W + x);
++            }
++        }
++    }
++    const bord = new Set();
++    for (const k of pts) {
++        const x = k % W;
++        const y = (k - x) / W;
++        for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) if (dedans(x + dx, y + dy) && !pts.has((y + dy) * W + x + dx)) bord.add((y + dy) * W + x + dx);
++    }
++    for (const k of bord) {
++        const x = k % W;
++        const y = (k - x) / W;
++        const c = lit(im, x, y);
++        if (!c[3]) ecrit(im, x, y, NOIR);
++        else if (ROBE.has(rgbDe(c))) ecrit(im, x, y, BLEU_F);
++    }
++    for (const k of pts) {
++        const x = k % W;
++        const y = (k - x) / W;
++        ecrit(im, x, y, (y - a[1]) * (b[0] - a[0]) - (x - a[0]) * (b[1] - a[1]) <= 0 ? BLEU : BLEU_C);
++    }
++    // le poignet : les trois pixels les plus proches de la main (à égalité, par ligne puis colonne :
++    // le manche de la baguette les recouvre, l'ordre est sans effet, ADR-0008)
++    const proches = [...pts]
++        .map((k) => [k % W, Math.floor(k / W)])
++        .sort((p, q) => (p[0] - b[0]) ** 2 + (p[1] - b[1]) ** 2 - ((q[0] - b[0]) ** 2 + (q[1] - b[1]) ** 2) || p[1] - q[1] || p[0] - q[0])
++        .slice(0, 3);
++    for (const [x, y] of proches) ecrit(im, x, y, BLANC);
++}
++// La manche de robe (D-0069) : ombrée comme la robe, un revers de fourrure blanche, le poing jaune.
++function mancheRobe(im, a, b, r0 = 2.0, r1 = 2.7, rc = 3.4, lc = 2.0, dc = 4.6, rm = 1.8, dm = 2.0) {
++    let ux = b[0] - a[0];
++    let uy = b[1] - a[1];
++    const L = Math.sqrt(ux * ux + uy * uy) || 1;
++    ux /= L;
++    uy /= L;
++    const nx = -uy;
++    const ny = ux;
++    const cote = nx * LUMIERE[0] + ny * LUMIERE[1] >= 0 ? 1 : -1;
++    const tc = L - dc;
++    const calque = new Map();
++    for (let y = Math.min(a[1], b[1]) - 7; y < Math.max(a[1], b[1]) + 8; y++) {
++        for (let x = Math.min(a[0], b[0]) - 7; x < Math.max(a[0], b[0]) + 8; x++) {
++            if (!dedans(x, y)) continue;
++            const t = (x - a[0]) * ux + (y - a[1]) * uy;
++            const s = (x - a[0]) * nx + (y - a[1]) * ny;
++            const e = s * cote;
++            const mx = x - (b[0] - ux * dm);
++            const my = y - (b[1] - uy * dm);
++            if (mx * mx + my * my <= rm * rm) {
++                calque.set(y * W + x, ['main', e > -0.3 ? JAUNE : ORANGE]);
++            } else if (((t - tc) / lc) * ((t - tc) / lc) + (s / rc) * (s / rc) <= 1) {
++                calque.set(y * W + x, ['revers', e > -0.2 * rc ? BLANC : e > -0.7 * rc ? BLANC_G : GRIS_C]);
++            } else if (t >= -0.5 && t < tc) {
++                const r = r0 + ((r1 - r0) * Math.max(0, t)) / Math.max(1, tc);
++                if (Math.abs(s) <= r) calque.set(y * W + x, ['manche', e > 0.3 * r ? BLEU_C : e > -0.5 * r ? BLEU : BLEU_F]);
++            }
++        }
++    }
++    const bord = new Map();
++    for (const [k, [part]] of calque) {
++        const x = k % W;
++        const y = (k - x) / W;
++        for (const [dx, dy] of QUATRE) {
++            const q = (y + dy) * W + x + dx;
++            if (dedans(x + dx, y + dy) && !calque.has(q) && !bord.has(q)) bord.set(q, part);
++        }
++    }
++    const CONTOUR = { manche: BLEU_F, revers: GRIS, main: ORANGE_F };
++    for (const [k, part] of bord) {
++        const x = k % W;
++        const y = (k - x) / W;
++        ecrit(im, x, y, opaque(im, x, y) ? CONTOUR[part] : NOIR);
++    }
++    for (const [k, [, c]] of calque) ecrit(im, k % W, Math.floor(k / W), c);
++}
++// La traînée : un arc de p0 à p1, bombé du côté dehors, fine au départ, large de 6 pixels à l'arrivée.
++function trace2(p0, p1, dehors, bombe = 0.45, debut = 0.0) {
++    const cx = p1[0] - p0[0];
++    const cy = p1[1] - p0[1];
++    const L = hypot(cx, cy);
++    let nx = -cy / L;
++    let ny = cx / L;
++    if (nx * dehors[0] + ny * dehors[1] < 0) [nx, ny] = [-nx, -ny];
++    const ctrl = [(p0[0] + p1[0]) / 2 + nx * bombe * L, (p0[1] + p1[1]) / 2 + ny * bombe * L];
++    const lay = vide();
++    const n = 500;
++    for (let i = 0; i <= n; i++) {
++        const t = i / n;
++        if (t < debut) continue;
++        const x = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * ctrl[0] + t * t * p1[0];
++        const y = (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * ctrl[1] + t * t * p1[1];
++        const tx = 2 * (1 - t) * (ctrl[0] - p0[0]) + 2 * t * (p1[0] - ctrl[0]);
++        const ty = 2 * (1 - t) * (ctrl[1] - p0[1]) + 2 * t * (p1[1] - ctrl[1]);
++        const l = hypot(tx, ty) || 1;
++        let mx = -ty / l;
++        let my = tx / l;
++        if (mx * nx + my * ny < 0) [mx, my] = [-mx, -my];
++        const w = Math.max(1, Math.min(6, Math.trunc(1 + 5.5 * t)));
++        TRACE6[w].forEach((couleur, k) => {
++            const o = (w - 1) / 2 - k;
++            const X = arrondi(x + mx * o);
++            const Y = arrondi(y + my * o);
++            if (dedans(X, Y)) ecrit(lay, X, Y, couleur);
++        });
++    }
++    return lay;
++}
++function place(d, main, quarts, k = 0) {
++    return [penche(tourne(d.baguette, d.main, quarts), d.main, k), main[0] - d.main[0], main[1] - d.main[1]];
++}
++function laPose(d, nom) {
++    const [main, quarts, cache, k = 0] = d.poses[nom];
++    return { main, quarts, cache, k };
++}
++function balle(d, nom) {
++    const { main, quarts, k } = laPose(d, nom);
++    const [p, dx, dy] = place(d, main, quarts, k);
++    const c = bouleCentre(p);
++    return [c[0] + dx, c[1] + dy];
++}
++function pose(d, nom, i, manche) {
++    if (nom === 'repos') return copie(d.repos);
++    const im = copie(d.corps);
++    const { main, quarts, cache, k } = laPose(d, nom);
++    const [p, dx, dy] = place(d, main, quarts, k);
++    if (nom === 'ab') {
++        if (d.trace && d.trace[0] === 'devant') {
++            const b = balle(d, 'ab');
++            const p0 = d.trace[1];
++            colle(im, trace2(p0, b, d.dehors), 0, 0, true);
++            colle(im, trace2(p0, b, d.dehors, 0.45, 0.35), 0, 0);
++        } else if (d.trace) {
++            const p1 = balle(d, 'ab');
++            colle(im, trace2(d.trace[0], [p1[0] + 2, p1[1]], d.dehors), 0, 0, true);
++        } else {
++            const a = balle(d, 'l3');
++            const b = balle(d, 'ab');
++            const p0 = [a[0] - (b[0] - a[0]) * 0.3, a[1] - (b[1] - a[1]) * 0.3];
++            colle(im, trace2(p0, b, d.dehors), 0, 0, false);
++        }
++    }
++    if (cache) {
++        const calque = vide();
++        manche(calque, d.epaule, main);
++        colle(calque, p, dx, dy);
++        colle(im, calque, 0, 0, true);
++    } else {
++        manche(im, d.epaule, main);
++        colle(im, p, dx, dy);
++    }
++    if (nom === 'l3' && !cache) scintille(im, p, dx, dy, i);
++    return im;
++}
++
++// --- Les directions des attaques créées (D-0059 à D-0069).
++const SUITE = ['repos', 's1', 'f1', 'l2', 'l2', ...Array(9).fill('l3'), 'ab', 'te', 'te', 'r1', 'r2'];
++function directions(ouvre) {
++    const nonRobe = (c) => !ROBE.has(rgbDe(c));
++    const sombre = (c) => SOMBRES.has(rgbDe(c));
++    const D = {};
++    const b1 = ouvre('magikoopa', 'b_1.png');
++    const wb = contourne(piece(b1, 20, 38, 30, 51, (x, y, c) => nonRobe(c) && !(x >= 29 && sombre(c))));
++    D.b = {
++        repos: b1, corps: corpsSans(b1, wb, 38, 51, -1), baguette: wb, main: [27, 47], epaule: [30, 38],
++        poses: { l1: [[26, 40], 0, false], l2: [[26, 33], 0, false], l3: [[27, 26], 0, false], ab: [[26, 37], 2, false], te: [[27, 41], 2, false], r1: [[26, 37], 0, false], r2: [[26, 40], 0, false] },
++        feu: ['repos', 'l1', 'l1', 'l2', 'l2', ...Array(9).fill('l3'), 'ab', 'te', 'te', 'r1', 'r2'], trace: null, dehors: [-1, 0],
++    };
++    const h1 = ouvre('magikoopa', 'h_1.png');
++    const wh = contourne(piece(h1, 44, 35, 52, 49, (x, y, c) => nonRobe(c) && !(x <= 44 && sombre(c))));
++    D.h = {
++        repos: h1, corps: corpsSans(h1, wh, 35, 49, 1), baguette: wb, baguetteMarche: wh, main: [27, 47], epaule: [43, 35],
++        poses: { s1: [[46, 38], 0, false], f1: [[46, 38], 0, false], l2: [[46, 31], 0, false], l3: [[45, 23], 0, false], ab: [[46, 31], 0, false], te: [[47, 27], 0, false], r1: [[46, 38], 0, false], r2: [[46, 38], 0, false] },
++        feu: SUITE, trace: [[36, 4]], dehors: [1, -1],
++    };
++    const hd1 = ouvre('magikoopa', 'hd_1.png');
++    const whd = contourne(piece(hd1, 42, 39, 54, 50, (x, y, c) => nonRobe(c) && !(x <= 45 && y <= 42) && !(sombre(c) && x <= 43)));
++    D.hd = {
++        repos: hd1, corps: corpsSans(hd1, whd, 39, 50, 1), baguette: wb, baguetteMarche: whd, main: [27, 47], epaule: [44, 37],
++        poses: { s1: [[46, 42], 0, false, 0], f1: [[49, 39], 0, false, 4], l2: [[50, 32], 0, false, 4], l3: [[48, 27], 0, false, 4], ab: [[52, 35], 0, false, 2], te: [[52, 32], 0, false, 2], r1: [[49, 39], 0, false, 4], r2: [[46, 42], 0, false, 0] },
++        feu: SUITE, trace: ['devant', [42, 6]], dehors: [1, -1],
++    };
++    // D-0067 : d, bd et hg tiennent la baguette de la main droite, comme la marche de la planche 3
++    const d1 = ouvre('magikoopa', 'd_1.png');
++    const wd = contourne(piece(d1, 36, 40, 54, 50, (x, y, c) => nonRobe(c) && !(sombre(c) && y >= 50)));
++    D.d = {
++        repos: d1, corps: robeDevant(corpsSans(d1, wd, 40, 50, 1), 40, 49, 45), baguette: wb, main: [27, 47], epaule: [39, 37],
++        poses: { s1: [[46, 44], 1, false], f1: [[50, 40], 1, false], l2: [[50, 31], 0, false, 4], l3: [[49, 23], 0, false], ab: [[52, 37], 1, false], te: [[53, 38], 1, false], r1: [[50, 41], 1, false], r2: [[47, 44], 1, false] },
++        feu: SUITE, trace: ['devant', [44, 6]], dehors: [1, -1],
++    };
++    const bd1 = ouvre('magikoopa', 'bd_1.png');
++    const wbd = contourne(piece(bd1, 29, 40, 43, 50, (x, y, c) => nonRobe(c) && !(sombre(c) && (y >= 50 || x <= 29))));
++    D.bd = {
++        repos: bd1, corps: corpsSans(bd1, wbd, 40, 50, -1), baguette: wb, main: [27, 47], epaule: [32, 39],
++        poses: { s1: [[31, 42], 0, false], f1: [[30, 38], 0, false], l2: [[29, 32], 0, false], l3: [[29, 25], 0, false], ab: [[37, 44], 1, false], te: [[39, 45], 1, false], r1: [[34, 44], 0, false], r2: [[32, 44], 0, false] },
++        feu: SUITE, trace: null, dehors: [-1, 0],
++    };
++    const hg1 = ouvre('magikoopa', 'hg_1.png');
++    D.hg = {
++        repos: hg1, corps: copie(hg1), baguette: wb, main: [27, 47], epaule: [41, 33],
++        poses: { s1: [[45, 38], 0, true], f1: [[46, 33], 0, true], l2: [[46, 28], 0, true], l3: [[45, 21], 0, true], ab: [[40, 20], 0, true, -2], te: [[37, 17], 0, true, -2], r1: [[37, 21], 0, true, -2], r2: [[37, 30], 0, true, -2] },
++        feu: SUITE, trace: [[50, 6]], dehors: [-1, -1],
++    };
++    return D;
++}
++
++// --- Le balai.
++// Le balai du vol sur place : les composantes de couleur bois ou paille qui descendent au bas de la robe.
++function balai(assis) {
++    let basRobe = -1;
++    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (estRobe(lit(assis, x, y))) basRobe = Math.max(basRobe, y);
++    const bois = (x, y) => {
++        const c = lit(assis, x, y);
++        return c[3] !== 0 && BOIS.has(rgbDe(c));
++    };
++    const vu = new Uint8Array(W * H);
++    const garde = new Uint8Array(W * H);
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            if (!bois(x, y) || vu[y * W + x]) continue;
++            const pile = [[x, y]];
++            vu[y * W + x] = 1;
++            const comp = [];
++            while (pile.length) {
++                const q = pile.pop();
++                comp.push(q);
++                for (const dx of [-1, 0, 1]) {
++                    for (const dy of [-1, 0, 1]) {
++                        const rx = q[0] + dx;
++                        const ry = q[1] + dy;
++                        if (dedans(rx, ry) && !vu[ry * W + rx] && bois(rx, ry)) {
++                            vu[ry * W + rx] = 1;
++                            pile.push([rx, ry]);
++                        }
++                    }
++                }
++            }
++            if (Math.max(...comp.map((q) => q[1])) >= basRobe - 2) for (const [cx, cy] of comp) garde[cy * W + cx] = 1;
++        }
++    }
++    const p = vide();
++    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (garde[y * W + x]) ecrit(p, x, y, lit(assis, x, y));
++    const garde8 = (x, y) => [-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => dedans(x + dx, y + dy) && garde[(y + dy) * W + x + dx]));
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            const c = lit(assis, x, y);
++            if (!estSombre(c) || !garde8(x, y)) continue;
++            const voisins = QUATRE.filter(([dx, dy]) => dedans(x + dx, y + dy)).map(([dx, dy]) => lit(assis, x + dx, y + dy));
++            if (!voisins.some((v) => v[3] && (ROBE.has(rgbDe(v)) || FOURRURE.has(rgbDe(v))))) ecrit(p, x, y, c);
++        }
++    }
++    return p;
++}
++// La boîte des pixels opaques, comme `getbbox` : [x0, y0, x1 + 1, y1 + 1].
++function boiteDe(im) {
++    let x0 = W;
++    let y0 = H;
++    let x1 = -1;
++    let y1 = -1;
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            if (!opaque(im, x, y)) continue;
++            x0 = Math.min(x0, x);
++            y0 = Math.min(y0, y);
++            x1 = Math.max(x1, x);
++            y1 = Math.max(y1, y);
++        }
++    }
++    return [x0, y0, x1 + 1, y1 + 1];
++}
++// La paille de face vue sur sa longueur (D-0066), pointes en haut.
++function pailleLongueur(cx, yb, L = 13, wb = 2.6, wt = 6.8, motif = 'oaoaoro', pointes = [1, 0, 2, 0, 1, 0, 2], sombreBas = 2) {
++    const N = motif.length;
++    const lay = vide();
++    const yt = yb - L;
++    for (let y = yt - 2; y <= yb; y++) {
++        const w = wb + (wt - wb) * Math.min(1, Math.max(0, (yb - y) / L));
++        for (let x = 0; x < W; x++) {
++            const s = (x + 0.5 - cx) / w;
++            if (!(s >= -1 && s < 1)) continue;
++            const k = Math.min(N - 1, Math.trunc(((s + 1) / 2) * N));
++            if (y < yt + 2 - pointes[k] - (Math.abs(s) < 0.85 ? 0 : -1)) continue;
++            let c = motif[k];
++            if (((s + 1) / 2) * N - k < 1 / ((2 * w) / N + 0.01) && k > 0 && (y + k) % 2 === 0) c = 'r';
++            if (yb - y < sombreBas) c = c !== 'a' ? 'r' : 'o';
++            ecrit(lay, x, y, PAILLE[c]);
++        }
++    }
++    const a = copie(lay);
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            if (opaque(a, x, y)) continue;
++            if (QUATRE.some(([dx, dy]) => px(a, x + dx, y + dy)[3])) ecrit(lay, x, y, NOIR);
++            else if ([-1, 1].some((dx) => [-1, 1].some((dy) => px(a, x + dx, y + dy)[3]))) ecrit(lay, x, y, GRIS);
++        }
++    }
++    return lay;
++}
++function balaiFace(ouvre) {
++    const br = balai(ouvre('magikoopa_vol_arret', 'b_1.png'));
++    const bb = boiteDe(br);
++    const complet = vide();
++    colle(complet, pailleLongueur((bb[0] + bb[2]) / 2 + 0.5, bb[1] + 1));
++    colle(complet, br);
++    return complet;
++}
++// Le balai bd entier (D-0067 à D-0073) : la paille de la planche prolongée vers le manche jusqu'au lien,
++// amincie et assombrie près de lui, puis le manche droit jusqu'au bout du manche du vol sur place.
++function balaiCompletBd(ouvre, xLien = 34, pente = 0.4, periode = 6, w1 = 2.0, sombre = 2) {
++    const br = balai(ouvre('magikoopa_vol_arret', 'bd_1.png'));
++    const yc = (x) => 49.5 + pente * (x - 47);
++    const cle = (x, y) => y * W + x;
++    const inter = new Map();
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            const c = lit(br, x, y);
++            if (c[3] && x <= 30 && y <= 47 && !SOMBRES.has(rgbDe(c))) inter.set(cle(x, y), c);
++        }
++    }
++    const xy = (k) => [k % W, Math.floor(k / W)];
++    const fins = new Map();
++    for (const k of inter.keys()) {
++        const [x, y] = xy(k);
++        fins.set(y, Math.max(fins.get(y) ?? 0, x));
++    }
++    const xc = Math.min(...[...fins].filter(([y, f]) => Math.abs(y - yc(f)) <= 3).map(([, f]) => f));
++    const aLaCoupe = [...inter.keys()].map(xy).filter(([x]) => x === xc).map(([, y]) => y);
++    const haut0 = yc(xc) - Math.min(...aLaCoupe) + 0.5;
++    const bas0 = Math.max(...aLaCoupe) - yc(xc) + 0.5;
++    const bande = (x) => {
++        const f = Math.min(1, Math.max(0, (x - xc) / (xLien - xc)));
++        return [haut0 + (w1 - haut0) * f, bas0 + (w1 - bas0) * f];
++    };
++    for (const k of [...inter.keys()]) {
++        const [x, y] = xy(k);
++        if (x >= xc - 4 && y - yc(x) > bande(x)[1]) inter.delete(k);
++    }
++    for (let x = xc; x <= xLien; x++) {
++        const [haut, bas] = bande(x);
++        for (let y = Math.trunc(yc(x) - haut) - 1; y < Math.trunc(yc(x) + bas) + 2; y++) {
++            if (!(-haut <= y - yc(x) && y - yc(x) <= bas) || inter.has(cle(x, y))) continue;
++            let k = 1;
++            let xs;
++            let ysrc;
++            for (;;) {
++                xs = x - k * periode;
++                ysrc = arrondi(y - pente * k * periode);
++                if (inter.has(cle(xs, ysrc)) || k > 3) break;
++                k += 1;
++            }
++            let c = inter.get(cle(xs, ysrc));
++            if (c === undefined) {
++                let meilleure = Infinity;
++                for (const [kk, cc] of inter) {
++                    const [qx, qy] = xy(kk);
++                    const d2 = (qx - xs) ** 2 + (qy - ysrc) ** 2;
++                    if (d2 < meilleure) {
++                        meilleure = d2;
++                        c = cc;
++                    }
++                }
++            }
++            if (xLien - x < sombre) c = rgbDe(c) !== rgbDe(ORANGE) ? ROUGE_F : ORANGE_F;
++            inter.set(cle(x, y), c);
++        }
++    }
++    const out = vide();
++    for (const [k, c] of inter) ecrit(out, k % W, Math.floor(k / W), c);
++    const dans = (x, y) => inter.has(cle(x, y)) && dedans(x, y);
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            if (inter.has(cle(x, y))) continue;
++            if (QUATRE.some(([dx, dy]) => dans(x + dx, y + dy))) ecrit(out, x, y, NOIR);
++            else if ([-1, 1].some((dx) => [-1, 1].some((dy) => dans(x + dx, y + dy)))) ecrit(out, x, y, GRIS);
++        }
++    }
++    for (let x = xLien - 1; x < 47; x++) {
++        const y0 = arrondi(yc(x) - 1.5);
++        [ORANGE_F, ORANGE, ORANGE, ROUGE_F].forEach((c, k) => ecrit(out, x, y0 + k, c));
++        const dessus = lit(out, x, y0 - 1);
++        const dessous = lit(out, x, y0 + 4);
++        if (!dessus[3] || SOMBRES.has(rgbDe(dessus))) ecrit(out, x, y0 - 1, NOIR);
++        if (!dessous[3] || SOMBRES.has(rgbDe(dessous))) ecrit(out, x, y0 + 4, NOIR);
++    }
++    for (let y = 47; y < H; y++) for (let x = 46; x < W; x++) if (opaque(br, x, y)) ecrit(out, x, y, lit(br, x, y));
++    return out;
++}
++
++// --- La montée sur le balai (D-0060 à D-0073) : il range sa baguette (1 à 3), sort son balai de ses mains
++// (4 à 8), l'abaisse sous lui (9 à 12), s'assoit (13 à 16).
++const MAINS = { b: [37, 41], bd: [41, 41], h: [37, 38], hd: [45, 40] };
++const VERS_CENTRE = { b: [3, -2], bd: [-2, -3], h: [-3, -2], hd: [-3, -2] };
++const VERS = { b: [0, 1], bd: [1, 1], h: [0, -1], hd: [1, -1] };
++const REVELE = [4, 8, 13, 20, 99];
++function revele(im, balaiCalque, decalage, main, r) {
++    const lev = vide();
++    for (let y = 0; y < H; y++) {
++        for (let x = 0; x < W; x++) {
++            const c = lit(balaiCalque, x, y);
++            const X = x + decalage[0];
++            const Y = y + decalage[1];
++            if (c[3] && dedans(X, Y) && (X - main[0]) ** 2 + (Y - main[1]) ** 2 <= r * r) ecrit(lev, X, Y, c);
++        }
++    }
++    return lev;
++}
++function montee(D, ouvre) {
++    const sorties = {};
++    const face = balaiFace(ouvre);
++    for (const s of ['h', 'hd', 'bd', 'b']) {
++        const d = D[s];
++        const assis = ouvre('magikoopa_vol_arret', `${s}_1.png`);
++        const br = balai(assis);
++        const [vx] = VERS[s];
++        const frames = [copie(d.repos)];
++        for (const k of [1, 2]) {
++            const im = copie(d.corps);
++            const [cx, cy] = VERS_CENTRE[s];
++            colle(im, d.baguetteMarche ?? d.baguette, cx * k, cy * k, true);
++            frames.push(im);
++        }
++        for (const r of REVELE) {
++            const im = copie(d.corps);
++            let lev = revele(im, br, [vx * 3, -12], MAINS[s], r);
++            if (s === 'b') {
++                lev = vide();
++                colle(lev, face, { 4: 3, 8: 6, 13: 9, 20: 12, 99: 12 }[r], -7);
++            }
++            colle(im, lev, 0, 0, true);
++            frames.push(im);
++        }
++        for (const r of [9, 6, 3, 1]) {
++            const im = copie(d.corps);
++            const bas = vide();
++            if (s === 'b') colle(bas, face, { 9: 9, 6: 6, 3: 3, 1: 0 }[r], -{ 9: 5, 6: 3, 3: 1, 1: 0 }[r]);
++            else colle(bas, br, vx * Math.floor(r / 4), -r);
++            colle(im, bas, 0, 0, true);
++            frames.push(im);
++        }
++        for (let n = 0; n < 4; n++) frames.push(copie(assis));
++        sorties[s] = frames;
++    }
++    // En bd (et bg, que le jeu retourne), le balai passe devant lui (D-0067 à D-0073) : il apparaît à la
++    // hauteur qu'il a à la frame 10, puis descend devant lui.
++    const bd = sorties.bd;
++    const complet = balaiCompletBd(ouvre);
++    REVELE.forEach((r, i) => {
++        const im = copie(D.bd.corps);
++        colle(im, revele(im, complet, [1, -3], MAINS.bd, r));
++        bd[3 + i] = im;
++    });
++    [[1, -3], [1, -2], [0, -1], [0, 0]].forEach(([dx, dy], i) => {
++        const im = copie(D.bd.corps);
++        colle(im, complet, dx, dy);
++        bd[8 + i] = im;
++    });
++    for (let i = 3; i <= 11; i++) boucheNoir(bd[i]);
++    return sorties;
++}
++
++// --- L'entrée de l'outil.
++const HUIT = ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg'];
++const MANCHE_ROBE = new Set(['b', 'hd', 'd', 'bd']);
++const nommer = (series) => HUIT.filter((s) => series[s]).flatMap((s) => series[s].map((image, i) => ({ nom: `${s}_${i + 1}.png`, image })));
++
++export function creer(frames) {
++    const premiere = frames.get('magikoopa')?.[0]?.image;
++    if (!premiere) throw new Error('la création du magikoopa part de sa marche, absente de la recette');
++    W = premiere.largeur;
++    H = premiere.hauteur;
++    const serie = (anim, prefixe) => {
++        const liste = (frames.get(anim) ?? []).filter((f) => f.nom.startsWith(`${prefixe}_`));
++        liste.sort((a, b) => parseInt(a.nom.slice(prefixe.length + 1), 10) - parseInt(b.nom.slice(prefixe.length + 1), 10));
++        return liste.map((f) => f.image);
++    };
++    const ouvre = (anim, nom) => {
++        const f = (frames.get(anim) ?? []).find((g) => g.nom === nom);
++        if (!f) throw new Error(`la création du magikoopa demande ${anim}/${nom}, absente de la recette`);
++        return copie(f.image);
++    };
++    const D = directions(ouvre);
++    const sorties = [];
++    for (const attaque of ['magikoopa_attaque_feu', 'magikoopa_attaque_magie']) {
++        const series = {};
++        for (const s of ['b', 'h', 'hd', 'd', 'bd', 'hg']) {
++            const d = D[s];
++            const manche = MANCHE_ROBE.has(s) ? (im, a, b) => mancheRobe(im, a, b) : (im, a, b) => mancheTrait(im, a, b);
++            const suite = attaque.endsWith('feu') ? d.feu : d.feu.filter((n) => n !== 'ab');
++            series[s] = suite.map((k, i) => {
++                const im = pose(d, k, i, manche);
++                if (s !== 'h' && k !== 'repos') boucheNoir(im);
++                return im;
++            });
++        }
++        // g : la planche 3 ; bg : l'attaque de la planche 6 retournée (ADR-0008)
++        series.g = serie(attaque, 'g').map(copie);
++        series.bg = serie(attaque, 'bd').map(miroir);
++        sorties.push({ nom: attaque, frames: nommer(series) });
++    }
++    // la montée garde la direction des planches (g) ; ses directions créées s'y ajoutent
++    const nbd = ouvre('magikoopa', 'bd_1.png');
++    const wbd = contourne(piece(nbd, 31, 39, 44, 50, (x, y, c) => !ROBE.has(rgbDe(c)) && !FOURRURE.has(rgbDe(c)) && !(SOMBRES.has(rgbDe(c)) && (y >= 50 || x <= 31))));
++    const DM = { ...D, bd: { repos: nbd, corps: corpsSans(nbd, wbd, 39, 50, 0), baguette: wbd } };
++    const m = montee(DM, ouvre);
++    m.g = serie('magikoopa_monte_balai', 'g').map(copie);
++    sorties.push({ nom: 'magikoopa_monte_balai', frames: nommer(m) });
++    return sorties;
++}
+diff --git a/outils/planches.js b/outils/planches.js
+index ba552e6..cebe3c4 100644
+--- a/outils/planches.js
++++ b/outils/planches.js
+@@ -7,6 +7,10 @@
+ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+ import { dirname, join, resolve } from 'node:path';
+ import { crc32, deflateSync, inflateSync } from 'node:zlib';
++import * as magikoopa from './creations/magikoopa.js';
++
++// Les modules de création que nomment les recettes (`creation`, ADR-0008).
++const CREATIONS = { magikoopa };
+ 
+ const SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+ 
+@@ -395,9 +399,32 @@ export function deriverRecette(recette, extraites) {
+     });
+ }
+ 
+-// Lit la recette et ses planches, puis écrit chaque animation, extraite ou
+-// dérivée, sous `<sortie>/<nom>/`. Un dossier d'animation qui existe déjà
+-// est refusé, sauf avec `remplacer`, pour ne jamais écraser un asset par
++// Les animations créées par le module que nomme la recette (`creation`,
++// ADR-0008), à partir de celles qu'elle extrait et dérive : { animation,
++// frames }. Deux entrées de même nom mettent leurs frames ensemble ; chaque
++// animation créée est complète et remplace, à l'écriture, celle de même nom.
++export function creerRecette(recette, animations) {
++    if (!recette.creation) return [];
++    const module = CREATIONS[recette.creation];
++    if (!module) throw new Error(`la création ${recette.creation} n'est pas dans outils/creations`);
++    const parNom = new Map();
++    for (const { animation, frames } of animations) parNom.set(animation.nom, [...(parNom.get(animation.nom) ?? []), ...frames]);
++    return module.creer(parNom).map(({ nom, frames }) => ({ animation: { nom }, frames }));
++}
++
++// Les animations d'une recette, prêtes à écrire : extraites, dérivées, puis
++// créées, une créée remplaçant les extraites ou dérivées de même nom.
++export function animationsDeLaRecette(recette, lire) {
++    const extraites = extraireRecette(recette, lire);
++    const avant = [...extraites, ...deriverRecette(recette, extraites)];
++    const creees = creerRecette(recette, avant);
++    const remplacees = new Set(creees.map(({ animation }) => animation.nom));
++    return [...avant.filter(({ animation }) => !remplacees.has(animation.nom)), ...creees];
++}
++
++// Lit la recette et ses planches, puis écrit chaque animation, extraite,
++// dérivée ou créée, sous `<sortie>/<nom>/`. Un dossier d'animation qui existe
++// déjà est refusé, sauf avec `remplacer`, pour ne jamais écraser un asset par
+ // mégarde. Rend les chemins écrits.
+ export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {}) {
+     const recette = JSON.parse(readFileSync(cheminRecette, 'utf8'));
+@@ -407,20 +434,19 @@ export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {
+         return lues.get(fichier);
+     };
+     const toutes = [...recette.animations, ...(recette.derivees ?? [])];
+-    const dossiers = toutes.map((animation) => join(sortie, animation.nom));
+-    const deja = dossiers.filter((d) => existsSync(d));
++    const deja = [...new Set(toutes.map((animation) => join(sortie, animation.nom)))].filter((d) => existsSync(d));
+     if (deja.length > 0 && !remplacer) {
+         throw new Error(`existe déjà, rien n'est écrit : ${deja.join(', ')} (--remplacer pour écraser)`);
+     }
+     const ecrits = [];
+-    const extraites = extraireRecette(recette, lire);
+-    [...extraites, ...deriverRecette(recette, extraites)].forEach(({ frames }, i) => {
+-        mkdirSync(dossiers[i], { recursive: true });
++    for (const { animation, frames } of animationsDeLaRecette(recette, lire)) {
++        const dossier = join(sortie, animation.nom);
++        mkdirSync(dossier, { recursive: true });
+         for (const { nom, image } of frames) {
+-            const chemin = join(dossiers[i], nom);
++            const chemin = join(dossier, nom);
+             writeFileSync(chemin, ecrirePng(image));
+             ecrits.push(chemin);
+         }
+-    });
++    }
+     return ecrits;
+ }
+diff --git a/settings.js b/settings.js
+index 412f012..84bc2e2 100644
+--- a/settings.js
++++ b/settings.js
+@@ -170,6 +170,46 @@ const mySettings = {
+                 },
+             },
+         },
++        // Le magikoopa des planches 3 et 6 (ADR-0008, validé par l'humain,
++        // D-0074) : ses frames sont dans le cadre `magikoopa` (74 × 65, l'appui
++        // en (37, 52) : sous les pieds, au milieu). Le jeu dessine une direction
++        // par ses frames quand elles existent, sinon retourne celles de sa
++        // direction miroir (la montée sur le balai : d, hg, bg). Le rythme des
++        // attaques vient du code de Super Mario World (désassemblage SMWDisX,
++        // bank_01.asm, à 60 images/s), ralenti de 25 % à la demande de
++        // l'humain (D-0060) ; JA-0004 l'arbitrera avec les autres coefficients.
++        // Les durées en millisecondes, les vitesses en pixels de frame par seconde.
++        magikoopa: {
++            appui: [37, 52],
++            attaques: {
++                // la préparation, du début du geste au tir (SMW : 48 images,
++                // 0,8 s), répartie sur les frames d'avant le tir ; au feu, la
++                // frame du coup (la traînée) tient `coup` juste avant le tir ;
++                // puis chaque frame tient `apres` (SMW : l'alternance de 8
++                // images, 133 ms) ; le tir tombe à la frame `tir` (numérotée
++                // depuis 1) : à 1 s, et l'attaque dure 1,7 s, dans toutes les
++                // directions ; bg, de la planche 6, a moins de frames
++                feu: {
++                    animation: 'magikoopa_attaque_feu',
++                    preparation: 1000,
++                    coup: 175,
++                    apres: 175,
++                    tir: { h: 16, hd: 16, d: 16, bd: 16, b: 16, bg: 9, g: 16, hg: 16 },
++                    // la boule de feu : SMW 2 px par image ; la planche dessine
++                    // le magikoopa à 40 px, celui de SMW à 32 : 150 px/s
++                    projectile: { animation: 'boule_de_feu', vitesse: 150, image: 40 },
++                },
++                magie: {
++                    animation: 'magikoopa_attaque_magie',
++                    preparation: 1000,
++                    coup: 0,
++                    apres: 175,
++                    tir: { h: 15, hd: 15, d: 15, bd: 15, b: 15, bg: 10, g: 15, hg: 15 },
++                    // les formes magiques tournent d'un tour en 480 ms (SMW : 32 images, 533 ms)
++                    projectile: { animation: 'formes_magiques', vitesse: 150, tour: 480 },
++                },
++            },
++        },
+     }
+ };
+ 
+diff --git a/sources/planches/magikoopa.json b/sources/planches/magikoopa.json
+index ae37706..9d13c8a 100644
+--- a/sources/planches/magikoopa.json
++++ b/sources/planches/magikoopa.json
+@@ -1,5 +1,6 @@
+ {
+     "planche": "magikoopa.png",
++    "creation": "magikoopa",
+     "animations": [
+         {
+             "nom": "magikoopa",
+diff --git a/tests/planches.test.js b/tests/planches.test.js
+index aecbf3f..3f20c3a 100644
+--- a/tests/planches.test.js
++++ b/tests/planches.test.js
+@@ -24,7 +24,10 @@ import {
+     extraireRecette,
+     lirePng,
+     nomsDesFrames,
++    animationsDeLaRecette,
++    creerRecette,
+ } from '../outils/planches.js';
++import { creer } from '../outils/creations/magikoopa.js';
+ 
+ const PLANCHES = join(dirname(fileURLToPath(import.meta.url)), '..', 'sources', 'planches');
+ const planche = (nom) => readFileSync(join(PLANCHES, nom));
+@@ -685,3 +688,128 @@ describe('l’assemblage de la chenille (ADR-0007)', () => {
+         expect(wiggler.cadence.colere).toBeLessThan(wiggler.cadence.calme);
+     });
+ });
++
++// Le magikoopa des planches 3 et 6 (L-0022, L-0023, ADR-0008) : extrait par
++// la recette, ses directions manquantes créées par l'outil, validé par
++// l'humain (D-0074).
++describe('le magikoopa', () => {
++    const HUIT = ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg'];
++    const recette = JSON.parse(planche('magikoopa.json'));
++    const lire = (f) => lirePng(planche(f));
++    let cache;
++    const toutes = () => (cache ??= new Map(animationsDeLaRecette(recette, lire).map(({ animation, frames }) => [animation.nom, frames])));
++    const extraites = () => {
++        const parNom = new Map();
++        for (const { animation, frames } of extraireRecette(recette, lire)) parNom.set(animation.nom, [...(parNom.get(animation.nom) ?? []), ...frames]);
++        return parNom;
++    };
++    const parDirection = (frames) => {
++        const n = {};
++        for (const { nom } of frames) {
++            const s = nom.slice(0, nom.lastIndexOf('_'));
++            n[s] = (n[s] ?? 0) + 1;
++        }
++        return n;
++    };
++    const frame = (frames, nom) => frames.find((f) => f.nom === nom).image;
++    const miroir = (im) => {
++        const m = creerImage(im.largeur, im.hauteur);
++        for (let y = 0; y < im.hauteur; y++) {
++            for (let x = 0; x < im.largeur; x++) m.pixels.set(pixel(im, x, y), (y * im.largeur + im.largeur - 1 - x) * 4);
++        }
++        return m;
++    };
++    const { magikoopa } = getSettings().entities;
++
++    it('la recette donne la marche en huit directions de 8 frames, le vol de 3 et le vol sur place de 1, dans le cadre magikoopa, l’appui au milieu', () => {
++        const parNom = toutes();
++        expect(parDirection(parNom.get('magikoopa'))).toEqual(Object.fromEntries(HUIT.map((s) => [s, 8])));
++        expect(parDirection(parNom.get('magikoopa_vol'))).toEqual(Object.fromEntries(HUIT.map((s) => [s, 3])));
++        expect(parDirection(parNom.get('magikoopa_vol_arret'))).toEqual(Object.fromEntries(HUIT.map((s) => [s, 1])));
++        for (const nom of ['magikoopa', 'magikoopa_vol', 'magikoopa_vol_arret', 'magikoopa_monte_balai', 'magikoopa_attaque_feu', 'magikoopa_attaque_magie']) {
++            for (const { image: im } of parNom.get(nom)) expect([im.largeur, im.hauteur], nom).toEqual([74, 65]);
++        }
++        expect(magikoopa.appui[0]).toBe(74 / 2);
++    });
++
++    it('aucune cellule de la recette ne coupe un sprite : un sprite peut toucher son bord, pas le passer', () => {
++        for (const animation of recette.animations) {
++            const sa = lirePng(planche(animation.planche ?? recette.planche));
++            const fond = animation.fond ?? couleurDeFond(sa);
++            const estFond = (x, y) => x < 0 || y < 0 || x >= sa.largeur || y >= sa.hauteur || pixel(sa, x, y).every((v, i) => v === fond[i]);
++            for (const { x: x0, y: y0, largeur, hauteur } of animation.grilles.flatMap(cellules)) {
++                // chaque pixel du bord de la cellule, et son voisin juste dehors
++                const paires = [];
++                for (let x = x0; x < x0 + largeur; x++) paires.push([x, y0, x, y0 - 1], [x, y0 + hauteur - 1, x, y0 + hauteur]);
++                for (let y = y0; y < y0 + hauteur; y++) paires.push([x0, y, x0 - 1, y], [x0 + largeur - 1, y, x0 + largeur, y]);
++                for (const [x, y, dx, dy] of paires) {
++                    expect(estFond(x, y) || estFond(dx, dy), `${animation.nom} (${x}, ${y})`).toBe(true);
++                }
++            }
++        }
++    });
++
++    it('les attaques ont leurs huit directions : bg retournée de la planche 6, g de la planche 3, les autres créées par l’outil depuis la marche', () => {
++        const parNom = toutes();
++        const brutes = extraites();
++        for (const [nom, n, n6] of [['magikoopa_attaque_feu', 19, 12], ['magikoopa_attaque_magie', 18, 13]]) {
++            const frames = parNom.get(nom);
++            expect(parDirection(frames), nom).toEqual({ h: n, hd: n, d: n, bd: n, b: n, bg: n6, g: n, hg: n });
++            for (let i = 1; i <= n; i++) expect(frame(frames, `g_${i}.png`).pixels).toEqual(frame(brutes.get(nom), `g_${i}.png`).pixels);
++            for (let i = 1; i <= n6; i++) expect(frame(frames, `bg_${i}.png`).pixels).toEqual(miroir(frame(brutes.get(nom), `bd_${i}.png`)).pixels);
++            // une attaque créée part de la marche de sa direction, et ses frames diffèrent l’une de l’autre
++            for (const s of ['h', 'hd', 'd', 'bd', 'b', 'hg']) {
++                expect(frame(frames, `${s}_1.png`).pixels, `${nom} ${s}`).toEqual(frame(brutes.get('magikoopa'), `${s}_1.png`).pixels);
++                expect(frame(frames, `${s}_${n}.png`).pixels, `${nom} ${s}`).not.toEqual(frame(frames, `${s}_1.png`).pixels);
++            }
++        }
++        expect(parNom.get('boule_de_feu').map((f) => f.nom)).toEqual(nomsDesFrames(10));
++        expect(parNom.get('formes_magiques').map((f) => f.nom)).toEqual(nomsDesFrames(24));
++    });
++
++    it('la montée sur le balai a la direction de la planche, g, et quatre créées, h, hd, bd, b, de 16 frames : de la marche au vol sur place', () => {
++        const montee = toutes().get('magikoopa_monte_balai');
++        const brutes = extraites();
++        expect(parDirection(montee)).toEqual({ h: 16, hd: 16, bd: 16, b: 16, g: 16 });
++        for (let i = 1; i <= 16; i++) expect(frame(montee, `g_${i}.png`).pixels).toEqual(frame(brutes.get('magikoopa_monte_balai'), `g_${i}.png`).pixels);
++        for (const s of ['h', 'hd', 'bd', 'b']) {
++            expect(frame(montee, `${s}_1.png`).pixels, s).toEqual(frame(brutes.get('magikoopa'), `${s}_1.png`).pixels);
++            for (const i of [13, 14, 15, 16]) expect(frame(montee, `${s}_${i}.png`).pixels, `${s}_${i}`).toEqual(frame(brutes.get('magikoopa_vol_arret'), `${s}_1.png`).pixels);
++        }
++    });
++
++    it('la recette du magikoopa redonne, à l’octet, les frames versées dans assets', () => {
++        const ASSETS = join(PLANCHES, '..', '..', 'assets');
++        for (const [nom, frames] of toutes()) {
++            expect(readdirSync(join(ASSETS, nom)).sort(), nom).toEqual(frames.map((f) => f.nom).sort());
++            for (const { nom: f, image: im } of frames) {
++                expect(ecrirePng(im).equals(readFileSync(join(ASSETS, nom, f))), `${nom}/${f}`).toBe(true);
++            }
++        }
++    });
++
++    it('une attaque tire au même instant et dure autant dans toutes ses directions', () => {
++        const parNom = toutes();
++        for (const attaque of Object.values(magikoopa.attaques)) {
++            const n = parDirection(parNom.get(attaque.animation));
++            const durees = new Set();
++            for (const s of HUIT) {
++                const tir = attaque.tir[s];
++                // avant le tir, assez de frames pour la préparation (et, au feu, celle du coup)
++                expect(tir, `${attaque.animation} ${s}`).toBeGreaterThan(attaque.coup ? 2 : 1);
++                expect(tir, `${attaque.animation} ${s}`).toBeLessThanOrEqual(n[s]);
++                durees.add(attaque.preparation + (n[s] - tir + 1) * attaque.apres);
++            }
++            expect([...durees], attaque.animation).toEqual([attaque.preparation + 4 * attaque.apres]);
++        }
++        expect(magikoopa.attaques.feu.preparation).toBe(magikoopa.attaques.magie.preparation);
++    });
++
++    it('creerRecette appelle le module de création que nomme la recette, et refuse un module inconnu ; creer demande la marche', () => {
++        expect(creerRecette({ animations: [] }, [])).toEqual([]);
++        expect(() => creerRecette({ creation: 'inconnue', animations: [] }, [])).toThrow('n’est pas dans outils/creations'.replace('’', "'"));
++        expect(() => creer(new Map())).toThrow('marche');
++        const noms = animationsDeLaRecette(recette, lire).map(({ animation }) => animation.nom);
++        expect(new Set(noms).size).toBe(noms.length);
++    });
++});
+-- 
+2.43.0
+
