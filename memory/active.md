@@ -14,14 +14,14 @@ L-0018, en cours : la planche 8, la chenille (D-0049, D-0050). T-0035 :
 la recette `sources/planches/wiggler.json` (J-2026-12-02-BO). T-0036,
 T-0037 : la chenille assemblée, refaite deux fois (D-0051, D-0052) : la
 chenille droite prend les rangées `d` et `g` des blocs B
-(J-2026-12-02-BS) ; la tête relevée de 17 px et l'onde de Super Mario
-World (J-2026-12-02-BT). T-0038 : la chenille qui s'énerve. Les GIF
-montrés sont dans `sources/apercus/wiggler/`.
+(J-2026-12-02-BS) ; tête relevée et onde gardées (D-0053). T-0038 : la
+chenille qui s'énerve. T-0039 : la chenille rouge construite dans les
+huit directions (J-2026-12-03-A). GIF dans `sources/apercus/wiggler/`.
 
 ## Prochaines étapes
 
-1. Le jugement de l'humain sur les GIF 6, 7 et 8 : ce qu'il garde (tête,
-   onde, rythme, transition), ou ce qu'il faut encore changer.
+1. Le jugement de l'humain sur les GIF 8 à 12 : la cadence (B ou C), la
+   transition, les rouges construits.
 2. Puis ce qu'il garde se verse dans `assets/` par la recette, un test à
    l'octet ; les écarts gardés des assemblages s'écrivent là où le jeu les
    retrouvera, un test les lit.
