@@ -7,6 +7,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { crc32, deflateSync, inflateSync } from 'node:zlib';
+import * as magikoopa from './creations/magikoopa.js';
+
+// Les modules de création que nomment les recettes (`creation`, ADR-0008).
+const CREATIONS = { magikoopa };
 
 const SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
@@ -395,9 +399,32 @@ export function deriverRecette(recette, extraites) {
     });
 }
 
-// Lit la recette et ses planches, puis écrit chaque animation, extraite ou
-// dérivée, sous `<sortie>/<nom>/`. Un dossier d'animation qui existe déjà
-// est refusé, sauf avec `remplacer`, pour ne jamais écraser un asset par
+// Les animations créées par le module que nomme la recette (`creation`,
+// ADR-0008), à partir de celles qu'elle extrait et dérive : { animation,
+// frames }. Deux entrées de même nom mettent leurs frames ensemble ; chaque
+// animation créée est complète et remplace, à l'écriture, celle de même nom.
+export function creerRecette(recette, animations) {
+    if (!recette.creation) return [];
+    const module = CREATIONS[recette.creation];
+    if (!module) throw new Error(`la création ${recette.creation} n'est pas dans outils/creations`);
+    const parNom = new Map();
+    for (const { animation, frames } of animations) parNom.set(animation.nom, [...(parNom.get(animation.nom) ?? []), ...frames]);
+    return module.creer(parNom).map(({ nom, frames }) => ({ animation: { nom }, frames }));
+}
+
+// Les animations d'une recette, prêtes à écrire : extraites, dérivées, puis
+// créées, une créée remplaçant les extraites ou dérivées de même nom.
+export function animationsDeLaRecette(recette, lire) {
+    const extraites = extraireRecette(recette, lire);
+    const avant = [...extraites, ...deriverRecette(recette, extraites)];
+    const creees = creerRecette(recette, avant);
+    const remplacees = new Set(creees.map(({ animation }) => animation.nom));
+    return [...avant.filter(({ animation }) => !remplacees.has(animation.nom)), ...creees];
+}
+
+// Lit la recette et ses planches, puis écrit chaque animation, extraite,
+// dérivée ou créée, sous `<sortie>/<nom>/`. Un dossier d'animation qui existe
+// déjà est refusé, sauf avec `remplacer`, pour ne jamais écraser un asset par
 // mégarde. Rend les chemins écrits.
 export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {}) {
     const recette = JSON.parse(readFileSync(cheminRecette, 'utf8'));
@@ -407,20 +434,19 @@ export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {
         return lues.get(fichier);
     };
     const toutes = [...recette.animations, ...(recette.derivees ?? [])];
-    const dossiers = toutes.map((animation) => join(sortie, animation.nom));
-    const deja = dossiers.filter((d) => existsSync(d));
+    const deja = [...new Set(toutes.map((animation) => join(sortie, animation.nom)))].filter((d) => existsSync(d));
     if (deja.length > 0 && !remplacer) {
         throw new Error(`existe déjà, rien n'est écrit : ${deja.join(', ')} (--remplacer pour écraser)`);
     }
     const ecrits = [];
-    const extraites = extraireRecette(recette, lire);
-    [...extraites, ...deriverRecette(recette, extraites)].forEach(({ frames }, i) => {
-        mkdirSync(dossiers[i], { recursive: true });
+    for (const { animation, frames } of animationsDeLaRecette(recette, lire)) {
+        const dossier = join(sortie, animation.nom);
+        mkdirSync(dossier, { recursive: true });
         for (const { nom, image } of frames) {
-            const chemin = join(dossiers[i], nom);
+            const chemin = join(dossier, nom);
             writeFileSync(chemin, ecrirePng(image));
             ecrits.push(chemin);
         }
-    });
+    }
     return ecrits;
 }

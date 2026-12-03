@@ -24,7 +24,10 @@ import {
     extraireRecette,
     lirePng,
     nomsDesFrames,
+    animationsDeLaRecette,
+    creerRecette,
 } from '../outils/planches.js';
+import { creer } from '../outils/creations/magikoopa.js';
 
 const PLANCHES = join(dirname(fileURLToPath(import.meta.url)), '..', 'sources', 'planches');
 const planche = (nom) => readFileSync(join(PLANCHES, nom));
@@ -683,5 +686,130 @@ describe('l’assemblage de la chenille (ADR-0007)', () => {
         expect(saut.hauteurs[0]).toBe(0);
         expect(saut.hauteurs.at(-1)).toBe(0);
         expect(wiggler.cadence.colere).toBeLessThan(wiggler.cadence.calme);
+    });
+});
+
+// Le magikoopa des planches 3 et 6 (L-0022, L-0023, ADR-0008) : extrait par
+// la recette, ses directions manquantes créées par l'outil, validé par
+// l'humain (D-0074).
+describe('le magikoopa', () => {
+    const HUIT = ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg'];
+    const recette = JSON.parse(planche('magikoopa.json'));
+    const lire = (f) => lirePng(planche(f));
+    let cache;
+    const toutes = () => (cache ??= new Map(animationsDeLaRecette(recette, lire).map(({ animation, frames }) => [animation.nom, frames])));
+    const extraites = () => {
+        const parNom = new Map();
+        for (const { animation, frames } of extraireRecette(recette, lire)) parNom.set(animation.nom, [...(parNom.get(animation.nom) ?? []), ...frames]);
+        return parNom;
+    };
+    const parDirection = (frames) => {
+        const n = {};
+        for (const { nom } of frames) {
+            const s = nom.slice(0, nom.lastIndexOf('_'));
+            n[s] = (n[s] ?? 0) + 1;
+        }
+        return n;
+    };
+    const frame = (frames, nom) => frames.find((f) => f.nom === nom).image;
+    const miroir = (im) => {
+        const m = creerImage(im.largeur, im.hauteur);
+        for (let y = 0; y < im.hauteur; y++) {
+            for (let x = 0; x < im.largeur; x++) m.pixels.set(pixel(im, x, y), (y * im.largeur + im.largeur - 1 - x) * 4);
+        }
+        return m;
+    };
+    const { magikoopa } = getSettings().entities;
+
+    it('la recette donne la marche en huit directions de 8 frames, le vol de 3 et le vol sur place de 1, dans le cadre magikoopa, l’appui au milieu', () => {
+        const parNom = toutes();
+        expect(parDirection(parNom.get('magikoopa'))).toEqual(Object.fromEntries(HUIT.map((s) => [s, 8])));
+        expect(parDirection(parNom.get('magikoopa_vol'))).toEqual(Object.fromEntries(HUIT.map((s) => [s, 3])));
+        expect(parDirection(parNom.get('magikoopa_vol_arret'))).toEqual(Object.fromEntries(HUIT.map((s) => [s, 1])));
+        for (const nom of ['magikoopa', 'magikoopa_vol', 'magikoopa_vol_arret', 'magikoopa_monte_balai', 'magikoopa_attaque_feu', 'magikoopa_attaque_magie']) {
+            for (const { image: im } of parNom.get(nom)) expect([im.largeur, im.hauteur], nom).toEqual([74, 65]);
+        }
+        expect(magikoopa.appui[0]).toBe(74 / 2);
+    });
+
+    it('aucune cellule de la recette ne coupe un sprite : un sprite peut toucher son bord, pas le passer', () => {
+        for (const animation of recette.animations) {
+            const sa = lirePng(planche(animation.planche ?? recette.planche));
+            const fond = animation.fond ?? couleurDeFond(sa);
+            const estFond = (x, y) => x < 0 || y < 0 || x >= sa.largeur || y >= sa.hauteur || pixel(sa, x, y).every((v, i) => v === fond[i]);
+            for (const { x: x0, y: y0, largeur, hauteur } of animation.grilles.flatMap(cellules)) {
+                // chaque pixel du bord de la cellule, et son voisin juste dehors
+                const paires = [];
+                for (let x = x0; x < x0 + largeur; x++) paires.push([x, y0, x, y0 - 1], [x, y0 + hauteur - 1, x, y0 + hauteur]);
+                for (let y = y0; y < y0 + hauteur; y++) paires.push([x0, y, x0 - 1, y], [x0 + largeur - 1, y, x0 + largeur, y]);
+                for (const [x, y, dx, dy] of paires) {
+                    expect(estFond(x, y) || estFond(dx, dy), `${animation.nom} (${x}, ${y})`).toBe(true);
+                }
+            }
+        }
+    });
+
+    it('les attaques ont leurs huit directions : bg retournée de la planche 6, g de la planche 3, les autres créées par l’outil depuis la marche', () => {
+        const parNom = toutes();
+        const brutes = extraites();
+        for (const [nom, n, n6] of [['magikoopa_attaque_feu', 19, 12], ['magikoopa_attaque_magie', 18, 13]]) {
+            const frames = parNom.get(nom);
+            expect(parDirection(frames), nom).toEqual({ h: n, hd: n, d: n, bd: n, b: n, bg: n6, g: n, hg: n });
+            for (let i = 1; i <= n; i++) expect(frame(frames, `g_${i}.png`).pixels).toEqual(frame(brutes.get(nom), `g_${i}.png`).pixels);
+            for (let i = 1; i <= n6; i++) expect(frame(frames, `bg_${i}.png`).pixels).toEqual(miroir(frame(brutes.get(nom), `bd_${i}.png`)).pixels);
+            // une attaque créée part de la marche de sa direction, et ses frames diffèrent l’une de l’autre
+            for (const s of ['h', 'hd', 'd', 'bd', 'b', 'hg']) {
+                expect(frame(frames, `${s}_1.png`).pixels, `${nom} ${s}`).toEqual(frame(brutes.get('magikoopa'), `${s}_1.png`).pixels);
+                expect(frame(frames, `${s}_${n}.png`).pixels, `${nom} ${s}`).not.toEqual(frame(frames, `${s}_1.png`).pixels);
+            }
+        }
+        expect(parNom.get('boule_de_feu').map((f) => f.nom)).toEqual(nomsDesFrames(10));
+        expect(parNom.get('formes_magiques').map((f) => f.nom)).toEqual(nomsDesFrames(24));
+    });
+
+    it('la montée sur le balai a la direction de la planche, g, et quatre créées, h, hd, bd, b, de 16 frames : de la marche au vol sur place', () => {
+        const montee = toutes().get('magikoopa_monte_balai');
+        const brutes = extraites();
+        expect(parDirection(montee)).toEqual({ h: 16, hd: 16, bd: 16, b: 16, g: 16 });
+        for (let i = 1; i <= 16; i++) expect(frame(montee, `g_${i}.png`).pixels).toEqual(frame(brutes.get('magikoopa_monte_balai'), `g_${i}.png`).pixels);
+        for (const s of ['h', 'hd', 'bd', 'b']) {
+            expect(frame(montee, `${s}_1.png`).pixels, s).toEqual(frame(brutes.get('magikoopa'), `${s}_1.png`).pixels);
+            for (const i of [13, 14, 15, 16]) expect(frame(montee, `${s}_${i}.png`).pixels, `${s}_${i}`).toEqual(frame(brutes.get('magikoopa_vol_arret'), `${s}_1.png`).pixels);
+        }
+    });
+
+    it('la recette du magikoopa redonne, à l’octet, les frames versées dans assets', () => {
+        const ASSETS = join(PLANCHES, '..', '..', 'assets');
+        for (const [nom, frames] of toutes()) {
+            expect(readdirSync(join(ASSETS, nom)).sort(), nom).toEqual(frames.map((f) => f.nom).sort());
+            for (const { nom: f, image: im } of frames) {
+                expect(ecrirePng(im).equals(readFileSync(join(ASSETS, nom, f))), `${nom}/${f}`).toBe(true);
+            }
+        }
+    });
+
+    it('une attaque tire au même instant et dure autant dans toutes ses directions', () => {
+        const parNom = toutes();
+        for (const attaque of Object.values(magikoopa.attaques)) {
+            const n = parDirection(parNom.get(attaque.animation));
+            const durees = new Set();
+            for (const s of HUIT) {
+                const tir = attaque.tir[s];
+                // avant le tir, assez de frames pour la préparation (et, au feu, celle du coup)
+                expect(tir, `${attaque.animation} ${s}`).toBeGreaterThan(attaque.coup ? 2 : 1);
+                expect(tir, `${attaque.animation} ${s}`).toBeLessThanOrEqual(n[s]);
+                durees.add(attaque.preparation + (n[s] - tir + 1) * attaque.apres);
+            }
+            expect([...durees], attaque.animation).toEqual([attaque.preparation + 4 * attaque.apres]);
+        }
+        expect(magikoopa.attaques.feu.preparation).toBe(magikoopa.attaques.magie.preparation);
+    });
+
+    it('creerRecette appelle le module de création que nomme la recette, et refuse un module inconnu ; creer demande la marche', () => {
+        expect(creerRecette({ animations: [] }, [])).toEqual([]);
+        expect(() => creerRecette({ creation: 'inconnue', animations: [] }, [])).toThrow('n’est pas dans outils/creations'.replace('’', "'"));
+        expect(() => creer(new Map())).toThrow('marche');
+        const noms = animationsDeLaRecette(recette, lire).map(({ animation }) => animation.nom);
+        expect(new Set(noms).size).toBe(noms.length);
     });
 });

@@ -1,5 +1,6 @@
 {
     "planche": "magikoopa.png",
+    "creation": "magikoopa",
     "animations": [
         {
             "nom": "magikoopa",
