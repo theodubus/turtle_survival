@@ -19,3 +19,7 @@ nouvelles animations sous `assets/` et la galerie.
 ### Passe 1 — 2026-12-04
 
 Commits : 1248af1..a7c9958
+- Bloquant : pour la casse sans herbe, le test des couleurs ne prouvait pas qu'aucune frame ne redessine la brique (ses couleurs sont celles de ses débris) ; corrigé par un test qui recompose chaque frame à l'octet depuis les débris et leur vol
+- Ouvre : rien
+
+Relecteur sans contexte (Claude Opus 5.5) : un bloquant, corrigé ; rien au backlog ; huit constats écartés (J-2026-12-04-AB).

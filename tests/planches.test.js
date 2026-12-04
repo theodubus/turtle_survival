@@ -1306,6 +1306,41 @@ describe('les blocs (planche 7, L-0030)', () => {
         expect(G).toBeGreaterThan(0);
     });
 
+    it('après le tremblement, chaque frame de la casse est exactement ses débris aux places que donne leur vol, rien d’autre, et la dernière est vide (D-0095)', () => {
+        const miroirH = (im) => {
+            const m = creerImage(im.largeur, im.hauteur);
+            for (let y = 0; y < im.hauteur; y++) {
+                for (let x = 0; x < im.largeur; x++) m.pixels.set(pixel(im, x, y), (y * im.largeur + im.largeur - 1 - x) * 4);
+            }
+            return m;
+        };
+        for (const casse of CASSES) {
+            expect(casse.herbe, casse.nom).toBeNull();
+            const frames = toutes().get(casse.nom).map((f) => f.image);
+            const { x: ox, y: oy } = boite(frames[0]);
+            const sprites = casse.debris.map((d) => {
+                const im = toutes().get(d.sorte === 'eclat' ? casse.eclat : casse.morceau)[0].image;
+                return d.miroir ? miroirH(im) : im;
+            });
+            // ceux de derrière d'abord, ceux de devant par-dessus
+            const ordre = casse.debris.map((d, i) => i).sort((a, b) => casse.debris[a].sol - casse.debris[b].sol || a - b);
+            const apres = frames.slice(1 + casse.tremble.length);
+            apres.forEach((im, t) => {
+                const attendue = creerImage(im.largeur, im.hauteur);
+                for (const i of ordre) {
+                    const p = vol(casse.debris[i], sprites[i].largeur, sprites[i].hauteur, t);
+                    if (!p) continue;
+                    for (const [x, y] of opaques(sprites[i])) attendue.pixels.set(pixel(sprites[i], x, y), ((y + p.y + oy) * im.largeur + x + p.x + ox) * 4);
+                }
+                expect(Buffer.from(im.pixels).equals(Buffer.from(attendue.pixels)), `${casse.nom} frame ${t + 2 + casse.tremble.length}`).toBe(true);
+            });
+            // la dernière frame : tous les débris effacés ; l'avant-dernière, au moins un encore là
+            const t = apres.length - 1;
+            for (const [i, d] of casse.debris.entries()) expect(vol(d, sprites[i].largeur, sprites[i].hauteur, t), casse.nom).toBeNull();
+            expect(casse.debris.some((d, i) => vol(d, sprites[i].largeur, sprites[i].hauteur, t - 1)), casse.nom).toBe(true);
+        }
+    });
+
     it('les débris sont peu nombreux et en désordre : ni alignés, ni en miroir l’un de l’autre (D-0095, D-0097)', () => {
         for (const casse of CASSES) {
             const n = casse.debris.length;
