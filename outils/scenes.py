@@ -261,19 +261,21 @@ def magikoopa():
     # la montée sur le balai, vers la droite : 16 frames à 70 ms (aperçu validé), une fois le
     # goomba retombé et sa bouffée finie (D-0088)
     n_montee = nombre("magikoopa_monte_balai", "d")
-    # le vol : 3 frames à 120 ms (aperçu validé), 60 pixels par seconde, à 14 pixels du sol après
-    # s'être levé ; un trajet qui tourne, chaque segment dans la direction la plus proche
+    # le vol : 3 frames à 120 ms (aperçu validé), 80 pixels par seconde (D-0090), à 14 pixels du
+    # sol après s'être levé ; la place suit le temps et non les frames, pour qu'il glisse au lieu
+    # d'avancer par sauts de 7 pixels (D-0090) ; un trajet qui tourne, chaque segment dans la
+    # direction la plus proche
     # (le haut du magikoopa en vol est à 41 pixels au-dessus de son appui : le trajet reste sous
     # y = 70, pour qu'il ne sorte pas par le haut, D-0088)
     trajet = [(x_arret, sol), (175, sol - 6), (235, 96), (240, 74), (170, 74), (110, 100), (-50, 112)]
     longueurs = [math.dist(a, b) for a, b in zip(trajet, trajet[1:])]
-    v_vol, z_vol = 60, 14
+    v_vol, z_vol = 80, 14
     duree_vol = int(sum(longueurs) / v_vol * 1000)
     # le goomba vient de la droite, 2 pixels par frame à 90 ms ; la boule de feu part devant le bout
     # de la baguette, mesuré sur la frame du tir (13 pixels devant l'appui, 14 au-dessus, D-0088) :
-    # son milieu 23 pixels devant l'appui, pour qu'elle ne couvre pas la main (D-0089)
+    # son milieu 27 pixels devant l'appui, pour qu'elle ne couvre pas la main (D-0089, D-0090)
     gx0, g_pas, G = 300, 2, 90
-    bx0, bz = x_arret + 23, 13
+    bx0, bz = x_arret + 27, 13
 
     def x_goomba(t):
         return gx0 - g_pas * pas(t, 0, G)
@@ -287,7 +289,8 @@ def magikoopa():
     while x_boule(t_impact) < x_goomba(t_impact) - 8:
         t_impact += TIC
     gx_impact = x_goomba(t_impact)
-    # le saut embrasé (J-2026-12-02-BH) : 3 frames en feu debout, puis 18 en l'air, la hauteur
+    # le saut embrasé (J-2026-12-02-BH) : une frame en feu debout, pour qu'il décolle presque
+    # aussitôt touché (D-0090 ; l'aperçu en avait 3), puis 18 en l'air, la hauteur
     # 4 h (i/N)(1 - i/N), h = 64, 3,5 pixels par frame vers la droite ; l'envol aux trois
     # premières, la montée, en feu aux trois du sommet, la descente ; puis la bouffée, 6 frames.
     # Les frames en l'air tiennent 90 ms, sauf au décollage et à l'atterrissage, plus rapides
@@ -295,7 +298,7 @@ def magikoopa():
     N, H, AV = 18, 64, 3.5
     if gx_impact + AV * N > LARGEUR - 24:
         raise SystemExit("le goomba en feu retomberait hors de la scène")
-    t_saut = t_impact + 3 * G
+    t_saut = t_impact + G
     en_l_air = [G - 10 * max(0, 3 - min(i, N - 1 - i)) for i in range(N)]
     debuts_saut = [t_saut + sum(en_l_air[:i]) for i in range(N)]
     t_sol = t_saut + sum(en_l_air)
@@ -320,7 +323,7 @@ def magikoopa():
             poses.append(Pose("magikoopa_monte_balai", "d", k + 1, x_arret, sol, ombre=22))
         else:
             k = pas(t, t_vol, 120)
-            parcouru = min(sum(longueurs), v_vol * (k * 120) / 1000)
+            parcouru = min(sum(longueurs), v_vol * (t - t_vol) / 1000)
             i, reste = 0, parcouru
             while i < len(longueurs) - 1 and reste > longueurs[i]:
                 reste -= longueurs[i]
@@ -328,7 +331,7 @@ def magikoopa():
             (ax, ay), (bx, by) = trajet[i], trajet[i + 1]
             f = min(1, reste / longueurs[i])
             x, y = ax + (bx - ax) * f, ay + (by - ay) * f
-            z = min(z_vol, z_vol * (k * 120) / 1000)
+            z = min(z_vol, z_vol * (t - t_vol) / 1000)
             poses.append(Pose("magikoopa_vol", direction_de(bx - ax, by - ay), k + 1, x, y, z=z, ombre=26))
         # le goomba
         if t < t_impact:

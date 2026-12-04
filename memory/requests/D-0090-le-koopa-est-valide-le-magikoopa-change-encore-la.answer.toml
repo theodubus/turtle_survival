@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0090-le-koopa-est-valide-le-magikoopa-change-encore-la.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Ok pour le koopa \n\nPour le magikoopa : \n- boule de feu encore un tout petit peu plus à droite au départ \n- goomba moins faire de sur place avant de décoler, décoler quasi directement après avoir pris feu\n- la partie vol sacade un peu, comme s'il se téléportait quelques pixels plus loin à chaque fois pour se déplacer \n- aussi, j'aimerai que le vol soit un pej plus rapide en déplacement"
+empreinte = "sha256:cda126f5f8e58110f4640d728bbdada72c50b858d63aedb81aa7f963b68f21e3"
