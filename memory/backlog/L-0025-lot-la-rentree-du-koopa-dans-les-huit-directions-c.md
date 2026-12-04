@@ -10,3 +10,9 @@ La rentrée du koopa dans sa carapace, que la planche 5 ne dessine qu'en
 qui le nomme, `tests/planches.test.js`, les aperçus et leur script sous
 `sources/apercus/koopa/`, puis les dossiers `koopa_*_rentre` sous
 `assets/`. Mené par une session neuve (J-2026-12-03-AO).
+
+## Revues
+
+### Passe 1 — 2026-12-04
+
+Commits : bf3f683..c1fb72d
