@@ -13,3 +13,9 @@ d'aperçus (C-0018@a033b804). Fichiers : la recette `blocks.json` sous
 `outils/planches.js` qui le nomme, `tests/planches.test.js`, le dossier
 `blocs` sous `sources/apercus/`, puis, après validation, les dossiers des
 nouvelles animations sous `assets/` et la galerie.
+
+## Revues
+
+### Passe 1 — 2026-12-04
+
+Commits : 1248af1..a7c9958
