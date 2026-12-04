@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0027 — Lot — les scènes d'animations
 
-> statut : en cours · origine : J-2026-12-04-G · lu : backlog@1f5679c0 · après : L-0026, T-0052, T-0053, T-0054, T-0055 · utilisation-début : 75 %, 37 %
+> statut : fait · origine : J-2026-12-04-G · lu : backlog@1f5679c0 · après : L-0026, T-0052, T-0053, T-0054, T-0055 · utilisation-début : 75 %, 37 % · ref : ce commit · utilisation-fin : 51 %, 46 %
 
 Les quatre scènes que l'humain a décrites (B-0036) : T-0052 pose le
 script, la page, le test et la scène de la cage ; T-0053, T-0054 et
@@ -15,3 +15,4 @@ les scènes (`outils/galerie.py`).
 ### Passe 1 — 2026-12-04
 
 Commits : e9dc6e5..eef2a66
+- Ouvre : rien

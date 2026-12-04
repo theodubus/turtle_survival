@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0036 — Des scènes montrent les animations qui s'enchaînent, sur une page à part de la galerie
 
-> statut : ouvert · origine : J-2026-12-04-G · lu : backlog@1f5679c0
+> statut : fait · origine : J-2026-12-04-G · lu : backlog@1f5679c0 · ref : ce commit
 
 Ce que l'humain demande (J-2026-12-04-G) :
 
@@ -53,6 +53,6 @@ fait.
 
 ## Satisfait quand
 
-- [ ] les quatre scènes que l'humain a décrites se regardent en mouvement sur une page du dépôt, lisible sur GitHub sans rien installer
-- [ ] elles ne sont faites que des animations de `assets/`, et un contrôle dit quand l'une a changé depuis la scène
-- [ ] l'humain les a vues, et ce qu'il a demandé d'y changer est fait
+- [x] les quatre scènes que l'humain a décrites se regardent en mouvement sur une page du dépôt, lisible sur GitHub sans rien installer
+- [x] elles ne sont faites que des animations de `assets/`, et un contrôle dit quand l'une a changé depuis la scène
+- [x] l'humain les a vues, et ce qu'il a demandé d'y changer est fait
