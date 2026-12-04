@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0083-koopa-t-0050-deux-valeurs-attendues-changees-dans.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Ok pour les tests\nOk pour gallerie \n\nPour les chaussures : la version hd a ses chaussures un peu décalées vers la droite quand elles rentrent, typiquement la chaussure gauche esr au niveau du troue de la queue au milieu, il faudrait décaler ça vers la gauche un peu \n\nMerci pour l'aperçu plus lent c'était juste pour voir, laissons a 90 pour l'instant on verra à l'usage si on a besoin de changer \n\nMets à jour les frames, redonne les aperçus et aussi donne le lien vers le md d'animations et dossier d'animations quand c'est fait"
+empreinte = "sha256:f632c23857362cc244402c82e308563bbeb96e3a2dffe10b9123e6b61812cf4f"

@@ -143,16 +143,21 @@ function centree(tete) {
 // si elle passe derrière la carapace, `centree` de face et de dos ; le pied
 // (la main) et `pied2`, le pied retourné, de l'autre côté ; ou, quand il
 // tourne le dos, `chaussures` : ce sont ses chaussures qu'on voit rentrer
-// (D-0080), celles de sa marche, sans la peau des jambes : entières à la
-// frame 3, devant la carapace ; leurs semelles seules à la frame 4.
+// (D-0081), celles de sa marche, sans la peau des jambes. Elles montent
+// dans les trous des jambes, sous le bord de la carapace (D-0082) : de 2
+// pixels à la frame 3, de 4 à la frame 4 ; ce qui passe au-dessus du haut
+// des trous est rentré, caché par la carapace. `chaussures` dit leur
+// décalage : en hd, 2 pixels à gauche, la chaussure gauche sur le trou de
+// sa jambe, pas sur celui de la queue (D-0084).
 const PLONGE = {
-    h: { tete: [0, -5, true], centree: true, chaussures: true },
-    hd: { tete: [0, -4, true], chaussures: true },
+    h: { tete: [0, -5, true], centree: true, chaussures: 0 },
+    hd: { tete: [0, -4, true], chaussures: -2 },
     d: { tete: [1, 0, false], pied: [0, 0, false] },
     b: { tete: [0, 0, false], centree: true, pied: [0, -1, false], pied2: [0, -1, false] },
 };
 const PIEDS = 31;
-const SEMELLES = 34;
+const MONTEE = { 3: 2, 4: 4 };
+const TROUS = 30;
 const PEAU = new Set(['255,238,0', '238,180,0', '213,115,0', '123,49,16']);
 function chaussures(debout, y0) {
     const p = bande(debout, y0, H);
@@ -164,7 +169,11 @@ function chaussures(debout, y0) {
 function plonge(fermee, { pied, tete }, reglage, debout, k) {
     const sortie = copie(fermee);
     const pose = (p, [dx, dy, derriere]) => colle(sortie, p, dx, dy, derriere);
-    if (reglage.chaussures) pose(chaussures(debout, k === 3 ? PIEDS : SEMELLES), [0, 0, false]);
+    if (reglage.chaussures !== undefined) {
+        const p = chaussures(debout, PIEDS);
+        for (let y = 0; y < TROUS + MONTEE[k]; y++) for (let x = 0; x < W; x++) ecrit(p, x, y, TRANSPARENT);
+        pose(p, [reglage.chaussures, -MONTEE[k], false]);
+    }
     if (reglage.pied) pose(pied, reglage.pied);
     if (reglage.pied2) pose(miroir(pied), reglage.pied2);
     pose(reglage.centree ? centree(tete) : tete, reglage.tete);

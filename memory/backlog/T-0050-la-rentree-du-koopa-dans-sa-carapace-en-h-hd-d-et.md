@@ -22,6 +22,6 @@ mouvement montrée à l'humain, rien dans `assets/` avant sa validation.
 
 ## Fait quand
 
-- [ ] un test montre que la recette donne la rentrée en `h`, `hd`, `d`, `bd`, `b`, de 5 frames chacune, dans le cadre `koopa`, en vert, rouge et bleu, `bd` inchangée, chaque direction partant de la marche de sa direction et finissant sur une frame de la carapace
-- [ ] l'humain a vu la rentrée dans les huit directions en mouvement et l'a gardée, ou ce qu'il a demandé de changer est fait et revu
-- [ ] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet
+- [x] un test montre que la recette donne la rentrée en `h`, `hd`, `d`, `bd`, `b`, de 5 frames chacune, dans le cadre `koopa`, en vert, rouge et bleu, `bd` inchangée, chaque direction partant de la marche de sa direction et finissant sur une frame de la carapace
+- [x] l'humain a vu la rentrée dans les huit directions en mouvement et l'a gardée, ou ce qu'il a demandé de changer est fait et revu
+- [x] les frames validées sont dans `assets/`, et un test montre que la recette les redonne à l'octet
