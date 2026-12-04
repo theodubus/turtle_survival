@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0034 — Les versions finales des animations se regardent en un seul endroit propre, qu'une page intègre
 
-> statut : ouvert · origine : J-2026-12-04-A · lu : backlog@5ffbdb9a
+> statut : fait · origine : J-2026-12-04-A · lu : backlog@5ffbdb9a · ref : ce commit
 
 Ce que l'humain demande (D-0082) : « tel que c'est stocké, les gifs sont
 mis en bazar dans des dossiers par animation, mélangeant les versions
@@ -47,6 +47,6 @@ forme recommandée : « Ok pour gallerie » (D-0085@65d953ab).
 
 ## Satisfait quand
 
-- [ ] chaque animation validée de la bibliothèque a sa version finale, en mouvement, dans un seul endroit qui ne contient qu'elles
-- [ ] une page de ce dépôt les montre toutes, rangées par personnage, lisible sur GitHub sans rien installer
-- [ ] une animation validée plus tard y entre sans qu'on ait à y penser, ou un contrôle dit qu'elle manque
+- [x] chaque animation validée de la bibliothèque a sa version finale, en mouvement, dans un seul endroit qui ne contient qu'elles
+- [x] une page de ce dépôt les montre toutes, rangées par personnage, lisible sur GitHub sans rien installer
+- [x] une animation validée plus tard y entre sans qu'on ait à y penser, ou un contrôle dit qu'elle manque
