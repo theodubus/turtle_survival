@@ -11,3 +11,13 @@ planche et dire ce qui est faisable (T-0062). Deux relevés, montrés à
 l'humain, qui dit ensuite quoi extraire : l'extraction elle-même fera le
 lot suivant. Fichiers : une recette à côté de la planche,
 `tests/planches.test.js` si une recette redonne des assets, le journal.
+
+## Revues
+
+### Passe 1 — 2026-12-04
+
+Commits : d9aac5a..00d09ef
+
+Relue par l'agent lui-même, sur le dossier court (moins de 150 lignes, ni garde-fou ni format lu ailleurs) : aucun constat.
+
+- Ouvre : rien
