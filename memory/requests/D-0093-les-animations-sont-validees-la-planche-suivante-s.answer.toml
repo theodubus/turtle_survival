@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0093-les-animations-sont-validees-la-planche-suivante-s.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Je valide les animations\n\nOui pour la consigne, ou en tout cas je veux que chaque animations  que tu me proposes puisse être reconstruite, meme apres un changement de session, pour pouvoir retrouver les regles et facon de construire facilement \n\nPas besoin de conserver le script pour chaque version intermédiaire, si je valide une nouvelle version de l'animation, ce code suffit \n\nJe choisirais la planche suivante dans la session suivante (fais une passation)"
+empreinte = "sha256:3fc94cf67bd59be193ca51acc05e452e816cd06b8bdd49264ff48b4d4220b557"

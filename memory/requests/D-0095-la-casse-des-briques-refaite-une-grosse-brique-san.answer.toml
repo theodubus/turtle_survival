@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0095-la-casse-des-briques-refaite-une-grosse-brique-san.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Produit une version de la grosse brique sans touffe d'herbe \n\nEt aussi, quand la version avec touffes d'herbe casse, l'herbe doit disparaître \n\nLes briques se cassent en trop de morceaux et clignotent bizarrement, peut etre cherche sur internet (description/images/animations) comment c'est censé se casser, tu peux me demander des url au proxy d'environnement si besoin"
+empreinte = "sha256:6c3b82c1789365568030bbc86384935354f3a4eb8bc97ddb841315a803a171b0"

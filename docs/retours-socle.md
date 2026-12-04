@@ -36,3 +36,34 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   traduire les fins de ligne (`newline=""`), et ne pas citer comme texte un
   fichier binaire.
 - **Reporté** : non.
+
+## 2026-12-04 — Les réveils de reprise d'une session finie restent armés, et tirent pour rien
+
+- **Vu** : J-2026-12-04-T. Un réveil « Reprise après limite (semaine) »
+  de la session du lot L-0015, armé le 2 décembre pour le 8, était
+  encore actif deux jours après l'archivage de cette session ; l'humain
+  dit voir parfois de vieilles sessions se réveiller pour rien. Dans
+  cette session aussi, le réveil des cinq heures a tiré à 7 h 46 UTC
+  sans objet : le tour d'avant avait fini normalement, en attendant la
+  réponse de l'humain.
+- **Ce qui se passe** : le skill `socle-resume` garde les deux réveils
+  d'un tour à l'autre, et ne les retire qu'au rangement d'une session
+  qui passe la main, ou quand l'humain dit d'arrêter. Une session qui
+  finit en attendant l'humain, sans passation (il continue ailleurs, ou
+  l'archive), garde les siens. La session suivante les voit, mais le
+  même skill lui interdit d'y toucher sans que l'humain le demande : elle
+  ne peut que les lui signaler.
+- **La cause** : rien ne retire les réveils d'une session qui n'a plus
+  de lot en cours ; et la règle « ne pas toucher au réveil d'une autre
+  session » vaut aussi pour une session archivée, qui ne reprendra
+  jamais rien.
+- **L'effet** : des sessions archivées se réveillent pour rien, chacune
+  coûte un tour (une vérification) et surprend l'humain ; les sessions
+  suivantes lui en reparlent à chaque fin de tour.
+- **Ce qui le corrigerait** : retirer les réveils à la fin d'un tour qui
+  attend l'humain sans lot en cours (rien à reprendre), quitte à les
+  réarmer au tour suivant qui agit ; et laisser une session désactiver
+  d'elle-même les réveils de reprise d'une session archivée du même
+  dépôt, en le disant au récap, plutôt que d'attendre la demande de
+  l'humain.
+- **Reporté** : non.

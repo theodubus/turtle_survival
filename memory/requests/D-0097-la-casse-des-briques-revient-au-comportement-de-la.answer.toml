@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0097-la-casse-des-briques-revient-au-comportement-de-la.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Non la l'alternance ne les fais pas tourner mais juste clignoter, c'est horrible le rendu, refais quelque chose de plus proche du comportement d'avant (itération 1) mais avec des blocs un peu moins symétriques/un peu plus désordonnés"
+empreinte = "sha256:468a1fba02375d23c49094bd4343c352269a63c37cca343814a47f8787e5f7f8"

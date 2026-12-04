@@ -142,3 +142,21 @@ plus une entrée `pour : humain` du backlog : il s'ajoute au fichier
 `docs/retours-socle.md`, que l'humain relit quand il veut et reporte dans
 le dépôt du socle. Un retour qui bloque garde sa voie : une entrée du
 backlog, ou une demande.
+
+## C-0018 — Chaque animation proposée se reconstruit, même après un changement de session ; le code validé suffit
+
+> statut : en vigueur · source : J-2026-12-04-S · date : 2026-12-04
+
+> « Oui pour la consigne, ou en tout cas je veux que chaque animations  que tu me proposes puisse être reconstruite, meme apres un changement de session, pour pouvoir retrouver les regles et facon de construire facilement
+>
+> Pas besoin de conserver le script pour chaque version intermédiaire, si je valide une nouvelle version de l'animation, ce code suffit »
+
+Réponse à la question de l'agent, après la variante de la chenille faite
+hors du dépôt et perdue (J-2026-12-04-Q) : toute animation montrée à
+l'humain (une scène, un aperçu, une variante proposée à côté) sort d'un
+script du dépôt, commité et poussé avec ce qu'il montre, qu'une session
+neuve relance et lit pour en retrouver les règles et la construction ;
+jamais d'un script laissé dans le dossier temporaire de la session. Une
+variante est un réglage de ce script, pas un script à part. Quand
+l'humain valide une version, c'est son code qui se garde ; les versions
+intermédiaires n'ont pas à garder le leur.

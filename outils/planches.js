@@ -7,11 +7,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { crc32, deflateSync, inflateSync } from 'node:zlib';
+import * as blocs from './creations/blocs.js';
 import * as koopa from './creations/koopa.js';
 import * as magikoopa from './creations/magikoopa.js';
 
 // Les modules de création que nomment les recettes (`creation`, ADR-0008).
-const CREATIONS = { koopa, magikoopa };
+const CREATIONS = { blocs, koopa, magikoopa };
 
 const SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
