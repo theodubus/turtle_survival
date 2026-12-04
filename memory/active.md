@@ -15,12 +15,12 @@ proposée sort d'un script du dépôt.
 
 ## Prochaines étapes
 
-1. Session suivante, sur « reprends » : réafficher les planches
-   (C-0015@45082cb7) — restent la 7 (`blocks.png`), la 9
+1. L'humain choisit la planche suivante sur l'aperçu réaffiché
+   (J-2026-12-04-U) — restent la 7 (`blocks.png`), la 9
    (`dark-bowser.png`), la 10 (`mario-overworld.png`), la 11
-   (`bowser-overworld.png`) — ; l'humain choisit et dit quoi extraire
-   (C-0014@ff8d2779) ; le lot de la planche, ses animations faites par un
-   script du dépôt (C-0018@a033b804).
-2. La pull request de ce lot porte aussi D-0093, C-0018 et la passation
-   de J-2026-12-04-S, restés sur la branche.
+   (`bowser-overworld.png`) — et dit quoi en extraire (C-0014@ff8d2779) ;
+   puis le lot de la planche, ses animations faites par un script du
+   dépôt (C-0018@a033b804).
+2. La pull request de ce lot porte aussi D-0093, C-0018@a033b804, J-2026-12-04-S à
+   J-2026-12-04-U et B-0039, restés sur la branche.
 3. Ensuite B-0015, JA-0004.
