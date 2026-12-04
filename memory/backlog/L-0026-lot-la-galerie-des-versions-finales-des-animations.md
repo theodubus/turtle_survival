@@ -9,3 +9,9 @@ Ouverte pendant L-0025, elle vient après lui. Fichiers : le script
 `outils/galerie.py`, le dossier `galerie/` qu'il écrit (les GIF, la page
 `README.md`, le manifeste `galerie.json`), et un test neuf,
 `tests/galerie.test.js`.
+
+## Revues
+
+### Passe 1 — 2026-12-04
+
+Commits : 0de6b37..89a6dc9
