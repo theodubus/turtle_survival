@@ -8,19 +8,19 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 B-0028 : les planches, une à une selon C-0014@ff8d2779 ; les 1 à 6 et 8
 faites (L-0024, J-2026-12-03-AP).
 
-Les scènes (B-0036, B-0037, B-0038) livrées et validées (D-0093) :
-L-0025 à L-0029 fusionnés sur `main` (theodubus/turtle_survival#29 et #30,
-J-2026-12-04-N, J-2026-12-04-S). C-0018@a033b804 : chaque animation
-proposée sort d'un script du dépôt.
+L-0030, la planche 7 (D-0094@f8e3c77c) : les huit éléments extraits
+(T-0058), la casse des deux blocs de brique (T-0059) et l'activation du
+« ? » (T-0060) créées par `outils/creations/blocs.js` ; les aperçus de
+`sources/apercus/blocs/` montrés à l'humain (J-2026-12-04-W). Rien dans
+`assets/` avant sa validation.
 
 ## Prochaines étapes
 
-1. L'humain choisit la planche suivante sur l'aperçu réaffiché
-   (J-2026-12-04-U) — restent la 7 (`blocks.png`), la 9
-   (`dark-bowser.png`), la 10 (`mario-overworld.png`), la 11
-   (`bowser-overworld.png`) — et dit quoi en extraire (C-0014@ff8d2779) ;
-   puis le lot de la planche, ses animations faites par un script du
-   dépôt (C-0018@a033b804).
-2. La pull request de ce lot porte aussi D-0093, C-0018@a033b804, J-2026-12-04-S à
-   J-2026-12-04-U et B-0039, restés sur la branche.
-3. Ensuite B-0015, JA-0004.
+1. L'humain regarde les aperçus et dit ce qu'il garde, ou ce qu'il faut
+   changer (un réglage du module ou du script, C-0018@a033b804).
+2. Après sa validation : les frames dans `assets/`, la galerie refaite
+   (le rythme de 40 ms des animations créées dans ses `RYTHMES`), le test
+   qui les redonne à l'octet ; la revue du lot ; la pull request, qui
+   porte aussi D-0093, C-0018@a033b804, J-2026-12-04-S à J-2026-12-04-W
+   et B-0039.
+3. Ensuite la planche suivante (9, 10 ou 11), puis B-0015, JA-0004.
