@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0039 — La branche claude/youthful-mccarthy-7zphxp est supprimée de GitHub
 
-> statut : ouvert · origine : J-2026-12-04-U · pour : humain · lu : backlog@b0020b08 · réserve : ménage sur GitHub, que seul l'humain peut faire : l'origine refuse la suppression à la session · trié : L-0029
+> statut : fait · origine : J-2026-12-04-U · pour : humain · lu : backlog@b0020b08 · réserve : ménage sur GitHub, que seul l'humain peut faire : l'origine refuse la suppression à la session · trié : L-0029 · ref : J-2026-12-04-X
 
 La passation de J-2026-12-04-S a été écrite sur
 `claude/youthful-mccarthy-7zphxp`, que la branche de travail
@@ -13,4 +13,4 @@ dépôt : https://github.com/theodubus/turtle_survival/branches.
 
 ## Satisfait quand
 
-- [ ] la branche `claude/youthful-mccarthy-7zphxp` n'existe plus sur GitHub
+- [x] la branche `claude/youthful-mccarthy-7zphxp` n'existe plus sur GitHub
