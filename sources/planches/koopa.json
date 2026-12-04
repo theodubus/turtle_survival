@@ -1,5 +1,6 @@
 {
     "planche": "koopa-troopa.png",
+    "creation": "koopa",
     "animations": [
         {
             "nom": "koopa_vert",

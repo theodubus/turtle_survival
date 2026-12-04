@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0082-koopa-la-rentree-en-huit-directions-t-0050-les-ape.md, dont l'empreinte suit.
+reponse = "changer"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "C'est globalement bien, juste (meme si ça n'impacte pas les images elles même) je trouve pa rentrée dans la carapace un poil rapide, juste pour voir, tu peux me produire un gif ou c'est un peu plus lent ?\n\nConcernant les frames elles même c'est bien sauf pour l'animation haut et haut côté ou les chaussures se décalent et disparaissent au lieu de rentrer dans la carapace \n\n---\n\nAussi : tel que c'est stocké, les gifs sont mis en bazar dans des dossiers par animation, mélangeant les versions intermédiaires et finale, possible d'avoir un endroit clean avec toutes les versions finales ? Et potentiellement un markdown ou autre qui les intègre ou je puisse les visualiser facilement"
+empreinte = "sha256:e47ebd3f52182f33c671c8ea0ee3f1d99317316fa46ad6bdb325ea193cf4dfcb"

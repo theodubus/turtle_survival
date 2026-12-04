@@ -1,5 +1,7 @@
 # Aperçus du koopa (planches 2 et 5, L-0024) : la marche en trois couleurs, la rentrée dans la
 # carapace, la carapace qui tourne, puis vite, et leur enchaînement, lus dans les frames que l'outil écrit.
+# La rentrée dans les huit directions (T-0050), créée par outils/creations/koopa.js, quand les frames
+# l'ont : la recette avec sa création (`"creation": "koopa"`).
 #   node outils/extraire-planche.js sources/planches/koopa.json <frames>   (ou les frames de assets/)
 #   python3 sources/apercus/koopa/apercus.py <frames> <sortie>
 # Les directions bg, g et hg ne sont pas stockées : ce sont les retournements de bd, d et hd
@@ -167,6 +169,55 @@ def enchainement():
     ecrire(images, "7-marche-rentre-tourne-vite.gif", durees)
 
 
+def rentre_huit_directions():
+    """Trois rosaces de huit directions, une par couleur : un pas de marche, la rentrée, la carapace
+    tenue ; puis la feuille des frames, la marche (sa frame 1) en tête de chaque direction."""
+    CW, CH = W * K + 16, H * K + 26
+    PW = 3 * CW + 10
+    suite = [("marche", n) for n in range(8)] + [("rentre", n) for n in range(5)] + [("tenue", 4)] * 8
+    MS_R = {"marche": 100, "rentre": 90, "tenue": 90}
+    images = []
+    for phase, n in suite:
+        toile = Image.new("RGBA", (3 * PW, 3 * CH + 34), FOND)
+        d = ImageDraw.Draw(toile)
+        d.text((8, 6), "La rentrée du koopa en huit directions — h, hd, d, b créées ; bg, g, hg retournées",
+               font=FB, fill=ENCRE)
+        for c, (anim, couleur) in enumerate(COULEURS):
+            ox = c * PW
+            d.text((ox + PW // 2 - 20, 3 * CH + 14), couleur, font=FB, fill=ENCRE)
+            for s, (gx, gy) in GRILLE.items():
+                x = ox + gx * CW + CW // 2
+                y = 30 + gy * CH + H * K + 4
+                d.line((x - W * K // 2, y, x + W * K // 2, y), fill=SOL)
+                frames = direction(anim, s) if phase == "marche" else direction(f"{anim}_rentre", s)
+                poser(toile, frames[n], x, y)
+                d.text((ox + gx * CW + 4, 30 + gy * CH), s, font=F, fill=ENCRE)
+        images.append(toile)
+    ecrire(images, "8-rentre-huit-directions.gif", [MS_R[p] for p, _ in suite])
+    # la feuille : par couleur, une ligne par direction stockée, la marche puis les cinq frames
+    CW2 = W * K + 8
+    BW = 6 * CW2 + 20
+    lignes = ["h", "hd", "d", "bd", "b"]
+    feuille = Image.new("RGBA", (3 * BW + 16, len(lignes) * (H * K + 24) + 40), FOND)
+    d = ImageDraw.Draw(feuille)
+    for c, (anim, couleur) in enumerate(COULEURS):
+        ox = 8 + c * BW
+        d.text((ox, 6), f"{couleur} : marche 1, rentrée 1 à 5", font=FB, fill=ENCRE)
+        for l, s in enumerate(lignes):
+            oy = 30 + l * (H * K + 24)
+            frames = [direction(anim, s)[0]] + direction(f"{anim}_rentre", s)
+            for n, im in enumerate(frames):
+                x = ox + n * CW2 + CW2 // 2
+                y = oy + H * K
+                d.rectangle((x - W * K // 2, y - H * K, x + W * K // 2 - 1, y - 1), outline=SOL)
+                poser(feuille, im, x, y)
+            d.text((ox - 2 + 2, oy + H * K + 2), s, font=F, fill=ENCRE)
+    feuille.save(os.path.join(OUT, "9-rentre-huit-directions-frames.png"))
+    print("9-rentre-huit-directions-frames.png", feuille.size)
+
+
 marche_trois_couleurs()
 rentre_et_carapaces()
 enchainement()
+if os.path.exists(os.path.join(A, "koopa_vert_rentre", "h_1.png")):
+    rentre_huit_directions()

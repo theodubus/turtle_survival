@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0088-les-quatre-scenes-d-animations-b-0036-valider-ou-c.md, dont l'empreinte suit.
+reponse = "changer"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Tortue : fait rebondir la tortue pas que gauche/droite, on peut imaginer que les goombats viennent de tous les côtés et que la tortue rebondit avec des angles plausibles dessus (et carapace un peu plus rapide aussi\n\nWiggler : il est censé être plus rapide quand énervé \n\nMagikoopa : tu t'es revu avant de m'envoyer l'animation ?? La boule est beaucoup trop haute, et à la fin apres le demi tout pendant le vol le magikoopa est coupé \nAussi, fais le attendre que le goomba soit retombé avant de monter sur son balai\n\nCage : ombre pas naturelle ici, change ou n'en mets pas, et la transition entre groupés -> individuels qui se dispersent n'est pas du tout naturelle on a une coupure, alors qu'avant tu avaus réussi a me produire une transition clean imperceptible"
+empreinte = "sha256:a52dcc388ceb1ab56fbb18955fa3284f518f2442e38d43647de66262c2dfe53f"

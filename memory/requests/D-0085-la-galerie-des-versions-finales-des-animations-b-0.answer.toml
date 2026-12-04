@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0085-la-galerie-des-versions-finales-des-animations-b-0.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Ok pour les tests\nOk pour gallerie \n\nPour les chaussures : la version hd a ses chaussures un peu décalées vers la droite quand elles rentrent, typiquement la chaussure gauche esr au niveau du troue de la queue au milieu, il faudrait décaler ça vers la gauche un peu \n\nMerci pour l'aperçu plus lent c'était juste pour voir, laissons a 90 pour l'instant on verra à l'usage si on a besoin de changer \n\nMets à jour les frames, redonne les aperçus et aussi donne le lien vers le md d'animations et dossier d'animations quand c'est fait"
+empreinte = "sha256:dd9a389968e843821188a70270cdf887b5c6c5f978bb54a4adb49ae14aef3f67"
