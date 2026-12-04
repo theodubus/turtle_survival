@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0089-les-scenes-revues-b-0036-la-chenille-a-sa-vitesse.md, dont l'empreinte suit.
+reponse = "changer"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Ok pour chenille et goombas \n\nPour tortue : mon gif que j'ai telechargé lag carrément, c'est normal ? Ça se corrige ? \n\nPour magikoopa :\n- ça lag aussi un peu (meme si moins)\n- la boule de feu est générée un peu proche de magikoopa, fais la apparaître un poil plus loin de lui vers la droite\n- le \"saut\" du goomba, fais le décoller et atterrir un peu plus rapidement\n\n\nNe fais pas ces modifications dans cette session, elle a largement dépassé son contexte, fais une passation automatique maintenant et fais lancer le travail par la nouvelle session"
+empreinte = "sha256:a73f5331d1d93ae8e21b1989b7b762a71d660fd58aac4efa6ab601db3d09a31e"
