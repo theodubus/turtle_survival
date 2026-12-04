@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0030 — Lot — la planche 7 : les blocs de brique qui se cassent et le bloc « ? » activé
 
-> statut : en cours · origine : J-2026-12-04-V · lu : backlog@67b88430 · après : L-0029, T-0058, T-0059, T-0060 · utilisation-début : 29 %, 50 %
+> statut : fait · origine : J-2026-12-04-V · lu : backlog@67b88430 · après : L-0029, T-0058, T-0059, T-0060 · utilisation-début : 29 %, 50 % · ref : ce commit · utilisation-fin : 20 %, 57 %
 
 La planche 7, `sources/planches/blocks.png`, traitée à la demande de
 l'humain (D-0094@f8e3c77c), selon C-0014@ff8d2779 : les éléments extraits
