@@ -1,0 +1,10 @@
+{
+    "planche": "dark-bowser.png",
+    "animations": [
+        {
+            "nom": "player_fantome",
+            "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"],
+            "grilles": [{ "x": 0, "y": 0, "largeur": 82, "hauteur": 78, "colonnes": 4, "lignes": 8 }]
+        }
+    ]
+}

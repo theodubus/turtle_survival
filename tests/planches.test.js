@@ -1393,3 +1393,54 @@ describe('les blocs (planche 7, L-0030)', () => {
         }
     });
 });
+
+describe('Dark Bowser (planche 9, L-0031)', () => {
+    // La recette refait l'extraction d'où vient l'ancien `player_fantome`
+    // (T-0061) : les huit premières rangées, quatre frames chacune, sur la
+    // grille de la planche elle-même, 82 × 78, chaque sprite posé par le bout
+    // de sa traîne sur le bas de sa cellule.
+    const recette = JSON.parse(planche('dark-bowser.json'));
+    const sa = lirePng(planche('dark-bowser.png'));
+
+    it('la recette de la planche 9 donne Dark Bowser qui flotte, en huit directions de quatre frames, toutes de 78 × 76', () => {
+        const frames = extraireAnimation(sa, recette.animations[0]);
+        expect(recette.animations.map((a) => a.nom)).toEqual(['player_fantome']);
+        expect(frames.map((f) => f.nom)).toEqual(nomsDesFrames(32, ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']));
+        expect(new Set(frames.map((f) => `${f.image.largeur}×${f.image.hauteur}`))).toEqual(new Set(['78×76']));
+    });
+
+    it('les cellules de la planche 9 ne coupent aucun sprite, et chaque pixel des huit rangées tombe dans une seule', () => {
+        const fond = couleurDeFond(sa);
+        const plein = (x, y) => pixel(sa, x, y).some((v, i) => v !== fond[i]);
+        const [grille] = recette.animations[0].grilles;
+        const liste = cellules(grille);
+        const couverture = new Uint8Array(sa.largeur * sa.hauteur);
+        for (const c of liste) {
+            for (let x = c.x; x < c.x + c.largeur; x++) {
+                for (const y of [c.y, c.y + c.hauteur - 1]) expect(plein(x, y), `(${x}, ${y})`).toBe(false);
+                for (let y = c.y; y < c.y + c.hauteur; y++) couverture[y * sa.largeur + x] += 1;
+            }
+            for (const x of [c.x, c.x + c.largeur - 1]) {
+                for (let y = c.y; y < c.y + c.hauteur; y++) expect(plein(x, y), `(${x}, ${y})`).toBe(false);
+            }
+        }
+        // Les huit rangées occupent la planche de y 0 à 623, sur 330 pixels de large.
+        let hors = 0;
+        let deux = 0;
+        for (let y = 0; y < 624; y++) {
+            for (let x = 0; x < 330; x++) {
+                if (!plein(x, y)) continue;
+                const n = couverture[y * sa.largeur + x];
+                if (n === 0) hors += 1;
+                if (n > 1) deux += 1;
+            }
+        }
+        expect([hors, deux]).toEqual([0, 0]);
+    });
+
+    it('les rangées 9 à 16 de la planche 9 redisent les rangées 1 à 8, pixel pour pixel : la recette ne les prend pas', () => {
+        const haut = decouper(sa, { x: 0, y: 0, largeur: 330, hauteur: 624 });
+        const bas = decouper(sa, { x: 0, y: 624, largeur: 330, hauteur: 624 });
+        expect(Buffer.from(bas.pixels).equals(Buffer.from(haut.pixels))).toBe(true);
+    });
+});
