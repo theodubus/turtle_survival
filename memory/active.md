@@ -10,10 +10,10 @@ faites (L-0024, J-2026-12-03-AP).
 
 L-0025 : T-0050, la rentrée du koopa en `h`, `hd`, `d`, `b` créée par
 `outils/creations/koopa.js` (J-2026-12-03-AQ), revue avec l'humain
-(D-0080 à D-0082, J-2026-12-04-A). Dans l'arbre, non commités : les
-chaussures qui montent dans la carapace, le test de D-0081 qu'elles
-changent, les aperçus 8 et 9 ; ils attendent l'accord de l'humain sur ce
-test. Rien dans `assets/` avant sa validation.
+(D-0080 à D-0082, J-2026-12-04-A). Dans un stash local (`git stash
+list`) : les chaussures qui montent dans la carapace, le test de D-0081
+qu'elles changent, les aperçus 8 et 9 ; ils attendent l'accord de
+l'humain sur ce test. Rien dans `assets/` avant sa validation.
 
 B-0034, la galerie des versions finales : sa question d'intention posée.
 
