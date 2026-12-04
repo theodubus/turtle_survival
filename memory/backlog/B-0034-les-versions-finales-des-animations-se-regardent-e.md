@@ -41,7 +41,8 @@ forme recommandée : « Ok pour gallerie » (D-0085@65d953ab).
   animation absente, en trop, ou changée depuis son GIF, en disant de
   relancer le script.
 - **Les aperçus** de `sources/apercus/` restent tels quels, comme
-  brouillons : D-0085 ne tranche pas leur sort, demandé à l'humain.
+  brouillons : « on garde de côté comme ça les anciens appercus »
+  (D-0087).
 
 ## Satisfait quand
 

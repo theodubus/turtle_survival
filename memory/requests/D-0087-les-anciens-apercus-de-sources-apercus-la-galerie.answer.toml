@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0087-les-anciens-apercus-de-sources-apercus-la-galerie.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Oui on garde de côté comme ça les anciens appercus \n\nEt je valide les koopas hd, maintenant tu peux reprendre"
+empreinte = "sha256:0c60ef19d26a25e801496c84c5dc96d4a9ce126ed8921f0d4d628f099a77d826"
