@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0051 — La galerie des versions finales : outils/galerie.py refait galerie/ depuis assets/, sa page par personnage, et un test qui la dit à jour
 
-> statut : ouvert · origine : J-2026-12-04-B · besoin : B-0034 · lu : backlog@7a15ec93
+> statut : ouvert · origine : J-2026-12-04-B · besoin : B-0034 · lu : backlog@c0057b8d
 
 La forme que l'humain a validée (D-0085@65d953ab), écrite en
 spécification dans B-0034 : un script, `outils/galerie.py`, refait le
