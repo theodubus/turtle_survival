@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0100-b-0028-quelle-planche-de-l-apercu-reaffiche-traite.md, dont l'empreinte suit.
+reponse = "9"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Planche 9 dark bowser\n\nDeja voir si j'avais correctement extrait les frames a l'époque en faisant le meme extract et en comparant \n\nEt analyse la planche et regarde ce qui est faisable \n\n(Dans une autre session, on est à 500k tokens)"
+empreinte = "sha256:9bfc67e27dfd614ecd846f3e45d8eff9d02ae178c1b189f7d5d56e06a0362851"
