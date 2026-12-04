@@ -5,22 +5,23 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-B-0028 (D-0036), avant B-0015 (D-0037) puis B-0025 : les planches, une à
-une selon C-0014@ff8d2779 ; les 1, 2, 3, 4, 5, 6 et 8 sont faites, le
-koopa des 2 et 5 dans `assets/` (L-0024, J-2026-12-03-AP).
+B-0028 : les planches, une à une selon C-0014@ff8d2779 ; les 1 à 6 et 8
+faites (L-0024, J-2026-12-03-AP).
 
-L-0025 en cours : T-0050, la rentrée du koopa dans sa carapace créée en
-`h`, `hd`, `d` et `b` par `outils/creations/koopa.js`, `bd` venant de la
-planche 5, en trois couleurs (J-2026-12-03-AQ). Premier jet commité, les
-aperçus 8 et 9 montrés à l'humain ; la recette ne nomme pas encore la
-création : rien dans `assets/` avant sa validation.
+L-0025 : T-0050, la rentrée du koopa en `h`, `hd`, `d`, `b` créée par
+`outils/creations/koopa.js` (J-2026-12-03-AQ), revue avec l'humain
+(D-0080 à D-0082, J-2026-12-04-A). Dans l'arbre, non commités : les
+chaussures qui montent dans la carapace, le test de D-0081 qu'elles
+changent, les aperçus 8 et 9 ; ils attendent l'accord de l'humain sur ce
+test. Rien dans `assets/` avant sa validation.
+
+B-0034, la galerie des versions finales : sa question d'intention posée.
 
 ## Prochaines étapes
 
-1. L-0025 : la réponse de l'humain aux aperçus 8 et 9 ; ses changements
-   faits et remontrés, une image par message (J-2026-12-03-AN). Validée :
-   consigner sa réponse, la recette nomme `"creation": "koopa"`, la liste
-   attendue du premier test du koopa change (rentrée : 5 → 25 frames,
-   avec son accord), les frames versées dans `assets/`, puis la revue.
-2. La planche suivante, l'aperçu des planches réaffiché
-   (C-0015@45082cb7) ; B-0015, puis JA-0003, puis JA-0004.
+1. L-0025 : l'accord sur le test, puis commit ; la validation de la
+   rentrée ; la recette nomme `"creation": "koopa"`, la liste attendue du
+   premier test du koopa change (5 → 25 frames, avec son accord), les
+   frames versées dans `assets/`, la revue.
+2. B-0034 : sa spécification d'après la réponse, puis son lot.
+3. La planche suivante, réaffichée (C-0015@45082cb7) ; B-0015, JA-0004.
