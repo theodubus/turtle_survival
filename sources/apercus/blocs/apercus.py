@@ -1,6 +1,6 @@
-# Aperçus des blocs (planche 7, L-0030) : les éléments extraits, la casse des deux blocs de brique
-# et l'activation du bloc « ? », créées par outils/creations/blocs.js, lus dans les frames que
-# l'outil écrit :
+# Aperçus des blocs (planche 7, L-0030) : les éléments extraits, la grosse brique sans herbe, la
+# casse des blocs de brique et l'activation du bloc « ? », créées par outils/creations/blocs.js,
+# lus dans les frames que l'outil écrit :
 #   node outils/extraire-planche.js sources/planches/blocks.json <frames>   (ou les frames de assets/)
 #   python3 sources/apercus/blocs/apercus.py <frames> <sortie>
 # Chaque GIF tient le bloc entier, joue l'animation à IMAGE ms par frame (le rythme pour lequel le
@@ -41,7 +41,8 @@ def agrandi(im, k=K):
 def elements():
     """Les huit éléments extraits, côte à côte, à leur taille relative."""
     lignes = [
-        ("Le gros bloc de brique et ses débris", ["bloc_brique_gros", "bloc_brique_gros_eclat", "bloc_brique_gros_morceau"]),
+        ("Le gros bloc de brique, sans son herbe, et ses débris",
+         ["bloc_brique_gros", "bloc_brique_gros_sans_herbe", "bloc_brique_gros_eclat", "bloc_brique_gros_morceau"]),
         ("Le petit bloc de brique et ses débris", ["bloc_brique_petit", "bloc_brique_petit_eclat", "bloc_brique_petit_morceau"]),
         ("Le bloc « ? » et sa version vide", ["bloc_question", "bloc_vide"]),
     ]
@@ -87,6 +88,7 @@ def gif(anim, titre, fichier):
 
 elements()
 gif("bloc_brique_gros_casse", "Le gros bloc de brique qui se casse", "2-gros-bloc-casse.gif")
-gif("bloc_brique_petit_casse", "Le petit bloc de brique qui se casse", "3-petit-bloc-casse.gif")
-gif("bloc_question_active", "Le bloc « ? » activé", "4-bloc-question-active.gif")
+gif("bloc_brique_gros_sans_herbe_casse", "Le gros bloc sans herbe qui se casse", "3-gros-bloc-sans-herbe-casse.gif")
+gif("bloc_brique_petit_casse", "Le petit bloc de brique qui se casse", "4-petit-bloc-casse.gif")
+gif("bloc_question_active", "Le bloc « ? » activé", "5-bloc-question-active.gif")
 print("aperçus écrits sous", OUT)
