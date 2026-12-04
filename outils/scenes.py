@@ -104,6 +104,26 @@ def dessiner(poses):
     return toile
 
 
+def debordements(nom, etat, duree):
+    """Les poses en l'air (levées : le vol, la parabole) dont le sprite sort par le haut ou par le bas
+    de la scène : aucune ne le doit ; au sol, entrer et sortir par un bord est voulu."""
+    vus = set()
+    for t in range(0, duree, TIC):
+        for p in etat(t):
+            im, (ax, ay) = image(p.nom, p.serie, p.n)
+            b = im.getbbox()
+            if not b:
+                continue
+            haut = round(p.y - p.z) - ay + b[1]
+            bas = round(p.y - p.z) - ay + b[3]
+            gauche, droite = round(p.x) - ax + b[0], round(p.x) - ax + b[2]
+            dedans = droite > 0 and gauche < LARGEUR
+            if p.z > 0 and dedans and (haut < 0 or bas > HAUTEUR) and (p.nom, t // 1000) not in vus:
+                vus.add((p.nom, t // 1000))
+                print(f"  {nom} : {p.nom} sort {'par le haut' if haut < 0 else 'par le bas'} à {t} ms")
+    return len(vus)
+
+
 def ecrire(nom, etat, duree):
     """Écrit le GIF d'une scène : `etat(t)` rend les poses à l'instant t (ms), de 0 à `duree` ; une
     image par changement, de la durée qu'elle tient."""
@@ -142,36 +162,60 @@ def pas(t, debut, ms):
     return max(0, (t - debut) // ms)
 
 
-# --- 1. La cage des goombas (T-0052) : la cage fermée, qui se tord, casse, puis cède ; les goombas
-# libres, puis chacun s'en va dans sa direction. Le rythme des aperçus validés : 90 ms (J-2026-12-02).
+# --- 1. La cage des goombas (T-0052) : l'enchaînement que l'humain a jugé propre (J-2026-12-02-AZ,
+# D-0043), à 90 ms par frame : cinq poussées, chacune culminant à la frame 8 ; la cage fermée plie à
+# la deuxième, casse à la quatrième, cède à la cinquième ; le groupe retombe au repos (libre_1) ; les
+# huit goombas qui le font le remplacent, chacun la frame b_5 de la marche à sa place (mesurée :
+# posés de l'arrière vers l'avant, ils redonnent libre_1 à 9 pixels près) ; puis chacun se tourne
+# et part dans la direction de sa place, à 2,5 pixels par frame, les plus au bord d'abord.
+PLACES_CAGE = [(21, 19), (2, 22), (38, 26), (7, 31), (26, 34), (-1, 36), (39, 36), (14, 37)]
+
+
 def cage():
     G = 90
     cx, cy = 160, 112
-    phases = [("fermee", 14), ("tordue", 14), ("cassee", 14), ("libre", 14)]
-    fin_cage = sum(n for _, n in phases) * G
-    # huit goombas, deux rangées de quatre comme dans la cage, chacun vers une direction
-    places = [(-18, -8, "hg"), (-6, -9, "h"), (6, -9, "hd"), (18, -8, "d"),
-              (-18, 2, "g"), (-6, 3, "bg"), (6, 3, "b"), (18, 2, "bd")]
-    vitesse = 2.5   # pixels par image de marche
-    duree = fin_cage + 40 * G
+    un = list(range(1, 15))
+    poussees = [[("fermee", n) for n in un],
+                [("fermee", n) for n in un[:7]] + [("tordue", n) for n in un[7:]],
+                [("tordue", n) for n in un],
+                [("tordue", n) for n in un[:7]] + [("cassee", n) for n in un[7:]],
+                [("cassee", n) for n in un[:7]] + [("libre", n) for n in un[7:]],
+                [("libre", 1)] * 3]
+    suite = [f for p in poussees for f in p]
+    fin_cage = len(suite) * G
+    # les goombas : leur appui dans la scène, celui de b_5 posé à sa place dans libre_1
+    im_cage, (acx, acy) = image("goomba_cage", "libre", 1)
+    im_g, (agx, agy) = image("goomba", "b", 5)
+    places = [(cx - acx + x + agx, cy - acy + y + agy) for x, y in PLACES_CAGE]
+    mx = sum(x for x, _ in places) / 8
+    my = sum(y for _, y in places) / 8
+    # chacun sa direction, celle de sa place vue du milieu, les huit toutes différentes
+    angles = sorted(range(8), key=lambda i: math.atan2(places[i][1] - my, places[i][0] - mx) % (2 * math.pi))
+    ordre_dirs = ["d", "bd", "b", "bg", "g", "hg", "h", "hd"]
+    def ecart(r):
+        return sum(abs(((math.degrees(math.atan2(places[i][1] - my, places[i][0] - mx)) - 45 * ((k + r) % 8)) + 180) % 360 - 180)
+                   for k, i in enumerate(angles))
+    r = min(range(8), key=ecart)
+    dirs = {i: ordre_dirs[(k + r) % 8] for k, i in enumerate(angles)}
+    # les plus au bord partent d'abord, une frame après l'autre, après trois frames au repos
+    loin = sorted(range(8), key=lambda i: -math.dist(places[i], (mx, my)))
+    depart = {i: 3 + 2 * rang for rang, i in enumerate(loin)}
+    vitesse = 2.5
+    duree = fin_cage + 60 * G
 
     def etat(t):
         if t < fin_cage:
-            k = t // G
-            for etat_cage, n in phases:
-                if k < n:
-                    return [Pose("goomba_cage", etat_cage, k + 1, cx, cy, ombre=56)]
-                k -= n
-        poses = []
+            e, n = suite[t // G]
+            return [Pose("goomba_cage", e, n, cx, cy)]
         k = pas(t, fin_cage, G)
-        for i, (dx, dy, d) in enumerate(places):
-            # chacun part à son tour, d'une image après le précédent
-            depart = i % 4
-            avance = max(0, k - depart)
-            ux, uy = vers(d)
-            x = cx + dx + ux * vitesse * avance
-            y = cy + dy + uy * vitesse * avance
-            poses.append(Pose("goomba", d, k + 1 + i, x, y, ombre=14))
+        poses = []
+        for i, (x, y) in enumerate(places):
+            a = k - depart[i]
+            if a < 0:
+                poses.append(Pose("goomba", "b", 5, x, y))
+                continue
+            ux, uy = vers(dirs[i])
+            poses.append(Pose("goomba", dirs[i], a + 1, x + ux * vitesse * a, y + uy * vitesse * a))
         return poses
 
     return etat, duree
@@ -200,18 +244,21 @@ def magikoopa():
     debuts += [t_attaque + P - C] + [t_attaque + P + A * i for i in range(n_attaque - TIR + 1)]
     t_tir = t_attaque + P
     t_fin_attaque = t_attaque + P + A * (n_attaque - TIR + 1)
-    # la montée sur le balai, vers la droite : 16 frames à 70 ms (aperçu validé)
+    # la montée sur le balai, vers la droite : 16 frames à 70 ms (aperçu validé), une fois le
+    # goomba retombé et sa bouffée finie (D-0088)
     n_montee = nombre("magikoopa_monte_balai", "d")
-    t_vol = t_fin_attaque + n_montee * 70
     # le vol : 3 frames à 120 ms (aperçu validé), 60 pixels par seconde, à 14 pixels du sol après
     # s'être levé ; un trajet qui tourne, chaque segment dans la direction la plus proche
-    trajet = [(x_arret, sol), (170, sol - 10), (240, sol - 50), (235, 30), (160, 30), (95, 70), (-50, 115)]
+    # (le haut du magikoopa en vol est à 41 pixels au-dessus de son appui : le trajet reste sous
+    # y = 70, pour qu'il ne sorte pas par le haut, D-0088)
+    trajet = [(x_arret, sol), (175, sol - 6), (235, 96), (240, 74), (170, 74), (110, 100), (-50, 112)]
     longueurs = [math.dist(a, b) for a, b in zip(trajet, trajet[1:])]
     v_vol, z_vol = 60, 14
     duree_vol = int(sum(longueurs) / v_vol * 1000)
-    # le goomba vient de la droite, 1,5 pixel par frame à 90 ms ; la boule de feu part de la baguette
-    gx0, g_pas, G = 330, 1.5, 90
-    bx0, bz = x_arret + 22, 26
+    # le goomba vient de la droite, 2 pixels par frame à 90 ms ; la boule de feu part du bout de la
+    # baguette, mesuré sur la frame du tir : 13 pixels devant l'appui, 14 au-dessus (D-0088)
+    gx0, g_pas, G = 300, 2, 90
+    bx0, bz = x_arret + 15, 13
 
     def x_goomba(t):
         return gx0 - g_pas * pas(t, 0, G)
@@ -229,10 +276,14 @@ def magikoopa():
     # hauteur 4 h (i/N)(1 - i/N), h = 64, 3,5 pixels par frame vers la droite ; l'envol aux trois
     # premières, la montée, en feu aux trois du sommet, la descente ; puis la bouffée, 6 frames
     N, H, AV = 18, 64, 3.5
+    if gx_impact + AV * N > LARGEUR - 24:
+        raise SystemExit("le goomba en feu retomberait hors de la scène")
     t_saut = t_impact + 3 * G
     t_sol = t_saut + N * G
     t_fin_bouffee = t_sol + 6 * G
-    duree = max(t_vol + duree_vol, t_fin_bouffee) + 600
+    t_montee = max(t_fin_attaque, t_fin_bouffee + G)
+    t_vol = t_montee + n_montee * 70
+    duree = t_vol + duree_vol + 600
 
     def etat(t):
         poses = []
@@ -243,8 +294,10 @@ def magikoopa():
         elif t < t_fin_attaque:
             k = max(i for i, d in enumerate(debuts) if d <= t)
             poses.append(Pose("magikoopa_attaque_feu", "d", k + 1, x_arret, sol, ombre=22))
+        elif t < t_montee:
+            poses.append(Pose("magikoopa", "d", 1, x_arret, sol, ombre=22))
         elif t < t_vol:
-            k = pas(t, t_fin_attaque, 70)
+            k = pas(t, t_montee, 70)
             poses.append(Pose("magikoopa_monte_balai", "d", k + 1, x_arret, sol, ombre=22))
         else:
             k = pas(t, t_vol, 120)
@@ -388,72 +441,76 @@ def chenille():
 
 
 # --- 4. Le koopa (T-0055) : il marche, rentre dans sa carapace, la carapace tourne, puis file et
-# rebondit contre des goombas qui s'approchent, chacun disparaissant à l'impact dans une bouffée.
+# rebondit contre des goombas venus de tous les côtés, chacun disparaissant à l'impact dans une
+# bouffée (D-0088). Les rebonds sont ceux d'une boule contre une boule : à chaque impact, la carapace
+# repart symétrique par rapport à la normale du contact ; le trajet est choisi (les points
+# d'impact), et chaque goomba arrive au sien à l'instant voulu, en marchant vers la carapace.
+IMPACTS_KOOPA = [(240, 72), (198, 158), (62, 118), (150, 58), (268, 140)]
+
+
 def koopa():
-    sol = 116
-    # la marche vers la droite : 8 frames à 100 ms, 2,5 pixels par frame ; la rentrée en d, 5 frames
-    # à 90 ms, puis la carapace tenue ; elle tourne un tour à 90 ms (de sa frame 10, la fin de la
-    # rentrée en d), puis vite, 6 frames à 40 ms, en filant à 6 pixels par frame (aperçus validés)
-    x0, x_arret, pm = 40, 110, 2.5
+    sol0 = 110
+    x0, x_arret, pm = 30, 100, 2.5
     n_marche = int((x_arret - x0) / pm)
     t_rentre = n_marche * 100
     t_tient = t_rentre + 5 * 90
     t_tourne = t_tient + 3 * 90
     t_file = t_tourne + 12 * 90
-    V, GV = 6, 40
-    G, gp = 90, 1.5
-    # les goombas : (départ x, direction, instant de départ)
-    goombas = [(340, "g", 0), (-20, "d", 1500), (360, "g", 3500)]
-    # la simulation de la carapace qui file, image par image, et des impacts
-    xs, sens, impacts, x = {}, 1, {}, float(x_arret)
-    t = t_file
-    while t < 30000:
-        k = (t - t_file) // GV
-        for i, (gx0, d, depart) in enumerate(goombas):
-            if i in impacts or t < depart:
-                continue
-            gx = gx0 + (gp if d == "d" else -gp) * pas(t, depart, G)
-            if abs(gx - x) < 15 and (gx - x) * sens > 0:
-                impacts[i] = (t, gx)
-                sens = -sens
-        xs[k] = x
-        x += V * sens
-        t += GV
-        if x < -40 or x > LARGEUR + 40:
-            break
-    t_sortie = t
-    duree = max(t_sortie, max((ti for ti, _ in impacts.values()), default=0) + 6 * G) + 500
+    V, GV = 8, 40            # la carapace file à 8 pixels par frame de 40 ms (200 px/s)
+    G, vg, R = 90, 2, 13     # les goombas : 2 pixels par frame de 90 ms ; le contact à 13 pixels
+    points = [(x_arret, sol0)] + IMPACTS_KOOPA + [(LARGEUR + 60, 100)]
+    # le trajet de la carapace, image par image, et l'instant de chaque impact
+    positions, impacts = [], []
+    for i, (a, b) in enumerate(zip(points, points[1:])):
+        n = max(1, round(math.dist(a, b) / V))
+        for k in range(n):
+            positions.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+        if i < len(IMPACTS_KOOPA):
+            impacts.append(t_file + len(positions) * GV)
+    positions.append(points[-1])
+    # chaque goomba : sa place au contact, du côté d'où la carapace repart (la normale du contact,
+    # celle du rebond), et la direction d'où il vient, vers elle
+    goombas = []
+    for i, p in enumerate(IMPACTS_KOOPA):
+        a, c = points[i], points[i + 2]
+        din = ((p[0] - a[0]) / math.dist(p, a), (p[1] - a[1]) / math.dist(p, a))
+        dout = ((c[0] - p[0]) / math.dist(c, p), (c[1] - p[1]) / math.dist(c, p))
+        nx, ny = dout[0] - din[0], dout[1] - din[1]
+        l = math.hypot(nx, ny)
+        nx, ny = nx / l, ny / l
+        goombas.append(((p[0] - R * nx, p[1] - R * ny), (nx, ny), impacts[i]))
+    t_sortie = t_file + len(positions) * GV
+    duree = max(t_sortie, impacts[-1] + 6 * G) + 500
 
     def etat(t):
         poses = []
         if t < t_rentre:
             k = pas(t, 0, 100)
-            poses.append(Pose("koopa_vert", "d", k + 1, x0 + pm * k, sol, ombre=18))
+            poses.append(Pose("koopa_vert", "d", k + 1, x0 + pm * k, sol0, ombre=18))
         elif t < t_tient:
-            poses.append(Pose("koopa_vert_rentre", "d", pas(t, t_rentre, 90) + 1, x_arret, sol, ombre=20))
+            poses.append(Pose("koopa_vert_rentre", "d", pas(t, t_rentre, 90) + 1, x_arret, sol0, ombre=20))
         elif t < t_tourne:
-            poses.append(Pose("koopa_vert_rentre", "d", 5, x_arret, sol, ombre=20))
+            poses.append(Pose("koopa_vert_rentre", "d", 5, x_arret, sol0, ombre=20))
         elif t < t_file:
             k = pas(t, t_tourne, 90)
-            poses.append(Pose("koopa_vert_carapace", "", (9 + k) % 12 + 1, x_arret, sol, ombre=20))
+            poses.append(Pose("koopa_vert_carapace", "", (9 + k) % 12 + 1, x_arret, sol0, ombre=20))
         else:
             k = (t - t_file) // GV
-            if k in xs:
-                poses.append(Pose("koopa_vert_carapace_vite", "", k % 6 + 1, xs[k], sol, ombre=20))
-        for i, (gx0, d, depart) in enumerate(goombas):
-            if t < depart:
-                continue
-            if i in impacts and t >= impacts[i][0]:
-                ti, gx = impacts[i]
+            if k < len(positions):
+                x, y = positions[k]
+                poses.append(Pose("koopa_vert_carapace_vite", "", k % 6 + 1, x, y, ombre=20))
+        for (gx, gy), (nx, ny), ti in goombas:
+            if t >= ti:
                 if t < ti + 6 * G:
-                    poses.append(Pose("bouffee", "", pas(t, ti, G) + 1, gx, sol, devant=1))
+                    poses.append(Pose("bouffee", "", pas(t, ti, G) + 1, gx, gy, devant=1))
                 continue
-            gx = gx0 + (gp if d == "d" else -gp) * pas(t, depart, G)
-            poses.append(Pose("goomba", d, pas(t, depart, G) + 1, gx, sol, ombre=14))
+            reste = -(-(ti - t) // G)          # les frames de marche qui lui restent
+            x, y = gx - nx * vg * reste, gy - ny * vg * reste
+            if -30 < x < LARGEUR + 30 and -10 < y < HAUTEUR + 30:
+                poses.append(Pose("goomba", direction_de(nx, ny), pas(t, 0, G) + 1, x, y, ombre=14))
         return poses
 
     return etat, duree
-
 
 SCENES = [
     ("cage", "La cage des goombas", "La cage fermée, que les goombas poussent, se tord, casse, puis cède ; "
@@ -497,6 +554,8 @@ def main():
     for nom, titre, texte, fabrique in SCENES:
         _employees.clear()
         etat, duree = fabrique()
+        if debordements(nom, etat, duree):
+            raise SystemExit(f"la scène {nom} sort de l'image")
         images, duree = ecrire(nom, etat, duree)
         manifeste[nom] = {a: empreinte(a) for a in sorted(_employees)}
         lignes += [f"## {titre}", "", texte, "", f"![{titre}]({nom}.gif)", "",
