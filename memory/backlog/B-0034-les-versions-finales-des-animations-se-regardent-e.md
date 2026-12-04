@@ -15,12 +15,33 @@ faits, les versions intermédiaires (`-v2` à `-v10`) à côté des finales ;
 42 Mo en tout, 59 fichiers pour le seul magikoopa. Seules les frames que
 l'humain a validées sont dans `assets/`, un dossier par animation.
 
-La conception n'est pas tranchée : la question d'intention est posée à
-l'humain (J-2026-12-04-A) — d'où viennent les versions finales (des
-frames de `assets/`, refaites par un script, ou un choix parmi les
-aperçus), où elles vont, quelle page les montre, et ce que deviennent les
-aperçus intermédiaires. Sa réponse écrit la spécification ici, avant le
-code.
+La question d'intention posée (J-2026-12-04-A), l'humain a validé la
+forme recommandée : « Ok pour gallerie » (D-0085@65d953ab).
+
+## Spécification
+
+- **Où** : un dossier `galerie/` à la racine, qui ne contient que les
+  versions finales : un GIF par animation de `assets/` (`<nom>.gif`), la
+  page `galerie/README.md`, et `galerie/galerie.json`, le manifeste.
+- **D'où** : des frames de `assets/`, qui ne reçoit que ce que l'humain a
+  validé, jamais des aperçus. Un script, `outils/galerie.py` (Python et
+  Pillow, comme les scripts d'aperçus), refait tout le dossier.
+- **Chaque GIF** : une animation à directions en rosace, la direction
+  que le jeu retourne montrée retournée et dite ; une animation à états,
+  ses états côte à côte ; une animation simple, seule. Les petites frames
+  agrandies d'un facteur entier, les grandes réduites ; le rythme de la
+  galerie, 100 ms par frame, sauf celui des aperçus validés quand il en
+  diffère.
+- **La page** : toutes les animations de `assets/`, y compris celles
+  d'origine du jeu (la tortue, les ennemis, la nourriture), rangées par
+  personnage, chacune son nom, ses directions ou ses états et leurs
+  frames, son GIF ; puis les images fixes de `assets/`.
+- **À jour** : le manifeste garde l'empreinte des frames de chaque
+  animation ; un test la recalcule sur `assets/` et échoue sur une
+  animation absente, en trop, ou changée depuis son GIF, en disant de
+  relancer le script.
+- **Les aperçus** de `sources/apercus/` restent tels quels, comme
+  brouillons : D-0085 ne tranche pas leur sort, demandé à l'humain.
 
 ## Satisfait quand
 

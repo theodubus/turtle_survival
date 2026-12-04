@@ -1,0 +1,220 @@
+# La galerie des versions finales des animations (B-0034, D-0085) : un GIF par animation de
+# assets/ — les frames que l'humain a validées, et que le jeu charge ou chargera —, et une page,
+# galerie/README.md, qui les montre toutes, par personnage. Refaite depuis assets/ :
+#   python3 outils/galerie.py
+# galerie/galerie.json garde l'empreinte des frames de chaque animation : un test la recalcule
+# sur assets/ et dit quelle animation manque à la galerie, ou a changé depuis.
+# Les directions que le jeu retourne (ADR-0008) sont montrées retournées, comme il le fera. Le
+# rythme est celui de la galerie, 100 ms par frame sauf exceptions, pas celui du jeu.
+import hashlib, json, os, re, sys
+from PIL import Image, ImageDraw, ImageFont
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS = os.path.join(RACINE, "assets")
+GALERIE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RACINE, "galerie")
+
+FOND = (236, 232, 222, 255)
+CASE = (226, 221, 209, 255)
+ENCRE = (85, 84, 81)
+TAILLE = 150          # le côté visé d'une frame à l'écran, en pixels
+ROSACE = {"hg": (0, 0), "h": (1, 0), "hd": (2, 0), "g": (0, 1), "d": (2, 1), "bg": (0, 2), "b": (1, 2), "bd": (2, 2)}
+MIROIR = {"bg": "bd", "g": "d", "hg": "hd", "bd": "bg", "d": "g", "hd": "hg"}
+FRAME = re.compile(r"^(?:(.+)_)?(\d+)\.(png|jpe?g)$")
+
+# Les personnages, dans l'ordre de la page ; une animation va au premier dont un préfixe la nomme.
+PERSONNAGES = [
+    ("La tortue", ["player", "eat_food"]),
+    ("Les ennemis d'origine", ["enemy"]),
+    ("La nourriture et le fantôme", ["food", "fantome"]),
+    ("Les goombas", ["goomba", "bouffee"]),
+    ("Le koopa", ["koopa_"]),
+    ("Le magikoopa", ["magikoopa", "boule", "formes_magiques"]),
+    ("Le wiggler", ["wiggler"]),
+]
+# Le rythme de la galerie, en ms par frame, quand il n'est pas de 100 ms : celui des aperçus que
+# l'humain a validés.
+RYTHMES = {
+    "koopa_vert_rentre": 90, "koopa_rouge_rentre": 90, "koopa_bleu_rentre": 90,
+    "koopa_vert_carapace": 90, "koopa_rouge_carapace": 90, "koopa_bleu_carapace": 90,
+    "koopa_vert_carapace_vite": 40, "koopa_rouge_carapace_vite": 40, "koopa_bleu_carapace_vite": 40,
+    "boule_de_feu": 40, "formes_magiques": 20,
+}
+
+
+def police(taille, gras=False):
+    nom = "DejaVuSans-Bold.ttf" if gras else "DejaVuSans.ttf"
+    try:
+        return ImageFont.truetype(os.path.join("/usr/share/fonts/truetype/dejavu", nom), taille)
+    except OSError:
+        return ImageFont.load_default()
+
+
+F, FB = police(13), police(15, True)
+
+
+def empreinte(dossier):
+    """sha256 des frames d'une animation : chaque fichier, par ordre de nom, son nom, un octet nul, ses octets."""
+    h = hashlib.sha256()
+    for nom in sorted(os.listdir(dossier)):
+        h.update(nom.encode() + b"\0")
+        with open(os.path.join(dossier, nom), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()
+
+
+def series(nom):
+    """Les séries d'une animation, chacune ses frames dans l'ordre : {série: [chemins]}. La série
+    d'une frame sans préfixe est "" ; un préfixe qui redit le nom de l'animation (boule_b_1) s'ôte."""
+    trouvees = {}
+    for fichier in os.listdir(os.path.join(ASSETS, nom)):
+        m = FRAME.match(fichier)
+        if not m:
+            raise SystemExit(f"{nom}/{fichier} : pas un nom de frame")
+        serie = m.group(1) or ""
+        if serie.startswith(nom + "_"):
+            serie = serie[len(nom) + 1:]
+        trouvees.setdefault(serie, []).append((int(m.group(2)), os.path.join(ASSETS, nom, fichier)))
+    return {s: [c for _, c in sorted(fs)] for s, fs in trouvees.items()}
+
+
+def agrandie(im, cote):
+    """La frame à l'échelle de la galerie : agrandie d'un facteur entier, pixel pour pixel, si elle
+    est petite ; réduite en douceur si elle dépasse le côté visé."""
+    grand = max(im.size)
+    if grand <= cote:
+        k = max(1, cote // grand)
+        return im.resize((im.width * k, im.height * k), Image.NEAREST)
+    r = cote / grand
+    return im.resize((max(1, round(im.width * r)), max(1, round(im.height * r))), Image.LANCZOS)
+
+
+def disposition(nom, s):
+    """Les cases de la galerie : [(étiquette, frames, retournée, (colonne, ligne))]."""
+    cles = set(s)
+    if cles and cles <= set(ROSACE):
+        cases = []
+        for d, pos in ROSACE.items():
+            if d in s:
+                cases.append((d, s[d], False, pos))
+            elif MIROIR.get(d) in s:
+                cases.append((d, s[MIROIR[d]], True, pos))
+        return cases, "directions"
+    if cles == {""}:
+        return [("", s[""], False, (0, 0))], "simple"
+    return [(e, s[e], False, (i, 0)) for i, e in enumerate(sorted(cles))], "états"
+
+
+def gif(nom):
+    s = series(nom)
+    cases, genre = disposition(nom, s)
+    ouvertes = {}
+    def frame(chemin, retournee):
+        if chemin not in ouvertes:
+            ouvertes[chemin] = Image.open(chemin).convert("RGBA")
+        im = ouvertes[chemin]
+        return im.transpose(Image.FLIP_LEFT_RIGHT) if retournee else im
+    premiere = frame(cases[0][1][0], False)
+    ech = agrandie(premiere, TAILLE)
+    cw, ch = ech.width + 16, ech.height + 22
+    colonnes = max(p[0] for *_, p in cases) + 1
+    lignes = max(p[1] for *_, p in cases) + 1
+    longueur = max(len(fs) for _, fs, _, _ in cases)
+    images = []
+    for i in range(longueur):
+        toile = Image.new("RGBA", (colonnes * cw + 8, lignes * ch + 8), FOND)
+        d = ImageDraw.Draw(toile)
+        for etiquette, fs, retournee, (c, l) in cases:
+            x, y = 4 + c * cw, 4 + l * ch
+            d.rectangle((x + 8, y + 18, x + 8 + ech.width - 1, y + 18 + ech.height - 1), fill=CASE)
+            im = agrandie(frame(fs[i % len(fs)], retournee), TAILLE)
+            toile.alpha_composite(im, (x + 8, y + 18))
+            if etiquette:
+                d.text((x + 8, y + 2), etiquette + (" (retournée)" if retournee else ""), font=F, fill=ENCRE)
+        images.append(toile.convert("RGB"))
+    q = [im.quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE) for im in images]
+    q[0].save(os.path.join(GALERIE, f"{nom}.gif"), save_all=True, append_images=q[1:],
+              duration=RYTHMES.get(nom, 100), loop=0, disposal=1)
+    nb = {e or "-": len(fs) for e, fs, r, _ in cases if not r}
+    return genre, nb, [e for e, _, r, _ in cases if r]
+
+
+def personnage(nom):
+    for titre, prefixes in PERSONNAGES:
+        if any(nom.startswith(p) for p in prefixes):
+            return titre
+    return "Les autres"
+
+
+def frames(n):
+    return f"{n} frame" + ("s" if n > 1 else "")
+
+
+def decrire(genre, nb, retournees):
+    """La ligne de la page : les séries stockées et leurs frames, puis les directions retournées."""
+    if genre == "simple":
+        return frames(nb["-"])
+    fem = genre == "directions"
+    quoi = ("direction" if fem else "état") + ("s" if len(nb) > 1 else "")
+    stocke = "stockée" if fem else "stocké"
+    stocke += "s" if len(nb) > 1 else ""
+    groupes = {}
+    for serie, n in nb.items():
+        groupes.setdefault(n, []).append(serie)
+    if len(groupes) == 1:
+        (n, series), = groupes.items()
+        ligne = f"{len(nb)} {quoi} {stocke} ({', '.join(series)}), {frames(n)} chacun{'e' if fem else ''}"
+    else:
+        ligne = f"{len(nb)} {quoi} {stocke} : " + " ; ".join(f"{', '.join(ss)} de {frames(n)}" for n, ss in groupes.items())
+    if retournees:
+        ligne += f" ; {', '.join(retournees)} retournée{'s' if len(retournees) > 1 else ''} par le jeu"
+    return ligne
+
+
+def main():
+    os.makedirs(GALERIE, exist_ok=True)
+    for vieux in os.listdir(GALERIE):
+        if vieux.endswith(".gif"):
+            os.remove(os.path.join(GALERIE, vieux))
+    animations = sorted(n for n in os.listdir(ASSETS) if os.path.isdir(os.path.join(ASSETS, n)))
+    fixes = sorted(n for n in os.listdir(ASSETS) if os.path.isfile(os.path.join(ASSETS, n)))
+    manifeste, groupes = {}, {}
+    for nom in animations:
+        genre, nb, retournees = gif(nom)
+        manifeste[nom] = empreinte(os.path.join(ASSETS, nom))
+        groupes.setdefault(personnage(nom), []).append((nom, decrire(genre, nb, retournees)))
+        print(nom, genre)
+    lignes = [
+        "# La galerie des animations",
+        "",
+        "Les versions finales : chaque animation de `assets/`, que l'humain a validée, en mouvement.",
+        "Les directions que le jeu retourne sont montrées retournées, comme il le fera. Le rythme est",
+        "celui de la galerie (100 ms par frame, sauf exceptions), pas encore celui du jeu.",
+        "",
+        "Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand elle n'est plus à jour.",
+        "",
+    ]
+    ordre = [t for t, _ in PERSONNAGES] + ["Les autres"]
+    lignes += [f"- [{t}](#{ancre(t)})" for t in ordre if t in groupes] + ["- [Les images fixes](#les-images-fixes)", ""]
+    for titre in ordre:
+        if titre not in groupes:
+            continue
+        lignes += [f"## {titre}", ""]
+        for nom, description in groupes[titre]:
+            lignes += [f"### `{nom}`", "", description, "", f"![{nom}]({nom}.gif)", ""]
+    lignes += ["## Les images fixes", ""]
+    for nom in fixes:
+        lignes += [f"### `{nom}`", "", f'<img src="../assets/{nom}" alt="{nom}" width="200">', ""]
+    with open(os.path.join(GALERIE, "README.md"), "w") as f:
+        f.write("\n".join(lignes))
+    with open(os.path.join(GALERIE, "galerie.json"), "w") as f:
+        json.dump({"animations": manifeste, "images": fixes}, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def ancre(titre):
+    a = titre.lower().replace("'", "").replace(" ", "-")
+    return re.sub(r"[^\w-]", "", a)
+
+
+if __name__ == "__main__":
+    main()
