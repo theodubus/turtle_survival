@@ -6,6 +6,7 @@ le fera. Le rythme est celui de la galerie : 100 ms par frame, sauf celui des ap
 ou du jeu quand il le fixe.
 
 Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand elle n'est plus à jour.
+Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, comme le jeu les jouera.
 
 - [La tortue](#la-tortue)
 - [Les ennemis d'origine](#les-ennemis-dorigine)

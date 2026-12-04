@@ -1,0 +1,39 @@
+{
+  "cage": {
+    "goomba": "a8d75d4f91cec6ad5fc44b0d5d6483ee15c9f52d8d9886dbca973d1a60f8171d",
+    "goomba_cage": "63829efb186f3b31e93359a8f270a0408a89c8bed955dd9352b1530ce791bb53"
+  },
+  "magikoopa": {
+    "bouffee": "f28f97671f9e98222165a618e83f48421c68b9abd1dfc79e4ffd03364de49814",
+    "boule_de_feu": "7882ddeedea5da692b10f2bb746ee0acb2af9b7f399d621c4beca5ccd7732d20",
+    "goomba": "a8d75d4f91cec6ad5fc44b0d5d6483ee15c9f52d8d9886dbca973d1a60f8171d",
+    "goomba_feu": "a17f0ea1b8dbe4891fd10e48afe42e6f22fa38a76dfab9accaf6091addba5597",
+    "goomba_feu_envol": "b99e950e6ae4baf33d6fb290359d45e77c0e2fccc45a4bc1d2b0898558d54b04",
+    "goomba_feu_monte": "708dd849b1d95323decee6dc3fdc47b63652a7cd1c74bd75baa2a3fc5eef888e",
+    "goomba_feu_tombe": "2c061ec58506a7968bd40bacf415aee0819d680c3ce11d5a42a91d25c6826a52",
+    "magikoopa": "d677bf0d8a3cc8b3b80f597ebbbc79bf7a7fccf22b12011d972d17b55cd5133d",
+    "magikoopa_attaque_feu": "2054001d4faba94c7a7d6d022e4069be637347af6237707687e6b6beff06f5cc",
+    "magikoopa_monte_balai": "b2131ca24c8538cf088904f96948c705640e619aba2c6a4dee6f310d0b154940",
+    "magikoopa_vol": "4781dbd19212cdcd0912fa79d295631f1945067a6d61fe46322923bb4e6c7c1d"
+  },
+  "chenille": {
+    "wiggler_anneau_1": "5c31fd9ef9c753211efd087252006aa1a5b62433136073f5a97ce7d67ab0bf7c",
+    "wiggler_anneau_2": "5490b4e515b09fbf30d3945bd8f2104caf50460306eeb7c8c4721fa0cdbd7877",
+    "wiggler_anneau_3": "dc1c1c895216aed1186996b4308373c88eb75bec6c31549158f5433838e6aef9",
+    "wiggler_anneau_4": "a116a99e5bcb8f7d4bd8fd4e1676b2d94b31ca37418c963e9db49998618aec89",
+    "wiggler_anneau_rouge_1": "ab2cdae1f2293fb7ea88f1751faeadd230204e08684aaa8f88eab46b6805716c",
+    "wiggler_anneau_rouge_2": "5c8bfb7839f2f176d542cad914f3cf80a0b62bfe332f8c857558d831e4df761a",
+    "wiggler_anneau_rouge_3": "1609b3e59233020cc6952e65fe073fef735dba9ce86af91bc1fb019cb03f313c",
+    "wiggler_anneau_rouge_4": "d1b8a3df172bf0f37fbf520495cbbcf15f34d5e5439a313832b714825cab41cf",
+    "wiggler_tete": "583bf345bd2c4ee36f387b209af3e2db9a081ba51fd7dcf38b9f935289e0b77a",
+    "wiggler_tete_rouge": "4033a509bc5dc17842f9d45a20929d05aa7fb8378bc4fa51d64123d733ff6443"
+  },
+  "koopa": {
+    "bouffee": "f28f97671f9e98222165a618e83f48421c68b9abd1dfc79e4ffd03364de49814",
+    "goomba": "a8d75d4f91cec6ad5fc44b0d5d6483ee15c9f52d8d9886dbca973d1a60f8171d",
+    "koopa_vert": "2c19e6d959976277e8a879c9061474c805813192e37a79d9231fac4dd0f33d8d",
+    "koopa_vert_carapace": "2315a7656ebd8cdaeeafae325533469ae22c16c103e8fe8ce86747fd2d5e22cf",
+    "koopa_vert_carapace_vite": "6f903f43020d5f9619f0dfc5d7b6baccbe6ff2d484d43a73f5c0fabd33c6ffc8",
+    "koopa_vert_rentre": "def7f00240651edf30f7b103de48b8f3926fc6325c7a73f5646d803cb27cddc2"
+  }
+}

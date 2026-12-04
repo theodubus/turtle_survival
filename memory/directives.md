@@ -129,3 +129,16 @@ avance autant que la session le permet, et ne range (chantier actif,
 journal, passation) que près de la vraie limite, avec la marge qu'il faut
 pour ranger. La suite du lot du magikoopa se fait alors dans une session
 neuve, que l'humain ouvre.
+
+## C-0017 — Les retours non bloquants sur le socle se rangent dans un fichier, plus en entrées du backlog une à une
+
+> statut : en vigueur · source : J-2026-12-04-G · date : 2026-12-04
+
+> « Les retours du socle pour éviter de les faire a chaque fois un part on va les stocker ici quelque part dans un fichier quand ils sont non bloquants, tu peux initier un fichier »
+
+Un défaut ou une remarque sur le socle lui-même (son moteur, ses
+contrôles, ses dossiers), quand il ne bloque pas le travail, ne devient
+plus une entrée `pour : humain` du backlog : il s'ajoute au fichier
+`docs/retours-socle.md`, que l'humain relit quand il veut et reporte dans
+le dépôt du socle. Un retour qui bloque garde sa voie : une entrée du
+backlog, ou une demande.
