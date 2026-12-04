@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0058 — Les blocs de la planche 7 extraits : le gros et le petit bloc de brique avec leurs débris, le bloc « ? » et sa version marron
 
-> statut : ouvert · origine : J-2026-12-04-V · besoin : B-0028 · lu : backlog@67b88430
+> statut : fait · origine : J-2026-12-04-V · besoin : B-0028 · lu : backlog@67b88430 · ref : ce commit
 
 Ce que l'humain veut de la planche 7 (D-0094@f8e3c77c) : « le gros bloc
 de brique (+ ses débris), le petit bloc de brique (+ ses débris) et le bloc
@@ -21,5 +21,5 @@ avant la validation de l'humain.
 ## Fait quand
 
 - [x] un test montre que la recette donne les huit éléments à leur taille sur la planche, et qu'aucune cellule ne coupe un sprite
-- [ ] l'humain a vu les éléments et dit lesquels garder, ou ce qu'il a demandé de changer est fait et revu
-- [ ] les frames validées sont dans `assets/` et dans la galerie, et un test montre que la recette les redonne à l'octet
+- [x] l'humain a vu les éléments et dit lesquels garder, ou ce qu'il a demandé de changer est fait et revu
+- [x] les frames validées sont dans `assets/` et dans la galerie, et un test montre que la recette les redonne à l'octet

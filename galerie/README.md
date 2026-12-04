@@ -15,6 +15,7 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 - [Le koopa](#le-koopa)
 - [Le magikoopa](#le-magikoopa)
 - [Le wiggler](#le-wiggler)
+- [Les blocs](#les-blocs)
 - [Les images fixes](#les-images-fixes)
 
 ## La tortue
@@ -408,6 +409,86 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 8 directions stockées (hg, h, hd, g, d, bg, b, bd), 8 frames chacune
 
 ![wiggler_tete_rouge](wiggler_tete_rouge.gif)
+
+## Les blocs
+
+### `bloc_brique_gros`
+
+1 frame
+
+![bloc_brique_gros](bloc_brique_gros.gif)
+
+### `bloc_brique_gros_casse`
+
+39 frames
+
+![bloc_brique_gros_casse](bloc_brique_gros_casse.gif)
+
+### `bloc_brique_gros_eclat`
+
+1 frame
+
+![bloc_brique_gros_eclat](bloc_brique_gros_eclat.gif)
+
+### `bloc_brique_gros_morceau`
+
+1 frame
+
+![bloc_brique_gros_morceau](bloc_brique_gros_morceau.gif)
+
+### `bloc_brique_gros_sans_herbe`
+
+1 frame
+
+![bloc_brique_gros_sans_herbe](bloc_brique_gros_sans_herbe.gif)
+
+### `bloc_brique_gros_sans_herbe_casse`
+
+39 frames
+
+![bloc_brique_gros_sans_herbe_casse](bloc_brique_gros_sans_herbe_casse.gif)
+
+### `bloc_brique_petit`
+
+1 frame
+
+![bloc_brique_petit](bloc_brique_petit.gif)
+
+### `bloc_brique_petit_casse`
+
+32 frames
+
+![bloc_brique_petit_casse](bloc_brique_petit_casse.gif)
+
+### `bloc_brique_petit_eclat`
+
+1 frame
+
+![bloc_brique_petit_eclat](bloc_brique_petit_eclat.gif)
+
+### `bloc_brique_petit_morceau`
+
+1 frame
+
+![bloc_brique_petit_morceau](bloc_brique_petit_morceau.gif)
+
+### `bloc_question`
+
+1 frame
+
+![bloc_question](bloc_question.gif)
+
+### `bloc_question_active`
+
+10 frames
+
+![bloc_question_active](bloc_question_active.gif)
+
+### `bloc_vide`
+
+1 frame
+
+![bloc_vide](bloc_vide.gif)
 
 ## Les images fixes
 

@@ -1345,4 +1345,16 @@ describe('les blocs (planche 7, L-0030)', () => {
             expect(() => creerBlocs(sans), manque).toThrow(manque);
         }
     });
+
+    it('la recette des blocs redonne, à l’octet, les frames versées dans assets (D-0099)', () => {
+        const ASSETS = join(PLANCHES, '..', '..', 'assets');
+        const versees = readdirSync(ASSETS).filter((d) => d.startsWith('bloc_'));
+        expect(versees.sort()).toEqual([...toutes().keys()].sort());
+        for (const [nom, frames] of toutes()) {
+            expect(readdirSync(join(ASSETS, nom)).sort(), nom).toEqual(frames.map((f) => f.nom).sort());
+            for (const { nom: f, image: im } of frames) {
+                expect(ecrirePng(im).equals(readFileSync(join(ASSETS, nom, f))), `${nom}/${f}`).toBe(true);
+            }
+        }
+    });
 });

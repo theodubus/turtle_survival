@@ -32,6 +32,7 @@ PERSONNAGES = [
     ("Le koopa", [], ["koopa_"]),
     ("Le magikoopa", ["boule_de_feu", "formes_magiques"], ["magikoopa"]),
     ("Le wiggler", [], ["wiggler"]),
+    ("Les blocs", [], ["bloc_"]),
 ]
 # Les animations dont le jeu retourne des directions, et la décision qui le dit : le koopa ne
 # stocke pas bg, g, hg, retournements de bd, d, hd (ADR-0008, D-0078) ; la montée sur le balai du
@@ -56,6 +57,9 @@ RYTHMES = {
     "boule_de_feu": 40, "formes_magiques": 20,  # settings.js, entities.magikoopa
     "boule": 70,  # settings.js, player.bouleAnimationSpeed
     "bouffee": 90,
+    # la casse des briques et l'activation du « ? », pensées pour 40 ms par image (outils/creations/blocs.js)
+    "bloc_brique_gros_casse": 40, "bloc_brique_gros_sans_herbe_casse": 40, "bloc_brique_petit_casse": 40,
+    "bloc_question_active": 40,
 }
 RYTHMES_PREFIXES = [("goomba", 90), ("wiggler", 140)]
 
