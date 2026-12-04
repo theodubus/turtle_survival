@@ -19,6 +19,10 @@ K = 2                         # l'agrandissement du GIF
 FOND = (214, 226, 196, 255)   # le sol
 OMBRE = (0, 0, 0, 60)
 TIC = 10                      # le pas de temps de la simulation, en ms
+# La plus courte image du GIF, en ms : 25 images par seconde au plus. Une image plus courte que
+# 20 ms, les visionneuses la tiennent 100 ms, et la scène saccade (D-0089) ; celle qui durerait
+# moins que IMAGE_MIN se fond dans la suivante.
+IMAGE_MIN = 40
 
 # Les appuis des cadres (ADR-0004) : le point des frames qui se pose au sol.
 CADRES = {"koopa": (15, 37), "magikoopa": (37, 52), "wiggler": (30, 50), "goomba_feu": (17, 70)}
@@ -126,17 +130,27 @@ def debordements(nom, etat, duree):
 
 def ecrire(nom, etat, duree):
     """Écrit le GIF d'une scène : `etat(t)` rend les poses à l'instant t (ms), de 0 à `duree` ; une
-    image par changement, de la durée qu'elle tient."""
-    images, durees, precedente = [], [], None
+    image par changement, de la durée qu'elle tient, et jamais moins de IMAGE_MIN : un changement
+    qui suit le début de l'image de moins de IMAGE_MIN la remplace, qui montre ainsi la scène
+    jusqu'à IMAGE_MIN - TIC ms plus tôt."""
+    cles, debuts, vues = [], [], []
     for t in range(0, duree, TIC):
         poses = etat(t)
         cle = tuple(p.cle() for p in poses)
-        if cle == precedente:
-            durees[-1] += TIC
+        if cles and cle == cles[-1]:
             continue
-        precedente = cle
-        images.append(dessiner(poses))
-        durees.append(TIC)
+        if debuts and t - debuts[-1] < IMAGE_MIN:
+            cles[-1], vues[-1] = cle, poses
+            if len(cles) > 1 and cles[-2] == cle:   # revenue à la précédente : elle se prolonge
+                del cles[-1], debuts[-1], vues[-1]
+            continue
+        cles.append(cle)
+        debuts.append(t)
+        vues.append(poses)
+    if len(debuts) > 1 and duree - debuts[-1] < IMAGE_MIN:   # la dernière, trop courte
+        del cles[-1], debuts[-1], vues[-1]
+    durees = [b - a for a, b in zip(debuts, debuts[1:] + [duree])]
+    images = [dessiner(poses) for poses in vues]
     grandes = [im.resize((LARGEUR * K, HAUTEUR * K), Image.NEAREST).convert("RGB") for im in images]
     q = [im.quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE) for im in grandes]
     q[0].save(os.path.join(SORTIE, f"{nom}.gif"), save_all=True, append_images=q[1:], duration=durees,
@@ -255,10 +269,11 @@ def magikoopa():
     longueurs = [math.dist(a, b) for a, b in zip(trajet, trajet[1:])]
     v_vol, z_vol = 60, 14
     duree_vol = int(sum(longueurs) / v_vol * 1000)
-    # le goomba vient de la droite, 2 pixels par frame à 90 ms ; la boule de feu part du bout de la
-    # baguette, mesuré sur la frame du tir : 13 pixels devant l'appui, 14 au-dessus (D-0088)
+    # le goomba vient de la droite, 2 pixels par frame à 90 ms ; la boule de feu part devant le bout
+    # de la baguette, mesuré sur la frame du tir (13 pixels devant l'appui, 14 au-dessus, D-0088) :
+    # son milieu 23 pixels devant l'appui, pour qu'elle ne couvre pas la main (D-0089)
     gx0, g_pas, G = 300, 2, 90
-    bx0, bz = x_arret + 15, 13
+    bx0, bz = x_arret + 23, 13
 
     def x_goomba(t):
         return gx0 - g_pas * pas(t, 0, G)
@@ -272,14 +287,18 @@ def magikoopa():
     while x_boule(t_impact) < x_goomba(t_impact) - 8:
         t_impact += TIC
     gx_impact = x_goomba(t_impact)
-    # le saut embrasé (J-2026-12-02-BH) : 3 frames en feu debout, puis 18 en l'air à 90 ms, la
-    # hauteur 4 h (i/N)(1 - i/N), h = 64, 3,5 pixels par frame vers la droite ; l'envol aux trois
-    # premières, la montée, en feu aux trois du sommet, la descente ; puis la bouffée, 6 frames
+    # le saut embrasé (J-2026-12-02-BH) : 3 frames en feu debout, puis 18 en l'air, la hauteur
+    # 4 h (i/N)(1 - i/N), h = 64, 3,5 pixels par frame vers la droite ; l'envol aux trois
+    # premières, la montée, en feu aux trois du sommet, la descente ; puis la bouffée, 6 frames.
+    # Les frames en l'air tiennent 90 ms, sauf au décollage et à l'atterrissage, plus rapides
+    # (D-0089) : 60, 70 puis 80 ms pour les trois premières, de même pour les trois dernières.
     N, H, AV = 18, 64, 3.5
     if gx_impact + AV * N > LARGEUR - 24:
         raise SystemExit("le goomba en feu retomberait hors de la scène")
     t_saut = t_impact + 3 * G
-    t_sol = t_saut + N * G
+    en_l_air = [G - 10 * max(0, 3 - min(i, N - 1 - i)) for i in range(N)]
+    debuts_saut = [t_saut + sum(en_l_air[:i]) for i in range(N)]
+    t_sol = t_saut + sum(en_l_air)
     t_fin_bouffee = t_sol + 6 * G
     t_montee = max(t_fin_attaque, t_fin_bouffee + G)
     t_vol = t_montee + n_montee * 70
@@ -317,7 +336,7 @@ def magikoopa():
         elif t < t_saut:
             poses.append(Pose("goomba_feu", "", pas(t, t_impact, G) + 1, gx_impact, sol, ombre=14))
         elif t < t_sol:
-            i = pas(t, t_saut, G)
+            i = max(k for k, d in enumerate(debuts_saut) if d <= t)
             z = 4 * H * (i / N) * (1 - i / N)
             x = gx_impact + AV * i
             if i < 3:

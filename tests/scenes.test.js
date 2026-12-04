@@ -29,6 +29,36 @@ function empreinte(dossier) {
     return h.digest('hex');
 }
 
+// Les durées des images d'un GIF, en ms : chaque image porte la sienne dans
+// l'extension de contrôle graphique (0x21 0xF9) qui la précède, en centièmes
+// de seconde. Le fichier se lit bloc par bloc, pour ne rien prendre dans les
+// données compressées des images.
+function durees(octets) {
+    const table = (paquet) => (paquet & 0x80 ? 3 * 2 ** ((paquet & 7) + 1) : 0);
+    let i = 13 + table(octets[10]);
+    const sauterSousBlocs = () => {
+        while (octets[i] !== 0) i += octets[i] + 1;
+        i += 1;
+    };
+    const resultat = [];
+    let duree = null;
+    while (octets[i] !== 0x3b) {
+        if (octets[i] === 0x21) {
+            if (octets[i + 1] === 0xf9) duree = octets.readUInt16LE(i + 4) * 10;
+            i += 2;
+            sauterSousBlocs();
+        } else if (octets[i] === 0x2c) {
+            i += 10 + table(octets[i + 9]) + 1;
+            sauterSousBlocs();
+            resultat.push(duree);
+            duree = null;
+        } else {
+            throw new Error(`bloc GIF inattendu (${octets[i]}) à l’octet ${i}`);
+        }
+    }
+    return resultat;
+}
+
 const manifeste = JSON.parse(readFileSync(join(SCENES, 'scenes.json'), 'utf8'));
 const page = readFileSync(join(SCENES, 'README.md'), 'utf8');
 const script = readFileSync(join(RACINE, 'outils', 'scenes.py'), 'utf8');
@@ -43,6 +73,19 @@ describe('les scènes (B-0036)', () => {
             expect(page.includes(`(${nom}.gif)`), nom).toBe(true);
         }
         expect(readdirSync(SCENES).sort()).toEqual([...Object.keys(manifeste).map((n) => `${n}.gif`), 'README.md', 'scenes.json'].sort());
+    });
+
+    it('ne posent aucune image plus courte que IMAGE_MIN, que les visionneuses ralentiraient (D-0089)', () => {
+        // Une image de 10 ms, les visionneuses la tiennent 100 ms : la scène
+        // saccade. IMAGE_MIN, la plus courte que le script pose, n’en est pas.
+        const minimum = constante('IMAGE_MIN');
+        expect(minimum).toBeGreaterThanOrEqual(20);
+        for (const nom of Object.keys(manifeste)) {
+            const images = durees(readFileSync(join(SCENES, `${nom}.gif`)));
+            expect(images.length, nom).toBeGreaterThan(1);
+            const courtes = images.filter((d) => d === null || d < minimum);
+            expect(courtes, `${nom} : des images de moins de ${minimum} ms, ${RELANCER}`).toEqual([]);
+        }
     });
 
     it('n’emploient que des animations de assets/, telles qu’elles sont aujourd’hui', () => {

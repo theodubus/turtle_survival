@@ -10,15 +10,14 @@ faites (L-0024, J-2026-12-03-AP).
 
 L-0027 en cours, poussé dans theodubus/turtle_survival#29 avec L-0025 et
 L-0026 (clos) : les scènes de B-0036, revues deux fois (D-0088, D-0089).
-La chenille et la cage gardées. Reste, J-2026-12-04-J : le lag du koopa
-et du magikoopa (des images de moins de 20 ms), la boule de feu un peu
-plus loin, le saut du goomba plus rapide au décollage et à
-l'atterrissage.
+La chenille et la cage gardées. Les corrections de D-0089 faites
+(J-2026-12-04-K) : plus d'image sous 40 ms, la boule de feu 8 pixels plus
+loin, le saut du goomba plus vif au décollage et à l'atterrissage.
 
 ## Prochaines étapes
 
-1. L-0027 : les corrections de J-2026-12-04-J, les scènes remontrées une
-   par message ; la revue sans contexte ; la clôture.
-2. #29 : s'y abonner ; la fusion, CI verte ; les liens de la galerie et
-   des scènes sur la branche par défaut donnés à l'humain.
+1. L-0027 : le koopa et le magikoopa remontrés, un par message ; la
+   revue sans contexte ; la clôture.
+2. #29 (suivie par cette session) : la fusion, CI verte ; les liens de la
+   galerie et des scènes sur la branche par défaut donnés à l'humain.
 3. La planche suivante, réaffichée (C-0015@45082cb7) ; B-0015, JA-0004.
