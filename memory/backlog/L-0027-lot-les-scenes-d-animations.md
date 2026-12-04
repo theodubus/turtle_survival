@@ -9,3 +9,9 @@ T-0055 ajoutent celles du magikoopa, de la chenille et du koopa.
 Fichiers : `outils/scenes.py`, le dossier `scenes/` qu'il écrit, le test
 `tests/scenes.test.js`, et une ligne de la page de la galerie qui cite
 les scènes (`outils/galerie.py`).
+
+## Revues
+
+### Passe 1 — 2026-12-04
+
+Commits : e9dc6e5..eef2a66
