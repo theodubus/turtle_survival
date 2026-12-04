@@ -250,7 +250,9 @@ def magikoopa():
     # la marche : 8 frames à 100 ms, 3 pixels par frame (aperçus validés)
     x0, x_arret, pas_marche = 34, 100, 3
     n_marche = (x_arret - x0) // pas_marche
-    t_attaque = n_marche * 100
+    # arrivé, il se tient un instant debout avant d'attaquer (D-0092)
+    t_arrive = n_marche * 100
+    t_attaque = t_arrive + 300
     # l'attaque au feu vers la droite (settings.js, entities.magikoopa.attaques.feu) : les frames
     # d'avant le coup se partagent la préparation, le coup tient `coup`, chaque frame après le tir
     # `apres` ; le tir à la frame 16
@@ -299,11 +301,12 @@ def magikoopa():
     # Sa place suit le temps et non ses frames, pour qu'il glisse au lieu d'avancer par bonds ; il
     # monte à H pixels en T_MONTEE ms, freiné comme sous la pesanteur, puis retombe en T_DESCENTE,
     # de plus en plus vite : un décollage bien plus vif que l'atterrissage, et plus haut que l'aperçu
-    # (h = 64, 18 frames de 90 ms) (D-0091). Les huit frames de l'envol et de la montée se partagent
+    # (h = 64, 18 frames de 90 ms) (D-0091) ; la descente en 800 ms et non 700, l'atterrissage un
+    # peu moins vif (D-0092). Les huit frames de l'envol et de la montée se partagent
     # la montée hors du sommet, les trois du sommet tiennent SOMMET ms de part et d'autre, les sept
     # de la descente le reste ; 63 pixels vers la droite en tout (3,5 par frame dans l'aperçu).
     H, AV = 80, 63
-    T_MONTEE, T_DESCENTE, SOMMET = 400, 700, 80
+    T_MONTEE, T_DESCENTE, SOMMET = 400, 800, 80
     if gx_impact + AV > LARGEUR - 24:
         raise SystemExit("le goomba en feu retomberait hors de la scène")
     t_saut = t_impact + G
@@ -326,9 +329,11 @@ def magikoopa():
     def etat(t):
         poses = []
         # le magikoopa
-        if t < t_attaque:
+        if t < t_arrive:
             k = pas(t, 0, 100)
             poses.append(Pose("magikoopa", "d", k + 1, x0 + pas_marche * k, sol, ombre=22))
+        elif t < t_attaque:
+            poses.append(Pose("magikoopa", "d", 1, x_arret, sol, ombre=22))
         elif t < t_fin_attaque:
             k = max(i for i, d in enumerate(debuts) if d <= t)
             poses.append(Pose("magikoopa_attaque_feu", "d", k + 1, x_arret, sol, ombre=22))
@@ -380,12 +385,14 @@ def magikoopa():
 
 # --- 3. La chenille (T-0054), assemblée comme le jeu la posera (ADR-0007, settings.js,
 # entities.wiggler) : elle se promène au calme, s'énerve (l'arrêt, le clignotement, le saut de
-# rage), puis repart en colère, plus vite.
+# rage), puis repart en colère, la foulée doublée (W_PAS_COLERE) à une cadence plus rapide : 117
+# pixels par seconde, 4,7 fois le calme (D-0092).
 # Les valeurs de settings.js, entities.wiggler, qu'un test confronte à celles du jeu.
 W_ECARTS = [17, 35, 53, 71]
 W_LEVEE_TETE = 17
 W_CADENCE = {"calme": 140, "colere": 60}
 W_PAS = 3.5
+W_PAS_COLERE = 7
 W_RETARD = [0, 2, 3, 4, 5]
 W_LEVEE_ANNEAUX = [3, 1.5, 0, 1.5, 3, 1.5, 0, 1.5]
 W_ORDRE = 4
@@ -467,7 +474,7 @@ def chenille():
                 poses = morceaux(s_arret, 0, True, levees=levees, image_fixe=0)
             else:
                 n = pas(t, t_colere, W_CADENCE["colere"])
-                poses = morceaux(s_arret + W_PAS * n, n, True)
+                poses = morceaux(s_arret + W_PAS_COLERE * n, n, True)
         # l'ordre de dessin d'ADR-0007 : un morceau ne couvre un plus proche de la tête que s'il est
         # plus bas de `ordre` pixels par rang d'écart
         for rang, pose in enumerate(sorted(poses, key=lambda p: p.cle_ordre)):
