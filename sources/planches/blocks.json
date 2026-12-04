@@ -1,0 +1,13 @@
+{
+    "planche": "blocks.png",
+    "animations": [
+        { "nom": "bloc_brique_gros", "grilles": [{ "x": 85, "y": 287, "largeur": 64, "hauteur": 83, "colonnes": 1, "lignes": 1 }] },
+        { "nom": "bloc_brique_gros_eclat", "grilles": [{ "x": 152, "y": 287, "largeur": 16, "hauteur": 16, "colonnes": 1, "lignes": 1 }] },
+        { "nom": "bloc_brique_gros_morceau", "grilles": [{ "x": 152, "y": 306, "largeur": 24, "hauteur": 32, "colonnes": 1, "lignes": 1 }] },
+        { "nom": "bloc_brique_petit", "grilles": [{ "x": 9, "y": 287, "largeur": 34, "hauteur": 46, "colonnes": 1, "lignes": 1 }] },
+        { "nom": "bloc_brique_petit_eclat", "grilles": [{ "x": 46, "y": 287, "largeur": 14, "hauteur": 14, "colonnes": 1, "lignes": 1 }] },
+        { "nom": "bloc_brique_petit_morceau", "grilles": [{ "x": 46, "y": 304, "largeur": 24, "hauteur": 30, "colonnes": 1, "lignes": 1 }] },
+        { "nom": "bloc_question", "grilles": [{ "x": 9, "y": 32, "largeur": 22, "hauteur": 30, "colonnes": 1, "lignes": 1 }] },
+        { "nom": "bloc_vide", "grilles": [{ "x": 9, "y": 65, "largeur": 22, "hauteur": 30, "colonnes": 1, "lignes": 1 }] }
+    ]
+}

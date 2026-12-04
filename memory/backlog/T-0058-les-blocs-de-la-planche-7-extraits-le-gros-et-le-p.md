@@ -10,15 +10,16 @@ planche, `sources/planches/blocks.png` (547 × 709), dessine des sprites
 épars sur un fond uni. Sous « Overworld <Bowser Only> », le petit bloc de
 brique (34 × 46) et ses deux débris, un éclat (14 × 14) et un morceau
 (24 × 30) ; le gros bloc (64 × 83, de l'herbe à son pied) et les siens
-(16 × 16 et 24 × 32). Sous « Overworld », le bloc « ? » (22 × 30) ; les
-quatre blocs marron sous la rangée sont identiques au pixel près, la
-version vide de chaque bloc : une seule frame marron. Une recette par
+(16 × 16 et 24 × 32). Sous « Overworld », le bloc « ? » (22 × 30) ; sous
+chaque bloc de la rangée, sa version vide, marron : celle du « ? » garde
+ses quatre boulons, que les autres n'ont pas. Une seule frame marron, la
+sienne. Une recette par
 l'outil (ADR-0002@033b2f58) les extrait, une animation d'une frame par
 élément. Le protocole est celui de C-0014@ff8d2779 : rien dans `assets/`
 avant la validation de l'humain.
 
 ## Fait quand
 
-- [ ] un test montre que la recette donne les huit éléments à leur taille sur la planche, et qu'aucune cellule ne coupe un sprite
+- [x] un test montre que la recette donne les huit éléments à leur taille sur la planche, et qu'aucune cellule ne coupe un sprite
 - [ ] l'humain a vu les éléments et dit lesquels garder, ou ce qu'il a demandé de changer est fait et revu
 - [ ] les frames validées sont dans `assets/` et dans la galerie, et un test montre que la recette les redonne à l'octet

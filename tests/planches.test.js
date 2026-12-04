@@ -1144,3 +1144,58 @@ describe('le koopa (L-0024)', () => {
         }
     });
 });
+
+describe('les blocs (planche 7, L-0030)', () => {
+    const recette = JSON.parse(planche('blocks.json'));
+    const sa = lirePng(planche('blocks.png'));
+    const lire = (f) => lirePng(planche(f));
+    let cache;
+    const toutes = () => (cache ??= new Map(animationsDeLaRecette(recette, lire).map(({ animation, frames }) => [animation.nom, frames])));
+    const ELEMENTS = {
+        bloc_brique_gros: [64, 83],
+        bloc_brique_gros_eclat: [16, 16],
+        bloc_brique_gros_morceau: [24, 32],
+        bloc_brique_petit: [34, 46],
+        bloc_brique_petit_eclat: [14, 14],
+        bloc_brique_petit_morceau: [24, 30],
+        bloc_question: [22, 30],
+        bloc_vide: [22, 30],
+    };
+
+    it('la recette donne les huit éléments, une frame chacun, à leur taille sur la planche', () => {
+        const parNom = toutes();
+        for (const [nom, taille] of Object.entries(ELEMENTS)) {
+            const frames = parNom.get(nom);
+            expect(frames.map((f) => f.nom), nom).toEqual(['1.png']);
+            expect([frames[0].image.largeur, frames[0].image.hauteur], nom).toEqual(taille);
+            expect(boite(frames[0].image), nom).toEqual({ x: 0, y: 0, largeur: taille[0], hauteur: taille[1] });
+        }
+    });
+
+    it('aucune cellule de la recette ne coupe un sprite : un sprite peut toucher son bord, pas le passer', () => {
+        const fond = couleurDeFond(sa);
+        const estFond = (x, y) => x < 0 || y < 0 || x >= sa.largeur || y >= sa.hauteur || pixel(sa, x, y).every((v, i) => v === fond[i]);
+        for (const animation of recette.animations) {
+            for (const { x: x0, y: y0, largeur, hauteur } of animation.grilles.flatMap(cellules)) {
+                const paires = [];
+                for (let x = x0; x < x0 + largeur; x++) paires.push([x, y0, x, y0 - 1], [x, y0 + hauteur - 1, x, y0 + hauteur]);
+                for (let y = y0; y < y0 + hauteur; y++) paires.push([x0, y, x0 - 1, y], [x0 + largeur - 1, y, x0 + largeur, y]);
+                for (const [x, y, dx, dy] of paires) expect(estFond(x, y) || estFond(dx, dy), `${animation.nom} (${x}, ${y})`).toBe(true);
+            }
+        }
+    });
+
+    it('le bloc marron est la version vide du « ? » : ses boulons aux mêmes places, que les blocs marron des autres colonnes n’ont pas', () => {
+        const question = toutes().get('bloc_question')[0].image;
+        const vide = toutes().get('bloc_vide')[0].image;
+        const BOULONS = [[2, 13], [18, 13], [2, 27], [18, 27]];
+        for (const [x, y] of BOULONS) {
+            expect(pixel(question, x, y), `? (${x}, ${y})`).toEqual([176, 96, 0, 255]);
+            expect(pixel(vide, x, y), `vide (${x}, ${y})`).toEqual([72, 40, 0, 255]);
+        }
+        for (const x0 of [61, 86]) {
+            const autre = detourer(decouper(sa, { x: x0, y: 65, largeur: 22, hauteur: 30 }), couleurDeFond(sa));
+            for (const [x, y] of BOULONS) expect(pixel(autre, x, y), `x = ${x0} (${x}, ${y})`).not.toEqual([72, 40, 0, 255]);
+        }
+    });
+});
