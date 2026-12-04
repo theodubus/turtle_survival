@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0091-le-vol-du-magikoopa-est-mieux-le-goomba-en-feu-ne.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Ok, \n\nC'est mieux pour le vol,\nJuste comme pour le vol du magikoopa avant, le goomba aussi saccade un peu et on a l'impression qu'il se teleporte a la position d'apres \n\nAussi j'aimerais qu'il aille plus haut, décolle pas mal plus vite, et atterrisse un peu plus vite \n\n\nAussi j'ai revu la chenille, un peu plus rapide quand énervée stp"
+empreinte = "sha256:ca018e4267bb8aa2b5a9f7cdc3f8adc75ec3c3860e40ba5275aaf9cd5f78290e"

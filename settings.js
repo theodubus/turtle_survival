@@ -142,8 +142,9 @@ const mySettings = {
             leveeTete: 17,
             // une image par cadence ; à chaque image, tous les morceaux
             // changent d'image et avancent ensemble de `pas` (la foulée des
-            // pieds : le pied posé recule de 7 px en deux images)
-            cadence: { calme: 140, colere: 80 },
+            // pieds : le pied posé recule de 7 px en deux images) ; en colère,
+            // plus vite que les 80 ms d'ADR-0007 (D-0091)
+            cadence: { calme: 140, colere: 60 },
             pas: 3.5,
             // l'onde, de la tête vers la queue : le morceau k montre l'image
             // de marche que la tête montrait `retard[k]` images plus tôt ; et
