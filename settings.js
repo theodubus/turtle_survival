@@ -142,8 +142,9 @@ const mySettings = {
             leveeTete: 17,
             // une image par cadence ; à chaque image, tous les morceaux
             // changent d'image et avancent ensemble de `pas` (la foulée des
-            // pieds : le pied posé recule de 7 px en deux images)
-            cadence: { calme: 140, colere: 80 },
+            // pieds : le pied posé recule de 7 px en deux images) ; en colère,
+            // plus vite que les 80 ms d'ADR-0007 (D-0091)
+            cadence: { calme: 140, colere: 60 },
             pas: 3.5,
             // l'onde, de la tête vers la queue : le morceau k montre l'image
             // de marche que la tête montrait `retard[k]` images plus tôt ; et
@@ -158,6 +159,10 @@ const mySettings = {
             // tremblant de ±1 px, puis le saut de rage (hauteurs, une étape
             // de retard par morceau), puis la marche en colère
             colere: {
+                // en colère, la foulée double : chaque image avance de
+                // `colere.pas`, à la cadence `cadence.colere` (D-0092) ; les
+                // pieds glissent un peu, comme dans la variante que l'humain a vue
+                pas: 7,
                 arret: 280,
                 clignotement: { duree: 60, rouge: [0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0], tremblement: 1 },
                 saut: { duree: 50, hauteurs: [0, 4, 7, 8, 7, 4, 0] },

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0092-la-chenille-reellement-plus-rapide-en-colere-plus.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Tu n'as pas respecté la consigne pour la chenille, l'iteration d'avant elle était plus rapide quand énervée, la elle est moins rapide (tu avais parlé de double foulée ou jsp quoi), \n\nRassure moi tu gardes les codes de côté pour générer ces animations, tu as encore le code qui produit la dernière version pour comprendre comment c'est fait ? \n\nEt produis moi une version réellement plus rapide \n\nMagikoopa : fais le s'arrêter un tout petit peu avant de lancer son attaque \nEt le goomba le décollage est bien niveau vitesse mais l'atterrissage est un peu rapide, ralentis un petit peu"
+empreinte = "sha256:60c447e448495727689a56c720233628284d0d260b6f68246084e344bcb4476e"

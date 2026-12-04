@@ -8,12 +8,14 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 B-0028 : les planches, une à une selon C-0014@ff8d2779 ; les 1 à 6 et 8
 faites (L-0024, J-2026-12-03-AP).
 
-L-0027 clos (J-2026-12-04-M) : les scènes de B-0036, dans
-theodubus/turtle_survival#29 avec L-0025 et L-0026, à fusionner.
+L-0025, L-0026 et L-0027 fusionnés sur `main` (theodubus/turtle_survival#29,
+J-2026-12-04-N). L-0028 et L-0029 clos (J-2026-12-04-P,
+J-2026-12-04-R) : les retouches de D-0091 et D-0092 aux scènes, dans
+theodubus/turtle_survival#30.
 
 ## Prochaines étapes
 
-1. #29 : la fusion, CI verte ; les liens de la galerie et des scènes sur
-   la branche par défaut donnés à l'humain.
-2. La planche suivante, réaffichée à l'humain (C-0015@45082cb7), qui dit
-   quoi en extraire (C-0014@ff8d2779) ; B-0015, JA-0004.
+1. #30 : fusionnée, CI verte.
+2. La planche suivante : les planches réaffichées (J-2026-12-04-N),
+   l'humain choisit et dit quoi extraire (C-0014@ff8d2779) ; B-0015,
+   JA-0004.

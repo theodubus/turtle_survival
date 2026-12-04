@@ -117,6 +117,7 @@ describe('les scènes (B-0036)', () => {
         expect(constante('W_LEVEE_TETE')).toBe(wiggler.leveeTete);
         expect(constante('W_CADENCE')).toEqual(wiggler.cadence);
         expect(constante('W_PAS')).toBe(wiggler.pas);
+        expect(constante('W_PAS_COLERE')).toBe(wiggler.colere.pas);
         expect(constante('W_RETARD')).toEqual(wiggler.retard);
         expect(constante('W_LEVEE_ANNEAUX')).toEqual(wiggler.leveeAnneaux);
         expect(constante('W_ORDRE')).toBe(wiggler.ordre);
