@@ -1,7 +1,7 @@
 <!-- socle: couche=demandes zone=publique -->
 # D-0096 — Remplacer les trois tests de la première casse des briques et la liste attendue des animations créées, d'après D-0095
 
-> date : 2026-12-04
+> date : 2026-12-04 · retirée : la casse revient au modèle de la première version, et deux des trois tests redeviennent justes ; une demande nouvelle la remplace, qui la cite
 
 ## Décision demandée
 
