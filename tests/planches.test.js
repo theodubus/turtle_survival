@@ -1064,7 +1064,7 @@ describe('le koopa (L-0024)', () => {
             };
             for (const k of [3, 4]) {
                 for (const s of ['h', 'b']) {
-                    // de dos, à la frame 4, la tête est déjà derrière la carapace : rien ne dépasse
+                    // de dos, à la frame 4, la tête est déjà derrière la carapace : ses yeux ne dépassent plus
                     const xs = yeux(s, k);
                     if (s === 'h' && k === 4) {
                         expect(xs, `${couleur} h_4`).toEqual([]);

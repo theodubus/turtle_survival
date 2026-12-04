@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0050 — La rentrée du koopa dans sa carapace en h, hd, d et b, créée par l'outil depuis la marche et la carapace
 
-> statut : ouvert · origine : J-2026-12-03-AO · besoin : B-0028 · lu : backlog@5f217ec9
+> statut : fait · origine : J-2026-12-03-AO · besoin : B-0028 · lu : backlog@5f217ec9 · ref : ce commit
 
 Ce que l'humain veut (D-0078@4f1ba243) : « une rentrée de carapace dans
 les 8 directions, tu peux essayer de construire les frames manquantes ?
