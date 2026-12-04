@@ -1,8 +1,9 @@
 # La galerie des animations
 
 Les versions finales : chaque animation de `assets/`, que l'humain a validée, en mouvement.
-Les directions que le jeu retourne sont montrées retournées, comme il le fera. Le rythme est
-celui de la galerie (100 ms par frame, sauf exceptions), pas encore celui du jeu.
+Une direction que le jeu retourne, parce qu'une décision le dit, est montrée retournée, comme il
+le fera. Le rythme est celui de la galerie : 100 ms par frame, sauf celui des aperçus validés
+ou du jeu quand il le fixe.
 
 Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand elle n'est plus à jour.
 
@@ -16,6 +17,12 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 - [Les images fixes](#les-images-fixes)
 
 ## La tortue
+
+### `boule`
+
+8 directions stockées (hg, h, hd, g, d, bg, b, bd), 6 frames chacune
+
+![boule](boule.gif)
 
 ### `eat_food`
 
@@ -165,7 +172,7 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 
 ### `koopa_bleu`
 
-5 directions stockées (h, hd, d, b, bd), 8 frames chacune ; hg, g, bg retournées par le jeu
+5 directions stockées (h, hd, d, b, bd), 8 frames chacune ; hg, g, bg retournées par le jeu (ADR-0008, D-0078)
 
 ![koopa_bleu](koopa_bleu.gif)
 
@@ -183,13 +190,13 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 
 ### `koopa_bleu_rentre`
 
-5 directions stockées (h, hd, d, b, bd), 5 frames chacune ; hg, g, bg retournées par le jeu
+5 directions stockées (h, hd, d, b, bd), 5 frames chacune ; hg, g, bg retournées par le jeu (ADR-0008, D-0078)
 
 ![koopa_bleu_rentre](koopa_bleu_rentre.gif)
 
 ### `koopa_rouge`
 
-5 directions stockées (h, hd, d, b, bd), 8 frames chacune ; hg, g, bg retournées par le jeu
+5 directions stockées (h, hd, d, b, bd), 8 frames chacune ; hg, g, bg retournées par le jeu (ADR-0008, D-0078)
 
 ![koopa_rouge](koopa_rouge.gif)
 
@@ -207,13 +214,13 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 
 ### `koopa_rouge_rentre`
 
-5 directions stockées (h, hd, d, b, bd), 5 frames chacune ; hg, g, bg retournées par le jeu
+5 directions stockées (h, hd, d, b, bd), 5 frames chacune ; hg, g, bg retournées par le jeu (ADR-0008, D-0078)
 
 ![koopa_rouge_rentre](koopa_rouge_rentre.gif)
 
 ### `koopa_vert`
 
-5 directions stockées (h, hd, d, b, bd), 8 frames chacune ; hg, g, bg retournées par le jeu
+5 directions stockées (h, hd, d, b, bd), 8 frames chacune ; hg, g, bg retournées par le jeu (ADR-0008, D-0078)
 
 ![koopa_vert](koopa_vert.gif)
 
@@ -231,17 +238,11 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 
 ### `koopa_vert_rentre`
 
-5 directions stockées (h, hd, d, b, bd), 5 frames chacune ; hg, g, bg retournées par le jeu
+5 directions stockées (h, hd, d, b, bd), 5 frames chacune ; hg, g, bg retournées par le jeu (ADR-0008, D-0078)
 
 ![koopa_vert_rentre](koopa_vert_rentre.gif)
 
 ## Le magikoopa
-
-### `boule`
-
-8 directions stockées (hg, h, hd, g, d, bg, b, bd), 6 frames chacune
-
-![boule](boule.gif)
 
 ### `boule_de_feu`
 
@@ -275,7 +276,7 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 
 ### `magikoopa_monte_balai`
 
-5 directions stockées (h, hd, g, b, bd), 16 frames chacune ; hg, d, bg retournées par le jeu
+5 directions stockées (h, hd, g, b, bd), 16 frames chacune ; hg, d, bg retournées par le jeu (ADR-0008)
 
 ![magikoopa_monte_balai](magikoopa_monte_balai.gif)
 
@@ -319,25 +320,25 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 
 ### `wiggler_anneau_colere_1`
 
-1 direction stockée (g), 8 frames chacune ; d retournée par le jeu
+1 direction stockée (g), 8 frames chacune
 
 ![wiggler_anneau_colere_1](wiggler_anneau_colere_1.gif)
 
 ### `wiggler_anneau_colere_2`
 
-1 direction stockée (g), 8 frames chacune ; d retournée par le jeu
+1 direction stockée (g), 8 frames chacune
 
 ![wiggler_anneau_colere_2](wiggler_anneau_colere_2.gif)
 
 ### `wiggler_anneau_colere_3`
 
-1 direction stockée (g), 8 frames chacune ; d retournée par le jeu
+1 direction stockée (g), 8 frames chacune
 
 ![wiggler_anneau_colere_3](wiggler_anneau_colere_3.gif)
 
 ### `wiggler_anneau_colere_4`
 
-1 direction stockée (g), 8 frames chacune ; d retournée par le jeu
+1 direction stockée (g), 8 frames chacune
 
 ![wiggler_anneau_colere_4](wiggler_anneau_colere_4.gif)
 
@@ -397,7 +398,7 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 
 ### `wiggler_tete_colere`
 
-1 direction stockée (g), 8 frames chacune ; d retournée par le jeu
+1 direction stockée (g), 8 frames chacune
 
 ![wiggler_tete_colere](wiggler_tete_colere.gif)
 

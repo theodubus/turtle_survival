@@ -11,14 +11,12 @@ faites (L-0024, J-2026-12-03-AP).
 L-0025 clos (J-2026-12-04-C) : la rentrée du koopa en huit directions
 dans `assets/`. B-0035, un défaut du socle, attend l'humain.
 
-L-0026 en cours : T-0051, la galerie des versions finales (B-0034,
-D-0085), faite (J-2026-12-04-D) ; reste la revue, la pull request avec
-L-0025, la fusion, la clôture.
+L-0026 clos (J-2026-12-04-F) : la galerie des versions finales,
+`galerie/README.md`. La pull request de L-0025 et L-0026 à fusionner,
+CI verte.
 
 ## Prochaines étapes
 
-1. L-0026 : la revue, la pull request, la CI, la fusion, la clôture ;
-   les liens de la page et du dossier donnés à l'humain.
-2. Montrer à l'humain `hd_3` et `hd_4` en grand : la chaussure droite
-   couvre encore en partie le trou du milieu (J-2026-12-04-C).
-3. La planche suivante, réaffichée (C-0015@45082cb7) ; B-0015, JA-0004.
+1. La pull request : CI verte sur sa tête, la fusion par l'agent, les
+   liens de la galerie sur la branche par défaut donnés à l'humain.
+2. La planche suivante, réaffichée (C-0015@45082cb7) ; B-0015, JA-0004.

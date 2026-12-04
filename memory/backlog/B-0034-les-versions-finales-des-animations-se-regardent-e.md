@@ -31,7 +31,8 @@ forme recommandée : « Ok pour gallerie » (D-0085@65d953ab).
   ses états côte à côte ; une animation simple, seule. Les petites frames
   agrandies d'un facteur entier, les grandes réduites ; le rythme de la
   galerie, 100 ms par frame, sauf celui des aperçus validés quand il en
-  diffère.
+  diffère, ou celui du jeu quand il le fixe ; une direction n'est montrée
+  retournée que si une décision dit que le jeu la retourne.
 - **La page** : toutes les animations de `assets/`, y compris celles
   d'origine du jeu (la tortue, les ennemis, la nourriture), rangées par
   personnage, chacune son nom, ses directions ou ses états et leurs

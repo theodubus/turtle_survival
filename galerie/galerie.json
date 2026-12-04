@@ -68,5 +68,107 @@
     "ground.jpeg",
     "star.png",
     "stone.jpeg"
-  ]
+  ],
+  "personnages": {
+    "bouffee": "Les goombas",
+    "boule": "La tortue",
+    "boule_de_feu": "Le magikoopa",
+    "eat_food": "La tortue",
+    "enemy": "Les ennemis d'origine",
+    "enemy_green": "Les ennemis d'origine",
+    "fantome": "La nourriture et le fantôme",
+    "food": "La nourriture et le fantôme",
+    "formes_magiques": "Le magikoopa",
+    "goomba": "Les goombas",
+    "goomba_cage": "Les goombas",
+    "goomba_face": "Les goombas",
+    "goomba_fache": "Les goombas",
+    "goomba_feu": "Les goombas",
+    "goomba_feu_bascule": "Les goombas",
+    "goomba_feu_envol": "Les goombas",
+    "goomba_feu_monte": "Les goombas",
+    "goomba_feu_renverse": "Les goombas",
+    "goomba_feu_tombe": "Les goombas",
+    "goomba_tempete": "Les goombas",
+    "goomba_trois_quarts": "Les goombas",
+    "goomba_trois_quarts_immobile": "Les goombas",
+    "koopa_bleu": "Le koopa",
+    "koopa_bleu_carapace": "Le koopa",
+    "koopa_bleu_carapace_vite": "Le koopa",
+    "koopa_bleu_rentre": "Le koopa",
+    "koopa_rouge": "Le koopa",
+    "koopa_rouge_carapace": "Le koopa",
+    "koopa_rouge_carapace_vite": "Le koopa",
+    "koopa_rouge_rentre": "Le koopa",
+    "koopa_vert": "Le koopa",
+    "koopa_vert_carapace": "Le koopa",
+    "koopa_vert_carapace_vite": "Le koopa",
+    "koopa_vert_rentre": "Le koopa",
+    "magikoopa": "Le magikoopa",
+    "magikoopa_attaque_feu": "Le magikoopa",
+    "magikoopa_attaque_magie": "Le magikoopa",
+    "magikoopa_monte_balai": "Le magikoopa",
+    "magikoopa_vol": "Le magikoopa",
+    "magikoopa_vol_arret": "Le magikoopa",
+    "player": "La tortue",
+    "player_death": "La tortue",
+    "player_fantome": "La tortue",
+    "player_up": "La tortue",
+    "wiggler_anneau_1": "Le wiggler",
+    "wiggler_anneau_2": "Le wiggler",
+    "wiggler_anneau_3": "Le wiggler",
+    "wiggler_anneau_4": "Le wiggler",
+    "wiggler_anneau_colere_1": "Le wiggler",
+    "wiggler_anneau_colere_2": "Le wiggler",
+    "wiggler_anneau_colere_3": "Le wiggler",
+    "wiggler_anneau_colere_4": "Le wiggler",
+    "wiggler_anneau_rouge_1": "Le wiggler",
+    "wiggler_anneau_rouge_2": "Le wiggler",
+    "wiggler_anneau_rouge_3": "Le wiggler",
+    "wiggler_anneau_rouge_4": "Le wiggler",
+    "wiggler_colere": "Le wiggler",
+    "wiggler_profil": "Le wiggler",
+    "wiggler_profil_colere": "Le wiggler",
+    "wiggler_profil_pose": "Le wiggler",
+    "wiggler_tete": "Le wiggler",
+    "wiggler_tete_colere": "Le wiggler",
+    "wiggler_tete_rouge": "Le wiggler"
+  },
+  "retournees": {
+    "koopa_bleu": [
+      "hg",
+      "g",
+      "bg"
+    ],
+    "koopa_bleu_rentre": [
+      "hg",
+      "g",
+      "bg"
+    ],
+    "koopa_rouge": [
+      "hg",
+      "g",
+      "bg"
+    ],
+    "koopa_rouge_rentre": [
+      "hg",
+      "g",
+      "bg"
+    ],
+    "koopa_vert": [
+      "hg",
+      "g",
+      "bg"
+    ],
+    "koopa_vert_rentre": [
+      "hg",
+      "g",
+      "bg"
+    ],
+    "magikoopa_monte_balai": [
+      "hg",
+      "d",
+      "bg"
+    ]
+  }
 }

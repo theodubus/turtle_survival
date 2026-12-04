@@ -4,8 +4,9 @@
 #   python3 outils/galerie.py
 # galerie/galerie.json garde l'empreinte des frames de chaque animation : un test la recalcule
 # sur assets/ et dit quelle animation manque à la galerie, ou a changé depuis.
-# Les directions que le jeu retourne (ADR-0008) sont montrées retournées, comme il le fera. Le
-# rythme est celui de la galerie, 100 ms par frame sauf exceptions, pas celui du jeu.
+# Une direction que le jeu retourne, parce qu'une décision le dit (RETOURNEES), est montrée
+# retournée, comme il le fera ; ailleurs, seules les directions stockées. Le rythme est celui de
+# la galerie : 100 ms par frame, sauf celui des aperçus validés ou du jeu (RYTHMES).
 import hashlib, json, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -21,24 +22,48 @@ ROSACE = {"hg": (0, 0), "h": (1, 0), "hd": (2, 0), "g": (0, 1), "d": (2, 1), "bg
 MIROIR = {"bg": "bd", "g": "d", "hg": "hd", "bd": "bg", "d": "g", "hd": "hg"}
 FRAME = re.compile(r"^(?:(.+)_)?(\d+)\.(png|jpe?g)$")
 
-# Les personnages, dans l'ordre de la page ; une animation va au premier dont un préfixe la nomme.
+# Les personnages, dans l'ordre de la page : (titre, noms, préfixes). Une animation va au
+# personnage qui la nomme en toutes lettres, sinon au premier dont un préfixe la commence.
 PERSONNAGES = [
-    ("La tortue", ["player", "eat_food"]),
-    ("Les ennemis d'origine", ["enemy"]),
-    ("La nourriture et le fantôme", ["food", "fantome"]),
-    ("Les goombas", ["goomba", "bouffee"]),
-    ("Le koopa", ["koopa_"]),
-    ("Le magikoopa", ["magikoopa", "boule", "formes_magiques"]),
-    ("Le wiggler", ["wiggler"]),
+    ("La tortue", ["player", "player_up", "player_death", "player_fantome", "eat_food", "boule"], []),
+    ("Les ennemis d'origine", [], ["enemy"]),
+    ("La nourriture et le fantôme", ["food", "fantome"], []),
+    ("Les goombas", ["bouffee"], ["goomba"]),
+    ("Le koopa", [], ["koopa_"]),
+    ("Le magikoopa", ["boule_de_feu", "formes_magiques"], ["magikoopa"]),
+    ("Le wiggler", [], ["wiggler"]),
 ]
+# Les animations dont le jeu retourne des directions, et la décision qui le dit : le koopa ne
+# stocke pas bg, g, hg, retournements de bd, d, hd (ADR-0008, D-0078) ; la montée sur le balai du
+# magikoopa ne stocke pas d, hg, bg (ADR-0008). Le wiggler stocke ses huit directions (ADR-0007) :
+# ses animations de colère qui n'ont que g sont des rangées de la planche, pas des directions à
+# retourner.
+RETOURNEES = {
+    nom: decision
+    for noms, decision in [
+        ([f"koopa_{c}{s}" for c in ("vert", "rouge", "bleu") for s in ("", "_rentre")], "ADR-0008, D-0078"),
+        (["magikoopa_monte_balai"], "ADR-0008"),
+    ]
+    for nom in noms
+}
 # Le rythme de la galerie, en ms par frame, quand il n'est pas de 100 ms : celui des aperçus que
-# l'humain a validés.
+# l'humain a validés, ou celui du jeu quand il le fixe. Par nom, sinon par préfixe.
 RYTHMES = {
     "koopa_vert_rentre": 90, "koopa_rouge_rentre": 90, "koopa_bleu_rentre": 90,
     "koopa_vert_carapace": 90, "koopa_rouge_carapace": 90, "koopa_bleu_carapace": 90,
     "koopa_vert_carapace_vite": 40, "koopa_rouge_carapace_vite": 40, "koopa_bleu_carapace_vite": 40,
-    "boule_de_feu": 40, "formes_magiques": 20,
+    "magikoopa_monte_balai": 70, "magikoopa_vol": 120,
+    "boule_de_feu": 40, "formes_magiques": 20,  # settings.js, entities.magikoopa
+    "boule": 70,  # settings.js, player.bouleAnimationSpeed
+    "bouffee": 90,
 }
+RYTHMES_PREFIXES = [("goomba", 90), ("wiggler", 140)]
+
+
+def rythme(nom):
+    if nom in RYTHMES:
+        return RYTHMES[nom]
+    return next((ms for prefixe, ms in RYTHMES_PREFIXES if nom.startswith(prefixe)), 100)
 
 
 def police(taille, gras=False):
@@ -89,16 +114,19 @@ def agrandie(im, cote):
 
 
 def disposition(nom, s):
-    """Les cases de la galerie : [(étiquette, frames, retournée, (colonne, ligne))]."""
+    """Les cases de la galerie : [(étiquette, frames, retournée, (colonne, ligne))], resserrées
+    sur les colonnes et les lignes qu'elles occupent."""
     cles = set(s)
     if cles and cles <= set(ROSACE):
         cases = []
         for d, pos in ROSACE.items():
             if d in s:
                 cases.append((d, s[d], False, pos))
-            elif MIROIR.get(d) in s:
+            elif nom in RETOURNEES and MIROIR.get(d) in s:
                 cases.append((d, s[MIROIR[d]], True, pos))
-        return cases, "directions"
+        c0 = min(p[0] for *_, p in cases)
+        l0 = min(p[1] for *_, p in cases)
+        return [(e, fs, r, (c - c0, l - l0)) for e, fs, r, (c, l) in cases], "directions"
     if cles == {""}:
         return [("", s[""], False, (0, 0))], "simple"
     return [(e, s[e], False, (i, 0)) for i, e in enumerate(sorted(cles))], "états"
@@ -133,13 +161,16 @@ def gif(nom):
         images.append(toile.convert("RGB"))
     q = [im.quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE) for im in images]
     q[0].save(os.path.join(GALERIE, f"{nom}.gif"), save_all=True, append_images=q[1:],
-              duration=RYTHMES.get(nom, 100), loop=0, disposal=1)
+              duration=rythme(nom), loop=0, disposal=1)
     nb = {e or "-": len(fs) for e, fs, r, _ in cases if not r}
     return genre, nb, [e for e, _, r, _ in cases if r]
 
 
 def personnage(nom):
-    for titre, prefixes in PERSONNAGES:
+    for titre, noms, _ in PERSONNAGES:
+        if nom in noms:
+            return titre
+    for titre, _, prefixes in PERSONNAGES:
         if any(nom.startswith(p) for p in prefixes):
             return titre
     return "Les autres"
@@ -149,7 +180,7 @@ def frames(n):
     return f"{n} frame" + ("s" if n > 1 else "")
 
 
-def decrire(genre, nb, retournees):
+def decrire(genre, nb, retournees, decision=None):
     """La ligne de la page : les séries stockées et leurs frames, puis les directions retournées."""
     if genre == "simple":
         return frames(nb["-"])
@@ -166,7 +197,7 @@ def decrire(genre, nb, retournees):
     else:
         ligne = f"{len(nb)} {quoi} {stocke} : " + " ; ".join(f"{', '.join(ss)} de {frames(n)}" for n, ss in groupes.items())
     if retournees:
-        ligne += f" ; {', '.join(retournees)} retournée{'s' if len(retournees) > 1 else ''} par le jeu"
+        ligne += f" ; {', '.join(retournees)} retournée{'s' if len(retournees) > 1 else ''} par le jeu ({decision})"
     return ligne
 
 
@@ -177,23 +208,27 @@ def main():
             os.remove(os.path.join(GALERIE, vieux))
     animations = sorted(n for n in os.listdir(ASSETS) if os.path.isdir(os.path.join(ASSETS, n)))
     fixes = sorted(n for n in os.listdir(ASSETS) if os.path.isfile(os.path.join(ASSETS, n)))
-    manifeste, groupes = {}, {}
+    manifeste, personnages, retournees, groupes = {}, {}, {}, {}
     for nom in animations:
-        genre, nb, retournees = gif(nom)
+        genre, nb, retournes = gif(nom)
         manifeste[nom] = empreinte(os.path.join(ASSETS, nom))
-        groupes.setdefault(personnage(nom), []).append((nom, decrire(genre, nb, retournees)))
+        personnages[nom] = personnage(nom)
+        if retournes:
+            retournees[nom] = retournes
+        groupes.setdefault(personnages[nom], []).append((nom, decrire(genre, nb, retournes, RETOURNEES.get(nom))))
         print(nom, genre)
     lignes = [
         "# La galerie des animations",
         "",
         "Les versions finales : chaque animation de `assets/`, que l'humain a validée, en mouvement.",
-        "Les directions que le jeu retourne sont montrées retournées, comme il le fera. Le rythme est",
-        "celui de la galerie (100 ms par frame, sauf exceptions), pas encore celui du jeu.",
+        "Une direction que le jeu retourne, parce qu'une décision le dit, est montrée retournée, comme il",
+        "le fera. Le rythme est celui de la galerie : 100 ms par frame, sauf celui des aperçus validés",
+        "ou du jeu quand il le fixe.",
         "",
         "Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand elle n'est plus à jour.",
         "",
     ]
-    ordre = [t for t, _ in PERSONNAGES] + ["Les autres"]
+    ordre = [t for t, _, _ in PERSONNAGES] + ["Les autres"]
     lignes += [f"- [{t}](#{ancre(t)})" for t in ordre if t in groupes] + ["- [Les images fixes](#les-images-fixes)", ""]
     for titre in ordre:
         if titre not in groupes:
@@ -207,7 +242,8 @@ def main():
     with open(os.path.join(GALERIE, "README.md"), "w") as f:
         f.write("\n".join(lignes))
     with open(os.path.join(GALERIE, "galerie.json"), "w") as f:
-        json.dump({"animations": manifeste, "images": fixes}, f, indent=2, ensure_ascii=False)
+        json.dump({"animations": manifeste, "images": fixes, "personnages": personnages, "retournees": retournees},
+                  f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 

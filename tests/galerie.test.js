@@ -48,6 +48,29 @@ describe('la galerie des versions finales (B-0034)', () => {
         expect(changees, `animations changées depuis leur GIF : ${RELANCER}`).toEqual([]);
     });
 
+    it('range chaque animation chez son personnage, et ne dit retournées que les directions que le jeu retourne', () => {
+        // chaque animation a son personnage, aucune n'en manque
+        expect(Object.keys(manifeste.personnages).sort()).toEqual(animations);
+        expect(animations.filter((n) => manifeste.personnages[n] === 'Les autres')).toEqual([]);
+        // les animations que player.js charge sont à la tortue ; les projectiles du magikoopa, à lui
+        for (const nom of ['player', 'player_up', 'player_death', 'player_fantome', 'eat_food', 'boule']) {
+            expect(manifeste.personnages[nom], nom).toBe('La tortue');
+        }
+        for (const nom of ['boule_de_feu', 'formes_magiques']) expect(manifeste.personnages[nom], nom).toBe('Le magikoopa');
+        expect(manifeste.personnages.bouffee).toBe('Les goombas');
+        // retournées : le koopa (ADR-0008, D-0078) et la montée sur le balai (ADR-0008), rien
+        // d'autre ; le wiggler stocke ses huit directions (ADR-0007)
+        const koopa = ['vert', 'rouge', 'bleu'].flatMap((c) => [`koopa_${c}`, `koopa_${c}_rentre`]);
+        expect(manifeste.retournees).toEqual({
+            ...Object.fromEntries(koopa.map((n) => [n, ['hg', 'g', 'bg']])),
+            magikoopa_monte_balai: ['hg', 'd', 'bg'],
+        });
+        for (const nom of animations) {
+            const section = page.slice(page.indexOf(`### \`${nom}\``), page.indexOf(`![${nom}](${nom}.gif)`));
+            expect(section.includes('retourn'), nom).toBe(nom in manifeste.retournees);
+        }
+    });
+
     it('montre chaque animation sur sa page, puis les images fixes de assets/', () => {
         for (const nom of animations) expect(page.includes(`![${nom}](${nom}.gif)`), nom).toBe(true);
         expect(manifeste.images).toEqual(images);
