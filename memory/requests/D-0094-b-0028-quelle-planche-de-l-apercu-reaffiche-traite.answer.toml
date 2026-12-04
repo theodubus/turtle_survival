@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0094-b-0028-quelle-planche-de-l-apercu-reaffiche-traite.md, dont l'empreinte suit.
+reponse = "7"
+texte = ""
+par = "Théo"
+date = "2026-12-04"
+canal = "conversation"
+citation = "Planche 7 sur les blocs \n\nJ'aimerais le gros bloc de brique (+ ses débris), le petit bloc de brique (+ ses débris) et le bloc \"?\" Et ses versions marron qui permettent de faire l'animation où on tape dessus\n\nAu final, j'aimerais les frames de ces éléments, et les animations : gros bloc de brique qui se casse, moyen bloc de brique qui se casse, et bloc \"?\" qui est activé"
+empreinte = "sha256:2d9340ba1aefe404f12fb1660acca20a5fe1466ae93c775c78cba928ae825d24"
