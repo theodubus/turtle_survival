@@ -16,6 +16,6 @@ que l'outil écrit (C-0018@a033b804), dans le dossier `blocs` sous
 
 ## Fait quand
 
-- [ ] un test montre que la casse de chaque bloc part du bloc entier, que ses autres frames ne posent que les pixels de ses débris (et l'herbe du sol, pour le gros), et qu'elle finit vide de briques
+- [x] un test montre que la casse de chaque bloc part du bloc entier, que ses autres frames ne posent que les pixels de ses débris (et l'herbe du sol, pour le gros), et qu'elle finit vide de briques
 - [ ] l'humain a vu les deux casses en mouvement et dit lesquelles garder, ou ce qu'il a demandé de changer est fait et revu
 - [ ] les frames validées sont dans `assets/` et dans la galerie, un test montre que la recette les redonne à l'octet, et le script de l'aperçu validé est dans le dossier `blocs` sous `sources/apercus/`

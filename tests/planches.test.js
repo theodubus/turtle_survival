@@ -29,6 +29,7 @@ import {
 } from '../outils/planches.js';
 import { creer } from '../outils/creations/magikoopa.js';
 import { creer as creerKoopa } from '../outils/creations/koopa.js';
+import { CASSES, DEVIENT_VIDE, G, SAUT, creer as creerBlocs, vol } from '../outils/creations/blocs.js';
 
 const PLANCHES = join(dirname(fileURLToPath(import.meta.url)), '..', 'sources', 'planches');
 const planche = (nom) => readFileSync(join(PLANCHES, nom));
@@ -1196,6 +1197,119 @@ describe('les blocs (planche 7, L-0030)', () => {
         for (const x0 of [61, 86]) {
             const autre = detourer(decouper(sa, { x: x0, y: 65, largeur: 22, hauteur: 30 }), couleurDeFond(sa));
             for (const [x, y] of BOULONS) expect(pixel(autre, x, y), `x = ${x0} (${x}, ${y})`).not.toEqual([72, 40, 0, 255]);
+        }
+    });
+
+    // Les pixels opaques d'une image, et leurs couleurs.
+    const opaques = (im) => {
+        const liste = [];
+        for (let y = 0; y < im.hauteur; y++) for (let x = 0; x < im.largeur; x++) if (pixel(im, x, y)[3]) liste.push([x, y, pixel(im, x, y).join(',')]);
+        return liste;
+    };
+    const couleurs = (...images) => new Set(images.flatMap((im) => opaques(im).map(([, , c]) => c)));
+    // L'image `petite` est-elle posée telle quelle en (ox, oy) de `grande`, seule ?
+    const seule = (grande, petite, ox, oy) => {
+        const attendue = creerImage(grande.largeur, grande.hauteur);
+        for (const [x, y] of opaques(petite)) attendue.pixels.set(pixel(petite, x, y), ((y + oy) * grande.largeur + x + ox) * 4);
+        return Buffer.from(attendue.pixels).equals(Buffer.from(grande.pixels));
+    };
+
+    it('la casse de chaque bloc part du bloc entier, au milieu du cadre, puis le fait trembler', () => {
+        for (const casse of CASSES) {
+            const frames = toutes().get(casse.nom).map((f) => f.image);
+            const bloc = toutes().get(casse.bloc)[0].image;
+            const b = boite(frames[0]);
+            expect([b.largeur, b.hauteur], casse.nom).toEqual([bloc.largeur, bloc.hauteur]);
+            expect(b.x + bloc.largeur / 2, casse.nom).toBe(frames[0].largeur / 2);
+            expect(seule(frames[0], bloc, b.x, b.y), casse.nom).toBe(true);
+            casse.tremble.forEach((dx, i) => expect(seule(frames[i + 1], bloc, b.x + dx, b.y), `${casse.nom} ${i + 2}`).toBe(true));
+            for (const { image: im } of toutes().get(casse.nom)) expect([im.largeur, im.hauteur]).toEqual([frames[0].largeur, frames[0].hauteur]);
+        }
+    });
+
+    it('après le tremblement, la casse ne pose que les pixels de ses débris, et de l’herbe du gros bloc ; elle finit sans brique', () => {
+        for (const casse of CASSES) {
+            const frames = toutes().get(casse.nom).map((f) => f.image);
+            const bloc = toutes().get(casse.bloc)[0].image;
+            const { x: ox, y: oy } = boite(frames[0]);
+            // l'herbe : les pixels verts du bloc sous sa ligne, à la place du bloc
+            const herbe = creerImage(bloc.largeur, bloc.hauteur);
+            if (casse.herbe !== null) {
+                for (const [x, y] of opaques(bloc)) {
+                    const [r, g] = pixel(bloc, x, y);
+                    if (y >= casse.herbe && g >= r) herbe.pixels.set(pixel(bloc, x, y), (y * bloc.largeur + x) * 4);
+                }
+            }
+            const permises = couleurs(toutes().get(casse.eclat)[0].image, toutes().get(casse.morceau)[0].image, herbe);
+            const apres = frames.slice(1 + casse.tremble.length);
+            expect(apres.length, casse.nom).toBeGreaterThan(10);
+            for (const [i, im] of apres.entries()) {
+                for (const c of couleurs(im)) expect(permises.has(c), `${casse.nom} frame ${i + 2 + casse.tremble.length} : ${c}`).toBe(true);
+            }
+            const derniere = apres.at(-1);
+            expect(seule(derniere, herbe, ox, oy), casse.nom).toBe(true);
+            expect(opaques(derniere).length > 0, casse.nom).toBe(casse.herbe !== null);
+        }
+    });
+
+    it('un débris part de sa place, monte, retombe sur son sol, rebondit une fois moins haut, se pose, puis s’efface', () => {
+        for (const casse of CASSES) {
+            for (const d of casse.debris) {
+                const sprite = toutes().get(d.sorte === 'eclat' ? casse.eclat : casse.morceau)[0].image;
+                const [l, h] = [sprite.largeur, sprite.hauteur];
+                const poses = [];
+                for (let t = 0; ; t++) {
+                    const p = vol(d, l, h, t);
+                    if (!p) break;
+                    poses.push(p);
+                }
+                const nom = `${casse.nom} (${d.x}, ${d.y})`;
+                expect(poses[0], nom).toEqual({ x: Math.round(d.x - l / 2), y: Math.round(d.y - h / 2), visible: true });
+                const bas = poses.map((p) => p.y + h);
+                // les hauts et les bas du vol : il monte, descend jusqu'au sol, remonte moins, redescend
+                const sommets = [];
+                for (let i = 1; i < bas.length - 1; i++) if (bas[i] < bas[i - 1] && bas[i] <= bas[i + 1]) sommets.push(bas[i]);
+                expect(Math.min(...bas), nom).toBeLessThan(bas[0]);
+                expect(Math.max(...bas), nom).toBe(d.sol);
+                expect(bas.at(-1), nom).toBe(d.sol);
+                expect(poses.at(-1).visible, nom).toBe(true);
+                expect(poses.some((p) => !p.visible), nom).toBe(true);
+                expect(sommets.length, nom).toBe(2);
+                expect(sommets[1], nom).toBeGreaterThan(sommets[0]);
+                expect(sommets[1], nom).toBeLessThan(d.sol);
+                expect(Math.sign(poses.at(-1).x - poses[0].x), nom).toBe(Math.sign(d.vx));
+            }
+        }
+        expect(() => vol({ x: 0, y: 50, sol: 40, vx: 0, vz: 1 }, 16, 16, 0)).toThrow('sous son sol');
+        expect(G).toBeGreaterThan(0);
+    });
+
+    it('l’activation part du « ? » et finit sur le bloc marron, à sa place : entre les deux, il ne fait que monter puis redescendre', () => {
+        const frames = toutes().get('bloc_question_active').map((f) => f.image);
+        const question = toutes().get('bloc_question')[0].image;
+        const marron = toutes().get('bloc_vide')[0].image;
+        expect(frames.length).toBe(SAUT.length);
+        const hauts = frames.map((im, i) => {
+            const b = boite(im);
+            expect([b.x, b.largeur, b.hauteur], `frame ${i + 1}`).toEqual([0, question.largeur, question.hauteur]);
+            expect(seule(im, i < DEVIENT_VIDE ? question : marron, 0, b.y), `frame ${i + 1}`).toBe(true);
+            return b.y;
+        });
+        const bas = frames[0].hauteur - question.hauteur;
+        expect(hauts[0]).toBe(bas);
+        expect(hauts.at(-1)).toBe(bas);
+        const sommet = hauts.indexOf(Math.min(...hauts));
+        for (let i = 1; i <= sommet; i++) expect(hauts[i]).toBeLessThanOrEqual(hauts[i - 1]);
+        for (let i = sommet + 1; i < hauts.length; i++) expect(hauts[i]).toBeGreaterThanOrEqual(hauts[i - 1]);
+        expect(DEVIENT_VIDE).toBe(sommet);
+    });
+
+    it('la création des blocs refuse une recette sans un bloc ou un débris', () => {
+        const extraites = new Map(extraireRecette(recette, lire).map(({ animation, frames }) => [animation.nom, frames]));
+        expect(creerBlocs(extraites).map(({ nom }) => nom)).toEqual(['bloc_brique_gros_casse', 'bloc_brique_petit_casse', 'bloc_question_active']);
+        for (const manque of ['bloc_brique_gros_eclat', 'bloc_brique_petit', 'bloc_vide']) {
+            const sans = new Map([...extraites].filter(([nom]) => nom !== manque));
+            expect(() => creerBlocs(sans), manque).toThrow(manque);
         }
     });
 });

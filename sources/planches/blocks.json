@@ -1,5 +1,6 @@
 {
     "planche": "blocks.png",
+    "creation": "blocs",
     "animations": [
         { "nom": "bloc_brique_gros", "grilles": [{ "x": 85, "y": 287, "largeur": 64, "hauteur": 83, "colonnes": 1, "lignes": 1 }] },
         { "nom": "bloc_brique_gros_eclat", "grilles": [{ "x": 152, "y": 287, "largeur": 16, "hauteur": 16, "colonnes": 1, "lignes": 1 }] },

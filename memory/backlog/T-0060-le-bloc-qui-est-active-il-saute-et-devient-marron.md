@@ -13,6 +13,6 @@ place. L'aperçu en mouvement sort du script du dossier `blocs` sous
 
 ## Fait quand
 
-- [ ] un test montre que l'activation part du bloc « ? » et finit sur le bloc marron, à sa place, et qu'entre les deux le bloc ne fait que monter puis redescendre
+- [x] un test montre que l'activation part du bloc « ? » et finit sur le bloc marron, à sa place, et qu'entre les deux le bloc ne fait que monter puis redescendre
 - [ ] l'humain a vu l'activation en mouvement et l'a gardée, ou ce qu'il a demandé de changer est fait et revu
 - [ ] les frames validées sont dans `assets/` et dans la galerie, un test montre que la recette les redonne à l'octet, et le script de l'aperçu validé est dans le dossier `blocs` sous `sources/apercus/`
