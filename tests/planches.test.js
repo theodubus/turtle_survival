@@ -1510,3 +1510,62 @@ describe('Dark Bowser (planche 9, L-0031)', () => {
         expect([hors, deux]).toEqual([0, 0]);
     });
 });
+
+describe('le Bowser classique (planche 11, L-0033)', () => {
+    // La recette d'aperçu (T-0066) : une animation par rangée de chaque bloc de la planche,
+    // `b<bloc>_<rangée>`, hors de assets/, pour la regarder en entier et en montrer les actions
+    // avant que l'humain choisisse quoi extraire. Ses rangées en double y sont aussi : chaque
+    // pixel plein de la planche tombe dans une cellule.
+    const sa = lirePng(planche('bowser-overworld.png'));
+    const APERCU = join(PLANCHES, '..', 'apercus', 'bowser-overworld', 'possibilites.json');
+    const apercu = JSON.parse(readFileSync(APERCU, 'utf8'));
+
+    it('la recette d’aperçu de la planche 11 donne ses 609 rangées, 5057 frames : toute la planche', () => {
+        const animations = extraireRecette(apercu, () => sa);
+        expect(animations).toHaveLength(609);
+        expect(animations.reduce((n, a) => n + a.frames.length, 0)).toBe(5057);
+        // la première, la marche de dos, seize frames de la même taille
+        expect(animations[0].animation.nom).toBe('b001_01');
+        expect(animations[0].frames).toHaveLength(16);
+        expect(new Set(animations[0].frames.map((f) => `${f.image.largeur}×${f.image.hauteur}`)).size).toBe(1);
+    });
+
+    it('les cellules de l’aperçu ne coupent aucun sprite, et chaque pixel plein de la planche tombe dans une seule', () => {
+        const { largeur: L, hauteur: H, pixels: p } = sa;
+        // le fond est transparent : un pixel est plein quand son alpha ne l'est pas
+        const plein = (x, y) => x >= 0 && y >= 0 && x < L && y < H && p[(y * L + x) * 4 + 3] !== 0;
+        const couverture = new Uint8Array(L * H);
+        const coupes = [];
+        for (const animation of apercu.animations) {
+            for (const grille of animation.grilles) {
+                for (const c of cellules(grille)) {
+                    for (let y = c.y; y < c.y + c.hauteur; y++) {
+                        for (let x = c.x; x < c.x + c.largeur; x++) couverture[y * L + x] += 1;
+                    }
+                    // un sprite coupé : un pixel plein du bord de la cellule touche un pixel plein du dehors
+                    const dehors = (x, y) => x < c.x || y < c.y || x >= c.x + c.largeur || y >= c.y + c.hauteur;
+                    const bord = [];
+                    for (let x = c.x; x < c.x + c.largeur; x++) bord.push([x, c.y], [x, c.y + c.hauteur - 1]);
+                    for (let y = c.y; y < c.y + c.hauteur; y++) bord.push([c.x, y], [c.x + c.largeur - 1, y]);
+                    for (const [x, y] of bord) {
+                        if (!plein(x, y)) continue;
+                        for (let dy = -1; dy <= 1; dy++) {
+                            for (let dx = -1; dx <= 1; dx++) {
+                                if (dehors(x + dx, y + dy) && plein(x + dx, y + dy)) coupes.push(`${animation.nom} (${c.x}, ${c.y})`);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        expect([...new Set(coupes)]).toEqual([]);
+        let hors = 0;
+        let deux = 0;
+        for (let o = 0; o < L * H; o++) {
+            if (p[o * 4 + 3] === 0) continue;
+            if (couverture[o] === 0) hors += 1;
+            if (couverture[o] > 1) deux += 1;
+        }
+        expect([hors, deux]).toEqual([0, 0]);
+    });
+});

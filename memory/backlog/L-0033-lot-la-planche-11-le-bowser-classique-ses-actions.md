@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0033 — Lot — la planche 11, le Bowser classique : ses actions complètes en aperçus animés
 
-> statut : ouvert · origine : J-2026-12-05-E · lu : backlog@15dac5c6 · après : T-0066
+> statut : en cours · origine : J-2026-12-05-E · lu : backlog@15dac5c6 · après : T-0066 · utilisation-début : 54 %, 70 %
 
 Le Bowser classique, planche 11 (D-0102), mené dans une nouvelle session :
 T-0066, la planche parcourue en entier et ses actions montrées en
