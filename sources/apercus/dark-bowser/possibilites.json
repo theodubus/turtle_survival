@@ -1,0 +1,247 @@
+{
+    "planche": "../../planches/dark-bowser.png",
+    "animations": [
+        {"nom": "g01", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 0, "y": 0, "largeur": 82, "hauteur": 78, "colonnes": 4, "lignes": 8}
+        ]},
+        {"nom": "g03", "grilles": [
+                {"x": 3, "y": 1256, "largeur": 70, "hauteur": 77, "colonnes": 12, "lignes": 1}
+        ]},
+        {"nom": "g04a", "grilles": [
+                {"x": 45, "y": 1340, "largeur": 34, "hauteur": 51, "colonnes": 11, "lignes": 1}
+        ]},
+        {"nom": "g04b", "grilles": [
+                {"x": 10, "y": 1391, "largeur": 35, "hauteur": 49, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "g04c", "cadre": "g04c", "grilles": [
+                {"x": 11, "y": 1440, "largeur": 34, "hauteur": 48, "colonnes": 1, "lignes": 1, "appui": [17, 60]},
+                {"x": 45, "y": 1442, "largeur": 34, "hauteur": 46, "colonnes": 1, "lignes": 1, "appui": [17, 58]},
+                {"x": 79, "y": 1443, "largeur": 34, "hauteur": 44, "colonnes": 1, "lignes": 1, "appui": [17, 57]},
+                {"x": 113, "y": 1446, "largeur": 34, "hauteur": 34, "colonnes": 1, "lignes": 1, "appui": [17, 54]},
+                {"x": 147, "y": 1445, "largeur": 34, "hauteur": 34, "colonnes": 1, "lignes": 1, "appui": [17, 55]},
+                {"x": 181, "y": 1444, "largeur": 34, "hauteur": 34, "colonnes": 1, "lignes": 1, "appui": [17, 56]},
+                {"x": 215, "y": 1443, "largeur": 34, "hauteur": 32, "colonnes": 1, "lignes": 1, "appui": [17, 57]},
+                {"x": 249, "y": 1442, "largeur": 34, "hauteur": 32, "colonnes": 1, "lignes": 1, "appui": [17, 58]},
+                {"x": 283, "y": 1441, "largeur": 34, "hauteur": 32, "colonnes": 1, "lignes": 1, "appui": [17, 59]},
+                {"x": 317, "y": 1440, "largeur": 34, "hauteur": 31, "colonnes": 1, "lignes": 1, "appui": [17, 60]},
+                {"x": 351, "y": 1439, "largeur": 34, "hauteur": 31, "colonnes": 1, "lignes": 1, "appui": [17, 61]},
+                {"x": 385, "y": 1438, "largeur": 34, "hauteur": 31, "colonnes": 1, "lignes": 1, "appui": [17, 62]}
+        ]},
+        {"nom": "g05a", "cadre": "g05a", "grilles": [
+                {"x": 43, "y": 1495, "largeur": 32, "hauteur": 26, "colonnes": 1, "lignes": 1, "appui": [16, 5]},
+                {"x": 75, "y": 1494, "largeur": 32, "hauteur": 26, "colonnes": 1, "lignes": 1, "appui": [16, 6]},
+                {"x": 107, "y": 1493, "largeur": 32, "hauteur": 26, "colonnes": 1, "lignes": 1, "appui": [16, 7]},
+                {"x": 139, "y": 1493, "largeur": 32, "hauteur": 27, "colonnes": 1, "lignes": 1, "appui": [16, 7]},
+                {"x": 171, "y": 1492, "largeur": 32, "hauteur": 27, "colonnes": 1, "lignes": 1, "appui": [16, 8]},
+                {"x": 203, "y": 1491, "largeur": 32, "hauteur": 27, "colonnes": 1, "lignes": 1, "appui": [16, 9]},
+                {"x": 235, "y": 1487, "largeur": 32, "hauteur": 30, "colonnes": 1, "lignes": 1, "appui": [16, 13]},
+                {"x": 267, "y": 1486, "largeur": 32, "hauteur": 30, "colonnes": 1, "lignes": 1, "appui": [16, 14]},
+                {"x": 299, "y": 1485, "largeur": 32, "hauteur": 30, "colonnes": 1, "lignes": 1, "appui": [16, 15]},
+                {"x": 331, "y": 1482, "largeur": 32, "hauteur": 32, "colonnes": 1, "lignes": 1, "appui": [16, 18]},
+                {"x": 363, "y": 1480, "largeur": 32, "hauteur": 33, "colonnes": 1, "lignes": 1, "appui": [16, 20]}
+        ]},
+        {"nom": "g05b", "grilles": [
+                {"x": 11, "y": 1520, "largeur": 32, "hauteur": 33, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "g05c", "grilles": [
+                {"x": 11, "y": 1560, "largeur": 32, "hauteur": 42, "colonnes": 12, "lignes": 1}
+        ]},
+        {"nom": "g06a", "grilles": [
+                {"x": 42, "y": 1609, "largeur": 32, "hauteur": 45, "colonnes": 11, "lignes": 1}
+        ]},
+        {"nom": "g06b", "grilles": [
+                {"x": 10, "y": 1654, "largeur": 32, "hauteur": 30, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "g06c", "grilles": [
+                {"x": 10, "y": 1699, "largeur": 32, "hauteur": 45, "colonnes": 12, "lignes": 1}
+        ]},
+        {"nom": "g07a", "grilles": [
+                {"x": 51, "y": 1749, "largeur": 40, "hauteur": 54, "colonnes": 11, "lignes": 1}
+        ]},
+        {"nom": "g07b", "grilles": [
+                {"x": 11, "y": 1808, "largeur": 40, "hauteur": 48, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "g07c", "grilles": [
+                {"x": 11, "y": 1855, "largeur": 40, "hauteur": 54, "colonnes": 12, "lignes": 1}
+        ]},
+        {"nom": "g08a", "grilles": [
+                {"x": 20, "y": 1943, "largeur": 88, "hauteur": 75, "colonnes": 7, "lignes": 1}
+        ]},
+        {"nom": "g08b", "grilles": [
+                {"x": 3, "y": 2018, "largeur": 88, "hauteur": 75, "colonnes": 7, "lignes": 1}
+        ]},
+        {"nom": "g09", "grilles": [
+                {"x": 28, "y": 2097, "largeur": 57, "hauteur": 73, "colonnes": 7, "lignes": 1}
+        ]},
+        {"nom": "g10a", "grilles": [
+                {"x": 18, "y": 2174, "largeur": 73, "hauteur": 68, "colonnes": 3, "lignes": 1}
+        ]},
+        {"nom": "g10b", "grilles": [
+                {"x": 17, "y": 2251, "largeur": 73, "hauteur": 66, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g11", "grilles": [
+                {"x": 17, "y": 2323, "largeur": 73, "hauteur": 72, "colonnes": 11, "lignes": 1}
+        ]},
+        {"nom": "g12a", "grilles": [
+                {"x": 0, "y": 2396, "largeur": 103, "hauteur": 70, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g12b", "grilles": [
+                {"x": 0, "y": 2469, "largeur": 103, "hauteur": 71, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g12c", "grilles": [
+                {"x": 11, "y": 2540, "largeur": 104, "hauteur": 74, "colonnes": 14, "lignes": 1}
+        ]},
+        {"nom": "g13a", "grilles": [
+                {"x": 0, "y": 2615, "largeur": 105, "hauteur": 70, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g13b", "grilles": [
+                {"x": 0, "y": 2688, "largeur": 105, "hauteur": 71, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g13c", "grilles": [
+                {"x": 0, "y": 2759, "largeur": 104, "hauteur": 74, "colonnes": 14, "lignes": 1}
+        ]},
+        {"nom": "g14a", "grilles": [
+                {"x": 15, "y": 2834, "largeur": 89, "hauteur": 68, "colonnes": 13, "lignes": 1}
+        ]},
+        {"nom": "g14b", "grilles": [
+                {"x": 17, "y": 2909, "largeur": 89, "hauteur": 57, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "g14c", "grilles": [
+                {"x": 14, "y": 2975, "largeur": 89, "hauteur": 68, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g14d", "cadre": "g14d", "grilles": [
+                {"x": 22, "y": 3043, "largeur": 85, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [42, 71]},
+                {"x": 107, "y": 3043, "largeur": 85, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [42, 71]},
+                {"x": 192, "y": 3043, "largeur": 84, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [42, 71]},
+                {"x": 276, "y": 3043, "largeur": 87, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [43, 71]}
+        ]},
+        {"nom": "g15a", "grilles": [
+                {"x": 2, "y": 3118, "largeur": 101, "hauteur": 79, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "g15b", "grilles": [
+                {"x": 0, "y": 3199, "largeur": 102, "hauteur": 85, "colonnes": 14, "lignes": 1}
+        ]},
+        {"nom": "g15c", "grilles": [
+                {"x": 0, "y": 3288, "largeur": 102, "hauteur": 79, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "g16a", "grilles": [
+                {"x": 0, "y": 3373, "largeur": 103, "hauteur": 79, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "g16b", "grilles": [
+                {"x": 0, "y": 3454, "largeur": 102, "hauteur": 86, "colonnes": 14, "lignes": 1}
+        ]},
+        {"nom": "g16c", "grilles": [
+                {"x": 0, "y": 3543, "largeur": 102, "hauteur": 79, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "g17a", "grilles": [
+                {"x": 7, "y": 3627, "largeur": 85, "hauteur": 79, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "g17b", "grilles": [
+                {"x": 754, "y": 3627, "largeur": 63, "hauteur": 79, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g18a", "grilles": [
+                {"x": 9, "y": 3709, "largeur": 85, "hauteur": 73, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g18b", "grilles": [
+                {"x": 7, "y": 3791, "largeur": 85, "hauteur": 80, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "g18c", "grilles": [
+                {"x": 7, "y": 3874, "largeur": 85, "hauteur": 73, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g18d", "grilles": [
+                {"x": 7, "y": 3957, "largeur": 85, "hauteur": 80, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "g19a", "grilles": [
+                {"x": 750, "y": 3708, "largeur": 65, "hauteur": 64, "colonnes": 3, "lignes": 4},
+                {"x": 750, "y": 3964, "largeur": 65, "hauteur": 64, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "g19b", "grilles": [
+                {"x": 957, "y": 3715, "largeur": 33, "hauteur": 40, "colonnes": 1, "lignes": 5}
+        ]},
+        {"nom": "g19c", "cadre": "g19c", "grilles": [
+                {"x": 1001, "y": 3755, "largeur": 37, "hauteur": 37, "colonnes": 1, "lignes": 1, "appui": [19, 36]},
+                {"x": 1050, "y": 3755, "largeur": 37, "hauteur": 37, "colonnes": 1, "lignes": 1, "appui": [18, 36]},
+                {"x": 1003, "y": 3835, "largeur": 37, "hauteur": 37, "colonnes": 1, "lignes": 1, "appui": [18, 36]},
+                {"x": 1048, "y": 3835, "largeur": 37, "hauteur": 37, "colonnes": 1, "lignes": 1, "appui": [19, 36]}
+        ]},
+        {"nom": "g20a", "grilles": [
+                {"x": 7, "y": 4040, "largeur": 85, "hauteur": 73, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g20b", "grilles": [
+                {"x": 7, "y": 4123, "largeur": 85, "hauteur": 78, "colonnes": 14, "lignes": 1}
+        ]},
+        {"nom": "g21a", "cadre": "g21a", "grilles": [
+                {"x": 0, "y": 4218, "largeur": 68, "hauteur": 69, "colonnes": 1, "lignes": 1, "appui": [34, 70]},
+                {"x": 79, "y": 4223, "largeur": 72, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [36, 65]},
+                {"x": 161, "y": 4224, "largeur": 72, "hauteur": 64, "colonnes": 1, "lignes": 1, "appui": [36, 64]},
+                {"x": 245, "y": 4225, "largeur": 72, "hauteur": 64, "colonnes": 1, "lignes": 1, "appui": [36, 63]},
+                {"x": 329, "y": 4225, "largeur": 72, "hauteur": 64, "colonnes": 1, "lignes": 1, "appui": [36, 63]},
+                {"x": 416, "y": 4220, "largeur": 68, "hauteur": 69, "colonnes": 1, "lignes": 1, "appui": [34, 68]},
+                {"x": 505, "y": 4214, "largeur": 65, "hauteur": 75, "colonnes": 1, "lignes": 1, "appui": [29, 74]},
+                {"x": 591, "y": 4210, "largeur": 60, "hauteur": 79, "colonnes": 1, "lignes": 1, "appui": [26, 78]}
+        ]},
+        {"nom": "g21b", "grilles": [
+                {"x": 0, "y": 4297, "largeur": 83, "hauteur": 86, "colonnes": 14, "lignes": 1}
+        ]},
+        {"nom": "g21c", "grilles": [
+                {"x": 0, "y": 4382, "largeur": 83, "hauteur": 91, "colonnes": 12, "lignes": 1}
+        ]},
+        {"nom": "g22a", "grilles": [
+                {"x": 0, "y": 4475, "largeur": 83, "hauteur": 87, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "g22b", "grilles": [
+                {"x": 0, "y": 4569, "largeur": 83, "hauteur": 85, "colonnes": 20, "lignes": 1}
+        ]},
+        {"nom": "g22c", "grilles": [
+                {"x": 0, "y": 4655, "largeur": 83, "hauteur": 88, "colonnes": 19, "lignes": 1}
+        ]},
+        {"nom": "g22d", "cadre": "g22d", "grilles": [
+                {"x": 10, "y": 4747, "largeur": 58, "hauteur": 83, "colonnes": 1, "lignes": 1, "appui": [20, 85]},
+                {"x": 92, "y": 4750, "largeur": 58, "hauteur": 82, "colonnes": 1, "lignes": 1, "appui": [21, 82]},
+                {"x": 174, "y": 4753, "largeur": 59, "hauteur": 78, "colonnes": 1, "lignes": 1, "appui": [21, 79]},
+                {"x": 251, "y": 4759, "largeur": 65, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [27, 73]},
+                {"x": 329, "y": 4767, "largeur": 68, "hauteur": 66, "colonnes": 1, "lignes": 1, "appui": [32, 65]},
+                {"x": 411, "y": 4768, "largeur": 68, "hauteur": 66, "colonnes": 1, "lignes": 1, "appui": [32, 64]},
+                {"x": 494, "y": 4767, "largeur": 69, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [33, 65]},
+                {"x": 578, "y": 4768, "largeur": 66, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [33, 64]},
+                {"x": 661, "y": 4767, "largeur": 68, "hauteur": 66, "colonnes": 1, "lignes": 1, "appui": [33, 65]},
+                {"x": 743, "y": 4768, "largeur": 68, "hauteur": 66, "colonnes": 1, "lignes": 1, "appui": [33, 64]},
+                {"x": 826, "y": 4767, "largeur": 69, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [34, 65]},
+                {"x": 910, "y": 4768, "largeur": 66, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [34, 64]},
+                {"x": 993, "y": 4767, "largeur": 68, "hauteur": 66, "colonnes": 1, "lignes": 1, "appui": [34, 65]},
+                {"x": 1075, "y": 4768, "largeur": 68, "hauteur": 66, "colonnes": 1, "lignes": 1, "appui": [34, 64]},
+                {"x": 1158, "y": 4767, "largeur": 69, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [35, 65]},
+                {"x": 1242, "y": 4768, "largeur": 66, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [35, 64]},
+                {"x": 1325, "y": 4767, "largeur": 68, "hauteur": 66, "colonnes": 1, "lignes": 1, "appui": [35, 65]},
+                {"x": 1407, "y": 4768, "largeur": 68, "hauteur": 66, "colonnes": 1, "lignes": 1, "appui": [35, 64]},
+                {"x": 1490, "y": 4767, "largeur": 69, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [36, 65]},
+                {"x": 1574, "y": 4768, "largeur": 66, "hauteur": 65, "colonnes": 1, "lignes": 1, "appui": [36, 64]},
+                {"x": 1657, "y": 4761, "largeur": 68, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [36, 71]}
+        ]},
+        {"nom": "g23", "cadre": "g23", "grilles": [
+                {"x": 22, "y": 4847, "largeur": 59, "hauteur": 76, "colonnes": 1, "lignes": 1, "appui": [30, 70]},
+                {"x": 86, "y": 4843, "largeur": 59, "hauteur": 76, "colonnes": 1, "lignes": 1, "appui": [31, 74]},
+                {"x": 149, "y": 4846, "largeur": 68, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [32, 71]},
+                {"x": 218, "y": 4845, "largeur": 59, "hauteur": 73, "colonnes": 1, "lignes": 1, "appui": [31, 72]},
+                {"x": 281, "y": 4850, "largeur": 61, "hauteur": 68, "colonnes": 1, "lignes": 1, "appui": [31, 67]},
+                {"x": 346, "y": 4845, "largeur": 59, "hauteur": 73, "colonnes": 1, "lignes": 1, "appui": [29, 72]},
+                {"x": 407, "y": 4846, "largeur": 68, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [37, 71]},
+                {"x": 479, "y": 4843, "largeur": 59, "hauteur": 76, "colonnes": 1, "lignes": 1, "appui": [29, 74]}
+        ]},
+        {"nom": "g24a", "grilles": [
+                {"x": 5, "y": 4930, "largeur": 78, "hauteur": 78, "colonnes": 16, "lignes": 1}
+        ]},
+        {"nom": "g24b", "grilles": [
+                {"x": 13, "y": 5012, "largeur": 72, "hauteur": 78, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "g24c", "grilles": [
+                {"x": 5, "y": 5089, "largeur": 71, "hauteur": 80, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "g24d", "grilles": [
+                {"x": 3, "y": 5168, "largeur": 73, "hauteur": 78, "colonnes": 5, "lignes": 1}
+        ]},
+        {"nom": "g25", "grilles": [
+                {"x": 7, "y": 5250, "largeur": 81, "hauteur": 72, "colonnes": 8, "lignes": 1}
+        ]}
+    ]
+}

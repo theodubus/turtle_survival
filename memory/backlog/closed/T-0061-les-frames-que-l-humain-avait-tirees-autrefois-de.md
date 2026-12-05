@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0061 — Les frames que l'humain avait tirées autrefois de la planche 9 retrouvées et comparées à la même extraction refaite
 
-> statut : ouvert · origine : J-2026-12-04-AE · besoin : B-0028 · lu : backlog@b0020b08
+> statut : fait · origine : J-2026-12-04-AE · besoin : B-0028 · lu : backlog@b0020b08 · ref : ce commit
 
 Ce que l'humain demande (D-0100@e492b5dc), sur la planche 9,
 `sources/planches/dark-bowser.png` (1745 × 5327, « Bosses (Overworld) -
@@ -19,6 +19,6 @@ Rien ne change dans `assets/` sans l'accord de l'humain (C-0014@ff8d2779).
 
 ## Fait quand
 
-- [ ] un relevé au journal dit quels assets viennent de la planche 9, où sont leurs cellules, et ce que la comparaison frame à frame montre (identiques, ou chaque écart et sa cause)
-- [ ] si une recette les redonne, un test le montre ; sinon, le relevé dit pourquoi
-- [ ] l'humain a vu le relevé, avec les écarts en images, et dit quoi en faire
+- [x] un relevé au journal dit quels assets viennent de la planche 9, où sont leurs cellules, et ce que la comparaison frame à frame montre (identiques, ou chaque écart et sa cause)
+- [x] si une recette les redonne, un test le montre ; sinon, le relevé dit pourquoi
+- [x] l'humain a vu le relevé, avec les écarts en images, et dit quoi en faire

@@ -1438,9 +1438,75 @@ describe('Dark Bowser (planche 9, L-0031)', () => {
         expect([hors, deux]).toEqual([0, 0]);
     });
 
+    it('la recette de la planche 9 redonne, à l’octet, le player_fantome versé dans assets (D-0101)', () => {
+        const ASSETS = join(PLANCHES, '..', '..', 'assets');
+        for (const animation of recette.animations) {
+            const frames = extraireAnimation(sa, animation);
+            expect(readdirSync(join(ASSETS, animation.nom)).sort()).toEqual(frames.map((f) => f.nom).sort());
+            for (const { nom, image: im } of frames) {
+                expect(ecrirePng(im).equals(readFileSync(join(ASSETS, animation.nom, nom))), `${animation.nom}/${nom}`).toBe(true);
+            }
+        }
+    });
+
     it('les rangées 9 à 16 de la planche 9 redisent les rangées 1 à 8, pixel pour pixel : la recette ne les prend pas', () => {
         const haut = decouper(sa, { x: 0, y: 0, largeur: 330, hauteur: 624 });
         const bas = decouper(sa, { x: 0, y: 624, largeur: 330, hauteur: 624 });
         expect(Buffer.from(bas.pixels).equals(Buffer.from(haut.pixels))).toBe(true);
+    });
+
+    // La recette d'aperçu (T-0064) : une animation par rangée de chaque groupe, hors de assets/,
+    // pour montrer toute la planche en mouvement avant que l'humain choisisse quoi extraire.
+    const APERCU = join(PLANCHES, '..', 'apercus', 'dark-bowser', 'possibilites.json');
+    const apercu = JSON.parse(readFileSync(APERCU, 'utf8'));
+
+    it('la recette d’aperçu de la planche 9 donne ses 60 rangées, 519 frames : toute la planche, hors du doublon', () => {
+        const animations = extraireRecette(apercu, () => sa);
+        expect(animations).toHaveLength(60);
+        expect(animations.reduce((n, a) => n + a.frames.length, 0)).toBe(519);
+        expect(animations[0].frames.map((f) => f.nom)).toEqual(nomsDesFrames(32, ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']));
+    });
+
+    it('les cellules de l’aperçu ne coupent aucun sprite, et chaque pixel de la planche tombe dans une seule, hors du doublon', () => {
+        const p = sa.pixels;
+        const fond = couleurDeFond(sa);
+        const plein = (x, y) => {
+            const o = (y * sa.largeur + x) * 4;
+            return p[o] !== fond[0] || p[o + 1] !== fond[1] || p[o + 2] !== fond[2] || p[o + 3] !== fond[3];
+        };
+        const couverture = new Uint8Array(sa.largeur * sa.hauteur);
+        const touche = [];
+        for (const animation of apercu.animations) {
+            // Les sept frames du groupe 9 se touchent sur la planche, au pas exact de leurs cellules.
+            const jointive = animation.nom === 'g09';
+            for (const grille of animation.grilles) {
+                for (const c of cellules(grille)) {
+                    for (let x = c.x; x < c.x + c.largeur; x++) {
+                        if (plein(x, c.y) || plein(x, c.y + c.hauteur - 1)) touche.push(`${animation.nom} (${c.x}, ${c.y}) en haut ou en bas`);
+                        for (let y = c.y; y < c.y + c.hauteur; y++) couverture[y * sa.largeur + x] += 1;
+                    }
+                    if (jointive) continue;
+                    for (const x of [c.x, c.x + c.largeur - 1]) {
+                        for (let y = c.y; y < c.y + c.hauteur; y++) {
+                            if (plein(x, y)) touche.push(`${animation.nom} (${c.x}, ${c.y}) sur un côté`);
+                        }
+                    }
+                }
+            }
+        }
+        expect([...new Set(touche)]).toEqual([]);
+        // Le doublon du groupe 2 : y 624 à 1247, sur 330 pixels de large.
+        const doublon = (x, y) => x < 330 && y >= 624 && y < 1248;
+        let hors = 0;
+        let deux = 0;
+        for (let y = 0; y < sa.hauteur; y++) {
+            for (let x = 0; x < sa.largeur; x++) {
+                if (doublon(x, y) || !plein(x, y)) continue;
+                const n = couverture[y * sa.largeur + x];
+                if (n === 0) hors += 1;
+                if (n > 1) deux += 1;
+            }
+        }
+        expect([hors, deux]).toEqual([0, 0]);
     });
 });

@@ -1,0 +1,12 @@
+<!-- socle: couche=backlog zone=publique -->
+# L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
+
+> statut : en cours · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : T-0061, T-0063, T-0064 · utilisation-début : inconnue
+
+La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
+l'ancien `player_fantome` par l'extraction de la recette
+(`sources/planches/dark-bowser.json`, `assets/player_fantome/`, la
+galerie) ; T-0064 montre chaque groupe de la planche en mouvement
+(`sources/apercus/dark-bowser/`, `tests/planches.test.js`). Il suit
+T-0061, close, et non L-0031 : L-0031 attend que l'humain dise quoi
+extraire (T-0062), et il le dira sur ces aperçus.
