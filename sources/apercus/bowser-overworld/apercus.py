@@ -71,6 +71,20 @@ ACTIONS = [
                  [T(R(100, k + 2), 1, 6, envers=True), T(GLISSE[d]), T(R(100, k + 2), 1, 6)], False) for k, d in enumerate(HUIT)]),
     ("10-carapace-culbute", "La carapace seule, qui culbute en l'air, huit séries",
      "boucle", [(k, R(42, k + 9), [T(R(42, k + 9))], False) for k in range(8)]),
+    ("11-rit", "Rit : se tient le visage, puis renverse la tête, gueule grande ouverte (de face)",
+     "action", [(0, "b024_01 b024_02", [T(R(24, 1)), T(R(24, 2), fois=2)], False)]),
+    ("12-tombe-a-plat-ventre", "Bras en l'air, tombe à plat ventre, puis reste étendu (de face)",
+     "action", [(0, "b069_01 b069_02 b069_03", [T(R(69, 1), fois=2), T(R(69, 2)), T(R(69, 3), fois=2)], False)]),
+    ("13-livre", "Se retourne, sort un livre rouge, le feuillette, le lit, puis le range",
+     "action", [(0, "b071_01 b071_02 b071_04 b071_03 b071_05", [T(R(71, 1)), T(R(71, 2)), T(R(71, 4)), T(R(71, 3)), T(R(71, 5))], False)]),
+    ("14-leve-le-poing", "Se tourne vers nous et lève le poing, puis l'agite",
+     "action", [(0, "b065_01 b065_02", [T(R(65, 1)), T(R(65, 2), fois=3)], False)]),
+    ("15-s-assoit", "S'assoit par terre, de face, puis reste assis",
+     "action", [(0, "b090_01 b090_02", [T(R(90, 1)), T(R(90, 2), fois=2)], False)]),
+    ("16-boule-a-pics", "Roulé en boule à pics, roule sur lui-même, sept séries",
+     "boucle", [(k, n, [T(n)], False) for k, n in enumerate([R(73, 1), R(73, 2), R(73, 3), R(73, 4), R(73, 10), R(73, 11), R(73, 12)])]),
+    ("17-culbute", "Culbute en l'air, roulé sur lui-même, dans les deux sens",
+     "boucle", [(0, "b057_01", [T(R(57, 1))], False), (1, "b057_02", [T(R(57, 2))], False)]),
 ]
 
 
