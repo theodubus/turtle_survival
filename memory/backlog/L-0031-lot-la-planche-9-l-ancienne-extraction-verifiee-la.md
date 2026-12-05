@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0031 — Lot — la planche 9 : l'ancienne extraction vérifiée, la planche analysée
 
-> statut : en cours · origine : J-2026-12-04-AE · lu : backlog@b0020b08 · après : L-0030, T-0061, T-0062 · utilisation-début : 11 %, 59 %
+> statut : bloqué · origine : J-2026-12-04-AE · lu : backlog@b0020b08 · après : L-0030, L-0033, T-0061, T-0062 · utilisation-début : 11 %, 59 %
 
 La planche 9, `sources/planches/dark-bowser.png`, choisie par l'humain
 (D-0100@e492b5dc), à mener dans une session neuve (cette conversation

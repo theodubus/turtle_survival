@@ -67,3 +67,27 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   dépôt, en le disant au récap, plutôt que d'attendre la demande de
   l'humain.
 - **Reporté** : non.
+
+## 2026-12-05 — `verify --fast` passe, puis le hook d'avant push refuse
+
+- **Vu** : J-2026-12-05-B et J-2026-12-05-D, deux fois dans la même
+  session.
+- **Ce qui se passe** : `python3 .socle/socle verify --fast` répond
+  « TOUT PASSE », le commit passe ses hooks, puis `git push` est refusé
+  par le hook d'avant push. La première fois, `memoire.ajout-seul` :
+  l'agent avait corrigé une entrée de journal (J-2026-12-05-A) déjà
+  poussée sur la branche de travail, mais pas encore sur `main`. La
+  seconde, `memoire.lectures` : trois citations de la consigne C-0019,
+  écrites le jour même, sans son empreinte.
+- **La cause** : non mesurée. Pour l'ajout seul, il semble que
+  `verify --fast` juge contre la base (`origin/main`) et le hook d'avant
+  push contre ce que la branche distante porte déjà. Pour les lectures,
+  la cause reste inconnue : la même citation sans empreinte passait
+  `verify --fast` sur l'arbre.
+- **L'effet** : l'agent croit son travail prêt, et ne l'apprend qu'au
+  push ; il doit reprendre un commit local, parfois avec l'amend, et le
+  journal dit le refus après coup.
+- **Ce qui le corrigerait** : que `verify --fast` juge comme le hook
+  d'avant push, contre la branche distante quand elle existe ; ou qu'il
+  le dise, en nommant la base qu'il prend.
+- **Reporté** : non.

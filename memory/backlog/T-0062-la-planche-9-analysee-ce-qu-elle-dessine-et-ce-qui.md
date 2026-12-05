@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0062 — La planche 9 analysée : ce qu'elle dessine et ce qui est faisable, proposé à l'humain
 
-> statut : ouvert · origine : J-2026-12-04-AE · besoin : B-0028 · lu : backlog@b0020b08
+> statut : ouvert · origine : J-2026-12-04-AE · besoin : B-0028 · lu : backlog@b0020b08 · après : T-0065
 
 Ce que l'humain demande (D-0100@e492b5dc) : « analyse la planche et
 regarde ce qui est faisable ». La planche 9, `sources/planches/dark-bowser.png`

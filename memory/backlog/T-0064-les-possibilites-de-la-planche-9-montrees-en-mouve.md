@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0064 — Les possibilités de la planche 9 montrées en mouvement : un aperçu animé par groupe, fait par un script du dépôt
 
-> statut : ouvert · origine : J-2026-12-05-A · besoin : B-0028 · lu : backlog@5357e444
+> statut : ouvert · origine : J-2026-12-05-A · besoin : B-0028 · lu : backlog@5357e444 · après : T-0065
 
 L'humain, sur les vues de la planche 9 par groupes numérotés
 (J-2026-12-04-AF) : « montré moi sous forme animée les differentes
