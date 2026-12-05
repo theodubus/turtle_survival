@@ -10,9 +10,9 @@ faites (la 7 par L-0030, theodubus/turtle_survival#31, J-2026-12-04-AD).
 
 La planche 9 (`dark-bowser.png`, D-0100@e492b5dc) : L-0031 attend que
 l'humain dise quoi extraire (T-0062). L-0032 en cours (J-2026-12-05-A) :
-`player_fantome` remplacé (T-0063, D-0101) ; les 24 aperçus animés de la
-planche, un par groupe, dans `sources/apercus/dark-bowser/` (T-0064),
-montrés à l'humain.
+`player_fantome` remplacé (T-0063, D-0101) ; les aperçus refaits par
+action selon C-0019@7975822a (J-2026-12-05-C, J-2026-12-05-D) : onze GIF complets
+dans `sources/apercus/dark-bowser/` (T-0064), montrés à l'humain.
 
 ## Prochaines étapes
 

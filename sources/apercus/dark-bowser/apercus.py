@@ -1,15 +1,18 @@
-# Aperçus de la planche 9, Dark Bowser (L-0032, T-0064) : toutes les possibilités de la planche, en
-# mouvement, avant que l'humain choisisse quoi extraire (D-0101). Les frames viennent de la recette
-# d'aperçu, une animation par rangée de chaque groupe, hors de assets/ :
+# Aperçus de la planche 9, Dark Bowser (L-0032, T-0064) : ce que la planche permet de faire, une
+# action par GIF, complète du début à la fin, toutes ses directions dedans, titrée par ce qu'elle
+# fait (C-0019). Les frames viennent de la recette d'aperçu, qui découpe chaque rangée de la
+# planche en une animation (g01 à g25d), hors de assets/ :
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames>
 #   python3 sources/apercus/dark-bowser/apercus.py <frames> <sortie>
-# Un GIF par groupe, numéroté comme les vues de la planche (J-2026-12-04-AF) ; le groupe 2, doublon
-# exact du 1, n'en a pas. Les rangées d'un groupe jouent côte à côte, chacune en boucle ; celles
-# des morceaux qui se forment en particules (4 à 7) jouent à la suite : apparition, tenue,
-# disparition. Le groupe 1 se montre en rose des vents, le 23 tourne sur lui-même. Le rythme est
-# celui de l'aperçu, pas celui du jeu.
+# Une action réunit les morceaux de rangées qui la font, même loin l'un de l'autre sur la planche :
+# un coup de poing, c'est l'armer, le tenir, frapper et revenir. Chaque morceau se cale sur la
+# frame déjà posée qui lui ressemble le plus, au mieux de leur superposition ; une rangée déjà
+# posée garde sa place. Ce qui n'est pas sur la planche est dit dans la légende : un retour joué à
+# l'envers, une direction faite par miroir. Le rythme est celui de l'aperçu, pas celui du jeu.
+# Laissés de côté : les groupes 2 et 3, qui redisent le groupe 1 ; 22d, qui redit 22b ; 21c, la
+# variante de 22c qui ne se tourne pas ; 14d, une boucle sans début ni fin sur la planche.
 import math, os, sys
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 A, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
@@ -20,191 +23,170 @@ F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
 FB = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15)
 K = 2                # agrandissement
 IMAGE = 80           # ms par frame
-PLAFOND = 120        # frames d'un GIF au plus : au-delà, une rangée peut reprendre avant sa fin
+FIN = 600            # ms : la dernière image d'une action, tenue avant de recommencer
+PLAFOND = 160        # frames d'un GIF en boucles au plus
 MARGE, ECART = 12, 18
-
-# (numéro, titre, [(rangée, légende)], disposition)
-GROUPES = [
-    (1, "Visage blanc : il flotte, huit directions", [("g01", "")], "rose"),
-    (3, "Visage blanc : il avance vers la gauche", [("g03", "")], "cote"),
-    (4, "Visage blanc : la tête se forme, tenue, se dissout", [("g04a", "apparaît"), ("g04b", "tenue"), ("g04c", "disparaît")], "suite"),
-    (5, "Visage blanc : le bras, de même", [("g05a", "apparaît"), ("g05b", "tenu"), ("g05c", "disparaît")], "suite"),
-    (6, "Visage blanc : la boule, de même", [("g06a", "apparaît"), ("g06b", "tenue"), ("g06c", "disparaît")], "suite"),
-    (7, "Visage blanc : la carapace, de même", [("g07a", "apparaît"), ("g07b", "tenue"), ("g07c", "disparaît")], "suite"),
-    (8, "Museau beige : il flotte de profil", [("g08a", "droite"), ("g08b", "gauche")], "cote"),
-    (9, "Museau beige : il flotte de face", [("g09", "")], "cote"),
-    (10, "Museau beige : en garde, de face", [("g10a", ""), ("g10b", "")], "cote"),
-    (11, "Museau beige : coup de poing vers le bas-droite", [("g11", "")], "cote"),
-    (12, "Museau beige : vers la droite, se prépare, tourbillon de carapace", [("g12a", ""), ("g12b", ""), ("g12c", "")], "cote"),
-    (13, "Museau beige : le groupe 12 vers la gauche", [("g13a", ""), ("g13b", ""), ("g13c", "")], "cote"),
-    (14, "Museau beige : de face, gueule ouverte", [("g14a", ""), ("g14b", ""), ("g14c", ""), ("g14d", "")], "cote"),
-    (15, "Museau beige : vers la droite, se cabre, tête levée", [("g15a", ""), ("g15b", ""), ("g15c", "")], "cote"),
-    (16, "Museau beige : le groupe 15 vers la gauche", [("g16a", ""), ("g16b", ""), ("g16c", "")], "cote"),
-    (17, "Museau beige : ouvre la gueule ; rentre dans sa carapace", [("g17a", ""), ("g17b", "")], "cote"),
-    (18, "Museau beige : gueule ouverte, en flottant puis sur ses jambes", [("g18a", ""), ("g18b", "particules"), ("g18c", ""), ("g18d", "particules")], "cote"),
-    (19, "La carapace à pics qui roule, la petite boule à pics", [("g19a", "grosse"), ("g19b", "petite"), ("g19c", "petite, l'autre série")], "cote"),
-    (20, "Museau beige : rugit debout, se redresse", [("g20a", ""), ("g20b", "")], "cote"),
-    (21, "Museau beige : vers la gauche, trois séquences", [("g21a", ""), ("g21b", ""), ("g21c", "")], "cote"),
-    (22, "Museau beige : vers le bas-gauche, puis trois longues séquences vers la gauche", [("g22a", ""), ("g22b", ""), ("g22c", ""), ("g22d", "")], "cote"),
-    (23, "Museau beige : un tour sur lui-même, une frame par direction", [("g23", "")], "tour"),
-    (24, "Museau beige : de dos", [("g24a", ""), ("g24b", ""), ("g24c", ""), ("g24d", "")], "cote"),
-    (25, "Museau beige : de face, bras écartés, rugit", [("g25", "")], "cote"),
-]
+RYTHMES = {"04-se-tourne": 150}   # ms par frame, quand ce n'est pas IMAGE
 HUIT = ["h", "hd", "d", "bd", "b", "bg", "g", "hg"]
+# La place de chaque direction dans le GIF, en rose des vents (colonne, ligne).
 ROSE = {"hg": (0, 0), "h": (1, 0), "hd": (2, 0), "g": (0, 1), "d": (2, 1), "bg": (0, 2), "b": (1, 2), "bd": (2, 2)}
 
 
-def serie(anim, prefixe=None):
+def T(rangee, debut=None, fin=None, envers=False, fois=1):
+    """Un morceau d'action : les frames debut à fin (comptées depuis 1) d'une rangée, à l'envers
+    s'il le faut, répétées fois fois."""
+    return (rangee, debut, fin, envers, fois)
+
+
+# Les actions : (fichier, titre, mode, [(case, légende, [morceaux], miroir)]). Le mode « action »
+# joue les cases ensemble et tient leur dernière image ; « boucle » boucle chacune sur elle-même.
+ACTIONS = [
+    ("01-flotte-huit-directions", "Visage blanc : flotte sur place, dans les huit directions",
+     "boucle", [(d, d, [T(f"g01:{d}")], False) for d in HUIT]),
+    ("02-morceaux-en-particules", "Visage blanc : la tête, le bras, la boule et la carapace se forment en particules, tiennent, se dissolvent",
+     "action", [(m, nom, [T(f"g0{k}a"), T(f"g0{k}b", fois=3), T(f"g0{k}c")], False)
+                for m, (k, nom) in enumerate([(4, "tête"), (5, "bras"), (6, "boule"), (7, "carapace")])]),
+    ("03-se-deplace", "Museau beige : se déplace, en flottant de face et de profil, en marchant de dos",
+     "boucle", [("h", "h · marche, sur ses jambes · 24a", [T("g24a")], False),
+                ("g", "g · flotte · 8b", [T("g08b")], False),
+                ("d", "d · flotte · 8a", [T("g08a")], False),
+                ("b", "b · flotte · 9", [T("g09")], False)]),
+    ("04-se-tourne", "Museau beige : debout sur ses jambes, se tourne sur lui-même, une image par direction",
+     "boucle", [(0, "h, hd, d, bd, b, bg, g, hg · 23", [T("g23", fois=1)], False)]),
+    ("05-coup-de-poing", "Museau beige : coup de poing, quatre directions (arme, tient, frappe, revient)",
+     "action", [("h", "h · 24b 24c 24d · sur ses jambes", [T("g24b"), T("g24c"), T("g24d")], False),
+                ("g", "g · 13a 13b 13c", [T("g13a"), T("g13b"), T("g13c")], False),
+                ("d", "d · 12a 12b 12c", [T("g12a"), T("g12b"), T("g12c")], False),
+                ("b", "b · 10a 10b 11", [T("g10a"), T("g10b"), T("g11")], False)]),
+    ("06-leve-la-tete", "Museau beige : lève la tête, gueule ouverte, puis revient (droite, gauche)",
+     "action", [("g", "g · 16a 16b 16c, puis 16a à l'envers", [T("g16a"), T("g16b"), T("g16c"), T("g16a", 1, 6, envers=True)], False),
+                ("d", "d · 15a 15b 15c, puis 15a à l'envers", [T("g15a"), T("g15b"), T("g15c"), T("g15a", 1, 6, envers=True)], False)]),
+    ("07-aspire-et-souffle", "Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle",
+     "action", [("g", "g · 21a 21b 22c 22a 22b", [T("g21a"), T("g21b"), T("g22c"), T("g22a", fois=2), T("g22b")], False),
+                ("d", "d · les mêmes, en miroir", [T("g21a"), T("g21b"), T("g22c"), T("g22a", fois=2), T("g22b")], True)]),
+    ("08-rugit", "Museau beige : rugit de face, accroupi en flottant, ou debout sur ses jambes",
+     "action", [(0, "accroupi · 14a 14b 14c", [T("g14a"), T("g14b", fois=4), T("g14c")], False),
+                (1, "debout · 25", [T("g25", fois=3)], False)]),
+    ("09-se-pose-sur-ses-jambes", "Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face",
+     "action", [(0, "17a 18a 18b 18c 18d 20a 20b", [T("g17a"), T("g18a"), T("g18b"), T("g18c"), T("g18d"), T("g20a"), T("g20b")], False)]),
+    ("10-carapace-a-pics", "Museau beige : se met en boule et roule, carapace à pics",
+     "action", [(0, "17b, 19a deux tours, puis 17b à l'envers", [T("g17b"), T("g19a", fois=2), T("g17b", envers=True)], False)]),
+    ("11-petite-boule-a-pics", "La petite boule à pics qui tourne, deux séries",
+     "boucle", [(0, "19b", [T("g19b")], False), (1, "19c", [T("g19c")], False)]),
+]
+
+
+def rangee(nom):
+    """Les frames d'une rangée ; « g01:b » prend la direction b de l'animation g01."""
+    dossier, _, serie = nom.partition(":")
     frames, n = [], 1
-    nom = lambda n: f"{prefixe}_{n}.png" if prefixe else f"{n}.png"
-    while os.path.exists(os.path.join(A, anim, nom(n))):
-        frames.append(Image.open(os.path.join(A, anim, nom(n))).convert("RGBA"))
+    while True:
+        f = os.path.join(A, dossier, f"{serie}_{n}.png" if serie else f"{n}.png")
+        if not os.path.exists(f):
+            return frames
+        frames.append(Image.open(f).convert("RGBA"))
         n += 1
-    return frames
 
 
-def agrandi(im):
-    return im.resize((im.width * K, im.height * K), Image.NEAREST)
+def masque(im):
+    return im.getchannel("A").point(lambda v: 255 if v else 0)
 
 
-def toile(largeur, hauteur, titre):
-    t = Image.new("RGBA", (largeur, hauteur), FOND)
-    ImageDraw.Draw(t).text((MARGE, 8), titre, font=FB, fill=ENCRE)
-    return t
+def superposition(a, b):
+    """Le décalage de b sur a qui fait coïncider le plus de leurs pixels, et la part commune."""
+    ma, mb = masque(a), masque(b)
+    na = ma.histogram()[255]
+    nb = mb.histogram()[255]
+    meilleur = (-1, 0, 0)
+    pas_x, pas_y = max(a.width, b.width) // 3, max(a.height, b.height) // 3
+    for dy in range(-pas_y, pas_y + 1):
+        for dx in range(-pas_x, pas_x + 1):
+            toile = Image.new("L", ma.size, 0)
+            toile.paste(mb, (dx + (a.width - b.width) // 2, dy + a.height - b.height))
+            commun = ImageChops.logical_and(ma.convert("1"), toile.convert("1")).convert("L").histogram()[255]
+            if commun > meilleur[0]:
+                meilleur = (commun, dx + (a.width - b.width) // 2, dy + a.height - b.height)
+    commun, x, y = meilleur
+    return (x, y), commun / max(1, na + nb - commun)
 
 
-def case(t, x, y, im, cw, ch, legende):
-    """Une frame agrandie, centrée en bas de sa case, et sa légende dessous."""
-    d = ImageDraw.Draw(t)
-    d.rectangle([x, y, x + cw - 1, y + ch - 1], fill=CASE)
-    a = agrandi(im)
-    t.alpha_composite(a, (x + (cw - a.width) // 2, y + ch - a.height))
-    if legende:
-        d.text((x, y + ch + 4), legende, font=F, fill=ENCRE)
+def sequence(morceaux, miroir):
+    """Les frames d'une case, chacune avec sa place : [(image, (x, y))]."""
+    places, posees, sortie = {}, [], []
+    for nom, debut, fin, envers, fois in morceaux:
+        frames = rangee(nom)
+        if not frames:
+            raise SystemExit(f"la rangée {nom} manque sous {A}")
+        choisies = frames[(debut or 1) - 1:fin or len(frames)]
+        if envers:
+            choisies = choisies[::-1]
+        if nom not in places:
+            if not posees:
+                places[nom] = (0, 0)
+            else:
+                # la frame déjà posée qui ressemble le plus au début de ce morceau
+                essais = [(superposition(im, choisies[0]), p) for im, p in posees]
+                ((dx, dy), _), p = max(essais, key=lambda e: e[0][1])
+                places[nom] = (p[0] + dx, p[1] + dy)
+        for _ in range(fois):
+            for im in choisies:
+                sortie.append((im, places[nom]))
+                posees.append((im, places[nom]))
+    if miroir:
+        droite = max(p[0] + im.width for im, p in sortie)
+        sortie = [(ImageOps.mirror(im), (droite - p[0] - im.width, p[1])) for im, p in sortie]
+    x0 = min(p[0] for _, p in sortie)
+    y0 = min(p[1] for _, p in sortie)
+    return [(im, (p[0] - x0, p[1] - y0)) for im, p in sortie]
 
 
-def ecrire(images, fichier, duree=IMAGE):
-    images = [i.convert("RGB") for i in images]
-    images[0].save(os.path.join(OUT, fichier), save_all=True, append_images=images[1:], duration=duree, loop=0)
-
-
-def cote(num, titre, rangees):
-    """Les rangées côte à côte, chacune en boucle sur ses frames."""
-    series = [(serie(nom), legende) for nom, legende in rangees]
-    tailles = [(s[0].width * K, s[0].height * K) for s, _ in series]
-    ch = max(h for _, h in tailles)
+def gif(fichier, titre, mode, cases):
+    seqs = [(case, legende, sequence(m, miroir)) for case, legende, m, miroir in cases]
+    cw = max(max(p[0] + im.width for im, p in s) for _, _, s in seqs) * K
+    ch = max(max(p[1] + im.height for im, p in s) for _, _, s in seqs) * K
+    rose = all(isinstance(c, str) for c, _, _ in seqs)
     mesure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    legendes = [f"{chr(97 + i)} · {len(s)} frames" + (f" · {l}" if l else "") for i, (s, l) in enumerate(series)]
-    largeurs = [max(w, round(mesure.textlength(lg, font=F))) for (w, _), lg in zip(tailles, legendes)]
-    larg = max(sum(largeurs) + ECART * (len(series) - 1) + 2 * MARGE, round(mesure.textlength(titre, font=FB)) + 2 * MARGE)
-    haut = 34 + ch + 24 + MARGE
-    total = math.lcm(*[len(s) for s, _ in series])
-    if total > PLAFOND:
-        m = max(len(s) for s, _ in series)
-        total = m * max(1, PLAFOND // m)
+    sw = cw   # la largeur des sprites, centrés dans leur case quand la légende l'élargit
+    cw = max(cw, max(round(mesure.textlength(l, font=F)) for _, l, _ in seqs) if not rose else cw)
+    if rose:
+        colonnes = sorted({ROSE[c][0] for c, _, _ in seqs})
+        lignes = sorted({ROSE[c][1] for c, _, _ in seqs})
+        pos = {c: (colonnes.index(ROSE[c][0]), lignes.index(ROSE[c][1])) for c, _, _ in seqs}
+        largeur_case = max(cw, max(round(mesure.textlength(l, font=F)) for _, l, _ in seqs))
+    else:
+        colonnes, lignes = list(range(len(seqs))), [0]
+        pos = {c: (i, 0) for i, (c, _, _) in enumerate(seqs)}
+        largeur_case = cw
+    larg = len(colonnes) * (largeur_case + ECART) - ECART + 2 * MARGE
+    larg = max(larg, round(mesure.textlength(titre, font=FB)) + 2 * MARGE)
+    haut = 34 + len(lignes) * (ch + 24) + MARGE
+    longueurs = [len(s) for _, _, s in seqs]
+    if mode == "action":
+        total = max(longueurs)
+    else:
+        total = math.lcm(*longueurs)
+        if total > PLAFOND:
+            total = max(longueurs) * max(1, PLAFOND // max(longueurs))
     images = []
     for i in range(total):
-        t = toile(larg, haut, titre)
-        x = MARGE
-        for (s, _), w, lg in zip(series, largeurs, legendes):
-            case(t, x, 34, s[i % len(s)], w, ch, lg)
-            x += w + ECART
-        images.append(t)
-    ecrire(images, f"{num:02d}.gif")
-
-
-def jonction(a, pa, b):
-    """La place de la frame b qui la superpose le mieux à la frame a posée en pa."""
-    ma = [[a.getpixel((x, y))[3] > 0 for x in range(a.width)] for y in range(a.height)]
-    mb = [[b.getpixel((x, y))[3] > 0 for x in range(b.width)] for y in range(b.height)]
-    meilleur = None
-    for dy in range(-a.height, a.height + 1):
-        for dx in range(-a.width, a.width + 1):
-            score = 0
-            for y in range(b.height):
-                ya = y + dy
-                if not 0 <= ya < a.height:
-                    continue
-                for x in range(b.width):
-                    xa = x + dx
-                    if mb[y][x] and 0 <= xa < a.width:
-                        score += 1 if ma[ya][xa] else -1
-            if meilleur is None or score > meilleur[0]:
-                meilleur = (score, dx, dy)
-    return (pa[0] + meilleur[1], pa[1] + meilleur[2])
-
-
-def suite(num, titre, rangees):
-    """Les rangées à la suite : l'apparition, la tenue trois fois, la disparition, un temps vide.
-    Chaque rangée se recadre sur elle-même ; leurs places se retrouvent par les frames qu'elles
-    partagent à l'identique, dans les quatre morceaux : la disparition commence par la première
-    frame de la tenue, puis redit l'apparition à l'envers, sa deuxième frame étant la dernière de
-    l'apparition."""
-    series = [serie(nom) for nom, _ in rangees]
-    apparition, tenue, disparition = series
-    p_disparition = jonction(apparition[-1], (0, 0), disparition[1])
-    p_tenue = jonction(disparition[0], p_disparition, tenue[0])
-    places = [(0, 0), p_tenue, p_disparition]
-    x0 = min(p[0] for p in places)
-    y0 = min(p[1] for p in places)
-    cw = (max(p[0] + s[0].width for p, s in zip(places, series)) - x0) * K
-    ch = (max(p[1] + s[0].height for p, s in zip(places, series)) - y0) * K
-    mesure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    larg = max(cw + 2 * MARGE, round(mesure.textlength(titre, font=FB)) + 2 * MARGE)
-    haut = 34 + ch + 24 + MARGE
-    plan = [(0, f) for f in series[0]] + [(1, f) for f in series[1]] * 3 + [(2, f) for f in series[2]] + [(2, None)] * 6
-    images = []
-    for r, f in plan:
-        t = toile(larg, haut, titre)
+        t = Image.new("RGBA", (larg, haut), FOND)
         d = ImageDraw.Draw(t)
-        d.rectangle([MARGE, 34, MARGE + cw - 1, 34 + ch - 1], fill=CASE)
-        if f is not None:
-            px, py = places[r]
-            t.alpha_composite(agrandi(f), (MARGE + (px - x0) * K, 34 + (py - y0) * K))
-        nom, legende = rangees[r]
-        d.text((MARGE, 34 + ch + 4), f"{chr(97 + r)} · {len(series[r])} frames · {legende}", font=F, fill=ENCRE)
-        images.append(t)
-    ecrire(images, f"{num:02d}.gif")
+        d.text((MARGE, 8), titre, font=FB, fill=ENCRE)
+        for case, legende, s in seqs:
+            c, l = pos[case]
+            x = MARGE + c * (largeur_case + ECART) + (largeur_case - cw) // 2
+            y = 34 + l * (ch + 24)
+            d.rectangle([x, y, x + cw - 1, y + ch - 1], fill=CASE)
+            im, (px, py) = s[min(i, len(s) - 1)] if mode == "action" else s[i % len(s)]
+            t.alpha_composite(im.resize((im.width * K, im.height * K), Image.NEAREST), (x + (cw - sw) // 2 + px * K, y + py * K))
+            d.text((x, y + ch + 4), legende, font=F, fill=ENCRE)
+        images.append(t.convert("RGB"))
+    durees = [RYTHMES.get(fichier, IMAGE)] * len(images)
+    if mode == "action":
+        durees[-1] = FIN
+    images[0].save(os.path.join(OUT, f"{fichier}.gif"), save_all=True, append_images=images[1:], duration=durees, loop=0)
 
 
-def rose(num, titre, nom):
-    """Les huit directions en rose des vents, chacune en boucle."""
-    series = {d: serie(nom, d) for d in HUIT}
-    cw = max(f.width for s in series.values() for f in s) * K
-    ch = max(f.height for s in series.values() for f in s) * K
-    larg, haut = 3 * cw + 2 * ECART + 2 * MARGE, 34 + 3 * (ch + 22) + MARGE
-    images = []
-    for i in range(len(series["b"])):
-        t = toile(larg, haut, titre)
-        for d, (c, l) in ROSE.items():
-            case(t, MARGE + c * (cw + ECART), 34 + l * (ch + 22), series[d][i], cw, ch, d)
-        images.append(t)
-    ecrire(images, f"{num:02d}.gif", duree=120)
-
-
-def tour(num, titre, nom):
-    """Les huit frames d'un tour, à la suite, chacune tenue un peu."""
-    s = serie(nom)
-    cw = max(f.width for f in s) * K
-    ch = max(f.height for f in s) * K
-    mesure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    larg = max(cw + 2 * MARGE, round(mesure.textlength(titre, font=FB)) + 2 * MARGE)
-    images = []
-    for i, f in enumerate(s):
-        t = toile(larg, 34 + ch + 24 + MARGE, titre)
-        case(t, MARGE, 34, f, cw, ch, f"{HUIT[i]} · frame {i + 1} sur {len(s)}")
-        images.append(t)
-    ecrire(images, f"{num:02d}.gif", duree=250)
-
-
-for num, titre, rangees, disposition in GROUPES:
-    titre = f"{num} — {titre}"
-    if disposition == "rose":
-        rose(num, titre, rangees[0][0])
-    elif disposition == "tour":
-        tour(num, titre, rangees[0][0])
-    elif disposition == "suite":
-        suite(num, titre, rangees)
-    else:
-        cote(num, titre, rangees)
+for fichier, titre, mode, cases in ACTIONS:
+    gif(fichier, titre, mode, cases)
 print("aperçus écrits sous", OUT)

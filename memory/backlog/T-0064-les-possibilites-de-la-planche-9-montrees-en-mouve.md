@@ -19,5 +19,5 @@ celui du jeu.
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre
-- [ ] les GIF, refaits par le script depuis la recette, sont commités à côté de lui : un par action, chacun une animation complète, du début à la fin, ses directions dedans, son titre vérifié frame par frame (C-0019, J-2026-12-05-C)
+- [x] les GIF, refaits par le script depuis la recette, sont commités à côté de lui : un par action, chacun une animation complète, du début à la fin, ses directions dedans, son titre vérifié frame par frame (C-0019, J-2026-12-05-C)
 - [ ] l'humain a vu les aperçus en mouvement et dit qu'ils correspondent à leur titre
