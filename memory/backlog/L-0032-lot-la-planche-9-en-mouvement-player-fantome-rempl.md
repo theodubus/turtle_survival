@@ -10,3 +10,9 @@ galerie) ; T-0064 montre chaque groupe de la planche en mouvement
 (`sources/apercus/dark-bowser/`, `tests/planches.test.js`). Il suit
 T-0061, close, et non L-0031 : L-0031 attend que l'humain dise quoi
 extraire (T-0062), et il le dira sur ces aperçus.
+
+## Revues
+
+### Passe 1 — 2026-12-05
+
+Commits : 7f3de68..1c3f248
