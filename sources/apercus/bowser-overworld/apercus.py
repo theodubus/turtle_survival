@@ -85,6 +85,14 @@ ACTIONS = [
      "boucle", [(k, n, [T(n)], False) for k, n in enumerate([R(73, 1), R(73, 2), R(73, 3), R(73, 4), R(73, 10), R(73, 11), R(73, 12)])]),
     ("17-culbute", "Culbute en l'air, roulé sur lui-même, dans les deux sens",
      "boucle", [(0, "b057_01", [T(R(57, 1))], False), (1, "b057_02", [T(R(57, 2))], False)]),
+    ("18-tombe-du-ciel", "Tombe du ciel, vu de dessus, bras agités, et s'écrase à plat",
+     "action", [(0, "b082_01", [T(R(82, 1))], False)]),
+    ("19-se-releve", "Étendu à plat ventre, se relève (de face)",
+     "action", [(0, "b175_01 b175_02", [T(R(175, 1)), T(R(175, 2))], False)]),
+    ("20-pousse-ou-tire", "De profil, pousse devant lui, ou tire en arrière",
+     "boucle", [(0, "pousse · b006_01", [T(R(6, 1))], False), (1, "tire · b006_02", [T(R(6, 2))], False)]),
+    ("21-rugit-de-profil", "Rugit tête levée, de profil, à droite et à gauche",
+     "action", [(0, "d · b043_02", [T(R(43, 2))], False), (1, "g · b043_06", [T(R(43, 6))], False)]),
 ]
 
 

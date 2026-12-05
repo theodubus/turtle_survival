@@ -13,17 +13,18 @@ L-0031 et L-0032 `bloqué`, après L-0033 ; T-0065, l'humain qui tranche,
 après T-0066.
 
 L-0033, le Bowser classique (planche 11, `bowser-overworld.png`), en
-cours dans une session programmée : T-0066. Faits : la planche parcourue
-en entier, 609 rangées en 176 blocs, `b<bloc>_<rangée>` ; la recette
-d'aperçu et ses deux tests ; le relevé (J-2026-12-05-F) ; dix-sept GIF,
-les actions en huit directions (J-2026-12-05-G) et sept sans direction
-(J-2026-12-05-H), dans `sources/apercus/bowser-overworld/`.
+cours : T-0066. Faits : la planche parcourue en entier, 609 rangées en 176
+blocs, `b<bloc>_<rangée>` ; la recette d'aperçu et ses deux tests ; le
+relevé (J-2026-12-05-F) ; vingt et un GIF dans
+`sources/apercus/bowser-overworld/` (J-2026-12-05-G, -H, -I).
 
 ## Prochaines étapes
 
-1. Les aperçus des actions du relevé qui en manquent (J-2026-12-05-H,
-   « Restent »), regroupées, ajoutées au même script ; puis la revue du
-   lot (plus de 150 lignes : un relecteur sans contexte) et sa clôture.
-2. Montrer les aperçus à l'humain ; il tranche les planches 9 et 11
-   (T-0065) ; puis l'extraction, la pull request et sa fusion ; ensuite la
-   planche 10, B-0015, JA-0004.
+1. La recette d'aperçu : couper au pas de leurs sprites les bandes de
+   sprites joints (J-2026-12-05-I, la liste), l'exception du test pour les
+   cellules jointives ; puis le GIF des feuilles (`b118_01`, `b126_01`,
+   `b127_02`, `b127_03`).
+2. Les aperçus du relevé qui manquent (J-2026-12-05-H, « Restent »).
+3. La revue du lot (plus de 150 lignes : un relecteur sans contexte),
+   puis montrer les aperçus à l'humain ; il tranche les planches 9 et 11
+   (T-0065) ; puis l'extraction, la pull request et sa fusion.
