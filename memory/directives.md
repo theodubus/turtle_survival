@@ -160,3 +160,24 @@ jamais d'un script laissé dans le dossier temporaire de la session. Une
 variante est un réglage de ce script, pas un script à part. Quand
 l'humain valide une version, c'est son code qui se garde ; les versions
 intermédiaires n'ont pas à garder le leur.
+
+## C-0019 — Aperçus : des animations complètes, une par action, ses directions dans un GIF, titrées par ce qu'elles font
+
+> statut : en vigueur · source : J-2026-12-05-C · date : 2026-12-05
+
+> « Alors deja une partie des gifs ne correspond pas a la description
+>
+> Puis j'ai pas demandé 300 gifs (genre si y'a 8 directions pour se déplacer, tu peux juste me donner 1 seul gif avec les 8 directions)
+>
+> Aussi certains gifs sont faux par rapport au titre ou incomplets, ex le 24 museau beige ou on a juste des morceaux de bowser de dos ("a" il marche, "b" c'est un debut de coup de poing, "c" c'est une fin de coup de poing, "d" pas sur mais ça ressemble a un milieu de coup de poing)
+>
+> Les images qui se suivent sont pas toujours a côté dans la planche, mais ne me donne pas des demi animations, donne moi des animations complètes et dont le titre correspond a ce qu'on peut faire
+>
+> Recommence/reprends le travail »
+
+Sur les aperçus animés de la planche 9, faits rangée par rangée
+(J-2026-12-05-A) : un aperçu montre une animation complète, du début à
+la fin, quitte à réunir des morceaux que la planche range loin l'un de
+l'autre ; un GIF par action, toutes ses directions dedans ; un titre qui
+dit ce que l'animation fait et ce qu'on peut en faire, vérifié frame par
+frame avant d'être montré. Vaut pour les planches suivantes.
