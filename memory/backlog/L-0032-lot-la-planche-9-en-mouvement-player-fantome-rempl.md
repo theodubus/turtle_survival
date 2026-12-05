@@ -16,3 +16,4 @@ extraire (T-0062), et il le dira sur ces aperçus.
 ### Passe 1 — 2026-12-05
 
 Commits : 7f3de68..1c3f248
+- Ouvre : rien

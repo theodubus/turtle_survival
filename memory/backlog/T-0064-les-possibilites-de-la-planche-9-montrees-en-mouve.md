@@ -10,7 +10,8 @@ extraire (T-0062), chaque groupe se montre en mouvement : une recette
 d'aperçu, `sources/apercus/dark-bowser/possibilites.json`, découpe chaque
 rangée des groupes par l'outil (ADR-0002@033b2f58), hors de `assets/` ;
 le script `sources/apercus/dark-bowser/apercus.py` en fait un GIF par
-groupe, ses rangées jouées l'une après l'autre, à côté de lui dans le
+groupe, ses rangées côte à côte (à la suite pour les morceaux qui se
+forment en particules), à côté de lui dans le
 dépôt (C-0018@a033b804), comme les aperçus des planches d'avant. Le groupe
 2, doublon exact du 1, n'en a pas. Le rythme est celui de l'aperçu, pas
 celui du jeu.

@@ -114,9 +114,7 @@ def cote(num, titre, rangees):
 
 
 def jonction(a, pa, b):
-    """La place de la frame b qui la superpose le mieux à la frame a posée en pa : les rangées
-    d'un morceau se recadrent chacune sur elle-même, et leurs frames de jonction, la dernière de
-    l'apparition et la tenue, la tenue et la première de la disparition, sont les mêmes."""
+    """La place de la frame b qui la superpose le mieux à la frame a posée en pa."""
     ma = [[a.getpixel((x, y))[3] > 0 for x in range(a.width)] for y in range(a.height)]
     mb = [[b.getpixel((x, y))[3] > 0 for x in range(b.width)] for y in range(b.height)]
     meilleur = None
@@ -137,12 +135,16 @@ def jonction(a, pa, b):
 
 
 def suite(num, titre, rangees):
-    """Les rangées à la suite : l'apparition, la tenue trois fois, la disparition, un temps vide ;
-    chaque rangée calée sur la précédente par leurs frames de jonction."""
+    """Les rangées à la suite : l'apparition, la tenue trois fois, la disparition, un temps vide.
+    Chaque rangée se recadre sur elle-même ; leurs places se retrouvent par les frames qu'elles
+    partagent à l'identique, dans les quatre morceaux : la disparition commence par la première
+    frame de la tenue, puis redit l'apparition à l'envers, sa deuxième frame étant la dernière de
+    l'apparition."""
     series = [serie(nom) for nom, _ in rangees]
-    places = [(0, 0)]
-    for r in range(1, len(series)):
-        places.append(jonction(series[r - 1][-1], places[-1], series[r][0]))
+    apparition, tenue, disparition = series
+    p_disparition = jonction(apparition[-1], (0, 0), disparition[1])
+    p_tenue = jonction(disparition[0], p_disparition, tenue[0])
+    places = [(0, 0), p_tenue, p_disparition]
     x0 = min(p[0] for p in places)
     y0 = min(p[1] for p in places)
     cw = (max(p[0] + s[0].width for p, s in zip(places, series)) - x0) * K
