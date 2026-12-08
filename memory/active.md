@@ -5,6 +5,9 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
+La mise à jour du socle (J-2026-12-08-A) : D-0103 attend l'humain ;
+puis la porte, sa durée dite ; l'humain fusionne.
+
 B-0028 : les planches, une à une selon C-0014@ff8d2779 ; les 1 à 8
 faites (la 7 par L-0030, theodubus/turtle_survival#31, J-2026-12-04-AD).
 
