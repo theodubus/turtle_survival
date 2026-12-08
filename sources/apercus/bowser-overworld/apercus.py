@@ -83,8 +83,10 @@ ACTIONS = [
      "action", [(0, "b071_01 b071_02 b071_04 b071_03 b071_05", [T(R(71, 1)), T(R(71, 2)), T(R(71, 4)), T(R(71, 3)), T(R(71, 5))], False)]),
     ("14-leve-le-poing", "Se tourne vers nous et lève le poing, puis l'agite",
      "action", [(0, "b065_01 b065_02", [T(R(65, 1)), T(R(65, 2), fois=3)], False)]),
-    ("15-s-assoit", "S'assoit par terre, de face, puis reste assis",
-     "action", [(0, "b090_01 b090_02", [T(R(90, 1)), T(R(90, 2), fois=2)], False)]),
+    ("15-s-assoit", "S'assoit par terre, de face, puis reste assis (trois versions)",
+     "action", [(0, "b090_01 b090_02", [T(R(90, 1)), T(R(90, 2), fois=2)], False),
+                (1, "b133_01 b133_02", [T(R(133, 1)), T(R(133, 2), fois=2)], False),
+                (2, "b119_01 b119_02", [T(R(119, 1)), T(R(119, 2), fois=2)], False)]),
     ("16-boule-a-pics", "Roulé en boule à pics, roule sur lui-même, sept séries",
      "boucle", [(k, n, [T(n)], False) for k, n in enumerate([R(73, 1), R(73, 2), R(73, 3), R(73, 4), R(73, 10), R(73, 11), R(73, 12)])]),
     ("17-culbute", "Culbute en l'air, roulé sur lui-même, dans les huit directions",
@@ -144,6 +146,15 @@ ACTIONS = [
      "boucle", [(k, n, [T(n)], False) for k, n in enumerate([R(47, 2), R(53, 2), R(53, 3), R(59, 1)])]),
     ("41-de-trois-quarts", "De trois quarts : rugit, tête renversée ; ou parle",
      "action", [(0, "rugit · b052_01", [T(R(52, 1), fois=2)], False), (1, "parle · b052_02 b052_03", [T(R(52, 2)), T(R(52, 3))], False)]),
+    ("42-rit-de-profil", "Rit de profil, la tête renversée, à droite et à gauche",
+     "action", [(0, "d · b025_02 b025_04", [T(R(25, 2)), T(R(25, 4), fois=2)], False),
+                (1, "g · b025_01 b025_03", [T(R(25, 1)), T(R(25, 3), fois=2)], False)]),
+    ("43-assis-par-terre", "Assis par terre, de face : parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui",
+     "boucle", [(0, "parle · b066_01", [T(R(66, 1))], False), (1, "se gratte la tête · b163_01", [T(R(163, 1))], False),
+                (2, "ouvre les mains · b133_03", [T(R(133, 3))], False), (3, "regarde · b120_01", [T(R(120, 1))], False)]),
+    ("44-boxe", "Se met en garde et enchaîne les coups de poing, dans quatre directions",
+     "action", [(d, f"{d} · {R(70, k + 1)}", [T(R(70, k + 1)), T(R(70, k + 1), 2, fois=2)], False)
+                for k, d in enumerate(["h", "d", "b", "g"])]),
 ]
 
 
