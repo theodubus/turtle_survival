@@ -19,17 +19,17 @@ L-0033, le Bowser classique (planche 11, `bowser-overworld.png`), en
 cours : T-0066. Faits : la planche parcourue en entier, 609 rangées en 176
 blocs, `b<bloc>_<rangée>` ; la recette d'aperçu et ses deux tests ; le
 relevé complet (J-2026-12-05-F, J-2026-12-08-F à -H, et les 121 rangées
-qui restaient, J-2026-12-08-J) ; 49 GIF dans
+qui restaient, J-2026-12-08-J) ; 50 GIF (J-2026-12-08-K) dans
 `sources/apercus/bowser-overworld/`, sous leurs titres dans sa page
 `README.md`.
 
 ## Prochaines étapes
 
 1. Les aperçus des rangées relevées sans aperçu (J-2026-12-08-J, « Sans
-   aperçu », et les listes « Restent » de J-2026-12-08-F et -G), quand
-   leurs frames disent assez ce qu'elles font.
-2. Une seconde passe de revue sur ce qui s'ajoute depuis 675b3dd, si cela
-   passe 150 lignes.
+   aperçu », hors de celles de J-2026-12-08-K, et les listes « Restent »
+   de J-2026-12-08-F et -G), quand leurs frames disent assez ce qu'elles
+   font.
+2. Revue faite jusqu'ici (J-2026-12-08-K).
 3. Montrer les aperçus à l'humain, qui dit s'ils correspondent à leur
    titre ; il tranche les planches 9 et 11 (T-0065) ; puis l'extraction,
    la pull request et sa fusion.

@@ -136,8 +136,9 @@ ACTIONS = [
                 (1, "b051_01 b050_01 b050_02", [T(R(51, 1)), T(R(50, 1)), T(R(50, 2))], False)]),
     ("35-agite-les-poings", "Agite les poings l'un après l'autre en criant (de face)",
      "boucle", [(0, "b015_01", [T(R(15, 1))], False)]),
-    ("36-tend-le-bras", "Se tourne et tend le bras vers sa droite, puis le garde tendu (de face)",
-     "action", [(0, "b054_01 b054_02", [T(R(54, 1)), T(R(54, 2), fois=2)], False)]),
+    ("36-tend-le-bras", "Se tourne et tend le bras sur le côté, puis le garde tendu : de face, et de dos (de trois quarts, hg)",
+     "action", [(0, "b · b054_01 b054_02", [T(R(54, 1)), T(R(54, 2), fois=2)], False),
+                (1, "hg · b094_01 b094_02", [T(R(94, 1)), T(R(94, 2), fois=2)], False)]),
     ("37-ouvre-grand-la-gueule", "Ouvre la gueule de plus en plus grand et rugit, puis la referme (de face)",
      "action", [(0, "b109_01 b109_02", [T(R(109, 1)), T(R(109, 2))], False)]),
     ("38-rugit-accroupi", "Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; "
@@ -188,6 +189,11 @@ ACTIONS = [
     ("49-abat-le-bras", "De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève : à gauche ; "
      "à droite, la remontée seule",
      "boucle", [(0, "g · b159_01", [T(R(159, 1))], False), (1, "d · b161_01", [T(R(161, 1))], False)]),
+    ("50-rugit-bras-ecartes", "Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; "
+     "puis de face, la gueule grande ouverte",
+     "boucle", [((0, 0), "h · b055_01", [T(R(55, 1))], False), ((1, 0), "b · b055_02", [T(R(55, 2))], False),
+                ((2, 0), "h · b102_01", [T(R(102, 1))], False), ((3, 0), "b · b102_02", [T(R(102, 2))], False),
+                ((0, 1), "b · b167_01", [T(R(167, 1))], False)]),
 ]
 
 
@@ -270,10 +276,10 @@ def empiler(im):
     coûteuse d'une ligne à l'autre, autour de la ligne la moins remplie entre eux ; chacun gardé à
     sa colonne, celui du haut descendu pour que ses pieds tombent sur ceux du bas."""
     alpha = im.getchannel("A")
-    remplies = [alpha.crop((0, y, im.width, y + 1)).histogram()[0] for y in range(im.height)]
-    pleines = [y for y in range(im.height) if remplies[y] < im.width]
+    vides = [alpha.crop((0, y, im.width, y + 1)).histogram()[0] for y in range(im.height)]   # pixels vides par ligne
+    pleines = [y for y in range(im.height) if vides[y] < im.width]
     milieu = range(pleines[0] + 20, pleines[-1] - 20)
-    centre = max(milieu, key=lambda y: (remplies[y], -abs(y - (pleines[0] + pleines[-1]) // 2)))
+    centre = max(milieu, key=lambda y: (vides[y], -abs(y - (pleines[0] + pleines[-1]) // 2)))
     t = im.transpose(Image.Transpose.TRANSPOSE)
     chemin = couture(t.getchannel("A").load(), t.width, t.height, centre)
     a = alpha.load()

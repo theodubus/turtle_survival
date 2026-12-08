@@ -144,9 +144,9 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Agite les poings l'un après l'autre en criant (de face)](35-agite-les-poings.gif)
 
-## 36 — Se tourne et tend le bras vers sa droite, puis le garde tendu (de face)
+## 36 — Se tourne et tend le bras sur le côté, puis le garde tendu : de face, et de dos (de trois quarts, hg)
 
-![Se tourne et tend le bras vers sa droite, puis le garde tendu (de face)](36-tend-le-bras.gif)
+![Se tourne et tend le bras sur le côté, puis le garde tendu : de face, et de dos (de trois quarts, hg)](36-tend-le-bras.gif)
 
 ## 37 — Ouvre la gueule de plus en plus grand et rugit, puis la referme (de face)
 
@@ -199,3 +199,7 @@ de la recette `possibilites.json` qu'elle joue.
 ## 49 — De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève : à gauche ; à droite, la remontée seule
 
 ![De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève : à gauche ; à droite, la remontée seule](49-abat-le-bras.gif)
+
+## 50 — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
+
+![Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte](50-rugit-bras-ecartes.gif)
