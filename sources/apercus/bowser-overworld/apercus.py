@@ -3,16 +3,20 @@
 # ce qu'elle fait (C-0019). Les frames viennent de la recette d'aperçu, qui découpe chaque rangée
 # de chaque bloc de la planche en une animation (b001_01 à b176_02), hors de assets/ :
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames>
-#   python3 sources/apercus/bowser-overworld/apercus.py <frames> <sortie>
+#   python3 sources/apercus/bowser-overworld/apercus.py <frames> <sortie> [début de nom de GIF…]
 # Le script reprend celui de la planche 9 (sources/apercus/dark-bowser/apercus.py) : une action
 # réunit les morceaux de rangées qui la font, chacun calé sur la frame déjà posée qui lui
 # ressemble le plus ; ce qui n'est pas sur la planche est dit dans la légende (un retour joué à
 # l'envers). Le rythme est celui de l'aperçu, pas celui du jeu. Les directions se rangent comme
 # celles de Dark Bowser : les rangées d'un bloc en huit directions vont de h à hg.
+# Des sprites qui se touchent sur la planche ne font qu'une composante, donc une seule cellule de
+# la recette et une seule frame : le script les sépare (JOINTES), la recette et ses tests restent
+# tels quels.
 import math, os, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 A, OUT = sys.argv[1], sys.argv[2]
+QUELS = sys.argv[3:]   # sans rien, tous les GIF ; sinon ceux dont le nom commence ainsi
 os.makedirs(OUT, exist_ok=True)
 FOND = (236, 232, 222, 255)
 CASE = (226, 221, 209, 255)
@@ -83,29 +87,138 @@ ACTIONS = [
      "action", [(0, "b090_01 b090_02", [T(R(90, 1)), T(R(90, 2), fois=2)], False)]),
     ("16-boule-a-pics", "Roulé en boule à pics, roule sur lui-même, sept séries",
      "boucle", [(k, n, [T(n)], False) for k, n in enumerate([R(73, 1), R(73, 2), R(73, 3), R(73, 4), R(73, 10), R(73, 11), R(73, 12)])]),
-    ("17-culbute", "Culbute en l'air, roulé sur lui-même, dans les deux sens",
-     "boucle", [(0, "b057_01", [T(R(57, 1))], False), (1, "b057_02", [T(R(57, 2))], False)]),
-    ("18-tombe-du-ciel", "Tombe du ciel, vu de dessus, bras agités, et s'écrase à plat",
-     "action", [(0, "b082_01", [T(R(82, 1))], False)]),
+    ("17-culbute", "Culbute en l'air, roulé sur lui-même, dans les huit directions",
+     "boucle", [(d, f"{d} · {R(73, k + 17)}", [T(R(73, k + 17))], False) for k, d in enumerate(HUIT)]),
+    ("18-tombe-du-ciel", "Tombe du ciel, vu de dessus, en agitant les bras, et s'écrase à plat",
+     "action", [(0, "b077_02 b082_01", [T(R(77, 2)), T(R(82, 1))], False)]),
     ("19-se-releve", "Étendu à plat ventre, se relève (de face)",
      "action", [(0, "b175_01 b175_02", [T(R(175, 1)), T(R(175, 2))], False)]),
-    ("20-pousse-ou-tire", "De profil, pousse devant lui, ou tire en arrière",
-     "boucle", [(0, "pousse · b006_01", [T(R(6, 1))], False), (1, "tire · b006_02", [T(R(6, 2))], False)]),
+    ("20-pousse", "De profil, se met en position, puis pousse devant lui, à droite et à gauche",
+     "action", [(0, "d · b020_01 b006_01", [T(R(20, 1)), T(R(6, 1), fois=2)], False),
+                (1, "g · b020_02 b006_02", [T(R(20, 2)), T(R(6, 2), fois=2)], False)]),
     ("21-rugit-de-profil", "Rugit tête levée, de profil, à droite et à gauche",
      "action", [(0, "d · b043_02", [T(R(43, 2))], False), (1, "g · b043_06", [T(R(43, 6))], False)]),
+    ("22-buisson", "Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés (de face)",
+     "action", [(0, "b118_01 b126_01 b127_01 b127_02 b127_03",
+                 [T(R(118, 1)), T(R(126, 1), fois=2), T(R(127, 1)), T(R(127, 2)), T(R(127, 3))], False)]),
+    ("23-se-met-en-boule", "Étendu à plat ventre, se roule en boule, puis culbute",
+     "action", [(0, "b139_01 b073_24", [T(R(139, 1)), T(R(73, 24), fois=3)], False)]),
+    ("24-aplati", "Aplati à plat ventre, vu de dos, agite bras et jambes (deux versions)",
+     "boucle", [(0, "b068_01", [T(R(68, 1))], False), (1, "b075_01", [T(R(75, 1))], False)]),
+    ("25-etendu-se-debat", "Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête",
+     "boucle", [(0, "b147_05", [T(R(147, 5))], False), (1, "b147_06", [T(R(147, 6))], False)]),
+    ("26-poings-serres", "Serre les poings, en garde, dans quatre directions",
+     "boucle", [(d, f"{d} · {R(21, k + 1)}", [T(R(21, k + 1))], False) for k, d in enumerate(["h", "d", "b", "g"])]),
+    ("27-saute-de-profil", "De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers",
+     "action", [(k, f"{d} · {R(38, k + 1)}, puis à l'envers", [T(R(38, k + 1)), T(R(38, k + 1), envers=True)], False)
+                for k, d in enumerate(["d", "g"])]),
 ]
 
 
+# Les frames de la recette qui portent plusieurs sprites joints : {rangée: {frame: (sprites, pas)}},
+# frames comptées depuis 1, le pas en pixels de la planche. Trouvées en cherchant, dans les cellules
+# seules, un motif qui se répète à un pas fixe, puis vues une à une. b158_02 (frame 15) et b160_01
+# (frame 1) n'y sont pas : leurs sprites se chevauchent, aucune coupe ne les sépare.
+JOINTES = {
+    "b011_01": {1: (2, 55)}, "b012_02": {4: (2, 55)}, "b031_01": {2: (3, 73)}, "b049_01": {1: (2, 55)},
+    "b053_01": {1: (6, 61)}, "b059_01": {1: (6, 61)}, "b062_01": {1: (2, 55)}, "b063_02": {4: (2, 55)},
+    **{f"b067_0{k}": {1: (6, 63)} for k in range(1, 6)}, "b067_11": {1: (11, 63)}, "b068_01": {4: (5, 75)},
+    "b109_01": {1: (6, 63)}, "b109_02": {1: (32, 63)}, "b119_01": {8: (3, 73)}, "b124_01": {1: (2, 68)},
+    "b125_01": {1: (2, 67)}, "b127_03": {2: (6, 69)}, "b128_01": {3: (3, 71)}, "b128_02": {4: (3, 71)},
+    "b136_01": {1: (5, 69), 2: (2, 69)}, "b155_01": {1: (2, 49)},
+}
+JEU = 8      # px : de combien une coupe peut s'écarter du pas, pour passer entre deux sprites
+MARGE_J = 8  # px laissés à gauche des sprites séparés, qui peuvent déborder un peu de leur pas
+
+
+def couture(alpha, largeur, hauteur, centre):
+    """La coupe entre deux sprites joints : une colonne par ligne, autour de centre, qui bouge d'au
+    plus un pixel d'une ligne à l'autre et sépare le moins de pixels pleins voisins (chemin le
+    moins coûteux, ligne après ligne). Un pixel dont x est à gauche de la coupe va à gauche."""
+    xs = range(max(1, centre - JEU), min(largeur - 1, centre + JEU) + 1)
+    cout = lambda x, y: (1 if alpha[x, y] and alpha[x - 1, y] else 0) + abs(x - centre) / 1000
+    total = {x: cout(x, 0) for x in xs}
+    retour = []
+    for y in range(1, hauteur):
+        nouveau, venu = {}, {}
+        for x in xs:
+            p = min((q for q in (x - 1, x, x + 1) if q in total), key=lambda q: total[q])
+            nouveau[x], venu[x] = total[p] + cout(x, y), p
+        total = nouveau
+        retour.append(venu)
+    x = min(total, key=lambda q: total[q])
+    chemin = [x]
+    for venu in reversed(retour):
+        x = venu[x]
+        chemin.append(x)
+    return chemin[::-1]
+
+
+def separer(im, sprites, pas):
+    """Les sprites d'une frame jointe, chacun ramené à la place du premier, sur une toile élargie de
+    MARGE_J à gauche ; chaque pixel plein de la frame tombe dans un seul."""
+    alpha = im.getchannel("A").load()
+    boite = im.getbbox()
+    gauche = boite[0]
+    coutures = [couture(alpha, im.width, im.height, gauche + k * pas) for k in range(1, sprites)]
+    morceaux = []
+    for k in range(sprites):
+        masque_k = Image.new("L", im.size, 0)
+        m = masque_k.load()
+        for y in range(im.height):
+            de = coutures[k - 1][y] if k else 0
+            a = coutures[k][y] if k < sprites - 1 else im.width
+            for x in range(de, a):
+                if alpha[x, y]:
+                    m[x, y] = 255
+        piece = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        piece.paste(im, (0, 0), masque_k)
+        toile = Image.new("RGBA", (im.width + MARGE_J, im.height), (0, 0, 0, 0))
+        decalage = MARGE_J - k * pas
+        b = piece.getbbox()
+        if b is None or b[0] + decalage < 0:
+            raise SystemExit(f"un sprite joint sort de sa place (sprite {k + 1}, pas {pas})")
+        toile.paste(piece, (decalage, 0))
+        morceaux.append(toile)
+    pleins = lambda i: i.getchannel("A").point(lambda v: 255 if v else 0).histogram()[255]
+    if sum(pleins(m) for m in morceaux) != pleins(im):
+        raise SystemExit("la séparation des sprites joints perd ou double des pixels")
+    return morceaux
+
+
 def rangee(nom):
-    """Les frames d'une rangée ; « g01:b » prend la direction b de l'animation g01."""
+    """Les frames d'une rangée, ses sprites joints séparés (JOINTES) ; « g01:b » prend la direction
+    b de l'animation g01."""
     dossier, _, serie = nom.partition(":")
     frames, n = [], 1
     while True:
         f = os.path.join(A, dossier, f"{serie}_{n}.png" if serie else f"{n}.png")
         if not os.path.exists(f):
-            return frames
+            break
         frames.append(Image.open(f).convert("RGBA"))
         n += 1
+    jointes = JOINTES.get(nom)
+    if not jointes or not frames:
+        return frames
+    sortie = []
+    for i, im in enumerate(frames):
+        if i + 1 in jointes:
+            sortie += separer(im, *jointes[i + 1])
+        else:
+            toile = Image.new("RGBA", (im.width + MARGE_J, im.height), (0, 0, 0, 0))
+            toile.paste(im, (MARGE_J, 0))
+            sortie.append(toile)
+    # toutes recadrées sur la boîte qui les contient toutes, pour garder leur calage
+    largeur = max(im.width for im in sortie)
+    hauteur = max(im.height for im in sortie)
+    toiles = []
+    for im in sortie:
+        t = Image.new("RGBA", (largeur, hauteur), (0, 0, 0, 0))
+        t.paste(im, (0, hauteur - im.height))
+        toiles.append(t)
+    boites = [t.getbbox() for t in toiles if t.getbbox()]
+    boite = (min(b[0] for b in boites), min(b[1] for b in boites), max(b[2] for b in boites), max(b[3] for b in boites))
+    return [t.crop(boite) for t in toiles]
 
 
 def masque(im):
@@ -208,5 +321,6 @@ def gif(fichier, titre, mode, cases):
 
 
 for fichier, titre, mode, cases in ACTIONS:
-    gif(fichier, titre, mode, cases)
+    if not QUELS or fichier.startswith(tuple(QUELS)):
+        gif(fichier, titre, mode, cases)
 print("aperçus écrits sous", OUT)
