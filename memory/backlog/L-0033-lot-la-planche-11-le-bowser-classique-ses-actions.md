@@ -17,3 +17,9 @@ tâches attendent l'humain (T-0065), qui tranchera après ce lot.
 Commits : 269f1c8..3c616a6
 - Bloquant : une même action répartie entre deux GIF selon sa direction (le rire en 11 et 42, la parole en 40 et 41), contre C-0019@7975822a
 - Ouvre : rien
+
+### Passe 2 — 2026-12-08
+
+Commits : dc68817..73cb3cb
+- Relue par l'agent (dossier court, moins de 150 lignes) : aucun constat
+- Ouvre : rien

@@ -18,18 +18,18 @@ après T-0066.
 L-0033, le Bowser classique (planche 11, `bowser-overworld.png`), en
 cours : T-0066. Faits : la planche parcourue en entier, 609 rangées en 176
 blocs, `b<bloc>_<rangée>` ; la recette d'aperçu et ses deux tests ; le
-relevé complet (J-2026-12-05-F, J-2026-12-08-F à -H, et les 121 rangées
-qui restaient, J-2026-12-08-J) ; 50 GIF (J-2026-12-08-K) dans
-`sources/apercus/bowser-overworld/`, sous leurs titres dans sa page
-`README.md`.
+relevé complet (J-2026-12-05-F, J-2026-12-08-F à -J) ; toute la planche
+traitée, 55 GIF (J-2026-12-08-N) dans `sources/apercus/bowser-overworld/`,
+sous leurs titres dans sa page `README.md` ; les rangées sans aperçu
+listées avec ce qu'on en voit (J-2026-12-08-N).
+
+C-0003@7d0126e7 levée par l'humain (D-0106) : la branche `ccr-30553fdd-xcu3cm`
+peut se supprimer ; la suppression distante attend son accord (politique,
+point 4), son commit `935b161` étiqueté d'abord.
 
 ## Prochaines étapes
 
-1. Les aperçus des rangées relevées sans aperçu (J-2026-12-08-J, « Sans
-   aperçu », hors de celles de J-2026-12-08-K, et les listes « Restent »
-   de J-2026-12-08-F et -G), quand leurs frames disent assez ce qu'elles
-   font.
-2. Revue faite jusqu'ici (J-2026-12-08-K).
-3. Toute la planche traitée, montrer les aperçus à l'humain (D-0105),
-   qui dit s'ils correspondent à leur titre ; il tranche les planches 9 et 11 (T-0065) ; puis l'extraction,
-   la pull request et sa fusion.
+1. L'humain regarde le premier jet de la planche 11 et fait ses retours
+   (D-0105) ; les corrections dans `apercus.py`.
+2. Il tranche les planches 9 et 11 (T-0065) ; puis l'extraction dans
+   `assets/`, la pull request et sa fusion.
