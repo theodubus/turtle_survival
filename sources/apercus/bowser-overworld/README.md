@@ -44,9 +44,9 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![La carapace seule, qui culbute en l'air, huit séries](10-carapace-culbute.gif)
 
-## 11 — Rit, la tête renversée, gueule grande ouverte : de face (en se tenant d'abord le visage), à droite, à gauche
+## 11 — Rit, la tête renversée, gueule grande ouverte : de face (en portant d'abord les mains à son visage, et en gloussant derrière), à droite, à gauche
 
-![Rit, la tête renversée, gueule grande ouverte : de face (en se tenant d'abord le visage), à droite, à gauche](11-rit.gif)
+![Rit, la tête renversée, gueule grande ouverte : de face (en portant d'abord les mains à son visage, et en gloussant derrière), à droite, à gauche](11-rit.gif)
 
 ## 12 — Bras en l'air, tombe à plat ventre, puis reste étendu (de face)
 
@@ -60,9 +60,9 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Se tourne vers nous et lève le poing, puis l'agite](14-leve-le-poing.gif)
 
-## 15 — S'assoit par terre, de face, puis reste assis (trois versions)
+## 15 — S'assoit par terre, de face, puis reste assis (trois versions) ; la première se relève ensuite
 
-![S'assoit par terre, de face, puis reste assis (trois versions)](15-s-assoit.gif)
+![S'assoit par terre, de face, puis reste assis (trois versions) ; la première se relève ensuite](15-s-assoit.gif)
 
 ## 16 — Roulé en boule à pics, roule sur lui-même, sept séries
 
@@ -88,9 +88,9 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Rugit tête levée, de profil, à droite et à gauche](21-rugit-de-profil.gif)
 
-## 22 — Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés (de face)
+## 22 — Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés, rugit vers le ciel, et baisse la tête vers nous (de face)
 
-![Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés (de face)](22-buisson.gif)
+![Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés, rugit vers le ciel, et baisse la tête vers nous (de face)](22-buisson.gif)
 
 ## 23 — Étendu à plat ventre, se roule en boule, puis culbute
 
@@ -100,13 +100,13 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Aplati à plat ventre, vu de dos, agite bras et jambes (deux versions)](24-aplati.gif)
 
-## 25 — Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête
+## 25 — Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête, ou lève un bras en l'air et le tient, la gueule qui s'ouvre
 
-![Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête](25-etendu-se-debat.gif)
+![Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête, ou lève un bras en l'air et le tient, la gueule qui s'ouvre](25-etendu-se-debat.gif)
 
-## 26 — Serre les poings, en garde, dans quatre directions
+## 26 — Serre les poings, en garde, dans quatre directions ; de trois quarts aussi (bd), deux versions, et une où il serre les dents, puis rejette la tête en arrière, un poing devant le visage
 
-![Serre les poings, en garde, dans quatre directions](26-poings-serres.gif)
+![Serre les poings, en garde, dans quatre directions ; de trois quarts aussi (bd), deux versions, et une où il serre les dents, puis rejette la tête en arrière, un poing devant le visage](26-poings-serres.gif)
 
 ## 27 — De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers
 
@@ -128,9 +128,9 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Assis par terre, de face, pleure en se frottant les yeux avec les poings](31-pleure.gif)
 
-## 32 — De face, au milieu des flammes : rugit, ou rugit bras levés
+## 32 — De face, au milieu des flammes : rugit, puis referme la gueule ; ou rugit bras levés
 
-![De face, au milieu des flammes : rugit, ou rugit bras levés](32-dans-les-flammes.gif)
+![De face, au milieu des flammes : rugit, puis referme la gueule ; ou rugit bras levés](32-dans-les-flammes.gif)
 
 ## 33 — Joint les mains devant lui, l'air rusé, ricane, puis rit gueule ouverte (de face)
 
@@ -172,9 +172,9 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Se met en garde et enchaîne les coups de poing, dans quatre directions](42-boxe.gif)
 
-## 43 — De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents
+## 43 — De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face
 
-![De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents](43-poing-au-ciel-et-rage.gif)
+![De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face](43-poing-au-ciel-et-rage.gif)
 
 ## 44 — Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite
 
@@ -192,9 +192,9 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Debout, de face, regarde à gauche et à droite](47-regarde-a-gauche-et-a-droite.gif)
 
-## 48 — De face, se tourne vers sa droite en criant, puis crie de profil en se penchant en avant
+## 48 — De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant
 
-![De face, se tourne vers sa droite en criant, puis crie de profil en se penchant en avant](48-se-tourne-et-crie.gif)
+![De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant](48-se-tourne-et-crie.gif)
 
 ## 49 — De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève : à gauche ; à droite, la remontée seule
 
@@ -203,3 +203,23 @@ de la recette `possibilites.json` qu'elle joue.
 ## 50 — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
 
 ![Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte](50-rugit-bras-ecartes.gif)
+
+## 51 — Debout, de face : bâille, s'assoupit les yeux fermés, puis se réveille en sursaut, les yeux écarquillés
+
+![Debout, de face : bâille, s'assoupit les yeux fermés, puis se réveille en sursaut, les yeux écarquillés](51-baille-et-s-assoupit.gif)
+
+## 52 — De face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil
+
+![De face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil](52-se-gonfle-et-se-tourne.gif)
+
+## 53 — De profil, à plat ventre, se soulève, puis avance à quatre pattes, à gauche ; puis la même allure aux couleurs pâlies
+
+![De profil, à plat ventre, se soulève, puis avance à quatre pattes, à gauche ; puis la même allure aux couleurs pâlies](53-a-quatre-pattes.gif)
+
+## 54 — De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, et finit avec un sourire en coin
+
+![De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, et finit avec un sourire en coin](54-sursaute-et-sourit.gif)
+
+## 55 — Se débat de profil en criant, retombe assis par terre, s'effondre à quatre pattes, dents serrées, deux fois ; puis se redresse assis, détourne longuement la tête, et revient de face
+
+![Se débat de profil en criant, retombe assis par terre, s'effondre à quatre pattes, dents serrées, deux fois ; puis se redresse assis, détourne longuement la tête, et revient de face](55-se-debat-et-s-effondre.gif)

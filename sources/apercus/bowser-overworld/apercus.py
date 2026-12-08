@@ -75,8 +75,10 @@ ACTIONS = [
                  [T(R(100, k + 2), 1, 6, envers=True), T(GLISSE[d]), T(R(100, k + 2), 1, 6)], False) for k, d in enumerate(HUIT)]),
     ("10-carapace-culbute", "La carapace seule, qui culbute en l'air, huit séries",
      "boucle", [(k, R(42, k + 9), [T(R(42, k + 9))], False) for k in range(8)]),
-    ("11-rit", "Rit, la tête renversée, gueule grande ouverte : de face (en se tenant d'abord le visage), à droite, à gauche",
-     "action", [("b", "b · b024_01 b024_02", [T(R(24, 1)), T(R(24, 2), fois=2)], False),
+    ("11-rit", "Rit, la tête renversée, gueule grande ouverte : de face (en portant d'abord les mains à son visage, et en "
+     "gloussant derrière), à droite, à gauche",
+     "action", [("b", "b · b039_05 b046_01 b024_01 b024_02",
+                 [T(R(39, 5)), T(R(46, 1), fois=2), T(R(24, 1)), T(R(24, 2), fois=2)], False),
                 ("d", "d · b025_02 b025_04", [T(R(25, 2)), T(R(25, 4), fois=2)], False),
                 ("g", "g · b025_01 b025_03", [T(R(25, 1)), T(R(25, 3), fois=2)], False)]),
     ("12-tombe-a-plat-ventre", "Bras en l'air, tombe à plat ventre, puis reste étendu (de face)",
@@ -85,8 +87,8 @@ ACTIONS = [
      "action", [(0, "b071_01 b071_02 b071_04 b071_03 b071_05", [T(R(71, 1)), T(R(71, 2)), T(R(71, 4)), T(R(71, 3)), T(R(71, 5))], False)]),
     ("14-leve-le-poing", "Se tourne vers nous et lève le poing, puis l'agite",
      "action", [(0, "b065_01 b065_02", [T(R(65, 1)), T(R(65, 2), fois=3)], False)]),
-    ("15-s-assoit", "S'assoit par terre, de face, puis reste assis (trois versions)",
-     "action", [(0, "b090_01 b090_02", [T(R(90, 1)), T(R(90, 2), fois=2)], False),
+    ("15-s-assoit", "S'assoit par terre, de face, puis reste assis (trois versions) ; la première se relève ensuite",
+     "action", [(0, "b090_01 b090_02 b148_06", [T(R(90, 1)), T(R(90, 2), fois=2), T(R(148, 6))], False),
                 (1, "b133_01 b133_02", [T(R(133, 1)), T(R(133, 2), fois=2)], False),
                 (2, "b119_01 b119_02", [T(R(119, 1)), T(R(119, 2), fois=2)], False)]),
     ("16-boule-a-pics", "Roulé en boule à pics, roule sur lui-même, sept séries",
@@ -103,17 +105,23 @@ ACTIONS = [
                 (1, "g · b020_02 b006_02", [T(R(20, 2)), T(R(6, 2), fois=2)], False)]),
     ("21-rugit-de-profil", "Rugit tête levée, de profil, à droite et à gauche",
      "action", [(0, "d · b043_02", [T(R(43, 2))], False), (1, "g · b043_06", [T(R(43, 6))], False)]),
-    ("22-buisson", "Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés (de face)",
-     "action", [(0, "b118_01 b126_01 b127_01 b127_02 b127_03",
-                 [T(R(118, 1)), T(R(126, 1), fois=2), T(R(127, 1)), T(R(127, 2)), T(R(127, 3))], False)]),
+    ("22-buisson", "Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés, rugit vers le "
+     "ciel, et baisse la tête vers nous (de face)",
+     "action", [(0, "b118_01 b126_01 b127_01 b127_02 b127_03 b136_01",
+                 [T(R(118, 1)), T(R(126, 1), fois=2), T(R(127, 1)), T(R(127, 2)), T(R(127, 3)), T(R(136, 1))], False)]),
     ("23-se-met-en-boule", "Étendu à plat ventre, se roule en boule, puis culbute",
      "action", [(0, "b139_01 b073_24", [T(R(139, 1)), T(R(73, 24), fois=3)], False)]),
     ("24-aplati", "Aplati à plat ventre, vu de dos, agite bras et jambes (deux versions)",
      "boucle", [(0, "b068_01", [T(R(68, 1))], False), (1, "b075_01", [T(R(75, 1))], False)]),
-    ("25-etendu-se-debat", "Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête",
-     "boucle", [(0, "b147_05", [T(R(147, 5))], False), (1, "b147_06", [T(R(147, 6))], False)]),
-    ("26-poings-serres", "Serre les poings, en garde, dans quatre directions",
-     "boucle", [(d, f"{d} · {R(21, k + 1)}", [T(R(21, k + 1))], False) for k, d in enumerate(["h", "d", "b", "g"])]),
+    ("25-etendu-se-debat", "Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête, ou lève un "
+     "bras en l'air et le tient, la gueule qui s'ouvre",
+     "boucle", [(0, "b147_05", [T(R(147, 5))], False), (1, "b147_06", [T(R(147, 6))], False),
+                (2, "b147_02 b147_03 b147_04", [T(R(147, 2)), T(R(147, 3)), T(R(147, 4), fois=2)], False)]),
+    ("26-poings-serres", "Serre les poings, en garde, dans quatre directions ; de trois quarts aussi (bd), deux versions, "
+     "et une où il serre les dents, puis rejette la tête en arrière, un poing devant le visage",
+     "boucle", [((k, 0), f"{d} · {R(21, k + 1)}", [T(R(21, k + 1))], False) for k, d in enumerate(["h", "d", "b", "g"])]
+               + [((0, 1), "bd · b124_01", [T(R(124, 1))], False), ((1, 1), "bd · b125_01", [T(R(125, 1))], False),
+                  ((2, 1), "bd · b131_01", [T(R(131, 1))], False)]),
     ("27-saute-de-profil", "De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers",
      "action", [(k, f"{d} · {R(38, k + 1)}, puis à l'envers", [T(R(38, k + 1)), T(R(38, k + 1), envers=True)], False)
                 for k, d in enumerate(["d", "g"])]),
@@ -126,8 +134,9 @@ ACTIONS = [
                 (1, "g · b141_02 b141_01", [T(R(141, 2)), T(R(141, 1))], False)]),
     ("31-pleure", "Assis par terre, de face, pleure en se frottant les yeux avec les poings",
      "boucle", [(0, "b142_03", [T(R(142, 3))], False)]),
-    ("32-dans-les-flammes", "De face, au milieu des flammes : rugit, ou rugit bras levés",
-     "action", [(0, "b010_01 b010_02", [T(R(10, 1)), T(R(10, 2))], False), (1, "b022_02", [T(R(22, 2), fois=3)], False)]),
+    ("32-dans-les-flammes", "De face, au milieu des flammes : rugit, puis referme la gueule ; ou rugit bras levés",
+     "action", [(0, "b010_01 b010_02 b010_03 b010_05", [T(R(10, 1)), T(R(10, 2)), T(R(10, 3)), T(R(10, 5))], False),
+                (1, "b022_02", [T(R(22, 2), fois=3)], False)]),
     ("33-joint-les-mains-et-ricane", "Joint les mains devant lui, l'air rusé, ricane, puis rit gueule ouverte (de face)",
      "action", [(0, "b008_01 b008_02 b008_03 b008_04",
                  [T(R(8, 1)), T(R(8, 2), fois=2), T(R(8, 3)), T(R(8, 4), fois=2)], False)]),
@@ -164,13 +173,14 @@ ACTIONS = [
      "action", [(d, f"{d} · {R(70, k + 1)}", [T(R(70, k + 1)), T(R(70, k + 1), 2, fois=2)], False)
                 for k, d in enumerate(["h", "d", "b", "g"])]),
     ("43-poing-au-ciel-et-rage", "De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, "
-     "en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents",
+     "en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face",
      "action", [((0, 0), "g · b074_05 b079_01 b074_01 b074_02",
                  [T(R(74, 5), 1, 1), T(R(74, 5), 3), T(R(79, 1)), T(R(74, 1)), T(R(74, 2), fois=2)], False),
                 ((1, 0), "d · b111_02 b116_01 b111_02 b108_01 b108_02",
                  [T(R(111, 2), 1, 1), T(R(116, 1)), T(R(111, 2), 2), T(R(108, 1)), T(R(108, 2), fois=2)], False),
                 ((0, 1), "g · b074_03", [T(R(74, 3), fois=6)], False), ((1, 1), "g · b074_04", [T(R(74, 4), fois=6)], False),
-                ((2, 1), "d · b111_01", [T(R(111, 1), fois=6)], False), ((3, 1), "d · b112_01", [T(R(112, 1), fois=8)], False)]),
+                ((2, 1), "d · b111_01", [T(R(111, 1), fois=6)], False), ((3, 1), "d · b112_01", [T(R(112, 1), fois=8)], False),
+                ((4, 1), "b · b056_01", [T(R(56, 1), fois=8)], False)]),
     ("44-grand-coup-de-poing", "Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une "
      "traînée jaune, puis garde le poing levé en criant, à gauche et à droite",
      "action", [("g", "g · b157_01", [T(R(157, 1))], False), ("d", "d · b157_02", [T(R(157, 2))], False)]),
@@ -184,8 +194,9 @@ ACTIONS = [
                 ((2, 1), "ouvre la main · b170_03", [T(R(170, 3))], False)]),
     ("47-regarde-a-gauche-et-a-droite", "Debout, de face, regarde à gauche et à droite",
      "boucle", [(0, "b137_01", [T(R(137, 1))], False)]),
-    ("48-se-tourne-et-crie", "De face, se tourne vers sa droite en criant, puis crie de profil en se penchant en avant",
-     "action", [(0, "d · b158_01 b152_01", [T(R(158, 1)), T(R(152, 1))], False)]),
+    ("48-se-tourne-et-crie", "De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de "
+     "profil en se penchant en avant",
+     "action", [(0, "d · b155_01 b156_01 b158_01 b152_01", [T(R(155, 1)), T(R(156, 1)), T(R(158, 1)), T(R(152, 1))], False)]),
     ("49-abat-le-bras", "De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève : à gauche ; "
      "à droite, la remontée seule",
      "boucle", [(0, "g · b159_01", [T(R(159, 1))], False), (1, "d · b161_01", [T(R(161, 1))], False)]),
@@ -194,6 +205,22 @@ ACTIONS = [
      "boucle", [((0, 0), "h · b055_01", [T(R(55, 1))], False), ((1, 0), "b · b055_02", [T(R(55, 2))], False),
                 ((2, 0), "h · b102_01", [T(R(102, 1))], False), ((3, 0), "b · b102_02", [T(R(102, 2))], False),
                 ((0, 1), "b · b167_01", [T(R(167, 1))], False)]),
+    ("51-baille-et-s-assoupit", "Debout, de face : bâille, s'assoupit les yeux fermés, puis se réveille en sursaut, les yeux "
+     "écarquillés",
+     "action", [(0, "b117_01", [T(R(117, 1))], False)]),
+    ("52-se-gonfle-et-se-tourne", "De face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en "
+     "rugissant, et reste penché en avant, de profil",
+     "action", [(0, "g · b135_03 b135_04", [T(R(135, 3), fois=2), T(R(135, 4))], False)]),
+    ("53-a-quatre-pattes", "De profil, à plat ventre, se soulève, puis avance à quatre pattes, à gauche ; puis la même allure "
+     "aux couleurs pâlies",
+     "action", [(0, "g · b107_01 b107_02 b121_05", [T(R(107, 1), fois=3), T(R(107, 2)), T(R(121, 5), fois=3)], False),
+                (1, "g · b121_01", [T(R(121, 1), fois=4)], False)]),
+    ("54-sursaute-et-sourit", "De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, "
+     "et finit avec un sourire en coin",
+     "action", [(0, "b164_01", [T(R(164, 1))], False)]),
+    ("55-se-debat-et-s-effondre", "Se débat de profil en criant, retombe assis par terre, s'effondre à quatre pattes, dents "
+     "serrées, deux fois ; puis se redresse assis, détourne longuement la tête, et revient de face",
+     "action", [(0, "b151_01 b142_01", [T(R(151, 1)), T(R(142, 1))], False)]),
 ]
 
 
