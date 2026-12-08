@@ -22,7 +22,7 @@ Aucune extraction dans `assets/` avant la réponse de l'humain
 
 ## Fait quand
 
-- [ ] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas
+- [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)
 - [ ] une recette d'aperçu découpe la planche sans couper de sprite ; un test le montre
 - [ ] un script du dépôt fait un GIF par action, complet, ses directions dedans, son titre vérifié frame par frame, commité à côté de lui
 - [ ] l'humain a vu les aperçus et dit qu'ils correspondent à leur titre

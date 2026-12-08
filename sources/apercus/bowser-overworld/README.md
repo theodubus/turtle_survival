@@ -152,17 +152,17 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Ouvre la gueule de plus en plus grand et rugit, puis la referme (de face)](37-ouvre-grand-la-gueule.gif)
 
-## 38 — Rugit accroupi, griffes en avant, puis se redresse (de face)
+## 38 — Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; de profil aussi la gueule entrouverte, puis grande ouverte
 
-![Rugit accroupi, griffes en avant, puis se redresse (de face)](38-rugit-accroupi.gif)
+![Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; de profil aussi la gueule entrouverte, puis grande ouverte](38-rugit-accroupi.gif)
 
 ## 39 — Porte les mains à ses joues, puis crie, les mains sur les joues (de face)
 
 ![Porte les mains à ses joues, puis crie, les mains sur les joues (de face)](39-mains-sur-les-joues.gif)
 
-## 40 — Parle, la gueule qui s'ouvre et se ferme : de face (quatre versions) et de trois quarts (bd)
+## 40 — Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face et de trois quarts (bd)
 
-![Parle, la gueule qui s'ouvre et se ferme : de face (quatre versions) et de trois quarts (bd)](40-parle.gif)
+![Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face et de trois quarts (bd)](40-parle.gif)
 
 ## 41 — Assis par terre, de face : parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui
 
@@ -171,3 +171,31 @@ de la recette `possibilites.json` qu'elle joue.
 ## 42 — Se met en garde et enchaîne les coups de poing, dans quatre directions
 
 ![Se met en garde et enchaîne les coups de poing, dans quatre directions](42-boxe.gif)
+
+## 43 — De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents
+
+![De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents](43-poing-au-ciel-et-rage.gif)
+
+## 44 — Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite
+
+![Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite](44-grand-coup-de-poing.gif)
+
+## 45 — De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi
+
+![De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi](45-saute-sur-place.gif)
+
+## 46 — Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main
+
+![Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main](46-blesse.gif)
+
+## 47 — Debout, de face, regarde à gauche et à droite
+
+![Debout, de face, regarde à gauche et à droite](47-regarde-a-gauche-et-a-droite.gif)
+
+## 48 — De face, se tourne vers sa droite en criant, puis crie de profil en se penchant en avant
+
+![De face, se tourne vers sa droite en criant, puis crie de profil en se penchant en avant](48-se-tourne-et-crie.gif)
+
+## 49 — De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève : à gauche ; à droite, la remontée seule
+
+![De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève : à gauche ; à droite, la remontée seule](49-abat-le-bras.gif)

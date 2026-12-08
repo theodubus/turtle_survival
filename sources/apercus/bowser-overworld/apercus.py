@@ -140,19 +140,54 @@ ACTIONS = [
      "action", [(0, "b054_01 b054_02", [T(R(54, 1)), T(R(54, 2), fois=2)], False)]),
     ("37-ouvre-grand-la-gueule", "Ouvre la gueule de plus en plus grand et rugit, puis la referme (de face)",
      "action", [(0, "b109_01 b109_02", [T(R(109, 1)), T(R(109, 2))], False)]),
-    ("38-rugit-accroupi", "Rugit accroupi, griffes en avant, puis se redresse (de face)",
-     "action", [(0, "b162_01 b162_02", [T(R(162, 1)), T(R(162, 2))], False)]),
+    ("38-rugit-accroupi", "Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; "
+     "de profil aussi la gueule entrouverte, puis grande ouverte",
+     "action", [((0, 0), "h · b035_01", [T(R(35, 1))], False), ((1, 0), "d · b044_01", [T(R(44, 1))], False),
+                ((2, 0), "b · b035_02", [T(R(35, 2))], False), ((3, 0), "g · b044_02", [T(R(44, 2))], False),
+                ((0, 1), "b · b162_01 b162_02", [T(R(162, 1)), T(R(162, 2))], False),
+                ((1, 1), "d · b072_01 b072_02", [T(R(72, 1)), T(R(72, 2))], False),
+                ((3, 1), "g · b072_03 b072_04", [T(R(72, 3)), T(R(72, 4))], False)]),
     ("39-mains-sur-les-joues", "Porte les mains à ses joues, puis crie, les mains sur les joues (de face)",
      "action", [(0, "b153_01 b153_02 b154_01", [T(R(153, 1)), T(R(153, 2)), T(R(154, 1), fois=2)], False)]),
-    ("40-parle", "Parle, la gueule qui s'ouvre et se ferme : de face (quatre versions) et de trois quarts (bd)",
-     "boucle", [(k, f"b · {n}", [T(n)], False) for k, n in enumerate([R(47, 2), R(53, 2), R(53, 3), R(59, 1)])]
-               + [(4, "bd · b052_02 b052_03", [T(R(52, 2)), T(R(52, 3))], False)]),
+    ("40-parle", "Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face "
+     "et de trois quarts (bd)",
+     "boucle", [((0, 0), "h · b036_01", [T(R(36, 1))], False), ((1, 0), "d · b045_01", [T(R(45, 1))], False),
+                ((2, 0), "b · b036_02", [T(R(36, 2))], False), ((3, 0), "g · b045_02", [T(R(45, 2))], False),
+                ((0, 1), "h · b047_01", [T(R(47, 1))], False)]
+               + [((k + 1, 1), f"b · {n}", [T(n)], False) for k, n in enumerate([R(47, 2), R(53, 2), R(53, 3), R(59, 1)])]
+               + [((5, 1), "bd · b052_02 b052_03", [T(R(52, 2)), T(R(52, 3))], False)]),
     ("41-assis-par-terre", "Assis par terre, de face : parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui",
      "boucle", [(0, "parle · b066_01", [T(R(66, 1))], False), (1, "se gratte la tête · b163_01", [T(R(163, 1))], False),
                 (2, "ouvre les mains · b133_03", [T(R(133, 3))], False), (3, "regarde · b120_01", [T(R(120, 1))], False)]),
     ("42-boxe", "Se met en garde et enchaîne les coups de poing, dans quatre directions",
      "action", [(d, f"{d} · {R(70, k + 1)}", [T(R(70, k + 1)), T(R(70, k + 1), 2, fois=2)], False)
                 for k, d in enumerate(["h", "d", "b", "g"])]),
+    ("43-poing-au-ciel-et-rage", "De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, "
+     "en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents",
+     "action", [((0, 0), "g · b074_05 b079_01 b074_01 b074_02",
+                 [T(R(74, 5), 1, 1), T(R(74, 5), 3), T(R(79, 1)), T(R(74, 1)), T(R(74, 2), fois=2)], False),
+                ((1, 0), "d · b111_02 b116_01 b111_02 b108_01 b108_02",
+                 [T(R(111, 2), 1, 1), T(R(116, 1)), T(R(111, 2), 2), T(R(108, 1)), T(R(108, 2), fois=2)], False),
+                ((0, 1), "g · b074_03", [T(R(74, 3), fois=6)], False), ((1, 1), "g · b074_04", [T(R(74, 4), fois=6)], False),
+                ((2, 1), "d · b111_01", [T(R(111, 1), fois=6)], False), ((3, 1), "d · b112_01", [T(R(112, 1), fois=8)], False)]),
+    ("44-grand-coup-de-poing", "Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une "
+     "traînée jaune, puis garde le poing levé en criant, à gauche et à droite",
+     "action", [("g", "g · b157_01", [T(R(157, 1))], False), ("d", "d · b157_02", [T(R(157, 2))], False)]),
+    ("45-saute-sur-place", "De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi",
+     "action", [(0, "b176_01", [T(R(176, 1))], False)]),
+    ("46-blesse", "Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord "
+     "renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main",
+     "boucle", [((0, 0), "se redresse · b146_01", [T(R(146, 1))], False), ((1, 0), "crie · b170_01", [T(R(170, 1))], False),
+                ((2, 0), "parle · b170_05", [T(R(170, 5))], False), ((0, 1), "regarde · b170_02", [T(R(170, 2))], False),
+                ((1, 1), "tourne la tête · b170_04", [T(R(170, 4))], False),
+                ((2, 1), "ouvre la main · b170_03", [T(R(170, 3))], False)]),
+    ("47-regarde-a-gauche-et-a-droite", "Debout, de face, regarde à gauche et à droite",
+     "boucle", [(0, "b137_01", [T(R(137, 1))], False)]),
+    ("48-se-tourne-et-crie", "De face, se tourne vers sa droite en criant, puis crie de profil en se penchant en avant",
+     "action", [(0, "d · b158_01 b152_01", [T(R(158, 1)), T(R(152, 1))], False)]),
+    ("49-abat-le-bras", "De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève : à gauche ; "
+     "à droite, la remontée seule",
+     "boucle", [(0, "g · b159_01", [T(R(159, 1))], False), (1, "d · b161_01", [T(R(161, 1))], False)]),
 ]
 
 
@@ -168,6 +203,9 @@ JOINTES = {
     "b125_01": {1: (2, 67)}, "b127_03": {2: (6, 69)}, "b128_01": {3: (3, 71)}, "b128_02": {4: (3, 71)},
     "b136_01": {1: (5, 69), 2: (2, 69)}, "b155_01": {1: (2, 49)},
 }
+# Les frames de la recette qui portent deux sprites l'un au-dessus de l'autre : {rangée: [frames]},
+# frames comptées depuis 1. Chacune devient deux frames, celui du haut puis celui du bas.
+EMPILEES = {"b074_05": [1], "b111_02": [1]}
 JEU = 8      # px : de combien une coupe peut s'écarter du pas, pour passer entre deux sprites
 MARGE_J = 8  # px laissés à gauche des sprites séparés, qui peuvent déborder un peu de leur pas
 
@@ -227,6 +265,36 @@ def separer(im, sprites, pas):
     return morceaux
 
 
+def empiler(im):
+    """Les deux sprites d'une frame empilée, qui se touchent presque : coupée par la couture la moins
+    coûteuse d'une ligne à l'autre, autour de la ligne la moins remplie entre eux ; chacun gardé à
+    sa colonne, celui du haut descendu pour que ses pieds tombent sur ceux du bas."""
+    alpha = im.getchannel("A")
+    remplies = [alpha.crop((0, y, im.width, y + 1)).histogram()[0] for y in range(im.height)]
+    pleines = [y for y in range(im.height) if remplies[y] < im.width]
+    milieu = range(pleines[0] + 20, pleines[-1] - 20)
+    centre = max(milieu, key=lambda y: (remplies[y], -abs(y - (pleines[0] + pleines[-1]) // 2)))
+    t = im.transpose(Image.Transpose.TRANSPOSE)
+    chemin = couture(t.getchannel("A").load(), t.width, t.height, centre)
+    a = alpha.load()
+    haut = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    bas = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    mh, mb = Image.new("L", im.size, 0), Image.new("L", im.size, 0)
+    ph, pb = mh.load(), mb.load()
+    for x in range(im.width):
+        for y in range(im.height):
+            if a[x, y]:
+                if y < chemin[x]:
+                    ph[x, y] = 255
+                else:
+                    pb[x, y] = 255
+    haut.paste(im, (0, 0), mh)
+    bas.paste(im, (0, 0), mb)
+    toile = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    toile.paste(haut, (0, bas.getbbox()[3] - haut.getbbox()[3]))
+    return [toile, bas]
+
+
 def rangee(nom):
     """Les frames d'une rangée, ses sprites joints séparés (JOINTES) ; « g01:b » prend la direction
     b de l'animation g01."""
@@ -238,12 +306,18 @@ def rangee(nom):
             break
         frames.append(Image.open(f).convert("RGBA"))
         n += 1
-    jointes = JOINTES.get(nom)
-    if not jointes or not frames:
+    jointes = JOINTES.get(nom, {})
+    empilees = EMPILEES.get(nom, [])
+    if not (jointes or empilees) or not frames:
         return frames
     sortie = []
     for i, im in enumerate(frames):
-        if i + 1 in jointes:
+        if i + 1 in empilees:
+            for piece in empiler(im):
+                toile = Image.new("RGBA", (piece.width + MARGE_J, piece.height), (0, 0, 0, 0))
+                toile.paste(piece, (MARGE_J, 0))
+                sortie.append(toile)
+        elif i + 1 in jointes:
             sortie += separer(im, *jointes[i + 1])
         else:
             toile = Image.new("RGBA", (im.width + MARGE_J, im.height), (0, 0, 0, 0))
@@ -319,6 +393,7 @@ def gif(fichier, titre, mode, cases):
     cw = max(max(p[0] + im.width for im, p in s) for _, _, s in seqs) * K
     ch = max(max(p[1] + im.height for im, p in s) for _, _, s in seqs) * K
     rose = all(isinstance(c, str) for c, _, _ in seqs)
+    grille = all(isinstance(c, tuple) for c, _, _ in seqs)
     mesure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     sw = cw   # la largeur des sprites, centrés dans leur case quand la légende l'élargit
     cw = max(cw, max(round(mesure.textlength(l, font=F)) for _, l, _ in seqs) if not rose else cw)
@@ -327,6 +402,11 @@ def gif(fichier, titre, mode, cases):
         lignes = sorted({ROSE[c][1] for c, _, _ in seqs})
         pos = {c: (colonnes.index(ROSE[c][0]), lignes.index(ROSE[c][1])) for c, _, _ in seqs}
         largeur_case = max(cw, max(round(mesure.textlength(l, font=F)) for _, l, _ in seqs))
+    elif grille:
+        colonnes = sorted({c[0] for c, _, _ in seqs})
+        lignes = sorted({c[1] for c, _, _ in seqs})
+        pos = {c: (colonnes.index(c[0]), lignes.index(c[1])) for c, _, _ in seqs}
+        largeur_case = cw
     else:
         colonnes, lignes = list(range(len(seqs))), [0]
         pos = {c: (i, 0) for i, (c, _, _) in enumerate(seqs)}

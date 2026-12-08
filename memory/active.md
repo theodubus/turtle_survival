@@ -18,16 +18,18 @@ après T-0066.
 L-0033, le Bowser classique (planche 11, `bowser-overworld.png`), en
 cours : T-0066. Faits : la planche parcourue en entier, 609 rangées en 176
 blocs, `b<bloc>_<rangée>` ; la recette d'aperçu et ses deux tests ; le
-relevé (J-2026-12-05-F) ; les sprites joints séparés par le script
-d'aperçu, la recette inchangée ; quarante-deux GIF dans
-`sources/apercus/bowser-overworld/` (J-2026-12-05-G, -H, -I, J-2026-12-08-D à -H) ; la revue faite.
+relevé complet (J-2026-12-05-F, J-2026-12-08-F à -H, et les 121 rangées
+qui restaient, J-2026-12-08-J) ; 49 GIF dans
+`sources/apercus/bowser-overworld/`, sous leurs titres dans sa page
+`README.md`.
 
 ## Prochaines étapes
 
-1. Le relevé à compléter : les 121 rangées que rien ne nomme encore
-   (J-2026-12-08-H, la liste), regardées frame par frame et décrites ; puis
-   leurs aperçus, et ceux des listes « Restent » (J-2026-12-08-F et -G).
-2. Montrer les aperçus à l'humain (la page `README.md` du dossier) ; il dit
-   s'ils correspondent à leur titre, et tranche les planches 9 et 11
-   (T-0065) ; puis l'extraction (les sprites joints coupés dans sa
-   recette), la pull request et sa fusion.
+1. Les aperçus des rangées relevées sans aperçu (J-2026-12-08-J, « Sans
+   aperçu », et les listes « Restent » de J-2026-12-08-F et -G), quand
+   leurs frames disent assez ce qu'elles font.
+2. Une seconde passe de revue sur ce qui s'ajoute depuis 675b3dd, si cela
+   passe 150 lignes.
+3. Montrer les aperçus à l'humain, qui dit s'ils correspondent à leur
+   titre ; il tranche les planches 9 et 11 (T-0065) ; puis l'extraction,
+   la pull request et sa fusion.
