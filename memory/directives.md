@@ -19,7 +19,7 @@ Les besoins du jalon de correction des bugs se posent sans être corrigés : ava
 
 ## C-0003 — La branche ccr-30553fdd-xcu3cm ne se modifie ni ne se supprime : elle garde les corrections d'avant le socle
 
-> statut : en vigueur · source : J-2026-11-30-C · date : 2026-11-30
+> statut : levée · levée-par : D-0106 · source : J-2026-11-30-C · date : 2026-11-30
 
 > « Ne modifie pas la branche ccr-30553fdd-xcu3cm, et ne la supprime pas : elle garde des corrections faites avant le socle (point 2). »
 
