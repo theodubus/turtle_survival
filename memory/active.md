@@ -30,6 +30,6 @@ qui restaient, J-2026-12-08-J) ; 50 GIF (J-2026-12-08-K) dans
    de J-2026-12-08-F et -G), quand leurs frames disent assez ce qu'elles
    font.
 2. Revue faite jusqu'ici (J-2026-12-08-K).
-3. Montrer les aperçus à l'humain, qui dit s'ils correspondent à leur
-   titre ; il tranche les planches 9 et 11 (T-0065) ; puis l'extraction,
+3. Toute la planche traitée, montrer les aperçus à l'humain (D-0105),
+   qui dit s'ils correspondent à leur titre ; il tranche les planches 9 et 11 (T-0065) ; puis l'extraction,
    la pull request et sa fusion.
