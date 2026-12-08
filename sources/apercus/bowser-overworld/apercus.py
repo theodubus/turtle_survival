@@ -75,8 +75,10 @@ ACTIONS = [
                  [T(R(100, k + 2), 1, 6, envers=True), T(GLISSE[d]), T(R(100, k + 2), 1, 6)], False) for k, d in enumerate(HUIT)]),
     ("10-carapace-culbute", "La carapace seule, qui culbute en l'air, huit séries",
      "boucle", [(k, R(42, k + 9), [T(R(42, k + 9))], False) for k in range(8)]),
-    ("11-rit", "Rit : se tient le visage, puis renverse la tête, gueule grande ouverte (de face)",
-     "action", [(0, "b024_01 b024_02", [T(R(24, 1)), T(R(24, 2), fois=2)], False)]),
+    ("11-rit", "Rit, la tête renversée, gueule grande ouverte : de face (en se tenant d'abord le visage), à droite, à gauche",
+     "action", [("b", "b · b024_01 b024_02", [T(R(24, 1)), T(R(24, 2), fois=2)], False),
+                ("d", "d · b025_02 b025_04", [T(R(25, 2)), T(R(25, 4), fois=2)], False),
+                ("g", "g · b025_01 b025_03", [T(R(25, 1)), T(R(25, 3), fois=2)], False)]),
     ("12-tombe-a-plat-ventre", "Bras en l'air, tombe à plat ventre, puis reste étendu (de face)",
      "action", [(0, "b069_01 b069_02 b069_03", [T(R(69, 1), fois=2), T(R(69, 2)), T(R(69, 3), fois=2)], False)]),
     ("13-livre", "Se retourne, sort un livre rouge, le feuillette, le lit, puis le range",
@@ -142,17 +144,13 @@ ACTIONS = [
      "action", [(0, "b162_01 b162_02", [T(R(162, 1)), T(R(162, 2))], False)]),
     ("39-mains-sur-les-joues", "Porte les mains à ses joues, puis crie, les mains sur les joues (de face)",
      "action", [(0, "b153_01 b153_02 b154_01", [T(R(153, 1)), T(R(153, 2)), T(R(154, 1), fois=2)], False)]),
-    ("40-parle", "Parle, la gueule qui s'ouvre et se ferme (de face, quatre versions)",
-     "boucle", [(k, n, [T(n)], False) for k, n in enumerate([R(47, 2), R(53, 2), R(53, 3), R(59, 1)])]),
-    ("41-de-trois-quarts", "De trois quarts : rugit, tête renversée ; ou parle",
-     "action", [(0, "rugit · b052_01", [T(R(52, 1), fois=2)], False), (1, "parle · b052_02 b052_03", [T(R(52, 2)), T(R(52, 3))], False)]),
-    ("42-rit-de-profil", "Rit de profil, la tête renversée, à droite et à gauche",
-     "action", [(0, "d · b025_02 b025_04", [T(R(25, 2)), T(R(25, 4), fois=2)], False),
-                (1, "g · b025_01 b025_03", [T(R(25, 1)), T(R(25, 3), fois=2)], False)]),
-    ("43-assis-par-terre", "Assis par terre, de face : parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui",
+    ("40-parle", "Parle, la gueule qui s'ouvre et se ferme : de face (quatre versions) et de trois quarts (bd)",
+     "boucle", [(k, f"b · {n}", [T(n)], False) for k, n in enumerate([R(47, 2), R(53, 2), R(53, 3), R(59, 1)])]
+               + [(4, "bd · b052_02 b052_03", [T(R(52, 2)), T(R(52, 3))], False)]),
+    ("41-assis-par-terre", "Assis par terre, de face : parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui",
      "boucle", [(0, "parle · b066_01", [T(R(66, 1))], False), (1, "se gratte la tête · b163_01", [T(R(163, 1))], False),
                 (2, "ouvre les mains · b133_03", [T(R(133, 3))], False), (3, "regarde · b120_01", [T(R(120, 1))], False)]),
-    ("44-boxe", "Se met en garde et enchaîne les coups de poing, dans quatre directions",
+    ("42-boxe", "Se met en garde et enchaîne les coups de poing, dans quatre directions",
      "action", [(d, f"{d} · {R(70, k + 1)}", [T(R(70, k + 1)), T(R(70, k + 1), 2, fois=2)], False)
                 for k, d in enumerate(["h", "d", "b", "g"])]),
 ]
@@ -366,4 +364,12 @@ def gif(fichier, titre, mode, cases):
 for fichier, titre, mode, cases in ACTIONS:
     if not QUELS or fichier.startswith(tuple(QUELS)):
         gif(fichier, titre, mode, cases)
+# La page qui les montre tous, dans l'ordre, chacun sous son titre (refaite à chaque passage).
+with open(os.path.join(OUT, "README.md"), "w") as page:
+    page.write("# Aperçus de la planche 11, le Bowser classique\n\n"
+               "Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,\n"
+               "une action par GIF, ses directions dedans. Sous chaque case, sa direction et les rangées\n"
+               "de la recette `possibilites.json` qu'elle joue.\n")
+    for fichier, titre, mode, cases in ACTIONS:
+        page.write(f"\n## {fichier[:2]} — {titre}\n\n![{titre}]({fichier}.gif)\n")
 print("aperçus écrits sous", OUT)

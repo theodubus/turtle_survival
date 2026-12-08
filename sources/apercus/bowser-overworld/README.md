@@ -1,0 +1,173 @@
+# Aperçus de la planche 11, le Bowser classique
+
+Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,
+une action par GIF, ses directions dedans. Sous chaque case, sa direction et les rangées
+de la recette `possibilites.json` qu'elle joue.
+
+## 01 — Marche, dans les huit directions
+
+![Marche, dans les huit directions](01-marche.gif)
+
+## 02 — Debout, immobile, dans les huit directions (une image chacune)
+
+![Debout, immobile, dans les huit directions (une image chacune)](02-debout.gif)
+
+## 03 — Debout, respire sur place, dans les huit directions
+
+![Debout, respire sur place, dans les huit directions](03-respire.gif)
+
+## 04 — Se reçoit accroupi, puis piétine sur place en balançant les bras, huit directions
+
+![Se reçoit accroupi, puis piétine sur place en balançant les bras, huit directions](04-se-recoit-et-pietine.gif)
+
+## 05 — Penché en avant, court, dans les huit directions
+
+![Penché en avant, court, dans les huit directions](05-court.gif)
+
+## 06 — Coup de poing, huit directions (arme, frappe, tient, revient)
+
+![Coup de poing, huit directions (arme, frappe, tient, revient)](06-coup-de-poing.gif)
+
+## 07 — Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent
+
+![Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent](07-souffle-de-feu.gif)
+
+## 08 — S'accroupit et saute bras levés, huit directions ; la retombée est l'élan joué à l'envers
+
+![S'accroupit et saute bras levés, huit directions ; la retombée est l'élan joué à l'envers](08-saute.gif)
+
+## 09 — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers
+
+![Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers](09-carapace.gif)
+
+## 10 — La carapace seule, qui culbute en l'air, huit séries
+
+![La carapace seule, qui culbute en l'air, huit séries](10-carapace-culbute.gif)
+
+## 11 — Rit, la tête renversée, gueule grande ouverte : de face (en se tenant d'abord le visage), à droite, à gauche
+
+![Rit, la tête renversée, gueule grande ouverte : de face (en se tenant d'abord le visage), à droite, à gauche](11-rit.gif)
+
+## 12 — Bras en l'air, tombe à plat ventre, puis reste étendu (de face)
+
+![Bras en l'air, tombe à plat ventre, puis reste étendu (de face)](12-tombe-a-plat-ventre.gif)
+
+## 13 — Se retourne, sort un livre rouge, le feuillette, le lit, puis le range
+
+![Se retourne, sort un livre rouge, le feuillette, le lit, puis le range](13-livre.gif)
+
+## 14 — Se tourne vers nous et lève le poing, puis l'agite
+
+![Se tourne vers nous et lève le poing, puis l'agite](14-leve-le-poing.gif)
+
+## 15 — S'assoit par terre, de face, puis reste assis (trois versions)
+
+![S'assoit par terre, de face, puis reste assis (trois versions)](15-s-assoit.gif)
+
+## 16 — Roulé en boule à pics, roule sur lui-même, sept séries
+
+![Roulé en boule à pics, roule sur lui-même, sept séries](16-boule-a-pics.gif)
+
+## 17 — Culbute en l'air, roulé sur lui-même, dans les huit directions
+
+![Culbute en l'air, roulé sur lui-même, dans les huit directions](17-culbute.gif)
+
+## 18 — Tombe du ciel, vu de dessus, en agitant les bras, et s'écrase à plat
+
+![Tombe du ciel, vu de dessus, en agitant les bras, et s'écrase à plat](18-tombe-du-ciel.gif)
+
+## 19 — Étendu à plat ventre, se relève (de face, deux versions)
+
+![Étendu à plat ventre, se relève (de face, deux versions)](19-se-releve.gif)
+
+## 20 — De profil, se met en position, puis pousse devant lui, à droite et à gauche
+
+![De profil, se met en position, puis pousse devant lui, à droite et à gauche](20-pousse.gif)
+
+## 21 — Rugit tête levée, de profil, à droite et à gauche
+
+![Rugit tête levée, de profil, à droite et à gauche](21-rugit-de-profil.gif)
+
+## 22 — Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés (de face)
+
+![Se couvre de feuilles comme un buisson, guette caché dedans, puis en surgit bras levés (de face)](22-buisson.gif)
+
+## 23 — Étendu à plat ventre, se roule en boule, puis culbute
+
+![Étendu à plat ventre, se roule en boule, puis culbute](23-se-met-en-boule.gif)
+
+## 24 — Aplati à plat ventre, vu de dos, agite bras et jambes (deux versions)
+
+![Aplati à plat ventre, vu de dos, agite bras et jambes (deux versions)](24-aplati.gif)
+
+## 25 — Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête
+
+![Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête](25-etendu-se-debat.gif)
+
+## 26 — Serre les poings, en garde, dans quatre directions
+
+![Serre les poings, en garde, dans quatre directions](26-poings-serres.gif)
+
+## 27 — De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers
+
+![De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers](27-saute-de-profil.gif)
+
+## 28 — Tient une boule brune contre lui, la porte à sa bouche et l'avale (de face)
+
+![Tient une boule brune contre lui, la porte à sa bouche et l'avale (de face)](28-avale-une-boule.gif)
+
+## 29 — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face)
+
+![Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face)](29-avale-une-carapace.gif)
+
+## 30 — De profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche
+
+![De profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche](30-bouffees-de-profil.gif)
+
+## 31 — Assis par terre, de face, pleure en se frottant les yeux avec les poings
+
+![Assis par terre, de face, pleure en se frottant les yeux avec les poings](31-pleure.gif)
+
+## 32 — De face, au milieu des flammes : rugit, ou rugit bras levés
+
+![De face, au milieu des flammes : rugit, ou rugit bras levés](32-dans-les-flammes.gif)
+
+## 33 — Joint les mains devant lui, l'air rusé, ricane, puis rit gueule ouverte (de face)
+
+![Joint les mains devant lui, l'air rusé, ricane, puis rit gueule ouverte (de face)](33-joint-les-mains-et-ricane.gif)
+
+## 34 — Bras croisés, hoche la tête, puis décroise les bras (de face, deux versions)
+
+![Bras croisés, hoche la tête, puis décroise les bras (de face, deux versions)](34-bras-croises.gif)
+
+## 35 — Agite les poings l'un après l'autre en criant (de face)
+
+![Agite les poings l'un après l'autre en criant (de face)](35-agite-les-poings.gif)
+
+## 36 — Se tourne et tend le bras vers sa droite, puis le garde tendu (de face)
+
+![Se tourne et tend le bras vers sa droite, puis le garde tendu (de face)](36-tend-le-bras.gif)
+
+## 37 — Ouvre la gueule de plus en plus grand et rugit, puis la referme (de face)
+
+![Ouvre la gueule de plus en plus grand et rugit, puis la referme (de face)](37-ouvre-grand-la-gueule.gif)
+
+## 38 — Rugit accroupi, griffes en avant, puis se redresse (de face)
+
+![Rugit accroupi, griffes en avant, puis se redresse (de face)](38-rugit-accroupi.gif)
+
+## 39 — Porte les mains à ses joues, puis crie, les mains sur les joues (de face)
+
+![Porte les mains à ses joues, puis crie, les mains sur les joues (de face)](39-mains-sur-les-joues.gif)
+
+## 40 — Parle, la gueule qui s'ouvre et se ferme : de face (quatre versions) et de trois quarts (bd)
+
+![Parle, la gueule qui s'ouvre et se ferme : de face (quatre versions) et de trois quarts (bd)](40-parle.gif)
+
+## 41 — Assis par terre, de face : parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui
+
+![Assis par terre, de face : parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui](41-assis-par-terre.gif)
+
+## 42 — Se met en garde et enchaîne les coups de poing, dans quatre directions
+
+![Se met en garde et enchaîne les coups de poing, dans quatre directions](42-boxe.gif)

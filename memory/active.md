@@ -19,13 +19,15 @@ L-0033, le Bowser classique (planche 11, `bowser-overworld.png`), en
 cours : T-0066. Faits : la planche parcourue en entier, 609 rangées en 176
 blocs, `b<bloc>_<rangée>` ; la recette d'aperçu et ses deux tests ; le
 relevé (J-2026-12-05-F) ; les sprites joints séparés par le script
-d'aperçu, la recette inchangée ; quarante-quatre GIF dans
-`sources/apercus/bowser-overworld/` (J-2026-12-05-G, -H, -I, J-2026-12-08-D à -G).
+d'aperçu, la recette inchangée ; quarante-deux GIF dans
+`sources/apercus/bowser-overworld/` (J-2026-12-05-G, -H, -I, J-2026-12-08-D à -H) ; la revue faite.
 
 ## Prochaines étapes
 
-1. Les aperçus du relevé qui manquent (J-2026-12-08-D à -G, « Restent »).
-2. La revue du lot (plus de 150 lignes : un relecteur sans contexte),
-   puis montrer les aperçus à l'humain ; il tranche les planches 9 et 11
+1. Le relevé à compléter : les 121 rangées que rien ne nomme encore
+   (J-2026-12-08-H, la liste), regardées frame par frame et décrites ; puis
+   leurs aperçus, et ceux des listes « Restent » (J-2026-12-08-F et -G).
+2. Montrer les aperçus à l'humain (la page `README.md` du dossier) ; il dit
+   s'ils correspondent à leur titre, et tranche les planches 9 et 11
    (T-0065) ; puis l'extraction (les sprites joints coupés dans sa
    recette), la pull request et sa fusion.
