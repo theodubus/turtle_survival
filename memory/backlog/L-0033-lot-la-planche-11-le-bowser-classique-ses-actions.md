@@ -9,3 +9,9 @@ aperçus animés complets (C-0019@7975822a). Fichiers : une recette d'aperçu
 et un script sous `sources/apercus/`, `tests/planches.test.js`, le
 journal. Il ne suit ni L-0031 ni L-0032 : la planche 9 est de côté, ses
 tâches attendent l'humain (T-0065), qui tranchera après ce lot.
+
+## Revues
+
+### Passe 1 — 2026-12-08
+
+Commits : 269f1c8..3c616a6
