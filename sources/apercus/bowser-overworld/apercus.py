@@ -91,8 +91,9 @@ ACTIONS = [
      "boucle", [(d, f"{d} · {R(73, k + 17)}", [T(R(73, k + 17))], False) for k, d in enumerate(HUIT)]),
     ("18-tombe-du-ciel", "Tombe du ciel, vu de dessus, en agitant les bras, et s'écrase à plat",
      "action", [(0, "b077_02 b082_01", [T(R(77, 2)), T(R(82, 1))], False)]),
-    ("19-se-releve", "Étendu à plat ventre, se relève (de face)",
-     "action", [(0, "b175_01 b175_02", [T(R(175, 1)), T(R(175, 2))], False)]),
+    ("19-se-releve", "Étendu à plat ventre, se relève (de face, deux versions)",
+     "action", [(0, "b175_01 b175_02", [T(R(175, 1)), T(R(175, 2))], False),
+                (1, "b166_01 b169_01", [T(R(166, 1)), T(R(169, 1))], False)]),
     ("20-pousse", "De profil, se met en position, puis pousse devant lui, à droite et à gauche",
      "action", [(0, "d · b020_01 b006_01", [T(R(20, 1)), T(R(6, 1), fois=2)], False),
                 (1, "g · b020_02 b006_02", [T(R(20, 2)), T(R(6, 2), fois=2)], False)]),
@@ -112,6 +113,17 @@ ACTIONS = [
     ("27-saute-de-profil", "De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers",
      "action", [(k, f"{d} · {R(38, k + 1)}, puis à l'envers", [T(R(38, k + 1)), T(R(38, k + 1), envers=True)], False)
                 for k, d in enumerate(["d", "g"])]),
+    ("28-avale-une-boule", "Tient une boule brune contre lui, la porte à sa bouche et l'avale (de face)",
+     "action", [(0, "b039_02 b039_03", [T(R(39, 2)), T(R(39, 3))], False)]),
+    ("29-avale-une-carapace", "Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face)",
+     "action", [(0, "b143_02 b143_03 b143_04", [T(R(143, 2)), T(R(143, 3)), T(R(143, 4))], False)]),
+    ("30-bouffees-de-profil", "De profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche",
+     "action", [(0, "d · b138_02 b138_01", [T(R(138, 2)), T(R(138, 1))], False),
+                (1, "g · b141_02 b141_01", [T(R(141, 2)), T(R(141, 1))], False)]),
+    ("31-pleure", "Assis par terre, de face, pleure en se frottant les yeux avec les poings",
+     "boucle", [(0, "b142_03", [T(R(142, 3))], False)]),
+    ("32-dans-les-flammes", "De face, au milieu des flammes : rugit, ou rugit bras levés",
+     "action", [(0, "b010_01 b010_02", [T(R(10, 1)), T(R(10, 2))], False), (1, "b022_02", [T(R(22, 2), fois=3)], False)]),
 ]
 
 
