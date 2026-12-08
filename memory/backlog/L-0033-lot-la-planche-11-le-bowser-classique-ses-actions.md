@@ -1,0 +1,11 @@
+<!-- socle: couche=backlog zone=publique -->
+# L-0033 — Lot — la planche 11, le Bowser classique : ses actions complètes en aperçus animés
+
+> statut : en cours · origine : J-2026-12-05-E · lu : backlog@15dac5c6 · après : T-0066 · utilisation-début : 54 %, 70 %
+
+Le Bowser classique, planche 11 (D-0102), mené dans une nouvelle session :
+T-0066, la planche parcourue en entier et ses actions montrées en
+aperçus animés complets (C-0019@7975822a). Fichiers : une recette d'aperçu
+et un script sous `sources/apercus/`, `tests/planches.test.js`, le
+journal. Il ne suit ni L-0031 ni L-0032 : la planche 9 est de côté, ses
+tâches attendent l'humain (T-0065), qui tranchera après ce lot.

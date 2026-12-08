@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0101-l-ancien-player-fantome-tire-autrefois-de-la-planc.md, dont l'empreinte suit.
+reponse = "remplacer"
+texte = ""
+par = "Théo"
+date = "2026-12-05"
+canal = "conversation"
+citation = "On remplace \n\nEt aussi montré moi sous forme animée les differentes possibilité qu'offre cette planche"
+empreinte = "sha256:096bfa79e16f7c92e65c25fa87bc24e64e74c89e51acb10d849f1bbda3421610"
