@@ -36,6 +36,8 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   traduire les fins de ligne (`newline=""`), et ne pas citer comme texte un
   fichier binaire.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-05-a, à la mise à jour du 8 décembre
+  (J-2026-12-08-A).
 
 ## 2026-12-04 — Les réveils de reprise d'une session finie restent armés, et tirent pour rien
 
@@ -67,6 +69,8 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   dépôt, en le disant au récap, plutôt que d'attendre la demande de
   l'humain.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-05-g, à la mise à jour du 8 décembre
+  (J-2026-12-08-A).
 
 ## 2026-12-05 — `verify --fast` passe, puis le hook d'avant push refuse
 
@@ -90,4 +94,70 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Ce qui le corrigerait** : que `verify --fast` juge comme le hook
   d'avant push, contre la branche distante quand elle existe ; ou qu'il
   le dise, en nommant la base qu'il prend.
+- **Reporté** : non.
+- **Corrigé** : par la note 2026-12-07-j (`verify --fast` juge aussi la
+  plage que le push enverra), à la mise à jour du 8 décembre
+  (J-2026-12-08-A) ; le cas des lectures, à la cause non mesurée, reste à
+  voir s'il revient.
+
+## 2026-12-08 — La suppression d'une branche reprise est refusée à chaque reprise, et l'état la compte deux fois
+
+- **Vu** : J-2026-12-08-A, à la reprise de la passation du 5 décembre ;
+  déjà B-0029, B-0031, B-0032, B-0033 et B-0039.
+- **Ce qui se passe** : `python3 .socle/socle prune-branches` tente de
+  supprimer la branche de la session d'avant, que la branche de travail
+  contient ; en session cloud, l'origine refuse (HTTP 403). Le message
+  porte aussi « fatal: --negotiate-only needs one or more
+  --negotiation-tip=* », qui ne dit rien à l'humain. Puis l'état liste deux
+  actions pour le même geste : le besoin `pour : humain` que la section du
+  socle exige pour une action que seul l'humain peut faire (B-0040), et
+  l'action que l'état dérive lui-même de la branche refusée.
+- **La cause** : non mesurée côté plateforme : le proxy de la session cloud
+  semble refuser toute suppression distante.
+- **L'effet** : à chaque reprise, un essai voué à l'échec, un besoin à
+  écrire, et « ce qui revient à l'humain » compte deux lignes pour une.
+- **Ce qui le corrigerait** : que l'état reconnaisse le besoin qui nomme la
+  branche et n'en dise qu'une action (ou que la règle du backlog exempte ce
+  que l'état dérive déjà) ; et un message sans la ligne de git sur
+  `--negotiate-only`.
+- **Reporté** : non.
+
+## 2026-12-08 — L'installeur ne dit pas la fenêtre de compactage qu'il pose
+
+- **Vu** : J-2026-12-08-A.
+- **Ce qui se passe** : la note 2026-12-07-p dit que l'installeur nomme une
+  fenêtre de compactage réglée par le projet. Quand il la pose lui-même, sa
+  sortie ne dit que « hooks de Claude Code déclarés dans
+  .claude/settings.json » ; le bloc `modelSettings` ajouté ne se voit que
+  dans le diff.
+- **Ce qui le corrigerait** : une ligne qui dit la fenêtre posée, et pour
+  quels modèles, comme il dit celle qu'il garde.
+- **Reporté** : non.
+
+## 2026-12-08 — Un script en ligne qui écrit la mémoire est refusé dès que son texte cite la commande du socle
+
+- **Vu** : J-2026-12-08-A.
+- **Ce qui se passe** : `python3 - <<'EOF'`, qui remplissait un besoin du
+  backlog, a été refusé comme « écriture d'un fichier protégé
+  (.socle/socle, cité par `python3 <<` …) » : le texte du besoin citait la
+  commande `python3 .socle/socle prune-branches`. La section du socle
+  d'`AGENTS.md` interdit bien ce cas ; mais presque toute entrée de la
+  mémoire cite cette commande.
+- **Ce qui le corrigerait** : que le hook ne compte pas `.socle/socle`
+  cité comme commande (`python3 .socle/socle …`) parmi les chemins
+  écrits ; sinon, rien : l'outil d'écriture suffit.
+- **Reporté** : non.
+
+## 2026-12-08 — Le prompt de mise à jour supposait une version plus ancienne
+
+- **Vu** : J-2026-12-08-A.
+- **Ce qui se passe** : le prompt de la mise à jour du 8 décembre disait
+  la copie du moteur à la note 2026-11-30-a, et demandait de fermer
+  B-0019, B-0020 et B-0021. La copie portait déjà les notes 2026-11-30-b,
+  -c et -d, et les trois besoins étaient clos depuis la mise à jour du 30
+  novembre (J-2026-11-30-AA, D-0015) ; l'installeur ne les a donc pas
+  imprimées.
+- **Ce qui le corrigerait** : que le prompt parte de `.socle/engine.lock`
+  ou de la première note de `CHANGES.md` du projet, plutôt que d'une
+  version supposée.
 - **Reporté** : non.

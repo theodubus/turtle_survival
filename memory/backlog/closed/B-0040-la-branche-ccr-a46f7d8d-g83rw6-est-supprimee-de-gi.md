@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0040 — La branche ccr-a46f7d8d-g83rw6 est supprimée de GitHub
 
-> statut : ouvert · origine : J-2026-12-08-A · pour : humain · lu : backlog@0194dd38 · réserve : ménage sur GitHub, que seul l'humain peut faire : l'origine refuse la suppression à la session · trié : L-0033
+> statut : fait · origine : J-2026-12-08-A · pour : humain · lu : backlog@0194dd38 · réserve : ménage sur GitHub, que seul l'humain peut faire : l'origine refuse la suppression à la session · trié : L-0033 · ref : J-2026-12-08-B
 
 La passation du 5 décembre a été écrite sur `ccr-a46f7d8d-g83rw6`, que
 la branche de travail `ccr-de6bf392-p87buw` contient désormais.
@@ -12,4 +12,4 @@ https://github.com/theodubus/turtle_survival/branches.
 
 ## Satisfait quand
 
-- [ ] la branche `ccr-a46f7d8d-g83rw6` n'existe plus sur GitHub
+- [x] la branche `ccr-a46f7d8d-g83rw6` n'existe plus sur GitHub
