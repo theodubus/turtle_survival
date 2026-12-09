@@ -1301,7 +1301,7 @@
    "apres": "non"
   },
   {
-   "case": "bd",
+   "case": "bd · b124_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1311,7 +1311,7 @@
    "apres": "non"
   },
   {
-   "case": "bd",
+   "case": "bd · b125_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1321,7 +1321,7 @@
    "apres": "non"
   },
   {
-   "case": "bd",
+   "case": "bd · b131_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1525,7 +1525,7 @@
    "apres": "proche"
   },
   {
-   "case": "d",
+   "case": "d · b044_01",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1535,7 +1535,7 @@
    "apres": "non"
   },
   {
-   "case": "b",
+   "case": "b · b035_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1545,7 +1545,7 @@
    "apres": "non"
   },
   {
-   "case": "g",
+   "case": "g · b044_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1555,7 +1555,7 @@
    "apres": "non"
   },
   {
-   "case": "b",
+   "case": "b · b162_01 b162_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1565,7 +1565,7 @@
    "apres": "non"
   },
   {
-   "case": "d",
+   "case": "d · b072_01 b072_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1575,7 +1575,7 @@
    "apres": "non"
   },
   {
-   "case": "g",
+   "case": "g · b072_03 b072_04",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1599,7 +1599,7 @@
  ],
  "40-parle": [
   {
-   "case": "h",
+   "case": "h · b036_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1619,7 +1619,7 @@
    "apres": "proche"
   },
   {
-   "case": "b",
+   "case": "b · b036_02",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1639,7 +1639,7 @@
    "apres": "proche"
   },
   {
-   "case": "h",
+   "case": "h · b047_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1649,7 +1649,7 @@
    "apres": "proche"
   },
   {
-   "case": "b",
+   "case": "b · b047_02",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1659,7 +1659,7 @@
    "apres": "proche"
   },
   {
-   "case": "b",
+   "case": "b · b053_02",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1669,7 +1669,7 @@
    "apres": "proche"
   },
   {
-   "case": "b",
+   "case": "b · b053_03",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1679,7 +1679,7 @@
    "apres": "proche"
   },
   {
-   "case": "b",
+   "case": "b · b059_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -1785,7 +1785,7 @@
  ],
  "43-poing-au-ciel-et-rage": [
   {
-   "case": "g",
+   "case": "g · b074_05 b079_01 b074_01 b074_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1795,7 +1795,7 @@
    "apres": "non"
   },
   {
-   "case": "d",
+   "case": "d · b111_02 b116_01 b111_02 b108_01 b108_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1805,7 +1805,7 @@
    "apres": "non"
   },
   {
-   "case": "g",
+   "case": "g · b074_03",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1815,7 +1815,7 @@
    "apres": "non"
   },
   {
-   "case": "g",
+   "case": "g · b074_04",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1825,7 +1825,7 @@
    "apres": "non"
   },
   {
-   "case": "d",
+   "case": "d · b111_01",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1835,7 +1835,7 @@
    "apres": "non"
   },
   {
-   "case": "d",
+   "case": "d · b112_01",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1999,7 +1999,7 @@
  ],
  "50-rugit-bras-ecartes": [
   {
-   "case": "h",
+   "case": "h · b055_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -2009,7 +2009,7 @@
    "apres": "non"
   },
   {
-   "case": "b",
+   "case": "b · b055_02",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -2019,7 +2019,7 @@
    "apres": "non"
   },
   {
-   "case": "h",
+   "case": "h · b102_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -2029,7 +2029,7 @@
    "apres": "non"
   },
   {
-   "case": "b",
+   "case": "b · b102_02",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -2039,7 +2039,7 @@
    "apres": "non"
   },
   {
-   "case": "b",
+   "case": "b · b167_01",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,
@@ -2075,7 +2075,7 @@
  ],
  "53-a-quatre-pattes": [
   {
-   "case": "g",
+   "case": "g · b107_01 b107_02 b121_05",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -2085,7 +2085,7 @@
    "apres": "proche"
   },
   {
-   "case": "g",
+   "case": "g · b121_01",
    "mode": "action",
    "empruntees": false,
    "creees": false,

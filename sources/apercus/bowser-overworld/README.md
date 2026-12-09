@@ -197,7 +197,7 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 ![Serre les poings, en garde, dans quatre directions ; de trois quarts aussi (bd), deux versions, et une où il serre les dents, puis rejette la tête en arrière, un poing devant le visage](26-poings-serres.gif)
 
-- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h ; impossible avec les images de la planche : d, b, g, bd, bd, bd
+- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h ; impossible avec les images de la planche : d, b, g, bd (b124_01, b125_01, b131_01)
 
 ## 27 — De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers
 
@@ -279,8 +279,8 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 ![Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; de profil aussi la gueule entrouverte, puis grande ouverte](38-rugit-accroupi.gif)
 
-- depuis la pose neutre, avant l'action : un saut d'une frame : h ; impossible avec les images de la planche : d, b, g, b, d, g
-- vers la pose neutre, après : un saut d'une frame : h ; impossible avec les images de la planche : d, b, g, b, d, g
+- depuis la pose neutre, avant l'action : un saut d'une frame : h ; impossible avec les images de la planche : d (b044_01), b (b035_02), g (b044_02), b (b162_01 b162_02), d (b072_01 b072_02), g (b072_03 b072_04)
+- vers la pose neutre, après : un saut d'une frame : h ; impossible avec les images de la planche : d (b044_01), b (b035_02), g (b044_02), b (b162_01 b162_02), d (b072_01 b072_02), g (b072_03 b072_04)
 
 ## 39 — Porte les mains à ses joues, puis crie, les mains sur les joues (de face)
 
@@ -293,7 +293,7 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 ![Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face et de trois quarts (bd)](40-parle.gif)
 
-- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h, d, b, g, h, b, b, b, bd ; impossible avec les images de la planche : b
+- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h (b036_01), d, b (b036_02), g, h (b047_01), b (b047_02, b053_02, b053_03), bd ; impossible avec les images de la planche : b (b059_01)
 
 ## 41 — Assis par terre, de face : parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui
 
@@ -312,8 +312,8 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 ![De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face](43-poing-au-ciel-et-rage.gif)
 
-- depuis la pose neutre, avant l'action : un saut d'une frame : b ; impossible avec les images de la planche : g, d, g, g, d, d
-- vers la pose neutre, après : un saut d'une frame : b ; impossible avec les images de la planche : g, d, g, g, d, d
+- depuis la pose neutre, avant l'action : un saut d'une frame : b ; impossible avec les images de la planche : g (b074_05 b079_01 b074_01 b074_02), d (b111_02 b116_01 b111_02 b108_01 b108_02), g (b074_03, b074_04), d (b111_01, b112_01)
+- vers la pose neutre, après : un saut d'une frame : b ; impossible avec les images de la planche : g (b074_05 b079_01 b074_01 b074_02), d (b111_02 b116_01 b111_02 b108_01 b108_02), g (b074_03, b074_04), d (b111_01, b112_01)
 
 ## 44 — Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite
 
@@ -378,7 +378,7 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 ![De profil, à plat ventre, se soulève, puis avance à quatre pattes, à gauche ; puis la même allure aux couleurs pâlies](53-a-quatre-pattes.gif)
 
-- depuis la pose neutre, avant l'action : un saut d'une frame : g ; impossible avec les images de la planche : g
+- depuis la pose neutre, avant l'action : un saut d'une frame : g (b121_01) ; impossible avec les images de la planche : g (b107_01 b107_02 b121_05)
 - vers la pose neutre, après : un saut d'une frame dans chaque case
 
 ## 54 — De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, et finit avec un sourire en coin
