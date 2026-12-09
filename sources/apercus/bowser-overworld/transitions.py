@@ -6,6 +6,8 @@
 # La ressemblance : la part des pixels, sur l'union des deux sprites, où les deux sont pleins et de
 # couleur proche, au meilleur calage à R pixels près autour des pieds. Une mesure, pas un regard :
 # un visage de face pèse plus qu'un dos ; les seuils sont ceux vus à l'œil sur les cas limites.
+# Le tableau juge la planche : sans les raccords que l'aperçu ajoute (PONTS), et en disant quand
+# l'entrée d'une action n'est que sa sortie jouée à l'envers.
 import os, sys, tempfile
 from multiprocessing import Pool
 import numpy as np
@@ -71,28 +73,50 @@ def jugement(s):
     return "oui" if s >= OUI else "proche" if s >= PROCHE else "non"
 
 
-def aperçu(action):
-    fichier, titre, mode, cases = action
-    lignes = []
-    for case, legende, morceaux, miroir in cases:
-        frames = [im for im, _ in G["sequence"](morceaux, miroir)]
-        if mode == "boucle":
-            # une boucle : sa frame la plus proche d'une pose neutre, une fois chacune
-            uniques = []
-            for im in frames:
-                if not any(im is u for u in uniques):
-                    uniques.append(im)
-            (s, nom), k = max(((plus_proche(im), k) for k, im in enumerate(uniques)), key=lambda e: e[0][0])
-            lignes.append((legende, (s, nom, f"frame {k + 1}"), (s, nom, f"frame {k + 1}")))
-        else:
-            d, f = plus_proche(frames[0]), plus_proche(frames[-1])
-            lignes.append((legende, (*d, "première"), (*f, "dernière")))
-    return fichier, titre, mode, lignes
+# Les frames que l'aperçu ajoute autour d'une action pour la relier à la pose debout (PONTS, et la pose
+# debout elle-même) : le tableau juge ce que la planche donne à l'action, pas ces raccords (D-0109).
+RACCORDS = {(r, i) for avant, apres in G["PONTS"].values() for r, i in avant + apres}
+
+
+def propres(morceaux):
+    """Les morceaux d'une case que la planche donne à l'action, sans les raccords de l'aperçu, et si la
+    case en avait ; une case sans raccord reste entière (la pose debout peut être l'action même)."""
+    if not any((m[0], m[1]) in RACCORDS for m in morceaux):
+        return morceaux, False
+    return [m for m in morceaux if (m[0], m[1]) not in RACCORDS and m[0] != "b001_09"], True
+
+
+def case(indices):
+    """La ligne du tableau d'une case : (légende, (ressemblance, pose, quelle frame, note) avant, après)."""
+    a, c = indices
+    fichier, titre, mode, cases = G["ACTIONS"][a]
+    _, legende, morceaux, miroir = cases[c]
+    morceaux, raccordee = propres(morceaux)
+    frames = [im for im, _ in G["sequence"](morceaux, miroir)]
+    if mode == "boucle":
+        # une boucle : sa frame la plus proche d'une pose neutre, chacune comparée une fois
+        uniques = []
+        for im in frames:
+            if not any(im is u for u in uniques):
+                uniques.append(im)
+        (s, nom), im = max(((plus_proche(im), im) for im in uniques), key=lambda e: e[0][0])
+        k = next(j for j, f in enumerate(frames) if f is im)   # sa place dans la boucle
+        return legende, (s, nom, f"frame {k + 1}", ""), (s, nom, f"frame {k + 1}", "")
+    d, f = plus_proche(frames[0]), plus_proche(frames[-1])
+    # ce que le tableau ne doit pas laisser croire de la planche
+    note = " ; l'aperçu la relie à la pose debout par d'autres actions" if raccordee else ""
+    envers = " ; c'est la sortie jouée à l'envers" if morceaux[0][3] else ""
+    return legende, (*d, "première", envers + note), (*f, "dernière", note)
 
 
 if __name__ == "__main__":
+    # une tâche par case, les plus longues (les boucles) d'abord, pour que les quatre processus finissent ensemble
+    taches = [(a, c) for a, action in enumerate(G["ACTIONS"]) for c in range(len(action[3]))]
+    taches.sort(key=lambda t: G["ACTIONS"][t[0]][2] != "boucle")
     with Pool(4) as p:
-        resultats = p.map(aperçu, G["ACTIONS"], chunksize=1)
+        lignes = dict(zip(taches, p.map(case, taches, chunksize=1)))
+    resultats = [(f, t, m, [lignes[(a, c)] for c in range(len(cases))])
+                 for a, (f, t, m, cases) in enumerate(G["ACTIONS"])]
     with open(SORTIE, "w") as page:
         page.write("# Les transitions neutres des aperçus de la planche 11\n\n"
                    "Fait par `transitions.py` (D-0109, T-0066) : pour chaque case de chaque aperçu, si l'action\n"
@@ -107,11 +131,15 @@ if __name__ == "__main__":
                    f"- **non** (moins de {PROCHE}) : une autre posture ; il faut des frames entre les deux, prises\n"
                    "  ailleurs sur la planche ou créées.\n\n"
                    "Une mesure, pas un regard : les seuils ont été vus à l'œil sur les cas limites, un visage\n"
-                   "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n")
+                   "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n\n"
+                   "Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une\n"
+                   "action à la pose debout (07, le souffle de feu), et en disant quand l'entrée d'une action n'est\n"
+                   "que sa sortie jouée à l'envers (09, 27).\n")
         for fichier, titre, mode, lignes in resultats:
             # le nom de l'aperçu, son titre est dans README.md
             page.write(f"\n## {fichier}\n\n| case | avant | après |\n| --- | --- | --- |\n")
-            for legende, (sd, nd, qd), (sf, nf, qf) in lignes:
+            for legende, (sd, nd, qd, ad), (sf, nf, qf, af) in lignes:
                 legende = legende.replace("\n", " · ")   # une ligne de tableau tient sur une ligne
-                page.write(f"| {legende} | {jugement(sd)} ({sd:.2f}, {qd} ~ {nd}) | {jugement(sf)} ({sf:.2f}, {qf} ~ {nf}) |\n")
+                page.write(f"| {legende} | {jugement(sd)} ({sd:.2f}, {qd} ~ {nd}){ad} | "
+                           f"{jugement(sf)} ({sf:.2f}, {qf} ~ {nf}){af} |\n")
     print("transitions écrites dans", SORTIE)

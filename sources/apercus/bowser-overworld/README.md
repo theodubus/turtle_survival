@@ -6,9 +6,10 @@ de la recette `possibilites.json` qu'elle joue. Chaque case est centrée sur Bow
 commence, ses pieds sur le bas de la case.
 
 Les traits bleus sur les bords d'une case : en haut et en bas, le milieu de Bowser ; à gauche
-et à droite, la hauteur du point où le jeu centrera son image, 32 px au-dessus de ses pieds
-(le milieu de Bowser debout). Le jeu dessine chaque image centrée sur la position du joueur, et
-l'extraction calera les frames par les pieds (ADR-0004) : debout, de profil ou de face, Bowser
+et à droite, la hauteur du point où le jeu centrerait son image, 32 px au-dessus de ses pieds
+(le milieu de Bowser debout), une proposition que l'extraction fixera. Le jeu dessine chaque
+image centrée sur la position du joueur, et l'extraction calera les frames par les pieds
+(ADR-0004) : debout, de profil ou de face, Bowser
 mesure 62 px, de dos 68, ses piques au-dessus de la tête ; ses pieds ne bougent pas quand il se
 tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-0109).
 

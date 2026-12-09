@@ -33,3 +33,6 @@ Commits : a3464c8..eb47082
 ### Passe 4 — 2026-12-09
 
 Commits : 76f4c7e..37410ef
+- Bloquant : le tableau des transitions annoncé n'était pas dans le lot relu (commité depuis, 82a7274)
+- Bloquant : le tableau juge le montage de l'aperçu, pas la planche : 07 « oui » par ses raccords, l'entrée de 09 et 27 qui n'est que leur sortie à l'envers
+- Ouvre : rien
