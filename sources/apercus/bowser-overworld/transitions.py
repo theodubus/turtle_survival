@@ -99,7 +99,8 @@ if __name__ == "__main__":
                    "part de la pose neutre (debout, `b001_09`, ou qui respire, `b061`) et y revient. Une action\n"
                    "compare sa première et sa dernière image ; une boucle, sa frame la plus proche, par laquelle\n"
                    "on y entre et on en sort. Entre parenthèses, la ressemblance avec la pose neutre la plus\n"
-                   "proche (la part des pixels pareils, de 0 à 1).\n\n"
+                   "proche (la part des pixels pareils, de 0 à 1). Chaque aperçu sous son nom ; son titre\n"
+                   "est dans `README.md`.\n\n"
                    f"- **oui** (au moins {OUI}) : l'action part de la pose neutre, ou y revient ;\n"
                    f"- **proche** ({PROCHE} à {OUI}) : une pose debout qui en diffère par la gueule, un bras, une\n"
                    "  flexion : un saut d'une frame ;\n"
@@ -108,7 +109,9 @@ if __name__ == "__main__":
                    "Une mesure, pas un regard : les seuils ont été vus à l'œil sur les cas limites, un visage\n"
                    "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n")
         for fichier, titre, mode, lignes in resultats:
-            page.write(f"\n## {fichier[:2]} — {titre}\n\n| case | avant | après |\n| --- | --- | --- |\n")
+            # le nom de l'aperçu, son titre est dans README.md
+            page.write(f"\n## {fichier}\n\n| case | avant | après |\n| --- | --- | --- |\n")
             for legende, (sd, nd, qd), (sf, nf, qf) in lignes:
+                legende = legende.replace("\n", " · ")   # une ligne de tableau tient sur une ligne
                 page.write(f"| {legende} | {jugement(sd)} ({sd:.2f}, {qd} ~ {nd}) | {jugement(sf)} ({sf:.2f}, {qf} ~ {nf}) |\n")
     print("transitions écrites dans", SORTIE)
