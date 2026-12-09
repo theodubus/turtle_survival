@@ -1,0 +1,114 @@
+# Les transitions neutres des aperçus de la planche 11 (D-0109, T-0066) : pour chaque case de chaque
+# aperçu, si l'action part de la pose neutre (debout, b001_09, ou qui respire, b061) et y revient.
+#   python3 sources/apercus/bowser-overworld/transitions.py <frames> <sortie.md>
+# <frames> : les frames de la recette d'aperçu, comme pour apercus.py. Une action compare sa première
+# et sa dernière image ; une boucle, sa frame la plus proche, par laquelle on y entre et on en sort.
+# La ressemblance : la part des pixels, sur l'union des deux sprites, où les deux sont pleins et de
+# couleur proche, au meilleur calage à R pixels près autour des pieds. Une mesure, pas un regard :
+# un visage de face pèse plus qu'un dos ; les seuils sont ceux vus à l'œil sur les cas limites.
+import os, sys, tempfile
+from multiprocessing import Pool
+import numpy as np
+from PIL import Image
+
+A, SORTIE = sys.argv[1], sys.argv[2]
+ICI = os.path.dirname(os.path.abspath(__file__))
+# les fonctions d'apercus.py, sans sa boucle finale qui écrit les GIF
+source = open(os.path.join(ICI, "apercus.py")).read().split("\nfor fichier, titre, mode, cases in ACTIONS:")[0]
+sys.argv = ["apercus.py", A, tempfile.gettempdir()]   # apercus.py veut un dossier de sortie
+G = {"__name__": "transitions"}
+exec(compile(source, "apercus.py", "exec"), G)
+R = 5             # px : le calage cherché autour des pieds
+TOILE = 120       # px : la toile où chaque sprite se pose, ses pieds au bas, au milieu
+OUI, PROCHE = 0.8, 0.4
+
+
+def tableau(im):
+    """Le sprite rogné posé au bas et au milieu d'une toile commune, en entiers RGBA."""
+    im = im.crop(im.getbbox())
+    t = np.zeros((TOILE + 2 * R, TOILE + 2 * R, 4), int)
+    y0, x0 = R + TOILE - im.height, R + (TOILE - im.width) // 2
+    t[y0:y0 + im.height, x0:x0 + im.width] = np.asarray(im.convert("RGBA"))
+    return t
+
+
+def ressemblance(a, b):
+    """La part des pixels proches sur l'union des deux sprites, au meilleur décalage de b."""
+    plein = (a[..., 3] > 0) | (b[..., 3] > 0)
+    ys, xs = np.nonzero(plein)
+    y0, y1, x0, x1 = max(0, ys.min() - R), ys.max() + R + 1, max(0, xs.min() - R), xs.max() + R + 1
+    a = a[y0:y1, x0:x1]
+    pa = a[..., 3] > 0
+    meilleure = 0
+    for dy in range(-R, R + 1):
+        for dx in range(-R, R + 1):
+            c = np.roll(np.roll(b, dy, 0), dx, 1)[y0:y1, x0:x1]
+            pc = c[..., 3] > 0
+            proches = pa & pc & (np.abs(a[..., :3] - c[..., :3]).sum(-1) < 60)
+            meilleure = max(meilleure, proches.sum() / max(1, (pa | pc).sum()))
+    return meilleure
+
+
+def neutres():
+    """Les poses neutres : debout et qui respire, dans les huit directions."""
+    poses = []
+    for k, d in enumerate(G["HUIT"]):
+        poses.append((f"debout {d}", tableau(Image.open(os.path.join(A, "b001_09", f"{k + 1}.png")))))
+        for i in range(1, 5):
+            poses.append((f"respire {d}", tableau(Image.open(os.path.join(A, f"b061_0{k + 1}", f"{i}.png")))))
+    return poses
+
+
+NEUTRES = neutres()
+
+
+def plus_proche(im):
+    t = tableau(im)
+    return max(((ressemblance(n, t), nom) for nom, n in NEUTRES), key=lambda e: e[0])
+
+
+def jugement(s):
+    return "oui" if s >= OUI else "proche" if s >= PROCHE else "non"
+
+
+def aperçu(action):
+    fichier, titre, mode, cases = action
+    lignes = []
+    for case, legende, morceaux, miroir in cases:
+        frames = [im for im, _ in G["sequence"](morceaux, miroir)]
+        if mode == "boucle":
+            # une boucle : sa frame la plus proche d'une pose neutre, une fois chacune
+            uniques = []
+            for im in frames:
+                if not any(im is u for u in uniques):
+                    uniques.append(im)
+            (s, nom), k = max(((plus_proche(im), k) for k, im in enumerate(uniques)), key=lambda e: e[0][0])
+            lignes.append((legende, (s, nom, f"frame {k + 1}"), (s, nom, f"frame {k + 1}")))
+        else:
+            d, f = plus_proche(frames[0]), plus_proche(frames[-1])
+            lignes.append((legende, (*d, "première"), (*f, "dernière")))
+    return fichier, titre, mode, lignes
+
+
+if __name__ == "__main__":
+    with Pool(4) as p:
+        resultats = p.map(aperçu, G["ACTIONS"], chunksize=1)
+    with open(SORTIE, "w") as page:
+        page.write("# Les transitions neutres des aperçus de la planche 11\n\n"
+                   "Fait par `transitions.py` (D-0109, T-0066) : pour chaque case de chaque aperçu, si l'action\n"
+                   "part de la pose neutre (debout, `b001_09`, ou qui respire, `b061`) et y revient. Une action\n"
+                   "compare sa première et sa dernière image ; une boucle, sa frame la plus proche, par laquelle\n"
+                   "on y entre et on en sort. Entre parenthèses, la ressemblance avec la pose neutre la plus\n"
+                   "proche (la part des pixels pareils, de 0 à 1).\n\n"
+                   f"- **oui** (au moins {OUI}) : l'action part de la pose neutre, ou y revient ;\n"
+                   f"- **proche** ({PROCHE} à {OUI}) : une pose debout qui en diffère par la gueule, un bras, une\n"
+                   "  flexion : un saut d'une frame ;\n"
+                   f"- **non** (moins de {PROCHE}) : une autre posture ; il faut des frames entre les deux, prises\n"
+                   "  ailleurs sur la planche ou créées.\n\n"
+                   "Une mesure, pas un regard : les seuils ont été vus à l'œil sur les cas limites, un visage\n"
+                   "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n")
+        for fichier, titre, mode, lignes in resultats:
+            page.write(f"\n## {fichier[:2]} — {titre}\n\n| case | avant | après |\n| --- | --- | --- |\n")
+            for legende, (sd, nd, qd), (sf, nf, qf) in lignes:
+                page.write(f"| {legende} | {jugement(sd)} ({sd:.2f}, {qd} ~ {nd}) | {jugement(sf)} ({sf:.2f}, {qf} ~ {nf}) |\n")
+    print("transitions écrites dans", SORTIE)

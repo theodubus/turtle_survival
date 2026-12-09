@@ -21,6 +21,7 @@ os.makedirs(OUT, exist_ok=True)
 FOND = (236, 232, 222, 255)
 CASE = (226, 221, 209, 255)
 ENCRE = (85, 84, 81)
+CROIX = (40, 110, 220, 255)
 F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
 FB = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15)
 K = 2                # agrandissement
@@ -33,19 +34,40 @@ MARGE, ECART = 12, 18
 # marqué suit cale chaque frame sur la précédente, au mieux de leur superposition, à SUIT pixels
 # au plus de la place qui pose le bas de l'une, en son milieu, sur le bas de l'autre.
 SUIT = 10
-RYTHMES = {"02-debout": 600}   # ms par frame, quand ce n'est pas IMAGE
+RYTHMES = {"00-calage": 400, "02-debout": 600}   # ms par frame, quand ce n'est pas IMAGE
+# Une boucle dont toutes les cases font un tour dans le même temps, en ms, quel que soit leur nombre
+# de frames : la nage a 6, 8 ou 10 frames par brasse selon la direction (D-0109).
+TOURS = {"05-nage": 800}
+# Le point où le jeu centrera Bowser, en pixels de la planche au-dessus de ses pieds : player.js
+# dessine chaque image centrée sur la position du joueur, et l'extraction calera les frames par les
+# pieds (ADR-0004) ; le milieu de Bowser debout, en moyenne sur ses huit directions (62 à 68 px).
+CENTRE = 32
 HUIT = ["h", "hd", "d", "bd", "b", "bg", "g", "hg"]
 # La place de chaque direction dans le GIF, en rose des vents (colonne, ligne).
 ROSE = {"hg": (0, 0), "h": (1, 0), "hd": (2, 0), "g": (0, 1), "d": (2, 1), "bg": (0, 2), "b": (1, 2), "bd": (2, 2)}
 
 
-def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=False):
+def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=False, cale=None):
     """Un morceau d'action : les frames debut à fin (comptées depuis 1) d'une rangée, à l'envers
     s'il le faut, répétées fois fois. Avec suit, chaque frame se cale sur la précédente (SUIT),
     la première sur la dernière frame posée, au lieu de garder sa place dans la rangée. Avec
     retour, le morceau revient à la pose du début de l'action : sa dernière frame se cale sur la
-    première frame posée, et non sa première sur la frame posée qui lui ressemble le plus."""
-    return (rangee, debut, fin, envers, fois, suit, retour)
+    première frame posée, et non sa première sur la frame posée qui lui ressemble le plus. Avec
+    cale, chaque frame se pose sur la première du morceau par un point de son sprite (CALES)."""
+    return (rangee, debut, fin, envers, fois, suit, retour, cale)
+
+
+def CALES(im, cale):
+    """Le point d'un sprite par lequel cale le pose : « pieds », le milieu de son bas ; « tete », le
+    milieu de son haut ; « milieu », le milieu de sa boîte ; « masse », le centre de ses pixels
+    pleins (une carapace qui culbute, dont les pics font bouger la boîte)."""
+    b = im.getbbox()
+    if cale == "masse":
+        a = im.getchannel("A").load()
+        pleins = [(x, y) for y in range(b[1], b[3]) for x in range(b[0], b[2]) if a[x, y]]
+        return (sum(x for x, _ in pleins) / len(pleins), sum(y for _, y in pleins) / len(pleins))
+    x = (b[0] + b[2]) / 2
+    return (x, {"pieds": b[3], "tete": b[1], "milieu": (b[1] + b[3]) / 2}[cale])
 
 
 def R(bloc, k):
@@ -61,9 +83,45 @@ GLISSE = {"h": R(80, 1), "hd": R(89, 1), "d": R(88, 1), "bd": R(92, 1), "b": R(9
 # (b100_04, b100_08) : leurs frames ne gardent pas leur place, elles se calent l'une sur l'autre.
 DECOUPEES = {"d", "g"}
 
+# Le souffle de feu n'a sur la planche ni son entrée, depuis la pose debout, ni sa sortie, vers elle
+# (D-0109, T-0067) ; des frames d'autres actions, dans la même direction, les font. Par direction de
+# droite : (avant, après), les frames (rangée, frame) jouées entre la pose debout et le souffle, choisies
+# parmi toutes celles de la planche pour ressembler à la fois à l'une et à l'autre. h : parle de dos ;
+# hd : respire, et la fin du retour du souffle ; d : rugit de profil ; bd : respire, la gueule qui
+# s'ouvre, et la fin du retour ; b : serre les poings (b071, le livre rangé), et s'accroupit, griffes
+# sorties (b048). La sortie refait l'entrée à l'envers, sauf en hd et bd, où la respiration la fait.
+PONTS = {
+    "h": ([("b047_01", 1)], [("b047_01", 1)]),
+    "hd": ([("b061_02", 2), ("b017_18", 4)], [("b061_02", 2), ("b061_02", 1)]),
+    "d": ([("b043_02", 1), ("b043_01", 2)], [("b043_01", 2), ("b043_02", 1)]),
+    "bd": ([("b061_04", 2), ("b061_04", 3), ("b061_04", 4), ("b017_20", 4)],
+           [("b061_04", 4), ("b061_04", 3), ("b061_04", 2)]),
+    "b": ([("b071_05", 15), ("b048_01", 1)], [("b048_01", 1), ("b071_05", 15)]),
+}
+MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les directions de gauche, miroirs de celles de droite
+
+
+def frames(liste):
+    """Des frames (rangée, frame) en peu de mots : celles d'une même rangée, qui se suivent, réunies."""
+    groupes = []
+    for r, i in liste:
+        if groupes and groupes[-1][0] == r:
+            groupes[-1][1].append(str(i))
+        else:
+            groupes.append((r, [str(i)]))
+    return " ".join(f"{r}#{','.join(n)}" for r, n in groupes)
+
 # Les actions : (fichier, titre, mode, [(case, légende, [morceaux], miroir)]). Le mode « action »
 # joue les cases ensemble et tient leur dernière image ; « boucle » boucle chacune sur elle-même.
 ACTIONS = [
+    # pas une action : la réponse à la question du centrage (D-0109), la pose debout dans les huit
+    # directions l'une après l'autre, calée de trois façons
+    ("00-calage", "Debout, se tourne sur place (h, hd, d, bd, b, bg, g, hg) : calé par les pieds, par le haut de la tête, "
+     "par le milieu de sa hauteur",
+     "boucle", [(k, legende, [T(R(1, 9), cale=cale)], False)
+                for k, (cale, legende) in enumerate([("pieds", "par les pieds : l'aperçu, l'extraction (ADR-0004)"),
+                                                     ("tete", "par la tête : le jeu aujourd'hui (assets/player)"),
+                                                     ("milieu", "par le milieu de sa hauteur")])]),
     ("01-marche", "Marche, dans les huit directions",
      "boucle", [(d, f"{d} · {R(1, k + 1)}", [T(R(1, k + 1))], False) for k, d in enumerate(HUIT)]),
     ("02-debout", "Debout, immobile, dans les huit directions (une image chacune)",
@@ -83,10 +141,15 @@ ACTIONS = [
                  [T(R(16, k + 1)), T(R(16, k + 9), suit=True)], False) for k, d in enumerate(HUIT)]
                + [((ROSE[d][0] + 3, ROSE[d][1]), f"sur place · {d} · {R(16, k + 25)} {R(16, k + 33)} {R(16, k + 41)}",
                    [T(R(16, k + 25)), T(R(16, k + 33)), T(R(16, k + 41), retour=True)], False) for k, d in enumerate(HUIT)]),
-    ("07-souffle-de-feu", "Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent, "
-     "et le retour, court sur la planche, s'arrête avant la pose du début",
-     "action", [(d, f"{d} · {R(17, k + 1)} {R(17, k + 9)} {R(17, k + 17)}",
-                 [T(R(17, k + 1)), T(R(17, k + 9), fois=3), T(R(17, k + 17))], False) for k, d in enumerate(HUIT)]),
+    ("07-souffle-de-feu", "Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, "
+     "revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent",
+     # une direction de gauche est le miroir de celle de droite, comme sur la planche (b001_09, b017, b061)
+     "action", [(d, f"{d}{'' if d == s else f' (miroir de {s})'} · {R(17, k + 1)} {R(17, k + 9)} {R(17, k + 17)}\n"
+                    f"avant : {frames(PONTS[s][0])}\naprès : {frames(PONTS[s][1])}",
+                 [T(R(1, 9), k + 1, k + 1, fois=4)] + [T(r, i, i) for r, i in PONTS[s][0]]
+                 + [T(R(17, k + 1)), T(R(17, k + 9), fois=3), T(R(17, k + 17))]
+                 + [T(r, i, i) for r, i in PONTS[s][1]] + [T(R(1, 9), k + 1, k + 1)], d != s)
+                for d, s, k in ((d, MIROIR.get(d, d), HUIT.index(MIROIR.get(d, d))) for d in HUIT)]),
     ("08-saute", "S'accroupit, saute bras levés, retombe accroupi, fléchit plusieurs fois sur ses jambes, puis se "
      "redresse, huit directions",
      # la réception, b002 (l'ancien 04), suit l'élan b042 ; la dernière frame de b002_01 est une icône
@@ -97,7 +160,8 @@ ACTIONS = [
                  [T(R(100, k + 2), 1, 6, envers=True, suit=d in DECOUPEES), T(GLISSE[d]), T(R(100, k + 2), 1, 6, suit=d in DECOUPEES)],
                  False) for k, d in enumerate(HUIT)]),
     ("10-carapace-culbute", "La carapace seule, qui culbute en l'air, huit séries",
-     "boucle", [(k, R(42, k + 9), [T(R(42, k + 9))], False) for k in range(8)]),
+     # la planche déplace la carapace dans sa case (jusqu'à 12 px) : chaque frame calée sur son centre
+     "boucle", [(k, R(42, k + 9), [T(R(42, k + 9), cale="masse")], False) for k in range(8)]),
     ("11-rit", "Rit, la tête renversée, gueule grande ouverte : de face (en portant d'abord les mains à son visage, et en "
      "gloussant derrière), à droite, à gauche",
      "action", [("b", "b · b039_05 b046_01 b024_01 b024_02",
@@ -425,13 +489,17 @@ def superposition(a, b, rayon=None):
 def sequence(morceaux, miroir):
     """Les frames d'une case, chacune avec sa place : [(image, (x, y))]."""
     places, posees, sortie = {}, [], []
-    for nom, debut, fin, envers, fois, suit, retour in morceaux:
+    for nom, debut, fin, envers, fois, suit, retour, cale in morceaux:
         frames = rangee(nom)
         if not frames:
             raise SystemExit(f"la rangée {nom} manque sous {A}")
         choisies = frames[(debut or 1) - 1:fin or len(frames)]
         if envers:
             choisies = choisies[::-1]
+        if cale:
+            # chaque frame posée sur la première par son point (CALES), puis comme une rangée
+            points = [CALES(im, cale) for im in choisies]
+            suit, cale = True, [(round(points[0][0] - x), round(points[0][1] - y)) for x, y in points]
         cle = (nom, debut, fin, envers) if suit else nom
         if cle not in places:
             if not posees:
@@ -449,11 +517,14 @@ def sequence(morceaux, miroir):
                 ((dx, dy), _), p = max(essais, key=lambda e: e[0][1])
                 debut_place = (p[0] + dx, p[1] + dy)
             if suit:
-                # chaque frame calée sur la précédente, au plus près (SUIT)
-                chaine = [debut_place]
-                for avant, im in zip(choisies, choisies[1:]):
-                    (dx, dy), _ = superposition(avant, im, rayon=SUIT)
-                    chaine.append((chaine[-1][0] + dx, chaine[-1][1] + dy))
+                if cale:
+                    chaine = [(debut_place[0] + dx, debut_place[1] + dy) for dx, dy in cale]
+                else:
+                    # chaque frame calée sur la précédente, au plus près (SUIT)
+                    chaine = [debut_place]
+                    for avant, im in zip(choisies, choisies[1:]):
+                        (dx, dy), _ = superposition(avant, im, rayon=SUIT)
+                        chaine.append((chaine[-1][0] + dx, chaine[-1][1] + dy))
                 if retour and posees:
                     # toute la chaîne déplacée pour que sa dernière frame tombe sur la première posée
                     (dx, dy), _ = superposition(posees[0][0], choisies[-1], rayon=SUIT)
@@ -495,12 +566,16 @@ def gif(fichier, titre, mode, cases):
     rose = all(isinstance(c, str) for c, _, _ in seqs)
     grille = all(isinstance(c, tuple) for c, _, _ in seqs)
     mesure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    cw = max(cw, max(round(mesure.textlength(l, font=F)) for _, l, _ in seqs) if not rose else cw)
+    # une légende peut tenir sur plusieurs lignes : sa largeur est celle de la plus longue
+    long = lambda l: max(round(mesure.textlength(ligne, font=F)) for ligne in l.split("\n"))
+    lignes_legende = max(l.count("\n") + 1 for _, l, _ in seqs)
+    bande = ch + 10 + 14 * lignes_legende   # une rangée de cases, et leurs légendes dessous
+    cw = max(cw, max(long(l) for _, l, _ in seqs) if not rose else cw)
     if rose:
         colonnes = sorted({ROSE[c][0] for c, _, _ in seqs})
         lignes = sorted({ROSE[c][1] for c, _, _ in seqs})
         pos = {c: (colonnes.index(ROSE[c][0]), lignes.index(ROSE[c][1])) for c, _, _ in seqs}
-        largeur_case = max(cw, max(round(mesure.textlength(l, font=F)) for _, l, _ in seqs))
+        largeur_case = max(cw, max(long(l) for _, l, _ in seqs))
     elif grille:
         colonnes = sorted({c[0] for c, _, _ in seqs})
         lignes = sorted({c[1] for c, _, _ in seqs})
@@ -512,33 +587,52 @@ def gif(fichier, titre, mode, cases):
         largeur_case = cw
     larg = len(colonnes) * (largeur_case + ECART) - ECART + 2 * MARGE
     larg = max(larg, round(mesure.textlength(titre, font=FB)) + 2 * MARGE)
-    haut = 34 + len(lignes) * (ch + 24) + MARGE
+    haut = 34 + len(lignes) * bande + MARGE
     longueurs = [len(s) for _, _, s in seqs]
-    # une boucle dure le plus petit multiple commun de ses cases, aucune ne repart au milieu ; s'il
-    # passe PLAFOND, chaque case joue ses tours entiers, puis tient sa dernière image
-    total = max(longueurs) if mode == "action" else math.lcm(*longueurs)
-    if total > PLAFOND:
-        total = max(longueurs) * max(1, PLAFOND // max(longueurs))
+    # le plan du GIF : pour chacune de ses images, la frame de chaque case et sa durée
+    if fichier in TOURS:
+        # chaque case fait un tour en TOURS ms ; une image du GIF dure jusqu'au prochain changement
+        # d'une case, au centième de seconde près (la précision du GIF)
+        tour = TOURS[fichier]
+        quand = lambda n, j: round(j * tour / n / 10) * 10
+        instants = sorted({quand(n, j) for n in longueurs for j in range(n)})
+        plan = [([max(j for j in range(n) if quand(n, j) <= debut) for n in longueurs], fin - debut)
+                for debut, fin in zip(instants, instants[1:] + [tour])]
+    else:
+        # une boucle dure le plus petit multiple commun de ses cases, aucune ne repart au milieu ; s'il
+        # passe PLAFOND, chaque case joue ses tours entiers, puis tient sa dernière image
+        total = max(longueurs) if mode == "action" else math.lcm(*longueurs)
+        if total > PLAFOND:
+            total = max(longueurs) * max(1, PLAFOND // max(longueurs))
+        plan = [([min(i, n - 1) if mode == "action" else i % n if i < total // n * n else n - 1 for n in longueurs],
+                 RYTHMES.get(fichier, IMAGE)) for i in range(total)]
+        if mode == "action":
+            plan[-1] = (plan[-1][0], FIN)
     images = []
-    for i in range(total):
+    for indices, _ in plan:
         t = Image.new("RGBA", (larg, haut), FOND)
         d = ImageDraw.Draw(t)
         d.text((MARGE, 8), titre, font=FB, fill=ENCRE)
-        for case, legende, s in seqs:
+        for (case, legende, s), j in zip(seqs, indices):
             c, l = pos[case]
             x = MARGE + c * (largeur_case + ECART) + (largeur_case - cw) // 2
-            y = 34 + l * (ch + 24)
+            y = 34 + l * bande
             d.rectangle([x, y, x + cw - 1, y + ch - 1], fill=CASE)
-            tours = total // len(s) * len(s)   # les frames de ses tours entiers
-            im, (px, py) = s[min(i, len(s) - 1)] if mode == "action" else s[i % len(s) if i < tours else -1]
+            # des repères sur les bords de la case : la ligne de ses pieds (le bas), et le point où
+            # le jeu centrera Bowser (CENTRE au-dessus), à la croisée des quatre traits
+            cx, cy = x + cw // 2, y + ch - K - CENTRE * K
+            d.line([cx, y, cx, y + 6], fill=CROIX)
+            d.line([cx, y + ch - 7, cx, y + ch - 1], fill=CROIX)
+            if cy > y:
+                d.line([x, cy, x + 6, cy], fill=CROIX)
+                d.line([x + cw - 7, cy, x + cw - 1, cy], fill=CROIX)
+            im, (px, py) = s[j]
             # le milieu de la case en x, son bas (moins un pixel de marge) en y
             t.alpha_composite(im.resize((im.width * K, im.height * K), Image.NEAREST),
                               (x + cw // 2 + round(px * K), y + ch - K + round(py * K)))
-            d.text((x, y + ch + 4), legende, font=F, fill=ENCRE)
+            d.multiline_text((x, y + ch + 4), legende, font=F, fill=ENCRE, spacing=1)
         images.append(t.convert("RGB"))
-    durees = [RYTHMES.get(fichier, IMAGE)] * len(images)
-    if mode == "action":
-        durees[-1] = FIN
+    durees = [duree for _, duree in plan]
     images[0].save(os.path.join(OUT, f"{fichier}.gif"), save_all=True, append_images=images[1:], duration=durees, loop=0)
 
 
@@ -552,7 +646,16 @@ with open(os.path.join(OUT, "README.md"), "w") as page:
                "une action par GIF, ses directions dedans. Sous chaque case, sa direction et les rangées\n"
                "de la recette `possibilites.json` qu'elle joue. Chaque case est centrée sur Bowser tel qu'il\n"
                "commence, ses pieds sur le bas de la case.\n\n"
-               "Il n'y a plus de 04 : la réception qu'il montrait est la fin du saut, réunie à 08 (D-0107).\n")
+               "Les traits bleus sur les bords d'une case : en haut et en bas, le milieu de Bowser ; à gauche\n"
+               "et à droite, la hauteur du point où le jeu centrera son image, 32 px au-dessus de ses pieds\n"
+               "(le milieu de Bowser debout). Le jeu dessine chaque image centrée sur la position du joueur, et\n"
+               "l'extraction calera les frames par les pieds (ADR-0004) : debout, de profil ou de face, Bowser\n"
+               "mesure 62 px, de dos 68, ses piques au-dessus de la tête ; ses pieds ne bougent pas quand il se\n"
+               "tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-0109).\n\n"
+               "Le rythme est celui de l'aperçu, pas celui du jeu ; dans 05, chaque direction fait sa brasse\n"
+               "dans le même temps, quel que soit son nombre de frames.\n\n"
+               "Il n'y a plus de 04 : la réception qu'il montrait est la fin du saut, réunie à 08 (D-0107).\n"
+               "Les transitions de chaque action depuis et vers la pose debout : `transitions.md`.\n")
     for fichier, titre, mode, cases in ACTIONS:
         page.write(f"\n## {fichier[:2]} — {titre}\n\n![{titre}]({fichier}.gif)\n")
 print("aperçus écrits sous", OUT)

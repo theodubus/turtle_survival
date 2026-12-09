@@ -87,6 +87,14 @@ Bowser, ses frames viennent de cette planche (F-0008).
   neutre > crache du feu > neutre »). Un tableau, action par action, avant
   ou après, présente ou absente, avec les rangées qui la font.
 
+Traités le 9 décembre, J-2026-12-09-H : chaque question répondue à
+l'humain ; le centrage expliqué et montré (`00-calage`, les repères du point
+où le jeu centrera Bowser) ; la nage, chaque brasse dans le même temps ; les
+carapaces calées sur leur centre ; les coups de poing et les retours dits
+(des frames manquent, rien du montage) ; le tableau des transitions,
+`transitions.md`, fait par `transitions.py`. Reste l'avis de l'humain sur
+les aperçus.
+
 ## Fait quand
 
 - [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)

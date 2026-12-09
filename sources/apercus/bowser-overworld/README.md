@@ -5,7 +5,22 @@ une action par GIF, ses directions dedans. Sous chaque case, sa direction et les
 de la recette `possibilites.json` qu'elle joue. Chaque case est centrée sur Bowser tel qu'il
 commence, ses pieds sur le bas de la case.
 
+Les traits bleus sur les bords d'une case : en haut et en bas, le milieu de Bowser ; à gauche
+et à droite, la hauteur du point où le jeu centrera son image, 32 px au-dessus de ses pieds
+(le milieu de Bowser debout). Le jeu dessine chaque image centrée sur la position du joueur, et
+l'extraction calera les frames par les pieds (ADR-0004) : debout, de profil ou de face, Bowser
+mesure 62 px, de dos 68, ses piques au-dessus de la tête ; ses pieds ne bougent pas quand il se
+tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-0109).
+
+Le rythme est celui de l'aperçu, pas celui du jeu ; dans 05, chaque direction fait sa brasse
+dans le même temps, quel que soit son nombre de frames.
+
 Il n'y a plus de 04 : la réception qu'il montrait est la fin du saut, réunie à 08 (D-0107).
+Les transitions de chaque action depuis et vers la pose debout : `transitions.md`.
+
+## 00 — Debout, se tourne sur place (h, hd, d, bd, b, bg, g, hg) : calé par les pieds, par le haut de la tête, par le milieu de sa hauteur
+
+![Debout, se tourne sur place (h, hd, d, bd, b, bg, g, hg) : calé par les pieds, par le haut de la tête, par le milieu de sa hauteur](00-calage.gif)
 
 ## 01 — Marche, dans les huit directions
 
@@ -27,9 +42,9 @@ Il n'y a plus de 04 : la réception qu'il montrait est la fin du saut, réunie �
 
 ![Coup de poing, huit directions, de deux façons : à gauche glissé (arme, frappe, tient le poing en glissant en avant, revient), à droite sur place (arme, frappe, tient, revient)](06-coup-de-poing.gif)
 
-## 07 — Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent, et le retour, court sur la planche, s'arrête avant la pose du début
+## 07 — Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent
 
-![Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent, et le retour, court sur la planche, s'arrête avant la pose du début](07-souffle-de-feu.gif)
+![Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent](07-souffle-de-feu.gif)
 
 ## 08 — S'accroupit, saute bras levés, retombe accroupi, fléchit plusieurs fois sur ses jambes, puis se redresse, huit directions
 

@@ -16,6 +16,13 @@ validées, dans l'outil par un module de création que la recette nomme
 et depuis la pose neutre, action par action) trouvera d'autre à créer
 s'ajoute ici ou dans une tâche sœur.
 
+Le 9 décembre, J-2026-12-09-H : avant de créer, une recherche sur toutes
+les frames de la planche trouve, dans chaque direction, des frames d'autres
+actions entre la pose debout et le souffle (parler, rugir, respirer, serrer
+les poings) ; 07 va maintenant de la pose debout à la pose debout avec
+elles, nommées dans sa légende. Aucune frame créée : l'humain dit si ces
+raccords suffisent, ou s'il faut en dessiner.
+
 ## Fait quand
 
 - [ ] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt
