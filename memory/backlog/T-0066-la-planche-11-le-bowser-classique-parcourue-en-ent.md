@@ -48,6 +48,12 @@ faite par une nouvelle session. À traiter, chaque question avec sa réponse
   regarde animé, frame après frame, pas sur ses seules images clés, pour
   les mêmes défauts (sauts de frames, dérive, centrage, fluidité).
 
+Traités le 9 décembre, J-2026-12-09-C : chaque question répondue à
+l'humain, les défauts venus du montage corrigés (centrage des cases, 04
+réuni à 08, 05 la nage, 06 les deux coups, 09 la carapace, les boucles
+coupées) ; ceux de la planche dits (07, le glissement de 06). Reste
+l'avis de l'humain sur les aperçus corrigés.
+
 ## Fait quand
 
 - [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)

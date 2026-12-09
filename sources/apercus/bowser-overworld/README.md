@@ -2,7 +2,10 @@
 
 Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,
 une action par GIF, ses directions dedans. Sous chaque case, sa direction et les rangées
-de la recette `possibilites.json` qu'elle joue.
+de la recette `possibilites.json` qu'elle joue. Chaque case est centrée sur Bowser tel qu'il
+commence, ses pieds sur le bas de la case.
+
+Il n'y a plus de 04 : la réception qu'il montrait est la fin du saut, réunie à 08 (D-0107).
 
 ## 01 — Marche, dans les huit directions
 
@@ -16,25 +19,21 @@ de la recette `possibilites.json` qu'elle joue.
 
 ![Debout, respire sur place, dans les huit directions](03-respire.gif)
 
-## 04 — Se reçoit accroupi, puis piétine sur place en balançant les bras, huit directions
+## 05 — Nage la brasse, dans les huit directions
 
-![Se reçoit accroupi, puis piétine sur place en balançant les bras, huit directions](04-se-recoit-et-pietine.gif)
+![Nage la brasse, dans les huit directions](05-nage.gif)
 
-## 05 — Penché en avant, court, dans les huit directions
+## 06 — Coup de poing, huit directions, de deux façons : à gauche glissé (arme, frappe, tient le poing en glissant en avant, revient), à droite sur place (arme, frappe, tient, revient)
 
-![Penché en avant, court, dans les huit directions](05-court.gif)
+![Coup de poing, huit directions, de deux façons : à gauche glissé (arme, frappe, tient le poing en glissant en avant, revient), à droite sur place (arme, frappe, tient, revient)](06-coup-de-poing.gif)
 
-## 06 — Coup de poing, huit directions (arme, frappe, tient, revient)
+## 07 — Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent, et le retour, court sur la planche, s'arrête avant la pose du début
 
-![Coup de poing, huit directions (arme, frappe, tient, revient)](06-coup-de-poing.gif)
+![Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent, et le retour, court sur la planche, s'arrête avant la pose du début](07-souffle-de-feu.gif)
 
-## 07 — Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent
+## 08 — S'accroupit, saute bras levés, retombe accroupi, fléchit plusieurs fois sur ses jambes, puis se redresse, huit directions
 
-![Souffle du feu, huit directions (se cabre, inspire, souffle, revient) ; les flammes manquent](07-souffle-de-feu.gif)
-
-## 08 — S'accroupit et saute bras levés, huit directions ; la retombée est l'élan joué à l'envers
-
-![S'accroupit et saute bras levés, huit directions ; la retombée est l'élan joué à l'envers](08-saute.gif)
+![S'accroupit, saute bras levés, retombe accroupi, fléchit plusieurs fois sur ses jambes, puis se redresse, huit directions](08-saute.gif)
 
 ## 09 — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers
 
