@@ -55,3 +55,16 @@ Le jeu n'a pas d'autre destination que GitHub Pages, gratuit, pour
 l'humain et ses amis : aucune visée commerciale, aucune diffusion plus
 large. Les sprites qui reprennent des personnages de jeux existants
 restent donc, sans besoin pour les remplacer (D-0035).
+
+## F-0008 — Le joueur du jeu est Bowser, et ses animations sont des frames de la planche 11
+
+> statut : mesuré · preuve : commit:df6ce831aad6ebb6785922e72c7e756fe8a6060b
+
+L'humain le dit (« bowser est le player actuel », J-2026-12-09-E), et les
+frames le montrent : `assets/player` (huit directions, l'image 0 debout,
+les images 1 à 16 la marche) redit au pixel près, couleurs comprises, la
+pose debout `b001_09` et la marche `b001_01` à `b001_08` de la planche 11,
+`sources/planches/bowser-overworld.png` ; `assets/player_up` y est la
+carapace qui glisse puis dont il ressort (`b097_01`, `b100_06`…),
+`assets/player_death` des frames de `b169_01` et `b166_01`. Mesuré par
+comparaison des frames rognées, J-2026-12-09-E.
