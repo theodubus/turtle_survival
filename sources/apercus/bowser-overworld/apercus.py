@@ -730,7 +730,7 @@ MOTS = {"oui": "directe", "proche": "un saut d'une frame", "non": "impossible av
 
 def nom_court(legende):
     """Le nom d'une case dans la page : sa légende sans les rangées qu'elle joue ni son miroir
-    (« glissé · hd »)."""
+    (« glissé · hd »). Une légende faite des seules rangées reste entière."""
     parties = legende.split("\n")[0].split(" (miroir de")[0].split(" · ")
     while len(parties) > 1 and parties[-1][:1] == "b" and parties[-1][1:4].isdigit():
         parties.pop()
@@ -738,7 +738,7 @@ def nom_court(legende):
 
 
 def liste(noms):
-    """Des noms de cases en peu de mots : ceux qui partagent un début réunis (« glissé h, hd »)."""
+    """Des noms de cases en peu de mots : ceux qui partagent un début réunis (« glissé (h, hd) »)."""
     groupes = []
     for nom in noms:
         debut, _, fin = nom.rpartition(" · ")
@@ -746,7 +746,7 @@ def liste(noms):
             groupes[-1][1].append(fin)
         else:
             groupes.append((debut, [fin]))
-    return ", ".join(f"{d} {', '.join(f)}" if d else ", ".join(f) for d, f in groupes)
+    return ", ".join(f"{d} ({', '.join(f)})" if d else ", ".join(f) for d, f in groupes)
 
 
 def jugees(cases, cote):

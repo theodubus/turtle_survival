@@ -44,5 +44,5 @@ l'humain.
 
 ## Fait quand
 
-- [ ] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt
+- [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
 - [ ] l'humain a vu l'aperçu 07 et validé les frames créées
