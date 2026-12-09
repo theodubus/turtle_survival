@@ -54,6 +54,39 @@ réuni à 08, 05 la nage, 06 les deux coups, 09 la carapace, les boucles
 coupées) ; ceux de la planche dits (07, le glissement de 06). Reste
 l'avis de l'humain sur les aperçus corrigés.
 
+## Les retours de l'humain sur les aperçus corrigés (D-0109)
+
+Le 9 décembre, le texte exact dans D-0109 ; à traiter par une nouvelle
+session, chaque question avec sa réponse à l'humain. Le joueur du jeu est
+Bowser, ses frames viennent de cette planche (F-0008).
+
+- **1, 2 et beaucoup d'autres : le centrage haut et bas.** Les profils (g,
+  d) semblent bas, ne touchant jamais le haut de la case, quand les autres
+  directions le touchent. L'aperçu pose les pieds sur le bas de la case :
+  est-ce optique, ou Bowser serait-il décentré en jeu ? `player.js` dessine
+  chaque image centrée sur la position du joueur, à une taille fixe : dire
+  comment les images actuelles (`assets/player`, 70 × 68) placent Bowser
+  dans leur cadre selon la direction, ce que ferait l'extraction, et
+  centrer l'aperçu comme le jeu centrera le joueur.
+- **5, la nage** : encore saccadée ; des frames manquent-elles ? Certaines
+  directions nagent plus vite que d'autres (6 à 10 frames par tour selon
+  la direction, toutes au même rythme), et il y a des sauts d'image.
+- **6, glissé** : à gauche et à droite, le retour à la pose du début est
+  presque un saut (3 frames de retour sur la planche) : code, frames
+  manquantes, ou autre ? **Sur place** : le retour n'est pas naturel ; les
+  deux jeux de frames sont-ils bien distincts ? Déjà vu (J-2026-12-09-F) :
+  la tenue l'est (2 frames contre 7), mais les retours `b016_41` à
+  `b016_48` redisent au pixel la fin du retour du glissé pour h, hd, bd, bg
+  et hg ; à vérifier pour d, b et g, et à dire à l'humain.
+- **7** : créer les frames de transition, T-0067.
+- **10** : certaines carapaces se déplacent en plus de tourner ; les
+  recaler sur le corps, comme le glissé (`suit`).
+- **Remarque générale : les transitions neutres.** Pour chaque aperçu,
+  dire si la planche a la transition depuis la pose neutre (debout) avant
+  l'action, et vers elle après ; l'humain en a besoin en jeu (« bowser
+  neutre > crache du feu > neutre »). Un tableau, action par action, avant
+  ou après, présente ou absente, avec les rangées qui la font.
+
 ## Fait quand
 
 - [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)

@@ -1,0 +1,22 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0067 — Les frames de transition du souffle de feu créées : de la pose debout au souffle, et du souffle à la pose debout, dans les huit directions (D-0109)
+
+> statut : ouvert · origine : J-2026-12-09-F · besoin : B-0028 · après : T-0066 · lu : backlog@49cc34ce
+
+L'humain, sur l'aperçu 07 (D-0109) : « Ok crées les frames ». La planche
+n'a pas de quoi relier le souffle de feu à la pose debout : son début
+(`b017_01` à `b017_08`) ne part pas de la pose debout, et son retour
+(`b017_17` à `b017_24`, 2 frames en d et g, 4 ailleurs) s'arrête avant
+elle ; la recherche par vignettes sur toute la planche ne trouve rien qui
+les complète (J-2026-12-09-C). Les frames qui manquent se créent, à partir
+des frames de la planche (la pose debout `b001_09`, la respiration `b061`,
+le début et la fin du souffle), d'abord dans l'aperçu 07, puis, une fois
+validées, dans l'outil par un module de création que la recette nomme
+(ADR-0008@2fdf3b74). Ce que l'inventaire de T-0066 (les transitions vers
+et depuis la pose neutre, action par action) trouvera d'autre à créer
+s'ajoute ici ou dans une tâche sœur.
+
+## Fait quand
+
+- [ ] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt
+- [ ] l'humain a vu l'aperçu 07 et validé les frames créées
