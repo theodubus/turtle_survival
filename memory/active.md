@@ -14,8 +14,9 @@ traitée en entier, 54 GIF dans `sources/apercus/bowser-overworld/` ; les
 retours de l'humain sur le premier jet (D-0107) traités et répondus
 (J-2026-12-09-C) ; les aperçus corrigés attendent son avis.
 
-`ccr-30553fdd-xcu3cm` : C-0003@7d0126e7 levée (D-0106) ; sa suppression
-attend l'accord de l'humain, son commit `935b161` étiqueté d'abord.
+`ccr-30553fdd-xcu3cm` : C-0003@7d0126e7 levée (D-0106) ; l'humain accepte
+de l'étiqueter puis de la supprimer (D-0108) ; l'origine le refuse aux
+sessions, l'action est à lui (B-0041).
 
 ## Prochaines étapes
 
