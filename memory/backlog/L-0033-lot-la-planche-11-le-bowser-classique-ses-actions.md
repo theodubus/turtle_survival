@@ -29,3 +29,7 @@ Commits : dc68817..73cb3cb
 Commits : a3464c8..eb47082
 - Relue par l'agent (dossier court, 146 lignes d'un script hors du jeu) : un commentaire de SUIT qui décrivait l'ancienne recherche, corrigé ; aucun bloquant
 - Ouvre : rien
+
+### Passe 4 — 2026-12-09
+
+Commits : 76f4c7e..37410ef
