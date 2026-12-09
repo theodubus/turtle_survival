@@ -20,6 +20,34 @@ direction, une action), pour les frames à créer en recolorant.
 Aucune extraction dans `assets/` avant la réponse de l'humain
 (C-0014@ff8d2779).
 
+## Les retours de l'humain sur le premier jet (D-0107)
+
+Le 9 décembre, sur les 55 aperçus (J-2026-12-08-N), le texte exact dans
+D-0107 ; « ni exhaustifs », ni une validation : une demande de correction,
+faite par une nouvelle session. À traiter, chaque question avec sa réponse
+à l'humain :
+
+- **Le centrage**, sur plusieurs planches : Bowser n'est pas toujours au
+  centre de sa case. Dire si c'est l'affichage de l'aperçu ou un décalage
+  des frames qui se verrait en jeu ; corriger ce qui vient de l'aperçu.
+- **01 et 02**, la marche et debout : sont-elles identiques à celles des
+  planches déjà extraites ? Les comparer.
+- **04** : la boucle ne revient pas à la position de départ sans un saut :
+  des frames manquent, ou le montage est faux.
+- **05** : pas fluide, autrement qu'avant ; et ce n'est pas courir, c'est
+  nager : le titre et le montage.
+- **06** : le jeu a deux coups de poing, sur place et glissé (en avançant) :
+  la planche a-t-elle des frames pour les deux, ou une seule animation ?
+  Et certaines directions dérivent (h part du centre et va vers la gauche).
+- **07** : un saut de frames entre la fin du souffle de feu et la pose
+  normale (hg : la carapace se redresse d'un coup ; g : la gueule se ferme
+  et se redresse en une seule frame).
+- **09** : « regarde toi même les animations tu verras direct les
+  problèmes ».
+- **Les autres** : les retours ne sont pas exhaustifs ; chaque GIF se
+  regarde animé, frame après frame, pas sur ses seules images clés, pour
+  les mêmes défauts (sauts de frames, dérive, centrage, fluidité).
+
 ## Fait quand
 
 - [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)
