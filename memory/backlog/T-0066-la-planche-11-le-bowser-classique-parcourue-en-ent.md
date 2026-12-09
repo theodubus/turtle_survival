@@ -23,30 +23,10 @@ Aucune extraction dans `assets/` avant la réponse de l'humain
 ## Les retours de l'humain sur le premier jet (D-0107)
 
 Le 9 décembre, sur les 55 aperçus (J-2026-12-08-N), le texte exact dans
-D-0107 ; « ni exhaustifs », ni une validation : une demande de correction,
-faite par une nouvelle session. À traiter, chaque question avec sa réponse
-à l'humain :
-
-- **Le centrage**, sur plusieurs planches : Bowser n'est pas toujours au
-  centre de sa case. Dire si c'est l'affichage de l'aperçu ou un décalage
-  des frames qui se verrait en jeu ; corriger ce qui vient de l'aperçu.
-- **01 et 02**, la marche et debout : sont-elles identiques à celles des
-  planches déjà extraites ? Les comparer.
-- **04** : la boucle ne revient pas à la position de départ sans un saut :
-  des frames manquent, ou le montage est faux.
-- **05** : pas fluide, autrement qu'avant ; et ce n'est pas courir, c'est
-  nager : le titre et le montage.
-- **06** : le jeu a deux coups de poing, sur place et glissé (en avançant) :
-  la planche a-t-elle des frames pour les deux, ou une seule animation ?
-  Et certaines directions dérivent (h part du centre et va vers la gauche).
-- **07** : un saut de frames entre la fin du souffle de feu et la pose
-  normale (hg : la carapace se redresse d'un coup ; g : la gueule se ferme
-  et se redresse en une seule frame).
-- **09** : « regarde toi même les animations tu verras direct les
-  problèmes ».
-- **Les autres** : les retours ne sont pas exhaustifs ; chaque GIF se
-  regarde animé, frame après frame, pas sur ses seules images clés, pour
-  les mêmes défauts (sauts de frames, dérive, centrage, fluidité).
+D-0107 ; « ni exhaustifs », ni une validation : une demande de correction
+(le centrage des cases ; 01 et 02 comparés aux planches extraites ; 04, 05,
+06, 07, 09 ; chaque GIF regardé frame après frame), détaillée dans
+J-2026-12-09-B et -C.
 
 Traités le 9 décembre, J-2026-12-09-C : chaque question répondue à
 l'humain, les défauts venus du montage corrigés (centrage des cases, 04
@@ -115,6 +95,13 @@ session (J-2026-12-09-L). 0 (le calage) et 10 (les carapaces) validés.
   endroit. Le retour du glissé est calé frame à frame (`suit`) et dérive :
   le caler, comme le sur place, pour finir sur la pose du début
   (`retour`), et vérifier chaque direction, le sur place aussi.
+
+Traités le 9 décembre, J-2026-12-09-N : la page des aperçus dit sous chaque
+GIF ses transitions neutres (`transitions.py` les range dans
+`transitions.json`) ; la nage de face, un manque de la planche, la frame 1
+tenue trois fois ; le coup de poing, glissé et sur place, calé sur le corps
+de bout en bout, revenu à sa place dans les seize cases. Reste l'avis de
+l'humain sur les aperçus.
 
 ## Fait quand
 

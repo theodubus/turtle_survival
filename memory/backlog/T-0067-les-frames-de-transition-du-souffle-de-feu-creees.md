@@ -34,6 +34,14 @@ coup), puis dans chaque direction où ce saut se voit (le film de chaque
 case, frame après frame) : un entre-deux composé de morceaux des frames de
 la planche, comme les frames créées du magikoopa (ADR-0008), marqué dans la
 légende.
+
+Fait le 9 décembre, J-2026-12-09-N : deux frames créées en d (g, son
+miroir) et en b, la fin du retour étirée de 2 puis de 4 px, ses jambes qui
+se déplient (`CREEES`, `etirer`) ; ailleurs, la fin du retour est déjà à
+2 px au plus de la hauteur de la frame qui suit. Le souffle calé par les
+pieds, ou par le centre des pixels pleins de trois quarts. Reste l'avis de
+l'humain.
+
 ## Fait quand
 
 - [ ] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt

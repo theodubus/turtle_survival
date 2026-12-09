@@ -1,6 +1,8 @@
 # Les transitions neutres des aperçus de la planche 11 (D-0109, T-0066) : pour chaque case de chaque
 # aperçu, si l'action part de la pose neutre (debout, b001_09, ou qui respire, b061) et y revient.
 #   python3 sources/apercus/bowser-overworld/transitions.py <frames> <sortie.md>
+# À côté de <sortie.md>, transitions.json, le même jugement par aperçu, et README.md, la page des aperçus,
+# refaite avec lui : elle dit sous chaque aperçu ses transitions (C-0020).
 # <frames> : les frames de la recette d'aperçu, comme pour apercus.py. Une action compare sa première
 # et sa dernière image ; une boucle, sa frame la plus proche, par laquelle on y entre et on en sort.
 # La ressemblance : la part des pixels, sur l'union des deux sprites, où les deux sont pleins et de
@@ -8,15 +10,15 @@
 # un visage de face pèse plus qu'un dos ; les seuils sont ceux vus à l'œil sur les cas limites.
 # Le tableau juge la planche : sans les raccords que l'aperçu ajoute (PONTS), et en disant quand
 # l'entrée d'une action n'est que sa sortie jouée à l'envers, ou l'inverse.
-import os, sys, tempfile
+import json, os, sys, tempfile
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 
 A, SORTIE = sys.argv[1], sys.argv[2]
 ICI = os.path.dirname(os.path.abspath(__file__))
-# les fonctions d'apercus.py, sans sa boucle finale qui écrit les GIF
-source = open(os.path.join(ICI, "apercus.py")).read().split("\nfor fichier, titre, mode, cases in ACTIONS:")[0]
+# les fonctions d'apercus.py, sans ce qu'il fait lancé seul (écrire les GIF)
+source = open(os.path.join(ICI, "apercus.py")).read()
 sys.argv = ["apercus.py", A, tempfile.gettempdir()]   # apercus.py veut un dossier de sortie
 G = {"__name__": "transitions"}
 exec(compile(source, "apercus.py", "exec"), G)
@@ -79,19 +81,27 @@ RACCORDS = {(r, i) for avant, apres in G["PONTS"].values() for r, i in avant + a
 
 
 def propres(morceaux):
-    """Les morceaux d'une case que la planche donne à l'action, sans les raccords de l'aperçu, et si la
-    case en avait ; une case sans raccord reste entière (la pose debout peut être l'action même)."""
-    if not any((m[0], m[1]) in RACCORDS for m in morceaux):
-        return morceaux, False
-    return [m for m in morceaux if (m[0], m[1]) not in RACCORDS and m[0] != "b001_09"], True
+    """Les morceaux d'une case que la planche donne à l'action, sans les raccords de l'aperçu, et ce que la
+    case en avait : des frames empruntées à d'autres actions, des frames créées (CREEES) ; une case sans
+    raccord reste entière (la pose debout peut être l'action même)."""
+    empruntees = any((m[0], m[1]) in RACCORDS for m in morceaux)
+    creees = any(m[0].startswith("cree:") for m in morceaux)
+    if not (empruntees or creees):
+        return morceaux, False, False
+    return ([m for m in morceaux if (m[0], m[1]) not in RACCORDS and not m[0].startswith("cree:") and m[0] != "b001_09"],
+            empruntees, creees)
 
 
 def case(indices):
-    """La ligne du tableau d'une case : (légende, (ressemblance, pose, quelle frame, note) avant, après)."""
+    """La ligne du tableau d'une case : (légende, (ressemblance, pose, quelle frame, note) avant, après,
+    ce que la page en dit)."""
     a, c = indices
     fichier, titre, mode, cases = G["ACTIONS"][a]
     _, legende, morceaux, miroir = cases[c]
-    morceaux, raccordee = propres(morceaux)
+    morceaux, empruntees, creees = propres(morceaux)
+    raccordee = empruntees or creees
+    page = {"case": G["nom_court"](legende), "mode": mode, "empruntees": empruntees, "creees": creees,
+            "entree_envers": False, "sortie_envers": False}
     frames = [im for im, _ in G["sequence"](morceaux, miroir)]
     if mode == "boucle":
         # une boucle : sa frame la plus proche d'une pose neutre, chacune comparée une fois
@@ -101,13 +111,17 @@ def case(indices):
                 uniques.append(im)
         (s, nom), im = max(((plus_proche(im), im) for im in uniques), key=lambda e: e[0][0])
         k = next(j for j, f in enumerate(frames) if f is im)   # sa place dans la boucle
-        return legende, (s, nom, f"frame {k + 1}", ""), (s, nom, f"frame {k + 1}", "")
+        page.update(avant=jugement(s), apres=jugement(s))
+        return legende, (s, nom, f"frame {k + 1}", ""), (s, nom, f"frame {k + 1}", ""), page
     d, f = plus_proche(frames[0]), plus_proche(frames[-1])
     # ce que le tableau ne doit pas laisser croire de la planche
-    note = " ; l'aperçu la relie à la pose debout par d'autres actions" if raccordee else ""
-    entree = " ; c'est la sortie jouée à l'envers" if morceaux[0][3] else ""
-    sortie = " ; c'est l'entrée jouée à l'envers" if morceaux[-1][3] and len(morceaux) > 1 else ""
-    return legende, (*d, "première", entree + note), (*f, "dernière", sortie + note)
+    note = (" ; l'aperçu la relie à la pose debout par d'autres actions" if empruntees else "") \
+        + (" et des frames créées" if empruntees and creees else " ; l'aperçu la relie à la pose debout par des frames créées" if creees else "")
+    page.update(avant=jugement(d[0]), apres=jugement(f[0]), entree_envers=bool(morceaux[0][3]),
+                sortie_envers=bool(morceaux[-1][3] and len(morceaux) > 1))
+    entree = " ; c'est la sortie jouée à l'envers" if page["entree_envers"] else ""
+    sortie = " ; c'est l'entrée jouée à l'envers" if page["sortie_envers"] else ""
+    return legende, (*d, "première", entree + note), (*f, "dernière", sortie + note), page
 
 
 if __name__ == "__main__":
@@ -139,8 +153,15 @@ if __name__ == "__main__":
         for fichier, titre, mode, lignes in resultats:
             # le nom de l'aperçu, son titre est dans README.md
             page.write(f"\n## {fichier}\n\n| case | avant | après |\n| --- | --- | --- |\n")
-            for legende, (sd, nd, qd, ad), (sf, nf, qf, af) in lignes:
+            for legende, (sd, nd, qd, ad), (sf, nf, qf, af), _ in lignes:
                 legende = legende.replace("\n", " · ")   # une ligne de tableau tient sur une ligne
                 page.write(f"| {legende} | {jugement(sd)} ({sd:.2f}, {qd} ~ {nd}){ad} | "
                            f"{jugement(sf)} ({sf:.2f}, {qf} ~ {nf}){af} |\n")
-    print("transitions écrites dans", SORTIE)
+    # le même jugement, par aperçu, pour la page des aperçus, refaite avec lui
+    pages = {fichier: [l[3] for l in lignes] for fichier, _, _, lignes in resultats}
+    dossier = os.path.dirname(os.path.abspath(SORTIE))
+    with open(os.path.join(dossier, "transitions.json"), "w") as f:
+        json.dump(pages, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    G["ecrire_page"](dossier, pages)
+    print("transitions écrites dans", SORTIE, "; README.md refait")

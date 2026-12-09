@@ -1,0 +1,2122 @@
+{
+ "00-calage": [
+  {
+   "case": "par les pieds : l'aperçu, l'extraction (ADR-0004)",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "par la tête : le jeu aujourd'hui (assets/player)",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "par le milieu de sa hauteur",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  }
+ ],
+ "01-marche": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "hd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "bg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "hg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  }
+ ],
+ "02-debout": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "hd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "bg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "hg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  }
+ ],
+ "03-respire": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "hd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "bg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "hg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  }
+ ],
+ "05-nage": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "hd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "hg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "06-coup-de-poing": [
+  {
+   "case": "glissé · h",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "glissé · hd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "glissé · d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "glissé · bd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "glissé · b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "glissé · bg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "glissé · g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "glissé · hg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  },
+  {
+   "case": "sur place · h",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "sur place · hd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "sur place · d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  },
+  {
+   "case": "sur place · bd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "sur place · b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "sur place · bg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "sur place · g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "sur place · hg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  }
+ ],
+ "07-souffle-de-feu": [
+  {
+   "case": "h",
+   "mode": "action",
+   "empruntees": true,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "hd",
+   "mode": "action",
+   "empruntees": true,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "oui"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": true,
+   "creees": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bd",
+   "mode": "action",
+   "empruntees": true,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": true,
+   "creees": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bg",
+   "mode": "action",
+   "empruntees": true,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": true,
+   "creees": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "hg",
+   "mode": "action",
+   "empruntees": true,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "oui"
+  }
+ ],
+ "08-saute": [
+  {
+   "case": "h",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "oui"
+  },
+  {
+   "case": "hd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "proche"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "hg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "proche"
+  }
+ ],
+ "09-carapace": [
+  {
+   "case": "h",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "hd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "hg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  }
+ ],
+ "10-carapace-culbute": [
+  {
+   "case": "b042_09",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b042_10",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b042_11",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b042_12",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b042_13",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b042_14",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b042_15",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b042_16",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "11-rit": [
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "12-tombe-a-plat-ventre": [
+  {
+   "case": "b069_01 b069_02 b069_03",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "13-livre": [
+  {
+   "case": "b071_01 b071_02 b071_04 b071_03 b071_05",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "14-leve-le-poing": [
+  {
+   "case": "b065_01 b065_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "15-s-assoit": [
+  {
+   "case": "b090_01 b090_02 b148_06",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  },
+  {
+   "case": "b133_01 b133_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b119_01 b119_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  }
+ ],
+ "16-boule-a-pics": [
+  {
+   "case": "b073_01",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b073_02",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b073_03",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b073_04",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b073_10",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b073_11",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b073_12",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "17-culbute": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "hd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "hg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "18-tombe-du-ciel": [
+  {
+   "case": "b077_02 b082_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "19-se-releve": [
+  {
+   "case": "b175_01 b175_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "oui"
+  },
+  {
+   "case": "b166_01 b169_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "oui"
+  }
+ ],
+ "20-pousse": [
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "21-rugit-de-profil": [
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  }
+ ],
+ "22-buisson": [
+  {
+   "case": "b118_01 b126_01 b127_01 b127_02 b127_03 b136_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "23-se-met-en-boule": [
+  {
+   "case": "b139_01 b073_24",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "24-aplati": [
+  {
+   "case": "b068_01",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b075_01",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "25-etendu-se-debat": [
+  {
+   "case": "b147_05",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b147_06",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b147_02 b147_03 b147_04",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "26-poings-serres": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "27-saute-de-profil": [
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": true,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": true,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "28-avale-une-boule": [
+  {
+   "case": "b039_02 b039_03",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "29-avale-une-carapace": [
+  {
+   "case": "b143_02 b143_03 b143_04",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "30-bouffees-de-profil": [
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "31-pleure": [
+  {
+   "case": "b142_03",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "32-dans-les-flammes": [
+  {
+   "case": "b010_01 b010_02 b010_03 b010_05",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b022_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "33-joint-les-mains-et-ricane": [
+  {
+   "case": "b008_01 b008_02 b008_03 b008_04",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  }
+ ],
+ "34-bras-croises": [
+  {
+   "case": "b012_01 b012_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  },
+  {
+   "case": "b051_01 b050_01 b050_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  }
+ ],
+ "35-agite-les-poings": [
+  {
+   "case": "b015_01",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "oui"
+  }
+ ],
+ "36-tend-le-bras": [
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  },
+  {
+   "case": "hg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  }
+ ],
+ "37-ouvre-grand-la-gueule": [
+  {
+   "case": "b109_01 b109_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "38-rugit-accroupi": [
+  {
+   "case": "h",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "39-mains-sur-les-joues": [
+  {
+   "case": "b153_01 b153_02 b154_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "40-parle": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "41-assis-par-terre": [
+  {
+   "case": "parle",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "se gratte la tête",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "ouvre les mains",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "regarde",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "42-boxe": [
+  {
+   "case": "h",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  }
+ ],
+ "43-poing-au-ciel-et-rage": [
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "44-grand-coup-de-poing": [
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  }
+ ],
+ "45-saute-sur-place": [
+  {
+   "case": "b176_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "46-blesse": [
+  {
+   "case": "se redresse",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "crie",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "parle",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "regarde",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "tourne la tête",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "ouvre la main",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "47-regarde-a-gauche-et-a-droite": [
+  {
+   "case": "b137_01",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "48-se-tourne-et-crie": [
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  }
+ ],
+ "49-abat-le-bras": [
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "50-rugit-bras-ecartes": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "51-baille-et-s-assoupit": [
+  {
+   "case": "b117_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "non"
+  }
+ ],
+ "52-se-gonfle-et-se-tourne": [
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "53-a-quatre-pattes": [
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  }
+ ],
+ "54-sursaute-et-sourit": [
+  {
+   "case": "b164_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "55-se-debat-et-s-effondre": [
+  {
+   "case": "b151_01 b142_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ]
+}
