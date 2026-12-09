@@ -20,11 +20,10 @@ sessions, l'action est à lui (B-0041).
 
 ## Prochaines étapes
 
-1. La revue du lot (plus de 150 lignes : un relecteur sans contexte), la
-   pull request ; montrer les aperçus corrigés à l'humain, avec les
-   réponses de J-2026-12-09-H.
-2. Son avis : les raccords du souffle suffisent-ils, ou faut-il dessiner
-   des frames (T-0067) ; quelles actions serviront en jeu, pour chercher
-   ou créer leurs transitions ; puis il tranche les planches 9 et 11
-   (T-0065), l'extraction dans `assets/` (le centre du cadre à 32 px
-   au-dessus des pieds, J-2026-12-09-H), la pull request et sa fusion.
+1. L'avis de l'humain sur les aperçus corrigés et les réponses
+   (J-2026-12-09-H à -K) : les raccords du souffle suffisent-ils, ou
+   faut-il dessiner des frames (T-0067) ; quelles actions serviront en jeu,
+   pour chercher ou créer leurs transitions.
+2. Puis les planches 9 et 11 tranchées (T-0065), l'extraction dans
+   `assets/` (le centre du cadre à 32 px au-dessus des pieds), la clôture
+   du lot et la fusion de theodubus/turtle_survival#33, ouverte, revue faite.
