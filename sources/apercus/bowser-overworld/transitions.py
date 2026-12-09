@@ -7,7 +7,7 @@
 # couleur proche, au meilleur calage à R pixels près autour des pieds. Une mesure, pas un regard :
 # un visage de face pèse plus qu'un dos ; les seuils sont ceux vus à l'œil sur les cas limites.
 # Le tableau juge la planche : sans les raccords que l'aperçu ajoute (PONTS), et en disant quand
-# l'entrée d'une action n'est que sa sortie jouée à l'envers.
+# l'entrée d'une action n'est que sa sortie jouée à l'envers, ou l'inverse.
 import os, sys, tempfile
 from multiprocessing import Pool
 import numpy as np
@@ -105,8 +105,9 @@ def case(indices):
     d, f = plus_proche(frames[0]), plus_proche(frames[-1])
     # ce que le tableau ne doit pas laisser croire de la planche
     note = " ; l'aperçu la relie à la pose debout par d'autres actions" if raccordee else ""
-    envers = " ; c'est la sortie jouée à l'envers" if morceaux[0][3] else ""
-    return legende, (*d, "première", envers + note), (*f, "dernière", note)
+    entree = " ; c'est la sortie jouée à l'envers" if morceaux[0][3] else ""
+    sortie = " ; c'est l'entrée jouée à l'envers" if morceaux[-1][3] and len(morceaux) > 1 else ""
+    return legende, (*d, "première", entree + note), (*f, "dernière", sortie + note)
 
 
 if __name__ == "__main__":
@@ -134,7 +135,7 @@ if __name__ == "__main__":
                    "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n\n"
                    "Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une\n"
                    "action à la pose debout (07, le souffle de feu), et en disant quand l'entrée d'une action n'est\n"
-                   "que sa sortie jouée à l'envers (09, 27).\n")
+                   "que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).\n")
         for fichier, titre, mode, lignes in resultats:
             # le nom de l'aperçu, son titre est dans README.md
             page.write(f"\n## {fichier}\n\n| case | avant | après |\n| --- | --- | --- |\n")
