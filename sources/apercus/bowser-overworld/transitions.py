@@ -158,7 +158,12 @@ if __name__ == "__main__":
                 page.write(f"| {legende} | {jugement(sd)} ({sd:.2f}, {qd} ~ {nd}){ad} | "
                            f"{jugement(sf)} ({sf:.2f}, {qf} ~ {nf}){af} |\n")
     # le même jugement, par aperçu, pour la page des aperçus, refaite avec lui
-    pages = {fichier: [l[3] for l in lignes] for fichier, _, _, lignes in resultats}
+    pages = {}
+    for fichier, _, _, lignes in resultats:
+        # deux cases au même nom court gardent leurs rangées (noms_cases)
+        for l, nom in zip(lignes, G["noms_cases"]([l[0] for l in lignes])):
+            l[3]["case"] = nom
+        pages[fichier] = [l[3] for l in lignes]
     dossier = os.path.dirname(os.path.abspath(SORTIE))
     with open(os.path.join(dossier, "transitions.json"), "w") as f:
         json.dump(pages, f, ensure_ascii=False, indent=1)

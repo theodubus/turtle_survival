@@ -64,14 +64,16 @@ def CALES(im, cale):
     milieu de son haut ; « milieu », le milieu de sa boîte ; « masse », le centre de ses pixels
     pleins (une carapace qui culbute, dont les pics font bouger la boîte) ; « sol », le milieu de ce
     qui touche le sol, ses trois lignes du bas (des pieds qui restent posés, quand les bras, la queue
-    ou la tête font bouger la boîte)."""
+    ou la tête font bouger la boîte) ; « masse-sol », le centre des pixels pleins en largeur, le bas
+    du sprite en hauteur (des pieds qui restent au sol quand il s'accroupit, sans suivre les lignes du
+    bas, où la queue ou un pied passent une frame sur deux)."""
     b = im.getbbox()
-    if cale in ("masse", "sol"):
+    if cale in ("masse", "sol", "masse-sol"):
         a = im.getchannel("A").load()
         haut = b[3] - 3 if cale == "sol" else b[1]
         pleins = [(x, y) for y in range(haut, b[3]) for x in range(b[0], b[2]) if a[x, y]]
         x = sum(x for x, _ in pleins) / len(pleins)
-        return (x, b[3]) if cale == "sol" else (x, sum(y for _, y in pleins) / len(pleins))
+        return (x, sum(y for _, y in pleins) / len(pleins)) if cale == "masse" else (x, b[3])
     x = (b[0] + b[2]) / 2
     return (x, {"pieds": b[3], "tete": b[1], "milieu": (b[1] + b[3]) / 2}[cale])
 
@@ -150,8 +152,9 @@ REDRESSE = {"d": ("redresse_d", "b017_19#2"), "b": ("redresse_b", "b017_21#4")}
 # Le point par lequel les frames du souffle de feu se calent l'une sur l'autre (CALES), par direction de
 # droite : ce qui touche le sol, ses pieds qui restent posés, de dos, de profil et de face ; de trois
 # quarts, où la queue ou un pied entre dans les lignes du bas une frame sur deux (4 à 10 px d'écart), le
-# centre des pixels pleins
-CALE_SOUFFLE = {"h": "sol", "hd": "masse", "d": "sol", "bd": "masse", "b": "sol"}
+# centre des pixels pleins en largeur, et le bas du sprite en hauteur : calé tout entier par le centre de
+# ses pixels, Bowser décollait de 5 à 7 px en s'accroupissant (la revue, passe 5)
+CALE_SOUFFLE = {"h": "sol", "hd": "masse-sol", "d": "sol", "bd": "masse-sol", "b": "sol"}
 
 
 def frames(liste):
@@ -731,10 +734,24 @@ MOTS = {"oui": "directe", "proche": "un saut d'une frame", "non": "impossible av
 def nom_court(legende):
     """Le nom d'une case dans la page : sa légende sans les rangées qu'elle joue ni son miroir
     (« glissé · hd »). Une légende faite des seules rangées reste entière."""
-    parties = legende.split("\n")[0].split(" (miroir de")[0].split(" · ")
+    parties = sans_miroir(legende).split(" · ")
     while len(parties) > 1 and parties[-1][:1] == "b" and parties[-1][1:4].isdigit():
         parties.pop()
     return " · ".join(parties)
+
+
+def sans_miroir(legende):
+    """La première ligne d'une légende, sans le miroir qu'elle nomme (« g · b017_03 … »)."""
+    premiere = legende.split("\n")[0]
+    debut, miroir, reste = premiere.partition(" (miroir de ")
+    return debut + (reste.partition(")")[2] if miroir else "")
+
+
+def noms_cases(legendes):
+    """Les noms des cases d'un aperçu dans la page : nom_court, sauf pour deux cases qui auraient le même ;
+    elles gardent alors leurs rangées, pour que la page dise laquelle est jugée comment (40, 53)."""
+    courts = [nom_court(l) for l in legendes]
+    return [c if courts.count(c) == 1 else sans_miroir(l) for c, l in zip(courts, legendes)]
 
 
 def liste(noms):
