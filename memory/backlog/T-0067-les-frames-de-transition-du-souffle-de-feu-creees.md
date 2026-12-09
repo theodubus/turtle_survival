@@ -23,6 +23,17 @@ les poings) ; 07 va maintenant de la pose debout à la pose debout avec
 elles, nommées dans sa légende. Aucune frame créée : l'humain dit si ces
 raccords suffisent, ou s'il faut en dessiner.
 
+Le 9 décembre, D-0110 (J-2026-12-09-L) : « ok pour la transition vers
+neutre mais on a toujours le problème où apres avoir fini de cracher du
+feu il se resdresse direct sur certaines directions (ex g/d), tu devais
+pas créer des frames par rapport à ce problème ? ». Les raccords d'autres
+actions gardent la transition vers la pose neutre ; reste à créer les
+frames où Bowser se redresse après le souffle, en d et g d'abord
+(`b017_19`, 2 frames, puis `b043_01#2` : le corps penché se relève d'un
+coup), puis dans chaque direction où ce saut se voit (le film de chaque
+case, frame après frame) : un entre-deux composé de morceaux des frames de
+la planche, comme les frames créées du magikoopa (ADR-0008), marqué dans la
+légende.
 ## Fait quand
 
 - [ ] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt

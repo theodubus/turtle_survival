@@ -181,3 +181,17 @@ la fin, quitte à réunir des morceaux que la planche range loin l'un de
 l'autre ; un GIF par action, toutes ses directions dedans ; un titre qui
 dit ce que l'animation fait et ce qu'on peut en faire, vérifié frame par
 frame avant d'être montré. Vaut pour les planches suivantes.
+
+## C-0020 — Les aperçus disent dans leur README quand une transition vers la pose neutre est impossible avec la planche
+
+> statut : en vigueur · source : D-0110 · date : 2026-12-09
+
+> « Tu peux le préciser dans le readme quand transition KO avec les images de planche ?
+>
+> Et je veux que ce soit indiqué quand pas possible/pas existant »
+
+Sur les aperçus de la planche 11 (D-0110) : la page des aperçus (`README.md`
+de leur dossier) dit, pour chaque action, quand sa transition depuis ou vers
+la pose neutre ne se fait pas avec les images de la planche, ou n'existe
+pas ; une transition faite d'images empruntées à d'autres actions ou créées
+le dit aussi.

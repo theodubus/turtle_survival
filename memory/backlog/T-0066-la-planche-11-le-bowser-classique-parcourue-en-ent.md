@@ -95,6 +95,27 @@ carapaces calées sur leur centre ; les coups de poing et les retours dits
 `transitions.md`, fait par `transitions.py`. Reste l'avis de l'humain sur
 les aperçus.
 
+## Les retours de l'humain, deuxième tour (D-0110)
+
+Le 9 décembre, le texte exact dans D-0110 ; à régler par une nouvelle
+session (J-2026-12-09-L). 0 (le calage) et 10 (les carapaces) validés.
+
+- **Le README** (C-0020) : pour chaque aperçu, dire quand sa transition
+  depuis ou vers la pose neutre ne se fait pas avec les images de la
+  planche, ou n'existe pas (`transitions.md` le mesure, la page des aperçus
+  doit le dire), et quand elle est faite d'images empruntées ou créées.
+- **5, la nage de face (b)** : un bras (à droite sur l'image) monte et
+  descend lentement et reste en haut, l'autre redescend en une frame.
+  Manque de frames ou montage ? La rangée `b004_05` est jouée en aller et
+  retour (`1` à `6` puis `5` à `1`) : vérifier que c'est bien l'ordre de la
+  planche, ou si chaque bras a sa moitié du mouvement (les frames 1 à 6
+  pour l'un, d'autres pour l'autre), et regarder les autres directions.
+- **6, le coup glissé** : dans certaines directions Bowser se déplace
+  encore ; en hd, la pose neutre avant et après le coup n'est pas au même
+  endroit. Le retour du glissé est calé frame à frame (`suit`) et dérive :
+  le caler, comme le sur place, pour finir sur la pose du début
+  (`retour`), et vérifier chaque direction, le sur place aussi.
+
 ## Fait quand
 
 - [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)
