@@ -16,6 +16,10 @@ est dans `README.md`.
 Une mesure, pas un regard : les seuils ont été vus à l'œil sur les cas limites, un visage
 de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.
 
+Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une
+action à la pose debout (07, le souffle de feu), et en disant quand l'entrée d'une action n'est
+que sa sortie jouée à l'envers (09, 27).
+
 ## 00-calage
 
 | case | avant | après |
@@ -101,14 +105,14 @@ de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par
 
 | case | avant | après |
 | --- | --- | --- |
-| h · b017_01 b017_09 b017_17 · avant : b047_01#1 · après : b047_01#1 | oui (1.00, première ~ debout h) | oui (1.00, dernière ~ debout h) |
-| hd · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | oui (1.00, première ~ debout hd) | oui (1.00, dernière ~ debout hd) |
-| d · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : b043_01#2 b043_02#1 | oui (1.00, première ~ debout d) | oui (1.00, dernière ~ debout d) |
-| bd · b017_04 b017_12 b017_20 · avant : b061_04#2,3,4 b017_20#4 · après : b061_04#4,3,2 | oui (1.00, première ~ debout bd) | oui (1.00, dernière ~ debout bd) |
-| b · b017_05 b017_13 b017_21 · avant : b071_05#15 b048_01#1 · après : b048_01#1 b071_05#15 | oui (1.00, première ~ debout b) | oui (1.00, dernière ~ debout b) |
-| bg (miroir de bd) · b017_04 b017_12 b017_20 · avant : b061_04#2,3,4 b017_20#4 · après : b061_04#4,3,2 | oui (1.00, première ~ debout bg) | oui (1.00, dernière ~ debout bg) |
-| g (miroir de d) · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : b043_01#2 b043_02#1 | oui (1.00, première ~ debout g) | oui (1.00, dernière ~ debout g) |
-| hg (miroir de hd) · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | oui (1.00, première ~ debout hg) | oui (1.00, dernière ~ debout hg) |
+| h · b017_01 b017_09 b017_17 · avant : b047_01#1 · après : b047_01#1 | proche (0.62, première ~ respire h) ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.61, dernière ~ respire h) ; l'aperçu la relie à la pose debout par d'autres actions |
+| hd · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions |
+| d · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : b043_01#2 b043_02#1 | non (0.31, première ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions | non (0.26, dernière ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions |
+| bd · b017_04 b017_12 b017_20 · avant : b061_04#2,3,4 b017_20#4 · après : b061_04#4,3,2 | non (0.29, première ~ respire bd) ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.45, dernière ~ respire bd) ; l'aperçu la relie à la pose debout par d'autres actions |
+| b · b017_05 b017_13 b017_21 · avant : b071_05#15 b048_01#1 · après : b048_01#1 b071_05#15 | non (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par d'autres actions | non (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions |
+| bg (miroir de bd) · b017_04 b017_12 b017_20 · avant : b061_04#2,3,4 b017_20#4 · après : b061_04#4,3,2 | non (0.29, première ~ respire bg) ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.45, dernière ~ respire bg) ; l'aperçu la relie à la pose debout par d'autres actions |
+| g (miroir de d) · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : b043_01#2 b043_02#1 | non (0.31, première ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions | non (0.26, dernière ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions |
+| hg (miroir de hd) · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions |
 
 ## 08-saute
 
@@ -127,14 +131,14 @@ de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par
 
 | case | avant | après |
 | --- | --- | --- |
-| h · b100_02 b080_01 | proche (0.69, première ~ respire h) | proche (0.69, dernière ~ respire h) |
-| hd · b100_03 b089_01 | oui (0.82, première ~ respire hd) | oui (0.82, dernière ~ respire hd) |
-| d · b100_04 b088_01 | proche (0.45, première ~ respire d) | proche (0.45, dernière ~ respire d) |
-| bd · b100_05 b092_01 | proche (0.42, première ~ respire bd) | proche (0.42, dernière ~ respire bd) |
-| b · b100_06 b097_01 | non (0.23, première ~ respire b) | non (0.23, dernière ~ respire b) |
-| bg · b100_07 b096_01 | proche (0.42, première ~ respire bg) | proche (0.42, dernière ~ respire bg) |
-| g · b100_08 b101_01 | proche (0.45, première ~ respire g) | proche (0.45, dernière ~ respire g) |
-| hg · b100_09 b100_01 | oui (0.82, première ~ respire hg) | oui (0.82, dernière ~ respire hg) |
+| h · b100_02 b080_01 | proche (0.69, première ~ respire h) ; c'est la sortie jouée à l'envers | proche (0.69, dernière ~ respire h) |
+| hd · b100_03 b089_01 | oui (0.82, première ~ respire hd) ; c'est la sortie jouée à l'envers | oui (0.82, dernière ~ respire hd) |
+| d · b100_04 b088_01 | proche (0.45, première ~ respire d) ; c'est la sortie jouée à l'envers | proche (0.45, dernière ~ respire d) |
+| bd · b100_05 b092_01 | proche (0.42, première ~ respire bd) ; c'est la sortie jouée à l'envers | proche (0.42, dernière ~ respire bd) |
+| b · b100_06 b097_01 | non (0.23, première ~ respire b) ; c'est la sortie jouée à l'envers | non (0.23, dernière ~ respire b) |
+| bg · b100_07 b096_01 | proche (0.42, première ~ respire bg) ; c'est la sortie jouée à l'envers | proche (0.42, dernière ~ respire bg) |
+| g · b100_08 b101_01 | proche (0.45, première ~ respire g) ; c'est la sortie jouée à l'envers | proche (0.45, dernière ~ respire g) |
+| hg · b100_09 b100_01 | oui (0.82, première ~ respire hg) ; c'est la sortie jouée à l'envers | oui (0.82, dernière ~ respire hg) |
 
 ## 10-carapace-culbute
 
