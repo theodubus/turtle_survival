@@ -23,3 +23,9 @@ Commits : 269f1c8..3c616a6
 Commits : dc68817..73cb3cb
 - Relue par l'agent (dossier court, moins de 150 lignes) : aucun constat
 - Ouvre : rien
+
+### Passe 3 — 2026-12-09
+
+Commits : a3464c8..eb47082
+- Relue par l'agent (dossier court, 146 lignes d'un script hors du jeu) : un commentaire de SUIT qui décrivait l'ancienne recherche, corrigé ; aucun bloquant
+- Ouvre : rien

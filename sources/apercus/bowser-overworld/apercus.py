@@ -31,7 +31,7 @@ MARGE, ECART = 12, 18
 # Une rangée garde la place de ses sprites sur la planche ; là où la planche ne les cale pas
 # (cellules de hauteurs différentes, ou la même image qui se décale de frame en frame), un morceau
 # marqué suit cale chaque frame sur la précédente, au mieux de leur superposition, à SUIT pixels
-# au plus de leur coin bas gauche commun.
+# au plus de la place qui pose le bas de l'une, en son milieu, sur le bas de l'autre.
 SUIT = 10
 RYTHMES = {"02-debout": 600}   # ms par frame, quand ce n'est pas IMAGE
 HUIT = ["h", "hd", "d", "bd", "b", "bg", "g", "hg"]
