@@ -18,7 +18,7 @@ de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par
 
 Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une
 action à la pose debout (07, le souffle de feu), et en disant quand l'entrée d'une action n'est
-que sa sortie jouée à l'envers (09, 27).
+que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 
 ## 00-calage
 
@@ -282,8 +282,8 @@ que sa sortie jouée à l'envers (09, 27).
 
 | case | avant | après |
 | --- | --- | --- |
-| d · b038_01, puis à l'envers | proche (0.53, première ~ respire d) | proche (0.53, dernière ~ respire d) |
-| g · b038_02, puis à l'envers | proche (0.53, première ~ respire g) | proche (0.53, dernière ~ respire g) |
+| d · b038_01, puis à l'envers | proche (0.53, première ~ respire d) | proche (0.53, dernière ~ respire d) ; c'est l'entrée jouée à l'envers |
+| g · b038_02, puis à l'envers | proche (0.53, première ~ respire g) | proche (0.53, dernière ~ respire g) ; c'est l'entrée jouée à l'envers |
 
 ## 28-avale-une-boule
 
