@@ -63,3 +63,7 @@ Commits : ba2f1f1..068a6ec
 - Bloquant : 14 ne réunissait pas tous les Bowser gros (b007_01, b066_02 manquaient ; les vues de dos n'en sont pas)
 - Bloquant : dans 14, la page jugeait comme des actions les cases qui bouclent
 - Ouvre : rien
+
+### Passe 9 — 2026-12-10
+
+Commits : 46464e8..2523181
