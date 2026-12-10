@@ -13,7 +13,8 @@ faites. La planche 9 de côté jusqu'à la fin de la 11, pour y recycler ses fra
 L-0033, le Bowser classique (planche 11), en cours : T-0066, T-0067. 52
 GIF dans `sources/apercus/bowser-overworld/` ; les retours de D-0107,
 D-0109, D-0110, D-0111 et D-0114 traités (J-2026-12-09-C, -H, -N,
-J-2026-12-10-C, -I) ; les aperçus refaits attendent l'avis de l'humain.
+J-2026-12-10-C, -I) ; ceux de D-0115, rangés dans T-0066, à régler par
+une session neuve (J-2026-12-10-K).
 Le joueur est Bowser (F-0008).
 
 La session travaille sur `claude/adoring-davinci-i3heqm`, partie de la
@@ -26,8 +27,9 @@ Branches à supprimer, que l'origine refuse aux sessions : `ccr-30553fdd-xcu3cm`
 
 ## Prochaines étapes
 
-1. L'humain voit les aperçus refaits (D-0114 traité) : il les valide ou
-   les reprend ; #33 fusionnée, la pull request de cette branche.
-2. Les planches 9 et 11 tranchées (T-0065), l'extraction dans `assets/`
-   (le centre du cadre à 32 px au-dessus des pieds ; les frames créées par
-   un module de l'outil, ADR-0008), la clôture du lot et sa fusion.
+1. Les retours de D-0115, rangés dans T-0066 : 14 propre ou remis comme
+   avant, 15 qui réunit les Bowser gros, 39 retiré, 49 synchrone et sans
+   défaut, 55 séparé en deux, les aperçus renumérotés ; puis remontrés.
+2. #33 fusionnée, la pull request de cette branche ; les planches 9 et 11
+   tranchées (T-0065), l'extraction dans `assets/` (frames créées par
+   l'outil, ADR-0008), la clôture du lot et sa fusion.

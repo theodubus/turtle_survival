@@ -57,6 +57,34 @@ jour (J-2026-12-10-I), les aperçus refaits attendent l'avis de l'humain :
 - **28** : centré sur ses pieds, et non sur la masse de tout ce que
   montre la case ; 11 bis et 29 de même.
 
+## Les retours de l'humain, cinquième tour (D-0115)
+
+Le 10 décembre, sur les aperçus refaits de D-0114, le texte exact dans
+D-0115 ; à régler par une session neuve, chaque point avec sa réponse à
+l'humain, puis les aperçus refaits et remontrés :
+
+- **14** : le bras des deux frames créées « sort de nulle part » (le
+  poing et l'avant-bras levés, glissés vers le bas, coupés au coude). Une
+  frame propre demande un bras plié, coude écarté, que la planche n'a pas
+  de face ; l'humain : « soit fais un truc propre soit revient a avant ».
+  Chercher d'abord sur la planche une pose de face au poing à hauteur
+  d'épaule dont emprunter le bras ; sinon, revenir à avant (14 sans frames
+  créées, `leve_poing` et `BRAS_14` retirés) ;
+- **15** : réunir dans ce GIF tous les Bowser gros, au ventre rond (en 15,
+  `b133` et `b119`), y compris ceux d'autres aperçus (41 en a), pour les
+  voir ensemble ;
+- **39** : à retirer ;
+- **49** : ses deux cases ne sont pas synchrones, et l'une a un léger
+  défaut d'image : à trouver frame par frame ;
+- **55** : deux animations sans rapport (`b151_01`, `b142_01`) : les
+  séparer en deux aperçus, et pour chacun voir s'il ne redit pas déjà un
+  autre ;
+- **la numérotation** : renuméroter les aperçus pour que les numéros se
+  suivent, sans trou ; un bis garde le numéro de l'aperçu dont il est une
+  version (une lecture de l'agent, à dire à l'humain) ; la page,
+  `transitions.json` et `transitions.md` refaits ; le journal dit l'ancien
+  numéro de chacun.
+
 ## Fait quand
 
 - [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)
