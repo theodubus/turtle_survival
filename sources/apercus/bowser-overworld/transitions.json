@@ -304,7 +304,7 @@
    "apres": "oui"
   }
  ],
- "05-nage": [
+ "04-nage": [
   {
    "case": "h",
    "mode": "boucle",
@@ -394,7 +394,7 @@
    "apres": "non"
   }
  ],
- "06-coup-de-poing": [
+ "05-coup-de-poing": [
   {
    "case": "glissé · h",
    "mode": "action",
@@ -572,7 +572,7 @@
    "apres": "proche"
   }
  ],
- "07-souffle-de-feu": [
+ "06-souffle-de-feu": [
   {
    "case": "h",
    "mode": "action",
@@ -662,7 +662,7 @@
    "apres": "oui"
   }
  ],
- "08-saute": [
+ "07-saute": [
   {
    "case": "h",
    "mode": "action",
@@ -752,7 +752,7 @@
    "apres": "proche"
   }
  ],
- "08bis-saute-plus-longtemps": [
+ "07bis-saute-plus-longtemps": [
   {
    "case": "h",
    "mode": "action",
@@ -842,7 +842,7 @@
    "apres": "proche"
   }
  ],
- "09-carapace": [
+ "08-carapace": [
   {
    "case": "h",
    "mode": "action",
@@ -932,7 +932,7 @@
    "apres": "oui"
   }
  ],
- "10-carapace-culbute": [
+ "09-carapace-culbute": [
   {
    "case": "b042_09",
    "mode": "boucle",
@@ -1022,7 +1022,7 @@
    "apres": "non"
   }
  ],
- "11-rit": [
+ "10-rit": [
   {
    "case": "b039_05 b046_01 b024_01 b024_02",
    "mode": "action",
@@ -1035,7 +1035,7 @@
    "apres": "non"
   }
  ],
- "11bis-mange-un-champignon-et-rit": [
+ "10bis-mange-un-champignon-et-rit": [
   {
    "case": "b039_02 b039_03 b039_04 b039_05 b046_01 b024_01 b024_02",
    "mode": "action",
@@ -1048,7 +1048,7 @@
    "apres": "non"
   }
  ],
- "12-tombe-a-plat-ventre": [
+ "11-tombe-a-plat-ventre": [
   {
    "case": "b069_01 b069_02 b069_03",
    "mode": "action",
@@ -1061,7 +1061,7 @@
    "apres": "non"
   }
  ],
- "13-livre": [
+ "12-livre": [
   {
    "case": "b071_01 b071_02 b071_04 b071_03 b071_05",
    "mode": "action",
@@ -1074,22 +1074,22 @@
    "apres": "proche"
   }
  ],
- "14-leve-le-poing": [
+ "13-leve-le-poing": [
   {
-   "case": "b065_01 1 à 3, 2 frames créées (le bras qui monte), 4 à 11 ; b065_02",
+   "case": "b065_01 b065_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
-   "creees_dedans": true,
+   "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
    "avant": "non",
    "apres": "non"
   }
  ],
- "15-s-assoit": [
+ "14-gros": [
   {
-   "case": "b090_01 b090_02 b148_06",
+   "case": "s'assoit puis se relève",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1100,7 +1100,7 @@
    "apres": "oui"
   },
   {
-   "case": "b133_01 b133_02",
+   "case": "s'assoit · b133_01 b133_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1111,7 +1111,128 @@
    "apres": "non"
   },
   {
-   "case": "b119_01 b119_02",
+   "case": "s'assoit · b119_01 b119_02",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "non"
+  },
+  {
+   "case": "s'arrondit les poings au sol",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "se tasse et ouvre la gueule (poings au sol)",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "crie les poings au sol",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "parle en agitant les bras",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "se gratte la tête",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "ouvre les mains",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "regarde autour de lui",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "crie",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "respire (de dos)",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "lève la tête (de dos)",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "oui"
+  },
+  {
+   "case": "s'étale et agite les bras (de dos)",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -1122,7 +1243,7 @@
    "apres": "non"
   }
  ],
- "16-boule-a-pics": [
+ "15-boule-a-pics": [
   {
    "case": "b073_01",
    "mode": "boucle",
@@ -1201,7 +1322,7 @@
    "apres": "non"
   }
  ],
- "17-culbute": [
+ "16-culbute": [
   {
    "case": "h",
    "mode": "boucle",
@@ -1291,7 +1412,7 @@
    "apres": "non"
   }
  ],
- "18-tombe-du-ciel": [
+ "17-tombe-du-ciel": [
   {
    "case": "b077_02 b082_01",
    "mode": "action",
@@ -1304,7 +1425,7 @@
    "apres": "non"
   }
  ],
- "19-se-releve": [
+ "18-se-releve": [
   {
    "case": "b175_01 b175_02",
    "mode": "action",
@@ -1328,7 +1449,7 @@
    "apres": "oui"
   }
  ],
- "20-pousse": [
+ "19-pousse": [
   {
    "case": "d",
    "mode": "action",
@@ -1352,7 +1473,7 @@
    "apres": "proche"
   }
  ],
- "21-rugit-de-profil": [
+ "20-rugit-de-profil": [
   {
    "case": "d",
    "mode": "action",
@@ -1376,7 +1497,7 @@
    "apres": "non"
   }
  ],
- "22-buisson": [
+ "21-buisson": [
   {
    "case": "b118_01 b126_01 b127_01 b127_02 b127_03 b136_01",
    "mode": "action",
@@ -1389,7 +1510,7 @@
    "apres": "non"
   }
  ],
- "25-etendu-se-debat": [
+ "22-etendu-se-debat": [
   {
    "case": "b147_05",
    "mode": "boucle",
@@ -1424,7 +1545,7 @@
    "apres": "non"
   }
  ],
- "26-poings-serres": [
+ "23-poings-serres": [
   {
    "case": "h",
    "mode": "boucle",
@@ -1503,7 +1624,7 @@
    "apres": "non"
   }
  ],
- "28-avale-une-boule": [
+ "24-avale-une-boule": [
   {
    "case": "b039_02 b039_03",
    "mode": "action",
@@ -1516,7 +1637,7 @@
    "apres": "non"
   }
  ],
- "29-avale-une-carapace": [
+ "25-avale-une-carapace": [
   {
    "case": "b143_02 b143_03 b143_04",
    "mode": "action",
@@ -1529,7 +1650,7 @@
    "apres": "non"
   }
  ],
- "30-bouffees-de-profil": [
+ "26-bouffees-de-profil": [
   {
    "case": "d",
    "mode": "action",
@@ -1553,7 +1674,7 @@
    "apres": "proche"
   }
  ],
- "31-pleure": [
+ "27-pleure": [
   {
    "case": "b142_03",
    "mode": "boucle",
@@ -1566,7 +1687,7 @@
    "apres": "non"
   }
  ],
- "33-joint-les-mains-et-ricane": [
+ "28-joint-les-mains-et-ricane": [
   {
    "case": "b008_01 b008_02 b008_03 b008_04",
    "mode": "action",
@@ -1579,7 +1700,7 @@
    "apres": "non"
   }
  ],
- "34-bras-croises": [
+ "29-bras-croises": [
   {
    "case": "b012_01 b012_02",
    "mode": "action",
@@ -1603,7 +1724,7 @@
    "apres": "proche"
   }
  ],
- "36-tend-le-bras": [
+ "30-tend-le-bras": [
   {
    "case": "b",
    "mode": "action",
@@ -1627,7 +1748,7 @@
    "apres": "non"
   }
  ],
- "37-ouvre-grand-la-gueule": [
+ "31-ouvre-grand-la-gueule": [
   {
    "case": "b109_01 b109_02",
    "mode": "action",
@@ -1640,7 +1761,7 @@
    "apres": "proche"
   }
  ],
- "38-rugit-accroupi": [
+ "32-rugit-accroupi": [
   {
    "case": "h",
    "mode": "action",
@@ -1719,20 +1840,7 @@
    "apres": "non"
   }
  ],
- "39-mains-sur-les-joues": [
-  {
-   "case": "b153_01 b153_02 b154_01",
-   "mode": "action",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  }
- ],
- "40-parle": [
+ "33-parle": [
   {
    "case": "h · b036_01",
    "mode": "boucle",
@@ -1844,53 +1952,7 @@
    "apres": "proche"
   }
  ],
- "41-assis-par-terre": [
-  {
-   "case": "parle",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  },
-  {
-   "case": "se gratte la tête",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  },
-  {
-   "case": "ouvre les mains",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  },
-  {
-   "case": "regarde",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  }
- ],
- "42-boxe": [
+ "34-boxe": [
   {
    "case": "h",
    "mode": "action",
@@ -1936,7 +1998,7 @@
    "apres": "non"
   }
  ],
- "43-poing-au-ciel-et-rage": [
+ "35-poing-au-ciel-et-rage": [
   {
    "case": "g · b074_05 b079_01 b074_01 b074_02",
    "mode": "action",
@@ -2015,7 +2077,7 @@
    "apres": "proche"
   }
  ],
- "44-grand-coup-de-poing": [
+ "36-grand-coup-de-poing": [
   {
    "case": "g",
    "mode": "action",
@@ -2039,7 +2101,7 @@
    "apres": "non"
   }
  ],
- "45-saute-sur-place": [
+ "37-saute-sur-place": [
   {
    "case": "b176_01",
    "mode": "action",
@@ -2052,7 +2114,7 @@
    "apres": "non"
   }
  ],
- "46-blesse": [
+ "38-blesse": [
   {
    "case": "se redresse",
    "mode": "boucle",
@@ -2120,7 +2182,7 @@
    "apres": "non"
   }
  ],
- "47-regarde-a-gauche-et-a-droite": [
+ "39-regarde-a-gauche-et-a-droite": [
   {
    "case": "b137_01",
    "mode": "boucle",
@@ -2133,7 +2195,7 @@
    "apres": "proche"
   }
  ],
- "48-se-tourne-et-crie": [
+ "40-se-tourne-et-crie": [
   {
    "case": "d",
    "mode": "action",
@@ -2146,7 +2208,7 @@
    "apres": "proche"
   }
  ],
- "49-abat-le-bras": [
+ "41-abat-le-bras": [
   {
    "case": "g",
    "mode": "boucle",
@@ -2170,7 +2232,7 @@
    "apres": "non"
   }
  ],
- "50-rugit-bras-ecartes": [
+ "42-rugit-bras-ecartes": [
   {
    "case": "h · b055_01",
    "mode": "boucle",
@@ -2227,7 +2289,7 @@
    "apres": "non"
   }
  ],
- "51-baille-et-s-assoupit": [
+ "43-baille-et-s-assoupit": [
   {
    "case": "b117_01",
    "mode": "action",
@@ -2240,7 +2302,7 @@
    "apres": "non"
   }
  ],
- "52-se-gonfle-et-se-tourne": [
+ "44-se-gonfle-et-se-tourne": [
   {
    "case": "g",
    "mode": "action",
@@ -2253,7 +2315,7 @@
    "apres": "non"
   }
  ],
- "53-a-quatre-pattes": [
+ "45-a-quatre-pattes": [
   {
    "case": "g · b107_01 b107_02 b121_05",
    "mode": "action",
@@ -2277,7 +2339,7 @@
    "apres": "proche"
   }
  ],
- "54-sursaute-et-sourit": [
+ "46-sursaute-et-sourit": [
   {
    "case": "b164_01",
    "mode": "action",
@@ -2290,9 +2352,22 @@
    "apres": "non"
   }
  ],
- "55-se-debat-et-s-effondre": [
+ "47-se-debat-et-s-effondre": [
   {
-   "case": "b151_01 b142_01",
+   "case": "b151_01",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "48-se-redresse-et-boude": [
+  {
+   "case": "b142_01",
    "mode": "action",
    "empruntees": false,
    "creees": false,

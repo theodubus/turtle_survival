@@ -60,8 +60,9 @@ jour (J-2026-12-10-I), les aperçus refaits attendent l'avis de l'humain :
 ## Les retours de l'humain, cinquième tour (D-0115)
 
 Le 10 décembre, sur les aperçus refaits de D-0114, le texte exact dans
-D-0115 ; à régler par une session neuve, chaque point avec sa réponse à
-l'humain, puis les aperçus refaits et remontrés :
+D-0115 ; traités le même jour par une session neuve (J-2026-12-10-L), les
+aperçus refaits et renumérotés attendent l'avis de l'humain (14 est devenu
+13, 15 est devenu 14, 49 est devenu 41, 55 est devenu 47 et 48) :
 
 - **14** : le bras des deux frames créées « sort de nulle part » (le
   poing et l'avant-bras levés, glissés vers le bas, coupés au coude). Une

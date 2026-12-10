@@ -83,8 +83,8 @@ RACCORDS = {(r, i) for avant, apres in G["PONTS"].values() for r, i in avant + a
 def propres(morceaux, mode):
     """Les morceaux d'une case que la planche donne à l'action, sans ce que l'aperçu y ajoute, et ce que la
     case en avait : des frames empruntées à d'autres actions ; des frames créées (CREEES) qui la relient à la
-    pose debout, avant son premier morceau de la planche ou après son dernier (07) ; des frames créées au
-    milieu de l'action, ou dans une boucle, qui n'en relient rien (05, 14 : la revue, passe 7). Une case sans
+    pose debout, avant son premier morceau de la planche ou après son dernier (06) ; des frames créées au
+    milieu de l'action, ou dans une boucle, qui n'en relient rien (04 : la revue, passe 7). Une case sans
     rien de tout cela reste entière (la pose debout peut être l'action même)."""
     cree = [m[0].startswith("cree:") for m in morceaux]
     raccord = [(m[0], m[1]) in RACCORDS for m in morceaux]
@@ -151,8 +151,8 @@ if __name__ == "__main__":
                    "Une mesure, pas un regard : les seuils ont été vus à l'œil sur les cas limites, un visage\n"
                    "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n\n"
                    "Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une\n"
-                   "action à la pose debout (07, le souffle de feu), ni celles qu'il crée au milieu d'une action\n"
-                   "(05, 14), et en disant quand l'entrée d'une action n'est que sa sortie jouée à l'envers (09).\n")
+                   "action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milieu d'une action\n"
+                   "(04), et en disant quand l'entrée d'une action n'est que sa sortie jouée à l'envers (08).\n")
         for fichier, titre, mode, lignes in resultats:
             # le nom de l'aperçu, son titre est dans README.md
             page.write(f"\n## {fichier}\n\n| case | avant | après |\n| --- | --- | --- |\n")
