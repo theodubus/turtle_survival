@@ -132,6 +132,11 @@ PONTS = {
     "b": ([("b071_05", 15), ("b048_01", 1)], [("b048_01", 1), ("b071_05", 15)]),
 }
 MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les directions de gauche, miroirs de celles de droite
+# 05 : les directions où le coup de poing se cale par le bas (sol), ses pieds sur le sol ; en g et bg, le calage au plus
+# près les faisait monter de 4 à 9 px pendant le poing (D-0116). Pas ailleurs : en hd, la planche dessine pendant le poing
+# la semelle du pied arrière 5 à 11 px plus bas que les pieds au repos, et le calage par le bas soulevait tout le corps
+# d'autant (la revue, passe 9) ; l'humain disait le côté droit sans défaut
+POSES = {"g", "bg"}
 # 07 bis : de combien l'aperçu soulève Bowser, en pixels de la planche, à chacune des six frames tenues en
 # l'air ; une parabole de 16 px au plus, 4 h t (1 - t), t de 1/7 à 6/7, la réception à t = 1
 SAUT = [round(16 * 4 * t / 7 * (1 - t / 7)) for t in range(1, 7)]
@@ -338,11 +343,11 @@ ACTIONS = [
      # le faisaient frapper trois fois (la revue, passe 6). Le sur place sous le glissé, et non à côté : côte à
      # côte, le GIF était si large que la page le réduisait (D-0114)
      "action", [((ROSE[d][0], ROSE[d][1]), f"glissé · {d} · {R(16, k + 1)} {R(16, k + 9)}",
-                 [T(R(16, k + 1), suit=True, sol=True), T(R(16, k + 9), fin="tenue", suit=True, sol=True),
-                  T(R(16, k + 9), debut="tenue", suit=True, sol=True, retour=True)], False) for k, d in enumerate(HUIT)]
+                 [T(R(16, k + 1), suit=True, sol=d in POSES), T(R(16, k + 9), fin="tenue", suit=True, sol=d in POSES),
+                  T(R(16, k + 9), debut="tenue", suit=True, sol=d in POSES, retour=True)], False) for k, d in enumerate(HUIT)]
                + [((ROSE[d][0], ROSE[d][1] + 3), f"sur place · {d} · {R(16, k + 25)} {R(16, k + 33)} (2 : 5 fois) {R(16, k + 41)}",
-                   [T(R(16, k + 25), suit=True, sol=True), T(R(16, k + 33), 1, 1, suit=True, sol=True), T(R(16, k + 33), 2, 2, suit=True, sol=True, fois=5),
-                    T(R(16, k + 41), suit=True, sol=True, retour=True)], False)
+                   [T(R(16, k + 25), suit=True, sol=d in POSES), T(R(16, k + 33), 1, 1, suit=True, sol=d in POSES), T(R(16, k + 33), 2, 2, suit=True, sol=d in POSES, fois=5),
+                    T(R(16, k + 41), suit=True, sol=d in POSES, retour=True)], False)
                   for k, d in enumerate(HUIT)]),
     ("06-souffle-de-feu", "Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, "
      "revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent",
@@ -572,7 +577,7 @@ ACTIONS = [
     # l'ancien 55, deux animations sans rapport, séparées (D-0115), puis séparées autrement (D-0116) : b151_01 enchaîne
     # des boucles de trois images, chacune jouée trois fois ou plus : il se débat en tombant, tourné à gauche (1 à 9), retombe
     # assis (10 à 18), s'étale par terre (19 à 27), se débat en tombant, tourné à droite (28 à 36, au pixel le miroir de 1 à
-    # 9), puis s'étale (37 à 49, les images de 19 à 21). L'étalé n'est pas la chute : il ouvre 48, dont la première frame
+    # 9), puis s'étale (37 à 49, les images de 19 à 21). L'étalé n'est pas la chute : il ouvre 45, dont la première frame
     # (b142_01#1) est au pixel celle de l'étalé (b151_01#19). À droite, la planche n'a pas de chute assise : il s'étale
     # aussitôt. Ni la chute ni l'étalé ne sont dans un autre aperçu ; la fin de b142_01, assis les poings au sol, est celle
     # de 25 (b143_04, 17 et 18)
@@ -1164,7 +1169,7 @@ def ecrire_page(dossier, transitions):
                    "Le rythme est celui de l'aperçu, pas celui du jeu ; dans 04, chaque direction fait sa brasse\n"
                    "dans le même temps, quel que soit son nombre de frames, et aucune image du GIF ne dure moins de\n"
                    "20 ms : les navigateurs jouent à 100 ms une image de 10 ms, et Bowser s'y arrêtait (D-0116).\n"
-                   "En 05, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut\n"
+                   "En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut\n"
                    "partent du sol, et seul l'aperçu les soulève ; en 29, Bowser se cale par le centre de sa masse,\n"
                    "la planche le décalant à mesure qu'il décroise les bras (D-0116). Dans 14, une case qui boucle se répète\n"
                    "autant de fois qu'elle tient dans la plus longue, puis tient sa dernière image ; ses transitions\n"

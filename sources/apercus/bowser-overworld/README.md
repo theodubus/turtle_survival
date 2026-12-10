@@ -24,7 +24,7 @@ tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-010
 Le rythme est celui de l'aperçu, pas celui du jeu ; dans 04, chaque direction fait sa brasse
 dans le même temps, quel que soit son nombre de frames, et aucune image du GIF ne dure moins de
 20 ms : les navigateurs jouent à 100 ms une image de 10 ms, et Bowser s'y arrêtait (D-0116).
-En 05, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut
+En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut
 partent du sol, et seul l'aperçu les soulève ; en 29, Bowser se cale par le centre de sa masse,
 la planche le décalant à mesure qu'il décroise les bras (D-0116). Dans 14, une case qui boucle se répète
 autant de fois qu'elle tient dans la plus longue, puis tient sa dernière image ; ses transitions
