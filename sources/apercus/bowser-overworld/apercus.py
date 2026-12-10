@@ -398,25 +398,32 @@ ACTIONS = [
      "action", [(0, "b065_01 b065_02", [T(R(65, 1)), T(R(65, 2), fois=3)], False)]),
     # Tous les Bowser gros, au ventre rond, de la planche, pour les voir ensemble (D-0115) : les trois façons de
     # s'asseoir, ceux de l'ancien 41 (assis par terre), et ceux qu'aucun aperçu ne montrait (b119_03, b128_01, b128_02,
-    # b133_04, et de dos b090_03, b090_04, b148_04). b066_02 n'y est pas : la même image douze fois, celle de b133_02 à
-    # quelques pixels près ; ni b148_05, qui redit b148_04#4. Une case qui boucle se répète jusqu'à la fin de la plus
-    # longue (REMPLIR).
-    ("14-gros", "Bowser gros, assis par terre, tout ce que la planche en a : s'assoit (trois versions, la première se "
-     "relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui ; "
-     "de face, puis de dos",
+    # b133_04, b066_02, b007_01, debout, et dans les flammes b010, b022, le visage et le ventre du Bowser gros), avec
+    # son ventre seul, sans tête (b027, des morceaux). Plusieurs rangées dans une case s'y jouent l'une après l'autre ;
+    # b027_01 redit b027_02#1, et b010_03 ne joue que des images de b010_02, dans un autre ordre. Les vues de dos
+    # (b090_03, b090_04, b148_04) n'y sont pas : de 57 à 67 px de large et de 63 à 68 de haut, la taille de Bowser
+    # debout de dos (57 × 68), et non celle du Bowser gros (71 × 57 de face, assis). Une case qui boucle se répète
+    # autant qu'elle tient dans la plus longue (REMPLIR), et la page la juge comme une boucle (transitions.py).
+    ("14-gros", "Bowser gros, tout ce que la planche en a : assis par terre, s'assoit (trois versions, la première se "
+     "relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, "
+     "cligne des yeux ; debout, les bras levés ; dans les flammes ; et son ventre seul, sans tête",
      "action", [((0, 0), "s'assoit puis se relève · b090_01 b090_02 b148_06", [T(R(90, 1)), T(R(90, 2), fois=2), T(R(148, 6))], False),
                 ((1, 0), "s'assoit · b133_01 b133_02", [T(R(133, 1)), T(R(133, 2), fois=2)], False),
                 ((2, 0), "s'assoit · b119_01 b119_02", [T(R(119, 1)), T(R(119, 2), fois=2)], False)]
-               + [(place, f"{quoi} · {n}", [T(n, fois=REMPLIR if boucle else 1)], False)
-                  for place, quoi, n, boucle in [
-                      ((0, 1), "s'arrondit les poings au sol", R(128, 2), False),
-                      ((1, 1), "se tasse et ouvre la gueule (poings au sol)", R(128, 1), True),
-                      ((2, 1), "crie les poings au sol", R(133, 4), True),
-                      ((0, 2), "parle en agitant les bras", R(66, 1), True), ((1, 2), "se gratte la tête", R(163, 1), True),
-                      ((2, 2), "ouvre les mains", R(133, 3), True),
-                      ((0, 3), "regarde autour de lui", R(120, 1), True), ((1, 3), "crie", R(119, 3), True),
-                      ((0, 4), "respire (de dos)", R(90, 3), True), ((1, 4), "lève la tête (de dos)", R(90, 4), True),
-                      ((2, 4), "s'étale et agite les bras (de dos)", R(148, 4), True)]]),
+               + [(place, f"{quoi} · {' '.join(rangees)}" + (", l'une après l'autre" if len(rangees) > 2 else ""),
+                   [T(n, fois=REMPLIR if boucle else 1) for n in rangees], False)
+                  for place, quoi, rangees, boucle in [
+                      ((0, 1), "s'arrondit les poings au sol", [R(128, 2)], False),
+                      ((1, 1), "se tasse et ouvre la gueule (poings au sol)", [R(128, 1)], True),
+                      ((2, 1), "crie les poings au sol", [R(133, 4)], True),
+                      ((0, 2), "parle en agitant les bras", [R(66, 1)], True), ((1, 2), "se gratte la tête", [R(163, 1)], True),
+                      ((2, 2), "ouvre les mains", [R(133, 3)], True),
+                      ((0, 3), "regarde autour de lui", [R(120, 1)], True), ((1, 3), "crie", [R(119, 3)], True),
+                      ((2, 3), "cligne des yeux", [R(66, 2)], True),
+                      ((0, 4), "debout les bras levés (une image)", [R(7, 1)], False),
+                      ((1, 4), "dans les flammes (parle, crie et ricane)", [R(10, k) for k in range(1, 7)], True),
+                      ((2, 4), "dans les flammes (rugit puis lève les bras)", [R(22, 1), R(22, 2)], True),
+                      ((0, 5), "le ventre seul sans tête (des morceaux)", [R(27, k) for k in range(2, 6)], True)]]),
     # b073_01 à b073_04 : leurs trois dernières frames sont 4 px plus loin sur la planche (D-0111) ; chaque
     # frame calée sur le centre de ses pixels pleins, la boule tourne sur place. Le jeu a déjà les quatre
     # premières (D-0114) : les 48 images d'assets/boule sont, au pixel, les trois frames de b073_01 à b073_04,
@@ -1061,26 +1068,35 @@ def liste(noms):
     return ", ".join(f"{d} ({', '.join(f)})" if d else ", ".join(f) for d, f in groupes)
 
 
-def jugees(cases, cote):
-    """Les cases rangées par jugement, pour un côté (« avant » ou « apres ») : « directe : h, d ; … »."""
+def jugees(cases, cote, nommer=False):
+    """Les cases rangées par jugement, pour un côté (« avant » ou « apres ») : « directe : h, d ; … ». Avec nommer,
+    un seul jugement nomme aussi ses cases, au lieu de « dans chaque case »."""
     groupes = {}
     for c in cases:
         groupes.setdefault(c[cote], []).append(c["case"])
-    if len(groupes) == 1:
+    if len(groupes) == 1 and not nommer:
         (j, noms), = groupes.items()
         return MOTS[j] + (" dans chaque case" if len(noms) > 1 else "")
     return " ; ".join(f"{MOTS[j]} : {liste(groupes[j])}" for j in ("oui", "proche", "non") if j in groupes)
 
 
 def neutre(cases):
-    """Les lignes de la page sur les transitions d'un aperçu (C-0020), d'après transitions.json."""
+    """Les lignes de la page sur les transitions d'un aperçu (C-0020), d'après transitions.json. Un aperçu qui joue
+    ensemble des actions et des cases qui bouclent (REMPLIR, 14) les dit à part, chacune par ses cases."""
     lignes = []
-    if all(c["mode"] == "boucle" for c in cases):
+    boucles = [c for c in cases if c["mode"] == "boucle"]
+    actions = [c for c in cases if c["mode"] != "boucle"]
+    if not actions:
         lignes.append(f"- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : "
                       f"{jugees(cases, 'avant')}")
-    else:
+    elif not boucles:
         lignes.append(f"- depuis la pose neutre, avant l'action : {jugees(cases, 'avant')}")
         lignes.append(f"- vers la pose neutre, après : {jugees(cases, 'apres')}")
+    else:
+        lignes.append(f"- les actions, depuis la pose neutre, avant : {jugees(actions, 'avant', True)}")
+        lignes.append(f"- les actions, vers la pose neutre, après : {jugees(actions, 'apres', True)}")
+        lignes.append("- les cases qui bouclent, où l'on entre et dont on sort par leur frame la plus proche de la pose "
+                      f"neutre : {jugees(boucles, 'avant', True)}")
     # les cases concernées, entre parenthèses ; rien à distinguer dans un aperçu d'une seule case
     quelles = lambda noms: f" ({liste(noms)})" if len(cases) > 1 else ""
     envers = [c["case"] for c in cases if c["entree_envers"]]
@@ -1128,7 +1144,8 @@ def ecrire_page(dossier, transitions):
                    "tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-0109).\n\n"
                    "Le rythme est celui de l'aperçu, pas celui du jeu ; dans 04, chaque direction fait sa brasse\n"
                    "dans le même temps, quel que soit son nombre de frames. Dans 14, une case qui boucle se répète\n"
-                   "jusqu'à la fin de la plus longue.\n\n"
+                   "autant de fois qu'elle tient dans la plus longue, puis tient sa dernière image ; ses transitions\n"
+                   "sont jugées comme celles d'une boucle.\n\n"
                    "Les aperçus sont numérotés à la suite (D-0115) ; 07 bis et 10 bis sont des versions de 07 et de\n"
                    "10, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à 07 (D-0107) ; deux\n"
                    "poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de face de 01 redite\n"

@@ -102,6 +102,10 @@ def case(indices):
     a, c = indices
     fichier, titre, mode, cases = G["ACTIONS"][a]
     _, legende, morceaux, miroir = cases[c]
+    # une case qui boucle dans un aperçu d'actions (REMPLIR, 14) se juge comme une boucle, par sa frame la plus
+    # proche, et non par sa première et sa dernière image (la revue, passe 8)
+    if any(m[4] == G["REMPLIR"] for m in morceaux):
+        mode = "boucle"
     morceaux, empruntees, creees, creees_dedans = propres(morceaux, mode)
     page = {"case": G["nom_court"](legende), "mode": mode, "empruntees": empruntees, "creees": creees,
             "creees_dedans": creees_dedans, "entree_envers": False, "sortie_envers": False}

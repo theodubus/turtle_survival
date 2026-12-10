@@ -22,6 +22,9 @@ Aucune extraction dans `assets/` avant la réponse de l'humain
 
 ## Les tours de retours déjà traités
 
+Les numéros d'aperçu des sections jusqu'à D-0115 sont ceux d'avant la
+renumérotation ; la correspondance est dans J-2026-12-10-L.
+
 Quatre tours de l'humain sur les aperçus, chacun une demande de
 correction, ni exhaustive ni une validation, leur texte exact dans sa
 décision : D-0107 (le premier jet ; traité, J-2026-12-09-C), D-0109 (le

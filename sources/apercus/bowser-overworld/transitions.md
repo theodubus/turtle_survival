@@ -204,16 +204,18 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | s'assoit · b133_01 b133_02 | non (0.29, première ~ debout b) | non (0.22, dernière ~ debout b) |
 | s'assoit · b119_01 b119_02 | proche (0.41, première ~ debout b) | non (0.28, dernière ~ respire b) |
 | s'arrondit les poings au sol · b128_02 | non (0.17, première ~ respire b) | non (0.22, dernière ~ debout b) |
-| se tasse et ouvre la gueule (poings au sol) · b128_01 | non (0.18, première ~ respire b) | non (0.17, dernière ~ respire b) |
-| crie les poings au sol · b133_04 | non (0.26, première ~ debout b) | non (0.24, dernière ~ respire b) |
-| parle en agitant les bras · b066_01 | non (0.25, première ~ debout b) | non (0.24, dernière ~ debout b) |
-| se gratte la tête · b163_01 | non (0.13, première ~ respire b) | non (0.20, dernière ~ respire b) |
-| ouvre les mains · b133_03 | non (0.24, première ~ debout b) | non (0.21, dernière ~ debout b) |
-| regarde autour de lui · b120_01 | non (0.27, première ~ respire b) | non (0.27, dernière ~ respire b) |
-| crie · b119_03 | non (0.25, première ~ respire b) | non (0.27, dernière ~ respire b) |
-| respire (de dos) · b090_03 | proche (0.53, première ~ respire h) | proche (0.48, dernière ~ debout h) |
-| lève la tête (de dos) · b090_04 | proche (0.48, première ~ debout h) | oui (0.98, dernière ~ debout h) |
-| s'étale et agite les bras (de dos) · b148_04 | proche (0.75, première ~ respire h) | non (0.26, dernière ~ debout h) |
+| se tasse et ouvre la gueule (poings au sol) · b128_01 | non (0.18, frame 4 ~ respire b) | non (0.18, frame 4 ~ respire b) |
+| crie les poings au sol · b133_04 | non (0.26, frame 1 ~ debout b) | non (0.26, frame 1 ~ debout b) |
+| parle en agitant les bras · b066_01 | non (0.25, frame 1 ~ debout b) | non (0.25, frame 1 ~ debout b) |
+| se gratte la tête · b163_01 | non (0.20, frame 50 ~ respire b) | non (0.20, frame 50 ~ respire b) |
+| ouvre les mains · b133_03 | non (0.24, frame 2 ~ respire b) | non (0.24, frame 2 ~ respire b) |
+| regarde autour de lui · b120_01 | non (0.29, frame 16 ~ debout b) | non (0.29, frame 16 ~ debout b) |
+| crie · b119_03 | non (0.28, frame 3 ~ respire b) | non (0.28, frame 3 ~ respire b) |
+| cligne des yeux · b066_02 | non (0.22, frame 1 ~ debout b) | non (0.22, frame 1 ~ debout b) |
+| debout les bras levés (une image) · b007_01 | non (0.17, première ~ debout b) | non (0.17, dernière ~ debout b) |
+| dans les flammes (parle, crie et ricane) · b010_01 b010_02 b010_03 b010_04 b010_05 b010_06, l'une après l'autre | non (0.20, frame 57 ~ debout b) | non (0.20, frame 57 ~ debout b) |
+| dans les flammes (rugit puis lève les bras) · b022_01 b022_02 | non (0.09, frame 1 ~ debout bg) | non (0.09, frame 1 ~ debout bg) |
+| le ventre seul sans tête (des morceaux) · b027_02 b027_03 b027_04 b027_05, l'une après l'autre | non (0.11, frame 11 ~ respire b) | non (0.11, frame 11 ~ respire b) |
 
 ## 15-boule-a-pics
 
