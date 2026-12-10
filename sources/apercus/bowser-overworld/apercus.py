@@ -1079,6 +1079,11 @@ def neutre(cases):
     creees = [c["case"] for c in cases if c["creees"]]
     if creees:
         lignes.append(f"- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende{quelles(creees)}")
+    # des frames créées au milieu de l'action, ou dans une boucle : elles ne font aucune de ces transitions
+    dedans = [c["case"] for c in cases if c["creees_dedans"]]
+    if dedans:
+        lignes.append("- des frames créées dans l'action même, qui ne sont pas sur la planche et ne font aucune de ces "
+                      f"transitions, marquées dans la légende{quelles(dedans)}")
     return "\n".join(lignes) + "\n"
 
 

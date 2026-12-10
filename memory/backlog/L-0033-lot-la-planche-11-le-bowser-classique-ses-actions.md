@@ -54,3 +54,5 @@ Commits : 71a229f..9785f53
 ### Passe 7 — 2026-12-10
 
 Commits : 07c43a9..d948caa
+- Bloquant : le tableau des transitions dit 14 relié à la pose debout par des frames créées, qui sont au milieu de l'action
+- Ouvre : rien

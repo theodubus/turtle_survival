@@ -17,8 +17,8 @@ Une mesure, pas un regard : les seuils ont été vus à l'œil sur les cas limit
 de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.
 
 Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une
-action à la pose debout (07, le souffle de feu), et en disant quand l'entrée d'une action n'est
-que sa sortie jouée à l'envers (09).
+action à la pose debout (07, le souffle de feu), ni celles qu'il crée au milieu d'une action
+(05, 14), et en disant quand l'entrée d'une action n'est que sa sortie jouée à l'envers (09).
 
 ## 00-calage
 
@@ -194,7 +194,7 @@ que sa sortie jouée à l'envers (09).
 
 | case | avant | après |
 | --- | --- | --- |
-| b065_01 1 à 3, 2 frames créées (le bras qui monte), 4 à 11 ; b065_02 | non (0.21, première ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées | non (0.19, dernière ~ debout b) ; l'aperçu la relie à la pose debout par des frames créées |
+| b065_01 1 à 3, 2 frames créées (le bras qui monte), 4 à 11 ; b065_02 | non (0.21, première ~ respire bd) | non (0.19, dernière ~ debout b) |
 
 ## 15-s-assoit
 

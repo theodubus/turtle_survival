@@ -80,16 +80,20 @@ def jugement(s):
 RACCORDS = {(r, i) for avant, apres in G["PONTS"].values() for r, i in avant + apres}
 
 
-def propres(morceaux):
-    """Les morceaux d'une case que la planche donne à l'action, sans les raccords de l'aperçu, et ce que la
-    case en avait : des frames empruntées à d'autres actions, des frames créées (CREEES) ; une case sans
-    raccord reste entière (la pose debout peut être l'action même)."""
-    empruntees = any((m[0], m[1]) in RACCORDS for m in morceaux)
-    creees = any(m[0].startswith("cree:") for m in morceaux)
-    if not (empruntees or creees):
-        return morceaux, False, False
-    return ([m for m in morceaux if (m[0], m[1]) not in RACCORDS and not m[0].startswith("cree:") and m[0] != "b001_09"],
-            empruntees, creees)
+def propres(morceaux, mode):
+    """Les morceaux d'une case que la planche donne à l'action, sans ce que l'aperçu y ajoute, et ce que la
+    case en avait : des frames empruntées à d'autres actions ; des frames créées (CREEES) qui la relient à la
+    pose debout, avant son premier morceau de la planche ou après son dernier (07) ; des frames créées au
+    milieu de l'action, ou dans une boucle, qui n'en relient rien (05, 14 : la revue, passe 7). Une case sans
+    rien de tout cela reste entière (la pose debout peut être l'action même)."""
+    cree = [m[0].startswith("cree:") for m in morceaux]
+    raccord = [(m[0], m[1]) in RACCORDS for m in morceaux]
+    if not (any(cree) or any(raccord)):
+        return morceaux, False, False, False
+    garde = [k for k, m in enumerate(morceaux) if not cree[k] and not raccord[k] and m[0] != "b001_09"]
+    milieu = [mode == "boucle" or garde[0] < k < garde[-1] for k in range(len(morceaux))]
+    return ([morceaux[k] for k in garde], any(raccord),
+            any(c and not m for c, m in zip(cree, milieu)), any(c and m for c, m in zip(cree, milieu)))
 
 
 def case(indices):
@@ -98,10 +102,9 @@ def case(indices):
     a, c = indices
     fichier, titre, mode, cases = G["ACTIONS"][a]
     _, legende, morceaux, miroir = cases[c]
-    morceaux, empruntees, creees = propres(morceaux)
-    raccordee = empruntees or creees
+    morceaux, empruntees, creees, creees_dedans = propres(morceaux, mode)
     page = {"case": G["nom_court"](legende), "mode": mode, "empruntees": empruntees, "creees": creees,
-            "entree_envers": False, "sortie_envers": False}
+            "creees_dedans": creees_dedans, "entree_envers": False, "sortie_envers": False}
     frames = [im for im, _ in G["sequence"](morceaux, miroir)]
     if mode == "boucle":
         # une boucle : sa frame la plus proche d'une pose neutre, chacune comparée une fois
@@ -148,8 +151,8 @@ if __name__ == "__main__":
                    "Une mesure, pas un regard : les seuils ont été vus à l'œil sur les cas limites, un visage\n"
                    "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n\n"
                    "Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une\n"
-                   "action à la pose debout (07, le souffle de feu), et en disant quand l'entrée d'une action n'est\n"
-                   "que sa sortie jouée à l'envers (09).\n")
+                   "action à la pose debout (07, le souffle de feu), ni celles qu'il crée au milieu d'une action\n"
+                   "(05, 14), et en disant quand l'entrée d'une action n'est que sa sortie jouée à l'envers (09).\n")
         for fichier, titre, mode, lignes in resultats:
             # le nom de l'aperçu, son titre est dans README.md
             page.write(f"\n## {fichier}\n\n| case | avant | après |\n| --- | --- | --- |\n")
