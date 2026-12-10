@@ -75,7 +75,7 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | hd · b004_02 | non (0.40, frame 5 ~ respire hd) | non (0.40, frame 5 ~ respire hd) |
 | d · b004_03 | non (0.29, frame 2 ~ respire d) | non (0.29, frame 2 ~ respire d) |
 | bd · b004_04 | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
-| b · b004_05, frame 1 tenue 3 fois | proche (0.48, frame 1 ~ respire b) | proche (0.48, frame 1 ~ respire b) |
+| b · b004_05 2 à 10, puis frames créées : 3 à 9 en miroir | proche (0.45, frame 1 ~ respire b) | proche (0.45, frame 1 ~ respire b) |
 | bg · b004_06 | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
 | g · b004_07 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
 | hg · b004_08 | non (0.40, frame 5 ~ respire hg) | non (0.40, frame 5 ~ respire hg) |
@@ -92,14 +92,14 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | glissé · bg · b016_06 b016_14 | proche (0.53, première ~ debout bg) | proche (0.61, dernière ~ debout bg) |
 | glissé · g · b016_07 b016_15 | proche (0.62, première ~ debout g) | proche (0.58, dernière ~ debout g) |
 | glissé · hg · b016_08 b016_16 | non (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
-| sur place · h · b016_25 b016_33 b016_41 | proche (0.51, première ~ respire h) | proche (0.49, dernière ~ debout h) |
-| sur place · hd · b016_26 b016_34 b016_42 | proche (0.48, première ~ respire hd) | proche (0.59, dernière ~ respire hd) |
-| sur place · d · b016_27 b016_35 b016_43 | non (0.25, première ~ debout d) | proche (0.44, dernière ~ debout d) |
-| sur place · bd · b016_28 b016_36 b016_44 | proche (0.45, première ~ debout bd) | proche (0.46, dernière ~ debout bd) |
-| sur place · b · b016_29 b016_37 b016_45 | proche (0.45, première ~ debout b) | proche (0.44, dernière ~ debout b) |
-| sur place · bg · b016_30 b016_38 b016_46 | proche (0.53, première ~ debout bg) | proche (0.61, dernière ~ debout bg) |
-| sur place · g · b016_31 b016_39 b016_47 | proche (0.62, première ~ debout g) | proche (0.59, dernière ~ debout g) |
-| sur place · hg · b016_32 b016_40 b016_48 | non (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
+| sur place · h · b016_25 b016_33 (3 fois) b016_41 | proche (0.51, première ~ respire h) | proche (0.49, dernière ~ debout h) |
+| sur place · hd · b016_26 b016_34 (3 fois) b016_42 | proche (0.48, première ~ respire hd) | proche (0.59, dernière ~ respire hd) |
+| sur place · d · b016_27 b016_35 (3 fois) b016_43 | non (0.25, première ~ debout d) | proche (0.44, dernière ~ debout d) |
+| sur place · bd · b016_28 b016_36 (3 fois) b016_44 | proche (0.45, première ~ debout bd) | proche (0.46, dernière ~ debout bd) |
+| sur place · b · b016_29 b016_37 (3 fois) b016_45 | proche (0.45, première ~ debout b) | proche (0.44, dernière ~ debout b) |
+| sur place · bg · b016_30 b016_38 (3 fois) b016_46 | proche (0.53, première ~ debout bg) | proche (0.61, dernière ~ debout bg) |
+| sur place · g · b016_31 b016_39 (3 fois) b016_47 | proche (0.62, première ~ debout g) | proche (0.59, dernière ~ debout g) |
+| sur place · hg · b016_32 b016_40 (3 fois) b016_48 | non (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
 
 ## 07-souffle-de-feu
 
@@ -126,6 +126,19 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | bg · b042_06 b002_06 | proche (0.59, première ~ respire bg) | proche (0.55, dernière ~ debout bg) |
 | g · b042_07 b002_07 | proche (0.53, première ~ respire g) | proche (0.70, dernière ~ debout g) |
 | hg · b042_08 b002_08 | oui (0.83, première ~ respire hg) | proche (0.77, dernière ~ respire hg) |
+
+## 08bis-saute-plus-longtemps
+
+| case | avant | après |
+| --- | --- | --- |
+| h · b042_01 (6 : 2 fois, 7 : 4 fois) b002_01 | proche (0.72, première ~ respire h) | oui (0.85, dernière ~ debout h) |
+| hd · b042_02 (6 : 2 fois, 7 : 4 fois) b002_02 | oui (0.83, première ~ respire hd) | proche (0.77, dernière ~ respire hd) |
+| d · b042_03 (6 : 2 fois, 7 : 4 fois) b002_03 | proche (0.53, première ~ respire d) | proche (0.70, dernière ~ debout d) |
+| bd · b042_04 (6 : 2 fois, 7 : 4 fois) b002_04 | proche (0.59, première ~ respire bd) | proche (0.55, dernière ~ debout bd) |
+| b · b042_05 (6 : 2 fois, 7 : 4 fois) b002_05 | proche (0.42, première ~ debout b) | proche (0.44, dernière ~ respire b) |
+| bg · b042_06 (6 : 2 fois, 7 : 4 fois) b002_06 | proche (0.59, première ~ respire bg) | proche (0.55, dernière ~ debout bg) |
+| g · b042_07 (6 : 2 fois, 7 : 4 fois) b002_07 | proche (0.53, première ~ respire g) | proche (0.70, dernière ~ debout g) |
+| hg · b042_08 (6 : 2 fois, 7 : 4 fois) b002_08 | oui (0.83, première ~ respire hg) | proche (0.77, dernière ~ respire hg) |
 
 ## 09-carapace
 
@@ -157,9 +170,13 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 
 | case | avant | après |
 | --- | --- | --- |
-| b · b039_05 b046_01 b024_01 b024_02 | non (0.34, première ~ respire b) | non (0.18, dernière ~ respire b) |
-| d · b025_02 b025_04 | proche (0.58, première ~ respire d) | proche (0.43, dernière ~ respire d) |
-| g · b025_01 b025_03 | proche (0.58, première ~ respire g) | proche (0.43, dernière ~ respire g) |
+| b039_05 b046_01 b024_01 b024_02 | non (0.34, première ~ respire b) | non (0.18, dernière ~ respire b) |
+
+## 11bis-mange-un-champignon-et-rit
+
+| case | avant | après |
+| --- | --- | --- |
+| b039_02 b039_03 b039_04 b039_05 b046_01 b024_01 b024_02 | non (0.35, première ~ respire b) | non (0.18, dernière ~ respire b) |
 
 ## 12-tombe-a-plat-ventre
 
@@ -245,19 +262,6 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | --- | --- | --- |
 | b118_01 b126_01 b127_01 b127_02 b127_03 b136_01 | non (0.08, première ~ respire h) | non (0.24, dernière ~ respire b) |
 
-## 23-se-met-en-boule
-
-| case | avant | après |
-| --- | --- | --- |
-| b139_01 b073_24 | non (0.07, première ~ respire b) | non (0.24, dernière ~ respire hg) |
-
-## 24-aplati
-
-| case | avant | après |
-| --- | --- | --- |
-| b068_01 | non (0.08, frame 2 ~ respire hg) | non (0.08, frame 2 ~ respire hg) |
-| b075_01 | non (0.08, frame 3 ~ respire hd) | non (0.08, frame 3 ~ respire hd) |
-
 ## 25-etendu-se-debat
 
 | case | avant | après |
@@ -301,7 +305,7 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 
 | case | avant | après |
 | --- | --- | --- |
-| d · b138_02 b138_01 | non (0.21, première ~ debout d) | proche (0.56, dernière ~ respire d) |
+| d · b138_02 b138_01 | proche (0.55, première ~ respire d) | proche (0.56, dernière ~ respire d) |
 | g · b141_02 b141_01 | proche (0.55, première ~ respire g) | proche (0.56, dernière ~ respire g) |
 
 ## 31-pleure
@@ -309,13 +313,6 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | case | avant | après |
 | --- | --- | --- |
 | b142_03 | non (0.35, frame 23 ~ respire b) | non (0.35, frame 23 ~ respire b) |
-
-## 32-dans-les-flammes
-
-| case | avant | après |
-| --- | --- | --- |
-| b010_01 b010_02 b010_03 b010_05 | non (0.16, première ~ debout b) | non (0.10, dernière ~ respire bg) |
-| b022_02 | non (0.06, première ~ debout b) | non (0.06, dernière ~ debout bg) |
 
 ## 33-joint-les-mains-et-ricane
 
@@ -329,12 +326,6 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | --- | --- | --- |
 | b012_01 b012_02 | non (0.24, première ~ respire b) | proche (0.48, dernière ~ respire b) |
 | b051_01 b050_01 b050_02 | non (0.32, première ~ debout b) | proche (0.52, dernière ~ debout b) |
-
-## 35-agite-les-poings
-
-| case | avant | après |
-| --- | --- | --- |
-| b015_01 | oui (0.90, frame 1 ~ debout b) | oui (0.90, frame 1 ~ debout b) |
 
 ## 36-tend-le-bras
 

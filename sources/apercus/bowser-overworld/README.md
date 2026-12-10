@@ -61,6 +61,7 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 ![Nage la brasse, dans les huit directions](05-nage.gif)
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h, bd, b, bg ; impossible avec les images de la planche : hd, d, g, hg
+- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (b)
 
 ## 06 — Coup de poing, huit directions, de deux façons : à gauche glissé (arme, frappe, tient le poing en glissant en avant, revient), à droite sur place (arme, frappe, tient, revient)
 
@@ -89,6 +90,9 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 ![Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu](08bis-saute-plus-longtemps.gif)
 
+- depuis la pose neutre, avant l'action : directe : hd, hg ; un saut d'une frame : h, d, bd, b, bg, g
+- vers la pose neutre, après : directe : h ; un saut d'une frame : hd, d, bd, b, bg, g, hg
+
 ## 09 — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers
 
 ![Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers](09-carapace.gif)
@@ -107,12 +111,15 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 ![Rit, de face : porte les mains à son visage, glousse derrière, puis rit la tête renversée, gueule grande ouverte](11-rit.gif)
 
-- depuis la pose neutre, avant l'action : un saut d'une frame : d, g ; impossible avec les images de la planche : b
-- vers la pose neutre, après : un saut d'une frame : d, g ; impossible avec les images de la planche : b
+- depuis la pose neutre, avant l'action : impossible avec les images de la planche
+- vers la pose neutre, après : impossible avec les images de la planche
 
 ## 11 bis — Mange d'abord un champignon, serre les poings, puis rit comme en 11 (de face)
 
 ![Mange d'abord un champignon, serre les poings, puis rit comme en 11 (de face)](11bis-mange-un-champignon-et-rit.gif)
+
+- depuis la pose neutre, avant l'action : impossible avec les images de la planche
+- vers la pose neutre, après : impossible avec les images de la planche
 
 ## 12 — Bras en l'air, tombe à plat ventre, puis reste étendu (de face)
 
@@ -227,7 +234,7 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 ![De profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche](30-bouffees-de-profil.gif)
 
-- depuis la pose neutre, avant l'action : un saut d'une frame : g ; impossible avec les images de la planche : d
+- depuis la pose neutre, avant l'action : un saut d'une frame dans chaque case
 - vers la pose neutre, après : un saut d'une frame dans chaque case
 
 ## 31 — Assis par terre, de face, pleure en se frottant les yeux avec les poings

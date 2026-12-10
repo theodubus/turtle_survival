@@ -322,7 +322,7 @@
    "case": "b",
    "mode": "boucle",
    "empruntees": false,
-   "creees": false,
+   "creees": true,
    "entree_envers": false,
    "sortie_envers": false,
    "avant": "proche",
@@ -685,6 +685,88 @@
    "apres": "proche"
   }
  ],
+ "08bis-saute-plus-longtemps": [
+  {
+   "case": "h",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "oui"
+  },
+  {
+   "case": "hd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "proche"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "hg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "proche"
+  }
+ ],
  "09-carapace": [
   {
    "case": "h",
@@ -851,7 +933,7 @@
  ],
  "11-rit": [
   {
-   "case": "b",
+   "case": "b039_05 b046_01 b024_01 b024_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
@@ -859,26 +941,18 @@
    "sortie_envers": false,
    "avant": "non",
    "apres": "non"
-  },
+  }
+ ],
+ "11bis-mange-un-champignon-et-rit": [
   {
-   "case": "d",
+   "case": "b039_02 b039_03 b039_04 b039_05 b046_01 b024_01 b024_02",
    "mode": "action",
    "empruntees": false,
    "creees": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "proche",
-   "apres": "proche"
-  },
-  {
-   "case": "g",
-   "mode": "action",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "proche",
-   "apres": "proche"
+   "avant": "non",
+   "apres": "non"
   }
  ],
  "12-tombe-a-plat-ventre": [
@@ -1193,40 +1267,6 @@
    "apres": "non"
   }
  ],
- "23-se-met-en-boule": [
-  {
-   "case": "b139_01 b073_24",
-   "mode": "action",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  }
- ],
- "24-aplati": [
-  {
-   "case": "b068_01",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  },
-  {
-   "case": "b075_01",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  }
- ],
  "25-etendu-se-debat": [
   {
    "case": "b147_05",
@@ -1385,7 +1425,7 @@
    "creees": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
+   "avant": "proche",
    "apres": "proche"
   },
   {
@@ -1403,28 +1443,6 @@
   {
    "case": "b142_03",
    "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  }
- ],
- "32-dans-les-flammes": [
-  {
-   "case": "b010_01 b010_02 b010_03 b010_05",
-   "mode": "action",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  },
-  {
-   "case": "b022_02",
-   "mode": "action",
    "empruntees": false,
    "creees": false,
    "entree_envers": false,
@@ -1465,18 +1483,6 @@
    "sortie_envers": false,
    "avant": "non",
    "apres": "proche"
-  }
- ],
- "35-agite-les-poings": [
-  {
-   "case": "b015_01",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "oui",
-   "apres": "oui"
   }
  ],
  "36-tend-le-bras": [
