@@ -1064,19 +1064,21 @@ def neutre(cases):
     else:
         lignes.append(f"- depuis la pose neutre, avant l'action : {jugees(cases, 'avant')}")
         lignes.append(f"- vers la pose neutre, après : {jugees(cases, 'apres')}")
+    # les cases concernées, entre parenthèses ; rien à distinguer dans un aperçu d'une seule case
+    quelles = lambda noms: f" ({liste(noms)})" if len(cases) > 1 else ""
     envers = [c["case"] for c in cases if c["entree_envers"]]
     if envers:
-        lignes.append(f"- l'entrée n'est pas sur la planche : c'est la sortie jouée à l'envers ({liste(envers)})")
+        lignes.append(f"- l'entrée n'est pas sur la planche : c'est la sortie jouée à l'envers{quelles(envers)}")
     envers = [c["case"] for c in cases if c["sortie_envers"]]
     if envers:
-        lignes.append(f"- la sortie n'est pas sur la planche : c'est l'entrée jouée à l'envers ({liste(envers)})")
+        lignes.append(f"- la sortie n'est pas sur la planche : c'est l'entrée jouée à l'envers{quelles(envers)}")
     empruntees = [c["case"] for c in cases if c["empruntees"]]
     if empruntees:
         lignes.append("- l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de "
-                      f"chaque case ({liste(empruntees)})")
+                      f"chaque case{quelles(empruntees)}")
     creees = [c["case"] for c in cases if c["creees"]]
     if creees:
-        lignes.append(f"- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende ({liste(creees)})")
+        lignes.append(f"- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende{quelles(creees)}")
     return "\n".join(lignes) + "\n"
 
 

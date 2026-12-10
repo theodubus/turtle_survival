@@ -74,7 +74,7 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 ![Nage la brasse, dans les huit directions](05-nage.gif)
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h, bd, b, bg ; impossible avec les images de la planche : hd, d, g, hg
-- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (b)
+- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (bd, b, bg)
 
 ## 06 — Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en glissant en avant, revient), en bas sur place (arme, frappe, tient, revient)
 
@@ -154,6 +154,7 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche
+- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende
 
 ## 15 — S'assoit par terre, de face, puis reste assis (trois versions) ; la première se relève ensuite
 

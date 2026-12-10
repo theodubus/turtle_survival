@@ -18,7 +18,7 @@ de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par
 
 Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une
 action à la pose debout (07, le souffle de feu), et en disant quand l'entrée d'une action n'est
-que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
+que sa sortie jouée à l'envers (09).
 
 ## 00-calage
 
@@ -74,9 +74,9 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | h · b004_01 | proche (0.55, frame 2 ~ respire h) | proche (0.55, frame 2 ~ respire h) |
 | hd · b004_02 | non (0.40, frame 5 ~ respire hd) | non (0.40, frame 5 ~ respire hd) |
 | d · b004_03 | non (0.29, frame 2 ~ respire d) | non (0.29, frame 2 ~ respire d) |
-| bd · b004_04 | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
+| bd · b004_04 1 à 3, une frame créée, 4 à 8, la frame créée | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
 | b · b004_05 2 à 10, puis frames créées : 3 à 9 en miroir | proche (0.45, frame 1 ~ respire b) | proche (0.45, frame 1 ~ respire b) |
-| bg · b004_06 | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
+| bg · b004_06 1 à 3, une frame créée, 4 à 8, la frame créée | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
 | g · b004_07 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
 | hg · b004_08 | non (0.40, frame 5 ~ respire hg) | non (0.40, frame 5 ~ respire hg) |
 
@@ -194,7 +194,7 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 
 | case | avant | après |
 | --- | --- | --- |
-| b065_01 b065_02 | non (0.21, première ~ respire bd) | non (0.19, dernière ~ debout b) |
+| b065_01 1 à 3, 2 frames créées (le bras qui monte), 4 à 11 ; b065_02 | non (0.21, première ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées | non (0.19, dernière ~ debout b) ; l'aperçu la relie à la pose debout par des frames créées |
 
 ## 15-s-assoit
 
@@ -208,13 +208,13 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 
 | case | avant | après |
 | --- | --- | --- |
-| b073_01 | non (0.22, frame 1 ~ respire h) | non (0.22, frame 1 ~ respire h) |
-| b073_02 | non (0.21, frame 2 ~ respire h) | non (0.21, frame 2 ~ respire h) |
-| b073_03 | non (0.19, frame 2 ~ respire h) | non (0.19, frame 2 ~ respire h) |
-| b073_04 | non (0.21, frame 2 ~ respire h) | non (0.21, frame 2 ~ respire h) |
-| b073_10 | non (0.22, frame 1 ~ respire h) | non (0.22, frame 1 ~ respire h) |
-| b073_11 | non (0.22, frame 1 ~ respire h) | non (0.22, frame 1 ~ respire h) |
-| b073_12 | non (0.22, frame 1 ~ respire h) | non (0.22, frame 1 ~ respire h) |
+| b073_01 · dans le jeu : h · et b, à l'envers | non (0.22, frame 1 ~ respire h) | non (0.22, frame 1 ~ respire h) |
+| b073_02 · dans le jeu : hd · et bg, à l'envers | non (0.21, frame 2 ~ respire h) | non (0.21, frame 2 ~ respire h) |
+| b073_03 · dans le jeu : d · et g, à l'envers | non (0.19, frame 2 ~ respire h) | non (0.19, frame 2 ~ respire h) |
+| b073_04 · dans le jeu : bd · et hg, à l'envers | non (0.21, frame 2 ~ respire h) | non (0.21, frame 2 ~ respire h) |
+| b073_10 · pas dans le jeu | non (0.22, frame 1 ~ respire h) | non (0.22, frame 1 ~ respire h) |
+| b073_11 · pas dans le jeu | non (0.22, frame 1 ~ respire h) | non (0.22, frame 1 ~ respire h) |
+| b073_12 · pas dans le jeu | non (0.22, frame 1 ~ respire h) | non (0.22, frame 1 ~ respire h) |
 
 ## 17-culbute
 
@@ -281,13 +281,6 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | bd · b124_01 | non (0.17, frame 1 ~ debout b) | non (0.17, frame 1 ~ debout b) |
 | bd · b125_01 | non (0.22, frame 1 ~ debout b) | non (0.22, frame 1 ~ debout b) |
 | bd · b131_01 | non (0.18, frame 1 ~ debout b) | non (0.18, frame 1 ~ debout b) |
-
-## 27-saute-de-profil
-
-| case | avant | après |
-| --- | --- | --- |
-| d · b038_01, puis à l'envers | proche (0.53, première ~ respire d) | proche (0.53, dernière ~ respire d) ; c'est l'entrée jouée à l'envers |
-| g · b038_02, puis à l'envers | proche (0.53, première ~ respire g) | proche (0.53, dernière ~ respire g) ; c'est l'entrée jouée à l'envers |
 
 ## 28-avale-une-boule
 

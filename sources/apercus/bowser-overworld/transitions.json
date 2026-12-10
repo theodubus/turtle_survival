@@ -312,7 +312,7 @@
    "case": "bd",
    "mode": "boucle",
    "empruntees": false,
-   "creees": false,
+   "creees": true,
    "entree_envers": false,
    "sortie_envers": false,
    "avant": "proche",
@@ -332,7 +332,7 @@
    "case": "bg",
    "mode": "boucle",
    "empruntees": false,
-   "creees": false,
+   "creees": true,
    "entree_envers": false,
    "sortie_envers": false,
    "avant": "proche",
@@ -981,10 +981,10 @@
  ],
  "14-leve-le-poing": [
   {
-   "case": "b065_01 b065_02",
+   "case": "b065_01 1 à 3, 2 frames créées (le bras qui monte), 4 à 11 ; b065_02",
    "mode": "action",
    "empruntees": false,
-   "creees": false,
+   "creees": true,
    "entree_envers": false,
    "sortie_envers": false,
    "avant": "non",
@@ -1369,28 +1369,6 @@
    "sortie_envers": false,
    "avant": "non",
    "apres": "non"
-  }
- ],
- "27-saute-de-profil": [
-  {
-   "case": "d",
-   "mode": "action",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": true,
-   "avant": "proche",
-   "apres": "proche"
-  },
-  {
-   "case": "g",
-   "mode": "action",
-   "empruntees": false,
-   "creees": false,
-   "entree_envers": false,
-   "sortie_envers": true,
-   "avant": "proche",
-   "apres": "proche"
   }
  ],
  "28-avale-une-boule": [
