@@ -50,3 +50,7 @@ Commits : 71a229f..9785f53
 - Bloquant : la tenue du coup de poing sur place rejouait la frappe avec le poing tenu, Bowser frappait trois fois
 - Bloquant : la page des aperçus et le tableau des transitions pas refaits dans la plage relue (refaits depuis, 68aa79b)
 - Ouvre : rien
+
+### Passe 7 — 2026-12-10
+
+Commits : 07c43a9..d948caa
