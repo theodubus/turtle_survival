@@ -93,8 +93,10 @@ aperçus refaits et renumérotés attendent l'avis de l'humain (14 est devenu
 
 Le 10 décembre, sur les aperçus refaits de D-0115 et la passe 8 de la
 revue (J-2026-12-10-L, -N), le texte exact dans D-0116@df11f59b, avec les
-numéros d'après la renumérotation ; à régler par une session neuve, chaque
-point avec sa réponse à l'humain, puis les aperçus refaits et remontrés :
+numéros d'avant la renumérotation de J-2026-12-10-P ; traités le même jour
+par une session neuve (J-2026-12-10-P), les aperçus refaits et renumérotés
+attendent l'avis de l'humain (31, 43 et 45 réunis à 14 ; 47 et 48 devenus
+44 et 45) :
 
 - **04, la nage** : en g et d, Bowser s'arrête à chaque fin de coup de bras
   (les autres directions, non) ; h est saccadé ;

@@ -22,7 +22,11 @@ mesure 62 px, de dos 68, ses piques au-dessus de la tête ; ses pieds ne bougent
 tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-0109).
 
 Le rythme est celui de l'aperçu, pas celui du jeu ; dans 04, chaque direction fait sa brasse
-dans le même temps, quel que soit son nombre de frames. Dans 14, une case qui boucle se répète
+dans le même temps, quel que soit son nombre de frames, et aucune image du GIF ne dure moins de
+20 ms : les navigateurs jouent à 100 ms une image de 10 ms, et Bowser s'y arrêtait (D-0116).
+En 05, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut
+partent du sol, et seul l'aperçu les soulève ; en 29, Bowser se cale par le centre de sa masse,
+la planche le décalant à mesure qu'il décroise les bras (D-0116). Dans 14, une case qui boucle se répète
 autant de fois qu'elle tient dans la plus longue, puis tient sa dernière image ; ses transitions
 sont jugées comme celles d'une boucle.
 
@@ -31,14 +35,16 @@ Les aperçus sont numérotés à la suite (D-0115) ; 07 bis et 10 bis sont des v
 poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de face de 01 redite
 (`b015_01`, frame pour frame, au contour près) (D-0111) ; et à la demande de l'humain, deux
 aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les joues en D-0115.
-14 réunit tous les Bowser gros de la planche, dont ceux de l'ancien aperçu « assis par terre »
-(D-0115).
+14 réunit les Bowser gros de la planche, parmi ceux des aperçus que l'humain n'a pas fait retirer :
+ceux de l'ancien aperçu « assis par terre » (D-0115), et ceux de « ouvre grand la gueule », « bâille
+et s'assoupit » et « à quatre pattes » (D-0116) ; dans les flammes, retiré en D-0111, il n'y est
+plus. 44 et 45 séparent la chute de l'étalé par terre, qui ouvre 45 (D-0116).
 
 Des frames créées, qui ne sont pas sur la planche, et que la légende de leur case nomme : en 04,
 la brasse de face (b), et en bd et bg le bras du fond à mi-chemin, quand il sort et quand il
 rentre ; en 06, Bowser qui se redresse après le souffle (d, b, g). En 13, le bras monte en une
 frame, de trois quarts à de face : la planche n'a pas, dans ce dessin, de bras de face au poing à
-hauteur d'épaule (D-0115). En 41, la droite est le miroir de la gauche : la planche n'en a que la
+hauteur d'épaule (D-0115). En 40, la droite est le miroir de la gauche : la planche n'en a que la
 remontée, au pixel le miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 
 En 15, les quatre premières séries sont déjà dans le jeu (`assets/boule`), au pixel ; sa légende
@@ -161,13 +167,13 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche
 
-## 14 — Bowser gros, tout ce que la planche en a : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, les bras levés ; dans les flammes ; et son ventre seul, sans tête
+## 14 — Bowser gros : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, ouvre grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes ; et son ventre seul, sans tête
 
-![Bowser gros, tout ce que la planche en a : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, les bras levés ; dans les flammes ; et son ventre seul, sans tête](14-gros.gif)
+![Bowser gros : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, ouvre grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes ; et son ventre seul, sans tête](14-gros.gif)
 
-- les actions, depuis la pose neutre, avant : directe : s'assoit puis se relève ; un saut d'une frame : s'assoit (b119_01 b119_02) ; impossible avec les images de la planche : s'assoit (b133_01 b133_02), s'arrondit les poings au sol, debout les bras levés (une image)
-- les actions, vers la pose neutre, après : directe : s'assoit puis se relève ; impossible avec les images de la planche : s'assoit (b133_01 b133_02, b119_01 b119_02), s'arrondit les poings au sol, debout les bras levés (une image)
-- les cases qui bouclent, où l'on entre et dont on sort par leur frame la plus proche de la pose neutre : impossible avec les images de la planche : se tasse et ouvre la gueule (poings au sol), crie les poings au sol, parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui, crie, cligne des yeux, dans les flammes (parle, crie et ricane), dans les flammes (rugit puis lève les bras), le ventre seul sans tête (des morceaux)
+- les actions, depuis la pose neutre, avant : directe : s'assoit puis se relève, bâille, s'assoupit, se réveille en sursaut ; un saut d'une frame : s'assoit (b119_01 b119_02), ouvre grand la gueule et rugit, puis la referme ; impossible avec les images de la planche : s'assoit (b133_01 b133_02), s'arrondit les poings au sol, debout les bras levés (une image), g (à plat ventre, se soulève, avance à quatre pattes)
+- les actions, vers la pose neutre, après : directe : s'assoit puis se relève ; un saut d'une frame : ouvre grand la gueule et rugit, puis la referme, g (à plat ventre, se soulève, avance à quatre pattes) ; impossible avec les images de la planche : s'assoit (b133_01 b133_02, b119_01 b119_02), s'arrondit les poings au sol, bâille, s'assoupit, se réveille en sursaut, debout les bras levés (une image)
+- les cases qui bouclent, où l'on entre et dont on sort par leur frame la plus proche de la pose neutre : un saut d'une frame : g (à quatre pattes, couleurs pâlies) ; impossible avec les images de la planche : se tasse et ouvre la gueule (poings au sol), crie les poings au sol, parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui, crie, cligne des yeux, le ventre seul sans tête (des morceaux)
 
 ## 15 — Roulé en boule à pics, roule sur lui-même, sept séries
 
@@ -276,123 +282,102 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 - depuis la pose neutre, avant l'action : un saut d'une frame dans chaque case
 - vers la pose neutre, après : impossible avec les images de la planche dans chaque case
 
-## 31 — Ouvre la gueule de plus en plus grand et rugit, puis la referme (de face)
+## 31 — Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; de profil aussi la gueule entrouverte, puis grande ouverte
 
-![Ouvre la gueule de plus en plus grand et rugit, puis la referme (de face)](31-ouvre-grand-la-gueule.gif)
-
-- depuis la pose neutre, avant l'action : un saut d'une frame
-- vers la pose neutre, après : un saut d'une frame
-
-## 32 — Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; de profil aussi la gueule entrouverte, puis grande ouverte
-
-![Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; de profil aussi la gueule entrouverte, puis grande ouverte](32-rugit-accroupi.gif)
+![Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; de profil aussi la gueule entrouverte, puis grande ouverte](31-rugit-accroupi.gif)
 
 - depuis la pose neutre, avant l'action : un saut d'une frame : h ; impossible avec les images de la planche : d (b044_01), b (b035_02), g (b044_02), b (b162_01 b162_02), d (b072_01 b072_02), g (b072_03 b072_04)
 - vers la pose neutre, après : un saut d'une frame : h ; impossible avec les images de la planche : d (b044_01), b (b035_02), g (b044_02), b (b162_01 b162_02), d (b072_01 b072_02), g (b072_03 b072_04)
 
-## 33 — Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face et de trois quarts (bd)
+## 32 — Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face et de trois quarts (bd)
 
-![Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face et de trois quarts (bd)](33-parle.gif)
+![Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face et de trois quarts (bd)](32-parle.gif)
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h (b036_01), d, b (b036_02), g, h (b047_01), b (b047_02, b053_02, b053_03), bd ; impossible avec les images de la planche : b (b059_01)
 
-## 34 — Se met en garde et enchaîne les coups de poing, dans quatre directions
+## 33 — Se met en garde et enchaîne les coups de poing, dans quatre directions
 
-![Se met en garde et enchaîne les coups de poing, dans quatre directions](34-boxe.gif)
+![Se met en garde et enchaîne les coups de poing, dans quatre directions](33-boxe.gif)
 
 - depuis la pose neutre, avant l'action : un saut d'une frame dans chaque case
 - vers la pose neutre, après : un saut d'une frame : h ; impossible avec les images de la planche : d, b, g
 
-## 35 — De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face
+## 34 — De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face
 
-![De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face](35-poing-au-ciel-et-rage.gif)
+![De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face](34-poing-au-ciel-et-rage.gif)
 
 - depuis la pose neutre, avant l'action : un saut d'une frame : b ; impossible avec les images de la planche : g (b074_05 b079_01 b074_01 b074_02), d (b111_02 b116_01 b111_02 b108_01 b108_02), g (b074_03, b074_04), d (b111_01, b112_01)
 - vers la pose neutre, après : un saut d'une frame : b ; impossible avec les images de la planche : g (b074_05 b079_01 b074_01 b074_02), d (b111_02 b116_01 b111_02 b108_01 b108_02), g (b074_03, b074_04), d (b111_01, b112_01)
 
-## 36 — Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite
+## 35 — Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite
 
-![Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite](36-grand-coup-de-poing.gif)
+![Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite](35-grand-coup-de-poing.gif)
 
 - depuis la pose neutre, avant l'action : un saut d'une frame dans chaque case
 - vers la pose neutre, après : impossible avec les images de la planche dans chaque case
 
-## 37 — De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi
+## 36 — De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi
 
-![De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi](37-saute-sur-place.gif)
+![De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi](36-saute-sur-place.gif)
 
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche
 
-## 38 — Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main
+## 37 — Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main
 
-![Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main](38-blesse.gif)
+![Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main](37-blesse.gif)
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : impossible avec les images de la planche dans chaque case
 
-## 39 — Debout, de face, regarde à gauche et à droite
+## 38 — Debout, de face, regarde à gauche et à droite
 
-![Debout, de face, regarde à gauche et à droite](39-regarde-a-gauche-et-a-droite.gif)
+![Debout, de face, regarde à gauche et à droite](38-regarde-a-gauche-et-a-droite.gif)
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame
 
-## 40 — De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant
+## 39 — De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant
 
-![De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant](40-se-tourne-et-crie.gif)
+![De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant](39-se-tourne-et-crie.gif)
 
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : un saut d'une frame
 
-## 41 — De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève, à gauche et à droite
+## 40 — De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève, à gauche et à droite
 
-![De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève, à gauche et à droite](41-abat-le-bras.gif)
-
-- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : impossible avec les images de la planche dans chaque case
-
-## 42 — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
-
-![Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte](42-rugit-bras-ecartes.gif)
+![De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève, à gauche et à droite](40-abat-le-bras.gif)
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : impossible avec les images de la planche dans chaque case
 
-## 43 — Debout, de face : bâille, s'assoupit les yeux fermés, puis se réveille en sursaut, les yeux écarquillés
+## 41 — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
 
-![Debout, de face : bâille, s'assoupit les yeux fermés, puis se réveille en sursaut, les yeux écarquillés](43-baille-et-s-assoupit.gif)
+![Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte](41-rugit-bras-ecartes.gif)
 
-- depuis la pose neutre, avant l'action : directe
-- vers la pose neutre, après : impossible avec les images de la planche
+- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : impossible avec les images de la planche dans chaque case
 
-## 44 — De face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil
+## 42 — De face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil
 
-![De face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil](44-se-gonfle-et-se-tourne.gif)
-
-- depuis la pose neutre, avant l'action : impossible avec les images de la planche
-- vers la pose neutre, après : impossible avec les images de la planche
-
-## 45 — De profil, à plat ventre, se soulève, puis avance à quatre pattes, à gauche ; puis la même allure aux couleurs pâlies
-
-![De profil, à plat ventre, se soulève, puis avance à quatre pattes, à gauche ; puis la même allure aux couleurs pâlies](45-a-quatre-pattes.gif)
-
-- depuis la pose neutre, avant l'action : un saut d'une frame : g (b121_01) ; impossible avec les images de la planche : g (b107_01 b107_02 b121_05)
-- vers la pose neutre, après : un saut d'une frame dans chaque case
-
-## 46 — De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, et finit avec un sourire en coin
-
-![De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, et finit avec un sourire en coin](46-sursaute-et-sourit.gif)
+![De face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil](42-se-gonfle-et-se-tourne.gif)
 
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche
 
-## 47 — Se débat de profil en criant, retombe assis par terre, puis s'effondre à quatre pattes, dents serrées ; deux fois, tourné à gauche, puis à droite
+## 43 — De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, et finit avec un sourire en coin
 
-![Se débat de profil en criant, retombe assis par terre, puis s'effondre à quatre pattes, dents serrées ; deux fois, tourné à gauche, puis à droite](47-se-debat-et-s-effondre.gif)
+![De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, et finit avec un sourire en coin](43-sursaute-et-sourit.gif)
 
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche
 
-## 48 — À quatre pattes, se redresse assis par terre, les poings au sol, détourne longuement la tête, puis revient de face
+## 44 — De profil, se débat en tombant, en criant : à gauche, puis retombe assis par terre ; à droite (la planche n'a pas sa chute assise)
 
-![À quatre pattes, se redresse assis par terre, les poings au sol, détourne longuement la tête, puis revient de face](48-se-redresse-et-boude.gif)
+![De profil, se débat en tombant, en criant : à gauche, puis retombe assis par terre ; à droite (la planche n'a pas sa chute assise)](44-se-debat-en-tombant.gif)
+
+- depuis la pose neutre, avant l'action : impossible avec les images de la planche dans chaque case
+- vers la pose neutre, après : impossible avec les images de la planche dans chaque case
+
+## 45 — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
+
+![Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face](45-etale-se-redresse-et-boude.gif)
 
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche
