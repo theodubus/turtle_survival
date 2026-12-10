@@ -12,8 +12,9 @@ faites. La planche 9 de côté jusqu'à la fin de la 11, pour y recycler ses fra
 
 L-0033, le Bowser classique (planche 11), en cours : T-0066, T-0067. 48
 GIF dans `sources/apercus/bowser-overworld/`, numérotés de 00 à 45 et deux bis ; les
-retours de D-0107 à D-0116 traités (J-2026-12-10-L, -N, -P) ; les aperçus
-refaits attendent l'avis de l'humain.
+retours de D-0107 à D-0116 traités (J-2026-12-10-L, -N, -P) ; ceux de
+D-0117, rangés dans T-0066, à régler par une session neuve
+(J-2026-12-10-Q, passation manuelle).
 Le joueur est Bowser (F-0008).
 
 La branche de la session prolonge celle de theodubus/turtle_survival#33 :
@@ -26,8 +27,10 @@ Branches à supprimer, que l'origine refuse aux sessions : `ccr-30553fdd-xcu3cm`
 
 ## Prochaines étapes
 
-1. L'humain voit les aperçus refaits sur les retours de D-0116 (T-0066) :
-   ses retours, ou leur validation.
+1. Les retours de D-0117 (T-0066) : 04, la nage, toujours arrêtée en g
+   et d et saccadée en h, la grille de 20 ms n'y a rien changé ; 14 sans
+   le ventre sans tête ; 30, b, qui glisse sur le côté ; puis remontrés à
+   l'humain.
 2. Les planches 9 et 11 tranchées (T-0065), l'extraction dans `assets/`
    (ADR-0008), la clôture du lot ; l'agent fusionne #33, puis la pull
    request de cette branche (J-2026-12-10-M).

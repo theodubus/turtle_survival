@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0117-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-10"
+canal = "conversation"
+citation = "04 nage : toujours meme problème qu'avant, ta correction n'a rien changé \n\n14 : tu peux retirer le ventre sans tête \n\n30 b glisse latéralement pendant l'animation \n\nPrends les retours et prepare une passation manuelle"
+empreinte = "sha256:f4816605375b5c13c83c70269e18dc10363e9a4f889f8a5266f290d15a1b738f"
