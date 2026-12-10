@@ -43,3 +43,7 @@ Commits : bf65ae8..78362d3 + arbre de travail 66bc9fc46916
 - Bloquant : 07 de trois quarts calé par le centre des pixels pleins, Bowser décolle de 5 à 7 px en s'accroupissant
 - Bloquant : la page des aperçus confond des cases de même nom (40, 53)
 - Ouvre : rien
+
+### Passe 6 — 2026-12-10
+
+Commits : 71a229f..9785f53
