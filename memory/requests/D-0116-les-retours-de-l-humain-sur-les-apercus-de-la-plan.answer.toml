@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0116-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-10"
+canal = "conversation"
+citation = "4 : g et d s'arrêtent a chaque fin de coup de bras (ce qui n'est pas le cas des autres), et h est laggy et saccade \n\n5 : il n'y a plus le problème du fait de glisser pendant le coup, mais pour g et bg au moment de donner le poing c'est comme si il se levait de plusieurs px (regarde les pieds, il monte d'un coup), défaut n'apparaissent pas du côté droit \n\n7 bis : hd fait un saut plus haut et bizarre (defaut non présent sur hg)\n\n14 quand je disais regrouper les obèses c'est parmi ceux qu'on n'avait pas deja supprimé\n\n29 mal ancré il se deplace latéralement pendant l'animation\n\n31 va avec les obèses\n\n43 va avec les obèses \n\n45 va avec les obèses \n\n47 c'est deux animations differentes, tu as mal séparé en deux la 55, y'a un bout ou il tombe et un ou il est étalé par terre, y'a un bout de la 47 qui va avec la 48\n\nConsigne, et oublie pas de renuméroter si y'a des trucs a supprimer \n\nLance le travail dans une nouvelle session"
+empreinte = "sha256:f6b33f0e16e01cda13b5352a8d3c064100d7ac4d5f3ccad0ce0b1c63ad13e70a"

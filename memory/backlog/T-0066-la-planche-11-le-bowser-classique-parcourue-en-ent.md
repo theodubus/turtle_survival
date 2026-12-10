@@ -89,6 +89,40 @@ aperçus refaits et renumérotés attendent l'avis de l'humain (14 est devenu
   `transitions.json` et `transitions.md` refaits ; le journal dit l'ancien
   numéro de chacun.
 
+## Les retours de l'humain, sixième tour (D-0116)
+
+Le 10 décembre, sur les aperçus refaits de D-0115 et la passe 8 de la
+revue (J-2026-12-10-L, -N), le texte exact dans D-0116@df11f59b, avec les
+numéros d'après la renumérotation ; à régler par une session neuve, chaque
+point avec sa réponse à l'humain, puis les aperçus refaits et remontrés :
+
+- **04, la nage** : en g et d, Bowser s'arrête à chaque fin de coup de bras
+  (les autres directions, non) ; h est saccadé ;
+- **05, le coup de poing** : le glissé est réglé ; mais en g et bg, au
+  moment de donner le poing, il monte d'un coup de plusieurs pixels (ses
+  pieds le montrent) ; pas du côté droit ;
+- **07 bis, le saut tenu** : en hd, le saut est plus haut et bizarre ; pas
+  en hg ;
+- **14, les Bowser gros** : les réunir parmi ceux qui n'avaient pas déjà
+  été supprimés. L'ancien 32, « dans les flammes » (`b010_01`, `b010_02`,
+  `b022_02`), retiré à la demande de l'humain en D-0111, y était revenu
+  (J-2026-12-10-N) : les cases dans les flammes en sortent. Les rangées
+  jamais montrées (`b007_01`, `b066_02`, `b027`, `b119_03`, `b128`,
+  `b133_04`) restent : aucun aperçu supprimé ne les avait ; une lecture de
+  l'agent, à dire à l'humain ;
+- **29, les bras croisés** : mal ancré, Bowser se déplace sur le côté
+  pendant l'animation ;
+- **31** (ouvre grand la gueule, `b109`), **43** (bâille et s'assoupit,
+  `b117_01`) et **45** (à quatre pattes, `b107`, `b121`) : des Bowser
+  gros, à réunir à 14 ;
+- **47** : la séparation de l'ancien 55 est mal faite. `b151_01` a deux
+  animations : un bout où il tombe, un bout où il est étalé par terre ; un
+  bout de 47 va avec 48 (qui commence à quatre pattes, la pose où 47
+  s'effondre) ;
+- **la numérotation** : les aperçus réunis ou retirés ne laissent pas de
+  trou (C-0021@ef0ae50d) ; la page, `transitions.json` et `transitions.md` refaits ;
+  le journal dit l'ancien numéro de chacun.
+
 ## Fait quand
 
 - [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)

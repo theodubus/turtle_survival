@@ -195,3 +195,14 @@ de leur dossier) dit, pour chaque action, quand sa transition depuis ou vers
 la pose neutre ne se fait pas avec les images de la planche, ou n'existe
 pas ; une transition faite d'images empruntées à d'autres actions ou créées
 le dit aussi.
+
+## C-0021 — Quand des aperçus sont supprimés, les autres se renumérotent pour que les numéros se suivent
+
+> statut : en vigueur · source : D-0116 · date : 2026-12-10
+
+> « oublie pas de renuméroter si y'a des trucs a supprimer »
+
+Sur les aperçus des planches (D-0115, puis D-0116) : un aperçu retiré, ou
+réuni à un autre, ne laisse pas de trou ; les suivants se renumérotent, la
+page et le tableau des transitions avec eux, et le journal dit l'ancien
+numéro de chacun. Un bis garde le numéro de l'aperçu dont il est une version.
