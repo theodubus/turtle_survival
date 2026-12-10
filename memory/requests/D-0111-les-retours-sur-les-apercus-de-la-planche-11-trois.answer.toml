@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0111-les-retours-sur-les-apercus-de-la-planche-11-trois.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-10"
+canal = "conversation"
+citation = "5 nage : certaines animations ont l'air non centrées (ex haut trop a gauche, bas trop à droite, par rapport aux marqueurs bleus)\n\nAussi, le problème dont je te parlais pour bas esr aussi sur d'autres direction comme bg et bd\n\n6. Glissé : certains bougent encore pendant le poing, genre des animations du haut qui descendent  ou bd qui monte par ex, meme si a la fin de l'animation il revient a la position initiale\n\nLe coup de poing non glissé est un peu bref, son bras revient direct\n\n8 fait une version bis ou il saute un peu plus longtemps\n\n10 c'est stable mais pas tout a fait centré, beaucoup sont vers le bas je trouve\n\n11 g et d n'ont rien a voir avec b, tu peux enlever g et d.\nPour b, a un moment il mange, je veux bien une version bis ou juste avant il mange un champignon (on a l'animation pour ça)\n\n14 il va bien vite, images défilant trop vite ou manque d'images ?\n\n16 : décalage de pixels sur certaines direction (ou mauvais encrage causant la boule de bouger)\n\n23 : c'est pas une animation ça t'as du mélanger plusieurs bouts d'animations\nOn passe de 1 frame a plat ventre a se rouler, sans transition\n\n24 tu peux la supprimer celle la\n\n27 : c'est pas la meme que la 8 ?\n\n28 : mauvais engrage, ce qui fait bouger bowszr gauche droite sans raison\n\n29 idem\n\n30 : g et d ne sont pas alignés l'un sur l'autre\n\n32 tu peux la supprimer\n\n35 c'est pas la meme que la 1 ?\n\nTu peux lancer une session neuve pour resoudre ça"
+empreinte = "sha256:6970802e02b3cfc7c70b6447bbf5d213e0ddb7b38e539a3a0fdc55f8b875f380"

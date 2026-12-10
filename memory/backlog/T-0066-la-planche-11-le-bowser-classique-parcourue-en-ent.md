@@ -20,88 +20,44 @@ direction, une action), pour les frames à créer en recolorant.
 Aucune extraction dans `assets/` avant la réponse de l'humain
 (C-0014@ff8d2779).
 
-## Les retours de l'humain sur le premier jet (D-0107)
+## Les tours de retours déjà traités
 
-Le 9 décembre, sur les 55 aperçus (J-2026-12-08-N), le texte exact dans
-D-0107 ; « ni exhaustifs », ni une validation : une demande de correction
-(le centrage des cases ; 01 et 02 comparés aux planches extraites ; 04, 05,
-06, 07, 09 ; chaque GIF regardé frame après frame), détaillée dans
-J-2026-12-09-B et -C.
+Trois tours de l'humain sur les aperçus, chacun une demande de
+correction, ni exhaustive ni une validation, leur texte exact dans sa
+décision : D-0107 (le premier jet ; traité, J-2026-12-09-C), D-0109 (le
+centrage, la nage, les coups de poing, les carapaces, les transitions
+neutres ; traité, J-2026-12-09-H), D-0110 (la page qui dit les
+transitions, C-0020 ; la nage de face ; le glissé qui dérive ; traité,
+J-2026-12-09-N). Validés : 00 (le calage), 10 (les carapaces qui ne se
+déplacent plus) ; 07, sa transition vers la pose neutre. Le joueur du
+jeu est Bowser (F-0008).
 
-Traités le 9 décembre, J-2026-12-09-C : chaque question répondue à
-l'humain, les défauts venus du montage corrigés (centrage des cases, 04
-réuni à 08, 05 la nage, 06 les deux coups, 09 la carapace, les boucles
-coupées) ; ceux de la planche dits (07, le glissement de 06). Reste
-l'avis de l'humain sur les aperçus corrigés.
+## Les retours de l'humain, troisième tour (D-0111)
 
-## Les retours de l'humain sur les aperçus corrigés (D-0109)
+Le 10 décembre, le texte exact dans D-0111@5ab73d10 ; à régler par une
+nouvelle session (J-2026-12-10-A), chaque point avec sa réponse à
+l'humain, puis les aperçus remontrés. 07 n'y est pas commenté.
 
-Le 9 décembre, le texte exact dans D-0109 ; à traiter par une nouvelle
-session, chaque question avec sa réponse à l'humain. Le joueur du jeu est
-Bowser, ses frames viennent de cette planche (F-0008).
-
-- **1, 2 et beaucoup d'autres : le centrage haut et bas.** Les profils (g,
-  d) semblent bas, ne touchant jamais le haut de la case, quand les autres
-  directions le touchent. L'aperçu pose les pieds sur le bas de la case :
-  est-ce optique, ou Bowser serait-il décentré en jeu ? `player.js` dessine
-  chaque image centrée sur la position du joueur, à une taille fixe : dire
-  comment les images actuelles (`assets/player`, 70 × 68) placent Bowser
-  dans leur cadre selon la direction, ce que ferait l'extraction, et
-  centrer l'aperçu comme le jeu centrera le joueur.
-- **5, la nage** : encore saccadée ; des frames manquent-elles ? Certaines
-  directions nagent plus vite que d'autres (6 à 10 frames par tour selon
-  la direction, toutes au même rythme), et il y a des sauts d'image.
-- **6, glissé** : à gauche et à droite, le retour à la pose du début est
-  presque un saut (3 frames de retour sur la planche) : code, frames
-  manquantes, ou autre ? **Sur place** : le retour n'est pas naturel ; les
-  deux jeux de frames sont-ils bien distincts ? Déjà vu (J-2026-12-09-F) :
-  la tenue l'est (2 frames contre 7), mais les retours `b016_41` à
-  `b016_48` redisent au pixel la fin du retour du glissé pour h, hd, bd, bg
-  et hg ; à vérifier pour d, b et g, et à dire à l'humain.
-- **7** : créer les frames de transition, T-0067.
-- **10** : certaines carapaces se déplacent en plus de tourner ; les
-  recaler sur le corps, comme le glissé (`suit`).
-- **Remarque générale : les transitions neutres.** Pour chaque aperçu,
-  dire si la planche a la transition depuis la pose neutre (debout) avant
-  l'action, et vers elle après ; l'humain en a besoin en jeu (« bowser
-  neutre > crache du feu > neutre »). Un tableau, action par action, avant
-  ou après, présente ou absente, avec les rangées qui la font.
-
-Traités le 9 décembre, J-2026-12-09-H : chaque question répondue à
-l'humain ; le centrage expliqué et montré (`00-calage`, les repères du point
-où le jeu centrera Bowser) ; la nage, chaque brasse dans le même temps ; les
-carapaces calées sur leur centre ; les coups de poing et les retours dits
-(des frames manquent, rien du montage) ; le tableau des transitions,
-`transitions.md`, fait par `transitions.py`. Reste l'avis de l'humain sur
-les aperçus.
-
-## Les retours de l'humain, deuxième tour (D-0110)
-
-Le 9 décembre, le texte exact dans D-0110 ; à régler par une nouvelle
-session (J-2026-12-09-L). 0 (le calage) et 10 (les carapaces) validés.
-
-- **Le README** (C-0020) : pour chaque aperçu, dire quand sa transition
-  depuis ou vers la pose neutre ne se fait pas avec les images de la
-  planche, ou n'existe pas (`transitions.md` le mesure, la page des aperçus
-  doit le dire), et quand elle est faite d'images empruntées ou créées.
-- **5, la nage de face (b)** : un bras (à droite sur l'image) monte et
-  descend lentement et reste en haut, l'autre redescend en une frame.
-  Manque de frames ou montage ? La rangée `b004_05` est jouée en aller et
-  retour (`1` à `6` puis `5` à `1`) : vérifier que c'est bien l'ordre de la
-  planche, ou si chaque bras a sa moitié du mouvement (les frames 1 à 6
-  pour l'un, d'autres pour l'autre), et regarder les autres directions.
-- **6, le coup glissé** : dans certaines directions Bowser se déplace
-  encore ; en hd, la pose neutre avant et après le coup n'est pas au même
-  endroit. Le retour du glissé est calé frame à frame (`suit`) et dérive :
-  le caler, comme le sur place, pour finir sur la pose du début
-  (`retour`), et vérifier chaque direction, le sur place aussi.
-
-Traités le 9 décembre, J-2026-12-09-N : la page des aperçus dit sous chaque
-GIF ses transitions neutres (`transitions.py` les range dans
-`transitions.json`) ; la nage de face, un manque de la planche, la frame 1
-tenue trois fois ; le coup de poing, glissé et sur place, calé sur le corps
-de bout en bout, revenu à sa place dans les seize cases. Reste l'avis de
-l'humain sur les aperçus.
+- **5, la nage** : des cases non centrées sur les repères bleus (h trop à
+  gauche, b trop à droite) ; et le bras qui rentre en une frame, vu en b,
+  l'est aussi en bg et bd.
+- **6, glissé** : Bowser bouge encore pendant le poing (le haut qui
+  descend, bd qui monte), même s'il finit à sa place ; **sur place** : le
+  coup est bref, le bras revient tout de suite.
+- **8** : une version bis où il reste plus longtemps en l'air.
+- **10** : stable mais pas tout à fait centré ; beaucoup trop bas.
+- **11** : retirer g et d, sans rapport avec b ; une version bis de b où,
+  juste avant de manger, il mange un champignon (une animation de la
+  planche).
+- **14** : trop rapide : images trop vite, ou images manquantes ?
+- **16** : un décalage de pixels dans certaines directions, ou un calage
+  qui fait bouger la boule.
+- **23** : pas une animation, des morceaux mêlés : une frame à plat ventre,
+  puis il se roule, sans transition.
+- **24** et **32** : à supprimer.
+- **27** : la même que 8 ? **35** : la même que 1 ? À comparer, et le dire.
+- **28** et **29** : un calage qui fait bouger Bowser de gauche à droite.
+- **30** : g et d pas alignés l'un sur l'autre.
 
 ## Fait quand
 
