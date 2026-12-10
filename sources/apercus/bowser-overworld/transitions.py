@@ -149,7 +149,7 @@ if __name__ == "__main__":
                    "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n\n"
                    "Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une\n"
                    "action à la pose debout (07, le souffle de feu), et en disant quand l'entrée d'une action n'est\n"
-                   "que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).\n")
+                   "que sa sortie jouée à l'envers (09).\n")
         for fichier, titre, mode, lignes in resultats:
             # le nom de l'aperçu, son titre est dans README.md
             page.write(f"\n## {fichier}\n\n| case | avant | après |\n| --- | --- | --- |\n")

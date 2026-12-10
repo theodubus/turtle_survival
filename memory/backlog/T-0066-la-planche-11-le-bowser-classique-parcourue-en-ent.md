@@ -38,23 +38,24 @@ Validés : 00 (le calage), 10 (les carapaces qui ne se déplacent plus) ;
 
 ## Les retours de l'humain, quatrième tour (D-0114)
 
-Le 10 décembre, le texte exact dans D-0114 ; à régler par une session
-neuve, chaque point avec sa réponse à l'humain, puis les aperçus refaits
-et remontrés. Validés : 05 b (la brasse de face en miroir), 06, 07, 08 et
-08 bis, 11 et 11 bis, 16. À faire :
+Le 10 décembre, le texte exact dans D-0114. Validés : 05 b (la brasse de
+face en miroir), 06, 07, 08 et 08 bis, 11 et 11 bis, 16. Traités le même
+jour (J-2026-12-10-I), les aperçus refaits attendent l'avis de l'humain :
 
-- **la taille** : certains aperçus sont tout petits, avec ou sans bis (la
-  nage) : les agrandir, quitte à mettre la version normale et la bis
-  l'une au-dessus de l'autre, et non côte à côte ;
-- **05, bd et bg** : dessiner les frames qui manquent au bras de la nage
-  (l'humain d'accord) ;
-- **14** : tenter de créer les frames qui manquent au demi-tour ;
-- **16** : ces frames sont déjà dans le jeu : les comparer à celles qui y
-  sont ;
-- **27** : à supprimer ;
-- **28** : la case se centre sur tout ce qu'elle montre, champignon
-  compris, quand il faut la centrer sur Bowser : il y est décalé vers la
-  droite ; voir aussi 11 bis et 29, qui tiennent un objet.
+- **la taille** : la page réduisait les GIF plus larges que sa colonne
+  (06 avait 2202 px, 05 1146, à cause d'une légende) ; aucun ne dépasse
+  plus 720 px : titres et légendes pliés, cases à la ligne, le coup de
+  poing sur place sous le glissé ;
+- **05, bd et bg** : une frame créée, le bras du fond à mi-chemin, jouée
+  quand il sort et quand il rentre ; bg en est le miroir ;
+- **14** : deux frames créées, le poing qui monte entre le demi-tour et
+  le bras levé ;
+- **16** : les 48 images d'`assets/boule` sont, au pixel, les frames de
+  `b073_01` à `b073_04` ; les trois autres séries ne sont pas dans le
+  jeu ; la légende le dit ;
+- **27** : retiré ;
+- **28** : centré sur ses pieds, et non sur la masse de tout ce que
+  montre la case ; 11 bis et 29 de même.
 
 ## Fait quand
 

@@ -5,8 +5,13 @@ une action par GIF, ses directions dedans. Sous chaque case, sa direction et les
 de la recette `possibilites.json` qu'elle joue. Chaque case est centrée sur le centre des
 pixels pleins de Bowser, sa masse, et non sur le milieu de sa boîte, qu'un bras tendu élargit :
 dans une action, Bowser tel qu'il commence ; dans une boucle, en moyenne sur toutes ses frames.
-Ses pieds sont sur le bas de la case, sauf en 10, où la carapace qui culbute en l'air est
-centrée en hauteur sur le repère du centre.
+En 11 bis, 28 et 29, où il tient quelque chose devant lui, la case est centrée sur ses pieds :
+l'objet ne compte pas (D-0114). Ses pieds sont sur le bas de la case, sauf en 10, où la carapace
+qui culbute en l'air est centrée en hauteur sur le repère du centre.
+
+Un aperçu ne dépasse pas 720 px de large, pour que la page ne le réduise pas : son titre et ses
+légendes se plient, ses cases passent à la ligne ; en 06, le coup de poing sur place est sous le
+glissé (D-0114).
 
 Les traits bleus sur les bords d'une case : en haut et en bas, le milieu de Bowser ; à gauche
 et à droite, la hauteur du point où le jeu centrerait son image, 32 px au-dessus de ses pieds
@@ -22,8 +27,16 @@ dans le même temps, quel que soit son nombre de frames.
 Il n'y a plus de 04 : la réception qu'il montrait est la fin du saut, réunie à 08 (D-0107).
 Ni de 23, de 24, de 32 et de 35 (D-0111) : 23 n'était pas une animation, deux poses sans lien
 (`b139_01`, à plat ventre, puis roulé en boule) ; 35 redisait la marche de face de 01
-(`b001_05`), frame pour frame, au contour près ; 24 et 32, à la demande de l'humain. 08 bis et
-11 bis sont des versions de 08 et de 11.
+(`b001_05`), frame pour frame, au contour près ; 24 et 32, à la demande de l'humain. Ni de 27,
+à la demande de l'humain (D-0114). 08 bis et 11 bis sont des versions de 08 et de 11.
+
+Des frames créées, qui ne sont pas sur la planche, et que la légende de leur case nomme : en 05,
+la brasse de face (b), et en bd et bg le bras du fond à mi-chemin, quand il sort et quand il
+rentre ; en 07, Bowser qui se redresse après le souffle (d, b, g) ; en 14, le poing qui monte
+entre le demi-tour et le bras levé.
+
+En 16, les quatre premières séries sont déjà dans le jeu (`assets/boule`), au pixel ; sa légende
+dit dans quelles directions.
 
 Sous chaque aperçu, ses transitions depuis et vers la pose neutre (debout, ou qui respire),
 avec les seules images de la planche (C-0020) : **directe**, l'action part de la pose neutre
@@ -63,9 +76,9 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h, bd, b, bg ; impossible avec les images de la planche : hd, d, g, hg
 - et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (b)
 
-## 06 — Coup de poing, huit directions, de deux façons : à gauche glissé (arme, frappe, tient le poing en glissant en avant, revient), à droite sur place (arme, frappe, tient, revient)
+## 06 — Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en glissant en avant, revient), en bas sur place (arme, frappe, tient, revient)
 
-![Coup de poing, huit directions, de deux façons : à gauche glissé (arme, frappe, tient le poing en glissant en avant, revient), à droite sur place (arme, frappe, tient, revient)](06-coup-de-poing.gif)
+![Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en glissant en avant, revient), en bas sur place (arme, frappe, tient, revient)](06-coup-de-poing.gif)
 
 - depuis la pose neutre, avant l'action : un saut d'une frame : glissé (h, hd, bd, b, bg, g), sur place (h, hd, bd, b, bg, g) ; impossible avec les images de la planche : glissé (d, hg), sur place (d, hg)
 - vers la pose neutre, après : un saut d'une frame : glissé (h, hd, bd, b, bg, g, hg), sur place (h, hd, d, bd, b, bg, g, hg) ; impossible avec les images de la planche : glissé (d)
@@ -207,14 +220,6 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 ![Serre les poings, en garde, dans quatre directions ; de trois quarts aussi (bd), deux versions, et une où il serre les dents, puis rejette la tête en arrière, un poing devant le visage](26-poings-serres.gif)
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h ; impossible avec les images de la planche : d, b, g, bd (b124_01, b125_01, b131_01)
-
-## 27 — De profil, s'accroupit et saute en tendant le bras vers le haut, la main ouverte, à droite et à gauche ; la retombée est l'élan joué à l'envers
-
-![De profil, s'accroupit et saute en tendant le bras vers le haut, la main ouverte, à droite et à gauche ; la retombée est l'élan joué à l'envers](27-saute-de-profil.gif)
-
-- depuis la pose neutre, avant l'action : un saut d'une frame dans chaque case
-- vers la pose neutre, après : un saut d'une frame dans chaque case
-- la sortie n'est pas sur la planche : c'est l'entrée jouée à l'envers (d, g)
 
 ## 28 — Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de 11 bis
 
