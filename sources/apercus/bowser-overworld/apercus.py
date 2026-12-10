@@ -221,13 +221,16 @@ ACTIONS = [
      # du début (retour)
      # (retour). La tenue du glissé, deux ou trois images qui reviennent (le poing qui vibre), reste en
      # place, et l'écart ne se répartit que sur le retour qui la suit : réparti sur la tenue aussi, Bowser y
-     # montait ou descendait pendant le poing (D-0111). Le sur place tient son poing trois fois plus
-     # longtemps que sur la planche, deux images jouées trois fois : son bras revenait aussitôt (D-0111)
+     # montait ou descendait pendant le poing (D-0111). La tenue du sur place n'a que deux images sur la
+     # planche, la frappe (il se fend en avant) puis le poing tenu : la frappe une fois, le poing tenu cinq,
+     # six frames comme le glissé ; son bras revenait aussitôt (D-0111). Rejouées ensemble, les deux images
+     # le faisaient frapper trois fois (la revue, passe 6)
      "action", [((ROSE[d][0], ROSE[d][1]), f"glissé · {d} · {R(16, k + 1)} {R(16, k + 9)}",
                  [T(R(16, k + 1), suit=True), T(R(16, k + 9), fin="tenue", suit=True),
                   T(R(16, k + 9), debut="tenue", suit=True, retour=True)], False) for k, d in enumerate(HUIT)]
-               + [((ROSE[d][0] + 3, ROSE[d][1]), f"sur place · {d} · {R(16, k + 25)} {R(16, k + 33)} (3 fois) {R(16, k + 41)}",
-                   [T(R(16, k + 25), suit=True), T(R(16, k + 33), suit=True, fois=3), T(R(16, k + 41), suit=True, retour=True)], False)
+               + [((ROSE[d][0] + 3, ROSE[d][1]), f"sur place · {d} · {R(16, k + 25)} {R(16, k + 33)} (2 : 5 fois) {R(16, k + 41)}",
+                   [T(R(16, k + 25), suit=True), T(R(16, k + 33), 1, 1, suit=True), T(R(16, k + 33), 2, 2, suit=True, fois=5),
+                    T(R(16, k + 41), suit=True, retour=True)], False)
                   for k, d in enumerate(HUIT)]),
     ("07-souffle-de-feu", "Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, "
      "revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent",
@@ -323,7 +326,7 @@ ACTIONS = [
      "à gauche ; la retombée est l'élan joué à l'envers",
      "action", [(k, f"{d} · {R(38, k + 1)}, puis à l'envers", [T(R(38, k + 1)), T(R(38, k + 1), envers=True)], False)
                 for k, d in enumerate(["d", "g"])]),
-    ("28-avale-une-boule", "Tient une boule brune contre lui, la porte à sa bouche et l'avale (de face)",
+    ("28-avale-une-boule", "Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de 11 bis",
      # ses cases sont mal posées sur la planche (tout le sprite bouge, pieds compris, de 1 à 4 px) : calées
      # par les pieds (D-0111), comme 29
      "action", [(0, "b039_02 b039_03", [T(R(39, 2), cale="sol"), T(R(39, 3), cale="sol")], False)]),

@@ -47,3 +47,6 @@ Commits : bf65ae8..78362d3 + arbre de travail 66bc9fc46916
 ### Passe 6 — 2026-12-10
 
 Commits : 71a229f..9785f53
+- Bloquant : la tenue du coup de poing sur place rejouait la frappe avec le poing tenu, Bowser frappait trois fois
+- Bloquant : la page des aperçus et le tableau des transitions pas refaits dans la plage relue (refaits depuis, 68aa79b)
+- Ouvre : rien

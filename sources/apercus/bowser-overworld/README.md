@@ -216,9 +216,9 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 - vers la pose neutre, après : un saut d'une frame dans chaque case
 - la sortie n'est pas sur la planche : c'est l'entrée jouée à l'envers (d, g)
 
-## 28 — Tient une boule brune contre lui, la porte à sa bouche et l'avale (de face)
+## 28 — Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de 11 bis
 
-![Tient une boule brune contre lui, la porte à sa bouche et l'avale (de face)](28-avale-une-boule.gif)
+![Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de 11 bis](28-avale-une-boule.gif)
 
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche

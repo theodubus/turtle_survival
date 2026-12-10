@@ -92,14 +92,14 @@ que sa sortie jouée à l'envers (09), ou sa sortie son entrée (27).
 | glissé · bg · b016_06 b016_14 | proche (0.53, première ~ debout bg) | proche (0.61, dernière ~ debout bg) |
 | glissé · g · b016_07 b016_15 | proche (0.62, première ~ debout g) | proche (0.58, dernière ~ debout g) |
 | glissé · hg · b016_08 b016_16 | non (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
-| sur place · h · b016_25 b016_33 (3 fois) b016_41 | proche (0.51, première ~ respire h) | proche (0.49, dernière ~ debout h) |
-| sur place · hd · b016_26 b016_34 (3 fois) b016_42 | proche (0.48, première ~ respire hd) | proche (0.59, dernière ~ respire hd) |
-| sur place · d · b016_27 b016_35 (3 fois) b016_43 | non (0.25, première ~ debout d) | proche (0.44, dernière ~ debout d) |
-| sur place · bd · b016_28 b016_36 (3 fois) b016_44 | proche (0.45, première ~ debout bd) | proche (0.46, dernière ~ debout bd) |
-| sur place · b · b016_29 b016_37 (3 fois) b016_45 | proche (0.45, première ~ debout b) | proche (0.44, dernière ~ debout b) |
-| sur place · bg · b016_30 b016_38 (3 fois) b016_46 | proche (0.53, première ~ debout bg) | proche (0.61, dernière ~ debout bg) |
-| sur place · g · b016_31 b016_39 (3 fois) b016_47 | proche (0.62, première ~ debout g) | proche (0.59, dernière ~ debout g) |
-| sur place · hg · b016_32 b016_40 (3 fois) b016_48 | non (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
+| sur place · h · b016_25 b016_33 (2 : 5 fois) b016_41 | proche (0.51, première ~ respire h) | proche (0.49, dernière ~ debout h) |
+| sur place · hd · b016_26 b016_34 (2 : 5 fois) b016_42 | proche (0.48, première ~ respire hd) | proche (0.59, dernière ~ respire hd) |
+| sur place · d · b016_27 b016_35 (2 : 5 fois) b016_43 | non (0.25, première ~ debout d) | proche (0.44, dernière ~ debout d) |
+| sur place · bd · b016_28 b016_36 (2 : 5 fois) b016_44 | proche (0.45, première ~ debout bd) | proche (0.46, dernière ~ debout bd) |
+| sur place · b · b016_29 b016_37 (2 : 5 fois) b016_45 | proche (0.45, première ~ debout b) | proche (0.44, dernière ~ debout b) |
+| sur place · bg · b016_30 b016_38 (2 : 5 fois) b016_46 | proche (0.53, première ~ debout bg) | proche (0.61, dernière ~ debout bg) |
+| sur place · g · b016_31 b016_39 (2 : 5 fois) b016_47 | proche (0.62, première ~ debout g) | proche (0.59, dernière ~ debout g) |
+| sur place · hg · b016_32 b016_40 (2 : 5 fois) b016_48 | non (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
 
 ## 07-souffle-de-feu
 
