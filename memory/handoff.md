@@ -1,0 +1,7 @@
+<!-- socle: couche=passation zone=publique -->
+# Passation
+
+> écrite : 2026-12-10T09:24:37Z · branche : ccr-ee8a4715-9j0gcp · chaîne : 0
+> départ : 2026-12-10T09:26:00Z · utilisation : 21 % @ 2026-12-10T11:40:00Z, 25 % @ 2026-12-15T20:00:00Z · coût : 21 % (L-0026), 7 % (L-0030)
+
+Ce qui attend : L-0033, la planche 11 : les retours de l'humain D-0111, rangés dans T-0066 (section « Les retours de l'humain, troisième tour ») : 5, la nage (cases pas centrées sur les repères bleus, h à gauche, b à droite ; le bras qui rentre en une frame, aussi en bg et bd) ; 6 (le glissé qui bouge pendant le poing, le haut qui descend, bd qui monte ; le sur place trop bref) ; 8 bis, plus longtemps en l'air ; 10, trop bas ; 11 sans g ni d, et un bis de b qui mange d'abord un champignon ; 14 trop rapide ; 16, la boule qui bouge ; 23 à refaire ou retirer ; 24 et 32 supprimés ; 27 et 35 comparés à 8 et 1 ; 28, 29 (Bowser qui bouge de gauche à droite) ; 30 (g et d pas alignés). Chaque point avec sa réponse à l'humain, puis les aperçus refaits et remontrés, la page et transitions.json refaits (transitions.py). T-0067 attend l'avis de l'humain sur les frames créées de 07. La méthode : J-2026-12-09-H, -N, J-2026-12-10-A. Aucune extraction dans assets/ avant la validation de l'humain. La pull request theodubus/turtle_survival#33, sur cette branche, CI verte, revue faite : à continuer, et à fusionner à la clôture du lot. La planche 9 après (T-0065). B-0041 et B-0042 sont à l'humain.
