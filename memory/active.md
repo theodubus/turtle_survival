@@ -18,6 +18,9 @@ Le joueur est Bowser (F-0008).
 Branches à supprimer, que l'origine refuse aux sessions : `ccr-30553fdd-xcu3cm`,
 étiquetée d'abord (D-0108, B-0041) ; `ccr-de6bf392-p87buw` (B-0042).
 
+Attend l'humain : D-0113, admettre sans test 7e2f046, titré « fix: » à
+tort ; la CI de theodubus/turtle_survival#33 rouge jusque-là.
+
 ## Prochaines étapes
 
 1. Les aperçus refaits (J-2026-12-10-C) remontrés à l'humain, avec la
