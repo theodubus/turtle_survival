@@ -29,6 +29,6 @@ Branches à supprimer, que l'origine refuse aux sessions : `ccr-30553fdd-xcu3cm`
 
 1. L'humain regarde les aperçus refaits de D-0115 (13, 14, 41, 47, 48, la
    renumérotation) ; ses retours, s'il en a, à traiter.
-2. #33 fusionnée, la pull request de cette branche ; les planches 9 et 11
-   tranchées (T-0065), l'extraction dans `assets/` (frames créées par
-   l'outil, ADR-0008), la clôture du lot et sa fusion.
+2. Les planches 9 et 11 tranchées (T-0065), l'extraction dans `assets/`
+   (ADR-0008), la clôture du lot ; l'agent fusionne #33, puis la pull
+   request de cette branche (J-2026-12-10-M).
