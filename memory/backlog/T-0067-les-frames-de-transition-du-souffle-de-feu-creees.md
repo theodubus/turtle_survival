@@ -1,0 +1,49 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0067 — Les frames de transition du souffle de feu créées : de la pose debout au souffle, et du souffle à la pose debout, dans les huit directions (D-0109)
+
+> statut : ouvert · origine : J-2026-12-09-F · besoin : B-0028 · après : T-0066 · lu : backlog@49cc34ce
+
+L'humain, sur l'aperçu 07 (D-0109) : « Ok crées les frames ». La planche
+n'a pas de quoi relier le souffle de feu à la pose debout : son début
+(`b017_01` à `b017_08`) ne part pas de la pose debout, et son retour
+(`b017_17` à `b017_24`, 2 frames en d et g, 4 ailleurs) s'arrête avant
+elle ; la recherche par vignettes sur toute la planche ne trouve rien qui
+les complète (J-2026-12-09-C). Les frames qui manquent se créent, à partir
+des frames de la planche (la pose debout `b001_09`, la respiration `b061`,
+le début et la fin du souffle), d'abord dans l'aperçu 07, puis, une fois
+validées, dans l'outil par un module de création que la recette nomme
+(ADR-0008@2fdf3b74). Ce que l'inventaire de T-0066 (les transitions vers
+et depuis la pose neutre, action par action) trouvera d'autre à créer
+s'ajoute ici ou dans une tâche sœur.
+
+Le 9 décembre, J-2026-12-09-H : avant de créer, une recherche sur toutes
+les frames de la planche trouve, dans chaque direction, des frames d'autres
+actions entre la pose debout et le souffle (parler, rugir, respirer, serrer
+les poings) ; 07 va maintenant de la pose debout à la pose debout avec
+elles, nommées dans sa légende. Aucune frame créée : l'humain dit si ces
+raccords suffisent, ou s'il faut en dessiner.
+
+Le 9 décembre, D-0110 (J-2026-12-09-L) : « ok pour la transition vers
+neutre mais on a toujours le problème où apres avoir fini de cracher du
+feu il se resdresse direct sur certaines directions (ex g/d), tu devais
+pas créer des frames par rapport à ce problème ? ». Les raccords d'autres
+actions gardent la transition vers la pose neutre ; reste à créer les
+frames où Bowser se redresse après le souffle, en d et g d'abord
+(`b017_19`, 2 frames, puis `b043_01#2` : le corps penché se relève d'un
+coup), puis dans chaque direction où ce saut se voit (le film de chaque
+case, frame après frame) : un entre-deux composé de morceaux des frames de
+la planche, comme les frames créées du magikoopa (ADR-0008), marqué dans la
+légende.
+
+Fait le 9 décembre, J-2026-12-09-N : deux frames créées en d (g, son
+miroir) et en b, la fin du retour étirée de 2 puis de 4 px, ses jambes qui
+se déplient (`CREEES`, `etirer`) ; ailleurs, la fin du retour est déjà à
+2 px au plus de la hauteur de la frame qui suit. Le souffle calé par les
+pieds, ou par le centre des pixels pleins de trois quarts. Validé par
+l'humain le 10 décembre (D-0112, J-2026-12-10-D) ; leur module dans
+l'outil vient avec l'extraction (ADR-0008).
+
+## Fait quand
+
+- [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
+- [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)

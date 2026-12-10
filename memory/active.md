@@ -5,30 +5,28 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-La mise à jour du socle (J-2026-12-08-A) : D-0103 validée
-(J-2026-12-08-B) ; la porte passée, l'humain fusionne. La planche 9
-après (D-0104).
-
 B-0028 : les planches, une à une selon C-0014@ff8d2779 ; les 1 à 8
-faites (la 7 par L-0030, theodubus/turtle_survival#31, J-2026-12-04-AD).
+faites. La planche 9 de côté jusqu'à la fin de la 11, pour y recycler ses frames
+(D-0102, D-0104, D-0112) : L-0031 et L-0032
+`bloqué`, après L-0033 ; T-0065 après T-0066.
 
-La planche 9 (`dark-bowser.png`) de côté, rien de tranché (D-0102) :
-L-0031 et L-0032 `bloqué`, après L-0033 ; T-0065, l'humain qui tranche,
-après T-0066.
+L-0033, le Bowser classique (planche 11), en cours : T-0066, T-0067. 53
+GIF dans `sources/apercus/bowser-overworld/` ; les retours de D-0107,
+D-0109, D-0110 et D-0111 traités (J-2026-12-09-C, -H, -N, J-2026-12-10-C) ;
+ceux de D-0114 à régler par une session neuve (J-2026-12-10-G).
+Le joueur est Bowser (F-0008).
 
-L-0033, le Bowser classique (planche 11, `bowser-overworld.png`), en
-cours : T-0066. Faits : la planche parcourue en entier, 609 rangées en 176
-blocs, `b<bloc>_<rangée>` ; la recette d'aperçu et ses deux tests ; le
-relevé (J-2026-12-05-F) ; vingt et un GIF dans
-`sources/apercus/bowser-overworld/` (J-2026-12-05-G, -H, -I).
+Branches à supprimer, que l'origine refuse aux sessions : `ccr-30553fdd-xcu3cm`,
+étiquetée d'abord (D-0108, B-0041) ; `ccr-de6bf392-p87buw` (B-0042).
+
 
 ## Prochaines étapes
 
-1. La recette d'aperçu : couper au pas de leurs sprites les bandes de
-   sprites joints (J-2026-12-05-I, la liste), l'exception du test pour les
-   cellules jointives ; puis le GIF des feuilles (`b118_01`, `b126_01`,
-   `b127_02`, `b127_03`).
-2. Les aperçus du relevé qui manquent (J-2026-12-05-H, « Restent »).
-3. La revue du lot (plus de 150 lignes : un relecteur sans contexte),
-   puis montrer les aperçus à l'humain ; il tranche les planches 9 et 11
-   (T-0065) ; puis l'extraction, la pull request et sa fusion.
+1. Les retours de D-0114, rangés dans T-0066 : agrandir les aperçus (le
+   bis sous le normal), dessiner les frames de la nage bd et bg, en créer
+   pour 14, comparer 16 aux frames du jeu, retirer 27, centrer 28 sur
+   Bowser ; puis les aperçus remontrés.
+2. Les planches 9 et 11 tranchées (T-0065), l'extraction dans `assets/`
+   (le centre du cadre à 32 px au-dessus des pieds ; les frames créées par
+   un module de l'outil, ADR-0008), la clôture du lot et la fusion de
+   theodubus/turtle_survival#33.

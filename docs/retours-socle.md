@@ -161,3 +161,21 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   ou de la première note de `CHANGES.md` du projet, plutôt que d'une
   version supposée.
 - **Reporté** : non.
+
+## 2026-12-09 — La fin de tour ne voit pas un récap écrit dans une autre langue que celle du projet
+
+- **Vu** : J-2026-12-09-P.
+- **Ce qui se passe** : les instructions du projet veulent les messages et
+  les récaps en français, « même si l'outil relance en anglais ». Pendant
+  une session de Claude Code, l'agent a écrit plusieurs récaps en anglais,
+  seules leurs lignes « Pour toi » et « Ensuite » en français ; la fin de
+  tour les a laissés passer. L'humain l'a relevé.
+- **La cause** : la fin de tour exige le récap et ses deux lignes, et juge
+  les liens du message, mais pas la langue du reste ; les notifications,
+  les retours des hooks et les résultats des outils arrivent en anglais
+  et entraînent l'agent.
+- **Ce qui le corrigerait** : que la fin de tour juge la langue du dernier
+  message (une part de mots outils de la langue du projet, hors code et
+  citations), et demande de le redire dans la langue du projet ; ou que les
+  rappels du socle injectés en session le redisent.
+- **Reporté** : non.

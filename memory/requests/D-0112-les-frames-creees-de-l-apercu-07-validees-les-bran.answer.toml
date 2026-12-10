@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0112-les-frames-creees-de-l-apercu-07-validees-les-bran.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-10"
+canal = "conversation"
+citation = "07 ok pour les frames créées\n\nLa branche j'ai pas encore mon pc je supprimerai plus tard \n\nLa planche 9 reste en attente jusqu'à ce qu'on ait terminé la 11 : comme la 11 est plus fournie le but est de recycler des frames de la 11 pour créer de potentielles images manquantes lorsqu'on fera la 9\n\nTu peux transmettre ça a la session si elle a commencé"
+empreinte = "sha256:b78982d957730038091bdf942e66d49e00822fcf3981fe35cca7f2a12adc190c"

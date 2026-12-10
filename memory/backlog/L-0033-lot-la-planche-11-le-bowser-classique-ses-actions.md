@@ -9,3 +9,44 @@ aperçus animés complets (C-0019@7975822a). Fichiers : une recette d'aperçu
 et un script sous `sources/apercus/`, `tests/planches.test.js`, le
 journal. Il ne suit ni L-0031 ni L-0032 : la planche 9 est de côté, ses
 tâches attendent l'humain (T-0065), qui tranchera après ce lot.
+
+## Revues
+
+### Passe 1 — 2026-12-08
+
+Commits : 269f1c8..3c616a6
+- Bloquant : une même action répartie entre deux GIF selon sa direction (le rire en 11 et 42, la parole en 40 et 41), contre C-0019@7975822a
+- Ouvre : rien
+
+### Passe 2 — 2026-12-08
+
+Commits : dc68817..73cb3cb
+- Relue par l'agent (dossier court, moins de 150 lignes) : aucun constat
+- Ouvre : rien
+
+### Passe 3 — 2026-12-09
+
+Commits : a3464c8..eb47082
+- Relue par l'agent (dossier court, 146 lignes d'un script hors du jeu) : un commentaire de SUIT qui décrivait l'ancienne recherche, corrigé ; aucun bloquant
+- Ouvre : rien
+
+### Passe 4 — 2026-12-09
+
+Commits : 76f4c7e..37410ef
+- Bloquant : le tableau des transitions annoncé n'était pas dans le lot relu (commité depuis, 82a7274)
+- Bloquant : le tableau juge le montage de l'aperçu, pas la planche : 07 « oui » par ses raccords, l'entrée de 09 et 27 qui n'est que leur sortie à l'envers
+- Ouvre : rien
+
+### Passe 5 — 2026-12-09
+
+Commits : bf65ae8..78362d3 + arbre de travail 66bc9fc46916
+- Bloquant : 07 de trois quarts calé par le centre des pixels pleins, Bowser décolle de 5 à 7 px en s'accroupissant
+- Bloquant : la page des aperçus confond des cases de même nom (40, 53)
+- Ouvre : rien
+
+### Passe 6 — 2026-12-10
+
+Commits : 71a229f..9785f53
+- Bloquant : la tenue du coup de poing sur place rejouait la frappe avec le poing tenu, Bowser frappait trois fois
+- Bloquant : la page des aperçus et le tableau des transitions pas refaits dans la plage relue (refaits depuis, 68aa79b)
+- Ouvre : rien

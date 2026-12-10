@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0114-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-10"
+canal = "conversation"
+citation = "Certains appercus sont tout petits, aggrandis les (quitte a mettre les version normales et bis une au dessus de l'autre et non à côté)\nCertains n'ont oas de bis et pourtant sont petits, comme la nage\n\n5 je valide B\nEt si la solution est de dessiner des frames pour bd/bg alors ok faisons le \n\n6 ok c'est bien\n7 c'est bien aussi \n8 8 bis ok\n11 et 11 bis ok\n14 tente la creation de frames\n16 ok, juste ces frames font aussi deja partie du jeu, compare celles ci a celles existantes\n27 tu peux supprimer \n28 : tu centres par rapport a tout le contenu (y compris le champignon) alors qu'il faut centrer par rapport à bowser (ici, bowser est donc décalé vers la droite)\n\nConsigne et prépare une passation manuelle\n\nD0113 valider"
+empreinte = "sha256:392d7e506cf14abcbd06a444e982a9d3b203ca77b66241f14fa3d456e14d0695"
