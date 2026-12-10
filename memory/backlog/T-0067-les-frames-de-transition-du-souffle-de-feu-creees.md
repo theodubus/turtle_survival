@@ -39,10 +39,11 @@ Fait le 9 décembre, J-2026-12-09-N : deux frames créées en d (g, son
 miroir) et en b, la fin du retour étirée de 2 puis de 4 px, ses jambes qui
 se déplient (`CREEES`, `etirer`) ; ailleurs, la fin du retour est déjà à
 2 px au plus de la hauteur de la frame qui suit. Le souffle calé par les
-pieds, ou par le centre des pixels pleins de trois quarts. Reste l'avis de
-l'humain.
+pieds, ou par le centre des pixels pleins de trois quarts. Validé par
+l'humain le 10 décembre (D-0112, J-2026-12-10-D) ; leur module dans
+l'outil vient avec l'extraction (ADR-0008).
 
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
-- [ ] l'humain a vu l'aperçu 07 et validé les frames créées
+- [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)
