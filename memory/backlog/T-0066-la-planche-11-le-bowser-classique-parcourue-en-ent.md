@@ -22,42 +22,19 @@ Aucune extraction dans `assets/` avant la réponse de l'humain
 
 ## Les tours de retours déjà traités
 
-Trois tours de l'humain sur les aperçus, chacun une demande de
+Quatre tours de l'humain sur les aperçus, chacun une demande de
 correction, ni exhaustive ni une validation, leur texte exact dans sa
 décision : D-0107 (le premier jet ; traité, J-2026-12-09-C), D-0109 (le
 centrage, la nage, les coups de poing, les carapaces, les transitions
 neutres ; traité, J-2026-12-09-H), D-0110 (la page qui dit les
 transitions, C-0020 ; la nage de face ; le glissé qui dérive ; traité,
-J-2026-12-09-N). Validés : 00 (le calage), 10 (les carapaces qui ne se
-déplacent plus) ; 07, sa transition vers la pose neutre. Le joueur du
-jeu est Bowser (F-0008).
-
-## Les retours de l'humain, troisième tour (D-0111)
-
-Le 10 décembre, le texte exact dans D-0111@5ab73d10 ; à régler par une
-nouvelle session (J-2026-12-10-A), chaque point avec sa réponse à
-l'humain, puis les aperçus remontrés. 07 n'y est pas commenté.
-
-- **5, la nage** : des cases non centrées sur les repères bleus (h trop à
-  gauche, b trop à droite) ; et le bras qui rentre en une frame, vu en b,
-  l'est aussi en bg et bd.
-- **6, glissé** : Bowser bouge encore pendant le poing (le haut qui
-  descend, bd qui monte), même s'il finit à sa place ; **sur place** : le
-  coup est bref, le bras revient tout de suite.
-- **8** : une version bis où il reste plus longtemps en l'air.
-- **10** : stable mais pas tout à fait centré ; beaucoup trop bas.
-- **11** : retirer g et d, sans rapport avec b ; une version bis de b où,
-  juste avant de manger, il mange un champignon (une animation de la
-  planche).
-- **14** : trop rapide : images trop vite, ou images manquantes ?
-- **16** : un décalage de pixels dans certaines directions, ou un calage
-  qui fait bouger la boule.
-- **23** : pas une animation, des morceaux mêlés : une frame à plat ventre,
-  puis il se roule, sans transition.
-- **24** et **32** : à supprimer.
-- **27** : la même que 8 ? **35** : la même que 1 ? À comparer, et le dire.
-- **28** et **29** : un calage qui fait bouger Bowser de gauche à droite.
-- **30** : g et d pas alignés l'un sur l'autre.
+J-2026-12-09-N), D-0111@5ab73d10 (le centrage, la brasse de trois quarts
+et de face, la tenue du poing, 08 bis, 11 bis, des calages, des aperçus
+retirés ou comparés ; traité, J-2026-12-10-C ; en bd et bg, le bras qui
+rentre en une frame reste : la planche n'a rien entre les deux).
+Validés : 00 (le calage), 10 (les carapaces qui ne se déplacent plus) ;
+07, sa transition vers la pose neutre. Le joueur du jeu est Bowser
+(F-0008). Les aperçus refaits attendent l'avis de l'humain.
 
 ## Fait quand
 

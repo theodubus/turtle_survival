@@ -2,8 +2,11 @@
 
 Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,
 une action par GIF, ses directions dedans. Sous chaque case, sa direction et les rangées
-de la recette `possibilites.json` qu'elle joue. Chaque case est centrée sur Bowser tel qu'il
-commence, ses pieds sur le bas de la case.
+de la recette `possibilites.json` qu'elle joue. Chaque case est centrée sur le centre des
+pixels pleins de Bowser, sa masse, et non sur le milieu de sa boîte, qu'un bras tendu élargit :
+dans une action, Bowser tel qu'il commence ; dans une boucle, en moyenne sur toutes ses frames.
+Ses pieds sont sur le bas de la case, sauf en 10, où la carapace qui culbute en l'air est
+centrée en hauteur sur le repère du centre.
 
 Les traits bleus sur les bords d'une case : en haut et en bas, le milieu de Bowser ; à gauche
 et à droite, la hauteur du point où le jeu centrerait son image, 32 px au-dessus de ses pieds
@@ -17,6 +20,10 @@ Le rythme est celui de l'aperçu, pas celui du jeu ; dans 05, chaque direction f
 dans le même temps, quel que soit son nombre de frames.
 
 Il n'y a plus de 04 : la réception qu'il montrait est la fin du saut, réunie à 08 (D-0107).
+Ni de 23, de 24, de 32 et de 35 (D-0111) : 23 n'était pas une animation, deux poses sans lien
+(`b139_01`, à plat ventre, puis roulé en boule) ; 35 redisait la marche de face de 01
+(`b001_05`), frame pour frame, au contour près ; 24 et 32, à la demande de l'humain. 08 bis et
+11 bis sont des versions de 08 et de 11.
 
 Sous chaque aperçu, ses transitions depuis et vers la pose neutre (debout, ou qui respire),
 avec les seules images de la planche (C-0020) : **directe**, l'action part de la pose neutre
@@ -78,6 +85,10 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 - depuis la pose neutre, avant l'action : directe : hd, hg ; un saut d'une frame : h, d, bd, b, bg, g
 - vers la pose neutre, après : directe : h ; un saut d'une frame : hd, d, bd, b, bg, g, hg
 
+## 08 bis — Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu
+
+![Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu](08bis-saute-plus-longtemps.gif)
+
 ## 09 — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers
 
 ![Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers](09-carapace.gif)
@@ -92,12 +103,16 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : impossible avec les images de la planche dans chaque case
 
-## 11 — Rit, la tête renversée, gueule grande ouverte : de face (en portant d'abord les mains à son visage, et en gloussant derrière), à droite, à gauche
+## 11 — Rit, de face : porte les mains à son visage, glousse derrière, puis rit la tête renversée, gueule grande ouverte
 
-![Rit, la tête renversée, gueule grande ouverte : de face (en portant d'abord les mains à son visage, et en gloussant derrière), à droite, à gauche](11-rit.gif)
+![Rit, de face : porte les mains à son visage, glousse derrière, puis rit la tête renversée, gueule grande ouverte](11-rit.gif)
 
 - depuis la pose neutre, avant l'action : un saut d'une frame : d, g ; impossible avec les images de la planche : b
 - vers la pose neutre, après : un saut d'une frame : d, g ; impossible avec les images de la planche : b
+
+## 11 bis — Mange d'abord un champignon, serre les poings, puis rit comme en 11 (de face)
+
+![Mange d'abord un champignon, serre les poings, puis rit comme en 11 (de face)](11bis-mange-un-champignon-et-rit.gif)
 
 ## 12 — Bras en l'air, tombe à plat ventre, puis reste étendu (de face)
 
@@ -174,19 +189,6 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche
 
-## 23 — Étendu à plat ventre, se roule en boule, puis culbute
-
-![Étendu à plat ventre, se roule en boule, puis culbute](23-se-met-en-boule.gif)
-
-- depuis la pose neutre, avant l'action : impossible avec les images de la planche
-- vers la pose neutre, après : impossible avec les images de la planche
-
-## 24 — Aplati à plat ventre, vu de dos, agite bras et jambes (deux versions)
-
-![Aplati à plat ventre, vu de dos, agite bras et jambes (deux versions)](24-aplati.gif)
-
-- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : impossible avec les images de la planche dans chaque case
-
 ## 25 — Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête, ou lève un bras en l'air et le tient, la gueule qui s'ouvre
 
 ![Étendu à plat ventre, de face : agite les bras gueule ouverte, ou remue la tête, ou lève un bras en l'air et le tient, la gueule qui s'ouvre](25-etendu-se-debat.gif)
@@ -199,9 +201,9 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h ; impossible avec les images de la planche : d, b, g, bd (b124_01, b125_01, b131_01)
 
-## 27 — De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers
+## 27 — De profil, s'accroupit et saute en tendant le bras vers le haut, la main ouverte, à droite et à gauche ; la retombée est l'élan joué à l'envers
 
-![De profil, s'accroupit et saute, à droite et à gauche ; la retombée est l'élan joué à l'envers](27-saute-de-profil.gif)
+![De profil, s'accroupit et saute en tendant le bras vers le haut, la main ouverte, à droite et à gauche ; la retombée est l'élan joué à l'envers](27-saute-de-profil.gif)
 
 - depuis la pose neutre, avant l'action : un saut d'une frame dans chaque case
 - vers la pose neutre, après : un saut d'une frame dans chaque case
@@ -234,13 +236,6 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : impossible avec les images de la planche
 
-## 32 — De face, au milieu des flammes : rugit, puis referme la gueule ; ou rugit bras levés
-
-![De face, au milieu des flammes : rugit, puis referme la gueule ; ou rugit bras levés](32-dans-les-flammes.gif)
-
-- depuis la pose neutre, avant l'action : impossible avec les images de la planche dans chaque case
-- vers la pose neutre, après : impossible avec les images de la planche dans chaque case
-
 ## 33 — Joint les mains devant lui, l'air rusé, ricane, puis rit gueule ouverte (de face)
 
 ![Joint les mains devant lui, l'air rusé, ricane, puis rit gueule ouverte (de face)](33-joint-les-mains-et-ricane.gif)
@@ -254,12 +249,6 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche dans chaque case
 - vers la pose neutre, après : un saut d'une frame dans chaque case
-
-## 35 — Agite les poings l'un après l'autre en criant (de face)
-
-![Agite les poings l'un après l'autre en criant (de face)](35-agite-les-poings.gif)
-
-- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : directe
 
 ## 36 — Se tourne et tend le bras sur le côté, puis le garde tendu : de face, et de dos (de trois quarts, hg)
 
