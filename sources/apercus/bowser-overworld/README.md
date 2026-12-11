@@ -22,11 +22,14 @@ mesure 62 px, de dos 68, ses piques au-dessus de la tête ; ses pieds ne bougent
 tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-0109).
 
 Le rythme est celui de l'aperçu, pas celui du jeu ; dans 04, chaque direction fait sa brasse
-dans le même temps, quel que soit son nombre de frames, et aucune image du GIF ne dure moins de
-20 ms : les navigateurs jouent à 100 ms une image de 10 ms, et Bowser s'y arrêtait (D-0116).
+en 800 ms, sauf h, d et g, en 600 : aucune frame n'y reste plus de 100 ms. La planche n'a que
+quatre poses en h, d et g ; à 133 ms chacune, Bowser s'arrêtait à chaque fin de coup de bras en
+d et g, et saccadait en h (D-0117). Aucune image du GIF ne dure moins de 20 ms : les navigateurs
+jouent à 100 ms une image de 10 ms (D-0116).
 En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut
 partent du sol, et seul l'aperçu les soulève ; en 29, Bowser se cale par le centre de sa masse,
-la planche le décalant à mesure qu'il décroise les bras (D-0116). Dans 14, une case qui boucle se répète
+la planche le décalant à mesure qu'il décroise les bras (D-0116) ; en 30, de face, par ses pieds, la
+planche le décalant à mesure qu'il tend le bras (D-0117). Dans 14, une case qui boucle se répète
 autant de fois qu'elle tient dans la plus longue, puis tient sa dernière image ; ses transitions
 sont jugées comme celles d'une boucle.
 
@@ -34,7 +37,8 @@ Les aperçus sont numérotés à la suite (D-0115) ; 07 bis et 10 bis sont des v
 10, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à 07 (D-0107) ; deux
 poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de face de 01 redite
 (`b015_01`, frame pour frame, au contour près) (D-0111) ; et à la demande de l'humain, deux
-aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les joues en D-0115.
+aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les joues en D-0115,
+le ventre seul, sans tête, de 14 (`b027`) en D-0117.
 14 réunit les Bowser gros de la planche, parmi ceux des aperçus que l'humain n'a pas fait retirer :
 ceux de l'ancien aperçu « assis par terre » (D-0115), et ceux de « ouvre grand la gueule », « bâille
 et s'assoupit » et « à quatre pattes » (D-0116) ; dans les flammes, retiré en D-0111, il n'y est
@@ -167,13 +171,13 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 - depuis la pose neutre, avant l'action : impossible avec les images de la planche
 - vers la pose neutre, après : impossible avec les images de la planche
 
-## 14 — Bowser gros : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, ouvre grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes ; et son ventre seul, sans tête
+## 14 — Bowser gros : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, ouvre grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes
 
-![Bowser gros : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, ouvre grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes ; et son ventre seul, sans tête](14-gros.gif)
+![Bowser gros : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, ouvre grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes](14-gros.gif)
 
 - les actions, depuis la pose neutre, avant : directe : s'assoit puis se relève, bâille, s'assoupit, se réveille en sursaut ; un saut d'une frame : s'assoit (b119_01 b119_02), ouvre grand la gueule et rugit, puis la referme ; impossible avec les images de la planche : s'assoit (b133_01 b133_02), s'arrondit les poings au sol, debout les bras levés (une image), g (à plat ventre, se soulève, avance à quatre pattes)
 - les actions, vers la pose neutre, après : directe : s'assoit puis se relève ; un saut d'une frame : ouvre grand la gueule et rugit, puis la referme, g (à plat ventre, se soulève, avance à quatre pattes) ; impossible avec les images de la planche : s'assoit (b133_01 b133_02, b119_01 b119_02), s'arrondit les poings au sol, bâille, s'assoupit, se réveille en sursaut, debout les bras levés (une image)
-- les cases qui bouclent, où l'on entre et dont on sort par leur frame la plus proche de la pose neutre : un saut d'une frame : g (à quatre pattes, couleurs pâlies) ; impossible avec les images de la planche : se tasse et ouvre la gueule (poings au sol), crie les poings au sol, parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui, crie, cligne des yeux, le ventre seul sans tête (des morceaux)
+- les cases qui bouclent, où l'on entre et dont on sort par leur frame la plus proche de la pose neutre : un saut d'une frame : g (à quatre pattes, couleurs pâlies) ; impossible avec les images de la planche : se tasse et ouvre la gueule (poings au sol), crie les poings au sol, parle en agitant les bras, se gratte la tête, ouvre les mains, regarde autour de lui, crie, cligne des yeux
 
 ## 15 — Roulé en boule à pics, roule sur lui-même, sept séries
 

@@ -44,6 +44,11 @@ RYTHMES = {"00-calage": 400, "02-debout": 600, "13-leve-le-poing": 120}
 # Une boucle dont toutes les cases font un tour dans le même temps, en ms, quel que soit leur nombre
 # de frames : la nage a 6, 8 ou 10 frames par brasse selon la direction (D-0109).
 TOURS = {"04-nage": 800}
+# ms : la plus longue frame d'une case de TOURS ; une case qui a moins de frames fait son tour plus vite. La
+# planche n'a que quatre poses en h, d et g, six frames par brasse : en 800 ms, chacune restait 133 ms, 7,5 images
+# par seconde, et Bowser s'arrêtait à chaque fin de coup de bras en d et g, saccadait en h, quand hd et hg, à
+# 100 ms, et les autres, plus vite, ne le faisaient pas (D-0116, D-0117). h, d et g font leur brasse en 600 ms.
+LENTE = 100
 # ms : la plus courte image d'un GIF ; les navigateurs jouent à 100 ms une image de 10 ms ou moins (D-0116)
 GRILLE = 20
 # Le point où le jeu centrera Bowser, en pixels de la planche au-dessus de ses pieds : player.js
@@ -412,16 +417,16 @@ ACTIONS = [
     # Tous les Bowser gros, au ventre rond, de la planche, pour les voir ensemble (D-0115), parmi ceux des aperçus que
     # l'humain n'avait pas fait retirer (D-0116) : les trois façons de s'asseoir, ceux de l'ancien 41 (assis par terre),
     # ceux des anciens 31 (ouvre grand la gueule), 43 (bâille et s'assoupit) et 45 (à quatre pattes, de profil), et ceux
-    # qu'aucun aperçu ne montrait (b119_03, b128_01, b128_02, b133_04, b066_02, b007_01, debout), avec son ventre seul,
-    # sans tête (b027, des morceaux). Plusieurs rangées dans une case s'y jouent l'une après l'autre ; b027_01 redit
-    # b027_02#1. Dans les flammes (b010, b022), il n'y est plus : l'ancien 32, retiré à la demande de l'humain (D-0111),
+    # qu'aucun aperçu ne montrait (b119_03, b128_01, b128_02, b133_04, b066_02, b007_01, debout). Plusieurs rangées dans
+    # une case s'y jouent l'une après l'autre. Son ventre seul, sans tête (b027, des morceaux), n'y est plus, à la
+    # demande de l'humain (D-0117). Dans les flammes (b010, b022), il n'y est plus : l'ancien 32, retiré à la demande de l'humain (D-0111),
     # y était revenu (D-0116). Les vues de dos
     # (b090_03, b090_04, b148_04) n'y sont pas : de 57 à 67 px de large et de 63 à 68 de haut, la taille de Bowser
     # debout de dos (57 × 68), et non celle du Bowser gros (71 × 57 de face, assis). Une case qui boucle se répète
     # autant qu'elle tient dans la plus longue (REMPLIR), et la page la juge comme une boucle (transitions.py).
     ("14-gros", "Bowser gros : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, "
      "se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, ouvre "
-     "grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes ; et son ventre seul, sans tête",
+     "grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes",
      "action", [((0, 0), "s'assoit puis se relève · b090_01 b090_02 b148_06", [T(R(90, 1)), T(R(90, 2), fois=2), T(R(148, 6))], False),
                 ((1, 0), "s'assoit · b133_01 b133_02", [T(R(133, 1)), T(R(133, 2), fois=2)], False),
                 ((2, 0), "s'assoit · b119_01 b119_02", [T(R(119, 1)), T(R(119, 2), fois=2)], False)]
@@ -437,8 +442,7 @@ ACTIONS = [
                       ((2, 3), "cligne des yeux", [R(66, 2)], True),
                       ((0, 4), "ouvre grand la gueule et rugit, puis la referme", [R(109, 1), R(109, 2)], False),
                       ((1, 4), "bâille, s'assoupit, se réveille en sursaut", [R(117, 1)], False),
-                      ((2, 4), "debout les bras levés (une image)", [R(7, 1)], False),
-                      ((2, 5), "le ventre seul sans tête (des morceaux)", [R(27, k) for k in range(2, 6)], True)]]
+                      ((2, 4), "debout les bras levés (une image)", [R(7, 1)], False)]]
                + [((0, 5), "g · à plat ventre, se soulève, avance à quatre pattes · b107_01 b107_02 b121_05",
                    [T(R(107, 1), fois=3), T(R(107, 2)), T(R(121, 5), fois=3)], False),
                   ((1, 5), "g · à quatre pattes, couleurs pâlies · b121_01", [T(R(121, 1), fois=REMPLIR)], False)]),
@@ -507,9 +511,12 @@ ACTIONS = [
                 (1, "b051_01 b050_01 b050_02", [T(R(51, 1), cale="masse-sol"), T(R(50, 1), cale="masse-sol"),
                                                 T(R(50, 2), cale="masse-sol")], False)]),
     # l'ancien 35 retiré : b015_01 redit la marche de face de 01 (b001_05), frame pour frame, au contour près (0,92 à
-    # 0,98 de part commune) ; ce qui semblait agiter les poings, ce sont les bras de la marche (D-0111)
+    # 0,98 de part commune) ; ce qui semblait agiter les poings, ce sont les bras de la marche (D-0111). De face, quand
+    # il tend le bras, la planche le dessine de plus en plus à gauche dans sa case, de 6 à 7 px (b054_01, 1 à 5 ; b054_02),
+    # ses pieds avec lui : il glissait sur le côté (D-0117). Chaque frame se cale sur la première par ses pieds (sol), et
+    # non par sa masse, que le bras tendu tire à droite
     ("30-tend-le-bras", "Se tourne et tend le bras sur le côté, puis le garde tendu : de face, et de dos (de trois quarts, hg)",
-     "action", [(0, "b · b054_01 b054_02", [T(R(54, 1)), T(R(54, 2), fois=2)], False),
+     "action", [(0, "b · b054_01 b054_02", [T(R(54, 1), cale="sol"), T(R(54, 2), fois=2, cale="sol")], False),
                 (1, "hg · b094_01 b094_02", [T(R(94, 1)), T(R(94, 2), fois=2)], False)]),
     ("31-rugit-accroupi", "Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; "
      "de profil aussi la gueule entrouverte, puis grande ouverte",
@@ -1002,13 +1009,16 @@ def gif(fichier, titre, mode, cases):
         # chaque case fait un tour en TOURS ms ; une image du GIF dure jusqu'au prochain changement
         # d'une case. Les changements tombent sur une grille de GRILLE ms : au centième de seconde près (la
         # précision du GIF), deux cases changeaient à 10 ms l'une de l'autre, et les navigateurs jouent à
-        # 100 ms une image de 10 ms ou moins ; en d, g et h, le bras tendu restait 310 ms au lieu de 130,
-        # Bowser s'arrêtait à chaque fin de coup de bras (D-0116)
-        tour = TOURS[fichier]
-        quand = lambda n, j: math.floor(j * tour / n / GRILLE + 0.5) * GRILLE
-        instants = sorted({quand(n, j) for n in longueurs for j in range(n)})
-        plan = [([max(j for j in range(n) if quand(n, j) <= debut) for n in longueurs], fin - debut)
-                for debut, fin in zip(instants, instants[1:] + [tour])]
+        # 100 ms une image de 10 ms ou moins ; en d, g et h, le bras tendu restait 310 ms au lieu de 130
+        # (D-0116). Aucune frame ne reste plus de LENTE ms : une case qui a peu de frames fait son tour plus
+        # vite, et le GIF dure le plus petit multiple commun des tours, où chaque case fait des tours entiers
+        tours = [min(TOURS[fichier], LENTE * n) for n in longueurs]
+        periode = math.lcm(*tours)
+        quand = lambda n, tour, j: math.floor(j * tour / n / GRILLE + 0.5) * GRILLE
+        instants = sorted({quand(n, tour, j) for n, tour in zip(longueurs, tours) for j in range(n * periode // tour)})
+        plan = [([max(j for j in range(n * periode // tour) if quand(n, tour, j) <= debut) % n
+                  for n, tour in zip(longueurs, tours)], fin - debut)
+                for debut, fin in zip(instants, instants[1:] + [periode])]
     else:
         # une boucle dure le plus petit multiple commun de ses cases, aucune ne repart au milieu ; s'il
         # passe PLAFOND, chaque case joue ses tours entiers, puis tient sa dernière image
@@ -1167,18 +1177,22 @@ def ecrire_page(dossier, transitions):
                    "mesure 62 px, de dos 68, ses piques au-dessus de la tête ; ses pieds ne bougent pas quand il se\n"
                    "tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-0109).\n\n"
                    "Le rythme est celui de l'aperçu, pas celui du jeu ; dans 04, chaque direction fait sa brasse\n"
-                   "dans le même temps, quel que soit son nombre de frames, et aucune image du GIF ne dure moins de\n"
-                   "20 ms : les navigateurs jouent à 100 ms une image de 10 ms, et Bowser s'y arrêtait (D-0116).\n"
+                   "en 800 ms, sauf h, d et g, en 600 : aucune frame n'y reste plus de 100 ms. La planche n'a que\n"
+                   "quatre poses en h, d et g ; à 133 ms chacune, Bowser s'arrêtait à chaque fin de coup de bras en\n"
+                   "d et g, et saccadait en h (D-0117). Aucune image du GIF ne dure moins de 20 ms : les navigateurs\n"
+                   "jouent à 100 ms une image de 10 ms (D-0116).\n"
                    "En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut\n"
                    "partent du sol, et seul l'aperçu les soulève ; en 29, Bowser se cale par le centre de sa masse,\n"
-                   "la planche le décalant à mesure qu'il décroise les bras (D-0116). Dans 14, une case qui boucle se répète\n"
+                   "la planche le décalant à mesure qu'il décroise les bras (D-0116) ; en 30, de face, par ses pieds, la\n"
+                   "planche le décalant à mesure qu'il tend le bras (D-0117). Dans 14, une case qui boucle se répète\n"
                    "autant de fois qu'elle tient dans la plus longue, puis tient sa dernière image ; ses transitions\n"
                    "sont jugées comme celles d'une boucle.\n\n"
                    "Les aperçus sont numérotés à la suite (D-0115) ; 07 bis et 10 bis sont des versions de 07 et de\n"
                    "10, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à 07 (D-0107) ; deux\n"
                    "poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de face de 01 redite\n"
                    "(`b015_01`, frame pour frame, au contour près) (D-0111) ; et à la demande de l'humain, deux\n"
-                   "aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les joues en D-0115.\n"
+                   "aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les joues en D-0115,\n"
+                   "le ventre seul, sans tête, de 14 (`b027`) en D-0117.\n"
                    "14 réunit les Bowser gros de la planche, parmi ceux des aperçus que l'humain n'a pas fait retirer :\n"
                    "ceux de l'ancien aperçu « assis par terre » (D-0115), et ceux de « ouvre grand la gueule », « bâille\n"
                    "et s'assoupit » et « à quatre pattes » (D-0116) ; dans les flammes, retiré en D-0111, il n'y est\n"

@@ -1254,17 +1254,6 @@
    "apres": "non"
   },
   {
-   "case": "le ventre seul sans tête (des morceaux)",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  },
-  {
    "case": "g · à plat ventre, se soulève, avance à quatre pattes",
    "mode": "action",
    "empruntees": false,

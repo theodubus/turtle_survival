@@ -22,12 +22,12 @@ Aucune extraction dans `assets/` avant la réponse de l'humain
 
 ## Les tours de retours déjà traités
 
-Six tours de l'humain sur les aperçus, chacun une demande de correction,
+Sept tours de l'humain sur les aperçus, chacun une demande de correction,
 ni exhaustive ni une validation, leur texte exact dans sa décision, leur
 traitement au journal : D-0107 (J-2026-12-09-C), D-0109 (J-2026-12-09-H),
 D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-I), D-0115@7d1d4cc2 (J-2026-12-10-L, -N), D-0116@df11f59b
-(J-2026-12-10-P, sa revue comprise). Les numéros d'aperçu changent à chaque
+(J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L et -P. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -35,29 +35,10 @@ vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
 
 ## Les retours de l'humain, septième tour (D-0117)
 
-Le 10 décembre, sur les aperçus refaits de D-0116 (J-2026-12-10-P), le
-texte exact dans D-0117@2a5d5a81, avec les numéros d'après la
-renumérotation de J-2026-12-10-P ; à régler par une session neuve
-(passation manuelle), chaque point avec sa réponse à l'humain, puis les
-aperçus refaits et remontrés. Les autres aperçus ne sont ni validés ni
-repris :
-
-- **04, la nage** : « toujours même problème qu'avant, ta correction n'a
-  rien changé » : en g et d, Bowser s'arrête à chaque fin de coup de bras,
-  et h saccade. La cause donnée en J-2026-12-10-P, des images de 10 ms que
-  les navigateurs jouent à 100 ms, était réelle mais ne suffit pas : la
-  grille de 20 ms n'y a rien changé pour l'humain. Pistes, non vérifiées :
-  en d et g, la rangée est un aller-retour, `b004_03#1` et `#3` identiques au
-  pixel, `#4` et `#6` aussi (A B A C D C) : chaque bras sort et revient par
-  la même image, et le mouvement s'inverse sur B et D ; h est un aller-retour
-  aussi (A B C D C B). Avec six frames par brasse, d, g et h jouent à 7,5
-  images par seconde, quand hd et hg en jouent 10 et b 20 (TOURS : chaque
-  case fait sa brasse en 800 ms, D-0109) ;
-- **14** : retirer le ventre sans tête (`b027`) ;
-- **30, b** : Bowser glisse sur le côté pendant l'animation (`b054_01`,
-  `b054_02`) ; voir si la planche le décale dans sa case, comme 29
-  (J-2026-12-10-P) ;
-- **la numérotation** : aucun aperçu n'est retiré, rien à renuméroter.
+Traités en J-2026-12-11-A, numéros inchangés : 04, h, d et g à 100 ms par
+frame (leur brasse en 600 ms, les autres en 800) ; 14 sans le ventre sans
+tête (`b027`) ; 30, b calé par les pieds. Les aperçus refaits attendent le
+regard de l'humain ; les autres ne sont ni validés ni repris.
 
 ## Fait quand
 

@@ -215,7 +215,6 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | ouvre grand la gueule et rugit, puis la referme · b109_01 b109_02 | proche (0.41, première ~ debout b) | proche (0.41, dernière ~ debout b) |
 | bâille, s'assoupit, se réveille en sursaut · b117_01 | oui (0.93, première ~ debout b) | non (0.40, dernière ~ debout b) |
 | debout les bras levés (une image) · b007_01 | non (0.17, première ~ debout b) | non (0.17, dernière ~ debout b) |
-| le ventre seul sans tête (des morceaux) · b027_02 b027_03 b027_04 b027_05, l'une après l'autre | non (0.11, frame 11 ~ respire b) | non (0.11, frame 11 ~ respire b) |
 | g · à plat ventre, se soulève, avance à quatre pattes · b107_01 b107_02 b121_05 | non (0.12, première ~ respire g) | proche (0.48, dernière ~ debout g) |
 | g · à quatre pattes, couleurs pâlies · b121_01 | proche (0.50, frame 1 ~ respire g) | proche (0.50, frame 1 ~ respire g) |
 
