@@ -80,6 +80,19 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | g · b004_07 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
 | hg · b004_08 | non (0.40, frame 5 ~ respire hg) | non (0.40, frame 5 ~ respire hg) |
 
+## 04bis-nage-meme-brasse
+
+| case | avant | après |
+| --- | --- | --- |
+| h · b004_01 | proche (0.55, frame 2 ~ respire h) | proche (0.55, frame 2 ~ respire h) |
+| hd · b004_02 | non (0.40, frame 5 ~ respire hd) | non (0.40, frame 5 ~ respire hd) |
+| d · b004_03 | non (0.29, frame 2 ~ respire d) | non (0.29, frame 2 ~ respire d) |
+| bd · b004_04 1 à 3, une frame créée, 4 à 8, la frame créée | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
+| b · b004_05 2 à 10, puis frames créées : 3 à 9 en miroir | proche (0.45, frame 1 ~ respire b) | proche (0.45, frame 1 ~ respire b) |
+| bg · b004_06 1 à 3, une frame créée, 4 à 8, la frame créée | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
+| g · b004_07 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
+| hg · b004_08 | non (0.40, frame 5 ~ respire hg) | non (0.40, frame 5 ~ respire hg) |
+
 ## 05-coup-de-poing
 
 | case | avant | après |

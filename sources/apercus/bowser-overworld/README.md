@@ -24,8 +24,10 @@ tourne, sa tête si. 00 le montre, avec les deux autres calages possibles (D-010
 Le rythme est celui de l'aperçu, pas celui du jeu ; dans 04, chaque direction fait sa brasse
 en 800 ms, sauf h, d et g, en 600 : aucune frame n'y reste plus de 100 ms. La planche n'a que
 quatre poses en h, d et g ; à 133 ms chacune, Bowser s'arrêtait à chaque fin de coup de bras en
-d et g, et saccadait en h (D-0117). Aucune image du GIF ne dure moins de 20 ms : les navigateurs
-jouent à 100 ms une image de 10 ms (D-0116).
+d et g, et saccadait en h (D-0117). Mais h, d et g y nagent plus vite que les autres (D-0109) :
+04 bis est la même nage, toutes les directions en 600 ms, les autres plus vite qu'en 04 ; à
+l'humain de choisir. Aucune image du GIF ne dure moins de 20 ms : les navigateurs jouent à
+100 ms une image de 10 ms (D-0116).
 En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut
 partent du sol, et seul l'aperçu les soulève ; en 29, Bowser se cale par le centre de sa masse,
 la planche le décalant à mesure qu'il décroise les bras (D-0116) ; en 30, de face, par ses pieds, la
@@ -33,8 +35,8 @@ planche le décalant à mesure qu'il tend le bras (D-0117). Dans 14, une case qu
 autant de fois qu'elle tient dans la plus longue, puis tient sa dernière image ; ses transitions
 sont jugées comme celles d'une boucle.
 
-Les aperçus sont numérotés à la suite (D-0115) ; 07 bis et 10 bis sont des versions de 07 et de
-10, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à 07 (D-0107) ; deux
+Les aperçus sont numérotés à la suite (D-0115) ; 04 bis, 07 bis et 10 bis sont des versions de
+04, 07 et 10, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à 07 (D-0107) ; deux
 poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de face de 01 redite
 (`b015_01`, frame pour frame, au contour près) (D-0111) ; et à la demande de l'humain, deux
 aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les joues en D-0115,
@@ -88,6 +90,13 @@ n'existe sur la planche : il faut des frames prises ailleurs ou créées. Une me
 ## 04 — Nage la brasse, dans les huit directions
 
 ![Nage la brasse, dans les huit directions](04-nage.gif)
+
+- une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h, bd, b, bg ; impossible avec les images de la planche : hd, d, g, hg
+- des frames créées dans l'action même, qui ne sont pas sur la planche et ne font aucune de ces transitions, marquées dans la légende (bd, b, bg)
+
+## 04 bis — Nage la brasse, dans les huit directions, toutes dans le même temps
+
+![Nage la brasse, dans les huit directions, toutes dans le même temps](04bis-nage-meme-brasse.gif)
 
 - une boucle, où l'on entre et dont on sort par sa frame la plus proche de la pose neutre : un saut d'une frame : h, bd, b, bg ; impossible avec les images de la planche : hd, d, g, hg
 - des frames créées dans l'action même, qui ne sont pas sur la planche et ne font aucune de ces transitions, marquées dans la légende (bd, b, bg)

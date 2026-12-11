@@ -42,12 +42,13 @@ SUIT = 10
 # ms par frame, quand ce n'est pas IMAGE ; 13, plus lent, pour voir ce qui manque à son demi-tour (D-0111)
 RYTHMES = {"00-calage": 400, "02-debout": 600, "13-leve-le-poing": 120}
 # Une boucle dont toutes les cases font un tour dans le même temps, en ms, quel que soit leur nombre
-# de frames : la nage a 6, 8 ou 10 frames par brasse selon la direction (D-0109).
-TOURS = {"04-nage": 800}
+# de frames : la nage a 6, 8, 10 ou 16 frames par brasse selon la direction (D-0109), sauf ce que LENTE abrège.
+TOURS = {"04-nage": 800, "04bis-nage-meme-brasse": 600}
 # ms : la plus longue frame d'une case de TOURS ; une case qui a moins de frames fait son tour plus vite. La
 # planche n'a que quatre poses en h, d et g, six frames par brasse : en 800 ms, chacune restait 133 ms, 7,5 images
 # par seconde, et Bowser s'arrêtait à chaque fin de coup de bras en d et g, saccadait en h, quand hd et hg, à
-# 100 ms, et les autres, plus vite, ne le faisaient pas (D-0116, D-0117). h, d et g font leur brasse en 600 ms.
+# 100 ms, et les autres, plus vite, ne le faisaient pas (D-0116, D-0117). En 04, h, d et g font leur brasse en
+# 600 ms, les autres en 800 ; en 04 bis, toutes en 600.
 LENTE = 100
 # ms : la plus courte image d'un GIF ; les navigateurs jouent à 100 ms une image de 10 ms ou moins (D-0116)
 GRILLE = 20
@@ -302,6 +303,21 @@ def frames(liste):
 
 # Les actions : (fichier, titre, mode, [(case, légende, [morceaux], miroir)]). Le mode « action »
 # joue les cases ensemble et tient leur dernière image ; « boucle » boucle chacune sur elle-même.
+# Les cases de la nage, 04 et 04 bis. La dernière frame de chaque rangée redit la première : la boucle la
+# saute. De face, la rangée est un aller-retour (1 à 6, puis 5 à 1) où le bras droit de l'image monte, reste tendu et redescend
+# (2 à 10) et le gauche sort et rentre d'un coup (1) : le bras gauche fait la brasse du droit en
+# miroir, des frames créées (CREEES, D-0111). De dos, chaque bras a une frame ; de trois quarts et de
+# profil, un seul bras se voit : en bd et bg (son miroir, au pixel), le bras de devant se replie une
+# seule frame (2), et le bras du fond sort et rentre d'un coup (4 après 1, 1 après 4) : rien entre
+# les deux sur la planche, ni en miroir : la frame créée qui les relie, à l'aller et au retour (CREEES, D-0114)
+NAGE = [(d, f"{d} · {R(4, k + 1)}" + {"b": " 2 à 10, puis frames créées : 3 à 9 en miroir",
+                                        "bd": " 1 à 3, une frame créée, 4 à 8, la frame créée",
+                                        "bg": " 1 à 3, une frame créée, 4 à 8, la frame créée"}.get(d, ""),
+            [T(R(4, k + 1), 2, 10), T("cree:nage_b")] if d == "b"
+            else [T(R(4, k + 1), 1, 3), T(f"cree:nage_{d}"), T(R(4, k + 1), 4, 8), T(f"cree:nage_{d}")] if d in ("bd", "bg")
+            else [T(R(4, k + 1), 1, n - 1)], False)
+           for k, (d, n) in enumerate(zip(HUIT, [7, 9, 7, 9, 11, 9, 7, 9]))]
+
 ACTIONS = [
     # pas une action : la réponse à la question du centrage (D-0109), la pose debout dans les huit
     # directions l'une après l'autre, calée de trois façons
@@ -318,21 +334,11 @@ ACTIONS = [
     ("03-respire", "Debout, respire sur place, dans les huit directions",
      "boucle", [(d, f"{d} · {R(61, k + 1)}", [T(R(61, k + 1))], False) for k, d in enumerate(HUIT)]),
     # la réception (b002, l'ancien 04) n'est pas une boucle : c'est la fin du saut, réunie à 07 (D-0107).
-    ("04-nage", "Nage la brasse, dans les huit directions",
-     # la dernière frame de chaque rangée redit la première : la boucle la saute. De face, la rangée est
-     # un aller-retour (1 à 6, puis 5 à 1) où le bras droit de l'image monte, reste tendu et redescend
-     # (2 à 10) et le gauche sort et rentre d'un coup (1) : le bras gauche fait la brasse du droit en
-     # miroir, des frames créées (CREEES, D-0111). De dos, chaque bras a une frame ; de trois quarts et de
-     # profil, un seul bras se voit : en bd et bg (son miroir, au pixel), le bras de devant se replie une
-     # seule frame (2), et le bras du fond sort et rentre d'un coup (4 après 1, 1 après 4) : rien entre
-     # les deux sur la planche, ni en miroir : la frame créée qui les relie, à l'aller et au retour (CREEES, D-0114)
-     "boucle", [(d, f"{d} · {R(4, k + 1)}" + {"b": " 2 à 10, puis frames créées : 3 à 9 en miroir",
-                                             "bd": " 1 à 3, une frame créée, 4 à 8, la frame créée",
-                                             "bg": " 1 à 3, une frame créée, 4 à 8, la frame créée"}.get(d, ""),
-                 [T(R(4, k + 1), 2, 10), T("cree:nage_b")] if d == "b"
-                 else [T(R(4, k + 1), 1, 3), T(f"cree:nage_{d}"), T(R(4, k + 1), 4, 8), T(f"cree:nage_{d}")] if d in ("bd", "bg")
-                 else [T(R(4, k + 1), 1, n - 1)], False)
-                for k, (d, n) in enumerate(zip(HUIT, [7, 9, 7, 9, 11, 9, 7, 9]))]),
+    ("04-nage", "Nage la brasse, dans les huit directions", "boucle", NAGE),
+    # la même nage, toutes les directions dans le même temps, h, d et g à 100 ms par frame : les autres plus vite
+    # qu'en 04 (D-0117, la revue, passe 10 : en 04, h, d et g nagent un quart plus vite que les autres, que l'humain
+    # reprochait en D-0109) ; l'humain choisit entre les deux
+    ("04bis-nage-meme-brasse", "Nage la brasse, dans les huit directions, toutes dans le même temps", "boucle", NAGE),
     ("05-coup-de-poing", "Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en "
      "glissant en avant, revient), en bas sur place (arme, frappe, tient, revient)",
      # le glissé : la planche décale la même image de frame en frame (5 à 7 px), recalée sur le corps
@@ -1179,16 +1185,18 @@ def ecrire_page(dossier, transitions):
                    "Le rythme est celui de l'aperçu, pas celui du jeu ; dans 04, chaque direction fait sa brasse\n"
                    "en 800 ms, sauf h, d et g, en 600 : aucune frame n'y reste plus de 100 ms. La planche n'a que\n"
                    "quatre poses en h, d et g ; à 133 ms chacune, Bowser s'arrêtait à chaque fin de coup de bras en\n"
-                   "d et g, et saccadait en h (D-0117). Aucune image du GIF ne dure moins de 20 ms : les navigateurs\n"
-                   "jouent à 100 ms une image de 10 ms (D-0116).\n"
+                   "d et g, et saccadait en h (D-0117). Mais h, d et g y nagent plus vite que les autres (D-0109) :\n"
+                   "04 bis est la même nage, toutes les directions en 600 ms, les autres plus vite qu'en 04 ; à\n"
+                   "l'humain de choisir. Aucune image du GIF ne dure moins de 20 ms : les navigateurs jouent à\n"
+                   "100 ms une image de 10 ms (D-0116).\n"
                    "En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le haut du saut\n"
                    "partent du sol, et seul l'aperçu les soulève ; en 29, Bowser se cale par le centre de sa masse,\n"
                    "la planche le décalant à mesure qu'il décroise les bras (D-0116) ; en 30, de face, par ses pieds, la\n"
                    "planche le décalant à mesure qu'il tend le bras (D-0117). Dans 14, une case qui boucle se répète\n"
                    "autant de fois qu'elle tient dans la plus longue, puis tient sa dernière image ; ses transitions\n"
                    "sont jugées comme celles d'une boucle.\n\n"
-                   "Les aperçus sont numérotés à la suite (D-0115) ; 07 bis et 10 bis sont des versions de 07 et de\n"
-                   "10, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à 07 (D-0107) ; deux\n"
+                   "Les aperçus sont numérotés à la suite (D-0115) ; 04 bis, 07 bis et 10 bis sont des versions de\n"
+                   "04, 07 et 10, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à 07 (D-0107) ; deux\n"
                    "poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de face de 01 redite\n"
                    "(`b015_01`, frame pour frame, au contour près) (D-0111) ; et à la demande de l'humain, deux\n"
                    "aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les joues en D-0115,\n"

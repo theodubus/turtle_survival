@@ -394,6 +394,96 @@
    "apres": "non"
   }
  ],
+ "04bis-nage-meme-brasse": [
+  {
+   "case": "h",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "hd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "d",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "bd",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  },
+  {
+   "case": "hg",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
  "05-coup-de-poing": [
   {
    "case": "glissé · h",
