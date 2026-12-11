@@ -69,3 +69,7 @@ Commits : ba2f1f1..068a6ec
 Commits : 46464e8..2523181
 - Bloquant : en 05, le calage par le bas (sol) posé aussi en hd, que l'humain disait sans défaut : Bowser y montait de 5 à 11 px pendant le poing
 - Ouvre : rien
+
+### Passe 10 — 2026-12-11
+
+Commits : b7f4e56..4e03037
