@@ -73,3 +73,5 @@ Commits : 46464e8..2523181
 ### Passe 10 — 2026-12-11
 
 Commits : b7f4e56..4e03037
+- Bloquant : en 04, h, d et g refont leur brasse plus vite que les autres directions, que l'humain reprochait en D-0109, sans le lui demander : 04 bis (toutes en 600 ms) mis à côté, le choix posé en D-0118
+- Ouvre : rien

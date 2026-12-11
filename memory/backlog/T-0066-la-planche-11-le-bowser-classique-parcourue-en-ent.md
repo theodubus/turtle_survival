@@ -37,8 +37,10 @@ vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
 
 Traités en J-2026-12-11-A, numéros inchangés : 04, h, d et g à 100 ms par
 frame (leur brasse en 600 ms, les autres en 800) ; 14 sans le ventre sans
-tête (`b027`) ; 30, b calé par les pieds. Les aperçus refaits attendent le
-regard de l'humain ; les autres ne sont ni validés ni repris.
+tête (`b027`) ; 30, b calé par les pieds. 04 refait nager h, d et g plus
+vite que les autres (D-0109) : 04 bis, la même nage, toutes les directions
+en 600 ms, est à côté, et l'humain choisit (D-0118). Les aperçus refaits
+attendent son regard ; les autres ne sont ni validés ni repris.
 
 ## Fait quand
 

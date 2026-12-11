@@ -27,9 +27,9 @@ Branches à supprimer, que l'origine refuse aux sessions : `ccr-30553fdd-xcu3cm`
 
 ## Prochaines étapes
 
-1. La revue de la passe 10 (les retours de D-0117), puis les aperçus 04,
-   14 et 30 remontrés à l'humain : la nage de h, d et g plus rapide que
-   les autres directions, à lui dire (J-2026-12-11-A).
+1. La réponse de l'humain à D-0118 (04 ou 04 bis, la nage), et son regard
+   sur les aperçus refaits de D-0117 (04, 04 bis, 14, 30) ; la passe 10
+   de la revue faite (J-2026-12-11-B).
 2. Les planches 9 et 11 tranchées (T-0065), l'extraction dans `assets/`
    (ADR-0008), la clôture du lot ; l'agent fusionne #33, puis la pull
    request de cette branche (J-2026-12-10-M).
