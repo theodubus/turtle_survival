@@ -22,13 +22,14 @@ Aucune extraction dans `assets/` avant la réponse de l'humain
 
 ## Les tours de retours déjà traités
 
-Huit tours de l'humain sur les aperçus, chacun une demande de correction,
+Neuf tours de l'humain sur les aperçus, chacun une demande de correction,
 ni exhaustive ni une validation, leur texte exact dans sa décision, leur
 traitement au journal : D-0107 (J-2026-12-09-C), D-0109 (J-2026-12-09-H),
 D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-I), D-0115@7d1d4cc2 (J-2026-12-10-L, -N), D-0116@df11f59b
-(J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B). Les numéros d'aperçu changent à chaque
-renumérotation ; la correspondance est dans J-2026-12-10-L et -P. Validés :
+(J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
+D-0119@ceac5064 (J-2026-12-12-B). Les numéros d'aperçu changent à chaque
+renumérotation ; la correspondance est dans J-2026-12-10-L, -P et J-2026-12-12-B. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
 (D-0114, numéros d'alors) ; 11, 12, 13, 17 et 18 (D-0119, numéros de
@@ -41,7 +42,10 @@ Le 12 décembre, sur les aperçus de J-2026-12-11-A et -B (04, 04 bis, 14,
 30 refaits), le texte exact dans D-0119@ceac5064, numéros de
 J-2026-12-10-P ; à régler par une session neuve (passation programmée),
 chaque point avec sa réponse à l'humain, puis les aperçus refaits et
-remontrés :
+remontrés. Traités le 12 décembre, point par point, dans J-2026-12-12-B
+(numéros d'après : 23 → 20, …, 45 → 42 ; 10 bis réuni à 10), la réponse sur
+les doublons comprise ; reste que l'humain les regarde, et dise quels
+doublons retirer :
 
 - **04 et 04 bis, bd et bg** : « un bras qui revient en 1 seule frame »,
   demandé depuis plusieurs sessions ; créer des frames, ou faire comme pour
