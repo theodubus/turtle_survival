@@ -22,14 +22,14 @@ Aucune extraction dans `assets/` avant la réponse de l'humain
 
 ## Les tours de retours déjà traités
 
-Neuf tours de l'humain sur les aperçus, chacun une demande de correction,
+Dix tours de l'humain sur les aperçus, chacun une demande de correction,
 ni exhaustive ni une validation, leur texte exact dans sa décision, leur
 traitement au journal : D-0107 (J-2026-12-09-C), D-0109 (J-2026-12-09-H),
 D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-I), D-0115@7d1d4cc2 (J-2026-12-10-L, -N), D-0116@df11f59b
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
-D-0119@ceac5064 (J-2026-12-12-B). Les numéros d'aperçu changent à chaque
-renumérotation ; la correspondance est dans J-2026-12-10-L, -P et J-2026-12-12-B. Validés :
+D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C). Les numéros d'aperçu changent à chaque
+renumérotation ; la correspondance est dans J-2026-12-10-L, -P et J-2026-12-12-B, -C. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
 (D-0114, numéros d'alors) ; 11, 12, 13, 17 et 18 (D-0119, numéros de
