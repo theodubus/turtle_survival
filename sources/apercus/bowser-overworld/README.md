@@ -64,7 +64,7 @@ de l'étalé par terre, qui ouvre 38 (D-0116).
 
 Des frames créées, qui ne sont pas sur la planche, et que la légende de leur case nomme : en 04 et
 04 bis, la brasse de face (b), et en bd et bg, le bras du fond à mi-chemin, quand il sort et quand
-il rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une, cinq de leurs
+il rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une, dix de leurs
 pixels retouchés (D-0120) ; en 04 bis aussi, en hd et hg, le bras qui se lève et redescend en
 trois frames, et en d et g, le bras du fond qui sort et rentre en deux (D-0119) ; en 06, Bowser
 qui se redresse après le souffle (d, b, g).

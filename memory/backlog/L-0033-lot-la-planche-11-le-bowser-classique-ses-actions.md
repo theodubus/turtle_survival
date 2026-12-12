@@ -86,3 +86,6 @@ Commits : 4f0e685..040b9ff
 ### Passe 12 — 2026-12-12
 
 Commits : 16d5438..375818b
+
+- Bloquant : cinq pixels de la patte brune de la frame 2 restaient sous la première frame créée du bras de devant de bd
+- Ouvre : rien

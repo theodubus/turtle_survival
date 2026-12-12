@@ -293,25 +293,29 @@ CREEES = {
     "nage_bg": lambda: [ImageOps.mirror(im) for im in CREEES["nage_bd"]()],
     "nage_hd_bras": lambda: [entre(planche("b004_02", 1), planche("b004_02", 2), t) for t in (1 / 3, 2 / 3)],
     "nage_d_bras": lambda: [entre(planche("b004_03", 2), planche("b004_03", 1), 1 / 3)],
-    "nage_bd_bras": lambda: [noircir(entre(planche("b004_04", 1), planche("b004_04", 2), 1 / 3), RETOUCHES["nage_bd_bras"][0]),
-                             noircir(entre(planche("b004_04", 2), planche("b004_04", 1), 1 / 3), RETOUCHES["nage_bd_bras"][1])],
+    "nage_bd_bras": lambda: [retoucher(entre(planche("b004_04", 1), planche("b004_04", 2), 1 / 3), RETOUCHES["nage_bd_bras"][0]),
+                             retoucher(entre(planche("b004_04", 2), planche("b004_04", 1), 1 / 3), RETOUCHES["nage_bd_bras"][1])],
     "nage_hg_bras": lambda: [ImageOps.mirror(im) for im in CREEES["nage_hd_bras"]()],
     "nage_g_bras": lambda: [ImageOps.mirror(im) for im in CREEES["nage_d_bras"]()],
     "nage_bg_bras": lambda: [ImageOps.mirror(im) for im in CREEES["nage_bd_bras"]()],
 }
 # Les frames créées sur la toile d'une rangée de la planche, qui se posent à sa place, et non sur la frame posée qui
 # leur ressemble le plus.
-# Les pixels des frames créées qu'entre laisse de travers, noircis un à un (D-0120 : « un petit glitch lorsqu'il est tout
-# en bas ») : dans la seconde frame du bras de devant de bd, un trait jaune de quatre pixels sur le brassard noir, que la
-# frame 2 n'a pas ; dans la première, un pixel jaune seul au bord de la patte. Par frame créée, la liste de chacune.
-RETOUCHES = {"nage_bd_bras": [[(41, 43)], [(23, 38), (24, 38), (25, 38), (26, 37)]]}
+# Les pixels des frames créées qu'entre laisse de travers, retouchés un à un (D-0120 : « un petit glitch lorsqu'il est
+# tout en bas ») : dans la seconde frame du bras de devant de bd, un trait jaune de quatre pixels sur le brassard noir, que
+# la frame 2 n'a pas, noirci ; dans la première, un pixel jaune seul au bord de la patte, et sous la patte, cinq pixels
+# de la patte brune de la frame 2 (la revue, passe 12) : l'un noirci, au bout des griffes, les quatre autres vidés, sous
+# le contour. Par frame créée, ses pixels « noir » et « vide ».
+RETOUCHES = {"nage_bd_bras": [{"noir": [(41, 43), (29, 53)], "vide": [(34, 53), (35, 53), (30, 54), (31, 54)]},
+                              {"noir": [(23, 38), (24, 38), (25, 38), (26, 37)], "vide": []}]}
 
 
-def noircir(im, pixels):
-    """La frame im, ses pixels nommés passés au noir du contour (RETOUCHES)."""
+def retoucher(im, retouche):
+    """La frame im, ses pixels « noir » passés au noir du contour, ses pixels « vide » vidés (RETOUCHES)."""
     p = im.load()
-    for q in pixels:
-        p[q] = (0, 0, 0, 255)
+    for quoi, couleur in (("noir", (0, 0, 0, 255)), ("vide", (0, 0, 0, 0))):
+        for q in retouche[quoi]:
+            p[q] = couleur
     return im
 
 
@@ -569,7 +573,7 @@ ACTIONS = [
     # b047_02, b053_03, b059_01), g (b045_02), bd (b052_02, b052_03)
     ("27-parle", "Parle, la gueule qui s'ouvre et se ferme (de face)",
      "boucle", [(0, "b · b053_02", [T(R(53, 2))], False)]),
-    # l'ancien 41, assis par terre (b066_01, b163_01, b133_03, b120_01) : des Bowser gros, réunis à 14 (D-0115)
+    # l'ancien 41, assis par terre (b066_01, b163_01, b133_03, b120_01) : des Bowser gros, réunis à l'ancien 14 (D-0115), supprimé en D-0120
     # chaque rangée : la garde (1), le premier coup (2), puis quatre images qui reviennent (3 à 6 : C D E D, jusqu'à 18).
     # Après la rangée, l'aperçu repartait de la 2, et les poings sautaient de la fin du cycle à la garde (D-0120 : « ses
     # points partent et reviennent d'un coup ») : il reprend maintenant le cycle à la 3, qui suit la 18
@@ -1183,7 +1187,7 @@ def grille(cles, cases):
 
 def neutre(cases, cles):
     """Ce que la page dit des transitions d'un aperçu (C-0020), d'après transitions.json : le tableau de ses cases
-    (grille), ce qu'il est (une boucle, une action, ou les deux, 14), puis ce que la planche n'a pas."""
+    (grille), ce qu'il est (une boucle, une action, ou les deux, l'ancien 14), puis ce que la planche n'a pas."""
     lignes = []
     boucles = [c for c in cases if c["mode"] == "boucle"]
     actions = [c for c in cases if c["mode"] != "boucle"]
@@ -1296,7 +1300,7 @@ def ecrire_page(dossier, transitions):
                    "de l'étalé par terre, qui ouvre 38 (D-0116).\n\n"
                    "Des frames créées, qui ne sont pas sur la planche, et que la légende de leur case nomme : en 04 et\n"
                    "04 bis, la brasse de face (b), et en bd et bg, le bras du fond à mi-chemin, quand il sort et quand\n"
-                   "il rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une, cinq de leurs\n"
+                   "il rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une, dix de leurs\n"
                    "pixels retouchés (D-0120) ; en 04 bis aussi, en hd et hg, le bras qui se lève et redescend en\n"
                    "trois frames, et en d et g, le bras du fond qui sort et rentre en deux (D-0119) ; en 06, Bowser\n"
                    "qui se redresse après le souffle (d, b, g).\n")
