@@ -634,7 +634,7 @@ ACTIONS = [
     # 9), puis s'étale (37 à 49, les images de 19 à 21). L'étalé n'est pas la chute : il ouvre 45, dont la première frame
     # (b142_01#1) est au pixel celle de l'étalé (b151_01#19). À droite, la planche n'a pas de chute assise : il s'étale
     # aussitôt. Ni la chute ni l'étalé ne sont dans un autre aperçu ; la fin de b142_01, assis les poings au sol, est celle
-    # de 25 (b143_04, 17 et 18)
+    # de 22 (b143_04, 17 et 18)
     ("41-se-debat-en-tombant", "De profil, se débat en tombant, en criant : à gauche, puis retombe assis par terre ; à "
      "droite (la planche n'a pas sa chute assise)",
      "action", [(0, "g · b151_01, 1 à 18", [T(R(151, 1), 1, 18)], False),
@@ -1174,8 +1174,9 @@ ICONES = {"oui": "🟢", "proche": "🟡", "non": "🔴"}
 
 
 def grille(cles, cases):
-    """Les transitions d'un aperçu en tableau (D-0119 : « une manière plus visuelle »), chaque case à sa place dans le
-    GIF : en rose des vents pour des directions, à sa place dans la grille donnée, sinon quatre par ligne. Dans chaque
+    """Les transitions d'un aperçu en tableau (D-0119 : « une manière plus visuelle »), chaque case à sa place dans la
+    grille de l'aperçu : en rose des vents pour des directions, à sa place dans la grille donnée, sinon quatre par ligne ;
+    sans les retours à la ligne que le GIF fait pour tenir en LARGEUR px (disposer). Dans chaque
     case, son nom, puis la couleur de son entrée depuis la pose neutre et celle de sa sortie vers elle (ICONES), et ↻
     pour une case qui boucle dans un aperçu d'actions."""
     if all(isinstance(c, str) for c in cles):
@@ -1204,9 +1205,11 @@ def neutre(cases, cles):
     boucles = [c for c in cases if c["mode"] == "boucle"]
     actions = [c for c in cases if c["mode"] != "boucle"]
     if not actions:
-        lignes.append("- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre")
+        lignes.append("- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux "
+                      "couleurs jugent")
     elif not boucles:
-        lignes.append("- une action : elle part de la pose neutre, puis y revient")
+        lignes.append("- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle "
+                      "y revient")
     else:
         lignes.append("- des actions, et des cases qui bouclent, marquées ↻, où l'on entre et dont on sort par leur frame la "
                       "plus proche de la pose neutre")
@@ -1236,7 +1239,7 @@ def neutre(cases, cles):
 # Les aperçus que l'humain a validés : leur GIF et leur recette restent, pour l'extraction, mais ils sortent de la page,
 # qui ne garde que ce qui est peut-être à retravailler (C-0022) ; la page les nomme, avec leur lien. Par aperçu, la
 # décision qui le valide, numéros d'aujourd'hui (J-2026-12-10-L et -P donnent les anciens).
-VALIDES = {"00-calage": "D-0111", "07-saute": "D-0111, D-0114", "11-tombe-a-plat-ventre": "D-0119", "12-livre": "D-0119",
+VALIDES = {"00-calage": "D-0110", "07-saute": "D-0114", "11-tombe-a-plat-ventre": "D-0119", "12-livre": "D-0119",
            "13-leve-le-poing": "D-0119", "15-boule-a-pics": "D-0114", "17-tombe-du-ciel": "D-0119",
            "18-se-releve": "D-0119"}
 
@@ -1255,7 +1258,8 @@ def ecrire_page(dossier, transitions):
                    "Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,\n"
                    "une action par GIF, ses directions dedans. La page ne montre que ce qui est peut-être encore à\n"
                    f"retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : {valides}.\n\n"
-                   f"**Les transitions.** Sous chaque aperçu, un tableau disposé comme ses cases dans le GIF : dans\n"
+                   f"**Les transitions.** Sous chaque aperçu, un tableau disposé comme la grille de ses cases (le GIF\n"
+                   "passe à la ligne celles qui ne tiennent pas dans 720 px, en 20, 29, 31 et 38) : dans\n"
                    "chacune, son nom, puis comment elle part de la pose neutre (debout, ou qui respire) et comment\n"
                    f"elle y revient, avec les seules images de la planche (C-0020) : {ICONES['oui']} **{MOTS['oui']}** ;\n"
                    f"{ICONES['proche']} **{MOTS['proche']}**, une pose debout qui en diffère par la gueule, un bras,\n"

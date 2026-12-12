@@ -2,9 +2,10 @@
 
 Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,
 une action par GIF, ses directions dedans. La page ne montre que ce qui est peut-être encore à
-retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0111), [07](07-saute.gif) (D-0111, D-0114), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [15](15-boule-a-pics.gif) (D-0114), [17](17-tombe-du-ciel.gif) (D-0119), [18](18-se-releve.gif) (D-0119).
+retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [07](07-saute.gif) (D-0114), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [15](15-boule-a-pics.gif) (D-0114), [17](17-tombe-du-ciel.gif) (D-0119), [18](18-se-releve.gif) (D-0119).
 
-**Les transitions.** Sous chaque aperçu, un tableau disposé comme ses cases dans le GIF : dans
+**Les transitions.** Sous chaque aperçu, un tableau disposé comme la grille de ses cases (le GIF
+passe à la ligne celles qui ne tiennent pas dans 720 px, en 20, 29, 31 et 38) : dans
 chacune, son nom, puis comment elle part de la pose neutre (debout, ou qui respire) et comment
 elle y revient, avec les seules images de la planche (C-0020) : 🟢 **directe** ;
 🟡 **un saut d'une frame**, une pose debout qui en diffère par la gueule, un bras,
@@ -80,7 +81,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🟢 → 🟢 |   | **d**<br>🟢 → 🟢 |
 | **bg**<br>🟡 → 🟡 | **b**<br>🟢 → 🟢 | **bd**<br>🟡 → 🟡 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 02 — Debout, immobile, dans les huit directions (une image chacune)
 
@@ -92,7 +93,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🟢 → 🟢 |   | **d**<br>🟢 → 🟢 |
 | **bg**<br>🟢 → 🟢 | **b**<br>🟢 → 🟢 | **bd**<br>🟢 → 🟢 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 03 — Debout, respire sur place, dans les huit directions
 
@@ -104,7 +105,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🟢 → 🟢 |   | **d**<br>🟢 → 🟢 |
 | **bg**<br>🟢 → 🟢 | **b**<br>🟢 → 🟢 | **bd**<br>🟢 → 🟢 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 04 — Nage la brasse, dans les huit directions
 
@@ -116,7 +117,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🔴 → 🔴 |   | **d**<br>🔴 → 🔴 |
 | **bg**<br>🟡 → 🟡 | **b**<br>🟡 → 🟡 | **bd**<br>🟡 → 🟡 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 - des frames créées dans l'action même, qui ne sont pas sur la planche et ne font aucune de ces transitions, marquées dans la légende (bd, b, bg)
 
 ## 04 bis — Nage la brasse, dans les huit directions, chaque coup de bras dans le même temps
@@ -129,7 +130,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🔴 → 🔴 |   | **d**<br>🔴 → 🔴 |
 | **bg**<br>🟡 → 🟡 | **b**<br>🟡 → 🟡 | **bd**<br>🟡 → 🟡 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 - des frames créées dans l'action même, qui ne sont pas sur la planche et ne font aucune de ces transitions, marquées dans la légende (hd, d, bd, b, bg, g, hg)
 
 ## 05 — Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en glissant en avant, revient), en bas sur place (arme, frappe, tient, revient)
@@ -145,7 +146,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **sur place · g**<br>🟡 → 🟡 |   | **sur place · d**<br>🔴 → 🟡 |
 | **sur place · bg**<br>🟡 → 🟡 | **sur place · b**<br>🟡 → 🟡 | **sur place · bd**<br>🟡 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 06 — Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent
 
@@ -157,7 +158,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🔴 → 🔴 |   | **d**<br>🔴 → 🔴 |
 | **bg**<br>🔴 → 🟡 | **b**<br>🔴 → 🔴 | **bd**<br>🔴 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 - l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (h, hd, d, bd, b, bg, g, hg)
 - et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (d, b, g)
 
@@ -171,7 +172,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🟡 → 🟡 |   | **d**<br>🟡 → 🟡 |
 | **bg**<br>🟡 → 🟡 | **b**<br>🟡 → 🟡 | **bd**<br>🟡 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 08 — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers
 
@@ -183,7 +184,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🟡 → 🟡 |   | **d**<br>🟡 → 🟡 |
 | **bg**<br>🟡 → 🟡 | **b**<br>🔴 → 🔴 | **bd**<br>🟡 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 - l'entrée n'est pas sur la planche : c'est la sortie jouée à l'envers (h, hd, d, bd, b, bg, g, hg)
 
 ## 09 — La carapace seule, qui culbute en l'air, huit séries
@@ -195,7 +196,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **b042_09**<br>🔴 → 🔴 | **b042_10**<br>🔴 → 🔴 | **b042_11**<br>🔴 → 🔴 | **b042_12**<br>🔴 → 🔴 |
 | **b042_13**<br>🔴 → 🔴 | **b042_14**<br>🔴 → 🔴 | **b042_15**<br>🔴 → 🔴 | **b042_16**<br>🔴 → 🔴 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 10 — Rit, de face : porte les mains à son visage, glousse derrière, puis rit la tête renversée, gueule grande ouverte ; à droite, mange d'abord un champignon et serre les poings
 
@@ -205,7 +206,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|:-:|
 | **rit**<br>🔴 → 🔴 | **mange un champignon, puis rit**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 14 — Bowser gros : assis par terre, s'assoit (trois versions, la première se relève ensuite), s'arrondit, se tasse, crie, parle, se gratte la tête, ouvre les mains, regarde autour de lui, cligne des yeux ; debout, ouvre grand la gueule, bâille et s'assoupit, les bras levés ; de profil, à quatre pattes
 
@@ -232,7 +233,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🔴 → 🔴 |   | **d**<br>🔴 → 🔴 |
 | **bg**<br>🔴 → 🔴 | **b**<br>🔴 → 🔴 | **bd**<br>🔴 → 🔴 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 19 — De profil, se met en position, puis pousse devant lui, à droite et à gauche
 
@@ -242,7 +243,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|:-:|
 | **d**<br>🟡 → 🟡 | **g**<br>🟡 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 20 — Serre les poings, en garde, dans quatre directions ; de trois quarts aussi (bd), deux versions, et une où il serre les dents, puis rejette la tête en arrière, un poing devant le visage
 
@@ -253,7 +254,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **h**<br>🟡 → 🟡 | **d**<br>🔴 → 🔴 | **b**<br>🔴 → 🔴 | **g**<br>🔴 → 🔴 |
 | **bd · b124_01**<br>🔴 → 🔴 | **bd · b125_01**<br>🔴 → 🔴 | **bd · b131_01**<br>🔴 → 🔴 |   |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 21 — Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de la case de droite de 10
 
@@ -263,7 +264,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b039_02 b039_03**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 22 — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face)
 
@@ -273,7 +274,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b143_02 b143_03 b143_04**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 23 — De profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche
 
@@ -283,7 +284,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|:-:|
 | **d**<br>🟡 → 🟡 | **g**<br>🟡 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 24 — Assis par terre, de face, pleure en se frottant les yeux avec les poings
 
@@ -293,7 +294,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b142_03**<br>🔴 → 🔴 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 25 — Joint les mains devant lui, l'air rusé, ricane, puis rit gueule ouverte (de face)
 
@@ -303,7 +304,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b008_01 b008_02 b008_03 b008_04**<br>🟡 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 26 — Bras croisés, hoche la tête, puis décroise les bras (de face, deux versions)
 
@@ -313,7 +314,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|:-:|
 | **b012_01 b012_02**<br>🔴 → 🟡 | **b051_01 b050_01 b050_02**<br>🔴 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 27 — Se tourne et tend le bras sur le côté, puis le garde tendu (de face)
 
@@ -323,7 +324,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b**<br>🟡 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 28 — Rugit accroupi, griffes en avant, dans quatre directions ; de face aussi longuement, puis se redresse ; de profil aussi la gueule entrouverte, puis grande ouverte
 
@@ -334,7 +335,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **h**<br>🟡 → 🟡 | **d · b044_01**<br>🔴 → 🔴 | **b · b035_02**<br>🔴 → 🔴 | **g · b044_02**<br>🔴 → 🔴 |
 | **b · b162_01 b162_02**<br>🔴 → 🔴 | **d · b072_01 b072_02**<br>🔴 → 🔴 |   | **g · b072_03 b072_04**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 29 — Parle, la gueule qui s'ouvre et se ferme, dans quatre directions ; puis d'autres versions, de dos, de face et de trois quarts (bd)
 
@@ -345,7 +346,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **h · b036_01**<br>🟡 → 🟡 | **d**<br>🟡 → 🟡 | **b · b036_02**<br>🟡 → 🟡 | **g**<br>🟡 → 🟡 |   |   |
 | **h · b047_01**<br>🟡 → 🟡 | **b · b047_02**<br>🟡 → 🟡 | **b · b053_02**<br>🟡 → 🟡 | **b · b053_03**<br>🟡 → 🟡 | **b · b059_01**<br>🔴 → 🔴 | **bd**<br>🟡 → 🟡 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 30 — Se met en garde et enchaîne les coups de poing, dans quatre directions
 
@@ -357,7 +358,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g**<br>🟡 → 🔴 |   | **d**<br>🟡 → 🔴 |
 |   | **b**<br>🟡 → 🔴 |   |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 31 — De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face
 
@@ -368,7 +369,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **g · b074_05 b079_01 b074_01 b074_02**<br>🔴 → 🔴 | **d · b111_02 b116_01 b111_02 b108_01 b108_02**<br>🔴 → 🔴 |   |   |   |
 | **g · b074_03**<br>🔴 → 🔴 | **g · b074_04**<br>🔴 → 🔴 | **d · b111_01**<br>🔴 → 🔴 | **d · b112_01**<br>🔴 → 🔴 | **b**<br>🟡 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 32 — Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite
 
@@ -378,7 +379,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|:-:|
 | **g**<br>🟡 → 🔴 | **d**<br>🟡 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 33 — De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi
 
@@ -388,7 +389,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b176_01**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 34 — Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main
 
@@ -399,7 +400,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **se redresse**<br>🔴 → 🔴 | **crie**<br>🔴 → 🔴 | **parle**<br>🔴 → 🔴 |
 | **regarde**<br>🔴 → 🔴 | **tourne la tête**<br>🔴 → 🔴 | **ouvre la main**<br>🔴 → 🔴 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 35 — Debout, de face, regarde à gauche et à droite
 
@@ -409,7 +410,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b137_01**<br>🟡 → 🟡 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 36 — De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant
 
@@ -419,7 +420,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **d**<br>🔴 → 🟡 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 37 — De profil, crie en abattant le bras de haut en bas, la main ouverte, puis le relève, à gauche et à droite
 
@@ -429,7 +430,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|:-:|
 | **g**<br>🔴 → 🔴 | **d**<br>🔴 → 🔴 |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 38 — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
 
@@ -440,7 +441,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 | **h · b055_01**<br>🔴 → 🔴 | **b · b055_02**<br>🔴 → 🔴 | **h · b102_01**<br>🔴 → 🔴 | **b · b102_02**<br>🔴 → 🔴 |
 | **b · b167_01**<br>🔴 → 🔴 |   |   |   |
 
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre
+- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
 ## 39 — De face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil
 
@@ -450,7 +451,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **g**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 40 — De face : sursaute, gueule grande ouverte et griffes levées, puis se ramasse, ferme les yeux, et finit avec un sourire en coin
 
@@ -460,7 +461,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b164_01**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 41 — De profil, se débat en tombant, en criant : à gauche, puis retombe assis par terre ; à droite (la planche n'a pas sa chute assise)
 
@@ -470,7 +471,7 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|:-:|
 | **g**<br>🔴 → 🔴 | **d**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 42 — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
 
@@ -480,4 +481,4 @@ miroir de celle de gauche, et la décale d'un pixel par frame (D-0115).
 |:-:|
 | **b151_01, 19 à 27**<br>🔴 → 🔴 |
 
-- une action : elle part de la pose neutre, puis y revient
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient

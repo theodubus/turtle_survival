@@ -79,3 +79,6 @@ Commits : b7f4e56..4e03037
 ### Passe 11 — 2026-12-12
 
 Commits : 4f0e685..040b9ff
+
+- Bloquant : sous chaque action, la page disait qu'elle part de la pose neutre et y revient, contre ses pastilles rouges
+- Ouvre : rien
