@@ -206,3 +206,14 @@ Sur les aperçus des planches (D-0115, puis D-0116) : un aperçu retiré, ou
 réuni à un autre, ne laisse pas de trou ; les suivants se renumérotent, la
 page et le tableau des transitions avec eux, et le journal dit l'ancien
 numéro de chacun. Un bis garde le numéro de l'aperçu dont il est une version.
+
+## C-0022 — Un aperçu validé reste dans le dépôt mais sort du README, qui ne garde que ce qui est à retravailler
+
+> statut : en vigueur · source : D-0119 · date : 2026-12-12
+
+> « 11 on le valide comme ça, on le conserve mais enlève le du readme comme ça dans le doc on garde que les choses ou il faut potentiellement retravailler »
+
+Sur les aperçus des planches (D-0119, à propos de 11, 12, 13, 17 et 18 de la
+planche 11) : un aperçu que l'humain valide garde son GIF et sa recette dans le
+dépôt, pour l'extraction, mais sa section sort de la page des aperçus ; la page
+ne montre que ce qui n'est pas encore validé.
