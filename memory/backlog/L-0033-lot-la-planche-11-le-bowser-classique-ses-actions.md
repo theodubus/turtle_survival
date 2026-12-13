@@ -96,3 +96,7 @@ Commits : 9fcde87..8df0529
 
 - Bloquant : aucun
 - Ouvre : rien
+
+### Passe 14 — 2026-12-13
+
+Commits : 6d366bf..09039e9
