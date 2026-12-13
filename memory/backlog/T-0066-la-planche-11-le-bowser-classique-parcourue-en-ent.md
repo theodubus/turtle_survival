@@ -53,7 +53,12 @@ page ; l'ancien 19 séparé en 19 (énervé, h, d, b, g) et 20 (tire quelque cho
 arc-bouté, bd) ; la renumérotation. Les doublons remesurés par `doublons.py`
 et montrés à l'humain, chacun avec ses liens et son image
 (`sources/apercus/bowser-overworld/doublons/`) : D-0125 attend sa réponse,
-qui dit lesquels retirer. Puis les aperçus remontrés.
+qui dit lesquels retirer, plus tard (D-0126). La page des aperçus ne garde
+qu'une introduction courte, son texte commun dans `explications.md` : en un
+seul bloc, elle clignotait dans l'application GitHub (J-2026-12-13-L). À
+demander à l'humain : ce qu'il attend par « renuméroter » (D-0126), la
+numérotation étant faite, les trous de la page étant les validés
+(J-2026-12-13-M). Puis ses retours sur les aperçus remontrés.
 
 ## Fait quand
 
