@@ -29,13 +29,14 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-I), D-0115@7d1d4cc2 (J-2026-12-10-L, -N), D-0116@df11f59b
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
-à traiter). Les numéros d'aperçu changent à chaque
+-B). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P et J-2026-12-12-B, -C. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
 (D-0114, numéros d'alors) ; 11, 12, 13, 17 et 18 (D-0119, numéros de
-J-2026-12-10-P), qui sortent de la page (C-0022@803b3c10). Le joueur du jeu est
-Bowser (F-0008).
+J-2026-12-10-P), qui sortent de la page (C-0022@803b3c10) ; 23 à 26, 30, 33
+(D-0120) et 20, 27, 28, 31, 32, 34 (D-0121), numéros d'aujourd'hui, hors de la
+page de même. Le joueur du jeu est Bowser (F-0008).
 
 ## Les retours de l'humain, huitième tour (D-0119)
 
@@ -96,7 +97,11 @@ réponse à l'humain, puis les aperçus refaits et remontrés :
   page (C-0022@803b3c10).
 
 La différence entre 04 et 04 bis et le changement de session sont répondus
-(J-2026-12-13-A).
+(J-2026-12-13-A). Traités le 13 décembre dans J-2026-12-13-B : la frame 6 de
+bd et bg, seule pose « tout derrière » du bras de devant, jouée une frame (40
+ms dans 04, 60 dans 04 bis), maintenant tenue deux frames, une lecture de
+l'agent à confirmer par l'humain ; 19 bis réuni à 19 ; les six validés hors de
+la page. Reste que l'humain les regarde.
 
 ## Fait quand
 

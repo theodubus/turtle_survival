@@ -74,9 +74,9 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | h · b004_01 1 (2 fois), 2, 3, 4 (2 fois), 5, 6 | proche (0.55, frame 3 ~ respire h) | proche (0.55, frame 3 ~ respire h) |
 | hd · b004_02 | non (0.40, frame 5 ~ respire hd) | non (0.40, frame 5 ~ respire hd) |
 | d · b004_03 | non (0.29, frame 2 ~ respire d) | non (0.29, frame 2 ~ respire d) |
-| bd · b004_04 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4 à 8, la même | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
+| bd · b004_04 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
 | b · b004_05 2 à 10, puis frames créées : 3 à 9 en miroir | proche (0.45, frame 1 ~ respire b) | proche (0.45, frame 1 ~ respire b) |
-| bg · b004_06 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4 à 8, la même | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
+| bg · b004_06 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
 | g · b004_07 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
 | hg · b004_08 | non (0.40, frame 5 ~ respire hg) | non (0.40, frame 5 ~ respire hg) |
 
@@ -87,9 +87,9 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | h · b004_01 1 (2 fois), 2, 3, 4 (2 fois), 5, 6 | proche (0.55, frame 3 ~ respire h) | proche (0.55, frame 3 ~ respire h) |
 | hd · b004_02 1, 2 frames créées, 2, les mêmes à l'envers, 3 à 8 | non (0.40, frame 5 ~ respire hd) | non (0.40, frame 5 ~ respire hd) |
 | d · b004_03 1, une frame créée, 2, la même, 3 à 6 | non (0.29, frame 2 ~ respire d) | non (0.29, frame 2 ~ respire d) |
-| bd · b004_04 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4 à 8, la même | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
+| bd · b004_04 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
 | b · b004_05 2 à 10, puis frames créées : 3 à 9 en miroir | proche (0.45, frame 1 ~ respire b) | proche (0.45, frame 1 ~ respire b) |
-| bg · b004_06 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4 à 8, la même | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
+| bg · b004_06 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
 | g · b004_07 1, une frame créée, 2, la même, 3 à 6 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
 | hg · b004_08 1, 2 frames créées, 2, les mêmes à l'envers, 3 à 8 | non (0.40, frame 5 ~ respire hg) | non (0.40, frame 5 ~ respire hg) |
 
@@ -259,12 +259,6 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | g · b021_04 | non (0.32, frame 1 ~ respire g) | non (0.32, frame 1 ~ respire g) |
 | bd · b124_01 | non (0.17, frame 1 ~ debout b) | non (0.17, frame 1 ~ debout b) |
 | bd · b125_01 | non (0.22, frame 1 ~ debout b) | non (0.22, frame 1 ~ debout b) |
-| bd · b131_01 | non (0.18, frame 1 ~ debout b) | non (0.18, frame 1 ~ debout b) |
-
-## 19bis-poings-serres-pieds-fixes
-
-| case | avant | après |
-| --- | --- | --- |
 | bd · b131_01, calée par les pieds | non (0.18, frame 1 ~ debout b) | non (0.18, frame 1 ~ debout b) |
 
 ## 20-avale-une-boule

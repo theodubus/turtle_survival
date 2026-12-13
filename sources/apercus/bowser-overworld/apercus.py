@@ -355,6 +355,12 @@ def frames(liste):
 # frames : 8 frames de 100 ms, la brasse en 800 ms comme ailleurs, dans 04 et 04 bis. Les frames créées entre ses
 # poses (entre) sortaient identiques à leurs voisines : le dos monte d'un pixel à chaque pose, et ses bras changent de
 # dessin, qu'aucune région ne suit.
+# En bd et bg, le coup de 4 à 8 est un aller-retour sur la planche (4 5 6 5 4 : la 7 redit la 5, la 8 la 4, au pixel) ;
+# à la 6, le bras de devant est au plus loin derrière lui : sa patte recule de 5 px, sur le pied, et se retourne, ses
+# griffes cachées. Jouée une seule frame, 40 ms dans 04 et 60 dans 04 bis (lu dans le GIF), elle passait comme un
+# éclair (D-0121 : « le bras avant glitch une fois tout derrière [...] le glitch ne dure qu'une frame ») : elle est
+# tenue deux frames, comme les poses extrêmes de h, 100 ms dans 04 et 80 dans 04 bis. Les frames créées entre la 5
+# et la 6 (entre, rayon 6 à 14) sortaient brouillées : le bras n'y fait pas que se déplacer, son dessin change.
 def nage(bis):
     cases = []
     for k, (d, n) in enumerate(zip(HUIT, [7, 9, 7, 9, 11, 9, 7, 9])):
@@ -363,9 +369,10 @@ def nage(bis):
         if d == "b":
             legende, m = f"{d} · {r} 2 à 10, puis frames créées : 3 à 9 en miroir", [T(r, 2, 10), T("cree:nage_b")]
         elif d in ("bd", "bg"):
-            legende = f"{d} · {r} 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4 à 8, la même"
-            m = [T(r, 1, 1), T(bras), T(r, 2, 2), T(bras, envers=True), T(r, 3, 3), T(f"cree:nage_{d}"), T(r, 4, 8),
-                 T(f"cree:nage_{d}")]
+            legende = (f"{d} · {r} 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), "
+                       "7, 8, la même")
+            m = [T(r, 1, 1), T(bras), T(r, 2, 2), T(bras, envers=True), T(r, 3, 3), T(f"cree:nage_{d}"), T(r, 4, 5),
+                 T(r, 6, 6, fois=2), T(r, 7, 8), T(f"cree:nage_{d}")]
         elif d == "h":
             legende = f"{d} · {r} 1 (2 fois), 2, 3, 4 (2 fois), 5, 6"
             m = [T(r, 1, 1, fois=2), T(r, 2, 3), T(r, 4, 4, fois=2), T(r, 5, 6)]
@@ -387,9 +394,10 @@ NAGE = nage(False)
 # frames de chaque coup, par direction : de dos, les deux bras font leur coup ensemble, sortir puis rentrer, la
 # brasse en deux temps de COUP ms (D-0120 : en un seul, h nageait deux fois plus vite), ses poses extrêmes tenues deux
 # frames ; ailleurs, deux coups l'un après l'autre. Avec 400 ms, la face garde le rythme que l'humain a validé (50 ms par
-# frame, D-0114) ; le profil, le plus lent, 100 ms, et aucune frame ne reste plus longtemps (LENTE).
+# frame, D-0114) ; le profil, le plus lent, 100 ms, et aucune frame ne reste plus longtemps (LENTE). En bd et bg, le
+# second coup compte la 6 deux fois (D-0121).
 COUP = 400
-COUPS = {"h": [4, 4], "hd": [6, 6], "d": [4, 4], "bd": [6, 8], "b": [8, 8], "bg": [6, 8], "g": [4, 4], "hg": [6, 6]}
+COUPS = {"h": [4, 4], "hd": [6, 6], "d": [4, 4], "bd": [6, 9], "b": [8, 8], "bg": [6, 9], "g": [4, 4], "hg": [6, 6]}
 NAGE_BIS = nage(True)
 
 ACTIONS = [
@@ -525,16 +533,14 @@ ACTIONS = [
     # retirés (D-0111) : l'ancien 23, b139_01, deux poses sans lien, à plat ventre puis roulé en boule ; l'ancien 24.
     # Supprimés à la demande de l'humain (D-0119) : 20, rugit tête levée de profil (b043_02, b043_06) ; 21, le buisson
     # (b118_01, b126_01, b127, b136_01) ; 22, étendu à plat ventre, se débat (b147_02 à b147_06)
+    # la case bd de b131_01, ses pieds fixes (D-0120, D-0121) : la planche le dessine de plus en plus à droite dans sa
+    # case, ses pieds de 15 px, puis il revenait d'un coup au début de la boucle ; chaque frame se cale sur la première
+    # par ses pieds. L'humain a validé cette version, d'abord à part (19 bis), et elle remplace la case de la planche
     ("19-poings-serres", "Serre les poings, en garde, dans quatre directions ; de trois quarts aussi (bd), deux versions, "
      "et une où il serre les dents, puis rejette la tête en arrière, un poing devant le visage",
      "boucle", [((k, 0), f"{d} · {R(21, k + 1)}", [T(R(21, k + 1))], False) for k, d in enumerate(["h", "d", "b", "g"])]
                + [((0, 1), "bd · b124_01", [T(R(124, 1))], False), ((1, 1), "bd · b125_01", [T(R(125, 1))], False),
-                  ((2, 1), "bd · b131_01", [T(R(131, 1))], False)]),
-    # la case bd de b131_01, ses pieds fixes (D-0120) : la planche le dessine de plus en plus à droite dans sa case, ses
-    # pieds de 15 px, puis il revenait d'un coup au début de la boucle ; chaque frame se cale sur la première par ses pieds
-    ("19bis-poings-serres-pieds-fixes", "La dernière case de 19, ses pieds fixes : de trois quarts (bd), serre les dents, "
-     "puis rejette la tête en arrière, un poing devant le visage",
-     "boucle", [(0, "bd · b131_01, calée par les pieds", [T(R(131, 1), cale="sol")], False)]),
+                  ((2, 1), "bd · b131_01, calée par les pieds", [T(R(131, 1), cale="sol")], False)]),
     # l'ancien 27 retiré (D-0114) : de profil, il sautait en tendant le bras vers le haut (b038_01, b038_02)
     ("20-avale-une-boule", "Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de la case de droite de 10",
      # ses cases sont mal posées sur la planche (tout le sprite bouge, pieds compris, de 1 à 4 px) : calées
@@ -1230,7 +1236,8 @@ VALIDES = {"00-calage": "D-0110", "07-saute": "D-0114", "11-tombe-a-plat-ventre"
            "13-leve-le-poing": "D-0119", "14-boule-a-pics": "D-0114", "16-tombe-du-ciel": "D-0119",
            "17-se-releve": "D-0119", "23-pleure": "D-0120", "24-joint-les-mains-et-ricane": "D-0120",
            "25-bras-croises": "D-0120", "26-tend-le-bras": "D-0120", "30-grand-coup-de-poing": "D-0120",
-           "33-regarde-a-gauche-et-a-droite": "D-0120"}
+           "33-regarde-a-gauche-et-a-droite": "D-0120", "20-avale-une-boule": "D-0121", "27-parle": "D-0121",
+           "28-boxe": "D-0121", "31-saute-sur-place": "D-0121", "32-blesse": "D-0121", "34-se-tourne-et-crie": "D-0121"}
 
 
 def numero(fichier):
@@ -1275,7 +1282,10 @@ def ecrire_page(dossier, transitions):
                    "les deux autres calages possibles (D-0109).\n\n"
                    "Le rythme est celui de l'aperçu, pas celui du jeu. Dans 04, chaque direction fait sa brasse\n"
                    "en 800 ms, sauf d et g, en 600 : aucune frame n'y reste plus de 100 ms (D-0117) ; h tient deux\n"
-                   "frames ses bras tendus et ses bras le long du corps (D-0120). Dans 04 bis,\n"
+                   "frames ses bras tendus et ses bras le long du corps (D-0120). En bd et bg, dans 04 et 04 bis, la\n"
+                   "frame 6 de la planche, le bras de devant au plus loin derrière lui, est tenue deux frames, 100 ms\n"
+                   "dans 04 et 80 dans 04 bis : jouée une seule, 40 et 60 ms, elle passait comme un éclair (D-0121).\n"
+                   "Dans 04 bis,\n"
                    "chaque coup de bras dure 400 ms, dans toutes les directions, ses frames à parts égales (D-0119) :\n"
                    "de dos, les deux bras font leur coup ensemble, 400 ms pour sortir et 400 pour rentrer, comme\n"
                    "dans 04 (D-0120) ;\n"
@@ -1284,12 +1294,13 @@ def ecrire_page(dossier, transitions):
                    "leurs frames vont de 80 à 100 ms (D-0119). Aucune image du GIF ne dure moins de 20 ms : les\n"
                    "navigateurs jouent à 100 ms une image de 10 ms (D-0116).\n\n"
                    "En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le\n"
-                   "haut du saut partent du sol, et seul l'aperçu les soulève ; en 19 bis, la dernière case de 19 se\n"
-                   "cale par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120) ; en 28,\n"
+                   "haut du saut partent du sol, et seul l'aperçu les soulève ; en 19, la dernière case (bd) se cale\n"
+                   "par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120, D-0121) ; en 28,\n"
                    "après la garde et le premier coup, les coups reprennent leur cycle sans repasser par la garde\n"
                    "(D-0120).\n\n"
-                   "Les aperçus sont numérotés à la suite (D-0115, C-0021) ; 04 bis, 07 bis et 19 bis sont des\n"
-                   "versions de 04, 07 et 19, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à\n"
+                   "Les aperçus sont numérotés à la suite (D-0115, C-0021) ; 04 bis et 07 bis sont des versions de\n"
+                   "04 et 07, et gardent leur numéro ; 19 bis, la dernière case de 19 calée par ses pieds, a pris sa\n"
+                   "place dans 19 (D-0121). Retirés : la réception, la fin du saut, réunie à\n"
                    "07 (D-0107) ; deux poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de\n"
                    "face de 01 redite (`b015_01`, frame pour frame, au contour près) (D-0111) ; et à la demande de\n"
                    "l'humain, deux aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les\n"

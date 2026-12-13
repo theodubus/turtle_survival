@@ -1473,20 +1473,7 @@
    "apres": "non"
   },
   {
-   "case": "bd · b131_01",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  }
- ],
- "19bis-poings-serres-pieds-fixes": [
-  {
-   "case": "bd",
+   "case": "bd · b131_01, calée par les pieds",
    "mode": "boucle",
    "empruntees": false,
    "creees": false,

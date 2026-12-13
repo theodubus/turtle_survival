@@ -2,7 +2,7 @@
 
 Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,
 une action par GIF, ses directions dedans. La page ne montre que ce qui est peut-être encore à
-retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [07](07-saute.gif) (D-0114), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [14](14-boule-a-pics.gif) (D-0114), [16](16-tombe-du-ciel.gif) (D-0119), [17](17-se-releve.gif) (D-0119), [23](23-pleure.gif) (D-0120), [24](24-joint-les-mains-et-ricane.gif) (D-0120), [25](25-bras-croises.gif) (D-0120), [26](26-tend-le-bras.gif) (D-0120), [30](30-grand-coup-de-poing.gif) (D-0120), [33](33-regarde-a-gauche-et-a-droite.gif) (D-0120).
+retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [07](07-saute.gif) (D-0114), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [14](14-boule-a-pics.gif) (D-0114), [16](16-tombe-du-ciel.gif) (D-0119), [17](17-se-releve.gif) (D-0119), [20](20-avale-une-boule.gif) (D-0121), [23](23-pleure.gif) (D-0120), [24](24-joint-les-mains-et-ricane.gif) (D-0120), [25](25-bras-croises.gif) (D-0120), [26](26-tend-le-bras.gif) (D-0120), [27](27-parle.gif) (D-0121), [28](28-boxe.gif) (D-0121), [30](30-grand-coup-de-poing.gif) (D-0120), [31](31-saute-sur-place.gif) (D-0121), [32](32-blesse.gif) (D-0121), [33](33-regarde-a-gauche-et-a-droite.gif) (D-0120), [34](34-se-tourne-et-crie.gif) (D-0121).
 
 **Les transitions.** Sous chaque aperçu, un tableau disposé comme la grille de ses cases (le GIF
 passe à la ligne celles qui ne tiennent pas dans 720 px, en 19, 29 et 35) : dans
@@ -36,7 +36,10 @@ les deux autres calages possibles (D-0109).
 
 Le rythme est celui de l'aperçu, pas celui du jeu. Dans 04, chaque direction fait sa brasse
 en 800 ms, sauf d et g, en 600 : aucune frame n'y reste plus de 100 ms (D-0117) ; h tient deux
-frames ses bras tendus et ses bras le long du corps (D-0120). Dans 04 bis,
+frames ses bras tendus et ses bras le long du corps (D-0120). En bd et bg, dans 04 et 04 bis, la
+frame 6 de la planche, le bras de devant au plus loin derrière lui, est tenue deux frames, 100 ms
+dans 04 et 80 dans 04 bis : jouée une seule, 40 et 60 ms, elle passait comme un éclair (D-0121).
+Dans 04 bis,
 chaque coup de bras dure 400 ms, dans toutes les directions, ses frames à parts égales (D-0119) :
 de dos, les deux bras font leur coup ensemble, 400 ms pour sortir et 400 pour rentrer, comme
 dans 04 (D-0120) ;
@@ -46,13 +49,14 @@ leurs frames vont de 80 à 100 ms (D-0119). Aucune image du GIF ne dure moins de
 navigateurs jouent à 100 ms une image de 10 ms (D-0116).
 
 En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le
-haut du saut partent du sol, et seul l'aperçu les soulève ; en 19 bis, la dernière case de 19 se
-cale par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120) ; en 28,
+haut du saut partent du sol, et seul l'aperçu les soulève ; en 19, la dernière case (bd) se cale
+par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120, D-0121) ; en 28,
 après la garde et le premier coup, les coups reprennent leur cycle sans repasser par la garde
 (D-0120).
 
-Les aperçus sont numérotés à la suite (D-0115, C-0021) ; 04 bis, 07 bis et 19 bis sont des
-versions de 04, 07 et 19, et gardent leur numéro. Retirés : la réception, la fin du saut, réunie à
+Les aperçus sont numérotés à la suite (D-0115, C-0021) ; 04 bis et 07 bis sont des versions de
+04 et 07, et gardent leur numéro ; 19 bis, la dernière case de 19 calée par ses pieds, a pris sa
+place dans 19 (D-0121). Retirés : la réception, la fin du saut, réunie à
 07 (D-0107) ; deux poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de
 face de 01 redite (`b015_01`, frame pour frame, au contour près) (D-0111) ; et à la demande de
 l'humain, deux aperçus en D-0111, le saut bras tendu vers le haut en D-0114, les mains sur les
@@ -235,29 +239,9 @@ qui se redresse après le souffle (d, b, g).
 |   |   |   |   |
 |:-:|:-:|:-:|:-:|
 | **h**<br>🟡 → 🟡 | **d**<br>🔴 → 🔴 | **b**<br>🔴 → 🔴 | **g**<br>🔴 → 🔴 |
-| **bd · b124_01**<br>🔴 → 🔴 | **bd · b125_01**<br>🔴 → 🔴 | **bd · b131_01**<br>🔴 → 🔴 |   |
+| **bd · b124_01**<br>🔴 → 🔴 | **bd · b125_01**<br>🔴 → 🔴 | **bd · b131_01, calée par les pieds**<br>🔴 → 🔴 |   |
 
 - une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
-
-## 19 bis — La dernière case de 19, ses pieds fixes : de trois quarts (bd), serre les dents, puis rejette la tête en arrière, un poing devant le visage
-
-![La dernière case de 19, ses pieds fixes : de trois quarts (bd), serre les dents, puis rejette la tête en arrière, un poing devant le visage](19bis-poings-serres-pieds-fixes.gif)
-
-|   |
-|:-:|
-| **bd**<br>🔴 → 🔴 |
-
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
-
-## 20 — Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de la case de droite de 10
-
-![Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de la case de droite de 10](20-avale-une-boule.gif)
-
-|   |
-|:-:|
-| **b039_02 b039_03**<br>🔴 → 🔴 |
-
-- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
 ## 21 — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face)
 
@@ -279,28 +263,6 @@ qui se redresse après le souffle (d, b, g).
 
 - une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
-## 27 — Parle, la gueule qui s'ouvre et se ferme (de face)
-
-![Parle, la gueule qui s'ouvre et se ferme (de face)](27-parle.gif)
-
-|   |
-|:-:|
-| **b**<br>🟡 → 🟡 |
-
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
-
-## 28 — Se met en garde et enchaîne les coups de poing, dans quatre directions
-
-![Se met en garde et enchaîne les coups de poing, dans quatre directions](28-boxe.gif)
-
-|   |   |   |
-|:-:|:-:|:-:|
-|   | **h**<br>🟡 → 🟡 |   |
-| **g**<br>🟡 → 🔴 |   | **d**<br>🟡 → 🔴 |
-|   | **b**<br>🟡 → 🔴 |   |
-
-- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
-
 ## 29 — De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face
 
 ![De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face](29-poing-au-ciel-et-rage.gif)
@@ -309,37 +271,6 @@ qui se redresse après le souffle (d, b, g).
 |:-:|:-:|:-:|:-:|:-:|
 | **g · b074_05 b079_01 b074_01 b074_02**<br>🔴 → 🔴 | **d · b111_02 b116_01 b111_02 b108_01 b108_02**<br>🔴 → 🔴 |   |   |   |
 | **g · b074_03**<br>🔴 → 🔴 | **g · b074_04**<br>🔴 → 🔴 | **d · b111_01**<br>🔴 → 🔴 | **d · b112_01**<br>🔴 → 🔴 | **b**<br>🟡 → 🟡 |
-
-- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
-
-## 31 — De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi
-
-![De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi](31-saute-sur-place.gif)
-
-|   |
-|:-:|
-| **b176_01**<br>🔴 → 🔴 |
-
-- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
-
-## 32 — Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main
-
-![Blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main](32-blesse.gif)
-
-|   |   |   |
-|:-:|:-:|:-:|
-| **se redresse**<br>🔴 → 🔴 | **crie**<br>🔴 → 🔴 | **parle**<br>🔴 → 🔴 |
-| **regarde**<br>🔴 → 🔴 | **tourne la tête**<br>🔴 → 🔴 | **ouvre la main**<br>🔴 → 🔴 |
-
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
-
-## 34 — De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant
-
-![De face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant](34-se-tourne-et-crie.gif)
-
-|   |
-|:-:|
-| **d**<br>🔴 → 🟡 |
 
 - une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
