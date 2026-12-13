@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0122-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-13"
+canal = "conversation"
+citation = "J'ai mon pc tu peux me redonner les commandes pour l'histoire de l'étiquetage du commit et supr branche\n\n---\n\n4/4 bis c'est ok, bug corrigé on retient 4 bis, tu peux supprimer le 4, renommer le 4 bis en 4 (et lui le laisser dans le readme pour le moment)\n\n10 : validé, on peut enlever du readme\n\n19 tu as tout mis en 1 seule animation mais en réalité il y a deux groupes : bowser énervé dand 4 directions, et bowser qui tire un truc, tu peux séparer en deux\n\n36 : validé, on peut enlever du readme\n\n\nPense aussi a renuméroter\n\nTu peux consigner ma reponse et lancer une nouvelle session"
+empreinte = "sha256:ac3338036f008dc888ca5932b304c5df6ba5a7073d7313568a2c7fa65945a9d7"
