@@ -41,8 +41,7 @@ page de même. Le joueur du jeu est Bowser (F-0008).
 ## Les huitième et dixième tours, traités
 
 Le huitième tour (D-0119@ceac5064), ses points et leurs réponses, est
-archivé dans J-2026-12-12-B ; il en reste à l'humain de dire quels doublons
-retirer, après la réponse que J-2026-12-12-B lui a donnée ; le dixième (D-0121), dans J-2026-12-13-A, et
+archivé dans J-2026-12-12-B ; le dixième (D-0121), dans J-2026-12-13-A, et
 son traitement dans J-2026-12-13-B : la frame 6 de bd et bg tenue deux
 frames, 19 bis réuni à 19, 20, 27, 28, 31, 32, 34 hors de la page.
 
@@ -66,6 +65,12 @@ avec sa réponse à l'humain, puis les aperçus refaits et remontrés :
 - **la renumérotation** (C-0021@ef0ae50d) : 04 bis devient 04, 19 se
   sépare en deux, les suivants se décalent ; le journal dit l'ancien numéro
   de chacun ; la page, `transitions.json` et `transitions.md` refaits.
+- **les doublons** (D-0123 : « sans lien ni visuel ou explication c'est
+  compliqué pour moi de décider, tu peux aussi faire traiter ça par la
+  session suivante ») : la question de D-0119, que J-2026-12-12-B a mesurée ;
+  les remesurer sur les aperçus d'aujourd'hui, puis les montrer à l'humain,
+  chacun avec son lien, un visuel (les cases ou les frames redites côte à
+  côte) et ce qui les redit, pour qu'il dise lesquels retirer.
 
 ## Fait quand
 
