@@ -179,3 +179,24 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   citations), et demande de le redire dans la langue du projet ; ou que les
   rappels du socle injectés en session le redisent.
 - **Reporté** : non.
+
+## 2026-12-13 — La règle du changement de session ne couvre pas un nouveau tour de retours de l'humain dans un lot ouvert
+
+- **Vu** : J-2026-12-13-A, D-0121.
+- **Ce qui se passe** : le 12 décembre, l'humain a envoyé un nouveau tour
+  de retours sur des aperçus à une session dont le contexte dépassait déjà
+  395 000 jetons (lu dans la transcription à 12 h 25, heure de Paris).
+  L'agent a traité ce tour sur place, une centaine d'appels de plus, revue
+  comprise. L'humain : « Le socle ne dit pas de changer de session dans ces
+  cas là ? ».
+- **La cause** : le critère de `socle-batch` (« La consommation » : (C − B)
+  × N sous 5 millions de jetons) ne se pose qu'« à la fin d'un lot ». Le lot
+  était ouvert, attendant les retours de l'humain ; le tour suivant n'était
+  donc pas un lot suivant, et rien n'a fait faire le calcul, qui aurait
+  donné quelque 30 millions. Ni l'état ni la fin de tour ne disent la
+  taille du contexte.
+- **Ce qui le corrigerait** : que la règle vaille aussi au début de chaque
+  tour qui reprend un lot sur un message de l'humain, et que l'état
+  (`socle state`, rejoué au réveil) imprime C et le produit estimé, avec un
+  avertissement quand changer paie.
+- **Reporté** : non.

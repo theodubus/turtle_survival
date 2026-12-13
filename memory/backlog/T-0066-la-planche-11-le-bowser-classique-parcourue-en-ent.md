@@ -28,7 +28,8 @@ traitement au journal : D-0107 (J-2026-12-09-C), D-0109 (J-2026-12-09-H),
 D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-I), D-0115@7d1d4cc2 (J-2026-12-10-L, -N), D-0116@df11f59b
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
-D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C). Les numéros d'aperçu changent à chaque
+D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
+à traiter). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P et J-2026-12-12-B, -C. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -76,6 +77,26 @@ doublons retirer :
   meme section parfois non, c'est le cas ? » À mesurer (les rangées et les
   frames redites, d'un aperçu à l'autre et dans un même aperçu), et à
   répondre à l'humain avant d'en retirer aucun.
+
+## Les retours de l'humain, dixième tour (D-0121)
+
+Le 13 décembre, sur les aperçus de J-2026-12-12-C (numéros d'alors), le texte
+exact dans D-0121 ; à régler par une session neuve, chaque point avec sa
+réponse à l'humain, puis les aperçus refaits et remontrés :
+
+- **04 et 04 bis, bd et bg** : « le bras avant glitch une fois tout
+  derrière (je parle pas du bug du manque de frame de quand ce bras passe
+  devant, qui lui est réglé), le glitch ne dure qu'une frame » ; tout
+  derrière, c'est le coup des frames 4 à 8 de `b004_04` (le bras de devant
+  rejeté en arrière, la 6 au plus loin) : à chercher frame par frame, comme
+  les pixels de J-2026-12-12-C, et sa frame créée `nage_bd` ;
+- **19 bis** : la bonne version ; elle remplace dans 19 la case `b131_01`
+  sans les pieds fixes, et 19 bis disparaît ;
+- **20, 27, 28, 31, 32, 34** : validés, gardés dans le dépôt, retirés de la
+  page (C-0022@803b3c10).
+
+La différence entre 04 et 04 bis et le changement de session sont répondus
+(J-2026-12-13-A).
 
 ## Fait quand
 
