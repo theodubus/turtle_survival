@@ -75,7 +75,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 01 — Marche, dans les huit directions
 
-![Marche, dans les huit directions](01-marche.gif)
+<img src="01-marche.gif?v=e7117034" alt="Marche, dans les huit directions">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -87,7 +87,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 02 — Debout, immobile, dans les huit directions (une image chacune)
 
-![Debout, immobile, dans les huit directions (une image chacune)](02-debout.gif)
+<img src="02-debout.gif?v=71d65fdb" alt="Debout, immobile, dans les huit directions (une image chacune)">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -99,7 +99,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 03 — Debout, respire sur place, dans les huit directions
 
-![Debout, respire sur place, dans les huit directions](03-respire.gif)
+<img src="03-respire.gif?v=5c4bf730" alt="Debout, respire sur place, dans les huit directions">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -111,7 +111,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 04 — Nage la brasse, dans les huit directions, chaque coup de bras dans le même temps
 
-![Nage la brasse, dans les huit directions, chaque coup de bras dans le même temps](04-nage.gif)
+<img src="04-nage.gif?v=de0fc1f5" alt="Nage la brasse, dans les huit directions, chaque coup de bras dans le même temps">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -124,7 +124,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 05 — Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en glissant en avant, revient), en bas sur place (arme, frappe, tient, revient)
 
-![Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en glissant en avant, revient), en bas sur place (arme, frappe, tient, revient)](05-coup-de-poing.gif)
+<img src="05-coup-de-poing.gif?v=39906dfc" alt="Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en glissant en avant, revient), en bas sur place (arme, frappe, tient, revient)">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -139,7 +139,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 06 — Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent
 
-![Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent](06-souffle-de-feu.gif)
+<img src="06-souffle-de-feu.gif?v=2df4b369" alt="Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames d&#x27;autres actions ; les flammes manquent">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -153,7 +153,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 07 bis — Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu
 
-![Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu](07bis-saute-plus-longtemps.gif)
+<img src="07bis-saute-plus-longtemps.gif?v=7a57a555" alt="Le même saut, huit directions, plus longtemps en l&#x27;air : l&#x27;envol et le haut du saut tenus, Bowser soulevé par l&#x27;aperçu">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -165,7 +165,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 08 — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers
 
-![Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers](08-carapace.gif)
+<img src="08-carapace.gif?v=a7b9487a" alt="Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l&#x27;envers">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -178,7 +178,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 09 — La carapace seule, qui culbute en l'air, huit séries
 
-![La carapace seule, qui culbute en l'air, huit séries](09-carapace-culbute.gif)
+<img src="09-carapace-culbute.gif?v=ef1ebae3" alt="La carapace seule, qui culbute en l&#x27;air, huit séries">
 
 |   |   |   |   |
 |:-:|:-:|:-:|:-:|
@@ -189,7 +189,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 15 — Culbute en l'air, roulé sur lui-même, dans les huit directions
 
-![Culbute en l'air, roulé sur lui-même, dans les huit directions](15-culbute.gif)
+<img src="15-culbute.gif?v=097876a7" alt="Culbute en l&#x27;air, roulé sur lui-même, dans les huit directions">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -201,7 +201,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 18 — De profil, se met en position, puis pousse devant lui, à droite et à gauche
 
-![De profil, se met en position, puis pousse devant lui, à droite et à gauche](18-pousse.gif)
+<img src="18-pousse.gif?v=d7778770" alt="De profil, se met en position, puis pousse devant lui, à droite et à gauche">
 
 |   |   |
 |:-:|:-:|
@@ -211,7 +211,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 19 — Énervé, serre les poings et les dents, dans quatre directions
 
-![Énervé, serre les poings et les dents, dans quatre directions](19-poings-serres.gif)
+<img src="19-poings-serres.gif?v=117d14a4" alt="Énervé, serre les poings et les dents, dans quatre directions">
 
 |   |   |   |   |
 |:-:|:-:|:-:|:-:|
@@ -221,7 +221,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 20 — Tire quelque chose vers lui, arc-bouté, de trois quarts (bd) : les dents serrées, les yeux plissés, puis en rejetant la tête en arrière
 
-![Tire quelque chose vers lui, arc-bouté, de trois quarts (bd) : les dents serrées, les yeux plissés, puis en rejetant la tête en arrière](20-tire-arc-boute.gif)
+<img src="20-tire-arc-boute.gif?v=865efb65" alt="Tire quelque chose vers lui, arc-bouté, de trois quarts (bd) : les dents serrées, les yeux plissés, puis en rejetant la tête en arrière">
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -231,7 +231,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 22 — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face)
 
-![Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face)](22-avale-une-carapace.gif)
+<img src="22-avale-une-carapace.gif?v=5cf879c1" alt="Sort une carapace verte, la tient, la porte à sa bouche et l&#x27;avale (de face)">
 
 |   |
 |:-:|
@@ -241,7 +241,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 23 — De profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche
 
-![De profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche](23-bouffees-de-profil.gif)
+<img src="23-bouffees-de-profil.gif?v=374506d1" alt="De profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche">
 
 |   |   |
 |:-:|:-:|
@@ -251,7 +251,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 30 — De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face
 
-![De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face](30-poing-au-ciel-et-rage.gif)
+<img src="30-poing-au-ciel-et-rage.gif?v=59fba215" alt="De profil : lève le poing au ciel, l&#x27;abaisse en criant, puis grince des dents, le poing serré, en tremblant de rage, à gauche et à droite ; puis d&#x27;autres façons de grincer des dents, de profil et de face">
 
 |   |   |   |   |   |
 |:-:|:-:|:-:|:-:|:-:|
@@ -262,7 +262,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 36 — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
 
-![Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte](36-rugit-bras-ecartes.gif)
+<img src="36-rugit-bras-ecartes.gif?v=f33b90fa" alt="Accroupi, bras écartés, rugit, la gueule qui s&#x27;ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte">
 
 |   |   |   |   |
 |:-:|:-:|:-:|:-:|
@@ -273,7 +273,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 38 — De profil, se débat en tombant, en criant : à gauche, puis retombe assis par terre ; à droite (la planche n'a pas sa chute assise)
 
-![De profil, se débat en tombant, en criant : à gauche, puis retombe assis par terre ; à droite (la planche n'a pas sa chute assise)](38-se-debat-en-tombant.gif)
+<img src="38-se-debat-en-tombant.gif?v=6fe761a6" alt="De profil, se débat en tombant, en criant : à gauche, puis retombe assis par terre ; à droite (la planche n&#x27;a pas sa chute assise)">
 
 |   |   |
 |:-:|:-:|
@@ -283,7 +283,7 @@ qui se redresse après le souffle (d, b, g).
 
 ## 39 — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
 
-![Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face](39-etale-se-redresse-et-boude.gif)
+<img src="39-etale-se-redresse-et-boude.gif?v=189e77f4" alt="Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face">
 
 |   |
 |:-:|

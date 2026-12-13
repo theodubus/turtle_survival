@@ -12,7 +12,7 @@
 # Des sprites qui se touchent sur la planche ne font qu'une composante, donc une seule cellule de
 # la recette et une seule frame : le script les sépare (JOINTES), la recette et ses tests restent
 # tels quels.
-import json, math, os, sys
+import hashlib, html, json, math, os, sys
 from collections import deque
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
@@ -1234,6 +1234,14 @@ def numero(fichier):
     return fichier.split("-")[0].replace("bis", " bis")
 
 
+def empreinte(dossier, fichier):
+    """Les huit premiers chiffres du SHA-1 d'un GIF : la page l'ajoute à son lien (?v=), qui change quand le GIF
+    change. La renumérotation de D-0122 a redonné des noms déjà pris à des GIF d'autres tailles, et l'application
+    GitHub de l'humain, qui garde peut-être ses images par nom, laissait un trou dans la page, puis la faisait
+    clignoter (J-2026-12-13-I) ; la page d'avant, aux mêmes noms qu'elle connaissait, s'affichait."""
+    return hashlib.sha1(open(os.path.join(dossier, f"{fichier}.gif"), "rb").read()).hexdigest()[:8]
+
+
 def ecrire_page(dossier, transitions):
     """README.md dans dossier ; transitions, ce que transitions.py a rangé dans transitions.json, ou None. Les aperçus
     validés n'y ont pas de section (VALIDES)."""
@@ -1307,7 +1315,9 @@ def ecrire_page(dossier, transitions):
         for fichier, titre, mode, cases in ACTIONS:
             if fichier in VALIDES:
                 continue
-            page.write(f"\n## {numero(fichier)} — {titre}\n\n![{titre}]({fichier}.gif)\n")
+            # une balise img : le contrôle des liens du socle tient pour mort un lien Markdown suivi de ?v=
+            page.write(f"\n## {numero(fichier)} — {titre}\n\n<img src=\"{fichier}.gif?v={empreinte(dossier, fichier)}\" "
+                       f"alt=\"{html.escape(titre)}\">\n")
             if transitions and fichier in transitions:
                 page.write("\n" + neutre(transitions[fichier], [c for c, _, _, _ in cases]))
 

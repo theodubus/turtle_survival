@@ -200,3 +200,17 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   (`socle state`, rejoué au réveil) imprime C et le produit estimé, avec un
   avertissement quand changer paie.
 - **Reporté** : non.
+
+## 2026-12-13 — Le contrôle des liens tient pour mort un lien relatif suivi d'un paramètre (`?v=`)
+
+- **Ce qui s'est passé** : pour qu'une image change d'adresse quand son
+  contenu change, la page des aperçus a écrit ses GIF `04-nage.gif?v=de0fc1f5`.
+  `memoire.references` refuse le commit : « lien mort : 04-nage.gif?v=… ». Le
+  fichier existe ; GitHub le sert avec ou sans le paramètre.
+- **La cause** : `_verifier_lien` retire l'ancre (`#…`) de la cible, pas un
+  paramètre (`?…`), et cherche un fichier nommé avec lui.
+- **Le contournement pris** : une balise `<img src="…?v=…">`, que le contrôle
+  ne lit pas ; le lien reste vivant, mais il n'est plus vérifié.
+- **Ce qui le corrigerait** : retirer aussi `?…` de la cible avant de
+  chercher le fichier, comme l'ancre.
+- **Reporté** : non.
