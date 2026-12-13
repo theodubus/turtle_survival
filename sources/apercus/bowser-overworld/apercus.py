@@ -12,7 +12,7 @@
 # Des sprites qui se touchent sur la planche ne font qu'une composante, donc une seule cellule de
 # la recette et une seule frame : le script les sépare (JOINTES), la recette et ses tests restent
 # tels quels.
-import json, math, os, sys
+import io, json, math, os, re, sys
 from collections import deque
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
@@ -1234,11 +1234,30 @@ def numero(fichier):
     return fichier.split("-")[0].replace("bis", " bis")
 
 
+# Les traits d'union du texte de la page, insécables (U+2011) : l'application GitHub de l'humain, qui mesure
+# peut-être un paragraphe en le coupant après un trait d'union (« (D- ») et le dessine en le coupant ailleurs,
+# laissait un trou sous la ligne coupée, puis faisait clignoter la suite, dès que des animations suivaient
+# (J-2026-12-13-K). Ni les liens, ni le code, ni les balises ne changent.
+PROTEGE = re.compile(r"\]\([^)]*\)|`[^`]*`|<[^>]*>")
+
+
+def insecable(texte):
+    """Le texte, ses traits d'union entre deux lettres ou chiffres insécables, hors de PROTEGE."""
+    morceaux, debut = [], 0
+    for m in PROTEGE.finditer(texte):
+        morceaux.append(re.sub(r"(?<=\w)-(?=\w)", "\u2011", texte[debut:m.start()]))
+        morceaux.append(m.group(0))
+        debut = m.end()
+    morceaux.append(re.sub(r"(?<=\w)-(?=\w)", "\u2011", texte[debut:]))
+    return "".join(morceaux)
+
+
 def ecrire_page(dossier, transitions):
     """README.md dans dossier ; transitions, ce que transitions.py a rangé dans transitions.json, ou None. Les aperçus
     validés n'y ont pas de section (VALIDES)."""
     valides = ", ".join(f"[{numero(f)}]({f}.gif) ({d})" for f, _, _, _ in ACTIONS for g, d in VALIDES.items() if f == g)
-    with open(os.path.join(dossier, "README.md"), "w") as page:
+    # la page s'écrit d'abord en mémoire, puis ses traits d'union insécables (insecable)
+    with io.StringIO() as page:
         page.write("# Aperçus de la planche 11, le Bowser classique\n\n"
                    "Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,\n"
                    "une action par GIF, ses directions dedans. La page ne montre que ce qui est peut-être encore à\n"
@@ -1310,6 +1329,8 @@ def ecrire_page(dossier, transitions):
             page.write(f"\n## {numero(fichier)} — {titre}\n\n![{titre}]({fichier}.gif)\n")
             if transitions and fichier in transitions:
                 page.write("\n" + neutre(transitions[fichier], [c for c, _, _, _ in cases]))
+        with open(os.path.join(dossier, "README.md"), "w") as f:
+            f.write(insecable(page.getvalue()))
 
 
 if __name__ == "__main__":
