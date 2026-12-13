@@ -136,18 +136,36 @@ def cases():
     return sortie
 
 
+# Du plus proche au plus lointain : une frame redite se montre avec celle qui la redit le mieux
+RANGS = {"pixel": 0, "miroir": 1, "presque": 2, "miroir presque": 3}
+
+
+def meilleure(f, vb):
+    """La frame de vb qui redit le mieux f, et comment, ou None : f elle-même si vb la joue, sinon la première au
+    pixel, sinon la plus proche (RANGS). La première trouvée ne suffit pas : une frame presque pareille peut venir
+    avant la même frame, et l'image montrerait des différences qui n'existent pas (la revue, passe 14)."""
+    if f in vb:
+        return f, "pixel"
+    trouvee = None
+    for g in vb:
+        r = ressemble(f, g)
+        if r and (trouvee is None or RANGS[r] < RANGS[trouvee[1]]):
+            trouvee = (g, r)
+            if r == "pixel":
+                break
+    return trouvee
+
+
 def mesurer():
-    """Les paires de cases qui se redisent : pour chaque frame de la case a, la première de la case b qui la redit,
-    et comment ; la part des frames de chaque case que l'autre redit."""
+    """Les paires de cases qui se redisent : pour chaque frame de la case a, la frame de la case b qui la redit le
+    mieux, et comment (meilleure) ; la part des frames de chaque case que l'autre redit."""
     paires = []
     for (fa, na, va), (fb, nb, vb) in combinations(cases(), 2):
         redites = []
         for f in va:
-            for g in vb:
-                r = ressemble(f, g)
-                if r:
-                    redites.append((list(f), list(g), r))
-                    break
+            trouvee = meilleure(f, vb)
+            if trouvee:
+                redites.append((list(f), list(trouvee[0]), trouvee[1]))
         if redites:
             dans_a = sum(1 for g in vb if any(ressemble(g, f) for f in va))
             paires.append({"a": [fa, na, len(va)], "b": [fb, nb, len(vb)], "redites": redites,

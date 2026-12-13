@@ -18,13 +18,13 @@ de chaque case l'autre redit.
 
 ### [10](../10-rit.gif) — Rit, de face : porte les mains à son visage, glousse derrière, puis rit la tête renversée, gueule grande ouverte ; à droite, mange d'abord un champignon et serre les poings (validé, D-0122)
 
-**10 · rit** et **10 · mange un champignon, puis rit** (01.png) : 47 frames redites (28 pixel, 19 presque) ; 100% des 47 frames de la première, 72% des 79 de la seconde.
+**10 · rit** et **10 · mange un champignon, puis rit** (01.png) : 47 frames redites (47 pixel) ; 100% des 47 frames de la première, 72% des 79 de la seconde.
 
 ![10 et 10](01.png)
 
 ### [10](../10-rit.gif) — Rit, de face : porte les mains à son visage, glousse derrière, puis rit la tête renversée, gueule grande ouverte ; à droite, mange d'abord un champignon et serre les poings (validé, D-0122) ; [21](../21-avale-une-boule.gif) — Tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de la case de droite de 10 (validé, D-0121)
 
-**10 · mange un champignon, puis rit** et **21 · b039_02 b039_03** (02.png) : 37 frames redites (35 pixel, 2 presque) ; 47% des 79 frames de la première, 100% des 26 de la seconde.
+**10 · mange un champignon, puis rit** et **21 · b039_02 b039_03** (02.png) : 37 frames redites (36 pixel, 1 presque) ; 47% des 79 frames de la première, 100% des 26 de la seconde.
 
 ![10 et 21](02.png)
 
@@ -44,7 +44,7 @@ de chaque case l'autre redit.
 
 ### [17](../17-se-releve.gif) — Étendu à plat ventre, se relève (de face, deux versions) (validé, D-0119)
 
-**17 · b175_01 b175_02** et **17 · b166_01 b169_01** (06.png) : 21 frames redites (13 pixel, 8 presque) ; 38% des 56 frames de la première, 62% des 64 de la seconde.
+**17 · b175_01 b175_02** et **17 · b166_01 b169_01** (06.png) : 21 frames redites (20 pixel, 1 presque) ; 38% des 56 frames de la première, 62% des 64 de la seconde.
 
 ![17 et 17](06.png)
 
@@ -110,7 +110,7 @@ de chaque case l'autre redit.
 
 ### [22](../22-avale-une-carapace.gif) — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face) ; [39](../39-etale-se-redresse-et-boude.gif) — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
 
-**22 · b143_02 b143_03 b143_04** et **39 · b151_01, 19 à 27** (20.png) : 5 frames redites (5 presque) ; 10% des 50 frames de la première, 22% des 55 de la seconde.
+**22 · b143_02 b143_03 b143_04** et **39 · b151_01, 19 à 27** (20.png) : 5 frames redites (2 pixel, 3 presque) ; 10% des 50 frames de la première, 22% des 55 de la seconde.
 
 ![22 et 39](20.png)
 
@@ -128,5 +128,5 @@ droite, et l'aperçu fait la gauche de 06 et de 38 du miroir de la droite) ; et 
 d'une action que l'humain a voulues l'une et l'autre : 07 et 07 bis (D-0114), le coup de poing
 glissé et sur place de 05, faits des mêmes images (D-0110).
 
-- **En miroir** : 01 (hd et hg, d et g, bd et bg) ; 04 (hd et hg, d et g, bd et bg) ; 06 (hd et hg, d et g, bd et bg) ; 07 (hd et hg, bd et bg, d et g) ; 07 bis (hd et hg, bd et bg, d et g) ; 08 (hd et hg, d et g, bd et bg) ; 09 (b042_10 et b042_16, b042_11 et b042_15, b042_12 et b042_14) ; 14 (b073_02 et b073_04, b073_10 et b073_12) ; 15 (hd et hg, d et g, bd et bg) ; 18 (d et g) ; 19 (d et g) ; 23 (d et g) ; 29 (d et g) ; 30 (g · b074_05 b079_01 b074_01 b074_02 et d · b111_02 b116_01 b111_02 b108_01 b108_02, g · b074_03 et d · b112_01, g · b074_04 et d · b111_01) ; 31 (g et d) ; 38 (g et d)
+- **En miroir** : 23 (d et g) ; 30 (g · b074_05 b079_01 b074_01 b074_02 et d · b111_02 b116_01 b111_02 b108_01 b108_02, g · b074_03 et d · b112_01, g · b074_04 et d · b111_01) ; 18 (d et g) ; 08 (hd et hg, d et g, bd et bg) ; 07 (bd et bg, hd et hg, d et g) ; 07 bis (bd et bg, hd et hg, d et g) ; 14 (b073_10 et b073_12, b073_02 et b073_04) ; 29 (d et g) ; 01 (hd et hg, d et g, bd et bg) ; 06 (hd et hg, bd et bg, d et g) ; 31 (g et d) ; 38 (g et d) ; 04 (hd et hg, bd et bg, d et g) ; 09 (b042_10 et b042_16, b042_11 et b042_15, b042_12 et b042_14) ; 15 (hd et hg, d et g, bd et bg) ; 19 (d et g)
 - **Versions** : 07 et 07 bis ; 05
