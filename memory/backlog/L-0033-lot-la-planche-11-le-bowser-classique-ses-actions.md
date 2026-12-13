@@ -100,3 +100,6 @@ Commits : 9fcde87..8df0529
 ### Passe 14 — 2026-12-13
 
 Commits : 6d366bf..09039e9
+
+- Bloquant : `doublons.py` gardait pour chaque frame la première ressemblance, « presque » avant la même frame : les images 01 et 02 montraient des différences qui n'existent pas
+- Ouvre : rien
