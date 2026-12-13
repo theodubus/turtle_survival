@@ -210,7 +210,8 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **La cause** : `_verifier_lien` retire l'ancre (`#…`) de la cible, pas un
   paramètre (`?…`), et cherche un fichier nommé avec lui.
 - **Le contournement pris** : une balise `<img src="…?v=…">`, que le contrôle
-  ne lit pas ; le lien reste vivant, mais il n'est plus vérifié.
+  ne lit pas ; le lien reste vivant, mais il n'est plus vérifié. Retiré
+  ensuite, l'essai n'ayant rien réglé (J-2026-12-13-J).
 - **Ce qui le corrigerait** : retirer aussi `?…` de la cible avant de
   chercher le fichier, comme l'ancre.
 - **Reporté** : non.
