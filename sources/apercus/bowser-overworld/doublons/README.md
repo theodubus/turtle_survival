@@ -8,9 +8,11 @@ créées, ni la pose debout et la respiration, que beaucoup d'actions partagent 
 revenir, ni les raccords que 06 emprunte à d'autres actions. Les mesures sont dans
 `doublons.json`.
 
-Sous chaque paire, une image : en haut, les frames redites de la première case ; en bas, sous
-chacune, la frame de la seconde case qui la redit, avec son nom dans la recette
-(`rangée#frame`). La part dit combien des frames de chaque case l'autre redit.
+Sous chaque paire, une image : en haut, les frames redites de la première case ; en dessous,
+sous chacune, la frame de la seconde case qui la redit, avec son nom dans la recette
+(`rangée#frame`) ; quand elle n'est redite que presque, une troisième rangée marque en magenta
+les pixels qui diffèrent (deux frames de même taille seulement). La part dit combien des frames
+de chaque case l'autre redit.
 
 ## À décider
 

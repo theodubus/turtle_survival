@@ -178,34 +178,55 @@ def voulu(p):
     return None
 
 
+def differences(f, g):
+    """La frame f, ses pixels qui diffèrent de g en magenta, si les deux ont la même taille ; sinon None."""
+    a, b = image(f), image(g)
+    if a.size != b.size:
+        return None
+    ta, tb = tableau(a), tableau(b)
+    autre = np.abs(ta - tb).sum(-1) > 0
+    marquee = ta.copy()
+    marquee[autre] = [255, 0, 255, 255]
+    return Image.fromarray(marquee.astype("uint8"), "RGBA")
+
+
 def visuel(chemin, paire, par_ligne=12):
     """Les frames redites de la case a, chacune au-dessus de celle de la case b qui la redit, par_ligne paires de
-    frames par bande."""
+    frames par bande ; quand une frame n'est redite que presque, une troisième rangée la montre, ses pixels qui
+    diffèrent de l'autre en magenta (deux frames de même taille seulement)."""
     hauts = [tuple(f) for f, _, _ in paire["redites"]]
     bas = [tuple(g) for _, g, _ in paire["redites"]]
-    ims = [image(f) for f in hauts + bas]
+    presque = [r == "presque" and differences(f, g) is not None for (f, g), (_, _, r) in
+               zip(zip(hauts, bas), paire["redites"])]
+    rangees = [(paire["a"], [image(f) for f in hauts], hauts), (paire["b"], [image(g) for g in bas], bas)]
+    if any(presque):
+        rangees.append((("", "pixels qui diffèrent"), [differences(f, g) if p else None
+                                                         for f, g, p in zip(hauts, bas, presque)], hauts))
+    ims = [im for _, r, _ in rangees for im in r if im is not None]
     cw = max(im.width for im in ims) * K + 8
     ch = max(im.height for im in ims) * K + 8
-    marge, legende, gauche = 8, 16, 190
+    marge, legende, gauche = 8, 18, 230
     bandes = [range(k, min(k + par_ligne, len(hauts))) for k in range(0, len(hauts), par_ligne)]
     larg = marge * 2 + gauche + min(par_ligne, len(hauts)) * (cw + 4)
-    haut_bande = 2 * (ch + legende) + 10
+    haut_bande = len(rangees) * (ch + legende) + 10
     t = Image.new("RGB", (larg, marge * 2 + len(bandes) * haut_bande), (236, 232, 222))
     d = ImageDraw.Draw(t)
     for b, bande in enumerate(bandes):
-        for k, (case, frames) in enumerate([(paire["a"], hauts), (paire["b"], bas)]):
+        for k, (case, images, frames) in enumerate(rangees):
             y = marge + b * haut_bande + k * (ch + legende)
-            nom = f"{case[0].split('-')[0]} · {case[1]}"
-            d.text((marge, y + ch // 2 - 6), nom[:30], fill=(85, 84, 81))
-            if len(nom) > 30:
-                d.text((marge, y + ch // 2 + 6), nom[30:60], fill=(85, 84, 81))
+            nom = f"{case[0].split('-')[0]} · {case[1]}" if case[0] else case[1]
+            d.text((marge, y + ch // 2 - 8), nom[:28], font=G["F"], fill=(85, 84, 81))
+            if len(nom) > 28:
+                d.text((marge, y + ch // 2 + 8), nom[28:56], font=G["F"], fill=(85, 84, 81))
             for j, i in enumerate(bande):
-                f, im = frames[i], image(frames[i])
+                if images[i] is None:
+                    continue
+                f, im = frames[i], images[i]
                 x = marge + gauche + j * (cw + 4)
                 d.rectangle([x, y, x + cw - 1, y + ch - 1], fill=(226, 221, 209))
                 grand = im.resize((im.width * K, im.height * K), Image.NEAREST)
                 t.paste(grand, (x + (cw - grand.width) // 2, y + ch - 4 - grand.height), grand)
-                d.text((x, y + ch + 2), f"{f[0]}#{f[1]}"[:18], fill=(85, 84, 81))
+                d.text((x, y + ch + 2), f"{f[0]}#{f[1]}", font=G["F"], fill=(85, 84, 81))
     t.save(chemin)
 
 
@@ -247,9 +268,11 @@ def page(paires, dossier):
                      "créées, ni la pose debout et la respiration, que beaucoup d'actions partagent pour en partir ou y\n"
                      "revenir, ni les raccords que 06 emprunte à d'autres actions. Les mesures sont dans\n"
                      "`doublons.json`.\n\n"
-                     "Sous chaque paire, une image : en haut, les frames redites de la première case ; en bas, sous\n"
-                     "chacune, la frame de la seconde case qui la redit, avec son nom dans la recette\n"
-                     "(`rangée#frame`). La part dit combien des frames de chaque case l'autre redit.\n\n"
+                     "Sous chaque paire, une image : en haut, les frames redites de la première case ; en dessous,\n"
+                     "sous chacune, la frame de la seconde case qui la redit, avec son nom dans la recette\n"
+                     "(`rangée#frame`) ; quand elle n'est redite que presque, une troisième rangée marque en magenta\n"
+                     "les pixels qui diffèrent (deux frames de même taille seulement). La part dit combien des frames\n"
+                     "de chaque case l'autre redit.\n\n"
                      "## À décider\n")
         precedent = None
         for p in a_decider(paires):
