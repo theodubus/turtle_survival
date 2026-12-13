@@ -42,7 +42,7 @@ SUIT = 10
 # ms par frame, quand ce n'est pas IMAGE ; 13, plus lent, pour voir ce qui manque à son demi-tour (D-0111)
 RYTHMES = {"00-calage": 400, "02-debout": 600, "13-leve-le-poing": 120}
 # Une boucle dont toutes les cases font un tour dans le même temps, en ms, quel que soit leur nombre
-# de frames : la nage a 6, 8, 14 ou 16 frames par brasse selon la direction (D-0109), sauf ce que LENTE abrège ;
+# de frames : la nage a 6, 8, 15 ou 16 frames par brasse selon la direction (D-0109), sauf ce que LENTE abrège ;
 # 04 bis compte en coups de bras (COUP, COUPS), plus bas.
 TOURS = {"04-nage": 800}
 # ms : la plus longue frame d'une case de TOURS ; une case qui a moins de frames fait son tour plus vite. La
@@ -1284,7 +1284,8 @@ def ecrire_page(dossier, transitions):
                    "en 800 ms, sauf d et g, en 600 : aucune frame n'y reste plus de 100 ms (D-0117) ; h tient deux\n"
                    "frames ses bras tendus et ses bras le long du corps (D-0120). En bd et bg, dans 04 et 04 bis, la\n"
                    "frame 6 de la planche, le bras de devant au plus loin derrière lui, est tenue deux frames, 100 ms\n"
-                   "dans 04 et 80 dans 04 bis : jouée une seule, 40 et 60 ms, elle passait comme un éclair (D-0121).\n"
+                   "dans 04 et 80 dans 04 bis : jouée une seule, 40 et 60 ms, elle passait comme un éclair ; c'est,\n"
+                   "à confirmer, le glitch d'une frame que l'humain y voyait (D-0121).\n"
                    "Dans 04 bis,\n"
                    "chaque coup de bras dure 400 ms, dans toutes les directions, ses frames à parts égales (D-0119) :\n"
                    "de dos, les deux bras font leur coup ensemble, 400 ms pour sortir et 400 pour rentrer, comme\n"

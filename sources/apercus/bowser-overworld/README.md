@@ -38,7 +38,8 @@ Le rythme est celui de l'aperçu, pas celui du jeu. Dans 04, chaque direction fa
 en 800 ms, sauf d et g, en 600 : aucune frame n'y reste plus de 100 ms (D-0117) ; h tient deux
 frames ses bras tendus et ses bras le long du corps (D-0120). En bd et bg, dans 04 et 04 bis, la
 frame 6 de la planche, le bras de devant au plus loin derrière lui, est tenue deux frames, 100 ms
-dans 04 et 80 dans 04 bis : jouée une seule, 40 et 60 ms, elle passait comme un éclair (D-0121).
+dans 04 et 80 dans 04 bis : jouée une seule, 40 et 60 ms, elle passait comme un éclair ; c'est,
+à confirmer, le glitch d'une frame que l'humain y voyait (D-0121).
 Dans 04 bis,
 chaque coup de bras dure 400 ms, dans toutes les directions, ses frames à parts égales (D-0119) :
 de dos, les deux bras font leur coup ensemble, 400 ms pour sortir et 400 pour rentrer, comme
