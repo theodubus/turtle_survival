@@ -29,14 +29,14 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-I), D-0115@7d1d4cc2 (J-2026-12-10-L, -N), D-0116@df11f59b
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
--B), D-0122 (J-2026-12-13-C, à traiter). Les numéros d'aperçu changent à chaque
-renumérotation ; la correspondance est dans J-2026-12-10-L, -P et J-2026-12-12-B, -C. Validés :
+-B), D-0122 (J-2026-12-13-C, -F). Les numéros d'aperçu changent à chaque
+renumérotation ; la correspondance est dans J-2026-12-10-L, -P, J-2026-12-12-B, -C et J-2026-12-13-F. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
 (D-0114, numéros d'alors) ; 11, 12, 13, 17 et 18 (D-0119, numéros de
 J-2026-12-10-P), qui sortent de la page (C-0022@803b3c10) ; 23 à 26, 30, 33
-(D-0120) et 20, 27, 28, 31, 32, 34 (D-0121), numéros d'aujourd'hui, hors de la
-page de même. Le joueur du jeu est Bowser (F-0008).
+(D-0120) et 20, 27, 28, 31, 32, 34 (D-0121), numéros d'alors (21, 28, 29, 32, 33, 35
+aujourd'hui), et 10 et 37 (D-0122), hors de la page de même. Le joueur du jeu est Bowser (F-0008).
 
 ## Les huitième et dixième tours, traités
 
@@ -45,32 +45,15 @@ archivé dans J-2026-12-12-B ; le dixième (D-0121), dans J-2026-12-13-A, et
 son traitement dans J-2026-12-13-B : la frame 6 de bd et bg tenue deux
 frames, 19 bis réuni à 19, 20, 27, 28, 31, 32, 34 hors de la page.
 
-## Les retours de l'humain, onzième tour (D-0122)
+## Le onzième tour, traité ; les doublons en attente (D-0125)
 
-Le 13 décembre au soir, sur les aperçus de J-2026-12-13-B (numéros d'alors),
-le texte exact dans D-0122 ; à régler par une session neuve, chaque point
-avec sa réponse à l'humain, puis les aperçus refaits et remontrés :
-
-- **04 et 04 bis** : « bug corrigé » (la frame 6 de bd et bg tenue deux
-  frames), « on retient 4 bis » (D-0118 répondue `valider`) : 04 supprimé, sa
-  recette et son GIF ; 04 bis renommé 04, et gardé dans la page « pour le
-  moment » ;
-- **10 et 36** : validés, gardés dans le dépôt, retirés de la page
-  (C-0022@803b3c10) ;
-- **19** : « deux groupes : bowser énervé dand 4 directions, et bowser qui
-  tire un truc, tu peux séparer en deux » ; les cases h, d, b, g
-  (`b021_01` à `b021_04`) d'un côté, les cases bd (`b124_01`, `b125_01`,
-  `b131_01` calée par les pieds) de l'autre, à vérifier frame par frame avant
-  de les titrer ;
-- **la renumérotation** (C-0021@ef0ae50d) : 04 bis devient 04, 19 se
-  sépare en deux, les suivants se décalent ; le journal dit l'ancien numéro
-  de chacun ; la page, `transitions.json` et `transitions.md` refaits.
-- **les doublons** (D-0123 : « sans lien ni visuel ou explication c'est
-  compliqué pour moi de décider, tu peux aussi faire traiter ça par la
-  session suivante ») : la question de D-0119, que J-2026-12-12-B a mesurée ;
-  les remesurer sur les aperçus d'aujourd'hui, puis les montrer à l'humain,
-  chacun avec son lien, un visuel (les cases ou les frames redites côte à
-  côte) et ce qui les redit, pour qu'il dise lesquels retirer.
+Le onzième tour (D-0122), traité dans J-2026-12-13-F : 04 retiré, 04 bis
+devenu 04, gardé dans la page ; 10 et 37 (l'ancien 36) validés, hors de la
+page ; l'ancien 19 séparé en 19 (énervé, h, d, b, g) et 20 (tire quelque chose,
+arc-bouté, bd) ; la renumérotation. Les doublons remesurés par `doublons.py`
+et montrés à l'humain, chacun avec ses liens et son image
+(`sources/apercus/bowser-overworld/doublons/`) : D-0125 attend sa réponse,
+qui dit lesquels retirer. Puis les aperçus remontrés.
 
 ## Fait quand
 

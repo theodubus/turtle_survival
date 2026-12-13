@@ -72,19 +72,6 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | case | avant | après |
 | --- | --- | --- |
 | h · b004_01 1 (2 fois), 2, 3, 4 (2 fois), 5, 6 | proche (0.55, frame 3 ~ respire h) | proche (0.55, frame 3 ~ respire h) |
-| hd · b004_02 | non (0.40, frame 5 ~ respire hd) | non (0.40, frame 5 ~ respire hd) |
-| d · b004_03 | non (0.29, frame 2 ~ respire d) | non (0.29, frame 2 ~ respire d) |
-| bd · b004_04 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
-| b · b004_05 2 à 10, puis frames créées : 3 à 9 en miroir | proche (0.45, frame 1 ~ respire b) | proche (0.45, frame 1 ~ respire b) |
-| bg · b004_06 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
-| g · b004_07 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
-| hg · b004_08 | non (0.40, frame 5 ~ respire hg) | non (0.40, frame 5 ~ respire hg) |
-
-## 04bis-nage-meme-coup-de-bras
-
-| case | avant | après |
-| --- | --- | --- |
-| h · b004_01 1 (2 fois), 2, 3, 4 (2 fois), 5, 6 | proche (0.55, frame 3 ~ respire h) | proche (0.55, frame 3 ~ respire h) |
 | hd · b004_02 1, 2 frames créées, 2, les mêmes à l'envers, 3 à 8 | non (0.40, frame 5 ~ respire hd) | non (0.40, frame 5 ~ respire hd) |
 | d · b004_03 1, une frame créée, 2, la même, 3 à 6 | non (0.29, frame 2 ~ respire d) | non (0.29, frame 2 ~ respire d) |
 | bd · b004_04 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
@@ -257,61 +244,66 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | d · b021_02 | non (0.32, frame 1 ~ respire d) | non (0.32, frame 1 ~ respire d) |
 | b · b021_03 | non (0.35, frame 1 ~ respire b) | non (0.35, frame 1 ~ respire b) |
 | g · b021_04 | non (0.32, frame 1 ~ respire g) | non (0.32, frame 1 ~ respire g) |
-| bd · b124_01 | non (0.17, frame 1 ~ debout b) | non (0.17, frame 1 ~ debout b) |
-| bd · b125_01 | non (0.22, frame 1 ~ debout b) | non (0.22, frame 1 ~ debout b) |
-| bd · b131_01, calée par les pieds | non (0.18, frame 1 ~ debout b) | non (0.18, frame 1 ~ debout b) |
 
-## 20-avale-une-boule
+## 20-tire-arc-boute
+
+| case | avant | après |
+| --- | --- | --- |
+| dents serrées · bd · b124_01 | non (0.17, frame 1 ~ debout b) | non (0.17, frame 1 ~ debout b) |
+| yeux plissés · bd · b125_01 | non (0.22, frame 1 ~ debout b) | non (0.22, frame 1 ~ debout b) |
+| tête rejetée · bd · b131_01, calée par les pieds | non (0.18, frame 1 ~ debout b) | non (0.18, frame 1 ~ debout b) |
+
+## 21-avale-une-boule
 
 | case | avant | après |
 | --- | --- | --- |
 | b039_02 b039_03 | non (0.35, première ~ respire b) | non (0.35, dernière ~ respire b) |
 
-## 21-avale-une-carapace
+## 22-avale-une-carapace
 
 | case | avant | après |
 | --- | --- | --- |
 | b143_02 b143_03 b143_04 | non (0.22, première ~ respire b) | non (0.26, dernière ~ respire b) |
 
-## 22-bouffees-de-profil
+## 23-bouffees-de-profil
 
 | case | avant | après |
 | --- | --- | --- |
 | d · b138_02 b138_01 | proche (0.55, première ~ respire d) | proche (0.56, dernière ~ respire d) |
 | g · b141_02 b141_01 | proche (0.55, première ~ respire g) | proche (0.56, dernière ~ respire g) |
 
-## 23-pleure
+## 24-pleure
 
 | case | avant | après |
 | --- | --- | --- |
 | b142_03 | non (0.35, frame 23 ~ respire b) | non (0.35, frame 23 ~ respire b) |
 
-## 24-joint-les-mains-et-ricane
+## 25-joint-les-mains-et-ricane
 
 | case | avant | après |
 | --- | --- | --- |
 | b008_01 b008_02 b008_03 b008_04 | proche (0.49, première ~ debout b) | non (0.26, dernière ~ respire b) |
 
-## 25-bras-croises
+## 26-bras-croises
 
 | case | avant | après |
 | --- | --- | --- |
 | b012_01 b012_02 | non (0.24, première ~ respire b) | proche (0.48, dernière ~ respire b) |
 | b051_01 b050_01 b050_02 | non (0.32, première ~ debout b) | proche (0.52, dernière ~ debout b) |
 
-## 26-tend-le-bras
+## 27-tend-le-bras
 
 | case | avant | après |
 | --- | --- | --- |
 | b · b054_01 b054_02 | proche (0.65, première ~ debout b) | non (0.36, dernière ~ debout b) |
 
-## 27-parle
+## 28-parle
 
 | case | avant | après |
 | --- | --- | --- |
 | b · b053_02 | proche (0.51, frame 4 ~ respire b) | proche (0.51, frame 4 ~ respire b) |
 
-## 28-boxe
+## 29-boxe
 
 | case | avant | après |
 | --- | --- | --- |
@@ -320,7 +312,7 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | b · b070_03, puis 3 à 18 deux fois | proche (0.42, première ~ debout b) | non (0.28, dernière ~ respire b) |
 | g · b070_04, puis 3 à 18 deux fois | proche (0.46, première ~ debout g) | non (0.17, dernière ~ debout g) |
 
-## 29-poing-au-ciel-et-rage
+## 30-poing-au-ciel-et-rage
 
 | case | avant | après |
 | --- | --- | --- |
@@ -332,20 +324,20 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | d · b112_01 | non (0.25, première ~ respire d) | non (0.27, dernière ~ respire d) |
 | b · b056_01 | proche (0.41, première ~ respire b) | proche (0.43, dernière ~ respire b) |
 
-## 30-grand-coup-de-poing
+## 31-grand-coup-de-poing
 
 | case | avant | après |
 | --- | --- | --- |
 | g · b157_01 | proche (0.45, première ~ debout g) | non (0.18, dernière ~ debout g) |
 | d · b157_02 | proche (0.45, première ~ debout d) | non (0.18, dernière ~ debout d) |
 
-## 31-saute-sur-place
+## 32-saute-sur-place
 
 | case | avant | après |
 | --- | --- | --- |
 | b176_01 | non (0.24, première ~ respire b) | non (0.14, dernière ~ respire b) |
 
-## 32-blesse
+## 33-blesse
 
 | case | avant | après |
 | --- | --- | --- |
@@ -356,19 +348,19 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | tourne la tête · b170_04 | non (0.23, frame 1 ~ debout b) | non (0.23, frame 1 ~ debout b) |
 | ouvre la main · b170_03 | non (0.29, frame 6 ~ debout b) | non (0.29, frame 6 ~ debout b) |
 
-## 33-regarde-a-gauche-et-a-droite
+## 34-regarde-a-gauche-et-a-droite
 
 | case | avant | après |
 | --- | --- | --- |
 | b137_01 | proche (0.43, frame 1 ~ debout b) | proche (0.43, frame 1 ~ debout b) |
 
-## 34-se-tourne-et-crie
+## 35-se-tourne-et-crie
 
 | case | avant | après |
 | --- | --- | --- |
 | d · b155_01 b156_01 b158_01 b152_01 | non (0.34, première ~ debout b) | proche (0.54, dernière ~ respire d) |
 
-## 35-rugit-bras-ecartes
+## 36-rugit-bras-ecartes
 
 | case | avant | après |
 | --- | --- | --- |
@@ -378,20 +370,20 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | b · b102_02 | non (0.28, frame 2 ~ respire b) | non (0.28, frame 2 ~ respire b) |
 | b · b167_01 | non (0.34, frame 1 ~ respire b) | non (0.34, frame 1 ~ respire b) |
 
-## 36-se-gonfle-et-se-tourne
+## 37-se-gonfle-et-se-tourne
 
 | case | avant | après |
 | --- | --- | --- |
 | g · b135_03 b135_04 | non (0.28, première ~ respire b) | non (0.22, dernière ~ debout g) |
 
-## 37-se-debat-en-tombant
+## 38-se-debat-en-tombant
 
 | case | avant | après |
 | --- | --- | --- |
 | g · b151_01, 1 à 18 | non (0.18, première ~ respire bg) | non (0.17, dernière ~ respire b) |
 | d · b151_01, 28 à 36 | non (0.18, première ~ respire bd) | non (0.18, dernière ~ respire bd) |
 
-## 38-etale-se-redresse-et-boude
+## 39-etale-se-redresse-et-boude
 
 | case | avant | après |
 | --- | --- | --- |

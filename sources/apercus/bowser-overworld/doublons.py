@@ -1,0 +1,301 @@
+# Les doublons des aperçus de la planche 11 (D-0119, D-0123, T-0066) : les frames de la planche qu'une case
+# redit d'une autre case, pour que l'humain décide quels aperçus retirer.
+#   python3 sources/apercus/bowser-overworld/doublons.py <frames> <sortie>
+# <frames> : les frames de la recette d'aperçu, comme pour apercus.py. Dans <sortie>, doublons.json, les paires de
+# cases qui se redisent, et pour chacune une image : ses frames redites, côte à côte avec celles qui les redisent.
+# Une frame d'une case se compare à toutes celles des autres cases, de tous les aperçus, validés compris : au pixel,
+# son sprite rogné (signature d'apercus.py), puis presque au pixel, PRESQUE des pixels pleins pareils sur leur union,
+# au meilleur décalage de DECALAGE px autour de leurs pieds posés l'un sur l'autre ; et de même en miroir. Ne
+# comptent ni les frames créées, ni la pose debout et la respiration, que beaucoup d'actions partagent pour en partir
+# ou y revenir, ni les raccords qu'un aperçu emprunte à d'autres actions (PONTS) : ils sont voulus.
+import json, os, sys, tempfile
+from itertools import combinations
+import numpy as np
+from PIL import Image, ImageDraw
+
+A, SORTIE = sys.argv[1], sys.argv[2]
+# --reprendre : la mesure déjà faite, <sortie>/doublons.json, pour ne refaire que la page et ses images
+REPRENDRE = "--reprendre" in sys.argv[3:]
+ICI = os.path.dirname(os.path.abspath(__file__))
+# les fonctions d'apercus.py, sans ce qu'il fait lancé seul (écrire les GIF)
+source = open(os.path.join(ICI, "apercus.py")).read()
+sys.argv = ["apercus.py", A, tempfile.gettempdir()]   # apercus.py veut un dossier de sortie
+G = {"__name__": "doublons"}
+exec(compile(source, "apercus.py", "exec"), G)
+PRESQUE = 0.9     # la part des pixels pareils sur l'union des deux sprites
+DECALAGE = 1      # px
+TAILLE = 3        # px : deux sprites dont la largeur ou la hauteur diffèrent de plus ne se comparent pas
+NEUTRES = ("b001_09", "b061_")
+RACCORDS = {(r, i) for avant, apres in G["PONTS"].values() for r, i in avant + apres}
+K = 2             # agrandissement des images
+
+
+def frames_de(morceaux):
+    """Les frames de la planche que jouent les morceaux d'une case, (rangée, numéro), dans l'ordre, sans répétition
+    ni frame créée, pose neutre ou raccord."""
+    vues = []
+    for nom, debut, fin, envers, *_ in morceaux:
+        if nom.startswith("cree:") or nom.startswith(NEUTRES):
+            continue
+        n = len(G["rangee"](nom))
+        if "tenue" in (debut, fin):
+            t = G["tenue"](G["rangee"](nom))
+            debut, fin = (t + 1, None) if debut == "tenue" else (debut, t)
+        for i in range(debut or 1, (fin or n) + 1):
+            if (nom, i) not in vues and (nom, i) not in RACCORDS:
+                vues.append((nom, i))
+    return vues
+
+
+IMAGES = {}
+
+
+def image(f):
+    """Le sprite rogné d'une frame (rangée, numéro), tel que l'aperçu le prend (poussières ôtées, sprites joints
+    séparés)."""
+    if f not in IMAGES:
+        im = G["rangee"](f[0])[f[1] - 1]
+        IMAGES[f] = im.crop(im.getbbox())
+    return IMAGES[f]
+
+
+def tableau(im):
+    return np.asarray(im.convert("RGBA")).astype(int)
+
+
+def pareils(a, b):
+    """La part des pixels pleins pareils sur l'union des deux sprites, leurs pieds posés l'un sur l'autre, au meilleur
+    décalage de DECALAGE px."""
+    h, w = max(a.shape[0], b.shape[0]) + 2 * DECALAGE, max(a.shape[1], b.shape[1]) + 2 * DECALAGE
+    def poser(t, dx, dy):
+        toile = np.zeros((h, w, 4), int)
+        y0, x0 = h - DECALAGE - t.shape[0] + dy, (w - t.shape[1]) // 2 + dx
+        toile[y0:y0 + t.shape[0], x0:x0 + t.shape[1]] = t
+        return toile
+    ta = poser(a, 0, 0)
+    pa = ta[..., 3] > 0
+    meilleure = 0.0
+    for dy in range(-DECALAGE, DECALAGE + 1):
+        for dx in range(-DECALAGE, DECALAGE + 1):
+            tb = poser(b, dx, dy)
+            pb = tb[..., 3] > 0
+            proches = pa & pb & (np.abs(ta[..., :3] - tb[..., :3]).sum(-1) < 60)
+            meilleure = max(meilleure, proches.sum() / max(1, (pa | pb).sum()))
+    return meilleure
+
+
+PLEINS = {}
+LIENS = {}
+
+
+def pleins(f):
+    if f not in PLEINS:
+        PLEINS[f] = image(f).getchannel("A").point(lambda v: 255 if v else 0).histogram()[255]
+    return PLEINS[f]
+
+
+def ressemble(f, g):
+    """Comment g redit f : « pixel », « presque » (PRESQUE), « miroir », « miroir presque », ou None ; la même
+    réponse dans les deux sens, gardée."""
+    if f == g:
+        return "pixel"
+    cle = tuple(sorted([f, g]))
+    if cle not in LIENS:
+        LIENS[cle] = comparer(f, g)
+    return LIENS[cle]
+
+
+def comparer(f, g):
+    a, b = image(f), image(g)
+    if abs(a.width - b.width) > TAILLE or abs(a.height - b.height) > TAILLE:
+        return None
+    # moins de PRESQUE pixels pleins chez l'un que chez l'autre : leur union ne peut en avoir PRESQUE de pareils
+    if min(pleins(f), pleins(g)) < PRESQUE * max(pleins(f), pleins(g)):
+        return None
+    m = a.transpose(Image.FLIP_LEFT_RIGHT)
+    if G["signature"](a) == G["signature"](b):
+        return "pixel"
+    if G["signature"](m) == G["signature"](b):
+        return "miroir"
+    if pareils(tableau(a), tableau(b)) >= PRESQUE:
+        return "presque"
+    if pareils(tableau(m), tableau(b)) >= PRESQUE:
+        return "miroir presque"
+    return None
+
+
+def cases():
+    """Chaque case de chaque aperçu : (fichier, nom de la case, ses frames)."""
+    sortie = []
+    for fichier, _, _, liste in G["ACTIONS"]:
+        noms = G["noms_cases"]([legende for _, legende, _, _ in liste])
+        for (_, _, morceaux, _), nom in zip(liste, noms):
+            vues = frames_de(morceaux)
+            if vues:
+                sortie.append((fichier, nom, vues))
+    return sortie
+
+
+def mesurer():
+    """Les paires de cases qui se redisent : pour chaque frame de la case a, la première de la case b qui la redit,
+    et comment ; la part des frames de chaque case que l'autre redit."""
+    paires = []
+    for (fa, na, va), (fb, nb, vb) in combinations(cases(), 2):
+        redites = []
+        for f in va:
+            for g in vb:
+                r = ressemble(f, g)
+                if r:
+                    redites.append((list(f), list(g), r))
+                    break
+        if redites:
+            dans_a = sum(1 for g in vb if any(ressemble(g, f) for f in va))
+            paires.append({"a": [fa, na, len(va)], "b": [fb, nb, len(vb)], "redites": redites,
+                           "part_a": len(redites) / len(va), "part_b": dans_a / len(vb)})
+    paires.sort(key=lambda p: (-max(p["part_a"], p["part_b"]), -len(p["redites"])))
+    return paires
+
+
+# Ce qui se redit et doit se redire, que la page nomme sans le proposer au retrait : deux versions d'une action, que
+# l'humain a voulues l'une et l'autre (07 bis, D-0114 ; le coup de poing glissé et sur place, les mêmes images, D-0110)
+VERSIONS = [({"07-saute", "07bis-saute-plus-longtemps"}, None), ({"05-coup-de-poing"}, ("glissé", "sur place"))]
+
+
+def voulu(p):
+    """Pourquoi une paire se redit comme il faut, ou None : une direction dessinée en miroir d'une autre dans la même
+    action (la planche dessine la gauche en miroir de la droite, ou l'aperçu la fait du miroir de la droite), ou deux
+    versions d'une action (VERSIONS)."""
+    (fa, na, _), (fb, nb, _) = p["a"], p["b"]
+    for fichiers, cotes in VERSIONS:
+        if {fa, fb} <= fichiers and (fa != fb if cotes is None else
+                                     {na.split(" · ")[0], nb.split(" · ")[0]} == set(cotes)):
+            return "version"
+    if fa == fb:
+        miroirs = {nom for fichier, _, _, liste in G["ACTIONS"] if fichier == fa
+                   for (_, _, _, m), nom in zip(liste, G["noms_cases"]([l for _, l, _, _ in liste])) if m}
+        if any(r.startswith("miroir") for _, _, r in p["redites"]) or {na, nb} & miroirs:
+            return "miroir"
+    return None
+
+
+def visuel(chemin, paire, par_ligne=12):
+    """Les frames redites de la case a, chacune au-dessus de celle de la case b qui la redit, par_ligne paires de
+    frames par bande."""
+    hauts = [tuple(f) for f, _, _ in paire["redites"]]
+    bas = [tuple(g) for _, g, _ in paire["redites"]]
+    ims = [image(f) for f in hauts + bas]
+    cw = max(im.width for im in ims) * K + 8
+    ch = max(im.height for im in ims) * K + 8
+    marge, legende, gauche = 8, 16, 190
+    bandes = [range(k, min(k + par_ligne, len(hauts))) for k in range(0, len(hauts), par_ligne)]
+    larg = marge * 2 + gauche + min(par_ligne, len(hauts)) * (cw + 4)
+    haut_bande = 2 * (ch + legende) + 10
+    t = Image.new("RGB", (larg, marge * 2 + len(bandes) * haut_bande), (236, 232, 222))
+    d = ImageDraw.Draw(t)
+    for b, bande in enumerate(bandes):
+        for k, (case, frames) in enumerate([(paire["a"], hauts), (paire["b"], bas)]):
+            y = marge + b * haut_bande + k * (ch + legende)
+            nom = f"{case[0].split('-')[0]} · {case[1]}"
+            d.text((marge, y + ch // 2 - 6), nom[:30], fill=(85, 84, 81))
+            if len(nom) > 30:
+                d.text((marge, y + ch // 2 + 6), nom[30:60], fill=(85, 84, 81))
+            for j, i in enumerate(bande):
+                f, im = frames[i], image(frames[i])
+                x = marge + gauche + j * (cw + 4)
+                d.rectangle([x, y, x + cw - 1, y + ch - 1], fill=(226, 221, 209))
+                grand = im.resize((im.width * K, im.height * K), Image.NEAREST)
+                t.paste(grand, (x + (cw - grand.width) // 2, y + ch - 4 - grand.height), grand)
+                d.text((x, y + ch + 2), f"{f[0]}#{f[1]}"[:18], fill=(85, 84, 81))
+    t.save(chemin)
+
+
+def titre(fichier):
+    return next(t for f, t, _, _ in G["ACTIONS"] if f == fichier)
+
+
+def numero(fichier):
+    return G["numero"](fichier)
+
+
+def a_decider(paires):
+    """Les paires à décider, réunies par paire d'aperçus : les groupes dans l'ordre de la plus grande part redite de
+    leurs paires, et dans chacun ses paires dans le même ordre."""
+    groupes = {}
+    for p in paires:
+        if not voulu(p):
+            groupes.setdefault((p["a"][0], p["b"][0]), []).append(p)
+    part = lambda p: (max(p["part_a"], p["part_b"]), len(p["redites"]))
+    for g in groupes.values():
+        g.sort(key=part, reverse=True)
+    return [p for g in sorted(groupes.values(), key=lambda g: part(g[0]), reverse=True) for p in g]
+
+
+def page(paires, dossier):
+    """README.md dans dossier : les paires à décider, chacune avec ses liens, son image et ce qui se redit ; puis
+    celles qui se redisent comme il faut, nommées."""
+    valide = lambda f: f" (validé, {G['VALIDES'][f]})" if f in G["VALIDES"] else ""
+    lien = lambda f: f"[{numero(f)}](../{f}.gif)"
+    comment = lambda p: ", ".join(f"{sum(1 for *_, r in p['redites'] if r == m)} {m}"
+                                  for m in ("pixel", "presque", "miroir", "miroir presque")
+                                  if any(r == m for *_, r in p["redites"]))
+    with open(os.path.join(dossier, "README.md"), "w") as sortie:
+        sortie.write("# Les doublons des aperçus de la planche 11\n\n"
+                     "Faits par `doublons.py` (D-0119, D-0123, T-0066) : les frames de la planche qu'une case d'un\n"
+                     "aperçu redit d'une autre case, du même aperçu ou d'un autre, validés compris. Une frame est\n"
+                     f"redite **au pixel** (la même image), **presque** (au moins {PRESQUE:.0%} de leurs pixels pleins\n"
+                     f"pareils, au meilleur décalage de {DECALAGE} px), ou en **miroir**. Ne comptent ni les frames\n"
+                     "créées, ni la pose debout et la respiration, que beaucoup d'actions partagent pour en partir ou y\n"
+                     "revenir, ni les raccords que 06 emprunte à d'autres actions. Les mesures sont dans\n"
+                     "`doublons.json`.\n\n"
+                     "Sous chaque paire, une image : en haut, les frames redites de la première case ; en bas, sous\n"
+                     "chacune, la frame de la seconde case qui la redit, avec son nom dans la recette\n"
+                     "(`rangée#frame`). La part dit combien des frames de chaque case l'autre redit.\n\n"
+                     "## À décider\n")
+        precedent = None
+        for p in a_decider(paires):
+            (fa, na, ta), (fb, nb, tb) = p["a"], p["b"]
+            groupe = (fa, fb)
+            if groupe != precedent:
+                entete = (f"{lien(fa)} — {titre(fa)}{valide(fa)}" if fa == fb else
+                          f"{lien(fa)} — {titre(fa)}{valide(fa)} ; {lien(fb)} — {titre(fb)}{valide(fb)}")
+                sortie.write(f"\n### {entete}\n")
+                precedent = groupe
+            sortie.write(f"\n**{numero(fa)} · {na}** et **{numero(fb)} · {nb}** ({p['image']}) : "
+                         f"{len(p['redites'])} frame{'s' if len(p['redites']) > 1 else ''} redite{'s' if len(p['redites']) > 1 else ''} ({comment(p)}) ; {p['part_a']:.0%} des {ta} frames de la "
+                         f"première, {p['part_b']:.0%} des {tb} de la seconde.\n\n![{numero(fa)} et {numero(fb)}]"
+                         f"({p['image']})\n")
+        sortie.write("\n## Ce qui se redit comme il faut\n\n"
+                     "Nommé ici, sans image, et pas proposé au retrait : une direction dessinée en miroir d'une autre\n"
+                     "dans la même action, dont le jeu a besoin (la planche dessine souvent la gauche en miroir de la\n"
+                     "droite, et l'aperçu fait la gauche de 06 et de 38 du miroir de la droite) ; et deux versions\n"
+                     "d'une action que l'humain a voulues l'une et l'autre : 07 et 07 bis (D-0114), le coup de poing\n"
+                     "glissé et sur place de 05, faits des mêmes images (D-0110).\n\n")
+        for nature, mots in (("miroir", "En miroir"), ("version", "Versions")):
+            liste_ = [p for p in paires if voulu(p) == nature]
+            groupes = {}
+            for p in liste_:
+                groupes.setdefault((p["a"][0], p["b"][0]), []).append(f"{p['a'][1]} et {p['b'][1]}")
+            # deux versions se redisent dans toutes leurs cases : l'aperçu suffit à les nommer
+            sortie.write(f"- **{mots}** : " + " ; ".join(
+                f"{numero(fa)}{'' if fa == fb else ' et ' + numero(fb)}"
+                + (f" ({', '.join(c)})" if nature == "miroir" else "")
+                for (fa, fb), c in groupes.items()) + "\n")
+
+
+if __name__ == "__main__":
+    os.makedirs(SORTIE, exist_ok=True)
+    mesure = os.path.join(SORTIE, "doublons.json")
+    paires = json.load(open(mesure)) if REPRENDRE else mesurer()
+    for p in paires:
+        p.pop("image", None)
+    for k, p in enumerate(a_decider(paires)):
+        p["image"] = f"{k + 1:02d}.png"
+    with open(mesure, "w") as f:
+        json.dump(paires, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    for p in paires:
+        if "image" in p:
+            visuel(os.path.join(SORTIE, p["image"]), p)
+    page(paires, SORTIE)
+    print("doublons écrits sous", SORTIE, ":", sum(1 for p in paires if "image" in p), "paires à décider sur",
+          len(paires))
