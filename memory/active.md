@@ -5,9 +5,10 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-La mise à jour du socle (J-2026-12-08-A) : D-0103 validée
-(J-2026-12-08-B) ; la porte passée, l'humain fusionne. La planche 9
-après (D-0104).
+La mise à jour du socle (J-2026-12-16-A, -B), en pull request à
+côté de theodubus/turtle_survival#33 (D-0127) : D-0128 attend l'humain,
+qui fusionne. La planche 11 reprend par la passation de
+`claude/cool-thompson-vyoyco`, qui garde son chantier actif.
 
 B-0028 : les planches, une à une selon C-0014@ff8d2779 ; les 1 à 8
 faites (la 7 par L-0030, theodubus/turtle_survival#31, J-2026-12-04-AD).
