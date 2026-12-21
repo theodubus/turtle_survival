@@ -13,8 +13,8 @@ L-0033, la planche 11, en cours : T-0066, T-0067. 41 GIF dans
 `sources/apercus/bowser-overworld/` ; le onzième tour (D-0122) traité
 (J-2026-12-13-F) ; les doublons dans `doublons/`, D-0125 en attente de
 l'humain, qui y répondra plus tard (D-0126). La page des aperçus, courte, son
-texte commun dans `explications.md` (J-2026-12-13-L). Passation à reprendre
-par l'humain (J-2026-12-13-M). Le joueur est Bowser (F-0008).
+texte commun dans `explications.md` (J-2026-12-13-L). Repris le 21/12, main
+fusionné (J-2026-12-21-A). Le joueur est Bowser (F-0008).
 
 Aucune pull request de cette branche avant la fusion de
 theodubus/turtle_survival#33 ; `claude/adoring-davinci-i3heqm` supprimée
@@ -22,6 +22,7 @@ après sa fusion. B-0041 et B-0042 faits par l'humain, clos (J-2026-12-13-D).
 
 ## Prochaines étapes
 
+0. La mise à jour du socle (`socle-update`), seule (D-0129).
 1. Demander à l'humain ce qu'il attend par « renuméroter » (D-0126 ; la
    numérotation est faite, les trous de la page sont les validés) ; ses
    retours sur les aperçus ; sa réponse à D-0125 (les doublons), plus tard.

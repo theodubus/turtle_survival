@@ -300,3 +300,26 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   défaut, ou annuler le doublon (`concurrency`), si rien ne lit le
   résultat du `push` d'une branche de travail.
 - **Reporté** : non.
+
+## 2026-12-21 — La garde refuse la reprise après une mise à jour du socle fusionnée pendant que la passation attendait
+
+- **Vu** : J-2026-12-21-A.
+- **Ce qui se passe** : la mise à jour du socle s'est faite depuis `main`,
+  en une seconde pull request (D-0127), pendant qu'une passation attendait
+  sur une autre branche ; elle a été fusionnée le 16 décembre. Le 17, la
+  garde refuse la reprise : `origin/main` porte trois commits datés
+  d'après la passation qui touchent `memory/` sans être dans sa branche,
+  donc « une autre session travaille sur le projet ».
+- **La cause** : `juger` (`.socle/engine/socle/handoff.py`) compte tout
+  commit hors fusion d'une branche distante, la branche par défaut
+  comprise, sans distinguer un travail fini et fusionné d'une session
+  active ; rien ne permet de passer outre sur la parole de l'humain.
+- **L'effet** : la reprise s'arrête ; l'humain confirme à la main ce que
+  le dépôt montre, et une autre session doit fusionner `main` dans la
+  branche de la passation et la réécrire.
+- **Ce qui le corrigerait** : pour les commits déjà dans la branche par
+  défaut, ne pas refuser, mais dire de la fusionner dans la branche de la
+  passation à la reprise ; et que `socle-update` prévienne qu'une mise à
+  jour faite hors de la branche d'une passation en attente fera refuser sa
+  reprise, ou la fasse sur cette branche.
+- **Reporté** : non.
