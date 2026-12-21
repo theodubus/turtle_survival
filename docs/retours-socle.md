@@ -121,6 +121,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   que l'état dérive déjà) ; et un message sans la ligne de git sur
   `--negotiate-only`.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-14-b (la ligne de `prune-branches`
+  dit qu'aucun besoin `pour : humain` n'est à écrire, sans la ligne de
+  git), à la mise à jour du 16 décembre (J-2026-12-16-B).
 
 ## 2026-12-08 — L'installeur ne dit pas la fenêtre de compactage qu'il pose
 
@@ -161,6 +164,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   ou de la première note de `CHANGES.md` du projet, plutôt que d'une
   version supposée.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-15-e (le skill `socle-update` mène la
+  mise à jour ; l'installeur dit les notes que la copie n'avait pas), à la
+  mise à jour du 16 décembre (J-2026-12-16-B).
 
 ## 2026-12-09 — La fin de tour ne voit pas un récap écrit dans une autre langue que celle du projet
 
@@ -179,6 +185,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   citations), et demande de le redire dans la langue du projet ; ou que les
   rappels du socle injectés en session le redisent.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-15-a (la fin de tour refuse un message
+  écrit surtout dans une autre langue), à la mise à jour du 16 décembre
+  (J-2026-12-16-B).
 
 ## 2026-12-13 — La règle du changement de session ne couvre pas un nouveau tour de retours de l'humain dans un lot ouvert
 
@@ -200,6 +209,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   (`socle state`, rejoué au réveil) imprime C et le produit estimé, avec un
   avertissement quand changer paie.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-15-b (la fin de tour dit quand changer
+  de session paie ; `socle-batch` pose le critère au début d'un tour qui
+  reprend un lot), à la mise à jour du 16 décembre (J-2026-12-16-B).
 
 ## 2026-12-13 — Le contrôle des liens tient pour mort un lien relatif suivi d'un paramètre (`?v=`)
 
@@ -214,4 +226,77 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   ensuite, l'essai n'ayant rien réglé (J-2026-12-13-J).
 - **Ce qui le corrigerait** : retirer aussi `?…` de la cible avant de
   chercher le fichier, comme l'ancre.
+- **Corrigé** : par la note 2026-12-14-a (le contrôle des liens retire le
+  paramètre d'un lien relatif), à la mise à jour du 16 décembre
+  (J-2026-12-16-B).
+
+
+## 2026-12-16 — Le skill de mise à jour ne dit pas quoi faire d'une pull request ouverte par une autre session
+
+- **Vu** : J-2026-12-16-A.
+- **Ce qui se passe** : l'étape 1 de `socle-update` dit de partir « sur
+  la branche de la pull request ouverte s'il y en a une ». Celle qui
+  était ouverte (theodubus/turtle_survival#33) venait d'une autre
+  session, sa branche en retard de 58 commits sur une passation non
+  reprise, et la session cloud ne pousse que sur sa propre branche. La
+  section du socle d'`AGENTS.md` dit, elle, de demander à l'humain : la
+  fusionner d'abord, ou l'autoriser à y continuer ; l'humain a choisi une
+  troisième voie, une seconde pull request depuis `main` (D-0127).
+- **L'effet** : un aller-retour avec l'humain avant toute mise à jour,
+  sur une question que le skill ne prévoit pas.
+- **Ce qui le corrigerait** : que le skill nomme ce cas et ses trois
+  voies (fusionner d'abord, continuer sur cette branche, une pull
+  request de la seule mise à jour depuis la branche par défaut), et dise
+  que l'humain choisit.
+- **Reporté** : non.
+
+## 2026-12-16 — `memoire.references` échoue dans un clone de session cloud, et l'installeur propose `--adoption`
+
+- **Vu** : J-2026-12-16-A.
+- **Ce qui se passe** : l'audit de l'installeur échoue sur
+  `memoire.references` : le commit cité `935b161` « n'existe pas dans ce
+  dépôt ». Il existe, sous les étiquettes `cite/935b161` de l'origine,
+  que le clone de la session n'avait pas : il ne récupère que les
+  branches, et une étiquette dont aucune branche ne contient le commit ne
+  suit pas. La CI, qui prend tout l'historique, passe.
+- **L'effet** : l'installeur dit de corriger ou de relancer avec
+  `--adoption`, qui masquerait à tort l'échec ; il faut trouver soi-même
+  `git fetch origin 'refs/tags/cite/*:refs/tags/cite/*'`.
+- **Ce qui le corrigerait** : que le démarrage en session cloud récupère
+  les étiquettes `cite/*` avec l'historique, ou que le contrôle, avant de
+  conclure, cherche l'étiquette sur l'origine et donne cette commande.
+- **Reporté** : non.
+
+## 2026-12-16 — Une demande ne se remplit pas section par section
+
+- **Vu** : J-2026-12-16-A.
+- **Ce qui se passe** : le hook avant outil juge la demande entière après
+  chaque édition ; remplir le squelette de `socle new request` section
+  par section est refusé (« demande hors contrat ») tant qu'une autre
+  section garde son texte du gabarit. Il faut la réécrire d'un bloc, ses
+  lignes d'empreinte recopiées.
+- **Ce qui le corrigerait** : que le hook ne refuse une édition que si
+  elle laisse le contrat plus loin qu'avant, ou que le skill
+  `socle-request` dise de l'écrire d'un bloc.
+- **Reporté** : non.
+
+## 2026-12-16 — `socle session-title` met le lot en cours dans le nom d'une session qui n'y touche pas
+
+- **Vu** : J-2026-12-16-B.
+- **Ce qui se passe** : la session de la mise à jour, qui ne mène aucun
+  lot, se nomme « ▶️ 16/12 10h32 · turtle_survival · L-0033 · mise à jour
+  du socle » : le lot en cours de l'état, mené par une autre session.
+- **Ce qui le corrigerait** : ne prendre le lot que s'il a bougé depuis
+  le départ de la session, ou une option pour l'omettre.
+- **Reporté** : non.
+
+## 2026-12-16 — Chaque push d'une branche qui a sa pull request lance deux fois la CI
+
+- **Vu** : J-2026-12-16-B.
+- **Ce qui se passe** : le workflow du socle se déclenche sur `push` et
+  sur `pull_request` ; le même commit `0895097` a eu deux exécutions,
+  4 min 39 et 5 min 51, au même résultat.
+- **Ce qui le corrigerait** : ne lancer sur `push` que la branche par
+  défaut, ou annuler le doublon (`concurrency`), si rien ne lit le
+  résultat du `push` d'une branche de travail.
 - **Reporté** : non.
