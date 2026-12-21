@@ -1,0 +1,7 @@
+<!-- socle: couche=passation zone=publique -->
+# Passation
+
+> écrite : 2026-12-21T23:49:27Z · branche : claude/magical-ride-335w2n · chaîne : 0
+> départ : 2026-12-21T23:51:00Z · utilisation : 8 % @ 2026-12-22T04:30:00Z, 28 % @ 2026-12-28T02:00:00Z · coût : 21 % (L-0026), 7 % (L-0030)
+
+Ce qui attend : D'abord et seulement : mettre à jour le socle (skill socle-update ; « mets à jour le socle »), sur cette branche, qui porte déjà main et tout L-0033 (D-0129) ; la suite de L-0033 ensuite, dans une session d'après, pas dans celle-ci. La pull request de la mise à jour : theodubus/turtle_survival#33 reste ouverte sur ccr-ee8a4715-9j0gcp, où aucune session ne pousse, et la passation du 13 décembre n'ouvrait celle de cette branche qu'après sa fusion ; demander à l'humain s'il fusionne #33 d'abord, ou s'il veut une pull request de cette branche, qui la contient (sa fusion fusionne aussi #33). Pour L-0033 ensuite (planche 11), ce que la passation du 13 décembre disait : demander à l'humain ce qu'il attend par « renuméroter » (D-0126 ; la numérotation est faite, J-2026-12-13-F ; ne rien renuméroter sans sa réponse) ; D-0125 (les doublons) attend sa réponse, plus tard ; la page des aperçus garde une introduction courte, son texte commun dans explications.md, écrits par ecrire_page (J-2026-12-13-G à -L) ; la méthode : J-2026-12-12-B, -C et J-2026-12-13-F ; aucune extraction dans assets/ avant la validation de l'humain ; pas de prune-branches avant la fusion de #33 ; la planche 9 après la 11 (T-0065).
