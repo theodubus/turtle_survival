@@ -73,6 +73,6 @@ la brasse de face (b), et en bd et bg, le bras du fond à mi-chemin, quand il so
 rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une, dix de leurs
 pixels retouchés (D-0120) ; en hd et hg, le bras qui se lève et redescend en trois frames, et en
 d et g, le bras du fond qui sort et rentre en deux (D-0119). En 06 (D-0133), en b, bd et bg,
-Bowser tel que le souffle le dessine, les poings encore fermés, avant et après le souffle, et en b,
-une de plus, à mi-hauteur, quand il se redresse ; en d et g, après le souffle, la carapace qui
-tourne en trois fois, et non d'un coup.
+la tête, les bras, puis les mains passent l'un après l'autre de la pose debout au souffle, et
+l'inverse après ; en b, une de plus, à mi-hauteur, quand il se redresse ; en d et g, après le
+souffle, la carapace qui tourne en trois fois, et non d'un coup.

@@ -11,7 +11,7 @@ T-0066.
 
 L-0033, la planche 11, en cours : T-0066, T-0067. 40 GIF dans
 `sources/apercus/bowser-overworld/` ; le treizième tour (D-0133) traité
-(J-2026-12-22-K), 06 à revoir par l'humain ; les doublons dans `doublons/`, D-0125 en attente de
+(J-2026-12-22-K, -L), 06 à revoir par l'humain ; les doublons dans `doublons/`, D-0125 en attente de
 l'humain, qui y répondra plus tard (D-0126). La page des aperçus, courte, son
 texte commun dans `explications.md` (J-2026-12-13-L). Le joueur est Bowser
 (F-0008).

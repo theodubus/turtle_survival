@@ -110,3 +110,10 @@ Commits : 4b5e542..5dd19de
 
 - Relue par l'agent (dossier court, moins de 150 lignes d'un script hors du jeu) : un commentaire de `transitions.py` qui citait encore 06 pour ses frames créées, corrigé ; aucun bloquant
 - Ouvre : rien
+
+### Passe 16 — 2026-12-22
+
+Commits : 38c6642..273e04f
+
+- Aucun bloquant. Un constat écarté par le relecteur, corrigé quand même : de la dernière frame créée à la pose debout, en b et bd, la tête et les bras changeaient ensemble (une troisième frame créée les sépare, J-2026-12-22-L)
+- Ouvre : rien

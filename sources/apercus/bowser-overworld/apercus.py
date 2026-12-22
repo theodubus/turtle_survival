@@ -46,7 +46,7 @@ RYTHMES = {"00-calage": 400, "02-debout": 600, "13-leve-le-poing": 120}
 # g en 600, est retirée : l'ancien 04 bis l'a remplacée (D-0118, D-0122).
 NAGE_EN_COUPS = "04-nage"
 # Une action dont les cases reviennent à la pose neutre ensemble, quel que soit leur nombre de frames : 06, de 27
-# frames (h, d, g) à 30 (hd, hg), où h finissait avant les autres (D-0119) ; chaque case y dure le temps de la plus
+# frames (h, d, g) à 30 (les autres), où h finissait avant les autres (D-0119) ; chaque case y dure le temps de la plus
 # longue, ses frames de 80 à 100 ms
 ENSEMBLE = {"06-souffle-de-feu"}
 # ms : la plus courte image d'un GIF ; les navigateurs jouent à 100 ms une image de 10 ms ou moins (D-0116)
@@ -123,8 +123,8 @@ DECOUPEES = {"d", "g"}
 
 # Le souffle de feu n'a sur la planche ni son entrée, depuis la pose debout, ni sa sortie, vers elle
 # (D-0109, T-0067). Par direction de droite : (avant, après), les frames (rangée, frame) jouées entre la pose debout et
-# le souffle. En b et bd, des frames créées seulement (CREEES) : Bowser tel que le souffle le dessine, les poings encore
-# fermés, puis, en b, qui se redresse en deux fois. L'aperçu y jouait des images d'autres actions (le livre rangé, un
+# le souffle. En b et bd, des frames créées seulement (CREEES), où une seule chose change à la fois : la tête, puis les bras,
+# puis les mains, et l'inverse après ; en b, il se redresse aussi en deux fois. L'aperçu y jouait des images d'autres actions (le livre rangé, un
 # accroupi au visage sombre, la respiration), que l'humain voyait sans rapport (D-0133 : « plein d'images rien a voir »).
 # En d, après le souffle, la carapace tournait de 18 degrés d'un coup vers la pose debout (D-0133 : « la carapace bouge
 # d'un coup ») : deux frames créées, un tiers du chemin chacune ; avant, il rugit de profil, le dessin de la pose debout,
@@ -134,8 +134,8 @@ PONTS = {
     "h": ([("b047_01", 1)], [("b047_01", 1)]),
     "hd": ([("b061_02", 2), ("b017_18", 4)], [("b061_02", 2), ("b061_02", 1)]),
     "d": ([("b043_02", 1), ("b043_01", 2)], [("cree:souffle_d", 1), ("cree:souffle_d", 2)]),
-    "bd": ([("cree:souffle_bd", 1)], [("cree:souffle_bd", 2)]),
-    "b": ([("cree:souffle_b", 2)], [("cree:souffle_b", 1), ("cree:souffle_b", 2)]),
+    "bd": ([("cree:souffle_bd", 3), ("cree:souffle_bd", 1)], [("cree:souffle_bd", 2), ("cree:souffle_bd", 3)]),
+    "b": ([("cree:souffle_b", 3), ("cree:souffle_b", 2)], [("cree:souffle_b", 1), ("cree:souffle_b", 2), ("cree:souffle_b", 3)]),
 }
 MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les directions de gauche, miroirs de celles de droite
 # 05 : les directions où le coup de poing se cale par le bas (sol), ses pieds sur le sol ; en g et bg, le calage au plus
@@ -269,9 +269,10 @@ def assembler(corps, source, contour, dy=0):
 # Le souffle de feu (06, PONTS, D-0133), entre la pose debout et lui. En d (g, son miroir), de la fin du retour
 # (b017_19#2) à la pose debout, la carapace est le même dessin tourné de 18 degrés, déplacé de 2 px (la mesure donne le
 # même tour dans les deux sens) : deux frames, l'une depuis chaque pose, où elle fait un tiers du tour, et la tête, le bras
-# et la queue un tiers de leur chemin (entre). En b et bd (bg), les mains griffues du souffle se ferment sans que le
-# reste change : la tête du souffle (b017_05#1, b017_20#4) sur le corps, au même endroit, d'une frame aux poings fermés
-# (b071_05#15, b002_04#13) (assembler). En b, la fin du retour est 4 px sous la pose debout : une frame de plus, la
+# et la queue un tiers de leur chemin (entre). En b et bd (bg), la tête du souffle (b017_05#1, b017_20#4), au même endroit,
+# sur deux corps (assembler) : celui de la pose debout, et celui d'une frame aux bras déjà écartés, les poings fermés
+# (b071_05#15 ; b002_04#13, sa main du fond à demi ouverte). De la pose debout au souffle, la tête change, puis les bras,
+# puis les mains, une chose par image. En b, la fin du retour est 4 px sous la pose debout : une frame de plus, la
 # première du souffle, tout sauf les jambes 2 px plus bas ; en bd, à l'entrée, la tête 1 px plus haut, à la hauteur de la
 # pose debout. L'ancien essai, la fin du retour étirée en hauteur (D-0110), déformait les jambes.
 #
@@ -316,12 +317,16 @@ def souffle_d():
 
 def souffle_b():
     souffle, poings = toiles(planche("b017_05", 1), planche("b071_05", 15))
-    return [retoucher(assembler(souffle, souffle, HAUT_B, dy=2), RETOUCHES["souffle_b"]), assembler(poings, souffle, TETE_B)]
+    _, debout = toiles(planche("b017_05", 1), planche("b001_09", 5))
+    return [retoucher(assembler(souffle, souffle, HAUT_B, dy=2), RETOUCHES["souffle_b"]), assembler(poings, souffle, TETE_B),
+            assembler(debout, souffle, TETE_B)]
 
 
 def souffle_bd():
     souffle, poings = toiles(planche("b017_20", 4), planche("b002_04", 13))
-    return [assembler(poings, souffle, TETE_BD, dy=-1), assembler(poings, souffle, TETE_BD)]
+    _, debout = toiles(planche("b017_20", 4), planche("b001_09", 4))
+    return [assembler(poings, souffle, TETE_BD, dy=-1), assembler(poings, souffle, TETE_BD),
+            retoucher(assembler(debout, souffle, TETE_BD, dy=-1), RETOUCHES["souffle_bd"])]
 
 
 CREEES = {
@@ -346,13 +351,16 @@ CREEES = {
 # la frame 2 n'a pas, noirci ; dans la première, un pixel jaune seul au bord de la patte, et sous la patte, cinq pixels
 # de la patte brune de la frame 2 (la revue, passe 12) : l'un noirci, au bout des griffes, les quatre autres vidés, sous
 # le contour. Dans les deux frames de profil du souffle, des restes de piques dans les trous laissés par la carapace qui
-# tourne, et un pixel au-dessus d'une pique ; dans celle de face, le bas du ventre sans son contour (D-0133). Par frame
-# créée, ses pixels « noir » et « vide ».
+# tourne, un pixel au-dessus d'une pique, et cinq pixels de couleur seuls dans le noir ; dans celle de face, le bas du
+# ventre sans son contour ; dans la dernière de bd, sous la mâchoire, l'épaule du souffle sur le brassard, et un bout du
+# brassard qui dépasse (D-0133). Par frame créée, ses pixels « noir » et « vide ».
 RETOUCHES = {"nage_bd_bras": [{"noir": [(41, 43), (29, 53)], "vide": [(34, 53), (35, 53), (30, 54), (31, 54)]},
                               {"noir": [(23, 38), (24, 38), (25, 38), (26, 37)], "vide": []}],
-             "souffle_d": [{"noir": [], "vide": [(41, 22), (51, 23), (19, 52), (20, 52), (19, 53)]},
-                           {"noir": [], "vide": [(42, 17), (34, 22), (33, 23), (34, 23), (33, 24), (34, 24), (48, 24), (49, 24)]}],
-             "souffle_b": {"noir": [(x, 66) for x in range(46, 53)], "vide": []}}
+             "souffle_d": [{"noir": [(43, 54), (43, 55), (42, 56), (49, 45)], "vide": [(41, 22), (51, 23), (19, 52), (20, 52), (19, 53)]},
+                           {"noir": [(54, 33)], "vide": [(42, 17), (34, 22), (33, 23), (34, 23), (33, 24), (34, 24), (48, 24), (49, 24)]}],
+             "souffle_b": {"noir": [(x, 66) for x in range(46, 53)], "vide": []},
+             "souffle_bd": {"noir": [(71, 49), (69, 50), (70, 50), (71, 50), (66, 51), (67, 51), (68, 51), (69, 51), (70, 51)],
+                            "vide": [(74, 46), (74, 47), (74, 48)]}}
 
 
 def retoucher(im, retouche):
@@ -1357,9 +1365,9 @@ def ecrire_page(dossier, transitions):
                    "rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une, dix de leurs\n"
                    "pixels retouchés (D-0120) ; en hd et hg, le bras qui se lève et redescend en trois frames, et en\n"
                    "d et g, le bras du fond qui sort et rentre en deux (D-0119). En 06 (D-0133), en b, bd et bg,\n"
-                   "Bowser tel que le souffle le dessine, les poings encore fermés, avant et après le souffle, et en b,\n"
-                   "une de plus, à mi-hauteur, quand il se redresse ; en d et g, après le souffle, la carapace qui\n"
-                   "tourne en trois fois, et non d'un coup.\n")
+                   "la tête, les bras, puis les mains passent l'un après l'autre de la pose debout au souffle, et\n"
+                   "l'inverse après ; en b, une de plus, à mi-hauteur, quand il se redresse ; en d et g, après le\n"
+                   "souffle, la carapace qui tourne en trois fois, et non d'un coup.\n")
     with open(os.path.join(dossier, "README.md"), "w") as page:
         page.write("# Aperçus de la planche 11, le Bowser classique\n\n"
                    "Une action par GIF, ses directions dedans ; seuls ceux qui sont peut-être encore à retravailler.\n"

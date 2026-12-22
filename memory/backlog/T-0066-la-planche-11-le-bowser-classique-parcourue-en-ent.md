@@ -30,7 +30,7 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
 -B), D-0122 (J-2026-12-13-C, -F), D-0132 (J-2026-12-22-G, -H), D-0133
-(J-2026-12-22-J, -K). Les numéros d'aperçu changent à chaque
+(J-2026-12-22-J à -L). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P, J-2026-12-12-B, -C et J-2026-12-13-F. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -70,7 +70,7 @@ numéros ; 07, validé, est hors de la page.
 
 ## Le treizième tour, traité
 
-D-0133@3a3c618a, traité dans J-2026-12-22-K : 06 sans image d'une autre action
+D-0133@3a3c618a, traité dans J-2026-12-22-K et -L : 06 sans image d'une autre action
 en b, bd et bg, des frames créées dans le dessin du souffle à la place ; en d et
 g, après le souffle, la carapace tourne en trois fois ; 38 et 40 supprimés, 39
 devient 38. D-0125, en attente, cite 39 (étalé par terre, une pose partagée) :
