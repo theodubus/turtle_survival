@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0138-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-22"
+canal = "conversation"
+citation = "Reprends \n\n4 ok c'est bien, c'est fluide \nJuste : est ce qu'on aurait une transition neutre-> nage ou nage -> neutre par un saut ou truc dans le genre ? \n\nSi oui alors j'aimerais voir ce que ça peut donner, si non alors tant pis on abandonne l'idée \n\n8 bis je prefere la nouvelle version, on peut remplacer l'ancien dans la 8\n\nValider 36 38\n5 : pourquoi on a du rouge pour dire qu'on a pas de transitions vers le neutre ? C'est pas neutre au debut/fin toujours ?\n\n6 : nickel, tu as réglé les problèmes dont je parlais je les considère réglés\nJuste il y a du déplacement latéral au niveau des pieds pour haut côté et bas côté. Aussi idem, pourquoi du rouge, la on a pas transition vers le neutre déjà ?"
+empreinte = "sha256:fd19eea963b875f4b6b8ddc366d4929cf603d5e90a9f159ae209b3fc8a0bca89"
