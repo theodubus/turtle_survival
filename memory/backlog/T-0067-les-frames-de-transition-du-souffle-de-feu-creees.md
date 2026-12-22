@@ -62,6 +62,13 @@ frames créées en b au lieu de trois, et la crête redressée sur onze frames d
 planche (`crete`, `apercus.py`). Validées, `crete` entre aussi dans l'outil avec
 l'extraction (ADR-0008@2fdf3b74).
 
+Le même jour, D-0135@bfcd0e5f : en b, « c'est mieux, mais il y a toujours un petit truc
+bizarre avec la tête sur la toute fin dans les dernières frames ». À regarder
+d'abord, supposé et non vérifié : le dernier passage, de la dernière frame créée
+(`souffle_b`, la septième) à la pose debout, où la crête (3 px plus haute, hérissée),
+le visage et la carapace changent ensemble en une image, quand l'entrée passe, elle,
+par une frame à la crête de la pose debout (`CRETE_DEBOUT`, la première).
+
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
