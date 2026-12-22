@@ -16,10 +16,11 @@ de l'humain, qui y répondra plus tard (D-0126). La page des aperçus, courte, s
 texte commun dans `explications.md` (J-2026-12-13-L). Le joueur est Bowser
 (F-0008).
 
-Le socle mis à jour le 22/12 (D-0130, J-2026-12-22-D). La branche de la session,
-`claude/stoic-keller-6b059q`, porte les commits de `claude/sleepy-hopper-tyeade`,
-de `claude/jolly-fermi-mzggzv`, de `claude/admiring-mccarthy-20g62u` et de theodubus/turtle_survival#36 ; #36
-porte aussi #35 et #33, que sa fusion fusionne ; `prune-branches` après elle seulement (J-2026-12-22-F).
+Le socle : les notes du 21/12 sur la branche (D-0130) ; celles du 22/12 posées, pas
+poussées, la parole de l'humain attendue (J-2026-12-22-AC). La branche,
+`claude/peaceful-pasteur-na744u`, porte les commits des précédentes et de
+theodubus/turtle_survival#36 ; #36 porte aussi #35 et #33, que sa fusion fusionne ;
+`prune-branches` après elle seulement (J-2026-12-22-F).
 
 ## Prochaines étapes
 
