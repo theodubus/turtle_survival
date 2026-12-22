@@ -5,22 +5,18 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-B-0028 : les planches une à une (C-0014@ff8d2779) ; les 1 à 8 faites. La
-planche 9 après la 11 (D-0112) : L-0031, L-0032 `bloqué` ; T-0065 après
-T-0066.
+B-0028 : les planches une à une (C-0014@ff8d2779) ; les 1 à 8 faites.
 
-L-0033, la planche 11, à clore : ses 41 aperçus tous validés (D-0140), dans
-`sources/apercus/bowser-overworld/` ; T-0066, T-0067. Les doublons : D-0125 attend
-l'humain, plus tard (D-0126). Le joueur est Bowser (F-0008).
+La planche 11 : L-0033 clos, ses 41 aperçus validés (D-0140,
+J-2026-12-22-AI). Son extraction, T-0068, attend T-0069, l'humain qui dit
+quoi extraire, après D-0125, les doublons, qu'il garde pour plus tard
+(D-0126). Le joueur est Bowser (F-0008).
 
-Le socle en 0.3.0, approuvé (D-0139). theodubus/turtle_survival#37, avec #36, #35 et
-#33, fusionnée à la demande de l'humain (D-0140, J-2026-12-22-AH), puis
-`prune-branches`.
+La planche 9 (`dark-bowser.png`), qui attendait la 11 (D-0112) : L-0031 et
+L-0032 `bloqué`, sur T-0065, l'humain qui tranche.
 
 ## Prochaines étapes
 
-1. Clore L-0033 : 04 bis, 05 et 06 hors de la page (C-0022@803b3c10), les critères de
-   T-0066 vérifiés, l'extraction de la 11 en tâche (ADR-0008), après D-0125.
-2. La revue de cap, due (`socle-direction-review`).
-3. La planche 9 : ses onze aperçus réaffichés, ce que la 11 peut lui donner, et la
-   question de T-0065 à l'humain.
+1. La revue de cap, due (`socle-direction-review`) : ses suggestions à l'humain.
+2. La planche 9 : ses onze aperçus réaffichés, ce qui manque à Dark Bowser et ce
+   que la 11 peut lui donner, recoloré, avec la question de T-0065 à l'humain.
