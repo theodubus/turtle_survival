@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0136-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-22"
+canal = "conversation"
+citation = "6 bas : y'a encore un changement de visage \n8 : on a vraiment pas les frames pour faire revenir au neutre ? Si non, on peut les créer ?\nValider 19\n\n30 : j'ai l'impression qu'il y a plusieurs animations g/d ou effectivement on ne fait pas la meme chose, mais ça serait possible, tout en gardant les actuelles de proposer une version qui utilise un peu toutes les animations ? Ou y'a pas de transitions/elles ne se mixent pas ?\nAussi, avant de proposer ça, fixe aussi les pieds, y'a des animations ou bowser fait gauche/droite alors qu'il devrait pas se déplacer horizontalement\nValider 23 \n\nTu peux consigner et faire reprendre par une session neuve après le reset des 5h"
+empreinte = "sha256:05f863eb11fbc887a403dd16467c662870ba5489f4a9eaa606f6abdd75d80d67"

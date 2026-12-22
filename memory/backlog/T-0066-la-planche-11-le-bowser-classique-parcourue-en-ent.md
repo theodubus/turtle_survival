@@ -30,7 +30,7 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
 -B), D-0122 (J-2026-12-13-C, -F), D-0132 (J-2026-12-22-G, -H), D-0133
-(J-2026-12-22-J à -L), D-0134 (J-2026-12-22-N, -O), D-0135 (J-2026-12-22-Q, -R). Les numéros d'aperçu changent à chaque
+(J-2026-12-22-J à -L), D-0134 (J-2026-12-22-N, -O), D-0135 (J-2026-12-22-Q, -R), D-0136 (J-2026-12-22-T). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P, J-2026-12-12-B, -C et J-2026-12-13-F. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -91,6 +91,24 @@ validés, hors de la page ; 06 en b, la tête qui se relève par étapes à la t
 (T-0067) ; la case b de 30 (`b056_01`), qui dit l'action de 19, déplacée en 19, sous
 l'autre b. Restent dans la page 04, 05, 06, 08, 19, 23, 30, 36 et 38 : l'humain doit
 revoir 06 en b, 19 et 30, et dire ce qu'il pense des six autres.
+
+## Le seizième tour, à traiter
+
+D-0136@10f02ed6, son texte exact à lire :
+
+- validés, à sortir de la page (`VALIDES` d'`apercus.py`, C-0022@803b3c10) : 19 et 23.
+  Restent 04, 05, 06, 08, 30, 36 et 38 ;
+- 06 en b : « y'a encore un changement de visage » (T-0067) ;
+- 08 : « on a vraiment pas les frames pour faire revenir au neutre ? Si non, on peut les
+  créer ? ». Lui répondre. Mesuré : seuls hd et hg reviennent à la pose neutre (0,82) ; b en
+  est le plus loin (0,23). Chercher d'abord sur toute la planche ce qui suit la fin de
+  `b100_02` à `b100_09` dans chaque direction (la 7e frame de `b100_04` et `b100_08`, que
+  l'aperçu ne joue pas, à regarder aussi) ; ce qui manque se crée (T-0067). L'entrée,
+  la sortie à l'envers, suit ;
+- 30, dans cet ordre : fixer les pieds de toutes ses cases (mesuré : ils glissent de 16 px
+  en g, de 12 px en d, dans les deux cases du haut), puis, les cases d'aujourd'hui gardées,
+  proposer une version, à gauche et à droite, qui enchaîne un peu toutes les animations, si
+  elles se relient ; sinon, lui dire où la transition manque.
 
 ## Fait quand
 
