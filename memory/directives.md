@@ -209,3 +209,16 @@ Sur les aperçus des planches (D-0119, à propos de 11, 12, 13, 17 et 18 de la
 planche 11) : un aperçu que l'humain valide garde son GIF et sa recette dans le
 dépôt, pour l'extraction, mais sa section sort de la page des aperçus ; la page
 ne montre que ce qui n'est pas encore validé.
+
+## C-0023 — Les animations se terminent d'abord ; les nouveaux ennemis, et l'utilité de chaque animation, se décident après
+
+> statut : en vigueur · source : D-0141 · date : 2026-12-22
+
+> « Idée 1 : non on termine les animations avant, le rajout d'ennemis viendra apres 
+> Idee 2 : je déciderai apres de l'utilité des animations, l'idée c'est deja d'avoir le materiel pour facilement rajouter des fonctionnalités apres »
+
+Réponse aux deux premières idées de la revue de cap (J-2026-12-22-AK), rejetées :
+les planches se terminent avant qu'un ennemi entre dans le jeu, et une planche se
+montre et se corrige sans demander à quoi ses animations serviront. Dans le même
+sens que D-0036 et C-0014@ff8d2779 ; une revue de cap ne les repropose pas sans fait
+nouveau.
