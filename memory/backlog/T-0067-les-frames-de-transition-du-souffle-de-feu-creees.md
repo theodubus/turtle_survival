@@ -63,15 +63,16 @@ planche (`crete`, `apercus.py`). Validées, `crete` entre aussi dans l'outil ave
 l'extraction (ADR-0008@2fdf3b74).
 
 Le même jour, D-0135@bfcd0e5f : en b, « c'est mieux, mais il y a toujours un petit truc
-bizarre avec la tête sur la toute fin dans les dernières frames ». À regarder
-d'abord, supposé et non vérifié : le dernier passage, de la dernière frame créée
-(`souffle_b`, la septième) à la pose debout, où la crête (3 px plus haute, hérissée),
-le visage et la carapace changent ensemble en une image, quand l'entrée passe, elle,
-par une frame à la crête de la pose debout (`CRETE_DEBOUT`, la première).
+bizarre avec la tête sur la toute fin dans les dernières frames ». Le
+dernier passage, de la dernière frame créée à la pose debout, est mesuré : la crête, les
+cornes et le menton y montaient de 3 px, la gueule et la carapace changeaient de dessin, les
+yeux immobiles, en une image ; que ce soit ce qu'il voyait, il le dira. Refait dans J-2026-12-22-R : deux frames créées de plus en b
+(neuf au lieu de sept), où la tête se relève par étapes, puis la gueule se referme. À
+valider par l'humain.
 
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
 - [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)
 - [x] l'humain a revu 06 et validé les frames créées de J-2026-12-22-K et -L en d, g, bd et bg, qui remplacent celles de D-0112 (D-0134)
-- [ ] l'humain a revu 06 en b et validé les frames créées et la crête redressée de J-2026-12-22-O
+- [ ] l'humain a revu 06 en b et validé les frames créées et la crête redressée de J-2026-12-22-O et -R

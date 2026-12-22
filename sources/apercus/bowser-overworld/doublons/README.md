@@ -54,7 +54,7 @@ de chaque case l'autre redit.
 
 ![07 et 32](07.png)
 
-### [07 bis](../07bis-saute-plus-longtemps.gif) — Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu ; [32](../32-saute-sur-place.gif) — De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi (validé, D-0121)
+### [07 bis](../07bis-saute-plus-longtemps.gif) — Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu (validé, D-0135) ; [32](../32-saute-sur-place.gif) — De face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi (validé, D-0121)
 
 **07 bis · b** et **32 · b176_01** (08.png) : 10 frames redites (10 presque) ; 50% des 20 frames de la première, 36% des 33 de la seconde.
 
@@ -108,13 +108,13 @@ de chaque case l'autre redit.
 
 ![14 et 14](19.png)
 
-### [22](../22-avale-une-carapace.gif) — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face) ; [38](../38-etale-se-redresse-et-boude.gif) — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
+### [22](../22-avale-une-carapace.gif) — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face) (validé, D-0135) ; [38](../38-etale-se-redresse-et-boude.gif) — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
 
 **22 · b143_02 b143_03 b143_04** et **38 · b151_01, 19 à 27** (20.png) : 5 frames redites (2 pixel, 3 presque) ; 10% des 50 frames de la première, 22% des 55 de la seconde.
 
 ![22 et 38](20.png)
 
-### [08](../08-carapace.gif) — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers ; [09](../09-carapace-culbute.gif) — La carapace seule, qui culbute en l'air, huit séries
+### [08](../08-carapace.gif) — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers ; [09](../09-carapace-culbute.gif) — La carapace seule, qui culbute en l'air, huit séries (validé, D-0135)
 
 **08 · h** et **09 · b042_09** (21.png) : 2 frames redites (2 presque) ; 8% des 24 frames de la première, 12% des 8 de la seconde.
 

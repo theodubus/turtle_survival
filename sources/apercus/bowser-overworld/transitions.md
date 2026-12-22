@@ -109,7 +109,7 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | hd · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions |
 | d · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : 2 frames créées | non (0.31, première ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.26, dernière ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | bd · b017_04 b017_12 b017_20 · avant : 2 frames créées · après : 2 frames créées | non (0.29, première ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.45, dernière ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées |
-| b · b017_05 b017_13 b017_21, la crête redressée, 2 frames créées · avant : 3 frames créées · après : 2 frames créées | non (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par des frames créées | non (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par des frames créées |
+| b · b017_05 b017_13 b017_21, la crête redressée, 2 frames créées · avant : 3 frames créées · après : 4 frames créées | non (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par des frames créées | non (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par des frames créées |
 | bg (miroir de bd) · b017_04 b017_12 b017_20 · avant : 2 frames créées · après : 2 frames créées | non (0.29, première ~ respire bg) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.45, dernière ~ respire bg) ; l'aperçu la relie à la pose debout par des frames créées |
 | g (miroir de d) · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : 2 frames créées | non (0.31, première ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.26, dernière ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | hg (miroir de hd) · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions |
@@ -244,6 +244,7 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | d · b021_02 | non (0.32, frame 1 ~ respire d) | non (0.32, frame 1 ~ respire d) |
 | b · b021_03 | non (0.35, frame 1 ~ respire b) | non (0.35, frame 1 ~ respire b) |
 | g · b021_04 | non (0.32, frame 1 ~ respire g) | non (0.32, frame 1 ~ respire g) |
+| b, poings baissés · b056_01 | proche (0.43, frame 2 ~ respire b) | proche (0.43, frame 2 ~ respire b) |
 
 ## 20-tire-arc-boute
 
@@ -322,7 +323,6 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | g · b074_04 | non (0.30, première ~ respire g) | non (0.30, dernière ~ respire g) |
 | d · b111_01 | non (0.30, première ~ respire d) | non (0.30, dernière ~ respire d) |
 | d · b112_01 | non (0.25, première ~ respire d) | non (0.27, dernière ~ respire d) |
-| b · b056_01 | proche (0.41, première ~ respire b) | proche (0.43, dernière ~ respire b) |
 
 ## 31-grand-coup-de-poing
 

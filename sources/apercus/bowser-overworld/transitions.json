@@ -1359,6 +1359,17 @@
    "sortie_envers": false,
    "avant": "non",
    "apres": "non"
+  },
+  {
+   "case": "b, poings baissés",
+   "mode": "boucle",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
   }
  ],
  "20-tire-arc-boute": [
@@ -1634,17 +1645,6 @@
    "sortie_envers": false,
    "avant": "non",
    "apres": "non"
-  },
-  {
-   "case": "b",
-   "mode": "action",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "proche",
-   "apres": "proche"
   }
  ],
  "31-grand-coup-de-poing": [

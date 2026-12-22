@@ -46,8 +46,8 @@ RYTHMES = {"00-calage": 400, "02-debout": 600, "13-leve-le-poing": 120}
 # g en 600, est retirée : l'ancien 04 bis l'a remplacée (D-0118, D-0122).
 NAGE_EN_COUPS = "04-nage"
 # Une action dont les cases reviennent à la pose neutre ensemble, quel que soit leur nombre de frames : 06, de 27
-# frames (h, d, g) à 33 (b), où h finissait avant les autres (D-0119) ; chaque case y dure le temps de 30 frames à IMAGE
-# ms, ses frames de 80 à 100 ms, de 60 à 80 en b : ses frames de plus (D-0134) ne ralentissent pas les autres, validées
+# frames (h, d, g) à 35 (b), où h finissait avant les autres (D-0119) ; chaque case y dure le temps de 30 frames à IMAGE
+# ms, ses frames de 80 à 100 ms, de 60 à 80 en b : ses frames de plus (D-0134, D-0135) ne ralentissent pas les autres, validées
 ENSEMBLE = {"06-souffle-de-feu": 30}
 # ms : la plus courte image d'un GIF ; les navigateurs jouent à 100 ms une image de 10 ms ou moins (D-0116)
 GRILLE = 20
@@ -124,7 +124,7 @@ DECOUPEES = {"d", "g"}
 # Le souffle de feu n'a sur la planche ni son entrée, depuis la pose debout, ni sa sortie, vers elle
 # (D-0109, T-0067). Par direction de droite : (avant, après), les frames (rangée, frame) jouées entre la pose debout et
 # le souffle. En b et bd, des frames créées seulement (CREEES), où une seule chose change à la fois : la tête, puis les bras,
-# puis les mains, et l'inverse après ; en b, la tête se lève en deux fois. L'aperçu y jouait des images d'autres actions (le livre rangé, un
+# puis les mains, et l'inverse après ; en b, la tête se lève en deux fois avant, en trois après. L'aperçu y jouait des images d'autres actions (le livre rangé, un
 # accroupi au visage sombre, la respiration), que l'humain voyait sans rapport (D-0133 : « plein d'images rien a voir »).
 # En d, après le souffle, la carapace tournait de 18 degrés d'un coup vers la pose debout (D-0133 : « la carapace bouge
 # d'un coup ») : deux frames créées, un tiers du chemin chacune ; avant, il rugit de profil, le dessin de la pose debout,
@@ -135,7 +135,7 @@ PONTS = {
     "hd": ([("b061_02", 2), ("b017_18", 4)], [("b061_02", 2), ("b061_02", 1)]),
     "d": ([("b043_02", 1), ("b043_01", 2)], [("cree:souffle_d", 1), ("cree:souffle_d", 2)]),
     "bd": ([("cree:souffle_bd", 3), ("cree:souffle_bd", 1)], [("cree:souffle_bd", 2), ("cree:souffle_bd", 3)]),
-    "b": ([("cree:souffle_b", 1), ("cree:souffle_b", 2), ("cree:souffle_b", 3)], [("cree:souffle_b", 6), ("cree:souffle_b", 7)]),
+    "b": ([("cree:souffle_b", 1), ("cree:souffle_b", 2), ("cree:souffle_b", 3)], [("cree:souffle_b", i) for i in (6, 7, 8, 9)]),
 }
 MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les directions de gauche, miroirs de celles de droite
 # 05 : les directions où le coup de poing se cale par le bas (sol), ses pieds sur le sol ; en g et bg, le calage au plus
@@ -255,14 +255,15 @@ def toiles(a, b, dx=0):
     return [toile(a), toile(b, dx)]
 
 
-def assembler(corps, source, contour, dy=0):
+def assembler(corps, source, contour, dy=0, pleins=False):
     """Une frame créée de deux frames sur la même toile (toiles) : corps, où l'intérieur de contour, un polygone en pixels
-    du sprite de source, est celui de source, posé dy pixels plus bas."""
+    du sprite de source, est celui de source, posé dy pixels plus bas ; avec pleins, ses seuls pixels pleins : ce que corps
+    montre derrière reste."""
     x, y = source.getbbox()[:2]
     dedans = Image.new("L", source.size, 0)
     ImageDraw.Draw(dedans).polygon([(x + i, y + j) for i, j in contour], fill=255, outline=255)
     sortie = corps.copy()
-    sortie.paste(source, (0, dy), dedans)
+    sortie.paste(source, (0, dy), ImageChops.darker(dedans, masque(source)) if pleins else dedans)
     return sortie
 
 
@@ -312,12 +313,16 @@ def sur_la_planche(nom):
 # sur deux corps (assembler) : celui de la pose debout, et celui d'une frame aux bras déjà écartés, les poings fermés
 # (b002_04#13, sa main du fond à demi ouverte). De la pose debout au souffle, la tête change, puis les bras,
 # puis les mains, une chose par image ; à l'entrée, la tête 1 px plus haut, à la hauteur de la pose debout.
-# En b (D-0134), sept frames, les têtes à la crête droite (crete). À l'entrée, la tête du souffle (b017_05#1) à mi-hauteur
+# En b (D-0134, D-0135), neuf frames, les têtes à la crête droite (crete). À l'entrée, la tête du souffle (b017_05#1) à mi-hauteur
 # sous la crête de la pose debout, puis à sa place, puis sur le corps aux poings fermés (b071_05#15). Au milieu, le
 # saut (b017_21#1 sur les jambes de b017_05#8) et la gueule qui se ferme (la tête de b017_21#3 sur le corps de la 2). À la
 # sortie, la tête de la fin du retour (b017_21#4), 1 px plus haut, sur les poings fermés, puis sur la pose debout, dont les
-# yeux sont à la même hauteur : la tête se relève sans dépasser sa place. Elle passait avant par celle de b017_05#1,
-# 4 px plus haut, puis redescendait.
+# yeux sont à la même hauteur, à 1 px près : la tête se relève sans dépasser sa place. Elle passait avant par celle de
+# b017_05#1, 4 px plus haut, puis redescendait. De là à la pose debout, la crête, les cornes et le menton montaient encore
+# de 3 px, et la gueule et la carapace changeaient de dessin, les yeux immobiles, en une image (D-0135 : « un petit truc bizarre avec la tête
+# sur la toute fin ») ; aucune tête de la planche n'est entre les deux. Deux frames de plus : la tête de b017_05#1, 3 px plus
+# bas, dont les yeux et le museau tombent sur ceux de la pose debout, sous la crête de la pose debout, 2 px trop basse
+# comme les cornes ; puis la pose debout, cette gueule encore ouverte. La dernière image ne fait que la refermer.
 # L'ancien essai, la fin du retour étirée en hauteur (D-0110), déformait les jambes.
 #
 # La brasse de face (D-0110, D-0111) : sur la planche, le bras droit de l'image monte en trois frames, reste
@@ -351,6 +356,9 @@ HAUT_SAUT = [(-9, -9), (80, -9), (80, 53), (64, 53), (64, 50), (55, 50), (54, 52
              (15, 50), (6, 50), (6, 53), (-9, 53)]   # b017_21#1 sans ses jambes
 TETE_RETOUR = [(-9, -9), (72, -9), (72, 22), (45, 22), (43, 35), (41, 48), (21, 48), (19, 35), (17, 22), (-9, 22)]   # b017_21#3
 TETE_FIN = [(-9, -9), (72, -9), (72, 24), (45, 24), (42, 35), (39, 40), (23, 40), (20, 35), (17, 24), (-9, 24)]   # b017_21#4
+TETE_LEVEE = [(18, 7), (22, 7), (24, 10), (36, 10), (38, 7), (42, 7), (42, 12), (40, 15), (40, 17), (43, 19), (45, 28), (42, 33),
+              (40, 39), (20, 39), (18, 33), (15, 28), (16, 19), (20, 17), (20, 15), (18, 12)]   # b017_05#1, cornes et gueule
+GUEULE_LEVEE = [(17, 18), (43, 18), (44, 20), (45, 28), (42, 33), (40, 39), (20, 39), (18, 33), (15, 28), (16, 20)]   # sa gueule seule
 TETE_BD = [(24, -1), (60, -1), (60, 32), (52, 32), (52, 38), (49, 40), (36, 40), (33, 37), (31, 33), (29, 29), (28, 20),
            (25, 16), (24, 9)]
 TOUR_D = (18, -2, 1)   # le tour de la carapace, de b017_19#2 à b001_09#3 (entre)
@@ -369,8 +377,12 @@ def souffle_b():
     # la tête à mi-hauteur, sous la crête de la pose debout, qui ne bouge pas
     leve = retoucher(assembler(assembler(debout, souffle, TETE_B, dy=2), debout, CRETE_DEBOUT), RETOUCHES["souffle_b"]["leve"])
     fins = [retoucher(assembler(corps, fin, TETE_FIN, dy=-1), RETOUCHES["souffle_b"]["fin"]) for corps in (poings, debout)]
+    # la tête qui se relève, des yeux à la hauteur de la pose debout : les cornes et la crête d'abord, 2 px trop bas, puis à
+    # leur place avec la carapace, la gueule encore ouverte
+    monte = assembler(assembler(fins[1], souffle, TETE_LEVEE, dy=3, pleins=True), debout, CRETE_DEBOUT, dy=2, pleins=True)
     return [leve, assembler(debout, souffle, TETE_B), assembler(poings, souffle, TETE_B),
-            assembler(saut, bras, HAUT_SAUT, dy=-5), assembler(ouverte, ferme, TETE_RETOUR)] + fins
+            assembler(saut, bras, HAUT_SAUT, dy=-5), assembler(ouverte, ferme, TETE_RETOUR)] + fins + [
+                monte, assembler(debout, souffle, GUEULE_LEVEE, dy=3)]
 
 
 def souffle_bd():
@@ -650,8 +662,12 @@ ACTIONS = [
     # (b118_01, b126_01, b127, b136_01) ; 22, étendu à plat ventre, se débat (b147_02 à b147_06)
     # 19 et 20 étaient un seul aperçu, l'ancien 19 : « en réalité il y a deux groupes : bowser énervé dand 4
     # directions, et bowser qui tire un truc, tu peux séparer en deux » (D-0122)
-    ("19-poings-serres", "Énervé, serre les poings et les dents, dans quatre directions",
-     "boucle", [((k, 0), f"{d} · {R(21, k + 1)}", [T(R(21, k + 1))], False) for k, d in enumerate(["h", "d", "b", "g"])]),
+    # b056_01, de face, les poings serrés et baissés, vient de 30 (D-0135 : « il ne devrait pas plutot etre en variante b
+    # du 19 ? »), dont les autres cases sont de profil, la main ouverte devant lui ; elle est sous l'autre b
+    ("19-poings-serres", "Énervé, serre les poings et les dents, dans quatre directions ; de face, de deux façons, les "
+     "poings levés ou baissés",
+     "boucle", [((k, 0), f"{d} · {R(21, k + 1)}", [T(R(21, k + 1))], False) for k, d in enumerate(["h", "d", "b", "g"])]
+               + [((2, 1), f"b, poings baissés · {R(56, 1)}", [T(R(56, 1))], False)]),
     # de trois quarts (bd), arc-bouté, les poings l'un devant l'autre, comme sur une corde : b124_01 tire les dents
     # serrées, les yeux levés ; b125_01, la gueule fermée, les yeux plissés ; b131_01 commence comme b124_01, puis
     # rejette la tête en arrière, un poing devant le visage, gueule ouverte. Ses pieds fixes (D-0120, D-0121) : la planche
@@ -708,14 +724,13 @@ ACTIONS = [
      "action", [(d, f"{d} · {R(70, k + 1)}, puis 3 à 18 deux fois", [T(R(70, k + 1)), T(R(70, k + 1), 3, fois=2)], False)
                 for k, d in enumerate(["h", "d", "b", "g"])]),
     ("30-poing-au-ciel-et-rage", "De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, "
-     "en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil et de face",
+     "en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil",
      "action", [((0, 0), "g · b074_05 b079_01 b074_01 b074_02",
                  [T(R(74, 5), 1, 1), T(R(74, 5), 3), T(R(79, 1)), T(R(74, 1)), T(R(74, 2), fois=2)], False),
                 ((1, 0), "d · b111_02 b116_01 b111_02 b108_01 b108_02",
                  [T(R(111, 2), 1, 1), T(R(116, 1)), T(R(111, 2), 2), T(R(108, 1)), T(R(108, 2), fois=2)], False),
                 ((0, 1), "g · b074_03", [T(R(74, 3), fois=6)], False), ((1, 1), "g · b074_04", [T(R(74, 4), fois=6)], False),
-                ((2, 1), "d · b111_01", [T(R(111, 1), fois=6)], False), ((3, 1), "d · b112_01", [T(R(112, 1), fois=8)], False),
-                ((4, 1), "b · b056_01", [T(R(56, 1), fois=8)], False)]),
+                ((2, 1), "d · b111_01", [T(R(111, 1), fois=6)], False), ((3, 1), "d · b112_01", [T(R(112, 1), fois=8)], False)]),
     ("31-grand-coup-de-poing", "Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une "
      "traînée jaune, puis garde le poing levé en criant, à gauche et à droite",
      "action", [("g", "g · b157_01", [T(R(157, 1))], False), ("d", "d · b157_02", [T(R(157, 2))], False)]),
@@ -1352,7 +1367,10 @@ VALIDES = {"00-calage": "D-0110", "07-saute": "D-0114", "11-tombe-a-plat-ventre"
            "26-bras-croises": "D-0120", "27-tend-le-bras": "D-0120", "31-grand-coup-de-poing": "D-0120",
            "34-regarde-a-gauche-et-a-droite": "D-0120", "21-avale-une-boule": "D-0121", "28-parle": "D-0121",
            "29-boxe": "D-0121", "32-saute-sur-place": "D-0121", "33-blesse": "D-0121", "35-se-tourne-et-crie": "D-0121",
-           "10-rit": "D-0122", "37-se-gonfle-et-se-tourne": "D-0122"}
+           "10-rit": "D-0122", "37-se-gonfle-et-se-tourne": "D-0122", "01-marche": "D-0135", "02-debout": "D-0135",
+           "03-respire": "D-0135", "07bis-saute-plus-longtemps": "D-0135", "09-carapace-culbute": "D-0135",
+           "15-culbute": "D-0135", "18-pousse": "D-0135", "20-tire-arc-boute": "D-0135",
+           "22-avale-une-carapace": "D-0135"}
 
 
 def numero(fichier):
@@ -1407,7 +1425,7 @@ def ecrire_page(dossier, transitions):
                    "bras de devant au plus loin derrière lui, est tenue deux frames, 80 ms : jouée une seule, 60 ms,\n"
                    "elle passait comme un éclair, le glitch d'une frame que l'humain y voyait (D-0121, D-0122). Dans\n"
                    "06, les huit cases durent le même temps, et reviennent ensemble à la pose debout : leurs frames\n"
-                   "vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134). Aucune image du GIF ne dure moins de 20 ms : les\n"
+                   "vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134, D-0135). Aucune image du GIF ne dure moins de 20 ms : les\n"
                    "navigateurs jouent à 100 ms une image de 10 ms (D-0116).\n\n"
                    "En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le\n"
                    "haut du saut partent du sol, et seul l'aperçu les soulève ; en 20, la dernière case (tête rejetée)\n"
@@ -1436,8 +1454,9 @@ def ecrire_page(dossier, transitions):
                    "la tête, les bras, puis les mains passent l'un après l'autre de la pose debout au souffle, et\n"
                    "l'inverse après ; en d et g, après le souffle, la carapace qui tourne en trois fois, et non d'un\n"
                    "coup. En b (D-0134), la crête garde le même dessin pendant tout le souffle : sur la planche, elle\n"
-                   "se penche et se redresse d'une frame à l'autre, onze frames retouchées ; et deux frames créées\n"
-                   "au milieu, quand il se jette en avant et quand il referme la gueule.\n")
+                   "se penche et se redresse d'une frame à l'autre, onze frames retouchées ; deux frames créées au\n"
+                   "milieu, quand il se jette en avant et quand il referme la gueule ; et à la toute fin (D-0135), deux\n"
+                   "de plus, où les cornes et la crête se relèvent par étapes, puis la gueule se referme.\n")
     with open(os.path.join(dossier, "README.md"), "w") as page:
         page.write("# Aperçus de la planche 11, le Bowser classique\n\n"
                    "Une action par GIF, ses directions dedans ; seuls ceux qui sont peut-être encore à retravailler.\n"
