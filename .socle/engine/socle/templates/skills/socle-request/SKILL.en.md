@@ -13,7 +13,9 @@ never choosing it.
 
 1. `python3 .socle/socle new request "<decision>"` lays out the skeleton,
    gives the identifier, and prints the contract the lint will judge.
-2. Fill in the eight fields:
+2. Fill in the eight fields in one go, all the sections at once: the
+   hook judges the whole request at each write, and refuses one where
+   a section keeps the template.
    - **Decision requested**: in one sentence.
    - **Context**: for the human who comes back to the project after
      weeks, three paragraphs first, each led by its name in bold: **The
@@ -63,6 +65,15 @@ never choosing it.
    (`python3 .socle/socle url D-NNNN`) in the conversation. Work on
    something else while waiting for the answer (policy, point 8).
 
+## Waiting for the answer
+
+A request posed, or a question in the conversation: the turn that ends
+on waiting for the answer, which has no set time, first prepares the
+handoff (the `socle-handoff` skill), with no start time. The human
+answers here, or in a new session, where they write "resume", then
+their answer; the recap tells them both. If they answer here, the
+session removes the handoff in its first commit, and carries on.
+
 ## Relaying an answer
 
 1. Write the human's exact text into a file.
@@ -89,6 +100,18 @@ elements.
 A test whose expected value changes while waiting for a request that names
 it may stay changed in the tree at the end of the turn; it is only
 committed after the answer.
+
+## A protected file the human committed themselves
+
+It is on a branch of their own (GitHub's web editor opens one). After
+`git fetch origin`, on the agent's branch, never in a detached copy, in
+this order:
+
+1. the request, written by `python3 .socle/socle new request
+   "<decision>" --protected --from origin/<their branch>`, committed and
+   pushed;
+2. the answer, recorded, committed and pushed;
+3. `git merge --no-edit origin/<their branch>`.
 
 ## A design to settle
 

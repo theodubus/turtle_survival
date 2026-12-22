@@ -323,3 +323,25 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   jour faite hors de la branche d'une passation en attente fera refuser sa
   reprise, ou la fasse sur cette branche.
 - **Reporté** : non.
+
+## 2026-12-22 — `prune-branches` propose de supprimer la branche d'une pull request ouverte
+
+- **Vu** : J-2026-12-22-A.
+- **Ce qui se passe** : l'état dit « branches de l'agent à supprimer :
+  `ccr-ee8a4715-9j0gcp`, … — déjà contenues ailleurs, l'agent les
+  supprime », et les étapes de la garde (`socle handoff check`) disent,
+  sans condition, « Puis `python3 .socle/socle prune-branches` ». Or
+  `ccr-ee8a4715-9j0gcp` porte theodubus/turtle_survival#33, encore
+  ouverte : la supprimer fermerait la pull request. `--dry-run`, avec le
+  moteur d'avant comme avec celui du 21 décembre, la liste.
+- **La cause** : la branche est contenue dans la branche de travail
+  poussée, ce qui suffit à la proposer ; rien ne regarde si une pull
+  request ouverte en part. Le skill `socle-handoff` dit bien de ne lancer
+  `prune-branches` qu'après la fusion de l'autre, mais ni l'état ni la
+  garde ne le disent.
+- **L'effet** : rien de supprimé ici, la passation le disait ; un agent
+  qui suit l'état ou la garde à la lettre fermerait la pull request.
+- **Ce qui le corrigerait** : que `prune-branches` (et l'état) écarte une
+  branche d'où part une pull request ouverte, ou que la garde ne dise de
+  le lancer qu'une fois cette pull request fusionnée.
+- **Reporté** : non.
