@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0132-les-numeros-des-apercus-de-la-planche-11-gardes-le.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-22"
+canal = "conversation"
+citation = "Garder les numéros \n\nmes retours :\n6 : bas, bas/côté et côté passent par des images bizarres quand bowser se redresse, il change carrément d'apparence et position d'une frame à l'autre \n7 : il a disparu car supprimé ou validé ? \n38 gauche : y'a vraiment un lien entre les deux animations de \"gauche\" ? J'ai l'impression qu'on passe d'une a l'autre, je vois pas la transition"
+empreinte = "sha256:a5578cc0436a8d202a2725515f236e63331fbe31b36f9ec512ef6c74db0f4213"
