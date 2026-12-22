@@ -125,8 +125,7 @@ glisse (08), dans les huit directions ; rire (10), la rage (30) ou blessé (33),
 
 ![La marche du Bowser classique, recolorée en Dark Bowser](essai-marche-recoloree.gif)
 
-Faite par `recolorer.py`, sans retouche à la main : les couleurs apprises des frames que les deux Bowser
-ont en commun, la crinière noire reposée sur la rouge. Au centre, la vraie marche de dos de Dark Bowser.
-Des défauts restent, à retoucher si elle se garde : de profil, l'œil rouge clignote d'une image à
-l'autre ; de face et de trois quarts, la crinière a un trou d'un pixel sur certaines images ; un peu de
-bleu reste sur les piques et au coin de la gueule.
+Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la
+tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit
+celle du classique, sa gueule ne bouge donc pas quand il marche. Le corps prend ses couleurs des frames que
+les deux Bowser ont en commun. Au centre, la vraie marche de dos de Dark Bowser, pour comparer à h.
