@@ -49,7 +49,15 @@ d'après sont retirés de l'aperçu (06, l'ancien 07) ; la respiration, jouée �
 l'envers, les remplace (J-2026-12-22-H). 06 n'a plus de frame créée, donc
 aucun module à écrire dans l'outil pour lui, si l'humain valide.
 
+Le même jour, D-0133 (J-2026-12-22-K) : l'humain voit encore des images sans
+rapport en b, bd et bg, et la carapace qui bouge d'un coup en d et g. 06 a de
+nouveau des frames créées, d'autres que celles de D-0112 : deux en d (g), deux
+en b, deux en bd (bg), faites par `entre`, avec une rotation, et `assembler`
+(`apercus.py`). À valider par l'humain ; validées, leur module entre dans
+l'outil avec l'extraction (ADR-0008@2fdf3b74).
+
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
 - [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)
+- [ ] l'humain a revu 06 et validé les frames créées de J-2026-12-22-K, qui remplacent celles de D-0112 (D-0133)

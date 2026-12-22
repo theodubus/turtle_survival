@@ -107,11 +107,11 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | --- | --- | --- |
 | h · b017_01 b017_09 b017_17 · avant : b047_01#1 · après : b047_01#1 | proche (0.62, première ~ respire h) ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.61, dernière ~ respire h) ; l'aperçu la relie à la pose debout par d'autres actions |
 | hd · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions |
-| d · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : b061_03#4,3,2,1 | non (0.31, première ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions | non (0.26, dernière ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions |
-| bd · b017_04 b017_12 b017_20 · avant : b061_04#2,3,4 b017_20#4 · après : b061_04#2,1 | non (0.29, première ~ respire bd) ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.45, dernière ~ respire bd) ; l'aperçu la relie à la pose debout par d'autres actions |
-| b · b017_05 b017_13 b017_21 · avant : b071_05#15 b048_01#1 · après : b061_05#4,3,2,1 | non (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par d'autres actions | non (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions |
-| bg (miroir de bd) · b017_04 b017_12 b017_20 · avant : b061_04#2,3,4 b017_20#4 · après : b061_04#2,1 | non (0.29, première ~ respire bg) ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.45, dernière ~ respire bg) ; l'aperçu la relie à la pose debout par d'autres actions |
-| g (miroir de d) · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : b061_03#4,3,2,1 | non (0.31, première ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions | non (0.26, dernière ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions |
+| d · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : 2 frames créées | non (0.31, première ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.26, dernière ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
+| bd · b017_04 b017_12 b017_20 · avant : une frame créée · après : une frame créée | non (0.29, première ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.45, dernière ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées |
+| b · b017_05 b017_13 b017_21 · avant : une frame créée · après : 2 frames créées | non (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par des frames créées | non (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par des frames créées |
+| bg (miroir de bd) · b017_04 b017_12 b017_20 · avant : une frame créée · après : une frame créée | non (0.29, première ~ respire bg) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.45, dernière ~ respire bg) ; l'aperçu la relie à la pose debout par des frames créées |
+| g (miroir de d) · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : 2 frames créées | non (0.31, première ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.26, dernière ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | hg (miroir de hd) · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions |
 
 ## 07-saute
@@ -376,21 +376,8 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | --- | --- | --- |
 | g · b135_03 b135_04 | non (0.28, première ~ respire b) | non (0.22, dernière ~ debout g) |
 
-## 38-se-debat-en-tombant
-
-| case | avant | après |
-| --- | --- | --- |
-| g · b151_01, 1 à 9 | non (0.18, frame 2 ~ respire bg) | non (0.18, frame 2 ~ respire bg) |
-| d · b151_01, 28 à 36 | non (0.18, frame 2 ~ respire bd) | non (0.18, frame 2 ~ respire bd) |
-
-## 39-etale-se-redresse-et-boude
+## 38-etale-se-redresse-et-boude
 
 | case | avant | après |
 | --- | --- | --- |
 | b151_01, 19 à 27 · b142_01 | non (0.15, première ~ respire b) | non (0.26, dernière ~ respire b) |
-
-## 40-assis-dents-serrees
-
-| case | avant | après |
-| --- | --- | --- |
-| b151_01, 10 à 18 | non (0.17, frame 3 ~ respire b) | non (0.17, frame 3 ~ respire b) |

@@ -29,7 +29,8 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-I), D-0115@7d1d4cc2 (J-2026-12-10-L, -N), D-0116@df11f59b
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
--B), D-0122 (J-2026-12-13-C, -F), D-0132 (J-2026-12-22-G, -H). Les numéros d'aperçu changent à chaque
+-B), D-0122 (J-2026-12-13-C, -F), D-0132 (J-2026-12-22-G, -H), D-0133
+(J-2026-12-22-J, -K). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P, J-2026-12-12-B, -C et J-2026-12-13-F. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -67,32 +68,14 @@ par des images de sa respiration, en b, bd, bg, d et g, sans frame créée ; 38,
 la chute seule, l'assis à part dans 40, nouveau, à la fin pour garder les
 numéros ; 07, validé, est hors de la page.
 
-## Le treizième tour, à traiter (D-0133@3a3c618a)
+## Le treizième tour, traité
 
-Sur 06, 38 et 40 refaits ; le texte exact est dans D-0133.
-
-- **06, bas/côté (bd, bg)** : « rien ne change ». Seules deux images y avaient
-  changé, après le souffle. L'aperçu y joue encore des images prises à
-  d'autres actions : avant, `b061_04#2` à `#4` et `b017_20#4` ; après,
-  `b061_04#2` et `#1`.
-- **06, bas (b)** : « toujours plein d'images rien a voir ». De même : avant,
-  `b071_05#15` et `b048_01#1` (poings devant, puis un visage sombre, la crête
-  dressée) ; après, `b061_05#4` à `#1`. Piste, à voir dans le film : le
-  souffle seul (`b017`), de la pose debout à la pose debout, sans image
-  empruntée ; les sauts d'une frame qui restent se mesurent (0,39 à l'entrée,
-  0,36 à la sortie en b, 0,44 à la sortie en bd), et s'adoucissent s'il le faut
-  par des frames créées dans le dessin du souffle.
-- **06, côté (d, g)** : « moins fluide », « la carapace bouge d'un coup ». Entre
-  `b017_19#2`, penché, et la pose debout, la carapace pivote en une frame
-  (0,28) ; les frames étirées de D-0112 l'étalaient, en déformant les jambes.
-  Aucune frame de la planche ne fait mieux (J-2026-12-22-H). Piste : des
-  frames créées où la carapace pivote peu à peu, la tête et le bras avec
-  elle, poing fermé, sans étirer les jambes (`entre`, ou morceau par morceau).
-- **38 et 40** : supprimés, leurs GIF et leur recette ; 39 devient 38
-  (C-0021@ef0ae50d), et le journal dit l'ancien numéro. `transitions.py` et
-  `doublons.py` relancés. D-0125, en attente, cite 39 (étalé par terre) et la
-  renumérotation jusqu'à 39 : dire à l'humain le nouveau numéro, ou la
-  remplacer si son sens change.
+D-0133@3a3c618a, traité dans J-2026-12-22-K : 06 sans image d'une autre action
+en b, bd et bg, des frames créées dans le dessin du souffle à la place ; en d et
+g, après le souffle, la carapace tourne en trois fois ; 38 et 40 supprimés, 39
+devient 38. D-0125, en attente, cite 39 (étalé par terre, une pose partagée) :
+c'est 38 aujourd'hui, son sens ne change pas. L'humain doit revoir 06 et les
+frames créées.
 
 ## Fait quand
 

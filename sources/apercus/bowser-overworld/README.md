@@ -71,9 +71,9 @@ Sous chaque aperçu, ses transitions avec la pose neutre : 🟢 directe ;
 
 - une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 
-## 06 — Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent
+## 06 — Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames créées ou d'autres actions ; les flammes manquent
 
-![Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent](06-souffle-de-feu.gif)
+![Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames créées ou d'autres actions ; les flammes manquent](06-souffle-de-feu.gif)
 
 |   |   |   |
 |:-:|:-:|:-:|
@@ -82,7 +82,8 @@ Sous chaque aperçu, ses transitions avec la pose neutre : 🟢 directe ;
 | **bg**<br>🔴 → 🟡 | **b**<br>🔴 → 🔴 | **bd**<br>🔴 → 🟡 |
 
 - une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
-- l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (h, hd, d, bd, b, bg, g, hg)
+- l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (h, hd, d, g, hg)
+- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (d, bd, b, bg, g)
 
 ## 07 bis — Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu
 
@@ -204,32 +205,12 @@ Sous chaque aperçu, ses transitions avec la pose neutre : 🟢 directe ;
 
 - une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
 
-## 38 — De profil, se débat en tombant, en criant, à gauche et à droite
+## 38 — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
 
-![De profil, se débat en tombant, en criant, à gauche et à droite](38-se-debat-en-tombant.gif)
-
-|   |   |
-|:-:|:-:|
-| **g**<br>🔴 → 🔴 | **d**<br>🔴 → 🔴 |
-
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent
-
-## 39 — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
-
-![Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face](39-etale-se-redresse-et-boude.gif)
+![Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face](38-etale-se-redresse-et-boude.gif)
 
 |   |
 |:-:|
 | **b151_01, 19 à 27**<br>🔴 → 🔴 |
 
 - une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
-
-## 40 — Assis par terre, de face, les pieds en avant, les dents serrées, la tête qui tremble
-
-![Assis par terre, de face, les pieds en avant, les dents serrées, la tête qui tremble](40-assis-dents-serrees.gif)
-
-|   |
-|:-:|
-| **b151_01, 10 à 18**<br>🔴 → 🔴 |
-
-- une boucle : on y entre et on en sort par sa frame la plus proche de la pose neutre, que ses deux couleurs jugent

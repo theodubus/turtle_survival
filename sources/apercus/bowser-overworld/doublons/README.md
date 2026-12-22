@@ -108,11 +108,11 @@ de chaque case l'autre redit.
 
 ![14 et 14](19.png)
 
-### [22](../22-avale-une-carapace.gif) — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face) ; [39](../39-etale-se-redresse-et-boude.gif) — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
+### [22](../22-avale-une-carapace.gif) — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face) ; [38](../38-etale-se-redresse-et-boude.gif) — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
 
-**22 · b143_02 b143_03 b143_04** et **39 · b151_01, 19 à 27** (20.png) : 5 frames redites (2 pixel, 3 presque) ; 10% des 50 frames de la première, 22% des 55 de la seconde.
+**22 · b143_02 b143_03 b143_04** et **38 · b151_01, 19 à 27** (20.png) : 5 frames redites (2 pixel, 3 presque) ; 10% des 50 frames de la première, 22% des 55 de la seconde.
 
-![22 et 39](20.png)
+![22 et 38](20.png)
 
 ### [08](../08-carapace.gif) — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers ; [09](../09-carapace-culbute.gif) — La carapace seule, qui culbute en l'air, huit séries
 
@@ -124,9 +124,9 @@ de chaque case l'autre redit.
 
 Nommé ici, sans image, et pas proposé au retrait : une direction dessinée en miroir d'une autre
 dans la même action, dont le jeu a besoin (la planche dessine souvent la gauche en miroir de la
-droite, et l'aperçu fait la gauche de 06 et de 38 du miroir de la droite) ; et deux versions
+droite, et l'aperçu fait la gauche de 06 du miroir de la droite) ; et deux versions
 d'une action que l'humain a voulues l'une et l'autre : 07 et 07 bis (D-0114), le coup de poing
 glissé et sur place de 05, faits des mêmes images (D-0110).
 
-- **En miroir** : 23 (d et g) ; 30 (g · b074_05 b079_01 b074_01 b074_02 et d · b111_02 b116_01 b111_02 b108_01 b108_02, g · b074_03 et d · b112_01, g · b074_04 et d · b111_01) ; 18 (d et g) ; 08 (hd et hg, d et g, bd et bg) ; 07 (bd et bg, hd et hg, d et g) ; 07 bis (bd et bg, hd et hg, d et g) ; 14 (b073_10 et b073_12, b073_02 et b073_04) ; 29 (d et g) ; 01 (hd et hg, d et g, bd et bg) ; 06 (hd et hg, bd et bg, d et g) ; 31 (g et d) ; 38 (g et d) ; 04 (hd et hg, bd et bg, d et g) ; 09 (b042_10 et b042_16, b042_11 et b042_15, b042_12 et b042_14) ; 15 (hd et hg, d et g, bd et bg) ; 19 (d et g)
+- **En miroir** : 23 (d et g) ; 30 (g · b074_05 b079_01 b074_01 b074_02 et d · b111_02 b116_01 b111_02 b108_01 b108_02, g · b074_03 et d · b112_01, g · b074_04 et d · b111_01) ; 18 (d et g) ; 08 (hd et hg, d et g, bd et bg) ; 07 (bd et bg, hd et hg, d et g) ; 07 bis (bd et bg, hd et hg, d et g) ; 14 (b073_10 et b073_12, b073_02 et b073_04) ; 29 (d et g) ; 06 (bd et bg, hd et hg, d et g) ; 01 (hd et hg, d et g, bd et bg) ; 31 (g et d) ; 04 (hd et hg, bd et bg, d et g) ; 09 (b042_10 et b042_16, b042_11 et b042_15, b042_12 et b042_14) ; 15 (hd et hg, d et g, bd et bg) ; 19 (d et g)
 - **Versions** : 07 et 07 bis ; 05

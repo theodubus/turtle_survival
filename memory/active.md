@@ -9,9 +9,9 @@ B-0028 : les planches une à une (C-0014@ff8d2779) ; les 1 à 8 faites. La
 planche 9 après la 11 (D-0112) : L-0031, L-0032 `bloqué` ; T-0065 après
 T-0066.
 
-L-0033, la planche 11, en cours : T-0066, T-0067. 42 GIF dans
-`sources/apercus/bowser-overworld/` ; le treizième tour (D-0133) à traiter,
-rangé dans T-0066 ; les doublons dans `doublons/`, D-0125 en attente de
+L-0033, la planche 11, en cours : T-0066, T-0067. 40 GIF dans
+`sources/apercus/bowser-overworld/` ; le treizième tour (D-0133) traité
+(J-2026-12-22-K), 06 à revoir par l'humain ; les doublons dans `doublons/`, D-0125 en attente de
 l'humain, qui y répondra plus tard (D-0126). La page des aperçus, courte, son
 texte commun dans `explications.md` (J-2026-12-13-L). Le joueur est Bowser
 (F-0008).
@@ -23,9 +23,9 @@ fusionne ; `prune-branches` après elle seulement (J-2026-12-22-F).
 
 ## Prochaines étapes
 
-1. Le treizième tour (D-0133) : 06 en b, bd, bg, d et g ; 38 et 40
-   supprimés, 39 renuméroté 38 (C-0021@ef0ae50d). Puis ses retours sur la
-   page, et sa réponse à D-0125 (les doublons), plus tard.
+1. Les retours de l'humain sur 06, refait avec des frames créées (D-0133), et
+   sur le reste de la page ; sa réponse à D-0125 (les doublons ; son 39 est
+   le 38 d'aujourd'hui), plus tard.
 2. Les planches 9 et 11 tranchées (T-0065), l'extraction dans `assets/`
    (ADR-0008), la clôture du lot, puis la revue de cap, due
    (`socle-direction-review`) ; la fusion, D-0125 répondue (J-2026-12-10-M).

@@ -308,7 +308,7 @@ def page(paires, dossier):
         sortie.write("\n## Ce qui se redit comme il faut\n\n"
                      "Nommé ici, sans image, et pas proposé au retrait : une direction dessinée en miroir d'une autre\n"
                      "dans la même action, dont le jeu a besoin (la planche dessine souvent la gauche en miroir de la\n"
-                     "droite, et l'aperçu fait la gauche de 06 et de 38 du miroir de la droite) ; et deux versions\n"
+                     "droite, et l'aperçu fait la gauche de 06 du miroir de la droite) ; et deux versions\n"
                      "d'une action que l'humain a voulues l'une et l'autre : 07 et 07 bis (D-0114), le coup de poing\n"
                      "glissé et sur place de 05, faits des mêmes images (D-0110).\n\n")
         for nature, mots in (("miroir", "En miroir"), ("version", "Versions")):

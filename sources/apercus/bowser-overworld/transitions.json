@@ -599,7 +599,7 @@
    "case": "d",
    "mode": "action",
    "empruntees": true,
-   "creees": false,
+   "creees": true,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
@@ -609,8 +609,8 @@
   {
    "case": "bd",
    "mode": "action",
-   "empruntees": true,
-   "creees": false,
+   "empruntees": false,
+   "creees": true,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
@@ -620,8 +620,8 @@
   {
    "case": "b",
    "mode": "action",
-   "empruntees": true,
-   "creees": false,
+   "empruntees": false,
+   "creees": true,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
@@ -631,8 +631,8 @@
   {
    "case": "bg",
    "mode": "action",
-   "empruntees": true,
-   "creees": false,
+   "empruntees": false,
+   "creees": true,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
@@ -643,7 +643,7 @@
    "case": "g",
    "mode": "action",
    "empruntees": true,
-   "creees": false,
+   "creees": true,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
@@ -1848,47 +1848,10 @@
    "apres": "non"
   }
  ],
- "38-se-debat-en-tombant": [
-  {
-   "case": "g",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  },
-  {
-   "case": "d",
-   "mode": "boucle",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  }
- ],
- "39-etale-se-redresse-et-boude": [
+ "38-etale-se-redresse-et-boude": [
   {
    "case": "b151_01, 19 à 27",
    "mode": "action",
-   "empruntees": false,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": false,
-   "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
-  }
- ],
- "40-assis-dents-serrees": [
-  {
-   "case": "b151_01, 10 à 18",
-   "mode": "boucle",
    "empruntees": false,
    "creees": false,
    "creees_dedans": false,
