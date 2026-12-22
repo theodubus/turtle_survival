@@ -66,11 +66,12 @@ case de dos de 27 (hg) ; en D-0120, les Bowser gros (l'ancien 14 : la planche n'
 gros qui marche), rugit accroupi, abat le bras, sursaute et sourit, et dans 28 toutes les cases
 sauf `b053_02` ; en D-0122, la première nage, où chaque direction faisait sa brasse en 800 ms,
 sauf d et g, en 600. L'ancien 10 bis est la case de droite de 10 (D-0119). 38 et 39 séparent la
-chute de l'étalé par terre, qui ouvre 39 (D-0116).
+chute de l'étalé par terre, qui ouvre 39 (D-0116) ; 40, assis par terre, suivait la chute de gauche
+dans 38, sans aucune image entre les deux sur la planche (D-0132).
 
 Des frames créées, qui ne sont pas sur la planche, et que la légende de leur case nomme : en 04,
 la brasse de face (b), et en bd et bg, le bras du fond à mi-chemin, quand il sort et quand il
 rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une, dix de leurs
 pixels retouchés (D-0120) ; en hd et hg, le bras qui se lève et redescend en trois frames, et en
-d et g, le bras du fond qui sort et rentre en deux (D-0119) ; en 06, Bowser
-qui se redresse après le souffle (d, b, g).
+d et g, le bras du fond qui sort et rentre en deux (D-0119). 06 n'en a plus : après le souffle,
+Bowser se redresse par des images de sa respiration (D-0132).

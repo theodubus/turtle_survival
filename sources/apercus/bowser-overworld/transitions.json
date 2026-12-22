@@ -599,7 +599,7 @@
    "case": "d",
    "mode": "action",
    "empruntees": true,
-   "creees": true,
+   "creees": false,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
@@ -621,7 +621,7 @@
    "case": "b",
    "mode": "action",
    "empruntees": true,
-   "creees": true,
+   "creees": false,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
@@ -643,7 +643,7 @@
    "case": "g",
    "mode": "action",
    "empruntees": true,
-   "creees": true,
+   "creees": false,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
@@ -1851,7 +1851,7 @@
  "38-se-debat-en-tombant": [
   {
    "case": "g",
-   "mode": "action",
+   "mode": "boucle",
    "empruntees": false,
    "creees": false,
    "creees_dedans": false,
@@ -1862,7 +1862,7 @@
   },
   {
    "case": "d",
-   "mode": "action",
+   "mode": "boucle",
    "empruntees": false,
    "creees": false,
    "creees_dedans": false,
@@ -1876,6 +1876,19 @@
   {
    "case": "b151_01, 19 à 27",
    "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "non",
+   "apres": "non"
+  }
+ ],
+ "40-assis-dents-serrees": [
+  {
+   "case": "b151_01, 10 à 18",
+   "mode": "boucle",
    "empruntees": false,
    "creees": false,
    "creees_dedans": false,

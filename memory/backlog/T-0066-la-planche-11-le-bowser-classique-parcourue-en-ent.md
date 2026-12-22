@@ -29,7 +29,7 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-I), D-0115@7d1d4cc2 (J-2026-12-10-L, -N), D-0116@df11f59b
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
--B), D-0122 (J-2026-12-13-C, -F). Les numéros d'aperçu changent à chaque
+-B), D-0122 (J-2026-12-13-C, -F), D-0132 (J-2026-12-22-G, -H). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P, J-2026-12-12-B, -C et J-2026-12-13-F. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -58,7 +58,15 @@ qu'une introduction courte, son texte commun dans `explications.md` : en un
 seul bloc, elle clignotait dans l'application GitHub (J-2026-12-13-L). À
 demander à l'humain : ce qu'il attend par « renuméroter » (D-0126), la
 numérotation étant faite, les trous de la page étant les validés
-(J-2026-12-13-M). Puis ses retours sur les aperçus remontrés.
+(J-2026-12-13-M). Répondu le 22 décembre (D-0132) : les numéros se gardent.
+
+## Le douzième tour, traité
+
+D-0132, traité dans J-2026-12-22-H : 06, Bowser se redresse après le souffle
+par des images de sa respiration, en b, bd, bg, d et g, sans frame créée ; 38,
+la chute seule, l'assis à part dans 40, nouveau, à la fin pour garder les
+numéros ; 07, validé, est hors de la page. À revoir par l'humain : 06, 38, 40,
+et le reste de la page.
 
 ## Fait quand
 

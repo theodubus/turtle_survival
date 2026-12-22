@@ -43,6 +43,12 @@ pieds, ou par le centre des pixels pleins de trois quarts. Validé par
 l'humain le 10 décembre (D-0112, J-2026-12-10-D) ; leur module dans
 l'outil vient avec l'extraction (ADR-0008).
 
+Le 22 décembre, D-0132 : l'humain voit des « images bizarres quand bowser se
+redresse », en b, bd, bg, d et g. Les deux frames créées et les raccords
+d'après sont retirés de l'aperçu (06, l'ancien 07) ; la respiration, jouée à
+l'envers, les remplace (J-2026-12-22-H). 06 n'a plus de frame créée, donc
+aucun module à écrire dans l'outil pour lui, si l'humain valide.
+
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)

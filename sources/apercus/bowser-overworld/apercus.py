@@ -46,7 +46,7 @@ RYTHMES = {"00-calage": 400, "02-debout": 600, "13-leve-le-poing": 120}
 # g en 600, est retirée : l'ancien 04 bis l'a remplacée (D-0118, D-0122).
 NAGE_EN_COUPS = "04-nage"
 # Une action dont les cases reviennent à la pose neutre ensemble, quel que soit leur nombre de frames : 06, de 27
-# frames (h) à 33 (bd, bg), où h finissait 480 ms avant bd et bg (D-0119) ; chaque case y dure le temps de la plus
+# frames (h) à 32 (bd, bg), où h finissait 480 ms avant bd et bg (D-0119) ; chaque case y dure le temps de la plus
 # longue, ses frames de 80 à 100 ms
 ENSEMBLE = {"06-souffle-de-feu"}
 # ms : la plus courte image d'un GIF ; les navigateurs jouent à 100 ms une image de 10 ms ou moins (D-0116)
@@ -124,17 +124,23 @@ DECOUPEES = {"d", "g"}
 # Le souffle de feu n'a sur la planche ni son entrée, depuis la pose debout, ni sa sortie, vers elle
 # (D-0109, T-0067) ; des frames d'autres actions, dans la même direction, les font. Par direction de
 # droite : (avant, après), les frames (rangée, frame) jouées entre la pose debout et le souffle, choisies
-# parmi toutes celles de la planche pour ressembler à la fois à l'une et à l'autre. h : parle de dos ;
+# parmi toutes celles de la planche pour ressembler à la fois à l'une et à l'autre. Avant, h : parle de dos ;
 # hd : respire, et la fin du retour du souffle ; d : rugit de profil ; bd : respire, la gueule qui
 # s'ouvre, et la fin du retour ; b : serre les poings (b071, le livre rangé), et s'accroupit, griffes
-# sorties (b048). La sortie refait l'entrée à l'envers, sauf en hd et bd, où la respiration la fait.
+# sorties (b048). Après, la respiration (b061), jouée à l'envers depuis sa frame la plus proche en hauteur de
+# la fin du retour : le dessin de la pose debout, la gueule qui se referme, la tête qui monte d'un pixel par
+# frame au plus ; h, seul, refait son entrée. En d et b, la sortie refaisait l'entrée, après deux frames
+# étirées : en d, les griffes sorties entre deux poings fermés, en b, un autre visage, et la tête qui montait
+# trop haut, puis redescendait ; en bd, elle repartait de la frame la plus basse de la respiration, 2 px sous
+# la fin du retour (D-0132 : « il change carrément d'apparence et position d'une frame à l'autre »). Aucune
+# frame de la planche ne relie nettement mieux les deux poses (la recherche de J-2026-12-22-H).
 PONTS = {
     "h": ([("b047_01", 1)], [("b047_01", 1)]),
     "hd": ([("b061_02", 2), ("b017_18", 4)], [("b061_02", 2), ("b061_02", 1)]),
-    "d": ([("b043_02", 1), ("b043_01", 2)], [("b043_01", 2), ("b043_02", 1)]),
+    "d": ([("b043_02", 1), ("b043_01", 2)], [("b061_03", 4), ("b061_03", 3), ("b061_03", 2), ("b061_03", 1)]),
     "bd": ([("b061_04", 2), ("b061_04", 3), ("b061_04", 4), ("b017_20", 4)],
-           [("b061_04", 4), ("b061_04", 3), ("b061_04", 2)]),
-    "b": ([("b071_05", 15), ("b048_01", 1)], [("b048_01", 1), ("b071_05", 15)]),
+           [("b061_04", 2), ("b061_04", 1)]),
+    "b": ([("b071_05", 15), ("b048_01", 1)], [("b061_05", 4), ("b061_05", 3), ("b061_05", 2), ("b061_05", 1)]),
 }
 MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les directions de gauche, miroirs de celles de droite
 # 05 : les directions où le coup de poing se cale par le bas (sol), ses pieds sur le sol ; en g et bg, le calage au plus
@@ -145,28 +151,6 @@ POSES = {"g", "bg"}
 # 07 bis : de combien l'aperçu soulève Bowser, en pixels de la planche, à chacune des six frames tenues en
 # l'air ; une parabole de 16 px au plus, 4 h t (1 - t), t de 1/7 à 6/7, la réception à t = 1
 SAUT = [round(16 * 4 * t / 7 * (1 - t / 7)) for t in range(1, 7)]
-
-
-def etirer(im, h0, h1, dh, dx):
-    """Une frame créée à partir d'une frame de la planche : les lignes entre h0 et h1 pixels au-dessus
-    de ses pieds étirées de dh lignes (plus proche voisin), ce qui est au-dessus monté d'autant, et le
-    haut du sprite décalé de dx pixels, chaque ligne au-dessus de h0 en proportion de sa hauteur."""
-    b = im.getbbox()
-    sol, hmax = b[3] - 1, b[3] - 1 - b[1]
-    marge = abs(dx) + 1
-    sortie = Image.new("RGBA", (im.width + 2 * marge, im.height + max(dh, 0) + 1), (0, 0, 0, 0))
-    nsol = sol + max(dh, 0) + 1
-    for hp in range(hmax + dh + 1):        # la hauteur d'une ligne de la frame créée
-        if hp < h0:
-            h = hp
-        elif hp <= h1 + dh:
-            h = h0 + round((hp - h0) * (h1 - h0) / max(1, h1 + dh - h0))
-        else:
-            h = hp - dh
-        h = min(max(h, 0), hmax)
-        decale = round(dx * max(0, hp - h0) / max(1, hmax + dh - h0))
-        sortie.paste(im.crop((0, sol - h, im.width, sol - h + 1)), (marge + decale, nsol - hp))
-    return sortie
 
 
 def planche(rangee_, i):
@@ -246,13 +230,9 @@ def entre(a, b, t=0.5, rayon=6):
     return sortie
 
 
-# Les frames créées, qui ne sont pas sur la planche (T-0067), chacune une rangée « cree:<nom> ». Le
-# redressement après le souffle de feu (D-0110), là où la fin du retour est accroupie et la frame qui
-# suit debout, 5 px plus haut : en d (g en est le miroir), b017_19#2, penché en avant, puis b043_01#2 ;
-# en b, b017_21#4, puis b048_01#1. Entre les deux, la fin du retour étirée deux fois, de 2 puis de 4 px,
-# ses jambes qui se déplient : de profil, les lignes de 10 à 28 px au-dessus des pieds, le haut reculé
-# d'1 puis de 2 px ; de face, les tibias, de 4 à 14 px, où l'étirement ne déforme pas les griffes.
-# Ailleurs, la fin du retour est à 2 px au plus de la hauteur de la frame qui suit.
+# Les frames créées, qui ne sont pas sur la planche, chacune une rangée « cree:<nom> ». Le redressement après le
+# souffle de feu (06) n'en a plus : la fin du retour étirée de 2 puis de 4 px, en d et en b (D-0110, validée en
+# D-0112), se voyait comme une déformation ; la respiration la remplace (PONTS, D-0132).
 #
 # La brasse de face (D-0110, D-0111) : sur la planche, le bras droit de l'image monte en trois frames, reste
 # tendu, redescend en trois (b004_05, 2 à 10), quand le gauche sort et rentre d'un coup, une seule frame
@@ -280,8 +260,6 @@ def entre(a, b, t=0.5, rayon=6):
 # les autres, n'a que ses trois rangées (b065_03 redit l'agitation de b065_02) ; le seul Bowser de face au poing à
 # hauteur d'épaule, b021_03#3, est d'un autre dessin, plus petit, et le collage se verrait.
 CREEES = {
-    "redresse_d": lambda: [etirer(planche("b017_19", 2), 10, 28, 2, -1), etirer(planche("b017_19", 2), 10, 28, 4, -2)],
-    "redresse_b": lambda: [etirer(planche("b017_21", 4), 4, 14, 2, 0), etirer(planche("b017_21", 4), 4, 14, 4, 0)],
     "nage_b": lambda: [ImageOps.mirror(im) for im in rangee("b004_05")[2:9]],
     "nage_bd": lambda: [entre(planche("b004_04", 1), planche("b004_04", 4))],
     "nage_bg": lambda: [ImageOps.mirror(im) for im in CREEES["nage_bd"]()],
@@ -315,14 +293,21 @@ def retoucher(im, retouche):
 
 TOILE_DE = {"nage_bd": "b004_04", "nage_bg": "b004_06", "nage_hd_bras": "b004_02", "nage_d_bras": "b004_03",
             "nage_bd_bras": "b004_04", "nage_hg_bras": "b004_08", "nage_g_bras": "b004_07", "nage_bg_bras": "b004_06"}
-# par direction de droite, les frames créées jouées après le retour du souffle, et ce qu'elles étirent
-REDRESSE = {"d": ("redresse_d", "b017_19#2"), "b": ("redresse_b", "b017_21#4")}
 # Le point par lequel les frames du souffle de feu se calent l'une sur l'autre (CALES), par direction de
 # droite : ce qui touche le sol, ses pieds qui restent posés, de dos, de profil et de face ; de trois
 # quarts, où la queue ou un pied entre dans les lignes du bas une frame sur deux (4 à 10 px d'écart), le
 # centre des pixels pleins en largeur, et le bas du sprite en hauteur : calé tout entier par le centre de
 # ses pixels, Bowser décollait de 5 à 7 px en s'accroupissant (la revue, passe 5)
 CALE_SOUFFLE = {"h": "sol", "hd": "masse-sol", "d": "sol", "bd": "masse-sol", "b": "sol"}
+
+
+def apres_souffle(s, k):
+    """Les morceaux de 06 d'après le souffle, par direction de droite s, la k-ième de HUIT : les raccords, puis la pose
+    debout. En d, bd et b, chaque frame se cale sur la précédente au plus près en largeur, ses pieds au sol : par ce qui
+    touche le sol (CALE_SOUFFLE), la respiration avançait de 3 px en d, sur deux frames, puis reculait. En h et hd, où
+    l'humain n'a pas vu de défaut, le calage du souffle."""
+    calage = {"cale": CALE_SOUFFLE[s]} if s in ("h", "hd") else {"suit": True, "sol": True}
+    return [T(r, i, i, **calage) for r, i in PONTS[s][1]] + [T(R(1, 9), k + 1, k + 1, **calage)]
 
 
 def frames(liste):
@@ -433,16 +418,12 @@ ACTIONS = [
      "revient) ; avant et après le souffle, des frames d'autres actions ; les flammes manquent",
      # une direction de gauche est le miroir de celle de droite, comme sur la planche (b001_09, b017, b061).
      # Les pieds restent posés : chaque frame calée sur la précédente par ce qui touche le sol (la planche
-     # fait glisser les pieds de 9 px pendant qu'il se cabre, en d) ; après le retour, en d, g et b, les
-     # frames créées où il se redresse (CREEES, T-0067)
+     # fait glisser les pieds de 9 px pendant qu'il se cabre, en d)
      "action", [(d, f"{d}{'' if d == s else f' (miroir de {s})'} · {R(17, k + 1)} {R(17, k + 9)} {R(17, k + 17)}\n"
-                    f"avant : {frames(PONTS[s][0])}\naprès : "
-                    + (f"2 frames créées, {REDRESSE[s][1]} étirée (se redresse), puis " if s in REDRESSE else "")
-                    + frames(PONTS[s][1]),
+                    f"avant : {frames(PONTS[s][0])}\naprès : {frames(PONTS[s][1])}",
                  [T(R(1, 9), k + 1, k + 1, fois=4, cale=CALE_SOUFFLE[s])] + [T(r, i, i, cale=CALE_SOUFFLE[s]) for r, i in PONTS[s][0]]
                  + [T(R(17, k + 1), cale=CALE_SOUFFLE[s]), T(R(17, k + 9), fois=3, cale=CALE_SOUFFLE[s]), T(R(17, k + 17), cale=CALE_SOUFFLE[s], retour=True)]
-                 + ([T(f"cree:{REDRESSE[s][0]}", cale=CALE_SOUFFLE[s])] if s in REDRESSE else [])
-                 + [T(r, i, i, cale=CALE_SOUFFLE[s]) for r, i in PONTS[s][1]] + [T(R(1, 9), k + 1, k + 1, cale=CALE_SOUFFLE[s])], d != s)
+                 + apres_souffle(s, k), d != s)
                 for d, s, k in ((d, MIROIR.get(d, d), HUIT.index(MIROIR.get(d, d))) for d in HUIT)]),
     ("07-saute", "S'accroupit, saute bras levés, retombe accroupi, fléchit plusieurs fois sur ses jambes, puis se "
      "redresse, huit directions",
@@ -618,16 +599,19 @@ ACTIONS = [
     # des boucles de trois images, chacune jouée trois fois ou plus : il se débat en tombant, tourné à gauche (1 à 9), retombe
     # assis (10 à 18), s'étale par terre (19 à 27), se débat en tombant, tourné à droite (28 à 36, au pixel le miroir de 1 à
     # 9), puis s'étale (37 à 49, les images de 19 à 21). L'étalé n'est pas la chute : il ouvre 39, dont la première frame
-    # (b142_01#1) est au pixel celle de l'étalé (b151_01#19). À droite, la planche n'a pas de chute assise : il s'étale
-    # aussitôt. Ni la chute ni l'étalé ne sont dans un autre aperçu ; la fin de b142_01, assis les poings au sol, est celle
-    # de 22 (b143_04, 17 et 18)
-    ("38-se-debat-en-tombant", "De profil, se débat en tombant, en criant : à gauche, puis retombe assis par terre ; à "
-     "droite (la planche n'a pas sa chute assise)",
-     "action", [(0, "g · b151_01, 1 à 18", [T(R(151, 1), 1, 18)], False),
+    # (b142_01#1) est au pixel celle de l'étalé (b151_01#19). Ni la chute ni l'étalé ne sont dans un autre aperçu ; la fin
+    # de b142_01, assis les poings au sol, est celle de 22 (b143_04, 17 et 18). L'assis (10 à 18) suivait la chute de gauche
+    # dans 38 : rien ne les relie que leur voisinage sur la planche, il passait du profil à la face d'une frame à l'autre
+    # (D-0132 : « je vois pas la transition »). 38 boucle donc la chute seule, et l'assis a son aperçu, 40, à la fin : les
+    # numéros ne changent pas
+    ("38-se-debat-en-tombant", "De profil, se débat en tombant, en criant, à gauche et à droite",
+     "boucle", [(0, "g · b151_01, 1 à 9", [T(R(151, 1), 1, 9)], False),
                 (1, "d · b151_01, 28 à 36", [T(R(151, 1), 28, 36)], False)]),
     ("39-etale-se-redresse-et-boude", "Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, "
      "détourne longuement la tête, puis revient de face",
      "action", [(0, "b151_01, 19 à 27 · b142_01", [T(R(151, 1), 19, 27), T(R(142, 1))], False)]),
+    ("40-assis-dents-serrees", "Assis par terre, de face, les pieds en avant, les dents serrées, la tête qui tremble",
+     "boucle", [(0, "b151_01, 10 à 18", [T(R(151, 1), 10, 18)], False)]),
 ]
 
 
@@ -1301,13 +1285,14 @@ def ecrire_page(dossier, transitions):
                    "gros qui marche), rugit accroupi, abat le bras, sursaute et sourit, et dans 28 toutes les cases\n"
                    "sauf `b053_02` ; en D-0122, la première nage, où chaque direction faisait sa brasse en 800 ms,\n"
                    "sauf d et g, en 600. L'ancien 10 bis est la case de droite de 10 (D-0119). 38 et 39 séparent la\n"
-                   "chute de l'étalé par terre, qui ouvre 39 (D-0116).\n\n"
+                   "chute de l'étalé par terre, qui ouvre 39 (D-0116) ; 40, assis par terre, suivait la chute de gauche\n"
+                   "dans 38, sans aucune image entre les deux sur la planche (D-0132).\n\n"
                    "Des frames créées, qui ne sont pas sur la planche, et que la légende de leur case nomme : en 04,\n"
                    "la brasse de face (b), et en bd et bg, le bras du fond à mi-chemin, quand il sort et quand il\n"
                    "rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une, dix de leurs\n"
                    "pixels retouchés (D-0120) ; en hd et hg, le bras qui se lève et redescend en trois frames, et en\n"
-                   "d et g, le bras du fond qui sort et rentre en deux (D-0119) ; en 06, Bowser\n"
-                   "qui se redresse après le souffle (d, b, g).\n")
+                   "d et g, le bras du fond qui sort et rentre en deux (D-0119). 06 n'en a plus : après le souffle,\n"
+                   "Bowser se redresse par des images de sa respiration (D-0132).\n")
     with open(os.path.join(dossier, "README.md"), "w") as page:
         page.write("# Aperçus de la planche 11, le Bowser classique\n\n"
                    "Une action par GIF, ses directions dedans ; seuls ceux qui sont peut-être encore à retravailler.\n"
