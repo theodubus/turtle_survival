@@ -1,0 +1,6 @@
+<!-- socle: couche=passation zone=publique -->
+# Passation
+
+> écrite : 2026-12-22T07:44:38Z · branche : claude/sleepy-tesla-s7jat4 · chaîne : 0
+
+Ce qui attend : Les retours de l'humain sur L-0033 (planche 11) : 06 (Bowser se redresse par sa respiration), 38 (la chute seule) et 40 (l'assis, nouveau) refaits d'après D-0132 (J-2026-12-22-H), et le reste de la page des aperçus ; les numéros se gardent (D-0132), sauf quand un aperçu se supprime (C-0021@ef0ae50d) ; D-0125 (les doublons), plus tard. La pull request theodubus/turtle_survival#36, de cette branche, porte la mise à jour du socle, L-0033, #35 et #33, que sa fusion fusionne ; la fusionner (C-0004@fa1a07ae, C-0009@7c7ee770) quand D-0125 est répondue et L-0033 clos et relu ; prune-branches seulement après. À la clôture de L-0033, la revue de cap, due (skill socle-direction-review), avant le lot suivant. Pour L-0033 : la page garde une introduction courte, son texte commun dans explications.md, écrits par ecrire_page (J-2026-12-13-G à -L) ; la méthode : J-2026-12-12-B, -C, J-2026-12-13-F et J-2026-12-22-H ; transitions.py et doublons.py se relancent quand la recette change ; aucune extraction dans assets/ avant la validation de l'humain ; la planche 9 après la 11 (T-0065).

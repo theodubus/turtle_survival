@@ -83,7 +83,7 @@ RACCORDS = {(r, i) for avant, apres in G["PONTS"].values() for r, i in avant + a
 def propres(morceaux, mode):
     """Les morceaux d'une case que la planche donne à l'action, sans ce que l'aperçu y ajoute, et ce que la
     case en avait : des frames empruntées à d'autres actions ; des frames créées (CREEES) qui la relient à la
-    pose debout, avant son premier morceau de la planche ou après son dernier (06) ; des frames créées au
+    pose debout, avant son premier morceau de la planche ou après son dernier (06, jusqu'en D-0132) ; des frames créées au
     milieu de l'action, ou dans une boucle, qui n'en relient rien (04 : la revue, passe 7). Une case sans
     rien de tout cela reste entière (la pose debout peut être l'action même)."""
     cree = [m[0].startswith("cree:") for m in morceaux]
