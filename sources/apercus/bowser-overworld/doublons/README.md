@@ -32,7 +32,7 @@ de chaque case l'autre redit.
 
 ![10 et 21](03.png)
 
-### [36](../36-rugit-bras-ecartes.gif) — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
+### [36](../36-rugit-bras-ecartes.gif) — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte (validé, D-0138)
 
 **36 · h · b055_01** et **36 · h · b102_01** (04.png) : 4 frames redites (4 presque) ; 100% des 4 frames de la première, 100% des 4 de la seconde.
 
@@ -108,13 +108,13 @@ de chaque case l'autre redit.
 
 ![14 et 14](19.png)
 
-### [22](../22-avale-une-carapace.gif) — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face) (validé, D-0135) ; [38](../38-etale-se-redresse-et-boude.gif) — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
+### [22](../22-avale-une-carapace.gif) — Sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face) (validé, D-0135) ; [38](../38-etale-se-redresse-et-boude.gif) — Étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face (validé, D-0138)
 
 **22 · b143_02 b143_03 b143_04** et **38 · b151_01, 19 à 27** (20.png) : 5 frames redites (2 pixel, 3 presque) ; 10% des 50 frames de la première, 22% des 55 de la seconde.
 
 ![22 et 38](20.png)
 
-### [08](../08-carapace.gif) — Debout, s'accroupit, rentre dans sa carapace, glisse, en ressort et se redresse, huit directions ; rentrer est ressortir joué à l'envers ; [09](../09-carapace-culbute.gif) — La carapace seule, qui culbute en l'air, huit séries (validé, D-0135)
+### [08](../08-carapace.gif) — Debout, s'accroupit, rentre dans sa carapace, glisse, en ressort et se redresse, huit directions ; rentrer est ressortir joué à l'envers (validé, D-0138) ; [09](../09-carapace-culbute.gif) — La carapace seule, qui culbute en l'air, huit séries (validé, D-0135)
 
 **08 · h** et **09 · b042_09** (21.png) : 2 frames redites (2 presque) ; 8% des 24 frames de la première, 12% des 8 de la seconde.
 

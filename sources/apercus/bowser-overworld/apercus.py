@@ -625,16 +625,16 @@ TOILE_DE = {"nage_bd": "b004_04", "nage_bg": "b004_06", "nage_hd_bras": "b004_02
 # droite : ce qui touche le sol, ses pieds qui restent posés, de profil et de face ; de dos, ses pieds sans sa queue,
 # la planche les garde à leur place, et calé par le bout de sa queue, tout son corps descendait et remontait de 4 px
 # avec elle (D-0137 : « des déplacements haut/bas vertical quand il se redresse [...] idem pour haut ») ; de trois
-# quarts, où la queue ou un pied entre dans les lignes du bas une frame sur deux (4 à 10 px d'écart), le
-# centre des pixels pleins en largeur, et le bas du sprite en hauteur : calé tout entier par le centre de
-# ses pixels, Bowser décollait de 5 à 7 px en s'accroupissant (la revue, passe 5)
+# quarts, où la queue ou un pied entre dans les lignes du bas une frame sur deux (4 à 10 px d'écart), le pied de
+# devant : calé par le centre de ses pixels pleins, ses pieds glissaient de 7 ou 8 px quand il se penche (D-0138 : « du
+# déplacement latéral au niveau des pieds pour haut côté et bas côté »)
 CALE_SOUFFLE = {"h": "pieds-dos", "hd": "pied-hd", "d": "sol", "bd": "pied-bd", "b": "sol"}
 
 
 def apres_souffle(s, k):
     """Les morceaux de 06 d'après le souffle, par direction de droite s, la k-ième de HUIT : les raccords, puis la pose
-    debout. En d, bd et b, chaque frame se cale sur la précédente au plus près en largeur, ses pieds au sol, sans suivre la
-    masse que les bras et la carapace déplacent. En h et hd, le calage du souffle."""
+    debout. En d et b, chaque frame se cale sur la précédente au plus près en largeur, ses pieds au sol, sans suivre la
+    masse que les bras et la carapace déplacent. En h, hd et bd, le calage du souffle."""
     calage = {"cale": CALE_SOUFFLE[s]} if s in ("h", "hd", "bd") else {"suit": True, "sol": True}
     return [T(r, i, i, **calage) for r, i in PONTS[s][1]] + [T(R(1, 9), k + 1, k + 1, **calage)]
 
@@ -816,7 +816,7 @@ ACTIONS = [
     ("04-nage", "Nage la brasse, dans les huit directions, chaque coup de bras dans le même temps", "boucle", NAGE),
     (NAGE_ET_SAUT, "Entre dans l'eau et en sort par un saut, huit directions : debout, s'accroupit, saute, retombe à la nage, fait "
      f"{TOURS} brasses, s'élance hors de l'eau, retombe accroupi et se redresse",
-     "action", [(d, f"{d}{'' if d == s else f' (miroir de {s})'} · {R(42, k + 1)} {R(2, k + 1)}#1, la nage de 04, {R(42, k + 1)}#5,6,7 "
+     "action", [(d, f"{d}{'' if d == s else f' (miroir de {s})'} · {R(42, k + 1)} {R(2, k + 1)}#1, la nage de 04{'' if d == 'h' else ' et ses frames créées'}, {R(42, k + 1)}#5,6,7 "
                     f"{R(2, k + 1)}", nage_et_saut(s, k), d != s)
                 for d, s, k in ((d, MIROIR.get(d, d), HUIT.index(MIROIR.get(d, d))) for d in HUIT)]),
     ("05-coup-de-poing", "Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en "

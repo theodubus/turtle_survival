@@ -146,3 +146,10 @@ Commits : c85b0b8..240e3b8
 - Bloquant : en 06 b, à la toute fin, la gueule se fermait, se rouvrait puis se refermait, et le menton redescendait d'un pixel (la frame aux poings fermés gardait sa gueule presque fermée ; la mâchoire du souffle y est posée, le menton remonte d'un pixel par image)
 - Bloquant : en 06 b, le visage changeait de dessin sur un corps immobile, quand la gueule se ferme (seule la mâchoire se ferme, le visage change à l'image suivante, quand les bras bougent)
 - Ouvre : rien
+
+### Passe 21 — 2026-12-22
+
+Commits : 93e4be0..09fc7ee
+
+- Aucun bloquant. Deux constats écartés par le relecteur, corrigés quand même : la page disait que la légende de 04 bis marque les frames créées de la brasse, elle le fait maintenant ; deux commentaires du calage de 06, périmés
+- Ouvre : rien

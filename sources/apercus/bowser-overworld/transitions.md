@@ -87,13 +87,13 @@ elle, dit d'abord ce que l'aperçu joue (D-0138).
 | case | avant | après |
 | --- | --- | --- |
 | h · b042_01 b002_01#1, la nage de 04, b042_01#5,6,7 b002_01 | proche (0.72, première ~ respire h) | oui (0.85, dernière ~ debout h) |
-| hd · b042_02 b002_02#1, la nage de 04, b042_02#5,6,7 b002_02 | oui (0.83, première ~ respire hd) | proche (0.77, dernière ~ respire hd) |
-| d · b042_03 b002_03#1, la nage de 04, b042_03#5,6,7 b002_03 | proche (0.53, première ~ respire d) | proche (0.70, dernière ~ debout d) |
-| bd · b042_04 b002_04#1, la nage de 04, b042_04#5,6,7 b002_04 | proche (0.59, première ~ respire bd) | proche (0.55, dernière ~ debout bd) |
-| b · b042_05 b002_05#1, la nage de 04, b042_05#5,6,7 b002_05 | proche (0.42, première ~ debout b) | proche (0.44, dernière ~ respire b) |
-| bg (miroir de bd) · b042_04 b002_04#1, la nage de 04, b042_04#5,6,7 b002_04 | proche (0.59, première ~ respire bg) | proche (0.55, dernière ~ debout bg) |
-| g (miroir de d) · b042_03 b002_03#1, la nage de 04, b042_03#5,6,7 b002_03 | proche (0.53, première ~ respire g) | proche (0.70, dernière ~ debout g) |
-| hg (miroir de hd) · b042_02 b002_02#1, la nage de 04, b042_02#5,6,7 b002_02 | oui (0.83, première ~ respire hg) | proche (0.77, dernière ~ respire hg) |
+| hd · b042_02 b002_02#1, la nage de 04 et ses frames créées, b042_02#5,6,7 b002_02 | oui (0.83, première ~ respire hd) | proche (0.77, dernière ~ respire hd) |
+| d · b042_03 b002_03#1, la nage de 04 et ses frames créées, b042_03#5,6,7 b002_03 | proche (0.53, première ~ respire d) | proche (0.70, dernière ~ debout d) |
+| bd · b042_04 b002_04#1, la nage de 04 et ses frames créées, b042_04#5,6,7 b002_04 | proche (0.59, première ~ respire bd) | proche (0.55, dernière ~ debout bd) |
+| b · b042_05 b002_05#1, la nage de 04 et ses frames créées, b042_05#5,6,7 b002_05 | proche (0.42, première ~ debout b) | proche (0.44, dernière ~ respire b) |
+| bg (miroir de bd) · b042_04 b002_04#1, la nage de 04 et ses frames créées, b042_04#5,6,7 b002_04 | proche (0.59, première ~ respire bg) | proche (0.55, dernière ~ debout bg) |
+| g (miroir de d) · b042_03 b002_03#1, la nage de 04 et ses frames créées, b042_03#5,6,7 b002_03 | proche (0.53, première ~ respire g) | proche (0.70, dernière ~ debout g) |
+| hg (miroir de hd) · b042_02 b002_02#1, la nage de 04 et ses frames créées, b042_02#5,6,7 b002_02 | oui (0.83, première ~ respire hg) | proche (0.77, dernière ~ respire hg) |
 
 ## 05-coup-de-poing
 
