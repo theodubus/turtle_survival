@@ -70,8 +70,13 @@ ACTIONS = [
                 (1, "debout · 25", [T("g25", fois=3)], False)]),
     ("09-se-pose-sur-ses-jambes", "Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face",
      "action", [(0, "17a 18a 18b 18c 18d 20a 20b", [T("g17a"), T("g18a"), T("g18b"), T("g18c"), T("g18d"), T("g20a"), T("g20b")], False)]),
-    ("10-carapace-a-pics", "Museau beige : se met en boule et roule, carapace à pics",
-     "action", [(0, "17b, 19a deux tours, puis 17b à l'envers", [T("g17b"), T("g19a", fois=2), T("g17b", envers=True)], False)]),
+    # 19a tient quatre directions, trois frames chacune : les frames de la boule du classique (b073_01 et b073_03 de la
+    # planche 11, à l'envers en b et g), et 17b celles de sa culbute de face (b073_21)
+    ("10-carapace-a-pics", "Museau beige : se met en boule à pics et roule, quatre directions",
+     "action", [("h", "h · 19a, 1 à 3", [T("g19a", 1, 3, fois=9)], False),
+                ("g", "g · 19a, 10 à 12", [T("g19a", 10, 12, fois=9)], False),
+                ("d", "d · 19a, 4 à 6", [T("g19a", 4, 6, fois=9)], False),
+                ("b", "b · 17b, 19a 7 à 9, puis 17b à l'envers", [T("g17b"), T("g19a", 7, 9, fois=6), T("g17b", envers=True)], False)]),
     ("11-petite-boule-a-pics", "La petite boule à pics qui tourne, deux séries",
      "boucle", [(0, "19b", [T("g19b")], False), (1, "19c", [T("g19c")], False)]),
 ]
@@ -198,11 +203,16 @@ MANQUES = {
     "04-se-tourne": ("il est immobile", "la respiration, debout, huit directions (03)"),
     "05-coup-de-poing": ("les quatre directions de trois quarts ; b, d et g flottent, h est sur ses jambes",
                          "le coup de poing dans les huit, glissé ou sur place, sur ses jambes (05)"),
-    "06-leve-la-tete": ("six directions ; la fin du retour, jouée à l'envers", "rien de pareil"),
+    "06-leve-la-tete": ("six directions ; la fin du retour, jouée à l'envers",
+                        "lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; se cabrer "
+                        "gueule ouverte, au début du souffle de feu, huit directions (06)"),
     "07-aspire": ("les autres directions que de profil", "rien de pareil ; le souffle de feu, huit directions (06)"),
-    "08-rugit": ("les autres directions que de face", "rugir de dos (36)"),
+    "08-rugit": ("les autres directions que de face",
+                 "rugir de dos (36), crier ou rugir de profil (35, 37) ; accroupi, de dos et de profil (`b035_01`, `b044`, "
+                 "`b072`, un aperçu retiré, D-0120)"),
     "09-se-pose": ("les autres directions que de face", "rien de pareil"),
-    "10-carapace": ("les autres directions ; le retour, joué à l'envers", "la carapace qui glisse, huit directions (08)"),
+    "10-carapace": ("rouler de trois quarts ; se mettre en boule ailleurs que de face ; en sortir, joué à l'envers",
+                    "les mêmes images, dans les huit directions : rouler en boule (14), se mettre en boule (15, la culbute)"),
     "11-petite-boule": ("rien", "—"),
 }
 
@@ -220,13 +230,15 @@ def ecrire_page(dossier):
             page.write(f"\n## {fichier.split('-')[0]} — {titre}\n\n![{titre}]({fichier}.gif)\n\n"
                        f"- il manque : {manque}\n- la planche 11 a : {onze}\n")
         page.write("\n## Ce que Dark Bowser n'a pas du tout\n\n"
-                   "Le classique a aussi, entre autres, la nage (04), le souffle de feu (06), le saut (07), la carapace qui\n"
-                   "glisse (08) et la culbute (15), dans les huit directions ; rire (10), la rage (30) ou blessé (33), dans\n"
-                   "une ou deux.\n\n"
+                   "Le classique a aussi, entre autres, la nage (04), le souffle de feu (06), le saut (07) et la carapace qui\n"
+                   "glisse (08), dans les huit directions ; rire (10), la rage (30) ou blessé (33), dans une ou deux.\n\n"
                    "## Essai — la marche du classique, recolorée en Dark Bowser\n\n"
                    "![La marche du Bowser classique, recolorée en Dark Bowser](essai-marche-recoloree.gif)\n\n"
                    "Faite par `recolorer.py`, sans retouche à la main : les couleurs apprises des frames que les deux Bowser\n"
-                   "ont en commun, la crinière noire reposée sur la rouge. Au centre, la vraie marche de dos de Dark Bowser.\n")
+                   "ont en commun, la crinière noire reposée sur la rouge. Au centre, la vraie marche de dos de Dark Bowser.\n"
+                   "Des défauts restent, à retoucher si elle se garde : de profil, l'œil rouge clignote d'une image à\n"
+                   "l'autre ; de face et de trois quarts, la crinière a un trou d'un pixel sur certaines images ; un peu de\n"
+                   "bleu reste sur les piques et au coin de la gueule.\n")
 
 
 if __name__ == "__main__":

@@ -12,11 +12,17 @@ J-2026-12-22-AI). Son extraction, T-0068, attend T-0069, l'humain qui dit
 quoi extraire, après D-0125, les doublons, qu'il garde pour plus tard
 (D-0126). Le joueur est Bowser (F-0008).
 
-La planche 9 (`dark-bowser.png`), qui attendait la 11 (D-0112) : L-0031 et
-L-0032 `bloqué`, sur T-0065, l'humain qui tranche.
+La planche 9 (`dark-bowser.png`) : réaffichée à l'humain, une page de ses onze
+aperçus avec ce qui leur manque, et un essai, la marche du classique
+recolorée (J-2026-12-22-AL). L-0031 et L-0032 `bloqué`, sur T-0065, l'humain
+qui tranche.
+
+La première revue de cap est tenue (J-2026-12-22-AK) : trois suggestions,
+que l'humain retient ou écarte. Rien n'en est au backlog.
 
 ## Prochaines étapes
 
-1. La revue de cap, due (`socle-direction-review`) : ses suggestions à l'humain.
-2. La planche 9 : ses onze aperçus réaffichés, ce qui manque à Dark Bowser et ce
-   que la 11 peut lui donner, recoloré, avec la question de T-0065 à l'humain.
+1. Consigner les réponses de l'humain : les trois suggestions ; T-0065 (les
+   onze aperçus, quoi extraire, quoi créer en recolorant).
+2. Selon elles : le lot de la planche 9 (T-0062, T-0064), ou d'abord un premier
+   ajout jouable (JA-0003).

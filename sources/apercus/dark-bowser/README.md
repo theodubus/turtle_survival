@@ -44,7 +44,7 @@ classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overwor
 ![Museau beige : lève la tête, gueule ouverte, puis revient (droite, gauche)](06-leve-la-tete.gif)
 
 - il manque : six directions ; la fin du retour, jouée à l'envers
-- la planche 11 a : rien de pareil
+- la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; se cabrer gueule ouverte, au début du souffle de feu, huit directions (06)
 
 ## 07 — Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle
 
@@ -58,7 +58,7 @@ classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overwor
 ![Museau beige : rugit de face, accroupi en flottant, ou debout sur ses jambes](08-rugit.gif)
 
 - il manque : les autres directions que de face
-- la planche 11 a : rugir de dos (36)
+- la planche 11 a : rugir de dos (36), crier ou rugir de profil (35, 37) ; accroupi, de dos et de profil (`b035_01`, `b044`, `b072`, un aperçu retiré, D-0120)
 
 ## 09 — Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face
 
@@ -67,12 +67,12 @@ classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overwor
 - il manque : les autres directions que de face
 - la planche 11 a : rien de pareil
 
-## 10 — Museau beige : se met en boule et roule, carapace à pics
+## 10 — Museau beige : se met en boule à pics et roule, quatre directions
 
-![Museau beige : se met en boule et roule, carapace à pics](10-carapace-a-pics.gif)
+![Museau beige : se met en boule à pics et roule, quatre directions](10-carapace-a-pics.gif)
 
-- il manque : les autres directions ; le retour, joué à l'envers
-- la planche 11 a : la carapace qui glisse, huit directions (08)
+- il manque : rouler de trois quarts ; se mettre en boule ailleurs que de face ; en sortir, joué à l'envers
+- la planche 11 a : les mêmes images, dans les huit directions : rouler en boule (14), se mettre en boule (15, la culbute)
 
 ## 11 — La petite boule à pics qui tourne, deux séries
 
@@ -83,9 +83,8 @@ classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overwor
 
 ## Ce que Dark Bowser n'a pas du tout
 
-Le classique a aussi, entre autres, la nage (04), le souffle de feu (06), le saut (07), la carapace qui
-glisse (08) et la culbute (15), dans les huit directions ; rire (10), la rage (30) ou blessé (33), dans
-une ou deux.
+Le classique a aussi, entre autres, la nage (04), le souffle de feu (06), le saut (07) et la carapace qui
+glisse (08), dans les huit directions ; rire (10), la rage (30) ou blessé (33), dans une ou deux.
 
 ## Essai — la marche du classique, recolorée en Dark Bowser
 
@@ -93,3 +92,6 @@ une ou deux.
 
 Faite par `recolorer.py`, sans retouche à la main : les couleurs apprises des frames que les deux Bowser
 ont en commun, la crinière noire reposée sur la rouge. Au centre, la vraie marche de dos de Dark Bowser.
+Des défauts restent, à retoucher si elle se garde : de profil, l'œil rouge clignote d'une image à
+l'autre ; de face et de trois quarts, la crinière a un trou d'un pixel sur certaines images ; un peu de
+bleu reste sur les piques et au coin de la gueule.
