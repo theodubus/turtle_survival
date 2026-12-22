@@ -19,7 +19,7 @@ Les besoins du jalon de correction des bugs se posent sans être corrigés : ava
 
 ## C-0003 — La branche ccr-30553fdd-xcu3cm ne se modifie ni ne se supprime : elle garde les corrections d'avant le socle
 
-> statut : en vigueur · source : J-2026-11-30-C · date : 2026-11-30
+> statut : levée · levée-par : D-0106 · source : J-2026-11-30-C · date : 2026-11-30
 
 > « Ne modifie pas la branche ccr-30553fdd-xcu3cm, et ne la supprime pas : elle garde des corrections faites avant le socle (point 2). »
 
@@ -181,3 +181,39 @@ la fin, quitte à réunir des morceaux que la planche range loin l'un de
 l'autre ; un GIF par action, toutes ses directions dedans ; un titre qui
 dit ce que l'animation fait et ce qu'on peut en faire, vérifié frame par
 frame avant d'être montré. Vaut pour les planches suivantes.
+
+## C-0020 — Les aperçus disent dans leur README quand une transition vers la pose neutre est impossible avec la planche
+
+> statut : en vigueur · source : D-0110 · date : 2026-12-09
+
+> « Tu peux le préciser dans le readme quand transition KO avec les images de planche ?
+>
+> Et je veux que ce soit indiqué quand pas possible/pas existant »
+
+Sur les aperçus de la planche 11 (D-0110) : la page des aperçus (`README.md`
+de leur dossier) dit, pour chaque action, quand sa transition depuis ou vers
+la pose neutre ne se fait pas avec les images de la planche, ou n'existe
+pas ; une transition faite d'images empruntées à d'autres actions ou créées
+le dit aussi.
+
+## C-0021 — Quand des aperçus sont supprimés, les autres se renumérotent pour que les numéros se suivent
+
+> statut : en vigueur · source : D-0116 · date : 2026-12-10
+
+> « oublie pas de renuméroter si y'a des trucs a supprimer »
+
+Sur les aperçus des planches (D-0115, puis D-0116) : un aperçu retiré, ou
+réuni à un autre, ne laisse pas de trou ; les suivants se renumérotent, la
+page et le tableau des transitions avec eux, et le journal dit l'ancien
+numéro de chacun. Un bis garde le numéro de l'aperçu dont il est une version.
+
+## C-0022 — Un aperçu validé reste dans le dépôt mais sort du README, qui ne garde que ce qui est à retravailler
+
+> statut : en vigueur · source : D-0119 · date : 2026-12-12
+
+> « 11 on le valide comme ça, on le conserve mais enlève le du readme comme ça dans le doc on garde que les choses ou il faut potentiellement retravailler »
+
+Sur les aperçus des planches (D-0119, à propos de 11, 12, 13, 17 et 18 de la
+planche 11) : un aperçu que l'humain valide garde son GIF et sa recette dans le
+dépôt, pour l'extraction, mais sa section sort de la page des aperçus ; la page
+ne montre que ce qui n'est pas encore validé.

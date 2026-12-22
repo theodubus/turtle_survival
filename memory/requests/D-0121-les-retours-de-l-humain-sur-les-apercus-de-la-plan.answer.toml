@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0121-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-13"
+canal = "conversation"
+citation = "Pourquoi avoir fait le travail ici alors que la session était déjà à + de 300k lorsque je t'ai donné mon retour ? Le socle ne dit pas de changer de session dans ces cas là ?\n\n\n4 et 4 bis ont toujours le bus avec bg et bd ou le bras avant glitch une fois tout derrière (je parle pas du bug du manque de frame de quand ce bras passe devant, qui lui est réglé), le glitch ne dure qu'une frame j'ai l'impression \n\nAussi redonne moi la différence entre 4 et 4 bis\n\n19 bis ok ça c'est la bonne version, met la dans 19, et dans 19 enlève l'animation correspondante qui n'a pad les pieds fixe \n\n20, 27, 28, 31, 32, 34 valider et retirer du readme \n\n\n--- \n\nTu peux repondre, consigner mes réponses et donc reprendre dans une nouvelle session"
+empreinte = "sha256:b3057a8db65e028dc8ef7445f78d85f220cab4322f2e7294c3a75f2e17c6e1b2"

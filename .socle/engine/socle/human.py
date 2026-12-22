@@ -101,18 +101,77 @@ def branches_au_contenu_dans_le_defaut(projet: config.Projet) -> list[str]:
             continue
         if outils.git(racine, "rev-list", "--count", f"{defaut}..{ref}", check=False).strip() in ("", "0"):
             continue
-        base = outils.git(racine, "merge-base", defaut, ref, check=False).strip()
-        if not base:
+        if _au_contenu(racine, defaut, ref):
+            res.append(nom)
+    return sorted(res)
+
+
+def _au_contenu(racine, defaut: str, ref: str) -> bool:
+    """Chaque fichier que `ref` a changé depuis sa base commune avec
+    `defaut` y est, identique. Un diff en échec (un clone partiel sans ses
+    arbres, par exemple) ne dit rien : non (la revue de L-0077)."""
+    base = outils.git(racine, "merge-base", defaut, ref, check=False).strip()
+    if not base:
+        return False
+    try:
+        changes = set(outils.git(racine, "diff", "--no-renames", "--name-only", base, ref).split("\n"))
+        differents = set(outils.git(racine, "diff", "--no-renames", "--name-only", defaut, ref).split("\n"))
+    except outils.ErreurGit:
+        return False
+    return not (changes & differents) - {""}
+
+
+def touche_les_tiers(projet: config.Projet, defaut: str, ref: str) -> bool:
+    """Un commit propre à `ref` touche-t-il un chemin de `[thirdparty]
+    paths` ? Ses commits propres : ceux de sa ligne de premiers parents, de
+    sa tête jusqu'à la ligne de premiers parents de `defaut`, sans les
+    fusions. Une tête sur cette ligne n'en a aucun. Dans le doute (git en
+    échec, aucune ligne commune) : oui, la branche reste gardée."""
+    tiers = projet.chemins_tiers()
+    if not tiers:
+        return False
+    racine = projet.racine
+    try:
+        principale = set(outils.git(racine, "rev-list", "--first-parent", defaut).split())
+        ligne = outils.git(racine, "rev-list", "--first-parent", ref).split()
+    except outils.ErreurGit:
+        return True
+    depart = next((c for c in ligne if c in principale), None)
+    if depart is None:
+        return True
+    try:
+        fichiers = outils.git(racine, "log", "--first-parent", "--no-merges", "--no-renames", "--format=",
+                              "--name-only", f"{depart}..{ref}").split("\n")
+    except outils.ErreurGit:
+        return True
+    return any(f and outils.correspond(f, tiers) for f in fichiers)
+
+
+def branches_gardees_a_supprimer(projet: config.Projet) -> list[str]:
+    """Les branches distantes que `[human] keep_branches` garde, que la
+    branche par défaut contient, par leurs commits ou par leur contenu
+    (comme `branches_au_contenu_dans_le_defaut`), et dont aucun commit
+    propre ne touche un chemin de `[thirdparty] paths` (`touche_les_tiers`) :
+    rien de l'outil tiers qu'elles gardaient n'y est (B-0463, D-0303). Sans
+    chemin tiers déclaré, rien ne distingue une branche gardée exprès :
+    aucune. Elles reviennent à l'humain, jamais à la suppression par
+    l'agent. Calculé sur le dernier fetch."""
+    racine = projet.racine
+    garder = projet.pol("human", "keep_branches", defaut=[]) or []
+    defaut = outils.branche_par_defaut(racine)
+    if not garder or not projet.chemins_tiers() or not defaut or not defaut.startswith("origin/"):
+        return []
+    courante = outils.branche_courante(racine) or ""
+    res = []
+    refs = outils.git(racine, "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin", check=False)
+    for ref in refs.split():
+        nom = ref.removeprefix("origin/")
+        if ref in ("origin", "origin/HEAD", defaut) or nom == courante or not outils.correspond(nom, garder):
             continue
-        # Un diff en échec (un clone partiel sans ses arbres, par exemple) ne
-        # dit rien : la branche n'est pas donnée à supprimer (la revue de
-        # L-0077).
-        try:
-            changes = set(outils.git(racine, "diff", "--no-renames", "--name-only", base, ref).split("\n"))
-            differents = set(outils.git(racine, "diff", "--no-renames", "--name-only", defaut, ref).split("\n"))
-        except outils.ErreurGit:
+        absents = outils.git(racine, "rev-list", "--count", f"{defaut}..{ref}", check=False).strip()
+        if not absents or (absents != "0" and not _au_contenu(racine, defaut, ref)):
             continue
-        if not (changes & differents) - {""}:
+        if not touche_les_tiers(projet, defaut, ref):
             res.append(nom)
     return sorted(res)
 
@@ -170,8 +229,18 @@ def tetes_de_l_origine(projet: config.Projet, delai: float) -> dict[str, str] | 
     """Les branches que l'origine a vraiment, chacune avec sa tête, par `git
     ls-remote --heads origin` ; `None` quand elle ne répond pas dans le
     délai, ou en erreur. Aucune invite d'identifiants HTTPS."""
+    refs = _references_de_l_origine(projet, delai, "--heads")
+    if refs is None:
+        return None
+    return {ref.removeprefix("refs/heads/"): sha for ref, sha in refs.items() if ref.startswith("refs/heads/")}
+
+
+def _references_de_l_origine(projet: config.Projet, delai: float, quoi: str) -> dict[str, str] | None:
+    """Les références de l'origine que `quoi` choisit (`--heads`, ou un
+    motif), chacune avec son commit ; `None` sans sa réponse dans le délai."""
+    choix = [quoi, "origin"] if quoi.startswith("--") else ["origin", quoi]
     try:
-        r = subprocess.run(["git", "ls-remote", "--heads", "origin"], cwd=projet.racine, capture_output=True,
+        r = subprocess.run(["git", "ls-remote", *choix], cwd=projet.racine, capture_output=True,
                            text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL,
                            timeout=delai, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
     except (subprocess.TimeoutExpired, OSError):
@@ -181,9 +250,34 @@ def tetes_de_l_origine(projet: config.Projet, delai: float) -> dict[str, str] | 
     res = {}
     for ligne in r.stdout.splitlines():
         sha, _, ref = ligne.partition("\t")
-        if ref.startswith("refs/heads/"):
-            res[ref.removeprefix("refs/heads/")] = sha.strip()
+        if ref:
+            res[ref] = sha.strip()
     return res
+
+
+def pull_requests_de_l_origine(projet: config.Projet, delai: float) -> dict[str, int] | None:
+    """La tête de chaque pull request de l'origine, avec son numéro (`git
+    ls-remote origin 'refs/pull/*/head'`, que GitHub tient à jour) ; vide
+    sur une origine qui n'en montre pas, `None` sans sa réponse. Elle ne dit
+    pas si la pull request est ouverte ; mais une tête que la branche par
+    défaut ne contient pas n'est pas fusionnée (ADR-0157)."""
+    refs = _references_de_l_origine(projet, delai, "refs/pull/*/head")
+    if refs is None:
+        return None
+    return {sha: int(ref.split("/")[2]) for ref, sha in refs.items() if re.fullmatch(r"refs/pull/\d+/head", ref)}
+
+
+def pull_request_pas_fusionnee(projet: config.Projet, branche: str, portees: dict[str, int]) -> int | None:
+    """Le numéro de la pull request, parmi `portees`, qui part de la branche
+    distante `branche`, que la branche par défaut ne contient pas ; `None`
+    s'il n'y en a pas, ou si son contenu y est déjà, identique : une fusion
+    par squash."""
+    tete = outils.git(projet.racine, "rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branche}^{{commit}}",
+                      check=False).strip()
+    defaut = outils.branche_par_defaut(projet.racine)
+    if tete not in portees or defaut and _au_contenu(projet.racine, defaut, f"origin/{branche}"):
+        return None
+    return portees[tete]
 
 
 # Au-delà, une branche non fusionnée qui ne bouge plus se signale (B-0112).
@@ -306,11 +400,12 @@ def a_faire(projet: config.Projet, pour_l_agent: list[str] | None = None) -> lis
     a_supprimer = branches_a_supprimer(projet)
     contenues = branches_contenues_dans_le_travail(projet)
     au_contenu = branches_au_contenu_dans_le_defaut(projet)
+    gardees = branches_gardees_a_supprimer(projet)
     inactives = branches_inactives(projet)
     # Calculées sur le dernier fetch : l'origine dit celles qu'elle a encore,
     # interrogée seulement s'il y en a une à dire (B-0193).
     vivantes = (branches_de_l_origine(projet)
-                if a_supprimer or contenues or au_contenu or inactives else set())
+                if a_supprimer or contenues or au_contenu or gardees or inactives else set())
     note = ""
     disparues: list[tuple[str, int, int]] = []
     if vivantes is None:
@@ -323,13 +418,21 @@ def a_faire(projet: config.Projet, pour_l_agent: list[str] | None = None) -> lis
         # commits (B-0292).
         contenues = [(b, p) for b, p in contenues if b in vivantes and p.removeprefix("origin/") in vivantes]
         au_contenu = [b for b in au_contenu if b in vivantes]
+        gardees = [b for b in gardees if b in vivantes]
     # Une branche dite gardée ne se dit pas inactive en plus ; une que la
     # branche de travail disparue ne garde plus peut l'être. Une branche dont
     # la mémoire cite un commit qu'elle seule garde reste aux inactives, qui
     # disent de l'étiqueter d'abord (B-0445).
     dites = {b for b, _ in contenues}
-    cites_du_contenu = commits_cites(projet) if au_contenu else set()
+    # Une branche que seule la branche de travail contient, et d'où part une
+    # pull request pas encore fusionnée, reste jusqu'à la fusion : la
+    # supprimer fermerait la pull request (B-0491, ADR-0157).
+    if contenues and vivantes is not None:
+        portees = pull_requests_de_l_origine(projet, DELAI_ORIGINE) or {}
+        contenues = [(b, p) for b, p in contenues if pull_request_pas_fusionnee(projet, b, portees) is None]
+    cites_du_contenu = commits_cites(projet) if au_contenu or gardees else set()
     au_contenu = [b for b in au_contenu if b not in dites and not commits_cites_seuls(projet, b, cites_du_contenu)]
+    gardees = [b for b in gardees if not commits_cites_seuls(projet, b, cites_du_contenu)]
     dites |= set(au_contenu)
     inactives = [i for i in inactives if i[0] not in dites]
     # Celles de l'agent, il les supprime lui-même ; un refus de l'origine
@@ -360,6 +463,11 @@ def a_faire(projet: config.Projet, pour_l_agent: list[str] | None = None) -> lis
                                           "change est déjà, identique, dans la branche par défaut, arrivé par un "
                                           "autre commit ; seuls ses commits propres se perdent avec elle",
                                           branche=b) + refusee(b) + note, page))
+    for b in gardees:
+        res.append(Element("action", trad("supprimer la branche distante `{branche}`, que `[human] keep_branches` "
+                                          "garde mais que la branche par défaut contient déjà, sans commit propre "
+                                          "qui touche un chemin tiers (`[thirdparty] paths`)", branche=b) + note,
+                           page))
     cites = commits_cites(projet) if inactives or disparues else set()
     # Une branche que l'origine n'a plus ne se propose plus ; mais si sa
     # référence, dans ce clone, garde seule un commit que la mémoire cite, un

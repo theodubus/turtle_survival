@@ -198,6 +198,10 @@ def page_protection(projet: config.Projet) -> str | None:
 # (`budget_actif_permis`) : un chantier actif dans son budget n'est pas
 # coupé. Les consignes y sont par leur ligne de résumé, 120 octets au plus.
 PARTS = {"etat": 0.25, "actif": 0.18, "consignes": 0.25, "faits": 0.20, "decisions": 0.12}
+# Ce qui cède sa place aux consignes de l'humain, dans l'ordre, avant qu'une
+# seule soit coupée (B-0489) : un titre se relit à la demande, une règle
+# qu'on n'a pas vue ne se cherche pas.
+CEDENT_AUX_CONSIGNES = ("faits", "decisions")
 # Une ligne de l'état dérivé, en octets au plus (l'alerte des hooks non
 # chargés, la plus longue des lignes fixes, en fait 953) ; une ligne de
 # titre (un commit, un fait, une décision), bien moins ; le titre d'un sujet
@@ -244,6 +248,62 @@ def alerte_budget_actif(projet: config.Projet) -> list[str]:
                  "actif dans la sortie du démarrage ({permis} octets, en-têtes déduits) : à son budget, il y serait "
                  "coupé à chaque session ; le baisser à {permis} au plus, ce qui durcit et reste libre, et resserrer "
                  "le chantier actif", chemin=projet.chemins.actif, budget=budget, permis=permis)]
+
+
+# L'entrée suivante d'une couche bornée qui s'accumule s'estime à la plus
+# longue de ses dernières, la ligne vide qui la sépare comprise ; sans entrée
+# à mesurer, à la moyenne des consignes de l'atelier (ADR-0154).
+ENTREES_MESUREES = 5
+ENTREE_SANS_MESURE = 600
+
+
+def _plus_bas_budget(projet: config.Projet, *chemins: str) -> int | None:
+    """Le plus bas des plafonds en octets qui couvrent l'un de ces chemins :
+    `memoire.budgets` les juge tous, le miroir public d'un fichier privé
+    compris."""
+    plafonds = [int(b["max_bytes"]) for motif, b in (projet.gf("budgets", defaut={}) or {}).items()
+                if isinstance(b, dict) and "max_bytes" in b and any(outils.correspond(c, [motif]) for c in chemins)]
+    return min(plafonds, default=None)
+
+
+def couches_presque_pleines(projet: config.Projet, mem: memoire.Memoire) -> list[str]:
+    """B-0405 : chaque couche bornée qui s'accumule, la mémoire canonique et
+    les consignes, publique puis privée quand elle se lit ici, que son entrée
+    suivante, estimée à la plus longue de ses dernières, ferait refuser par
+    `memoire.budgets`, sur une ligne qui dit sa voie (ADR-0154)."""
+    ch = projet.chemins
+    res = []
+    for lieu, type_ in ((ch.canonique, "F"), (ch.consignes, "C")):
+        for chemin in (lieu, ch.dans_prive(lieu)):
+            f = mem.fichiers.get(chemin)
+            budget = _plus_bas_budget(projet, chemin, lieu)
+            if f is None or budget is None:
+                continue
+            entrees = [e for e in f.entrees if e.type == type_ and not e.archivee]
+            mesurees = [len(e.texte.encode("utf-8")) + 2 for e in entrees][-ENTREES_MESUREES:]
+            estimee = max(mesurees, default=ENTREE_SANS_MESURE)
+            taille = len(f.texte.encode("utf-8"))
+            if taille + estimee <= budget:
+                continue
+            levees = sum(1 for e in entrees if e.statut == "levee")
+            if type_ == "F":
+                voie = trad("archiver dans le journal les faits qui ne servent plus, les réfutés d'abord, ou demander "
+                            "à l'humain un budget plus grand, par une demande : relever un budget assouplit un "
+                            "garde-fou")
+            elif levees:
+                voie = trad("ranger ses {n} consigne(s) levée(s) dans le journal (`python3 .socle/socle archive`), ou "
+                            "demander à l'humain un budget plus grand, par une demande : relever un budget assouplit "
+                            "un garde-fou", n=levees)
+            else:
+                voie = trad("le texte d'une consigne en vigueur ne se resserre pas : demander à l'humain un budget "
+                            "plus grand, ou de lever celles qui ne valent plus, par une demande : relever un budget "
+                            "assouplit un garde-fou")
+            mesure = trad("la plus longue de ses {n} dernière(s)", n=len(mesurees)) if mesurees else \
+                trad("faute d'entrée à mesurer")
+            res.append(trad("!! {chemin} : {taille} octets pour un budget de {budget} ; son entrée suivante, estimée à "
+                            "{estimee} octets ({mesure}), le ferait refuser par `memoire.budgets` : {voie}",
+                            chemin=chemin, taille=taille, budget=budget, estimee=estimee, mesure=mesure, voie=voie))
+    return res
 
 
 def _elements(entete: list[str], elements: list[list[str]], plafond: int | None) -> list[list[str]]:
@@ -453,6 +513,16 @@ def calculer(projet: config.Projet, contenus: bool = True, supplement: list[str]
     except Exception as e:
         ajouter(ACTION, [[trad("copies   : comparaison à leurs gabarits impossible ({erreur})", erreur=erreur_(e))]])
     ajouter(ACTION, _blocs(alerte_budget_actif(projet)))
+    # Le retard sur la dernière version publiée (ADR-0164) : à dire à l'humain
+    # quand elle vaut la peine, sinon plus bas, avec la version en place.
+    from socle import versions
+
+    try:
+        retard = versions.retard(projet)
+    except Exception as e:
+        retard = (False, trad("mise à jour du socle : retard incalculable ({erreur})", erreur=erreur_(e)))
+    if retard and retard[0]:
+        ajouter(ACTION, [[retard[1]]])
     # La mémoire, lue une fois : un lot ouvert qui ne se mène pas en une
     # session se dit avec ce qui demande d'agir (B-0233), le reste plus bas.
     mem, illisible = None, None
@@ -465,6 +535,10 @@ def calculer(projet: config.Projet, contenus: bool = True, supplement: list[str]
             ajouter(ACTION, _blocs(memoire.lots_trop_longs(mem, projet.taches_par_session())))
         except Exception as e:
             ajouter(ACTION, [[trad("lots trop longs : incalculables ({erreur})", erreur=erreur_(e))]])
+        try:
+            ajouter(ACTION, _blocs(couches_presque_pleines(projet, mem)))
+        except Exception as e:
+            ajouter(ACTION, [[trad("couches bornées : incalculables ({erreur})", erreur=erreur_(e))]])
     # Tant que le dernier passage complet des étapes rapides, sur cette
     # machine, dépasse le seuil des garde-fous (B-0258).
     try:
@@ -486,7 +560,7 @@ def calculer(projet: config.Projet, contenus: bool = True, supplement: list[str]
         if illisible is not None:
             raise illisible
         ajouter(INFO, _blocs(_memoire(mem, projet)))
-        backlog = _backlog(mem, borne=contenus)
+        backlog = _backlog(mem, borne=contenus, projet=projet)
     except Exception as e:
         ajouter(INFO, [[trad("mémoire : illisible ({erreur}) — lancer `python3 .socle/socle check`",
                              erreur=erreur_(e))]])
@@ -495,6 +569,8 @@ def calculer(projet: config.Projet, contenus: bool = True, supplement: list[str]
         ajouter(INFO, _blocs(moteur_en_place(projet)))
     except Exception as e:
         ajouter(INFO, [[trad("moteur   : illisible ({erreur})", erreur=erreur_(e))]])
+    if retard and not retard[0]:
+        ajouter(INFO, [[retard[1]]])
     try:
         from socle import context as contexte
 
@@ -653,7 +729,9 @@ def borner(parties: list[Partie], borne: int) -> list[str]:
     leur, dans l'ordre, jusqu'à ce que rien ne change. Un groupe au-delà de
     ce qui lui revient perd des blocs entiers dans l'ordre de ses parties
     (depuis la fin à défaut), un en-tête avec la dernière ligne qu'il
-    annonce : jamais une partie ne mange la part d'une autre. Une dernière
+    annonce : jamais une partie ne mange la part d'une autre, sauf les
+    consignes, à qui les faits puis les décisions cèdent la leur avant
+    qu'une seule soit coupée (`CEDENT_AUX_CONSIGNES`). Une dernière
     ligne dit ce qui est coupé, de quel groupe, sa taille pour sa part, et
     où lire le reste : jamais en silence, jamais au milieu d'une ligne. La
     place de cette ligne se prend sur les groupes coupés. Les tailles se
@@ -699,7 +777,7 @@ def borner(parties: list[Partie], borne: int) -> list[str]:
         return False
 
     def coupe(g: str) -> bool:
-        return any(retirees[i] for i in membres[g])
+        return any(retirees[i] for i in membres.get(g, ()))
 
     part = {g: int(borne * PARTS.get(g, 0)) for g in groupes}
     demande = {g: taille_groupe(g) for g in groupes}
@@ -730,10 +808,21 @@ def borner(parties: list[Partie], borne: int) -> list[str]:
     # leur, et ce qu'un groupe coupé n'emploie pas, va aux suivants qui
     # dépassent.
     reste = borne - sum(min(demande[g], part[g]) for g in groupes)
+    droit = dict(part)  # la part, moins ce qui en est cédé aux consignes
+
+    def cede(g: str) -> bool:
+        """Rien de ce groupe ne se montre tant qu'une consigne manque."""
+        return g in CEDENT_AUX_CONSIGNES and coupe("consignes")
+
     for g in groupes:
-        if demande[g] <= part[g]:
+        if g == "consignes":
+            for c in (c for c in CEDENT_AUX_CONSIGNES if c in groupes):
+                pris = max(0, min(demande[g] - part[g] - max(reste, 0), demande[c], droit[c]))
+                droit[c] = min(demande[c], droit[c]) - pris if pris else droit[c]
+                reste = max(reste, 0) + pris
+        if demande[g] <= droit[g]:
             continue
-        limite = part[g] + max(reste, 0)
+        limite = 0 if cede(g) else droit[g] + max(reste, 0)
         while place(g) > limite and retirer(g):
             pass
         reste = limite - place(g)
@@ -749,7 +838,7 @@ def borner(parties: list[Partie], borne: int) -> list[str]:
     while change:
         change = False
         for g in groupes:
-            while coupe(g):
+            while coupe(g) and not cede(g):
                 remettre(g)
                 if total() > borne:
                     retirer(g)
@@ -808,7 +897,7 @@ def copies_en_retard(projet: config.Projet) -> list[str]:
 
 def moteur_en_place(projet: config.Projet) -> list[str]:
     """La copie du moteur que le projet a : sa version, et sa dernière note
-    de version, que la version ne dit pas tant que le socle est en chantier
+    de version, qui distingue deux copies d'avant les versions numérotées
     (B-0435). Rien en mode amont, où le moteur est la source."""
     if projet.mode == config.MODE_AMONT:
         return []
@@ -904,11 +993,13 @@ def ligne_sans_lot(mem: memoire.Memoire, backlog: list[memoire.Entree] | None = 
                 "`python3 .socle/socle start L-NNNN --usage <cinq heures>,<semaine>`")
 
 
-def _backlog(mem: memoire.Memoire, borne: bool = False) -> list[tuple[int, list[str]]]:
+def _backlog(mem: memoire.Memoire, borne: bool = False,
+             projet: config.Projet | None = None) -> list[tuple[int, list[str]]]:
     """Le backlog, en blocs de l'état avec leur rang de coupe : ses comptes
     et la commande de la suite, puis ce qui est en cours ou bloqué, et ce qui vient ensuite, qui se
     relisent (`socle show --index backlog`) et partent les premiers ; avec
-    `borne`, chaque liste plafonnée et les titres raccourcis."""
+    `borne`, chaque liste plafonnée et les titres raccourcis. Avec
+    `projet`, la revue de cap, quand elle est due."""
     backlog = [e for e in mem.entrees(memoire.BACKLOG) if not e.archivee]
     par = Counter(e.statut for e in backlog)
     res = [(INFO, [trad("backlog  : {ouverts} ouvert(s), {en_cours} en cours, {bloques} bloqué(s), {clos} clos",
@@ -956,7 +1047,35 @@ def _backlog(mem: memoire.Memoire, borne: bool = False) -> list[tuple[int, list[
     ligne = jalons_a_clore(mem)
     if ligne:
         res.append((INFO, ["  " + ligne]))
+    ligne = revue_de_cap_due(projet, mem) if projet is not None else None
+    if ligne:
+        res.append((INFO, ["  " + ligne]))
     return res
+
+
+def revue_de_cap_due(projet: config.Projet, mem: memoire.Memoire) -> str | None:
+    """La revue de cap, quand elle est due (B-0466) : au moins un lot clos
+    depuis la dernière, et autant que le rythme des garde-fous
+    (`[direction_review] every_batches`). Sans revue au journal, tous les
+    lots clos comptent. Ni git ni réseau : la mémoire de l'arbre seule."""
+    clos = memoire.lots_clos_depuis_la_revue_de_cap(mem)
+    rythme = projet.rythme_revue_de_cap()
+    if not clos or len(clos) < rythme:
+        return None
+    depuis = memoire.lots_de_la_revue_de_cap(mem)
+    derniere = ", ".join(f"{'P' if p else ''}L-{n:04d}" for p, n in sorted(depuis.items()) if n)
+    if derniere:
+        debut = trad("revue de cap due : {n} lot(s) clos depuis la dernière, tenue à {lots}", n=len(clos),
+                     lots=derniere)
+    else:
+        debut = trad("revue de cap due : {n} lot(s) clos, et aucune au journal", n=len(clos))
+    return debut + trad(" (rythme : {rythme}, `[direction_review] every_batches`) ; avant le lot suivant, la tenir "
+                        "par le skill `socle-direction-review`", rythme=_nombre(rythme))
+
+
+def _nombre(valeur: int | float) -> str:
+    """Un réglage tel qu'il se lit : un flottant entier sans sa virgule."""
+    return str(int(valeur)) if isinstance(valeur, float) and valeur.is_integer() else str(valeur)
 
 
 def jalons_a_clore(mem: memoire.Memoire) -> str | None:

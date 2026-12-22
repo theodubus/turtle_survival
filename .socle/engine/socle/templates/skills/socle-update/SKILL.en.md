@@ -16,9 +16,13 @@ directives.
 
 ## The steps
 
-1. Start from a clean tree, on the branch of the open pull request if
-   there is one (one open at a time), otherwise on a new work branch
-   from the default branch. A shallow clone
+1. Start from a clean tree. The open pull request that this session
+   opened, or that its handoff made its own, carries the update (one
+   open at a time). Another session's, on whose branch a cloud agent
+   cannot push: ask the human at once, to merge it first, or to open a
+   pull request for the update alone, on a new branch from the default
+   branch. Without an open pull request, a new work branch from the
+   default branch. A shallow clone
    (`git rev-parse --is-shallow-repository` answers `true`) is completed
    first: `git fetch --unshallow`.
 2. Clone the socle's public repository outside the project, without
@@ -31,7 +35,10 @@ directives.
    without giving `--owner` or the adapter again: the project's are in
    place, and kept. Only a project with several adapters, one per
    language, names them all with `--adapter`, the main one first, as at
-   installation.
+   installation. Then, in a cloud session, name the session outside any
+   batch, another one possibly running the batch in progress:
+   `python3 .socle/socle session-title running "update of the socle"
+   --batch none`, set by `set_session_title`.
 4. Read the notes printed in full, and do what each asks. Then check
    what an update keeps: nothing changed in the project's policy,
    adapter or guardrails, beyond what a note asks; `python3 .socle/socle
@@ -40,9 +47,9 @@ directives.
 5. Follow the installer's "What now" steps, in their order, and the
    project's case: in a cloud session, the request that cites each
    changed protected file (`python3 .socle/socle new request
-   "<decision>" --protected`), pushed alone, then those files committed
-   and pushed, so that the human reads them in the pull request before
-   answering.
+   "<decision>" --protected`), and the key of each guardrail that has to be
+   loosened, pushed alone, then those files committed and pushed, so that
+   the human reads them in the pull request before answering.
 6. Open the pull request if there is none, and give the human the
    request's link.
 7. Once the answer is recorded and pushed: `python3 .socle/socle ci`

@@ -11,8 +11,10 @@ message de l'humain.
 - `write` : la passation, son estampille (l'heure `écrite` et la branche,
   qui l'identifient, et la chaîne) et ce qui attend ; l'agent la commite en
   dernier et pousse. Pour une session programmée (`--scheduled`), les bornes
-  d'une chaîne sans l'humain : deux lots menés sans message de lui, ou un
-  prochain lot sans tâche prête, et rien ne se programme. Puis son heure de
+  d'une chaîne sans l'humain : deux lots menés sans message de lui, ou rien
+  que l'agent mène sans lui, ni tâche du prochain lot à reprendre, ni ce
+  lot qui n'attend plus que sa livraison, ni tâche prête hors de lui
+  (B-0473), et rien ne se programme. Puis son heure de
   départ (ADR-0120), sur l'utilisation des deux fenêtres que l'agent lui
   passe, en % (la fraction de la plateforme, fois 100), et le coût estimé du lot : le
   plus grand des trois derniers lots clos mesurés, que `socle start` et
@@ -40,6 +42,7 @@ message de l'humain.
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -161,6 +164,12 @@ def _remise(texte: str) -> datetime:
         return heure(t)
     except (OverflowError, OSError) as e:
         raise ValueError(texte) from e
+
+
+def lire_heure(texte: str) -> datetime:
+    """Une heure donnée en secondes depuis 1970 ou en ISO, en UTC ;
+    `ValueError` sinon."""
+    return _remise(texte)
 
 
 def lire_utilisation(texte: str) -> tuple[tuple[float, datetime], tuple[float, datetime]]:
@@ -311,6 +320,18 @@ def plafond_de_la_semaine(projet: config.Projet) -> float | None:
     return float(v)
 
 
+def verifier_le_cout(cout: tuple[float, float], plafonds: tuple[float, float] = PLAFONDS) -> None:
+    """Refuse, par `PassationRefusee`, un coût qui ne tient dans aucune
+    fenêtre entière (ADR-0120), quelle que soit l'heure de départ, calculée
+    ou demandée (la revue de L-0086)."""
+    for nom, c, plafond in zip(FENETRES, cout, plafonds):
+        if plafond < SANS_PLAFOND and c > plafond:
+            raise PassationRefusee(trad("le coût estimé du lot ({fenetre} : {cout} points) ne tient dans aucune "
+                                        "fenêtre entière, qui en laisse {plafond} au plus, la marge comprise : le "
+                                        "découper en lots plus petits", fenetre=trad(nom), cout=_nombre(c),
+                                        plafond=_nombre(plafond)))
+
+
 def juger_depart(maintenant: datetime, utilisation: tuple[tuple[float, datetime], tuple[float, datetime]],
                  cout: tuple[float, float], plafonds: tuple[float, float] = PLAFONDS) -> Depart:
     """L'heure de départ (ADR-0120) : la minute qui suit si l'utilisation
@@ -320,12 +341,7 @@ def juger_depart(maintenant: datetime, utilisation: tuple[tuple[float, datetime]
     zéro est passée à zéro. Une fenêtre au plafond de 100 ne bloque jamais
     (B-0419). Refusé, par `PassationRefusee`, pour un coût qui ne tient
     dans aucune fenêtre entière."""
-    for nom, c, plafond in zip(FENETRES, cout, plafonds):
-        if plafond < SANS_PLAFOND and c > plafond:
-            raise PassationRefusee(trad("le coût estimé du lot ({fenetre} : {cout} points) ne tient dans aucune "
-                                        "fenêtre entière, qui en laisse {plafond} au plus, la marge comprise : le "
-                                        "découper en lots plus petits", fenetre=trad(nom), cout=_nombre(c),
-                                        plafond=_nombre(plafond)))
+    verifier_le_cout(cout, plafonds)
 
     def tient(k: int, t: datetime) -> bool:
         if plafonds[k] >= SANS_PLAFOND:
@@ -401,15 +417,20 @@ class Trouvee:
 
 def lot_de_l_etat(racine: Path) -> tuple[str | None, list[str], bool]:
     """Le prochain lot que l'état donne, ce qui lui reste dans l'ordre de son
-    `après`, et s'il a une tâche à reprendre (prête, ou en cours) ; sans
-    lot, aucun identifiant, et s'il reste une tâche prête au backlog."""
+    `après`, et si l'agent a de quoi avancer sans l'humain (B-0473) : une
+    tâche du lot à reprendre (prête, ou en cours), le lot dont tout ce qu'il
+    attend est clos, qui n'attend plus que sa revue, sa livraison et sa
+    clôture, ou une tâche prête hors de lui ; une tâche pour l'humain
+    (`pour : humain`) ne compte pas. Sans lot, aucun identifiant, et s'il
+    reste au backlog une tâche prête qui ne revient pas à l'humain."""
     o = memoire.ordre(memoire.Memoire.charger(racine))
     if o is None:
         return None, [], False
+    hors = any(not memoire.pour_l_humain(e) for e in (*o.prets, *o.basses))
     if o.lot is None:
-        return None, [], bool(o.prets or o.basses)
+        return None, [], hors
     reste = [(i, a) for i, a in o.avancement if a not in memoire.CLOS_DANS_UN_LOT]
-    return o.lot.id, [i for i, _ in reste], any(a in A_REPRENDRE for _, a in reste)
+    return o.lot.id, [i for i, _ in reste], not reste or hors or any(a in A_REPRENDRE for _, a in reste)
 
 
 def branche_de_travail(racine: Path) -> str:
@@ -431,16 +452,20 @@ def branche_de_travail(racine: Path) -> str:
 def ecrire(projet: config.Projet, chaine: int = 0, attente: str | None = None, programmee: bool = False,
            maintenant: datetime | None = None,
            utilisation: tuple[tuple[float, datetime], tuple[float, datetime]] | None = None,
-           cout: tuple[float, float] | None = None) -> memoire.Passation:
+           cout: tuple[float, float] | None = None, demande: datetime | None = None) -> memoire.Passation:
     """Écrit la passation (`memory/handoff.md`), dans la langue de la
     mémoire, et la rend. `chaine` : les lots menés sans message de
     l'humain, le lot en cours compris ; la passation que l'humain fait
-    reprendre porte 0. `programmee` : refusé à la borne de la chaîne ou sans
-    tâche prête au prochain lot ; puis sans `utilisation` (celle de chaque
+    reprendre porte 0. `programmee` : refusé à la borne de la chaîne ou quand
+    rien n'avance sans l'humain (`lot_de_l_etat`), sauf la revue de cap due ; puis sans `utilisation` (celle de chaque
     fenêtre et sa remise à zéro), sans `cout` ni lot clos qui le mesure, ou
     pour un coût qui ne tient dans aucune fenêtre ; sinon, la passation
-    porte son heure de départ et ses chiffres (ADR-0120). Réécrite, elle
-    reçoit une heure nouvelle."""
+    porte son heure de départ et ses chiffres (ADR-0120). `demande` :
+    l'heure de départ que l'humain a demandée, écrite telle quelle à la
+    place de celle qui se calcule, refusée passée (B-0460). Réécrite, elle
+    reçoit une heure nouvelle ; programmée sans `utilisation`, `cout` ni
+    `demande`, sur une passation programmée de la même branche dont le
+    départ est à venir, elle garde ce départ et ses chiffres (ADR-0155)."""
     racine = projet.racine
     if chaine < 0:
         raise PassationRefusee(trad("`--chain` compte des lots : 0 ou plus"))
@@ -450,6 +475,9 @@ def ecrire(projet: config.Projet, chaine: int = 0, attente: str | None = None, p
     if (utilisation or cout) and not programmee:
         raise PassationRefusee(trad("l'heure de départ ne se calcule que pour une session programmée : `--usage` et "
                                     "`--cost` vont avec `--scheduled`"))
+    if demande and not programmee:
+        raise PassationRefusee(trad("l'heure de départ demandée ne vaut que pour une session programmée : `--start` "
+                                    "va avec `--scheduled`"))
     if programmee and chaine >= BORNE_DE_LA_CHAINE:
         raise PassationRefusee(trad("chaîne : {n} lots menés sans message de l'humain, sa borne est {borne} : ne rien "
                                     "programmer ; écrire la passation sans `--scheduled`, et le récap dit à l'humain "
@@ -458,17 +486,42 @@ def ecrire(projet: config.Projet, chaine: int = 0, attente: str | None = None, p
     if not outils.a_des_commits(racine):
         raise PassationRefusee(trad("aucun commit : rien à passer"))
     branche = branche_de_travail(racine)
-    if programmee and not lot_de_l_etat(racine)[2]:
+    from socle import state as etat
+
+    # La revue de cap due est un travail que l'agent mène seul, sans tâche
+    # (B-0488).
+    if programmee and not lot_de_l_etat(racine)[2] and \
+            etat.revue_de_cap_due(projet, memoire.Memoire.charger(racine)) is None:
         raise PassationRefusee(trad("le prochain lot n'a aucune tâche prête dans l'état (une décision revient à "
                                     "l'humain, ou rien n'est prêt) : ne rien programmer ; écrire la passation sans "
                                     "`--scheduled`, et le récap dit à l'humain de demander la reprise dans une "
                                     "session neuve"))
-    if programmee and utilisation is None:
+    quand = (maintenant or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
+    chemin = racine / projet.chemins.passation
+    avant = memoire.lire_passation(chemin.read_text(encoding="utf-8"))[0] if chemin.is_file() else None
+    if avant and avant.ecrite >= quand:
+        quand = avant.ecrite + timedelta(seconds=1)
+    # Récrite sans aucun chiffre, la passation programmée de la même branche
+    # dont le départ est à venir garde son départ et ses chiffres : la
+    # tâche programmée est déjà à cette heure (B-0485).
+    gardee = avant if (programmee and utilisation is None and cout is None and demande is None
+                       and avant is not None and avant.depart is not None and avant.branche == branche
+                       and avant.depart > quand) else None
+    if programmee and utilisation is None and gardee is None:
         raise PassationRefusee(trad("une session programmée part sur l'utilisation de chaque fenêtre : `--usage "
                                     "<cinq heures>@<remise à zéro>,<semaine>@<remise à zéro>`, en % (la fraction "
                                     "`utilization` que donne la plateforme, fois 100), la remise à zéro en secondes "
                                     "depuis 1970 ou en heure ISO, en UTC"))
     lg = langue.du_projet(projet)
+    attente = (attente or "").strip().rstrip(".") or langue.mot(langue.TEXTES, "rien", lg)
+    attente = langue.mot(langue.TEXTES, "attente-passation", lg).format(attente=attente)
+    if gardee is not None:
+        p = memoire.Passation(quand, branche, chaine, attente, depart=gardee.depart,
+                              motifs=(trad("le départ de la passation écrite à {heure}, gardé avec ses chiffres : il "
+                                           "est à venir, sur la même branche", heure=gardee.heure),),
+                              utilisation=gardee.utilisation, cout=gardee.cout, plafond=gardee.plafond)
+        outils.ecrire(chemin, memoire.texte_passation(p, lg))
+        return p
     sources = ["--cost"] * len(FENETRES)
     if programmee and cout is None:
         estime = estimer(memoire.Memoire.charger(racine))
@@ -484,22 +537,27 @@ def ecrire(projet: config.Projet, chaine: int = 0, attente: str | None = None, p
     # Le plafond de la semaine que règle la politique : la passation le
     # note, et seulement lui ; sans réglage, elle reste telle qu'avant.
     semaine = plafond_de_la_semaine(projet) if programmee else None
-    quand = (maintenant or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
-    chemin = racine / projet.chemins.passation
-    avant = memoire.lire_passation(chemin.read_text(encoding="utf-8"))[0] if chemin.is_file() else None
-    if avant and avant.ecrite >= quand:
-        quand = avant.ecrite + timedelta(seconds=1)
-    depart = juger_depart(quand, utilisation, cout,
-                          PLAFONDS if semaine is None else (PLAFONDS[0], semaine)) if programmee else None
-    attente = (attente or "").strip().rstrip(".") or langue.mot(langue.TEXTES, "rien", lg)
+    if demande is not None:
+        # L'heure seule se prend telle quelle : un lot qui ne tient dans
+        # aucune fenêtre entière reste refusé (la revue de L-0086).
+        verifier_le_cout(cout, PLAFONDS if semaine is None else (PLAFONDS[0], semaine))
+        demande = demande.astimezone(timezone.utc)
+        if demande <= quand:
+            raise PassationRefusee(trad("--start {heure} : l'heure de départ demandée est passée (il est {maintenant}, "
+                                        "en UTC)", heure=demande.strftime(FORMAT_HEURE),
+                                        maintenant=quand.strftime(FORMAT_HEURE)))
+        depart = Depart(_a_la_minute(demande) if _a_la_minute(demande) > quand else minute_qui_suit(quand),
+                        [trad("l'heure demandée par l'humain, écrite sans calcul")])
+    else:
+        depart = juger_depart(quand, utilisation, cout,
+                              PLAFONDS if semaine is None else (PLAFONDS[0], semaine)) if programmee else None
     chiffres = {}
     if depart:
         chiffres = {"depart": depart.heure, "motifs": tuple(depart.motifs),
                     "utilisation": ", ".join(f"{_pc(u, lg)} @ {r.strftime(FORMAT_HEURE)}" for u, r in utilisation),
                     "cout": ", ".join(f"{_pc(c, lg)} ({s})" for c, s in zip(cout, sources)),
                     "plafond": "" if semaine is None else _pc(semaine, lg)}
-    p = memoire.Passation(quand, branche, chaine,
-                          langue.mot(langue.TEXTES, "attente-passation", lg).format(attente=attente), **chiffres)
+    p = memoire.Passation(quand, branche, chaine, attente, **chiffres)
     outils.ecrire(chemin, memoire.texte_passation(p, lg))
     return p
 
@@ -858,6 +916,55 @@ def consigne_de_la_session_creee() -> str:
                 "lit dans la mémoire et dans ton récap.")
 
 
+def _marque_d_archivage(racine: Path) -> Path:
+    """La session à qui `archivage_sans_passation` s'est déjà dit, par son
+    identifiant : à côté de la trace des hooks, non versionnée."""
+    return config.chemin_trace(racine).with_name("archiving-session.txt")
+
+
+def archivage_sans_passation(projet: config.Projet, environnement: dict | None = None) -> str | None:
+    """Ce que `socle session-title running` dit, une fois, à une session cloud
+    qui n'a repris aucune passation : archiver les sessions terminées du
+    projet (B-0493, ADR-0159), que seules les étapes de la garde font
+    archiver sinon. `None` hors du cloud, sans adresse du dépôt, quand la
+    session l'a déjà reçu, et quand une passation attend, sauf caduque, ou a
+    été retirée depuis le départ de la session : la garde donne ses étapes à
+    celle qui la reprend."""
+    from socle import hooks
+
+    environnement = os.environ if environnement is None else environnement
+    racine, adresse = projet.racine, liens.url_depot(projet)
+    if environnement.get(hooks.SESSION_CLOUD) != "true" or not adresse:
+        return None
+    session, marque = environnement.get("CLAUDE_CODE_SESSION_ID", ""), _marque_d_archivage(racine)
+    try:
+        if session and marque.read_text(encoding="utf-8").strip() == session:
+            return None
+    except (OSError, UnicodeDecodeError):
+        pass  # jamais dit dans ce clone, ou marque illisible : le redire ne coûte qu'une lecture
+    toutes = connues(projet)
+    derniere = _derniere(toutes)
+    if derniere is not None and derniere.retraits:
+        depart = sessions.depart_de_la_session(racine, environnement)
+        if depart and any(date >= int(depart.timestamp()) for _, date in derniere.retraits):
+            return None
+    elif derniere is not None and caduque(projet, toutes) is None:
+        return None
+    if session:
+        try:
+            marque.parent.mkdir(parents=True, exist_ok=True)
+            marque.write_text(session + "\n", encoding="utf-8")
+        except OSError:
+            pass
+    return trad("socle — cette session n'a repris aucune passation : archiver maintenant, une seule fois, les sessions "
+                "terminées du projet {depot} (`archive_session`), parmi celles du compte (`list_sessions`, `mine`, "
+                "`limit` 10), autres qu'elle-même et non archivées : seulement celles dont `status_bucket` est "
+                "`completed`, sans travail non poussé (`unpushed_work`), qu'aucune tâche programmée ne vise "
+                "(`list_triggers`), chacune une fois {adresse} lue dans ses sources (`session_context.sources` de "
+                "`get_session`). Une session `blocked` ou `review_ready` reste : l'humain y a peut-être une réponse à "
+                "donner. Le récap nomme celles qu'elle a archivées.", depot=sessions.depot(projet), adresse=adresse)
+
+
 def reveils_de_reprise(p: memoire.Passation, maintenant: datetime | None = None) -> list[tuple[str, datetime]]:
     """Les réveils de reprise d'une session réveillée par sa passation
     programmée (skill `socle-resume`, T-0267) : pour chaque fenêtre dont la
@@ -901,7 +1008,9 @@ def etapes(projet: config.Projet, p: memoire.Passation, verdict: Verdict, fusion
     `socle-handoff` (T-0267, D-0269) : lire ce qui change des instructions
     chargées au démarrage, quand la tête locale est en retard sur la
     référence ; ce que devient la pull request ; le premier commit ;
-    `prune-branches` ; la chaîne ; le renommage des sessions terminées du
+    `prune-branches` ; la chaîne ; l'archivage de la chaîne qui a écrit la
+    passation, quand le commit qui l'a écrite nomme sa session (B-0469) ;
+    le renommage des sessions terminées du
     projet, quand l'adresse du dépôt se déduit, que ses sources donnent
     (T-0295) ; les réveils de reprise d'une passation programmée. La pull
     request suit la branche courante : celle de la
@@ -945,6 +1054,12 @@ def etapes(projet: config.Projet, p: memoire.Passation, verdict: Verdict, fusion
     choisies.append(("premier-commit", dict(chemin=projet.chemins.passation)))
     choisies.append(("prune-apres-fusion", dict(branche=p.branche)) if autre else ("prune", {}))
     choisies.append(("chaine", dict(suite=p.chaine + 1)))
+    # La session qui a écrit la passation, que nomme le commit qui l'a
+    # écrite : une reprise que l'humain demande archive sa chaîne (B-0469).
+    ecrite = _ecrite_par(racine, verdict.sha, p, projet.chemins.passation) if verdict.sha else None
+    d_avant = sessions.du_commit(racine, ecrite) if ecrite else None
+    if d_avant:
+        choisies.append(("chaine-d-avant", dict(session=d_avant)))
     adresse = liens.url_depot(projet)
     if adresse:
         choisies.append(("renommer", dict(depot=sessions.depot(projet), adresse=adresse)))

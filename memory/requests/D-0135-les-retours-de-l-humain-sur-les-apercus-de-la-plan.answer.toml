@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0135-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-22"
+canal = "conversation"
+citation = "Valider 1, 2, 3\nLe 6 bas : c'est mieux, mais il y a toujours un petit truc bizarre avec la tête sur la toute fin dans les dernières frames\n7 bis valider \n9, 15, 18 valider\n20 valider \n22 valider \nLe b du 30 n'a pas grand chose a voir avec les autres, il ne devrait pas plutot etre en variante b du 19 ? \n\nTu peux lancer la session suivante ?"
+empreinte = "sha256:b5bac7521213a6a951dd0bb78d5a284a458768a57c7b16602fb4673ed4b956d1"

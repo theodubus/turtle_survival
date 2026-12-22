@@ -45,6 +45,10 @@ SEUIL_RAPIDE = 300
 # quand les garde-fous n'en disent rien (`[batches] max_tasks`) : la valeur
 # du gabarit, mesurée sur les lots faits (B-0233).
 TACHES_PAR_SESSION = 9
+# Le nombre de lots clos depuis la dernière revue de cap à partir duquel
+# l'état la dit due, quand les garde-fous n'en disent rien
+# (`[direction_review] every_batches`) : le rythme de l'atelier (B-0466).
+RYTHME_REVUE_DE_CAP = 5
 PREFIXE_DE_BRANCHE = re.compile(r"[A-Za-z0-9._/-]+")
 COMPTEUR_STOP = ".socle/trace/stop-echecs"
 INSTRUCTIONS = "AGENTS.md"
@@ -195,6 +199,24 @@ class Projet:
             p.autres_adaptateurs.append(Adaptateur(Path(chemin).stem, chemin, donnees))
         return p
 
+    def juge_a(self, rev: str | None) -> "Projet":
+        """Le projet avec les garde-fous et les adaptateurs de la révision
+        `rev`, un commit ou l'arbre de l'index : un hook git juge ce qui part
+        avec les réglages qui partent, et non ceux que l'arbre de travail
+        garde sans les commiter (ADR-0161). Les deux ensemble : un langage
+        que l'installeur ajoute pose son adaptateur, et ses modules « à
+        mesurer » dans les garde-fous. Le projet tel quel sans révision, ou
+        si elle n'a pas de garde-fous."""
+        if not rev or outils.lire_a(self.racine, rev, self.chemins.garde_fous) is None:
+            return self
+        la = Projet.charger(self.racine, rev)
+        de_l_arbre = (self.chemins.lock, self.chemins.politique)
+        return dataclasses.replace(
+            self, garde_fous=la.garde_fous, adaptateur=la.adaptateur or self.adaptateur,
+            autres_adaptateurs=la.autres_adaptateurs,
+            erreurs_config=[e for e in self.erreurs_config if e[0] in de_l_arbre]
+            + [e for e in la.erreurs_config if e[0] not in de_l_arbre])
+
     # --- adaptateurs ----------------------------------------------------
 
     @property
@@ -342,6 +364,19 @@ class Projet:
         valeur = self.gf("batches", "max_tasks", defaut=None)
         if not isinstance(valeur, (int, float)):
             return TACHES_PAR_SESSION
+        if isinstance(valeur, bool):
+            return int(valeur)
+        return valeur if valeur == valeur else 0
+
+    def rythme_revue_de_cap(self) -> int | float:
+        """Le nombre de lots clos depuis la dernière revue de cap à partir
+        duquel l'état la dit due, `[direction_review] every_batches` des
+        garde-fous (B-0466). Celui du gabarit à défaut, ou si la valeur n'est
+        pas un nombre ; un nombre se prend tel quel : plus bas la dit due plus
+        tôt, comme le cliquet le juge, et `nan` vaut zéro, le plus strict."""
+        valeur = self.gf("direction_review", "every_batches", defaut=None)
+        if not isinstance(valeur, (int, float)):
+            return RYTHME_REVUE_DE_CAP
         if isinstance(valeur, bool):
             return int(valeur)
         return valeur if valeur == valeur else 0

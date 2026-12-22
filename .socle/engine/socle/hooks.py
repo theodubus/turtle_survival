@@ -2114,6 +2114,10 @@ def irreversible(racine: Path, c: commandes.Commande, environnement: dict | None
 FUSION_OUTIL = "mcp__github__merge_pull_request"
 # La fusion d'une pull request par l'API de GitHub (ADR-0126).
 FUSION_API = re.compile(r"/?repos/([^/\s]+)/([^/\s]+)/pulls/\d+/merge")
+# Une pull request elle-même, et les seuls champs que l'agent y corrige
+# (ADR-0160) : `state` la fermerait, `base` changerait où elle fusionne.
+PULL_API = re.compile(r"/?repos/([^/\s]+)/([^/\s]+)/pulls/\d+")
+CHAMPS_CORRIGES = {"title", "body"}
 # Les options de `gh api` qui prennent une valeur, séparée ou collée.
 GH_API_A_VALEUR = {"-X": "methode", "--method": "methode", "-f": "champ", "--raw-field": "champ", "-F": "champ",
                    "--field": "champ", "-H": "", "--header": "", "--input": "input", "--hostname": "", "-q": "",
@@ -2162,6 +2166,29 @@ def _depot_de_l_origine(racine: Path) -> tuple[str, str] | None:
     url = outils.git(racine, "remote", "get-url", "origin", check=False).strip()
     m = re.search(r"[/:]([^/:\s]+)/([^/\s]+?)(?:\.git)?/?$", url)
     return (m.group(1).lower(), m.group(2).lower()) if m else None
+
+
+def correction_par_l_api(projet: config.Projet, c: commandes.Commande) -> str | None:
+    """La correction du titre ou de la description d'une pull request par
+    `gh api` en `PATCH` (ADR-0160) : `""` si elle passe, la condition qui
+    manque sinon, `None` pour toute autre commande. L'agent a le droit
+    d'ouvrir la pull request avec ces deux textes ; GitHub garde
+    l'historique de la description."""
+    if c.programme != "gh" or c.argv[1:2] != ["api"]:
+        return None
+    methode, args, champs, entree = _gh_api(c.argv)
+    if methode != "PATCH" or len(args) != 1:
+        return None
+    chemin = PULL_API.fullmatch(args[0])
+    if not chemin:
+        return None
+    if (chemin.group(1).lower(), chemin.group(2).lower()) != _depot_de_l_origine(projet.racine):
+        return trad("le propriétaire et le dépôt du chemin, en toutes lettres, sont ceux de l'origine du clone "
+                    "(`git remote get-url origin`)")
+    if entree or not champs or any("=" not in x or x.split("=", 1)[0] not in CHAMPS_CORRIGES for x in champs):
+        return trad("les seuls champs `title` et `body`, chacun par `-f` ou `-F` (`-F body=@<fichier>` pour un texte "
+                    "long), sans corps lu d'un fichier (`--input`)")
+    return ""
 
 
 def fusion_par_l_api(projet: config.Projet, c: commandes.Commande) -> str | None:
@@ -2423,7 +2450,15 @@ def refus_bash(projet: config.Projet, cmd: str, cwd: str | None = None) -> str |
             return trad("fusion par `gh api` refusée (politique, point 4) : {condition}. La politique permet la fusion de sa propre pull "
                         "request, par `gh api -X PUT repos/<propriétaire>/<dépôt>/pulls/<n>/merge -f sha=<tête>` ; "
                         "`gh pr merge` reste refusé.", condition=fusion)
-        if fusion == "":
+        # Le titre et la description d'une pull request, que l'agent a le
+        # droit d'écrire en l'ouvrant (ADR-0160).
+        correction = correction_par_l_api(projet, c) if action else None
+        if correction:
+            return trad("`gh api -X PATCH` sur une pull request refusé (politique, point 4) : {condition}. L'agent "
+                        "en corrige le titre et la description, par `gh api -X PATCH "
+                        "repos/<propriétaire>/<dépôt>/pulls/<n> -f title=<titre> -F body=@<fichier>` ; la fermer, "
+                        "la rouvrir ou changer sa base revient à l'humain.", condition=correction)
+        if "" in (fusion, correction):
             action = None
         action = action or next(
             (" ".join(c.argv)[:120] for m in en_plus if re.search(m, " ".join(c.argv))), None)
@@ -2540,6 +2575,116 @@ def refus_bash(projet: config.Projet, cmd: str, cwd: str | None = None) -> str |
     return None
 
 
+# Une attente au premier plan retient les messages de l'humain (B-0456) :
+# une boucle dont le texte dort au moins `ATTENTE_MIN` secondes, écrites en
+# nombre, attend ; en dessous, ou d'un délai calculé, c'est une reprise courte.
+ATTENTE_MIN = 20
+_DUREE = re.compile(r"(\d+(?:\.\d*)?|\.\d+)([smhd]?)")
+_UNITES = {"": 1, "s": 1, "m": 60, "h": 3600, "d": 86400}
+_BOUCLES = ("while", "until", "for", "select")
+# Ce qu'ouvre un mot réservé, et le mot qui le ferme.
+_OUVERTS = {"while": "done", "until": "done", "for": "done", "select": "done", "if": "fi", "case": "esac",
+            "{": "}"}
+
+
+def _duree_de_sleep(args: list[str]) -> float | None:
+    """La durée qu'écrivent en nombres les arguments de `sleep`, sommés
+    comme il les somme ; `None` si l'un d'eux ne s'écrit pas en nombre (un
+    délai calculé, `$d`)."""
+    total = 0.0
+    for a in args:
+        m = _DUREE.fullmatch(a)
+        if not m:
+            return None
+        total += float(m.group(1)) * _UNITES[m.group(2)]
+    return total if args else None
+
+
+def attente_au_premier_plan(cmd: str) -> str | None:
+    """Ce qui, dans la commande, attend au premier plan (B-0456) : une boucle
+    `while`, `until`, `for` ou `select` dont le texte dort (`sleep`) d'au
+    moins `ATTENTE_MIN` secondes écrites en nombre, `gh run watch`, `gh pr
+    checks --watch` ; `None` sinon, ou si la liste qui l'attend finit par
+    `&`, qui la lance en arrière-plan. Le texte d'une substitution, d'un
+    heredoc ou d'un `bash -c` n'est pas lu : une attente écrite autrement
+    n'est pas le cas visé (son modèle de menace)."""
+    try:
+        jets = [j for j, _ in commandes._jetons(cmd)]
+    except Exception:
+        return None
+    pile: list[str] = []
+    debut, trouve, i = True, None, 0
+    while i < len(jets):
+        j = jets[i]
+        if commandes._operateur(j):
+            if ">" in j or "<" in j:
+                i += 2  # une redirection et sa cible
+                continue
+            if j == "(":
+                pile.append(")")
+            elif j == ")" and pile and pile[-1] == ")":
+                pile.pop()
+            elif not pile and j == "&":
+                trouve = None  # la liste part en arrière-plan
+            elif not pile and j not in ("|", "|&") and trouve:
+                return trouve
+            debut = True
+            i += 1
+            continue
+        mot = j.lstrip(commandes.CITE)
+        if not debut:
+            i += 1
+            continue
+        if j.startswith(commandes.CITE):
+            debut = False  # un mot réservé cité se lance comme une commande
+        elif mot in _OUVERTS:
+            pile.append(_OUVERTS[mot])
+            debut = mot not in ("for", "select", "case")
+            i += 1
+            continue
+        elif mot in ("do", "then", "else", "elif", "!"):
+            i += 1
+            continue
+        elif mot in ("done", "fi", "esac", "}"):
+            if mot in pile:
+                del pile[len(pile) - 1 - pile[::-1].index(mot):]
+            debut = False
+            i += 1
+            continue
+        if commandes.AFFECTATION.fullmatch(mot):
+            i += 1
+            continue  # une affectation : la commande suit
+        fin = next((k for k in range(i + 1, len(jets)) if commandes._operateur(jets[k])), len(jets))
+        args = [a.lstrip(commandes.CITE) for a in jets[i + 1:fin]]
+        nom = mot.rsplit("/", 1)[-1]
+        boucle = any(p == "done" for p in pile)
+        if nom == "sleep" and boucle:
+            duree = _duree_de_sleep(args)
+            if duree is not None and duree >= ATTENTE_MIN:
+                trouve = trad("une boucle qui dort {n} secondes à chaque tour", n=f"{duree:g}")
+        elif nom == "gh":
+            positions = [a for a in args if not a.startswith("-")]
+            if positions[:2] == ["run", "watch"]:
+                trouve = "`gh run watch`"
+            elif positions[:2] == ["pr", "checks"] and any(a == "--watch" or a.startswith("--watch=")
+                                                            for a in args):
+                trouve = "`gh pr checks --watch`"
+        debut = False
+        i = fin
+    return trouve
+
+
+def refus_d_attente(cmd: str) -> str | None:
+    """Le refus d'une commande lancée au premier plan qui attend (B-0456)."""
+    quoi = attente_au_premier_plan(cmd)
+    if not quoi:
+        return None
+    return trad("attente au premier plan ({quoi}) : tant qu'elle dure, un message de l'humain reste en file. La "
+                "relancer en arrière-plan (`run_in_background`), ou suivre sa condition par l'outil `Monitor`, puis "
+                "rendre la main : la notification de sa fin ouvre le tour suivant. Une boucle de reprise courte, qui "
+                "dort moins de {n} secondes, passe (B-0456).", quoi=quoi, n=ATTENTE_MIN)
+
+
 # Le widget de questions de l'agent (B-0105) : l'humain y lit un texte brut,
 # sans liens à suivre, et n'y répond qu'à des options écrites par l'agent.
 QUESTIONS_AGENT = ("AskUserQuestion",)
@@ -2560,6 +2705,13 @@ def pre_tool_use(projet: config.Projet, entree: dict) -> int:
     if raison is None and autre is not None:
         raison = _raison_avant_outil(autre, entree, projet)
     if raison is None:
+        # Les liens que la fin de tour précédente a laissé passer, rendus à
+        # l'agent avec le résultat de l'outil (B-0464, ADR-0144, F-0028), sans
+        # décision : l'outil suit son cours, et ses invites de permission.
+        texte = liens_a_rendre(racine, entree)
+        if texte:
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": texte}},
+                             ensure_ascii=False))
         return 0
     tracer_refus(racine, "PreToolUse", f"{outil} — {raison}", entree.get("session_id", ""))
     return _refus(raison)
@@ -2591,6 +2743,11 @@ def _raison_avant_outil(projet: config.Projet, entree: dict, autre: config.Proje
 
     if outil == "Bash":
         raison = refus_bash(projet, args.get("command", ""), entree.get("cwd"))
+        if raison:
+            return refus(raison)
+        # Seul l'appel dit si la commande part en arrière-plan : le jugement
+        # d'une commande qu'un skill cite ne le voit pas (B-0456).
+        raison = None if args.get("run_in_background") else refus_d_attente(args.get("command", ""))
         if raison:
             return refus(raison)
 
@@ -2944,6 +3101,112 @@ REFUS_DU_CONTEXTE = frozenset({"contexte"})
 # La marque locale que `socle close` laisse à la clôture d'un lot : la fin
 # de tour suivante exige la feuille de route (B-0392).
 LOT_CLOS = ".socle/trace/lot-clos"
+# Les constats des liens d'une fin de tour qui ne bloque pas pour eux seuls,
+# gardés pour le tour suivant de la session (B-0464, ADR-0144) : un fichier
+# par session, nommé de son identifiant, dans le dossier de trace que git
+# ignore. Le hook avant outil les rend à l'agent, une fois.
+LIENS_GARDES = ".socle/trace/liens"
+# Ce que le hook avant outil rend au plus de ces constats : le contexte de
+# l'agent ne paie pas une liste sans fin.
+LIENS_RENDUS_MAX = 8000
+
+
+def _fichier_des_liens(racine: Path, session: str) -> Path | None:
+    """Le fichier des constats gardés pour `session` ; `None` sans
+    identifiant de session qui puisse nommer un fichier."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", session or ""):
+        return None
+    return racine / LIENS_GARDES / session
+
+
+def garder_les_liens(racine: Path, session: str, texte: str | None) -> None:
+    """Remplace les constats gardés de la session par `texte`, ou les
+    retire sans texte : chaque fin de tour de la session ne laisse que les
+    siens."""
+    p = _fichier_des_liens(racine, session)
+    if p is None:
+        return
+    try:
+        if texte:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(texte, encoding="utf-8")
+        else:
+            p.unlink(missing_ok=True)
+    except OSError:
+        pass  # sans constats gardés, l'humain les a lus dans le message de la fin de tour
+
+
+def liens_a_rendre(racine: Path, entree: dict) -> str | None:
+    """Le texte des constats que la dernière fin de tour de la session a
+    gardés, à rendre à l'agent au premier appel d'outil qui suit ; `None`
+    s'il n'y en a pas. Rendus une fois : le fichier se retire. L'appel d'un
+    sous-agent ne les prend pas : il porte la session de l'agent qui l'a
+    lancé, et `agent_id` (F-0029), et ces liens sont ceux du message de
+    l'agent principal. Le fichier se renomme avant d'être lu : de deux
+    appels parallèles, un seul les reçoit."""
+    if entree.get("agent_id"):
+        return None
+    p = _fichier_des_liens(racine, entree.get("session_id", ""))
+    if p is None or not p.is_file():
+        return None
+    pris = p.with_name(f"{p.name}.rendu-{os.getpid()}")
+    try:
+        p.rename(pris)
+        texte = pris.read_text(encoding="utf-8", errors="replace")
+        pris.unlink()
+    except OSError:
+        return None
+    if len(texte) > LIENS_RENDUS_MAX:
+        texte = texte[:LIENS_RENDUS_MAX].rstrip() + "\n…"
+    return texte.strip() or None
+
+
+def _raisons_des_liens(morts: list[str], sans_lien: list[str], gardes: bool = False) -> list[str]:
+    """Ce que l'agent lit des liens de son message : à la fin du tour qui
+    bloque pour une autre raison, ou, `gardes`, au tour suivant, d'un
+    message que la fin de tour a laissé passer."""
+    raisons = []
+    if morts:
+        liste = "\n".join(f"- {m}" for m in morts)
+        if gardes:
+            tete = trad("Ton message de la fin du tour précédent contenait des liens que l'humain ne pourra pas "
+                        "suivre : il lit dans la conversation ou sur GitHub, pas dans ton conteneur.\n{liens}",
+                        liens=liste)
+        else:
+            tete = trad("Ton dernier message contient des liens que l'humain ne pourra pas suivre : il lit dans la "
+                        "conversation ou sur GitHub, pas dans ton conteneur.\n{liens}", liens=liste)
+        raisons.append(tete + "\n" + trad(
+            "Donne un fichier par son permalien (`socle url <chemin|ID>`, après le push) ; n'écris entre accents "
+            "graves que des chemins qui existent dans ce dépôt, et ceux d'un autre dépôt sous la forme "
+            "`depot:chemin`."))
+    if sans_lien:
+        demandes, ids = ", ".join(sans_lien), " ".join(sans_lien)
+        if gardes:
+            raisons.append(trad("Ton message de la fin du tour précédent citait {demandes}, en attente de l'humain, "
+                                "sans son lien : il doit pouvoir l'ouvrir d'un clic. Donne-le avec la sortie de "
+                                "`socle url {ids}`.", demandes=demandes, ids=ids))
+        else:
+            raisons.append(trad("Ton dernier message cite {demandes}, en attente de l'humain, sans son lien : il doit "
+                                "pouvoir l'ouvrir d'un clic. Ajoute la sortie de `socle url {ids}`.",
+                                demandes=demandes, ids=ids))
+    return raisons
+
+
+def texte_des_liens_gardes(morts: list[str], sans_lien: list[str]) -> str:
+    """Ce que le hook avant outil rend à l'agent au tour suivant : les
+    constats, et ce qu'il en fait."""
+    return "\n\n".join(_raisons_des_liens(morts, sans_lien, gardes=True) + [trad(
+        "La fin de ce tour ne l'a pas relancé pour eux, et l'humain les a lus dans son message : redonne ces liens "
+        "corrigés dans ta prochaine réponse, sans redire le reste.")])
+
+
+def liens_pour_l_humain(morts: list[str], sans_lien: list[str]) -> str:
+    """Le message de la fin de tour qui laisse passer des liens que
+    l'humain ne pourra pas suivre : il les voit tout de suite."""
+    lignes = [f"- {m}" for m in morts] + [trad("- {id} : en attente, citée sans son lien", id=i) for i in sans_lien]
+    return trad("{n} lien(s) du dernier message que l'humain ne pourra pas suivre :\n{liens}\nLe tour n'est pas "
+                "relancé pour eux : l'agent les reçoit à son prochain appel d'outil, et les redonne corrigés.",
+                n=len(morts) + len(sans_lien), liens="\n".join(lignes))
 
 
 def marquer_lot_clos(racine: Path, ident: str):
@@ -2959,7 +3222,8 @@ def marquer_lot_clos(racine: Path, ident: str):
 
 def _refus_des_seuls_liens(racine: Path, session: str) -> bool:
     """La fin de tour précédente de cette session a-t-elle refusé le message
-    pour ses seuls liens, ou sa seule feuille de route ? Ce qu'elle a tracé
+    pour ses seuls liens, sa feuille de route ou le contexte de la session ?
+    Les liens n'y viennent plus qu'avec l'un des deux autres (B-0464). Ce qu'elle a tracé
     entre elle et celle-ci (`tracer_refus`) : ni un récap qui manque, ni une
     branche absente, ni un contrôle en échec."""
     if not session:
@@ -2995,9 +3259,11 @@ def exiger_recap(projet: config.Projet, entree: dict, avertissement: str | None 
                  contexte: tuple[int, int] | None = None) -> int:
     """Un tour où l'agent a agi se termine par un récap et deux lignes,
     `Pour toi :` et `Ensuite :`. Tout dernier message,
-    qu'il ait agi ou non, ne donne que des liens que l'humain peut suivre,
-    et ne recopie pas la feuille de route sous une autre forme que sa
-    sortie ; après la clôture d'un lot (`LOT_CLOS`), il la donne (B-0392) ;
+    qu'il ait agi ou non, ne donne que des liens que l'humain peut suivre :
+    ceux qu'il ne pourrait pas suivre ne relancent le tour qu'avec un autre
+    refus, sinon la fin de tour les lui dit et les garde pour le tour
+    suivant (B-0464, ADR-0144) ; il ne recopie pas la feuille de route sous
+    une autre forme que sa sortie ; après la clôture d'un lot (`LOT_CLOS`), il la donne (B-0392) ;
     sa prose est dans la langue du projet (B-0438). `contexte`, B et C lus
     dans la transcription : quand changer de session paie, l'agent le sait,
     une fois par session (ADR-0140). `avertissement`, celui des étapes rapides que la fin de tour vient de
@@ -3073,26 +3339,42 @@ def exiger_recap(projet: config.Projet, entree: dict, avertissement: str | None 
     # (ADR-0140) ; l'humain le lit à chaque tour dans `avertissement`.
     from socle import consumption as consommation
 
+    session = entree.get("session_id", "")
     lourd = (contexte is not None and not entree.get("stop_hook_active")
              and consommation.changer_de_session_paie(*contexte)
-             and not _contexte_deja_dit(racine, entree.get("session_id", "")))
-    if not (manque or morts or sans_lien or absentes or recopiee or resumee or sans_feuille or etrangere or lourd):
+             and not _contexte_deja_dit(racine, session))
+    # Les liens seuls ne relancent plus le tour (B-0464, ADR-0144) : quand un
+    # autre contrôle le relance, ses constats se joignent à la raison, et le
+    # tour relancé les corrige aussi ; quand le tour finit, la fin de tour
+    # les dit à l'humain et les garde pour le tour suivant de la session.
+    liens_vus = bool(morts or sans_lien)
+    bloque = bool(manque or absentes or recopiee or resumee or sans_feuille or etrangere or lourd)
+    relance = bool(entree.get("stop_hook_active"))
+    if not (liens_vus or bloque):
+        garder_les_liens(racine, session, None)
         if a_agi:
             retenir()
         return dire(None)
-    if entree.get("stop_hook_active"):
+    if relance or not bloque:
+        garder_les_liens(racine, session, texte_des_liens_gardes(morts, sans_lien) if liens_vus else None)
         if a_agi:
             retenir()
-        defauts = ([trad("sans {manque}", manque=trad(" ni ").join(manque))] if manque else []) + (
-            [trad("{n} lien(s) que l'humain ne pourra pas suivre", n=len(morts) + len(sans_lien))]
-            if morts or sans_lien else []) + (
-            [trad("{n} branche(s) à supprimer que l'origine n'a plus", n=len(absentes))] if absentes else []) + (
-            [trad("avec la feuille de route recopiée sous une autre forme que sa sortie")] if recopiee else []) + (
-            [trad("avec la feuille de route résumée sous sa ligne de titre")] if resumee else []) + (
-            [trad("sans la feuille de route, après la clôture d'un lot")] if sans_feuille else []) + (
-            [trad("écrite surtout en {autre}", autre=trad(humain.NOMS_DES_LANGUES[etrangere]))] if etrangere else [])
-        return dire({"systemMessage": trad("fin d'intervention {defauts}, malgré un rappel",
-                                           defauts=", ".join(defauts))})
+        textes = []
+        if bloque:
+            defauts = ([trad("sans {manque}", manque=trad(" ni ").join(manque))] if manque else []) + (
+                [trad("{n} branche(s) à supprimer que l'origine n'a plus", n=len(absentes))] if absentes else []) + (
+                [trad("avec la feuille de route recopiée sous une autre forme que sa sortie")] if recopiee else []) + (
+                [trad("avec la feuille de route résumée sous sa ligne de titre")] if resumee else []) + (
+                [trad("sans la feuille de route, après la clôture d'un lot")] if sans_feuille else []) + (
+                [trad("écrite surtout en {autre}", autre=trad(humain.NOMS_DES_LANGUES[etrangere]))]
+                if etrangere else [])
+            textes.append(trad("fin d'intervention {defauts}, malgré un rappel", defauts=", ".join(defauts)))
+        if liens_vus:
+            tracer(racine, "Stop-liens", session, ",".join(x for x, oui in (("liens", morts),
+                                                                           ("lien-de-demande", sans_lien)) if oui))
+            textes.append(liens_pour_l_humain(morts, sans_lien))
+        return dire({"systemMessage": "\n\n".join(textes)})
+    garder_les_liens(racine, session, None)
     raisons = []
     if manque:
         liste = "\n".join(humain.texte(humain.a_faire(projet)))
@@ -3112,18 +3394,7 @@ def exiger_recap(projet: config.Projet, entree: dict, avertissement: str | None 
             "Ce qui revient à l'humain, calculé maintenant :\n{liste}\n\n"
             "Prochaines étapes, selon le chantier actif :\n{suite}",
             manque=trad(" ni ").join(manque), liste=liste, suite=suite))
-    if morts:
-        raisons.append(trad(
-            "Ton dernier message contient des liens que l'humain ne pourra pas suivre : il lit dans la "
-            "conversation ou sur GitHub, pas dans ton conteneur.\n{liens}\nDonne un fichier par son permalien "
-            "(`socle url <chemin|ID>`, après le push) ; n'écris entre accents graves que des chemins qui existent "
-            "dans ce dépôt, et ceux d'un autre dépôt sous la forme `depot:chemin`.",
-            liens="\n".join(f"- {m}" for m in morts)))
-    if sans_lien:
-        raisons.append(trad(
-            "Ton dernier message cite {demandes}, en attente de l'humain, sans son lien : il doit pouvoir l'ouvrir "
-            "d'un clic. Ajoute la sortie de `socle url {ids}`.",
-            demandes=", ".join(sans_lien), ids=" ".join(sans_lien)))
+    raisons += _raisons_des_liens(morts, sans_lien)
     if recopiee or resumee or sans_feuille:
         pourquoi = []
         if recopiee:
@@ -3311,9 +3582,9 @@ def juger_avant_commit(projet: config.Projet, etage: str) -> int:
     base = base_du_commit(projet.racine)
     # On juge ce qui sera commité : l'index, figé en arbre par `write-tree`,
     # et non les fichiers sur disque, qui peuvent cacher un défaut indexé ou
-    # en montrer un qui ne sera pas commité.
+    # en montrer un qui ne sera pas commité ; ses garde-fous avec (ADR-0161).
     index = outils.arbre_de_l_index(projet.racine)
-    ctx = contexte.Contexte(projet, etage="git", base=base, tete=index, rapide=True)
+    ctx = contexte.Contexte(projet.juge_a(index), etage="git", base=base, tete=index, rapide=True)
     rapport = contexte.executer(ctx)
     if not rapport.reussi and mise_a_jour_en_cours(projet):
         # Une mise à jour pas encore commitée : le moteur neuf de l'arbre
@@ -3321,8 +3592,8 @@ def juger_avant_commit(projet: config.Projet, etage: str) -> int:
         # à la CI (ADR-0115).
         depart = outils.git(projet.racine, "rev-parse", "--verify", "-q", "HEAD", check=False).strip()
         if depart:
-            reference = contexte.executer(contexte.Contexte(projet, etage="git", base=base, tete=depart,
-                                                            rapide=True))
+            reference = contexte.executer(contexte.Contexte(projet.juge_a(depart), etage="git", base=base,
+                                                            tete=depart, rapide=True))
             _dire_mise_a_jour(ecarter_deja_commites(rapport, reference))
     if not rapport.reussi:
         tracer_refus(projet.racine, etage, ",".join(rapport.controles_en_echec()))
@@ -3709,7 +3980,7 @@ def code_sans_test(projet: config.Projet, message: str) -> str | None:
 
     base = outils.base_de_travail(projet.racine)
     index = outils.arbre_de_l_index(projet.racine)
-    ctx = contexte.Contexte(projet, etage="git", base=base, tete=index, rapide=True, message=message)
+    ctx = contexte.Contexte(projet.juge_a(index), etage="git", base=base, tete=index, rapide=True, message=message)
     r = Rapport()
     try:
         controles_tests.code_teste(ctx, r)
@@ -3821,8 +4092,8 @@ def plage_poussee(projet: config.Projet, lignes: list[str], arbre: bool = False)
     contexte.charger_controles()
     ids = [c.id for c in contexte.selectionner("ci", rapide=True) if c.base]
     for _, base, local, _ in _plages_qui_partent(projet, lignes):
-        ctx = contexte.Contexte(projet, etage="ci", base=base, tete=None if arbre else local, rapide=True,
-                                avant_push=True)
+        ctx = contexte.Contexte(projet if arbre else projet.juge_a(local), etage="ci", base=base,
+                                tete=None if arbre else local, rapide=True, avant_push=True)
         rapport.fusionner(contexte.executer(ctx, ids))
     return rapport
 
@@ -3937,19 +4208,20 @@ def git_pre_push(projet: config.Projet) -> int:
     # On juge ce qui part : le dernier commit, et non l'arbre, dont un
     # changement non commité ne part pas. Une mise à jour en session cloud y
     # laisse ses fichiers protégés en attendant la validation de l'humain,
-    # que la demande poussée ici lui permet de lire (B-0115).
+    # que la demande poussée ici lui permet de lire (B-0115). Les garde-fous
+    # qui jugent sont ceux de ce commit, pas ceux de l'arbre (ADR-0161).
     tete = outils.git(projet.racine, "rev-parse", "HEAD", check=False).strip() or None
     # Ce qui part se juge pour les branches qui le reçoivent : une branche
     # jetable extraite qu'on pousse ailleurs ne relâche rien (D-0087).
-    ctx = contexte.Contexte(projet, etage="git", base=base, tete=tete, rapide=True,
+    ctx = contexte.Contexte(projet.juge_a(tete), etage="git", base=base, tete=tete, rapide=True,
                             branches=branches_envoyees(lignes))
     rapport = contexte.executer(ctx)
     if not rapport.reussi and base and tete and mise_a_jour_en_cours(projet):
         # Une mise à jour pas encore commitée : le moteur neuf de l'arbre
         # juge aussi la base, et ce qu'il y trouve déjà est laissé à la CI
         # (ADR-0115).
-        reference = contexte.executer(contexte.Contexte(projet, etage="git", base=base, tete=base, rapide=True,
-                                                        branches=branches_envoyees(lignes)))
+        reference = contexte.executer(contexte.Contexte(projet.juge_a(base), etage="git", base=base, tete=base,
+                                                        rapide=True, branches=branches_envoyees(lignes)))
         _dire_mise_a_jour(ecarter_deja_commites(rapport, reference))
     for constat in plage_poussee(projet, lignes).constats:
         if constat not in rapport.constats:

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0113-admettre-sans-test-de-regression-le-commit-7e2f046.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-10"
+canal = "conversation"
+citation = "D0113 valider"
+empreinte = "sha256:c7ddee70a59a56630757d8b886e084a360ae970f30f44a0b11173610bd60bcbc"

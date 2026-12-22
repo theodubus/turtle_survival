@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0123-les-doublons-des-apercus-de-la-planche-11-traites.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-13"
+canal = "conversation"
+citation = "c'est bon pour les commandes\n\npour les doublons à retirer sans lien ni visuel ou explication c'est compliqué pour moi de décider, tu peux aussi faire traiter ça par la session suivante"
+empreinte = "sha256:2250e9f7d0bc02c7dceb523b7fe80b4d6195425cd0aae16f60906caab014e510"

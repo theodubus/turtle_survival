@@ -88,7 +88,8 @@ Right after the installation:
    merged branch then deletes itself. The agent's branches that the
    default branch or its pushed working branch already contains, the agent
    deletes itself (`socle prune-branches`), after checking on the origin,
-   at that very moment, that they have not moved; a line of the policy
+   at that very moment, that they have not moved and that no pull request
+   not merged yet starts from them; a line of the policy
    takes this from it (`prune_branches = false`, section
    `[irreversible]`). The state reports the others to you: yours those
    branches already contain, and those the origin refused to let the agent
@@ -198,9 +199,12 @@ For you: Copy the training data to a hard
 In reserve: 12 needs, 2 of them high priority
 ```
 
-With `--format markdown`, the same text comes in a code block: this is
-how the conversation and the summary of each CI run give it, aligned, on
-a phone as elsewhere.
+With `--format markdown`, the same text comes in a code block marked
+`diff`, which a phone scrolls, where it rewraps a block marked `text` at
+its width: each entry stays on its line, unwrapped, and a milestone's
+needs come 3 spaces in, under the bracket of its count, instead of
+aligned under its title. This is how the conversation and the summary of
+each CI run give it.
 The agent gives it to you as is, without your having to ask: the end of
 turn refuses a message that copies its steps in another form, without
 its title line (a `[1/4]` count next to an identifier, or three steps
@@ -263,6 +267,30 @@ dismissed.
 review passes and their blockers: a new session that resumes the batch
 reads there where its review stands.
 
+**The direction review.** Tracking the backlog says whether tasks move
+forward, not whether they serve the project's goal. Every five closed
+batches, the `[direction_review] every_batches` setting of the
+guardrails, the state says the direction review is due; it is also held
+when a milestone closes, or when you ask for it. A reviewer without
+context receives its file (`python3 .socle/socle direction`): the window
+since the last review, what changed in the backlog since then (entries
+opened and closed, needs reopened, batches pushed back, the reserve), the
+files where the project writes its goal, its own inputs, and the commands
+for the rest. Its own inputs are measures of the project's domain, the
+strength of a game engine or the accuracy of a model, that its adapter
+declares, each a command that reads measures already taken or a file to
+read (the [adapters specification](adapters/README.md), its section on
+the direction review's inputs): only the human writes them, like the
+whole adapter. It judges
+whether the effort goes towards that goal, and the substance: loops from
+one batch to the next, blind spots, improvements nobody proposes. It
+returns at most three suggestions, with
+their evidence, that the agent checks and then gives you: you keep or set
+aside each one, and nothing enters the backlog without your agreement.
+The review's journal entry carries the `direction-review` field, from
+which the state counts the batches of the next one. Lowering the rhythm
+is free; raising it requires a validated request.
+
 **Delivering.** By default, the agent does everything on one development
 branch and keeps only one pull request open, to which each finished batch
 is added: merge it whenever you want, once its CI is green. One pull
@@ -288,7 +316,10 @@ repos/<owner>/<repo>/pulls/<n>/merge -f sha=<its head>`: the origin's
 repository, written out, and its head commit, which it has pushed;
 GitHub then merges only the pull request whose head it is.
 `gh pr merge`, any other `PUT`, `PATCH` or `DELETE` through `gh api`,
-force push and push to the default branch stay refused. The line freezes the list: a tool the
+force push and push to the default branch stay refused, except correcting
+the title and description of one of the repository's pull requests,
+allowed under any policy: `gh api -X PATCH repos/<owner>/<repo>/pulls/<n>`,
+with only the `title` and `body` fields. The line freezes the list: a tool the
 engine later adds to its own is not refused in the project until you have
 copied it into the line, which the release note that adds it will say.
 Removing the line gives the merge back to the human.
@@ -315,20 +346,27 @@ this time itself, on the usage of the two windows that the agent reads
 in Claude Code and the measured cost of the last batches: the agent
 records the usage of each window at a batch's start and closure (`socle
 start`, `socle close`), and notes in the journal what it cost; the
-handoff states the figures it leaves on. The chain
-stops without you, and the recap tells you to ask for the resumption, when the
-next batch has no ready task (a decision is up to you, for example),
+handoff states the figures it leaves on. A time you ask it for (“after the
+reset”) is written as is, in place of its own. The chain
+stops without you, and the recap tells you to ask for the resumption, when
+nothing moves without you (a decision is up to you, for example),
 after two batches run without a message from you, or if Claude Code
-refuses to create the session. The **prompt to copy**: you open a new
+refuses to create the session. A session that ends its turn waiting for
+your answer first prepares its handoff: you answer in the same session,
+or in a new one, by writing "resume" there, then your answer. The
+**prompt to copy**: you open a new
 session whenever you want, from one account or another, and ask there
 for the resumption: "resume", "continue", or any other message that says
 so; it is the mode of whoever has several accounts or wants to keep
 control. To change the mode, tell the agent (“switch to the
 prompt to copy”, “go back to the scheduled session”): it writes it in the
-active work, and switching to the prompt to copy cancels what is
-scheduled, giving you the link of each cancelled session. To stop a
-scheduled session without changing the mode: write "stop" in the session
-that scheduled it, or delete its task from the list of scheduled tasks
+directives, and switching to the prompt to copy cancels what is
+scheduled, giving you the link of each cancelled session. To ask for the
+other mode just once, say “manual” or “auto”, and your mode does not
+change: “manual” cancels the scheduled session, whose handoff is resumed as
+is, from another account for instance; “auto” makes the sessions chain until
+your next message, two batches at most. To stop a scheduled session
+yourself: write "stop" in the session that scheduled it, or delete its task from the list of scheduled tasks
 of your account and archive the session. In both modes, the agent
 writes its handoff in the memory (`python3 .socle/socle handoff write`),
 commits and pushes it, before any merge: when it merges its pull request
@@ -359,8 +397,15 @@ without you, a decision, an action or a blocker that the subject names;
 agent sets it at the end of each turn that acts (`python3 .socle/socle
 session-title`). A session woken by its scheduled handoff archives the
 finished sessions that preceded it in the chain: your list keeps the
-finished session just before a scheduled one, or the last one of a
-finished chain.
+finished session just before a scheduled one. When you ask for the
+resumption yourself (“reprends”), the new session archives the chain
+that wrote the handoff, including the one that was waiting for you. In
+both cases, it then archives the other finished sessions of the project,
+even if a question was waiting for you there: the session that resumes
+gives it to you again. A session you open with no handoff to take over, by
+pasting a report into it for example, also archives the finished sessions
+of the project, on its first turn that acts; it leaves those where an
+answer from you is awaited.
 
 A prototype not meant to be merged is done on a disposable branch, named
 `proto/…` (or with another prefix declared in `[branches] disposable` of the
@@ -413,11 +458,12 @@ word for word.
   its options.
 - `approve` is the only answer that authorises an action reserved to the
   human.
-- A test it names, deleted or whose expected value changes, or a protected
-  file it cites, may come before your answer: if the default branch
-  requires the socle's CI, it is committed and pushed under the request
-  pushed as is, the CI refusing it until your answer, and you read it in
-  the pull request; otherwise, it waits in the agent's working tree.
+- A test it names, deleted or whose expected value changes, a protected
+  file it cites, or a loosened guardrail whose key it cites, may come
+  before your answer: if the default branch requires
+  the socle's CI, it is committed and pushed under the request pushed as
+  is, the CI refusing it until your answer, and you read it in the pull
+  request; otherwise, it waits in the agent's working tree.
 - `insufficient-context` sends the request back to the agent, which
   rewrites it.
 - From a terminal:
@@ -568,8 +614,9 @@ refused, the commit leaves its changes in the index, and `git commit`
 resumes it. A merge commit is judged against the base it will have once
 made. During a `git rebase`, prepare-commit-msg judges nothing, and `git
 am` runs none of these hooks: their commits are judged at push, by the pre-push hook, which judges the
-range being sent, then in CI. The human's commits go only through the
-hooks git runs.
+range being sent, then in CI. Each judges with the guardrails and the
+adapters of what it judges, the index or the commit being sent, not with those the working tree
+keeps uncommitted. The human's commits go only through the hooks git runs.
 
 **Measuring what a session cost.** When a Claude Code session used up
 its usage limits faster than expected, or before changing the way a
@@ -587,6 +634,15 @@ options change; readings of the five-hour window, given by
 report carries only aggregates, never a text of the conversation.
 Under another agent than Claude Code, the command finds nothing to
 read.
+
+**Knowing whether to update.** The version number says so: the last digit
+goes up for fixes that ask nothing, and can wait; the second one, when the
+update is worth it or asks for something. At the start of a session, the
+state reads the published versions; when one of them is worth it, the agent
+tells you in one line, and installs it only if you ask: "update the socle".
+Nothing shows when up to date, offline, or in a project whose origin is not
+online. A project's version can be read in `.socle/engine.lock`, on GitHub
+too.
 
 **Updating the socle.** Run the installation command again from an
 up-to-date clone of the engine (`git clone --depth 1
@@ -612,13 +668,18 @@ agent puts a request that cites each changed protected file with its
 fingerprint (`socle new request "<decision>" --protected` writes them), and
 the human approves it in the conversation; each file takes
 one line there, its path and its fingerprint with nothing else, which the
-request's budget does not count. Pushed alone first, the request is judged
+request's budget does not count. A protected file the human committed
+themselves on a branch of their own, from GitHub's web editor for instance,
+is requested before that branch is merged, with its fingerprint there:
+`--protected --from origin/<branch>`. Pushed alone first, the request is judged
 by the CI with the previous engine, which may still count these lines and
 refuse it: that refusal stops once the protected files are committed, with
 the new engine. If the default
 branch requires the socle CI, the agent commits and pushes these files as
 soon as the request is pushed: the CI stays red until the approval, and the
-human reads them in the pull request before answering. The engine's
+human reads them in the pull request before answering. A guardrail the
+update forces to loosen, a budget for instance, goes the same way if the
+request cites its key. The engine's
 public repository is cloned without being added to the session. An update
 keeps the project's guardrails as they are, and names the settings that
 have appeared in the template since: the agent declares there the ones the
@@ -826,7 +887,10 @@ judge it on push. Before concluding, `python3 .socle/socle verify --fast`
 passes (the `Stop` hook checks it). The state computes what is up to the
 human; the `Stop` hook refuses to conclude without the two lines. A file
 to read, or a pull request, is given by its link: the human reads in the
-conversation or on GitHub, not in the agent's container. What the agent
+conversation or on GitHub, not in the agent's container. The end of turn
+also recalls it for what “For you” gives them to do: a branch to delete,
+with the repository's branches page, a file, with its permalink or its
+edit page (`socle url --edit <path>`). What the agent
 never does, hooks refuse: complete a head SHA, invent an identifier or a
 reference: the hook refuses them; bypass a hook (`--no-verify`): the
 agent's hook refuses it on the project's repository, and the CI runs
@@ -837,7 +901,9 @@ hook refuses it.
 findings are fixed: once pushed, a decision and a journal entry are no
 longer rewritten. The agent waits for the CI of the pushed commit
 (`gh run list --commit <sha>`): the "CI" line of the state follows the
-head.
+head. It waits in the
+background, control handed back: in the foreground, a message from the
+human would stay queued for as long as it lasts.
 
 **The `socle-resume` skill.** A usage limit of the account, over five
 hours or seven days, cuts the session off; the agent then resumes only at

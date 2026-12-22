@@ -6,7 +6,9 @@
 L'humain met la planche 9 de côté sans rien trancher (D-0102) : il
 décidera après avoir vu ce que permet le Bowser classique, la planche 11
 (T-0066), dont les frames pourront servir, recolorées, à créer celles qui
-manquent à Dark Bowser. Ce qu'il dira alors : si les onze aperçus de
+manquent à Dark Bowser. Le 10 décembre (D-0112), il le redit : la
+planche 9 attend que la 11 soit terminée, pour y recycler des frames de
+la 11 et créer les images qui manqueront à la 9. Ce qu'il dira alors : si les onze aperçus de
 `sources/apercus/dark-bowser/` correspondent à leur titre (T-0064,
 J-2026-12-05-D), et quoi extraire de la planche 9 (T-0062).
 

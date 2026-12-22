@@ -194,6 +194,11 @@ def cmd_new(args) -> int:
         print(trad("`--questions` ne vaut que pour une demande (`request`)"), file=sys.stderr)
         return 2
     empreintes = None
+    depuis = getattr(args, "from_ref", None)
+    if depuis is not None and not getattr(args, "protected", False):
+        print(trad("`--from` ne vaut qu'avec `--protected` : il dit d'où viennent les fichiers protégés à approuver"),
+              file=sys.stderr)
+        return 2
     if getattr(args, "protected", False):
         if type_ != "D":
             print(trad("`--protected` ne vaut que pour une demande (`request`)"), file=sys.stderr)
@@ -201,7 +206,13 @@ def cmd_new(args) -> int:
         # B-0434 : la demande qui approuve une mise à jour reçoit ses lignes
         # d'empreinte, sans recopie à la main ; sans fichier à approuver,
         # rien ne s'écrit.
-        empreintes = lignes_d_empreinte(projet)
+        if depuis is not None:
+            empreintes, refus = lignes_d_empreinte_a(projet, depuis)
+            if refus:
+                print(refus, file=sys.stderr)
+                return 2
+        else:
+            empreintes = lignes_d_empreinte(projet)
         if not empreintes:
             print(trad("refus : `--protected` sans fichier protégé à approuver : aucun n'a changé depuis le dernier "
                        "commit sans validation ni demande en attente"), file=sys.stderr)
@@ -555,8 +566,9 @@ def cmd_url(args) -> int:
 
     projet = _projet(args)
     code = 0
+    donner = liens.page_de_modification if getattr(args, "edit", False) else liens.lien
     for cible in args.cibles:
-        url, avertissement = liens.lien(projet, cible)
+        url, avertissement = donner(projet, cible)
         if avertissement:
             print(f"{cible} : {avertissement}", file=sys.stderr)
         if url is None:
@@ -564,6 +576,16 @@ def cmd_url(args) -> int:
             continue
         print(f"[{cible}]({url})")
     return code
+
+
+def cmd_direction(args) -> int:
+    """Le dossier de la revue de cap (B-0466) : ce que reçoit le relecteur,
+    qui n'a pas la conversation. Le moteur ne le lance pas : le skill
+    `socle-direction-review` dit comment."""
+    from socle import direction
+
+    print(direction.dossier(_projet(args)), end="")
+    return 0
 
 
 def cmd_review(args) -> int:
@@ -767,6 +789,57 @@ def lignes_d_empreinte(projet) -> list[str]:
         nouvelle = empreinte.courte(empreinte.fichier(p)) if p.is_file() else empreinte.supprime(lg)
         lignes.append(f"- `{f}` {nouvelle}")
     return lignes
+
+
+def lignes_d_empreinte_a(projet, ref: str) -> tuple[list[str], str]:
+    """Les lignes d'empreinte des fichiers protégés que fusionner `ref`, une
+    branche ou un commit de l'humain, apporterait à la tête : chacun avec son
+    empreinte à cette référence, celle que `protege.fichiers` attendra une
+    fois la fusion faite, ou le mot du projet pour un fichier qu'elle
+    supprime ; et le refus, vide sinon (B-0483).
+
+    Un fichier compte si la référence l'a changé depuis son ancêtre commun
+    avec la tête, et s'il diffère encore de la base contre laquelle la fusion
+    se jugera (ADR-0121, point 4) : ce qu'une branche partie d'une branche
+    par défaut plus récente en apporte y est déjà approuvé. Changé aussi de
+    ce côté, il n'aurait, fusionné, l'empreinte d'aucun des deux : refusé."""
+    from socle import context as contexte, fingerprint as empreinte, memory as memoire
+    from socle.checks_ratchet import suit_son_gabarit
+
+    racine = projet.racine
+    if not outils.a_des_commits(racine) or not outils.rev_existe(racine, ref):
+        return [], trad("refus : `--from {ref}` : ni une branche ni un commit que ce clone connaît ; `git fetch "
+                        "origin`, puis la nommer `origin/<branche>`", ref=ref)
+    sha = outils.resoudre(racine, ref)
+    ancetre = outils.git(racine, "merge-base", "HEAD", sha, check=False).strip()
+    if not ancetre:
+        return [], trad("refus : `--from {ref}` : aucun ancêtre commun avec la tête dans ce clone (`git fetch "
+                        "--unshallow` s'il est partiel)", ref=ref)
+    defaut = outils.branche_par_defaut(racine)
+    base = (outils.git(racine, "merge-base", defaut, "HEAD", sha, check=False).strip() if defaut else "") or ancetre
+    ctx = contexte.Contexte(projet, base=ancetre, tete=sha)
+    motifs = sorted({m for p in (projet, ctx.projet_base, config.Projet.charger(racine, sha))
+                     for m in p.chemins_proteges()})
+    lg = langue.du_projet(projet)
+    lignes, des_deux_cotes = [], []
+    for f in outils.filtrer(ctx.changes, motifs):
+        if (memoire.est_reponse(f) or suit_son_gabarit(ctx, f) is not None
+                or (projet.mode == config.MODE_AMONT and f.startswith(projet.dossier_moteur + "/socle/"))):
+            continue  # ce que `protege.fichiers` laisse passer sans demande
+        texte, ici = outils.lire_a(racine, sha, f), outils.lire_a(racine, "HEAD", f)
+        if texte in (ici, outils.lire_a(racine, base, f)):
+            continue
+        if ici != outils.lire_a(racine, ancetre, f):
+            des_deux_cotes.append(f)
+        nouvelle = empreinte.supprime(lg) if texte is None else empreinte.courte("sha256:" + outils.sha256(texte))
+        lignes.append(f"- `{f}` {nouvelle}")
+    if des_deux_cotes:
+        return [], trad("refus : `--from {ref}` : {liste} a changé aussi sur cette branche, et n'aurait pas, une fois "
+                        "fusionné, l'empreinte qu'il a à cette référence ; l'humain refait son changement sur la "
+                        "version de cette branche, poussée", ref=ref, liste=", ".join(f"`{f}`" for f in des_deux_cotes))
+    if not lignes:
+        return [], trad("refus : `--from {ref}` : cette référence ne change aucun fichier protégé à approuver", ref=ref)
+    return lignes, ""
 
 
 def _auteur(projet) -> str:
@@ -1016,6 +1089,9 @@ def cmd_handoff(args) -> int:
     if args.usage or args.cost:
         print(trad("`socle handoff check` : --usage et --cost vont avec `write --scheduled`"), file=sys.stderr)
         return 2
+    if args.start:
+        print(trad("`socle handoff check` : --start va avec `write --scheduled`"), file=sys.stderr)
+        return 2
     if args.ref or args.head or args.since:
         if not args.ref or not args.head:
             print(trad("`socle handoff check` : --ref et --head vont ensemble, --since avec eux ; sans argument, la "
@@ -1082,8 +1158,10 @@ def cmd_handoff(args) -> int:
 def cmd_session_title(args) -> int:
     """Le nom d'une session cloud (B-0442, module `sessions`) : l'agent le
     pose par `set_session_title`, à la fin de chaque tour qui agit (skill
-    `socle-resume`)."""
-    from socle import sessions
+    `socle-resume`). Avec `running`, le statut du premier tour, une session
+    cloud ouverte sans passation reçoit en plus, une fois et sur la sortie
+    d'erreur, la règle qui archive les sessions terminées (ADR-0159)."""
+    from socle import handoff as passation, sessions
 
     projet = _projet(args)
     try:
@@ -1094,6 +1172,9 @@ def cmd_session_title(args) -> int:
     except sessions.NomRefuse as refus:
         print(trad("`socle session-title` : {raison}", raison=refus), file=sys.stderr)
         return 2
+    consigne = passation.archivage_sans_passation(projet) if args.status == "running" else None
+    if consigne:
+        print(consigne, file=sys.stderr)
     return 0
 
 
@@ -1124,6 +1205,13 @@ def _chiffres_du_depart(args) -> dict | None:
                        "semaine (`25,6`)", valeur=args.cost) + note, file=sys.stderr)
             return None
         res["cout"] = cout
+    if getattr(args, "start", None):
+        try:
+            res["demande"] = passation.lire_heure(args.start)
+        except ValueError:
+            print(trad("--start {valeur} : l'heure de départ demandée, en secondes depuis 1970 ou en heure ISO, en "
+                       "UTC (`2026-12-17T03:25:00Z`)", valeur=args.start), file=sys.stderr)
+            return None
     return res
 
 
@@ -1177,7 +1265,7 @@ def cmd_checks(args) -> int:
 GROUPES = {
     a_traduire("pour l'humain"): ["help", "install", "init", "state", "roadmap", "consumption", "answer", "decision",
                                   "approve", "reviewed", "private install"],
-    a_traduire("pour l'agent"): ["new", "show", "url", "review", "verify", "check", "next-id", "private",
+    a_traduire("pour l'agent"): ["new", "show", "url", "review", "direction", "verify", "check", "next-id", "private",
                                  "mutation-verdict", "mutation-run", "renumber", "archive", "start", "close",
                                  "handoff", "session-title", "prune-branches", "checks"],
     a_traduire("internes (hooks, CI, moteur)"): ["hook", "ci", "selftest", "fingerprint"],
@@ -1323,6 +1411,9 @@ def analyseur() -> tuple[argparse.ArgumentParser, dict[str, str]]:
     s.add_argument("--protected", action="store_true",
                    help=trad("avec `request` : écrit dans « Éléments cités » chaque fichier protégé à approuver, "
                              "son chemin et son empreinte nouvelle, sur sa ligne"))
+    s.add_argument("--from", dest="from_ref", metavar="REF",
+                   help=trad("avec `--protected` : les fichiers protégés que l'humain a commités lui-même sur cette "
+                             "branche ou ce commit, à leur empreinte là-bas, avant de la fusionner"))
     s.add_argument("--need", metavar="B-NNNN", help=trad("avec `task` : le besoin ouvert que la tâche sert"))
     s.add_argument("--task", metavar=trad("TITRE"), help=trad("avec `need` : crée aussi sa tâche, quand la "
                                                              "correction est évidente"))
@@ -1365,6 +1456,9 @@ def analyseur() -> tuple[argparse.ArgumentParser, dict[str, str]]:
 
     s = sp.add_parser("url", help=trad("le permalien d'un fichier ou d'une entrée, à donner à l'humain"))
     s.add_argument("cibles", nargs="+", metavar="chemin|ID")
+    s.add_argument("--edit", action="store_true",
+                   help=trad("la page de modification d'un fichier sur la branche par défaut, où l'humain l'écrit "
+                             "sur GitHub"))
     s.set_defaults(f=cmd_url)
 
     s = sp.add_parser("review", help=trad("le dossier de la revue adversariale d'un lot, pour un relecteur sans "
@@ -1385,6 +1479,10 @@ def analyseur() -> tuple[argparse.ArgumentParser, dict[str, str]]:
                                                              "au-delà des fichiers touchés ; refusé pour un lot "
                                                              "qui touche un garde-fou"))
     s.set_defaults(f=cmd_review)
+
+    s = sp.add_parser("direction", help=trad("le dossier de la revue de cap, pour un relecteur sans contexte qui "
+                                             "juge si le projet va vers son but"))
+    s.set_defaults(f=cmd_direction)
 
     s = sp.add_parser("answer", help=trad("répondre à une demande ; l'agent y relaie (--relayed) ta réponse "
                                           "donnée dans la conversation"))
@@ -1517,8 +1615,8 @@ def analyseur() -> tuple[argparse.ArgumentParser, dict[str, str]]:
     s.add_argument("--waiting", metavar="TEXTE", help=trad("avec `write` : ce qui attend (un compte rendu, une "
                                                            "CI, une demande) ; « rien » par défaut"))
     s.add_argument("--scheduled", action="store_true", help=trad("avec `write` : pour une session programmée, "
-                                                                 "refusé à la borne de la chaîne ou sans tâche "
-                                                                 "prête au prochain lot"))
+                                                                 "refusé à la borne de la chaîne ou quand rien "
+                                                                 "n'avance sans l'humain"))
     s.add_argument("--usage", metavar="5H@REMISE,SEMAINE@REMISE",
                    help=trad("avec `write --scheduled`, exigé : l'utilisation de chaque fenêtre en %, et sa remise "
                              "à zéro (secondes depuis 1970, ou heure ISO en UTC), d'où se calcule l'heure de "
@@ -1526,6 +1624,10 @@ def analyseur() -> tuple[argparse.ArgumentParser, dict[str, str]]:
     s.add_argument("--cost", metavar="5H,SEMAINE",
                    help=trad("avec `write --scheduled` : le coût du prochain lot, en points de chaque fenêtre ; par "
                              "défaut, le plus grand des trois derniers lots clos mesurés"))
+    s.add_argument("--start", metavar="HEURE",
+                   help=trad("avec `write --scheduled` : l'heure de départ que l'humain demande (secondes depuis "
+                             "1970, ou heure ISO en UTC), écrite à la place de celle qui se calcule ; refusée "
+                             "passée"))
     s.add_argument("--ref", help=trad("avec `check`, pour la garde seule : la branche distante de la passation"))
     s.add_argument("--head", metavar="SHA", help=trad("avec `check`, pour la garde seule : sa tête à la passation"))
     s.add_argument("--since", metavar="HEURE", help=trad("avec `check`, pour la garde seule : l'heure de la "
@@ -1545,8 +1647,9 @@ def analyseur() -> tuple[argparse.ArgumentParser, dict[str, str]]:
                                                          "secondes depuis 1970) ; par défaut, le premier "
                                                          "enregistrement de sa transcription"))
     s.add_argument("--next", metavar="HEURE", help=trad("avec `done` : l'heure de la suite programmée, `→ <heure>`"))
-    s.add_argument("--batch", metavar="L-NNNN", help=trad("le lot ; par défaut, le lot en cours, ou le prochain pour "
-                                                          "`scheduled`"))
+    s.add_argument("--batch", metavar="L-NNNN|none", help=trad("le lot ; par défaut, le lot en cours, ou le prochain "
+                                                               "pour `scheduled` ; `none` : aucun, pour une session "
+                                                               "hors lot, comme une mise à jour du socle"))
     s.add_argument("--tz", metavar="FUSEAU", help=trad("le fuseau de l'humain (IANA) ; par défaut, `[sessions] "
                                                        "timezone` des garde-fous, sinon celui de la machine"))
     s.set_defaults(f=cmd_session_title)

@@ -168,6 +168,69 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   mise à jour ; l'installeur dit les notes que la copie n'avait pas), à la
   mise à jour du 16 décembre (J-2026-12-16-B).
 
+## 2026-12-09 — La fin de tour ne voit pas un récap écrit dans une autre langue que celle du projet
+
+- **Vu** : J-2026-12-09-P.
+- **Ce qui se passe** : les instructions du projet veulent les messages et
+  les récaps en français, « même si l'outil relance en anglais ». Pendant
+  une session de Claude Code, l'agent a écrit plusieurs récaps en anglais,
+  seules leurs lignes « Pour toi » et « Ensuite » en français ; la fin de
+  tour les a laissés passer. L'humain l'a relevé.
+- **La cause** : la fin de tour exige le récap et ses deux lignes, et juge
+  les liens du message, mais pas la langue du reste ; les notifications,
+  les retours des hooks et les résultats des outils arrivent en anglais
+  et entraînent l'agent.
+- **Ce qui le corrigerait** : que la fin de tour juge la langue du dernier
+  message (une part de mots outils de la langue du projet, hors code et
+  citations), et demande de le redire dans la langue du projet ; ou que les
+  rappels du socle injectés en session le redisent.
+- **Reporté** : non.
+- **Corrigé** : par la note 2026-12-15-a (la fin de tour refuse un message
+  écrit surtout dans une autre langue), à la mise à jour du 16 décembre
+  (J-2026-12-16-B).
+
+## 2026-12-13 — La règle du changement de session ne couvre pas un nouveau tour de retours de l'humain dans un lot ouvert
+
+- **Vu** : J-2026-12-13-A, D-0121.
+- **Ce qui se passe** : le 12 décembre, l'humain a envoyé un nouveau tour
+  de retours sur des aperçus à une session dont le contexte dépassait déjà
+  395 000 jetons (lu dans la transcription à 12 h 25, heure de Paris).
+  L'agent a traité ce tour sur place, une centaine d'appels de plus, revue
+  comprise. L'humain : « Le socle ne dit pas de changer de session dans ces
+  cas là ? ».
+- **La cause** : le critère de `socle-batch` (« La consommation » : (C − B)
+  × N sous 5 millions de jetons) ne se pose qu'« à la fin d'un lot ». Le lot
+  était ouvert, attendant les retours de l'humain ; le tour suivant n'était
+  donc pas un lot suivant, et rien n'a fait faire le calcul, qui aurait
+  donné quelque 30 millions. Ni l'état ni la fin de tour ne disent la
+  taille du contexte.
+- **Ce qui le corrigerait** : que la règle vaille aussi au début de chaque
+  tour qui reprend un lot sur un message de l'humain, et que l'état
+  (`socle state`, rejoué au réveil) imprime C et le produit estimé, avec un
+  avertissement quand changer paie.
+- **Reporté** : non.
+- **Corrigé** : par la note 2026-12-15-b (la fin de tour dit quand changer
+  de session paie ; `socle-batch` pose le critère au début d'un tour qui
+  reprend un lot), à la mise à jour du 16 décembre (J-2026-12-16-B).
+
+## 2026-12-13 — Le contrôle des liens tient pour mort un lien relatif suivi d'un paramètre (`?v=`)
+
+- **Ce qui s'est passé** : pour qu'une image change d'adresse quand son
+  contenu change, la page des aperçus a écrit ses GIF `04-nage.gif?v=de0fc1f5`.
+  `memoire.references` refuse le commit : « lien mort : 04-nage.gif?v=… ». Le
+  fichier existe ; GitHub le sert avec ou sans le paramètre.
+- **La cause** : `_verifier_lien` retire l'ancre (`#…`) de la cible, pas un
+  paramètre (`?…`), et cherche un fichier nommé avec lui.
+- **Le contournement pris** : une balise `<img src="…?v=…">`, que le contrôle
+  ne lit pas ; le lien reste vivant, mais il n'est plus vérifié. Retiré
+  ensuite, l'essai n'ayant rien réglé (J-2026-12-13-J).
+- **Ce qui le corrigerait** : retirer aussi `?…` de la cible avant de
+  chercher le fichier, comme l'ancre.
+- **Corrigé** : par la note 2026-12-14-a (le contrôle des liens retire le
+  paramètre d'un lien relatif), à la mise à jour du 16 décembre
+  (J-2026-12-16-B).
+
+
 ## 2026-12-16 — Le skill de mise à jour ne dit pas quoi faire d'une pull request ouverte par une autre session
 
 - **Vu** : J-2026-12-16-A.
@@ -236,4 +299,96 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Ce qui le corrigerait** : ne lancer sur `push` que la branche par
   défaut, ou annuler le doublon (`concurrency`), si rien ne lit le
   résultat du `push` d'une branche de travail.
+- **Reporté** : non.
+
+## 2026-12-21 — La garde refuse la reprise après une mise à jour du socle fusionnée pendant que la passation attendait
+
+- **Vu** : J-2026-12-21-A.
+- **Ce qui se passe** : la mise à jour du socle s'est faite depuis `main`,
+  en une seconde pull request (D-0127), pendant qu'une passation attendait
+  sur une autre branche ; elle a été fusionnée le 16 décembre. Le 17, la
+  garde refuse la reprise : `origin/main` porte trois commits datés
+  d'après la passation qui touchent `memory/` sans être dans sa branche,
+  donc « une autre session travaille sur le projet ».
+- **La cause** : `juger` (`.socle/engine/socle/handoff.py`) compte tout
+  commit hors fusion d'une branche distante, la branche par défaut
+  comprise, sans distinguer un travail fini et fusionné d'une session
+  active ; rien ne permet de passer outre sur la parole de l'humain.
+- **L'effet** : la reprise s'arrête ; l'humain confirme à la main ce que
+  le dépôt montre, et une autre session doit fusionner `main` dans la
+  branche de la passation et la réécrire.
+- **Ce qui le corrigerait** : pour les commits déjà dans la branche par
+  défaut, ne pas refuser, mais dire de la fusionner dans la branche de la
+  passation à la reprise ; et que `socle-update` prévienne qu'une mise à
+  jour faite hors de la branche d'une passation en attente fera refuser sa
+  reprise, ou la fasse sur cette branche.
+- **Reporté** : non.
+
+## 2026-12-22 — `prune-branches` propose de supprimer la branche d'une pull request ouverte
+
+- **Vu** : J-2026-12-22-A.
+- **Ce qui se passe** : l'état dit « branches de l'agent à supprimer :
+  `ccr-ee8a4715-9j0gcp`, … — déjà contenues ailleurs, l'agent les
+  supprime », et les étapes de la garde (`socle handoff check`) disent,
+  sans condition, « Puis `python3 .socle/socle prune-branches` ». Or
+  `ccr-ee8a4715-9j0gcp` porte theodubus/turtle_survival#33, encore
+  ouverte : la supprimer fermerait la pull request. `--dry-run`, avec le
+  moteur d'avant comme avec celui du 21 décembre, la liste.
+- **La cause** : la branche est contenue dans la branche de travail
+  poussée, ce qui suffit à la proposer ; rien ne regarde si une pull
+  request ouverte en part. Le skill `socle-handoff` dit bien de ne lancer
+  `prune-branches` qu'après la fusion de l'autre, mais ni l'état ni la
+  garde ne le disent.
+- **L'effet** : rien de supprimé ici, la passation le disait ; un agent
+  qui suit l'état ou la garde à la lettre fermerait la pull request.
+- **Ce qui le corrigerait** : que `prune-branches` (et l'état) écarte une
+  branche d'où part une pull request ouverte, ou que la garde ne dise de
+  le lancer qu'une fois cette pull request fusionnée.
+- **Reporté** : non.
+- **Corrigé** : par la note 2026-12-22-a (`prune-branches` et l'état
+  laissent la branche d'une pull request pas encore fusionnée), à la
+  mise à jour du 22 décembre (J-2026-12-22-AD).
+
+## 2026-12-22 — Une mise à jour arrêtée en route ne se pousse ni ne se défait par l'agent
+
+- **Vu** : J-2026-12-22-AC.
+- **Ce qui se passe** : le push de D-0139 refusé, l'agent a voulu remettre
+  le moteur à son état du dernier commit en attendant l'humain. Le hook
+  refuse `git checkout HEAD -- <fichiers>` : ils sont « cité[s] par la
+  demande D-0139, en attente », leur remise en état « revient à l'humain ».
+  La demande n'était pourtant commitée qu'en local, jamais lue par lui.
+- **L'effet** : la mise à jour reste dans l'arbre d'un conteneur cloud, ni
+  poussée ni défaite ; aucune passation ne peut partir non plus, et tout se
+  perd si le conteneur disparaît.
+- **Ce qui le corrigerait** : que la règle ne garde que les fichiers cités
+  par une demande déjà poussée, donc lisible par l'humain.
+- **Reporté** : non.
+
+## 2026-12-22 — La fin de tour refuse une mise à jour que l'humain a dit de laisser en attente
+
+- **Vu** : J-2026-12-22-AC et J-2026-12-22-AD.
+- **Ce qui se passe** : l'humain dit d'attendre la version suivante « sans
+  rien faire d'autre » ; chaque tour du rappel finit sur un refus de
+  `protege.fichiers` et de `cliquet.garde-fous`, une page de rapport, que
+  l'agent ne peut pas corriger. Trois refus avant la 0.3.0, et autant
+  de messages à l'humain qui redisent la même attente. Un même échec sur le
+  même arbre ne bloque plus à la relance, mais il bloque de nouveau au tour
+  suivant.
+- **Ce qui le corrigerait** : qu'un échec déjà dit à l'humain, sur le même
+  arbre, ne bloque plus d'un tour à l'autre, tant que rien n'a changé.
+- **Reporté** : non.
+
+## 2026-12-22 — Une correction que seul le moteur nouveau permet rougit la CI, poussée avant lui
+
+- **Vu** : J-2026-12-22-AF.
+- **Ce qui se passe** : la note 2026-12-22-i fait retirer une ligne de
+  gabarit d'une entrée poussée. Commitée avec la demande, avant les fichiers
+  protégés, la CI du commit 75032e7 la juge avec le moteur d'avant et la
+  refuse (`memoire.ajout-seul`), quand le hook local, avec le moteur
+  nouveau, l'a laissée passer.
+- **L'effet** : un échec de CI sur un commit qui n'est plus la tête, et une
+  notification à lire ; rien de bloqué.
+- **Ce qui le corrigerait** : que l'installeur ou le skill `socle-update`
+  dise de commiter les gestes que demandent les notes avec les fichiers
+  protégés, et non avec la demande.
 - **Reporté** : non.

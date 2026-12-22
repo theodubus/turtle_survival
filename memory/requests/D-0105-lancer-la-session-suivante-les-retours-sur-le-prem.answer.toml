@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0105-lancer-la-session-suivante-les-retours-sur-le-prem.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-08"
+canal = "conversation"
+citation = "Vas y lance la session suivante, je ferais mes retours pour corrections sur le premier jet de la planche 11 quand tu auras fini deja de traiter toute la planche"
+empreinte = "sha256:42a3b2812a3ce43c5e42b0f53de97b3738cacf6cfecdbdf523e4076c69193ea7"
