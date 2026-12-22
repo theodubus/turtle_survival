@@ -1,6 +1,6 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-22T12:55:25Z · branche : claude/jolly-fermi-mzggzv · chaîne : 0
+> écrite : 2026-12-22T12:57:55Z · branche : claude/jolly-fermi-mzggzv · chaîne : 0
 
 Ce qui attend : la réponse de l'humain. Il doit revoir 06 en b (le visage de la pose debout d'un bout à l'autre), 08 (qui part de la pose debout et y revient par l'accroupi du saut) et 30 (le pied fixé, deux cases qui enchaînent toutes les rages), et dire ce qu'il pense de 04, 05, 36 et 38 ; D-0125 (les doublons ; son 39 est le 38 d'aujourd'hui) plus tard. Ses retours se consignent en demande de séance, se rangent dans T-0066 et T-0067, puis se traitent. La méthode : J-2026-12-22-V et -K (le film d'une case, la ressemblance d'une image à l'autre ; un calage se vérifie sur les pixels du pied, jamais par le point qui le pose). apercus.py se découpe par débuts de nom (2 min en tout, sur quatre processus) ; transitions.py prend quatre processus et 5 min, doublons.py 4 min, l'un après l'autre. La branche claude/jolly-fermi-mzggzv porte tous les commits de claude/admiring-mccarthy-20g62u et de theodubus/turtle_survival#36 (et de #35 et #33) ; la pull request de la suite s'ouvre et se fusionne (C-0004@fa1a07ae, C-0009@7c7ee770) quand D-0125 est répondue et L-0033 clos et relu ; prune-branches seulement après. À la clôture de L-0033, la revue de cap, due (skill socle-direction-review), avant le lot suivant. Aucune extraction dans assets/ avant la validation de l'humain ; la planche 9 après la 11 (T-0065).
