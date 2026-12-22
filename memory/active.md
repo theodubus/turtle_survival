@@ -19,7 +19,7 @@ Le socle en 0.3.0, approuvé (D-0139). theodubus/turtle_survival#37, avec #36, #
 
 ## Prochaines étapes
 
-1. Clore L-0033 : 04 bis, 05 et 06 hors de la page (C-0022), les critères de
+1. Clore L-0033 : 04 bis, 05 et 06 hors de la page (C-0022@803b3c10), les critères de
    T-0066 vérifiés, l'extraction de la 11 en tâche (ADR-0008), après D-0125.
 2. La revue de cap, due (`socle-direction-review`).
 3. La planche 9 : ses onze aperçus réaffichés, ce que la 11 peut lui donner, et la
