@@ -3,7 +3,7 @@
 # fait (C-0019). Les frames viennent de la recette d'aperçu, qui découpe chaque rangée de la
 # planche en une animation (g01 à g25d), hors de assets/ :
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames>
-#   python3 sources/apercus/dark-bowser/apercus.py <frames> <sortie>
+#   python3 sources/apercus/dark-bowser/apercus.py <frames> <sortie> [début de nom de GIF…]
 # Une action réunit les morceaux de rangées qui la font, même loin l'un de l'autre sur la planche :
 # un coup de poing, c'est l'armer, le tenir, frapper et revenir. Chaque morceau se cale sur la
 # frame déjà posée qui lui ressemble le plus, au mieux de leur superposition ; une rangée déjà
@@ -15,6 +15,7 @@ import math, os, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 A, OUT = sys.argv[1], sys.argv[2]
+QUELS = sys.argv[3:]   # sans rien, tous les GIF ; sinon ceux dont le nom commence ainsi ; la page, toujours
 os.makedirs(OUT, exist_ok=True)
 FOND = (236, 232, 222, 255)
 CASE = (226, 221, 209, 255)
@@ -187,6 +188,50 @@ def gif(fichier, titre, mode, cases):
     images[0].save(os.path.join(OUT, f"{fichier}.gif"), save_all=True, append_images=images[1:], duration=durees, loop=0)
 
 
-for fichier, titre, mode, cases in ACTIONS:
-    gif(fichier, titre, mode, cases)
-print("aperçus écrits sous", OUT)
+# Par aperçu : ce qui lui manque sur la planche 9, puis ce que la planche 11, le Bowser classique, a pour le compléter, par
+# le numéro de ses aperçus (../bowser-overworld/explications.md).
+MANQUES = {
+    "01-flotte": ("rien ; déjà dans `assets/player_fantome` (D-0101)", "—"),
+    "02-morceaux": ("rien", "—"),
+    "03-se-deplace": ("la marche dans sept directions ; flotter au museau beige de dos et de trois quarts",
+                      "la marche dans les huit directions (01) : l'essai, plus bas ; rien qui flotte"),
+    "04-se-tourne": ("il est immobile", "la respiration, debout, huit directions (03)"),
+    "05-coup-de-poing": ("les quatre directions de trois quarts ; b, d et g flottent, h est sur ses jambes",
+                         "le coup de poing dans les huit, glissé ou sur place, sur ses jambes (05)"),
+    "06-leve-la-tete": ("six directions ; la fin du retour, jouée à l'envers", "rien de pareil"),
+    "07-aspire": ("les autres directions que de profil", "rien de pareil ; le souffle de feu, huit directions (06)"),
+    "08-rugit": ("les autres directions que de face", "rugir de dos (36)"),
+    "09-se-pose": ("les autres directions que de face", "rien de pareil"),
+    "10-carapace": ("les autres directions ; le retour, joué à l'envers", "la carapace qui glisse, huit directions (08)"),
+    "11-petite-boule": ("rien", "—"),
+}
+
+
+def ecrire_page(dossier):
+    """README.md dans dossier : une section par aperçu, ce qui lui manque et ce que la planche 11 a, puis l'essai de
+    recolorer.py. Un texte court : long, la page clignotait dans l'application GitHub (J-2026-12-13-L)."""
+    with open(os.path.join(dossier, "README.md"), "w") as page:
+        page.write("# Aperçus de la planche 9, Dark Bowser\n\n"
+                   "Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-0065) : si chacun\n"
+                   "correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser\n"
+                   "classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).\n")
+        for fichier, titre, _, _ in ACTIONS:
+            manque, onze = next(m for debut, m in MANQUES.items() if fichier.startswith(debut))
+            page.write(f"\n## {fichier.split('-')[0]} — {titre}\n\n![{titre}]({fichier}.gif)\n\n"
+                       f"- il manque : {manque}\n- la planche 11 a : {onze}\n")
+        page.write("\n## Ce que Dark Bowser n'a pas du tout\n\n"
+                   "Le classique a aussi, entre autres, la nage (04), le souffle de feu (06), le saut (07), la carapace qui\n"
+                   "glisse (08) et la culbute (15), dans les huit directions ; rire (10), la rage (30) ou blessé (33), dans\n"
+                   "une ou deux.\n\n"
+                   "## Essai — la marche du classique, recolorée en Dark Bowser\n\n"
+                   "![La marche du Bowser classique, recolorée en Dark Bowser](essai-marche-recoloree.gif)\n\n"
+                   "Faite par `recolorer.py`, sans retouche à la main : les couleurs apprises des frames que les deux Bowser\n"
+                   "ont en commun, la crinière noire reposée sur la rouge. Au centre, la vraie marche de dos de Dark Bowser.\n")
+
+
+if __name__ == "__main__":
+    for fichier, titre, mode, cases in ACTIONS:
+        if not QUELS or fichier.startswith(tuple(QUELS)):
+            gif(fichier, titre, mode, cases)
+    ecrire_page(OUT)
+    print("aperçus écrits sous", OUT)
