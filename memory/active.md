@@ -16,8 +16,8 @@ de l'humain, qui y répondra plus tard (D-0126). La page des aperçus, courte, s
 texte commun dans `explications.md` (J-2026-12-13-L). Le joueur est Bowser
 (F-0008).
 
-Le socle : les notes du 21/12 sur la branche (D-0130) ; celles du 22/12 posées, pas
-poussées, la parole de l'humain attendue (J-2026-12-22-AC). La branche,
+Le socle : la 0.3.0 poussée sur la branche, son approbation attendue de l'humain
+(D-0139, J-2026-12-22-AD). La branche,
 `claude/peaceful-pasteur-na744u`, porte les commits des précédentes et de
 theodubus/turtle_survival#36 ; #36 porte aussi #35 et #33, que sa fusion fusionne ;
 `prune-branches` après elle seulement (J-2026-12-22-F).

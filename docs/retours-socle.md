@@ -345,3 +345,6 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   branche d'où part une pull request ouverte, ou que la garde ne dise de
   le lancer qu'une fois cette pull request fusionnée.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-22-a (`prune-branches` et l'état
+  laissent la branche d'une pull request pas encore fusionnée), à la
+  mise à jour du 22 décembre (J-2026-12-22-AD).
