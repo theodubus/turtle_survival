@@ -83,9 +83,9 @@ la tête, les bras, puis les mains passent l'un après l'autre de la pose debout
 l'inverse après ; en d et g, après le souffle, la carapace qui tourne en trois fois, et non d'un
 coup ; en h, une frame à mi-chemin de la pose debout (D-0137). En b (D-0137), la gueule ouverte est
 celle de la planche ; la planche y dessine un autre visage que debout (un museau lisse, sans
-narines, les yeux blancs), et l'on passe de l'un à l'autre en trois fois, par une image de la
-planche dont la tête est entre les deux (`b071_05`, 15), puis par la tête du souffle au museau de
-celle-là. La crête y garde le même dessin, et la tête et la carapace montent sans redescendre
+narines, les yeux blancs), et l'on passe de l'un à l'autre en trois fois, par une tête de la
+planche entre les deux (`b071_05`, 15), puis par la tête du souffle au museau de
+celle-là. Pendant le souffle, la crête garde le même dessin, et la tête et la carapace montent sans redescendre
 quand il se redresse : des rangées de la planche retouchées, un pixel de jambes en plus ou en moins.
 Deux frames créées au milieu, quand il se jette en avant et quand il referme la gueule (D-0134).
 En 08 bis, à droite, trois frames où il se redresse les bras le long du corps (D-0137).

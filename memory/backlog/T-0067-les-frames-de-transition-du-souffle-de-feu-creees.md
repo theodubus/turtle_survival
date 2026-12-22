@@ -89,7 +89,7 @@ Le même jour, D-0137 : en b, la gueule ouverte « a une forme bizarre », la t�
 sur tout le souffle ; et des « déplacements haut/bas vertical quand il se redresse », en b et en h. Refait dans
 J-2026-12-22-Y : la gueule ouverte de la planche, le visage qui change en trois fois par une tête de la planche
 (`b071_05#15`), `visage` retirée ; les hauteurs du retour sans redescente (`plier_sprite`), les pieds fixes de dos, et une
-frame créée en h à la place de l'image où il parlait de dos. En b, quatre frames créées, et quatre de la planche
+frame créée en h à la place de l'image où il parlait de dos. En b, cinq frames créées, et douze de la planche
 retouchées. Validés, `retouchees` et ces frames entrent dans l'outil avec l'extraction (ADR-0008@2fdf3b74), comme
 `tourner_main` (04) et, si l'humain la choisit, `carapace_b` (08 bis).
 

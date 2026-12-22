@@ -155,10 +155,10 @@ ACCROUPI = {"b": 3}
 # Le souffle de feu n'a sur la planche ni son entrée, depuis la pose debout, ni sa sortie, vers elle
 # (D-0109, T-0067). Par direction de droite : (avant, après), les frames (rangée, frame) jouées entre la pose debout et
 # le souffle. En bd, des frames créées seulement (CREEES), où une seule chose change à la fois : la tête, puis les bras,
-# puis les mains, et l'inverse après. En b, une image de la planche aux poings fermés (b071_05#15), dont la tête est entre
-# celle de la pose debout et celle du souffle, et la même à la sortie, un pixel plus bas (D-0137) : du même dessin, au
+# puis les mains, et l'inverse après. En b, à l'entrée comme à la sortie, une frame créée d'une image de la planche aux
+# poings fermés (b071_05#15), dont la tête est entre celle de la pose debout et celle du souffle (D-0137) : du même dessin, au
 # contraire des autres images d'autres actions que l'aperçu y jouait d'abord (un accroupi au visage sombre, la
-# respiration), que l'humain voyait sans rapport (D-0133 : « plein d'images rien a voir »).
+# respiration), que l'humain voyait sans rapport (D-0133 : « plein d'images rien a voir ») ; puis, à la sortie, une seconde.
 # En d, après le souffle, la carapace tournait de 18 degrés d'un coup vers la pose debout (D-0133 : « la carapace bouge
 # d'un coup ») : deux frames créées, un tiers du chemin chacune ; avant, il rugit de profil, le dessin de la pose debout,
 # la main qui s'ouvre. En h, une frame créée, à mi-chemin (entre) : l'image où il parle de dos (b047_01#1), jouée là avant,
@@ -169,7 +169,7 @@ PONTS = {
     "hd": ([("b061_02", 2), ("b017_18", 4)], [("b061_02", 2), ("b061_02", 1)]),
     "d": ([("b043_02", 1), ("b043_01", 2)], [("cree:souffle_d", 1), ("cree:souffle_d", 2)]),
     "bd": ([("cree:souffle_bd", 3), ("cree:souffle_bd", 1)], [("cree:souffle_bd", 2), ("cree:souffle_bd", 3)]),
-    "b": ([("b071_05", 15)], [("cree:souffle_b", 3), ("cree:souffle_b", 4)]),
+    "b": ([("cree:souffle_b", 3)], [("cree:souffle_b", 4), ("cree:souffle_b", 5)]),
 }
 MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les directions de gauche, miroirs de celles de droite
 # Par aperçu, les frames qu'il prend à d'autres actions de la planche pour relier la sienne à la pose debout : ni
@@ -461,10 +461,11 @@ def sur_la_planche(nom):
 # (b002_04#13, sa main du fond à demi ouverte). De la pose debout au souffle, la tête change, puis les bras,
 # puis les mains, une chose par image ; à l'entrée, la tête 1 px plus haut, à la hauteur de la pose debout.
 # En h (D-0137), une frame à mi-chemin (entre) de la fin du retour (b017_17#4) à la pose debout, jouée aussi à l'entrée.
-# En b (D-0137), quatre frames, faites des rangées retouchées. Au milieu, le saut (b017_21#1 sur les jambes de b017_05#8) et la
-# gueule qui se ferme (la tête de b017_21#4 sur le corps de la 2). À la sortie, les poings fermés (b071_05#15), 1 px plus
-# bas, la carapace à la hauteur de la pose debout ; puis la pose debout, la mâchoire encore ouverte d'un pixel : la
-# dernière image ne fait que refermer la gueule.
+# En b (D-0137), cinq frames, faites des rangées retouchées. Au milieu, le saut (b017_21#1 sur les jambes de b017_05#8) et la
+# gueule qui se ferme (la mâchoire de b017_21#4 sous la tête de la 2 : le visage ne change qu'à l'image suivante, quand les bras
+# bougent ; la revue, passe 20). À l'entrée et à la sortie, les poings fermés (b071_05#15), 1 px plus bas, la carapace à la hauteur de la pose
+# debout ; à la sortie, puis la pose debout, toutes deux la mâchoire du souffle encore ouverte (celle de b017_05#1) : le menton
+# remonte d'un pixel par image, et la dernière ne fait que refermer la gueule.
 # L'ancien essai, la fin du retour étirée en hauteur (D-0110), déformait les jambes ; les suivants gardaient la tête du
 # souffle, d'abord avec sa crête penchée (D-0133), puis redressée (D-0134), puis relevée par étapes à la fin (D-0135) :
 # le visage changeait toujours, une image plus tôt ou plus tard ; la tête de la pose debout posée partout (D-0136) déformait la
@@ -502,7 +503,7 @@ def sur_la_planche(nom):
 HAUT_SAUT = [(-9, -9), (80, -9), (80, 53), (64, 53), (64, 48), (6, 48), (6, 53), (-9, 53)]   # b017_21#1 sans ses jambes
 MACHOIRE = [(18, 28), (42, 28), (41, 29), (41, 32), (40, 33), (40, 35), (39, 36), (38, 37), (38, 38), (37, 39), (23, 39), (22, 38),
             (22, 37), (21, 36), (20, 35), (20, 33), (19, 32), (19, 29)]   # celle de b017_05#1, les joues et le menton compris
-TETE_RETOUR = [(20, 5), (41, 5), (41, 16), (45, 18), (45, 27), (41, 35), (40, 48), (22, 48), (21, 35), (17, 27), (17, 18), (20, 16)]   # celle de b017_21#4, le ventre compris, sans la carapace
+MACHOIRE_RETOUR = [(17, 27), (45, 27), (43, 35), (41, 48), (21, 48), (19, 35)]   # celle de b017_21#4, le haut du ventre compris
 TETE_BD = [(24, -1), (60, -1), (60, 32), (52, 32), (52, 38), (49, 40), (36, 40), (33, 37), (31, 33), (29, 29), (28, 20),
            (25, 16), (24, 9)]
 TOUR_D = (18, -2, 1)   # le tour de la carapace, de b017_19#2 à b001_09#3 (entre)
@@ -522,8 +523,9 @@ def souffle_h():
 def souffle_b():
     va, revient = ([toile(im) for im in rangee(f"retouche:{r}")] for r in ("b017_05", "b017_21"))
     debout, poings, souffle, bras = (toile(planche(r, i)) for r, i in (("b001_09", 5), ("b071_05", 15), ("b017_05", 1), ("b017_21", 1)))
-    return [assembler(va[7], bras, HAUT_SAUT, dy=-5), assembler(revient[1], revient[3], TETE_RETOUR),
-            plier_sprite(poings, 1, JAMBES), assembler(debout, souffle, MACHOIRE, dy=2)]
+    ferme, poings = plier_sprite(toile(planche("b017_21", 4)), -1, JAMBES), plier_sprite(poings, 1, JAMBES)
+    return [assembler(va[7], bras, HAUT_SAUT, dy=-5), assembler(revient[1], ferme, MACHOIRE_RETOUR), poings,
+            assembler(poings, souffle, MACHOIRE, dy=3), assembler(debout, souffle, MACHOIRE, dy=2)]
 
 
 def carapace_b():
@@ -1671,9 +1673,9 @@ def ecrire_page(dossier, transitions):
                    "l'inverse après ; en d et g, après le souffle, la carapace qui tourne en trois fois, et non d'un\n"
                    "coup ; en h, une frame à mi-chemin de la pose debout (D-0137). En b (D-0137), la gueule ouverte est\n"
                    "celle de la planche ; la planche y dessine un autre visage que debout (un museau lisse, sans\n"
-                   "narines, les yeux blancs), et l'on passe de l'un à l'autre en trois fois, par une image de la\n"
-                   "planche dont la tête est entre les deux (`b071_05`, 15), puis par la tête du souffle au museau de\n"
-                   "celle-là. La crête y garde le même dessin, et la tête et la carapace montent sans redescendre\n"
+                   "narines, les yeux blancs), et l'on passe de l'un à l'autre en trois fois, par une tête de la\n"
+                   "planche entre les deux (`b071_05`, 15), puis par la tête du souffle au museau de\n"
+                   "celle-là. Pendant le souffle, la crête garde le même dessin, et la tête et la carapace montent sans redescendre\n"
                    "quand il se redresse : des rangées de la planche retouchées, un pixel de jambes en plus ou en moins.\n"
                    "Deux frames créées au milieu, quand il se jette en avant et quand il referme la gueule (D-0134).\n"
                    "En 08 bis, à droite, trois frames où il se redresse les bras le long du corps (D-0137).\n")

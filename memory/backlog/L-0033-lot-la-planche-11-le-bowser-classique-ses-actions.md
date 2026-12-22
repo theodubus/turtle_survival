@@ -138,3 +138,11 @@ Commits : 6122e35..f5f3779
 
 - Bloquant : en 30, le calage par la médiane arrondie des griffes laissait le pied aller et venir de 1 px pendant les rages (le milieu entier des griffes, arrondi vers le talon ; mesuré ensuite sur les pixels du pied : aucun mouvement dans les huit cases)
 - Ouvre : rien
+
+### Passe 20 — 2026-12-22
+
+Commits : c85b0b8..240e3b8
+
+- Bloquant : en 06 b, à la toute fin, la gueule se fermait, se rouvrait puis se refermait, et le menton redescendait d'un pixel (la frame aux poings fermés gardait sa gueule presque fermée ; la mâchoire du souffle y est posée, le menton remonte d'un pixel par image)
+- Bloquant : en 06 b, le visage changeait de dessin sur un corps immobile, quand la gueule se ferme (seule la mâchoire se ferme, le visage change à l'image suivante, quand les bras bougent)
+- Ouvre : rien

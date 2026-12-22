@@ -44,10 +44,10 @@ Sous chaque aperçu, ses transitions avec la pose neutre : 🟢 directe ;
 |:-:|:-:|:-:|
 | **hg**<br>🔵 → 🟢 | **h**<br>🟡 → 🟡 | **hd**<br>🔵 → 🟢 |
 | **g**<br>🔵 → 🔴 |   | **d**<br>🔵 → 🔴 |
-| **bg**<br>🔴 → 🟡 | **b**<br>🔵 → 🔴 | **bd**<br>🔴 → 🟡 |
+| **bg**<br>🔴 → 🟡 | **b**<br>🔴 → 🔴 | **bd**<br>🔴 → 🟡 |
 
 - une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
-- l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (hd, d, b, g, hg)
+- l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (hd, d, g, hg)
 - et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (h, d, bd, b, bg, g)
 - des frames créées dans l'action même, qui ne sont pas sur la planche et ne font aucune de ces transitions, marquées dans la légende (b)
 
