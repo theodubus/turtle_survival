@@ -348,3 +348,47 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Corrigé** : par la note 2026-12-22-a (`prune-branches` et l'état
   laissent la branche d'une pull request pas encore fusionnée), à la
   mise à jour du 22 décembre (J-2026-12-22-AD).
+
+## 2026-12-22 — Une mise à jour arrêtée en route ne se pousse ni ne se défait par l'agent
+
+- **Vu** : J-2026-12-22-AC.
+- **Ce qui se passe** : le push de D-0139 refusé, l'agent a voulu remettre
+  le moteur à son état du dernier commit en attendant l'humain. Le hook
+  refuse `git checkout HEAD -- <fichiers>` : ils sont « cité[s] par la
+  demande D-0139, en attente », leur remise en état « revient à l'humain ».
+  La demande n'était pourtant commitée qu'en local, jamais lue par lui.
+- **L'effet** : la mise à jour reste dans l'arbre d'un conteneur cloud, ni
+  poussée ni défaite ; aucune passation ne peut partir non plus, et tout se
+  perd si le conteneur disparaît.
+- **Ce qui le corrigerait** : que la règle ne garde que les fichiers cités
+  par une demande déjà poussée, donc lisible par l'humain.
+- **Reporté** : non.
+
+## 2026-12-22 — La fin de tour refuse une mise à jour que l'humain a dit de laisser en attente
+
+- **Vu** : J-2026-12-22-AC et J-2026-12-22-AD.
+- **Ce qui se passe** : l'humain dit d'attendre la version suivante « sans
+  rien faire d'autre » ; chaque tour du rappel finit sur un refus de
+  `protege.fichiers` et de `cliquet.garde-fous`, une page de rapport, que
+  l'agent ne peut pas corriger. Trois refus avant la 0.3.0, et autant
+  de messages à l'humain qui redisent la même attente. Un même échec sur le
+  même arbre ne bloque plus à la relance, mais il bloque de nouveau au tour
+  suivant.
+- **Ce qui le corrigerait** : qu'un échec déjà dit à l'humain, sur le même
+  arbre, ne bloque plus d'un tour à l'autre, tant que rien n'a changé.
+- **Reporté** : non.
+
+## 2026-12-22 — Une correction que seul le moteur nouveau permet rougit la CI, poussée avant lui
+
+- **Vu** : J-2026-12-22-AF.
+- **Ce qui se passe** : la note 2026-12-22-i fait retirer une ligne de
+  gabarit d'une entrée poussée. Commitée avec la demande, avant les fichiers
+  protégés, la CI du commit 75032e7 la juge avec le moteur d'avant et la
+  refuse (`memoire.ajout-seul`), quand le hook local, avec le moteur
+  nouveau, l'a laissée passer.
+- **L'effet** : un échec de CI sur un commit qui n'est plus la tête, et une
+  notification à lire ; rien de bloqué.
+- **Ce qui le corrigerait** : que l'installeur ou le skill `socle-update`
+  dise de commiter les gestes que demandent les notes avec les fichiers
+  protégés, et non avec la demande.
+- **Reporté** : non.
