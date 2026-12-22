@@ -1,0 +1,6 @@
+<!-- socle: couche=passation zone=publique -->
+# Passation
+
+> écrite : 2026-12-22T00:09:25Z · branche : claude/magical-ride-335w2n · chaîne : 0
+
+Ce qui attend : La réponse de l'humain à D-0130, qui approuve les 51 fichiers protégés de la mise à jour du socle (faite, J-2026-12-22-A) : la consigner mot pour mot (skill socle-request), la pousser, puis lancer python3 .socle/socle ci. La pull request theodubus/turtle_survival#35, de cette branche, porte la mise à jour, L-0033 et #33, que sa fusion fusionne (D-0131) ; sa CI échoue sur protege.fichiers seul jusqu'à la réponse, par construction ; la fusionner (C-0004@fa1a07ae, C-0009@7c7ee770) une fois la CI verte et D-0125 répondue, qui porte sur son contenu ; prune-branches seulement après. Puis la revue de cap, due, à la clôture de L-0033. Pour L-0033 (planche 11) : demander à l'humain ce qu'il attend par « renuméroter » (D-0126 ; la numérotation est faite, J-2026-12-13-F ; ne rien renuméroter sans sa réponse) ; D-0125 (les doublons) attend sa réponse, plus tard ; la page des aperçus garde une introduction courte, son texte commun dans explications.md, écrits par ecrire_page (J-2026-12-13-G à -L) ; la méthode : J-2026-12-12-B, -C et J-2026-12-13-F ; aucune extraction dans assets/ avant la validation de l'humain ; la planche 9 après la 11 (T-0065).
