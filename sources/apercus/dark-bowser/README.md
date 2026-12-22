@@ -4,6 +4,10 @@ Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-00
 correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser
 classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).
 
+Les traits bleus : le centre de la case, où tombe Dark Bowser. La pose neutre, flottant ou debout : 🟢
+l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
+la planche n'a pas ce qui l'y relie.
+
 ## 01 — Visage blanc : flotte sur place, dans les huit directions
 
 ![Visage blanc : flotte sur place, dans les huit directions](01-flotte-huit-directions.gif)

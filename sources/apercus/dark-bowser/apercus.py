@@ -296,7 +296,10 @@ def ecrire_page(dossier):
         page.write("# Aperçus de la planche 9, Dark Bowser\n\n"
                    "Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-0065) : si chacun\n"
                    "correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser\n"
-                   "classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).\n")
+                   "classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).\n\n"
+                   "Les traits bleus : le centre de la case, où tombe Dark Bowser. La pose neutre, flottant ou debout : 🟢\n"
+                   "l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
+                   "la planche n'a pas ce qui l'y relie.\n")
         for fichier, titre, mode, cases in ACTIONS:
             manque, onze = next(m for debut, m in MANQUES.items() if fichier.startswith(debut))
             neutre = f"- pose neutre : {transition(cases)}\n" if mode == "action" and not fichier.startswith("02") else ""
