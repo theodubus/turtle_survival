@@ -33,7 +33,7 @@ la remplace : trois GIF, côte à côte, et la réponse à sa question.
 
 **Est-ce que cela touche aux animations validées ?** Les trois aperçus en cause le sont. 21 ne serait plus montré à
 part, mais ses images restent toutes dans 10, qui ne change pas. 36 garderait le rugissement de dos et de face, une
-fois chacun, et sa troisième pose. Les 39 autres aperçus ne changent pas d'une image : aucun ne joue ce qui part.
+fois chacun, et sa troisième pose. Les 38 autres aperçus ne changent pas d'une image : aucun ne joue ce qui part.
 Seuls les numéros après 21 baissent d'un.
 
 Les six autres groupes de la première demande ne partagent qu'une pose ou un morceau (s'accroupir avant deux sauts
@@ -52,13 +52,13 @@ différents, par exemple) : il n'y a rien à y retirer.
 - Ou chaque GIF : [21 et 10](../../sources/apercus/bowser-overworld/doublons/a-21-dans-10.gif),
   [les deux versions de 36](../../sources/apercus/bowser-overworld/doublons/b-36-deux-versions.gif),
   [« rit » dans 10](../../sources/apercus/bowser-overworld/doublons/c-rit-dans-10.gif). Y vérifier que la case
-  « à retirer ? » ne montre rien que la case « reste » n'ait pas.
+  « à retirer ? » ne montre rien que la case « reste » n'ait pas, au contour et à une main près pour 36.
 
 ## Options
 
 Effort dans tous les cas : quelques minutes de l'agent. Réversible : la planche garde tout, l'historique du dépôt aussi.
 
-- **Retirer les deux** (la recommandation). Risque faible : aucune image ne se perd, sauf la variante de contour de 36.
+- **Retirer les deux** (la recommandation). Risque faible : aucune image ne se perd, sauf la variante de 36 (son contour, et la main d'une image).
 - **Retirer 21 seul**, ou **la première version de 36 seule**.
 - **Ne rien retirer** : le jeu risque de recevoir deux fois les mêmes images.
 
@@ -73,7 +73,8 @@ Effort dans tous les cas : quelques minutes de l'agent. Réversible : la planche
 Retirer les deux.
 
 Vérifié, mesuré par le script `doublons.py` : les images de 21 sont, au pixel et dans le même ordre, le début de 10 ;
-les deux versions de 36 ont la même taille et le même nombre d'images ; aucun autre aperçu ne joue ce qui part.
+les deux versions de 36 ont la même taille et le même nombre d'images ; à part 10, qui les garde, aucun autre aperçu ne joue
+les images qui partent.
 
 Supposé : que la version de 36 au liseré gris, celle qui reste, se raccorde mieux aux autres animations, qui l'ont aussi.
 

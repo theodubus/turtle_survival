@@ -67,8 +67,8 @@ ACTIONS = [
     ("05-debout", "Museau beige : debout sur ses jambes, immobile, dans les huit directions (une image chacune)",
      "boucle", [(d, f"{d} · 23, image {k + 1}", [T("g23", k + 1, k + 1)], False) for k, d in enumerate(HUIT)]),
     # la pose neutre l'encadre, et tout le coup se cale sur le corps : la planche le laissait 4 à 5 px à côté de son départ ;
-    # de face, la planche a quatre frames de moins, toutes dans la frappe : le poing tendu y est tenu quatre images de plus, et
-    # les trois arment, frappent et reviennent à la même image (« les poings ne sont pas synchronisés », D-0142)
+    # de face, la planche a quatre frames de moins, une à l'armement, trois à la frappe : le poing tendu y est tenu quatre images de plus, et
+    # les trois commencent à armer, ont le poing tendu et reviennent à la même image (« les poings ne sont pas synchronisés », D-0142)
     ("06-coup-de-poing-en-flottant", "Museau beige : coup de poing en flottant, de profil et de face (arme, tient, frappe, revient)",
      "action", [(d, f"{d} · {n.lstrip('0')} {a} {b} {c} {n.lstrip('0')}",
                  [T(f"g{n}", 1, 3), T(f"g{a}", suit=True), T(f"g{b}", suit=True), *frappe, T(f"g{n}", 1, 1, suit=True)], False)
