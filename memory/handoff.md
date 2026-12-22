@@ -1,0 +1,6 @@
+<!-- socle: couche=passation zone=publique -->
+# Passation
+
+> écrite : 2026-12-22T07:12:37Z · branche : claude/sleepy-tesla-s7jat4 · chaîne : 0
+
+Ce qui attend : La réponse de l'humain sur L-0033 (planche 11), posée dans la conversation le 22/12 (J-2026-12-22-F) : par « renuméroter » (D-0126), garder les numéros (la page saute les validés), ou renuméroter pour que ceux de la page se suivent, proposé en une fois avec D-0125 ; ne rien renuméroter sans sa réponse ; ses retours sur les 19 aperçus de la page ; D-0125 (les doublons), plus tard. La pull request theodubus/turtle_survival#36, de cette branche, porte la mise à jour du socle, L-0033, #35 et #33, que sa fusion fusionne ; la fusionner (C-0004@fa1a07ae, C-0009@7c7ee770) quand D-0125 est répondue et L-0033 clos et relu ; prune-branches seulement après. À la clôture de L-0033, la revue de cap, due (skill socle-direction-review), avant le lot suivant. Pour L-0033 : la page des aperçus garde une introduction courte, son texte commun dans explications.md, écrits par ecrire_page (J-2026-12-13-G à -L) ; la méthode : J-2026-12-12-B, -C et J-2026-12-13-F ; aucune extraction dans assets/ avant la validation de l'humain ; la planche 9 après la 11 (T-0065).
