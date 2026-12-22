@@ -1,7 +1,0 @@
-<!-- socle: couche=passation zone=publique -->
-# Passation
-
-> écrite : 2026-12-22T07:55:38Z · branche : claude/sleepy-tesla-s7jat4 · chaîne : 0
-> départ : 2026-12-22T07:57:00Z · utilisation : 39 % @ 2026-12-22T12:00:00Z, 51 % @ 2026-12-27T20:00:00Z · coût : 21 % (L-0026), 7 % (L-0030)
-
-Ce qui attend : rien : le treizième tour des retours de l'humain sur la planche 11 est à traiter tout de suite (D-0133@3a3c618a, rangé dans T-0066) : 06 en b, bd, bg, d et g ; 38 et 40 supprimés, 39 renuméroté 38. Méthode : J-2026-12-22-H (le film d'une case, la ressemblance, le chemin sur toutes les frames), J-2026-12-12-B, -C et J-2026-12-13-F ; transitions.py et doublons.py se relancent quand la recette change (6 et 4 min). Puis montrer 06 à l'humain ; D-0125 (les doublons) attend sa réponse, plus tard. La pull request theodubus/turtle_survival#36, de cette branche, porte la mise à jour du socle, L-0033, #35 et #33, que sa fusion fusionne ; s'y abonner ; la fusionner (C-0004@fa1a07ae, C-0009@7c7ee770) quand D-0125 est répondue et L-0033 clos et relu ; prune-branches seulement après. À la clôture de L-0033, la revue de cap, due (skill socle-direction-review), avant le lot suivant. La page garde une introduction courte, son texte commun dans explications.md, écrits par ecrire_page (J-2026-12-13-G à -L) ; aucune extraction dans assets/ avant la validation de l'humain ; la planche 9 après la 11 (T-0065).
