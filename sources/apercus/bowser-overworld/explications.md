@@ -4,16 +4,17 @@ Ce qui vaut pour tous les aperçus de [la page des aperçus](README.md).
 
 Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,
 une action par GIF, ses directions dedans. La page ne montre que ce qui est peut-être encore à
-retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [01](01-marche.gif) (D-0135), [02](02-debout.gif) (D-0135), [03](03-respire.gif) (D-0135), [07](07-saute.gif) (D-0114), [07 bis](07bis-saute-plus-longtemps.gif) (D-0135), [09](09-carapace-culbute.gif) (D-0135), [10](10-rit.gif) (D-0122), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [14](14-boule-a-pics.gif) (D-0114), [15](15-culbute.gif) (D-0135), [16](16-tombe-du-ciel.gif) (D-0119), [17](17-se-releve.gif) (D-0119), [18](18-pousse.gif) (D-0135), [19](19-poings-serres.gif) (D-0136), [20](20-tire-arc-boute.gif) (D-0135), [21](21-avale-une-boule.gif) (D-0121), [22](22-avale-une-carapace.gif) (D-0135), [23](23-bouffees-de-profil.gif) (D-0136), [24](24-pleure.gif) (D-0120), [25](25-joint-les-mains-et-ricane.gif) (D-0120), [26](26-bras-croises.gif) (D-0120), [27](27-tend-le-bras.gif) (D-0120), [28](28-parle.gif) (D-0121), [29](29-boxe.gif) (D-0121), [30](30-poing-au-ciel-et-rage.gif) (D-0137), [31](31-grand-coup-de-poing.gif) (D-0120), [32](32-saute-sur-place.gif) (D-0121), [33](33-blesse.gif) (D-0121), [34](34-regarde-a-gauche-et-a-droite.gif) (D-0120), [35](35-se-tourne-et-crie.gif) (D-0121), [37](37-se-gonfle-et-se-tourne.gif) (D-0122).
+retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [01](01-marche.gif) (D-0135), [02](02-debout.gif) (D-0135), [03](03-respire.gif) (D-0135), [04](04-nage.gif) (D-0138), [07](07-saute.gif) (D-0114), [07 bis](07bis-saute-plus-longtemps.gif) (D-0135), [08](08-carapace.gif) (D-0138), [09](09-carapace-culbute.gif) (D-0135), [10](10-rit.gif) (D-0122), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [14](14-boule-a-pics.gif) (D-0114), [15](15-culbute.gif) (D-0135), [16](16-tombe-du-ciel.gif) (D-0119), [17](17-se-releve.gif) (D-0119), [18](18-pousse.gif) (D-0135), [19](19-poings-serres.gif) (D-0136), [20](20-tire-arc-boute.gif) (D-0135), [21](21-avale-une-boule.gif) (D-0121), [22](22-avale-une-carapace.gif) (D-0135), [23](23-bouffees-de-profil.gif) (D-0136), [24](24-pleure.gif) (D-0120), [25](25-joint-les-mains-et-ricane.gif) (D-0120), [26](26-bras-croises.gif) (D-0120), [27](27-tend-le-bras.gif) (D-0120), [28](28-parle.gif) (D-0121), [29](29-boxe.gif) (D-0121), [30](30-poing-au-ciel-et-rage.gif) (D-0137), [31](31-grand-coup-de-poing.gif) (D-0120), [32](32-saute-sur-place.gif) (D-0121), [33](33-blesse.gif) (D-0121), [34](34-regarde-a-gauche-et-a-droite.gif) (D-0120), [35](35-se-tourne-et-crie.gif) (D-0121), [36](36-rugit-bras-ecartes.gif) (D-0138), [37](37-se-gonfle-et-se-tourne.gif) (D-0122), [38](38-etale-se-redresse-et-boude.gif) (D-0138).
 
 **Les transitions.** Sous chaque aperçu, un tableau disposé comme la grille de ses cases (le GIF
 passe à la ligne celles qui ne tiennent pas dans 720 px, en 36) : dans
 chacune, son nom, puis comment elle part de la pose neutre (debout, ou qui respire) et comment
-elle y revient, avec les seules images de la planche (C-0020) : 🟢 **directe** ;
-🔵 **par des images de la planche prises à une autre action**, que l'aperçu joue et que la légende nomme (D-0136) ;
-🟡 **un saut d'une frame**, une pose debout qui en diffère par la gueule, un bras,
-une flexion ; 🔴 **impossible avec les images de la planche**, une autre posture, aucune transition n'existe sur
-la planche : il faut des frames prises ailleurs ou créées. Une boucle se juge par sa frame la plus
+elle y revient (C-0020, D-0138) : 🟢 **directe** ;
+🟡 **en une image, un pas comme l'action en fait elle-même**, vers une pose debout qui en diffère par la gueule,
+un bras, une flexion ; 🔵 **par des images de la planche prises à une autre action**, que
+l'aperçu joue et que la légende nomme (D-0136) ; 🟣 **par des frames créées, que la planche n'a pas** : l'aperçu les
+joue, la légende les nomme ; 🔴 **aucune, ni sur la planche, ni dans l'aperçu** : une autre
+posture, à relier par des frames prises ailleurs ou créées. Une boucle se juge par sa frame la plus
 proche de la pose neutre, par où l'on y entre et l'on en sort : ses deux couleurs sont les mêmes.
 Une mesure, faite par `transitions.py`, dont `transitions.md` donne le détail, case par case.
 
@@ -54,13 +55,16 @@ haut du saut partent du sol, et seul l'aperçu les soulève ; en 20, la dernièr
 se cale par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120,
 D-0121) ; en 30, chaque case se cale par les griffes du pied de devant, que la planche fait glisser
 (D-0136) ; en 08, il s'accroupit et se redresse avec le début du saut de 07, que la planche dessine
-dans la même pose (D-0136), et 08 bis montre à côté une autre sortie, de face (D-0137) ; en 06, de
-dos, il se cale par ses pieds, et non par le bout de sa queue, qui bouge (D-0137) ; en 29,
+dans la même pose (D-0136), sauf de face quand il se redresse (D-0138) ; en 06, de dos, il se cale par
+ses pieds, et non par le bout de sa queue, qui bouge (D-0137), et de trois quarts par son pied de
+devant, et non par sa masse, qui faisait glisser ses pieds quand il se penche (D-0138) ; en 29,
 après la garde et le premier coup, les coups reprennent leur cycle sans repasser par la garde
 (D-0120).
 
 Les aperçus sont numérotés à la suite (D-0115, C-0021) ; 07 bis est une version de 07, et garde
-son numéro ; 08 bis, une proposition à côté de 08, le temps d'un choix (D-0137). 04 est l'ancien 04 bis (D-0118, D-0122) ; 19 bis, la dernière case de l'ancien 19
+son numéro ; 04 bis, la nage de 04 reliée à la pose debout par le saut de 07 bis, avec les seules images
+de la planche, hors les frames créées de la brasse : une proposition (D-0138) ; 08 bis, une autre sortie
+de face, a pris la place de la sienne dans 08 (D-0137, D-0138). 04 est l'ancien 04 bis (D-0118, D-0122) ; 19 bis, la dernière case de l'ancien 19
 calée par ses pieds, a pris sa place (D-0121), puis l'ancien 19 s'est séparé en deux, 19 et 20,
 les suivants décalés d'un numéro (D-0122). Retirés : la réception, la fin du saut, réunie à
 07 (D-0107) ; deux poses sans lien (`b139_01`, à plat ventre, puis roulé en boule) et la marche de
@@ -80,7 +84,7 @@ pixels retouchés (D-0120) ; en hd et hg, la main qui tourne autour du bras pour
 redescendre, deux frames entre la main baissée et la main levée (D-0137), et en
 d et g, le bras du fond qui sort et rentre en deux (D-0119). En 06 (D-0133), en bd et bg,
 la tête, les bras, puis les mains passent l'un après l'autre de la pose debout au souffle, et
-l'inverse après ; en d et g, après le souffle, la carapace qui tourne en trois fois, et non d'un
+l'inverse après, son pied du fond écarté de 1 ou 2 px, pour qu'il n'aille ni ne vienne (D-0138) ; en d et g, après le souffle, la carapace qui tourne en trois fois, et non d'un
 coup ; en h, une frame à mi-chemin de la pose debout (D-0137). En b (D-0137), la gueule ouverte est
 celle de la planche ; la planche y dessine un autre visage que debout (un museau lisse, sans
 narines, les yeux blancs), et l'on passe de l'un à l'autre en trois fois, par une tête de la
@@ -88,4 +92,4 @@ planche entre les deux (`b071_05`, 15), puis par la tête du souffle au museau d
 celle-là. Pendant le souffle, la crête garde le même dessin, et la tête et la carapace montent sans redescendre
 quand il se redresse : des rangées de la planche retouchées, un pixel de jambes en plus ou en moins.
 Deux frames créées au milieu, quand il se jette en avant et quand il referme la gueule (D-0134).
-En 08 bis, à droite, trois frames où il se redresse les bras le long du corps (D-0137).
+En 08, de face, trois frames où il se redresse les bras le long du corps (D-0137, D-0138).

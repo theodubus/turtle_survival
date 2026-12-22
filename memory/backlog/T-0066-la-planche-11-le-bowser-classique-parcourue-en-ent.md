@@ -31,7 +31,7 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
 -B), D-0122 (J-2026-12-13-C, -F), D-0132 (J-2026-12-22-G, -H), D-0133
 (J-2026-12-22-J à -L), D-0134 (J-2026-12-22-N, -O), D-0135 (J-2026-12-22-Q, -R), D-0136 (J-2026-12-22-T, -V), D-0137
-(J-2026-12-22-Y). Les numéros d'aperçu changent à chaque
+(J-2026-12-22-Y), D-0138 (J-2026-12-22-AA). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P, J-2026-12-12-B, -C et J-2026-12-13-F. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -110,6 +110,14 @@ levée en trois fois au lieu d'une et tenue deux images ; 06 en b et h (T-0067) 
 08 bis, nouveau, deux sorties de face côte à côte, l'autre les bras le long du corps. Restent dans la
 page 04, 05, 06, 08, 08 bis, 36 et 38 : l'humain doit revoir 04 et 06, choisir la sortie de 08 en b, et dire ce
 qu'il pense de 05, 36 et 38. Le choix fait, 08 bis disparaît : la sortie gardée va dans 08.
+
+## Le dix-huitième tour, traité
+
+D-0138, traité dans J-2026-12-22-AA : 04, 08, 36 et 38 validés, hors de la page ; la sortie de 08 bis a pris la
+place de l'ancienne dans 08, 08 bis supprimé ; 04 bis, nouveau, la nage reliée à la pose debout par le saut ;
+05 encadré de la pose debout ; 06, les pieds fixes en hd, hg, bd et bg (T-0067) ; le rouge de la page corrigé.
+Restent dans la page 04 bis, 05 et 06 : l'humain doit dire s'il garde 04 bis, s'il valide 05, et revoir les
+pieds de 06.
 
 ## Fait quand
 

@@ -71,33 +71,49 @@ def plus_proche(im):
     return max(((ressemblance(n, t), nom) for nom, n in NEUTRES), key=lambda e: e[0])
 
 
-def jugement(s):
-    return "oui" if s >= OUI else "proche" if s >= PROCHE else "non"
+def pas(frames):
+    """Les ressemblances des images successives d'une action, sans celles qui se répètent, de la plus faible à la plus forte :
+    ses propres pas."""
+    couples = {(a.tobytes(), b.tobytes()): (a, b) for a, b in zip(frames, frames[1:])}
+    return sorted(ressemblance(tableau(a), tableau(b)) for (x, y), (a, b) in couples.items() if x != y)
+
+
+def jugement(s, frames=()):
+    """oui, proche ou non. Sous PROCHE, une action dont deux pas au moins sont plus grands que son passage depuis la pose
+    neutre, ou vers elle, y passe en une image sans que ça se voie plus que le reste : proche aussi (D-0138 : 05, rouge en
+    d, où sa tête baisse de quelques pixels)."""
+    if s >= OUI:
+        return "oui"
+    if s >= PROCHE:
+        return "proche"
+    propres_pas = pas(frames)
+    return "proche" if len(propres_pas) > 1 and s >= propres_pas[1] else "non"
 
 
 def propres(morceaux, mode, fichier):
     """Les morceaux d'une case que la planche donne à l'action, sans ce que l'aperçu y ajoute (D-0109 : le tableau juge
     l'action, pas ses raccords), et ce que la case en avait : des frames empruntées à d'autres actions (EMPRUNTS) ; des frames créées (CREEES) qui la relient à la
     pose debout, avant son premier morceau de la planche ou après son dernier (06) ; des frames créées au
-    milieu de l'action, ou dans une boucle, qui n'en relient rien (04 : la revue, passe 7) ; si l'aperçu la relie à la pose
-    debout par les seules images de la planche, avant, puis après (08). La pose debout que
+    milieu de l'action, ou dans une boucle, qui n'en relient rien (04 : la revue, passe 7) ; ce qui, dans l'aperçu, la relie à la
+    pose debout, avant, puis après : « cree » (06), « emprunt », les seules images de la planche (08), ou None. La pose debout que
     l'aperçu joue autour d'une action n'en est pas (30) ; une case sans rien de tout cela reste entière (la pose debout
     peut être l'action même)."""
     cree = [m[0].startswith("cree:") for m in morceaux]
     raccord = [(m[0], m[1]) in G["EMPRUNTS"].get(fichier, ()) for m in morceaux]
     debout = [m[0] == "b001_09" for m in morceaux]
     if not (any(cree) or any(raccord) or any(debout) and not all(debout)):
-        return morceaux, False, False, False, (False, False)
+        return morceaux, False, False, False, (None, None)
     garde = [k for k, m in enumerate(morceaux) if not (cree[k] or raccord[k] or debout[k])]
     milieu = [mode == "boucle" or garde[0] < k < garde[-1] for k in range(len(morceaux))]
     # la planche telle qu'elle est : sans les retouches de « retouche: » (06, b et h)
     return ([(G["sur_la_planche"](morceaux[k][0]), *morceaux[k][1:]) for k in garde], any(raccord),
             any(c and not m for c, m in zip(cree, milieu)), any(c and m for c, m in zip(cree, milieu)),
-            tuple(any(raccord[cote]) and not any(cree[cote]) for cote in (slice(garde[0]), slice(garde[-1] + 1, None))))
+            tuple("cree" if any(cree[cote]) else "emprunt" if any(raccord[cote]) else None
+                  for cote in (slice(garde[0]), slice(garde[-1] + 1, None))))
 
 
 def case(indices):
-    """La ligne du tableau d'une case : (légende, (ressemblance, pose, quelle frame, note) avant, après,
+    """La ligne du tableau d'une case : (légende, (ressemblance, pose, quelle frame, note, jugement) avant, après,
     ce que la page en dit)."""
     a, c = indices
     fichier, titre, mode, cases = G["ACTIONS"][a]
@@ -119,18 +135,19 @@ def case(indices):
         (s, nom), im = max(((plus_proche(im), im) for im in uniques), key=lambda e: e[0][0])
         k = next(j for j, f in enumerate(frames) if f is im)   # sa place dans la boucle
         page.update(avant=jugement(s), apres=jugement(s))
-        return legende, (s, nom, f"frame {k + 1}", ""), (s, nom, f"frame {k + 1}", ""), page
+        return legende, (s, nom, f"frame {k + 1}", "", jugement(s)), (s, nom, f"frame {k + 1}", "", jugement(s)), page
     d, f = plus_proche(frames[0]), plus_proche(frames[-1])
     # ce que le tableau ne doit pas laisser croire de la planche
     note = (" ; l'aperçu la relie à la pose debout par d'autres actions" if empruntees else "") \
         + (" et des frames créées" if empruntees and creees else " ; l'aperçu la relie à la pose debout par des frames créées" if creees else "")
-    # la page dit d'abord qu'elle est reliée par des images de la planche, quand elle ne part pas, ou ne revient pas, seule
-    avant, apres = ("emprunt" if r and jugement(s) != "oui" else jugement(s) for r, (s, _) in zip(reliee, (d, f)))
+    juges = jugement(d[0], frames), jugement(f[0], frames)
+    # la page dit d'abord ce qui la relie dans l'aperçu, quand elle ne part pas, ou ne revient pas, seule
+    avant, apres = (r if r and j != "oui" else j for r, j in zip(reliee, juges))
     page.update(avant=avant, apres=apres, entree_envers=bool(morceaux[0][3]),
                 sortie_envers=bool(morceaux[-1][3] and len(morceaux) > 1))
     entree = " ; c'est la sortie jouée à l'envers" if page["entree_envers"] else ""
     sortie = " ; c'est l'entrée jouée à l'envers" if page["sortie_envers"] else ""
-    return legende, (*d, "première", entree + note), (*f, "dernière", sortie + note), page
+    return legende, (*d, "première", entree + note, juges[0]), (*f, "dernière", sortie + note, juges[1]), page
 
 
 if __name__ == "__main__":
@@ -151,21 +168,23 @@ if __name__ == "__main__":
                    "est dans `README.md`.\n\n"
                    f"- **oui** (au moins {OUI}) : l'action part de la pose neutre, ou y revient ;\n"
                    f"- **proche** ({PROCHE} à {OUI}) : une pose debout qui en diffère par la gueule, un bras, une\n"
-                   "  flexion : un saut d'une frame ;\n"
+                   "  flexion ; ou, plus loin, un passage en une image que deux au moins des pas de l'action elle-même\n"
+                   "  dépassent (05, D-0138) ;\n"
                    f"- **non** (moins de {PROCHE}) : une autre posture ; il faut des frames entre les deux, prises\n"
                    "  ailleurs sur la planche ou créées.\n\n"
                    "Une mesure, pas un regard : les seuils ont été vus à l'œil sur les cas limites, un visage\n"
                    "de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par frame.\n\n"
                    "Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une\n"
                    "action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milieu d'une action\n"
-                   "(04), et en disant quand l'entrée d'une action n'est que sa sortie jouée à l'envers (08).\n")
+                   "(04), et en disant quand l'entrée d'une action n'est que sa sortie jouée à l'envers (08). La page,\n"
+                   "elle, dit d'abord ce que l'aperçu joue (D-0138).\n")
         for fichier, titre, mode, lignes in resultats:
             # le nom de l'aperçu, son titre est dans README.md
             page.write(f"\n## {fichier}\n\n| case | avant | après |\n| --- | --- | --- |\n")
-            for legende, (sd, nd, qd, ad), (sf, nf, qf, af), _ in lignes:
+            for legende, (sd, nd, qd, ad, jd), (sf, nf, qf, af, jf), _ in lignes:
                 legende = legende.replace("\n", " · ")   # une ligne de tableau tient sur une ligne
-                page.write(f"| {legende} | {jugement(sd)} ({sd:.2f}, {qd} ~ {nd}){ad} | "
-                           f"{jugement(sf)} ({sf:.2f}, {qf} ~ {nf}){af} |\n")
+                page.write(f"| {legende} | {jd} ({sd:.2f}, {qd} ~ {nd}){ad} | "
+                           f"{jf} ({sf:.2f}, {qf} ~ {nf}){af} |\n")
     # le même jugement, par aperçu, pour la page des aperçus, refaite avec lui
     pages = {}
     for fichier, _, _, lignes in resultats:

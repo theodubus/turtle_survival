@@ -394,6 +394,96 @@
    "apres": "non"
   }
  ],
+ "04bis-entre-et-sort-de-la-nage": [
+  {
+   "case": "h",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "oui"
+  },
+  {
+   "case": "hd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "proche"
+  },
+  {
+   "case": "d",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bd",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "b",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "bg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "g",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "proche",
+   "apres": "proche"
+  },
+  {
+   "case": "hg",
+   "mode": "action",
+   "empruntees": false,
+   "creees": false,
+   "creees_dedans": true,
+   "entree_envers": false,
+   "sortie_envers": false,
+   "avant": "oui",
+   "apres": "proche"
+  }
+ ],
  "05-coup-de-poing": [
   {
    "case": "glissé · h",
@@ -425,8 +515,8 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
+   "avant": "proche",
+   "apres": "proche"
   },
   {
    "case": "glissé · bd",
@@ -480,7 +570,7 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
+   "avant": "proche",
    "apres": "proche"
   },
   {
@@ -513,7 +603,7 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
+   "avant": "proche",
    "apres": "proche"
   },
   {
@@ -568,7 +658,7 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
+   "avant": "proche",
    "apres": "proche"
   }
  ],
@@ -581,8 +671,8 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "proche",
-   "apres": "proche"
+   "avant": "cree",
+   "apres": "cree"
   },
   {
    "case": "hd",
@@ -604,7 +694,7 @@
    "entree_envers": false,
    "sortie_envers": false,
    "avant": "emprunt",
-   "apres": "non"
+   "apres": "cree"
   },
   {
    "case": "bd",
@@ -614,8 +704,8 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
-   "apres": "proche"
+   "avant": "cree",
+   "apres": "cree"
   },
   {
    "case": "b",
@@ -625,8 +715,8 @@
    "creees_dedans": true,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
-   "apres": "non"
+   "avant": "cree",
+   "apres": "cree"
   },
   {
    "case": "bg",
@@ -636,8 +726,8 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
-   "apres": "proche"
+   "avant": "cree",
+   "apres": "cree"
   },
   {
    "case": "g",
@@ -648,7 +738,7 @@
    "entree_envers": false,
    "sortie_envers": false,
    "avant": "emprunt",
-   "apres": "non"
+   "apres": "cree"
   },
   {
    "case": "hg",
@@ -891,12 +981,12 @@
    "case": "b",
    "mode": "action",
    "empruntees": true,
-   "creees": false,
+   "creees": true,
    "creees_dedans": false,
    "entree_envers": true,
    "sortie_envers": false,
    "avant": "emprunt",
-   "apres": "emprunt"
+   "apres": "cree"
   },
   {
    "case": "bg",
@@ -930,30 +1020,6 @@
    "sortie_envers": false,
    "avant": "oui",
    "apres": "oui"
-  }
- ],
- "08bis-carapace-autre-sortie": [
-  {
-   "case": "b · celle de 08",
-   "mode": "action",
-   "empruntees": true,
-   "creees": false,
-   "creees_dedans": false,
-   "entree_envers": true,
-   "sortie_envers": false,
-   "avant": "emprunt",
-   "apres": "emprunt"
-  },
-  {
-   "case": "b · l'autre",
-   "mode": "action",
-   "empruntees": true,
-   "creees": true,
-   "creees_dedans": false,
-   "entree_envers": true,
-   "sortie_envers": false,
-   "avant": "emprunt",
-   "apres": "non"
   }
  ],
  "09-carapace-culbute": [
@@ -1820,7 +1886,7 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
+   "avant": "proche",
    "apres": "proche"
   }
  ],
@@ -1890,7 +1956,7 @@
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
+   "avant": "proche",
    "apres": "non"
   }
  ],

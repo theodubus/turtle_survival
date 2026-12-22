@@ -71,12 +71,8 @@ yeux immobiles, en une image ; que ce soit ce qu'il voyait, il le dira. Refait d
 valider par l'humain.
 
 Le même jour, D-0136@10f02ed6 : « 6 bas : y'a encore un changement de visage ». Il ne dit
-pas à quelle image. Supposé et non vérifié : le visage a deux dessins, celui du souffle (le
-museau rond, sans narines, les yeux blancs) et celui de la pose debout (des narines, le
-museau plus court) ; J-2026-12-22-R n'a fait que repousser le passage de l'un à l'autre à
-la dernière image (34 à 35), et l'entrée a le sien (4 à 6). À regarder d'abord : un seul
-dessin du visage d'un bout à l'autre du retour, celui de la pose debout, la gueule ouverte
-puis fermée. De même, D-0136 : les frames qui manquent à 08 pour revenir à la pose
+pas à quelle image. Supposé, puis vérifié dans J-2026-12-22-V : le visage a deux dessins, celui du souffle et celui de la
+pose debout. De même, D-0136 : les frames qui manquent à 08 pour revenir à la pose
 neutre se créent, si la planche ne les a pas (T-0066).
 
 Fait dans J-2026-12-22-V : la supposition vérifiée (deux têtes sur la planche). La tête de la pose
@@ -93,10 +89,16 @@ frame créée en h à la place de l'image où il parlait de dos. En b, cinq fram
 retouchées. Validés, `retouchees` et ces frames entrent dans l'outil avec l'extraction (ADR-0008@2fdf3b74), comme
 `tourner_main` (04) et, si l'humain la choisit, `carapace_b` (08 bis).
 
+Le même jour, D-0138 : 06, « tu as réglé les problèmes dont je parlais je les considère réglés », sauf « du déplacement
+latéral au niveau des pieds pour haut côté et bas côté ». Fait dans J-2026-12-22-AA : en hd, hg, bd et bg, Bowser se cale par son
+pied de devant, et non par sa masse ; en bd (bg), le pied du fond des deux frames créées aux poings fermés est écarté
+(`ecarter_pied`). `carapace_b`, choisie, entre dans l'outil avec l'extraction (ADR-0008@2fdf3b74).
+
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
 - [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)
 - [x] l'humain a revu 06 et validé les frames créées de J-2026-12-22-K et -L en d, g, bd et bg, qui remplacent celles de D-0112 (D-0134)
-- [ ] l'humain a revu 06 en b et h et validé ses frames créées et retouchées de J-2026-12-22-Y, qui remplacent en b celles de J-2026-12-22-V (D-0137)
-- [ ] 08 revient à la pose neutre dans les huit directions, par des frames de la planche ou créées, et l'humain l'a validé (D-0136) ; en b, il a choisi entre les deux sorties de 08 bis (D-0137)
+- [x] l'humain a revu 06 en b et h et validé ses frames créées et retouchées de J-2026-12-22-Y, qui remplacent en b celles de J-2026-12-22-V (D-0137, D-0138)
+- [ ] l'humain a revu les pieds de 06 en hd, hg, bd et bg, et les deux frames créées de bd retouchées dans J-2026-12-22-AA (D-0138)
+- [x] 08 revient à la pose neutre dans les huit directions, par des frames de la planche ou créées, et l'humain l'a validé (D-0136, D-0137) ; en b, il a choisi entre les deux sorties de 08 bis (D-0138)

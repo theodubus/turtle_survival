@@ -126,8 +126,8 @@ def comparer(f, g):
     return None
 
 
-# 08 bis, une autre sortie de 08 posée à côté de la sienne, faite des mêmes frames, le temps que l'humain choisisse (D-0137)
-PROPOSITIONS = {"08bis-carapace-autre-sortie"}
+# 04 bis, la nage reliée à la pose debout par le saut, faite des frames de 04 et de 07, le temps que l'humain dise s'il la garde (D-0138)
+PROPOSITIONS = {G["NAGE_ET_SAUT"]}
 
 
 def cases():

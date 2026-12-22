@@ -9,7 +9,8 @@ est dans `README.md`.
 
 - **oui** (au moins 0.8) : l'action part de la pose neutre, ou y revient ;
 - **proche** (0.4 à 0.8) : une pose debout qui en diffère par la gueule, un bras, une
-  flexion : un saut d'une frame ;
+  flexion ; ou, plus loin, un passage en une image que deux au moins des pas de l'action elle-même
+  dépassent (05, D-0138) ;
 - **non** (moins de 0.4) : une autre posture ; il faut des frames entre les deux, prises
   ailleurs sur la planche ou créées.
 
@@ -18,7 +19,8 @@ de face pèse plus qu'un dos. Une action qui servira en jeu se regarde frame par
 
 Le tableau juge ce que la planche donne : sans les frames que l'aperçu ajoute pour relier une
 action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milieu d'une action
-(04), et en disant quand l'entrée d'une action n'est que sa sortie jouée à l'envers (08).
+(04), et en disant quand l'entrée d'une action n'est que sa sortie jouée à l'envers (08). La page,
+elle, dit d'abord ce que l'aperçu joue (D-0138).
 
 ## 00-calage
 
@@ -80,26 +82,39 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | g · b004_07 1, une frame créée, 2, la même, 3 à 6 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
 | hg · b004_08 1, 2 frames créées, 2 (2 fois), les mêmes à l'envers, 3 à 8 | non (0.40, frame 6 ~ respire hg) | non (0.40, frame 6 ~ respire hg) |
 
+## 04bis-entre-et-sort-de-la-nage
+
+| case | avant | après |
+| --- | --- | --- |
+| h · b042_01 b002_01#1, la nage de 04, b042_01#5,6,7 b002_01 | proche (0.72, première ~ respire h) | oui (0.85, dernière ~ debout h) |
+| hd · b042_02 b002_02#1, la nage de 04, b042_02#5,6,7 b002_02 | oui (0.83, première ~ respire hd) | proche (0.77, dernière ~ respire hd) |
+| d · b042_03 b002_03#1, la nage de 04, b042_03#5,6,7 b002_03 | proche (0.53, première ~ respire d) | proche (0.70, dernière ~ debout d) |
+| bd · b042_04 b002_04#1, la nage de 04, b042_04#5,6,7 b002_04 | proche (0.59, première ~ respire bd) | proche (0.55, dernière ~ debout bd) |
+| b · b042_05 b002_05#1, la nage de 04, b042_05#5,6,7 b002_05 | proche (0.42, première ~ debout b) | proche (0.44, dernière ~ respire b) |
+| bg (miroir de bd) · b042_04 b002_04#1, la nage de 04, b042_04#5,6,7 b002_04 | proche (0.59, première ~ respire bg) | proche (0.55, dernière ~ debout bg) |
+| g (miroir de d) · b042_03 b002_03#1, la nage de 04, b042_03#5,6,7 b002_03 | proche (0.53, première ~ respire g) | proche (0.70, dernière ~ debout g) |
+| hg (miroir de hd) · b042_02 b002_02#1, la nage de 04, b042_02#5,6,7 b002_02 | oui (0.83, première ~ respire hg) | proche (0.77, dernière ~ respire hg) |
+
 ## 05-coup-de-poing
 
 | case | avant | après |
 | --- | --- | --- |
 | glissé · h · b016_01 b016_09 | proche (0.51, première ~ respire h) | proche (0.49, dernière ~ debout h) |
 | glissé · hd · b016_02 b016_10 | proche (0.48, première ~ respire hd) | proche (0.59, dernière ~ respire hd) |
-| glissé · d · b016_03 b016_11 | non (0.25, première ~ debout d) | non (0.35, dernière ~ respire d) |
+| glissé · d · b016_03 b016_11 | proche (0.25, première ~ debout d) | proche (0.35, dernière ~ respire d) |
 | glissé · bd · b016_04 b016_12 | proche (0.45, première ~ debout bd) | proche (0.46, dernière ~ debout bd) |
 | glissé · b · b016_05 b016_13 | proche (0.45, première ~ debout b) | proche (0.49, dernière ~ debout b) |
 | glissé · bg · b016_06 b016_14 | proche (0.53, première ~ debout bg) | proche (0.61, dernière ~ debout bg) |
 | glissé · g · b016_07 b016_15 | proche (0.62, première ~ debout g) | proche (0.58, dernière ~ debout g) |
-| glissé · hg · b016_08 b016_16 | non (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
+| glissé · hg · b016_08 b016_16 | proche (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
 | sur place · h · b016_25 b016_33 (2 : 5 fois) b016_41 | proche (0.51, première ~ respire h) | proche (0.49, dernière ~ debout h) |
 | sur place · hd · b016_26 b016_34 (2 : 5 fois) b016_42 | proche (0.48, première ~ respire hd) | proche (0.59, dernière ~ respire hd) |
-| sur place · d · b016_27 b016_35 (2 : 5 fois) b016_43 | non (0.25, première ~ debout d) | proche (0.44, dernière ~ debout d) |
+| sur place · d · b016_27 b016_35 (2 : 5 fois) b016_43 | proche (0.25, première ~ debout d) | proche (0.44, dernière ~ debout d) |
 | sur place · bd · b016_28 b016_36 (2 : 5 fois) b016_44 | proche (0.45, première ~ debout bd) | proche (0.46, dernière ~ debout bd) |
 | sur place · b · b016_29 b016_37 (2 : 5 fois) b016_45 | proche (0.45, première ~ debout b) | proche (0.44, dernière ~ debout b) |
 | sur place · bg · b016_30 b016_38 (2 : 5 fois) b016_46 | proche (0.53, première ~ debout bg) | proche (0.61, dernière ~ debout bg) |
 | sur place · g · b016_31 b016_39 (2 : 5 fois) b016_47 | proche (0.62, première ~ debout g) | proche (0.59, dernière ~ debout g) |
-| sur place · hg · b016_32 b016_40 (2 : 5 fois) b016_48 | non (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
+| sur place · hg · b016_32 b016_40 (2 : 5 fois) b016_48 | proche (0.40, première ~ respire hg) | proche (0.43, dernière ~ debout hg) |
 
 ## 06-souffle-de-feu
 
@@ -109,7 +124,7 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | hd · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions |
 | d · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : 2 frames créées | non (0.31, première ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.26, dernière ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | bd · b017_04 b017_12 b017_20 · avant : 2 frames créées · après : 2 frames créées | non (0.29, première ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.45, dernière ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées |
-| b · b017_05 b017_13 b017_21, retouchées, 2 frames créées · avant : une frame créée · après : 2 frames créées | non (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par des frames créées | non (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par des frames créées |
+| b · b017_05 b017_13 b017_21, retouchées, 2 frames créées · avant : une frame créée · après : 2 frames créées | proche (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par des frames créées |
 | bg (miroir de bd) · b017_04 b017_12 b017_20 · avant : 2 frames créées · après : 2 frames créées | non (0.29, première ~ respire bg) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.45, dernière ~ respire bg) ; l'aperçu la relie à la pose debout par des frames créées |
 | g (miroir de d) · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : 2 frames créées | non (0.31, première ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.26, dernière ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | hg (miroir de hd) · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions |
@@ -148,17 +163,10 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | hd · b100_03 b089_01 · avant et après : b042_02#1 | oui (0.82, première ~ respire hd) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions |
 | d · b100_04 b088_01 · avant et après : b042_03#1 | proche (0.45, première ~ respire d) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.45, dernière ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions |
 | bd · b100_05 b092_01 · avant et après : b042_04#1 | proche (0.42, première ~ respire bd) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.42, dernière ~ respire bd) ; l'aperçu la relie à la pose debout par d'autres actions |
-| b · b100_06 b097_01 · avant et après : b042_05#1,2,3 | non (0.23, première ~ respire b) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | non (0.23, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions |
+| b · b100_06 b097_01 · avant : b042_05#1,2,3 · après : 3 frames créées | proche (0.23, première ~ respire b) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | proche (0.23, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | bg · b100_07 b096_01 · avant et après : b042_06#1 | proche (0.42, première ~ respire bg) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.42, dernière ~ respire bg) ; l'aperçu la relie à la pose debout par d'autres actions |
 | g · b100_08 b101_01 · avant et après : b042_07#1 | proche (0.45, première ~ respire g) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.45, dernière ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions |
 | hg · b100_09 b100_01 · avant et après : b042_08#1 | oui (0.82, première ~ respire hg) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions |
-
-## 08bis-carapace-autre-sortie
-
-| case | avant | après |
-| --- | --- | --- |
-| b · celle de 08 · b100_06 b097_01 · avant et après : b042_05#1,2,3 | non (0.23, première ~ respire b) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | non (0.23, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions |
-| b · l'autre · b100_06 b097_01 · avant : b042_05#1,2,3 · après : 3 frames créées | non (0.23, première ~ respire b) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.23, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 
 ## 09-carapace-culbute
 
@@ -367,7 +375,7 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 
 | case | avant | après |
 | --- | --- | --- |
-| d · b155_01 b156_01 b158_01 b152_01 | non (0.34, première ~ debout b) | proche (0.54, dernière ~ respire d) |
+| d · b155_01 b156_01 b158_01 b152_01 | proche (0.34, première ~ debout b) | proche (0.54, dernière ~ respire d) |
 
 ## 36-rugit-bras-ecartes
 
@@ -383,7 +391,7 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 
 | case | avant | après |
 | --- | --- | --- |
-| g · b135_03 b135_04 | non (0.28, première ~ respire b) | non (0.22, dernière ~ debout g) |
+| g · b135_03 b135_04 | proche (0.28, première ~ respire b) | non (0.22, dernière ~ debout g) |
 
 ## 38-etale-se-redresse-et-boude
 
