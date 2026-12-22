@@ -4,8 +4,8 @@ Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-00
 correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser
 classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).
 
-Les traits bleus : le centre de la case, où tombe Dark Bowser. La pose neutre, flottant ou debout : 🟢
-l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
+Les traits bleus se croisent au milieu de Dark Bowser ; debout, 32 px au-dessus de ses pieds, là où le
+jeu le centrera. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
 la planche n'a pas ce qui l'y relie.
 
 ## 01 — Visage blanc : flotte sur place, dans les huit directions
@@ -14,6 +14,7 @@ la planche n'a pas ce qui l'y relie.
 
 - il manque : rien ; déjà dans `assets/player_fantome` (D-0101)
 - la planche 11 a : —
+- pose neutre : c'en est une, au visage blanc
 
 ## 02 — Visage blanc : la tête, le bras, la boule et la carapace se forment en particules, tiennent, se dissolvent
 
@@ -21,6 +22,7 @@ la planche n'a pas ce qui l'y relie.
 
 - il manque : rien
 - la planche 11 a : —
+- pose neutre : aucune : des morceaux seuls
 
 ## 02 bis — Visage blanc : se reconstitue entier, morceau par morceau, flotte, puis se dissout
 
@@ -28,6 +30,7 @@ la planche n'a pas ce qui l'y relie.
 
 - il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, que l'aperçu fait descendre
 - la planche 11 a : —
+- pose neutre : il devient 01, entier, puis se dissout
 
 ## 03 — Museau beige : flotte sur place, ouvre et ferme la gueule, de profil et de face
 
@@ -35,6 +38,7 @@ la planche n'a pas ce qui l'y relie.
 
 - il manque : flotter au museau beige de dos et de trois quarts
 - la planche 11 a : rien qui flotte
+- pose neutre : c'en est une, en flottant
 
 ## 04 — Museau beige : marche de dos, sur ses jambes
 
@@ -42,6 +46,7 @@ la planche n'a pas ce qui l'y relie.
 
 - il manque : les sept autres directions
 - la planche 11 a : la marche dans les huit directions (01) : l'essai, plus bas
+- pose neutre : 🟢
 
 ## 05 — Museau beige : debout sur ses jambes, immobile, dans les huit directions (une image chacune)
 
@@ -49,6 +54,7 @@ la planche n'a pas ce qui l'y relie.
 
 - il manque : il est immobile
 - la planche 11 a : la respiration, debout, huit directions (03)
+- pose neutre : c'en est une, debout
 
 ## 06 — Museau beige : coup de poing en flottant, de profil et de face (arme, tient, frappe, revient)
 
@@ -96,6 +102,7 @@ la planche n'a pas ce qui l'y relie.
 
 - il manque : les autres directions que de face
 - la planche 11 a : rugir de dos (36), crier ou rugir de profil (35, 37)
+- pose neutre : 🔴
 
 ## 12 — Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face
 
@@ -119,6 +126,7 @@ la planche n'a pas ce qui l'y relie.
 
 - il manque : rien
 - la planche 11 a : —
+- pose neutre : aucune : la boule seule, sans lui
 
 ## Ce que Dark Bowser n'a pas du tout
 

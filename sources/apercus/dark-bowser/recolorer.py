@@ -137,6 +137,7 @@ BRAS = [(255, 230, 8), (246, 180, 8), (213, 139, 0)]
 # celles du corps, que la tête en partant ne doit pas emporter : les bras, le ventre, la carapace, les bracelets
 CORPS = BRAS + [(156, 98, 16), (205, 148, 57), (74, 74, 74), (98, 123, 131), (148, 164, 172), (205, 213, 213), (24, 148, 65), (8, 106, 32), (8, 131, 49)]
 CONTOUR = [(0, 0, 0), (74, 74, 74)]   # le contour du classique, et son gris vers le dehors
+MENTON = 5
 DEVANT = 12                    # pixels du bras sur la tête, au moins, pour qu'il passe devant
 
 
@@ -191,7 +192,19 @@ def elargir(m, n):
     return m
 
 
-def creer(im, votes, piece, rouge_debout, tetes=None):
+def vieux_menton(posee, contour):
+    """De face, ce qui dépasse de la gueule du classique sous le nouveau menton, jusqu'à son trait, à MENTON pixels au plus :
+    elle descend plus bas en marchant, et son trait resterait sur le ventre, comme un second menton."""
+    m = np.zeros_like(posee)
+    bas = np.nonzero(posee.any(1))[0].max()
+    for x in np.nonzero(posee[bas - 1:bas + 1].any(0))[0]:
+        traits = np.nonzero(contour[bas + 1:bas + 1 + MENTON, x])[0]
+        if len(traits):
+            m[bas + 1:bas + 2 + traits.max(), x] = True
+    return m
+
+
+def creer(im, votes, piece, rouge_debout, tetes=None, direction=None):
     """La frame du classique aux couleurs de Dark Bowser. Sa crinière noire (piece) se pose où était la rouge. Avec tetes,
     celle de Dark Bowser et celle du classique debout, c'est toute la tête qui se pose, à la place de l'autre ; le bras et la
     main qui passent devant repassent devant."""
@@ -218,6 +231,8 @@ def creer(im, votes, piece, rouge_debout, tetes=None):
     contour = des_couleurs(im, CONTOUR)
     reste = (im[..., 3] > 0) & ~contour & ~ancienne
     ancienne |= contour & elargir(ancienne, 2) & ~elargir(reste, 1)
+    if direction == "b":
+        ancienne |= vieux_menton(posee, contour) & (debout[..., 3] > 0)
     ancienne &= ~posee | devant
     # à sa place, le corps de Dark Bowser debout, ou rien
     sortie[ancienne] = debout[ancienne]
@@ -241,7 +256,7 @@ def marcher(votes, debout):
     for k, d in enumerate(HUIT[:5]):
         a, b = debout[k]
         tetes = tete(d, a, b) if d in TETES else None
-        marche[d] = [creer(lire(ONZE, f"b001_0{k + 1}", i), votes, *criniere(a, b), tetes) for i in range(1, 17)]
+        marche[d] = [creer(lire(ONZE, f"b001_0{k + 1}", i), votes, *criniere(a, b), tetes, d) for i in range(1, 17)]
     marche.update({g: [im[:, ::-1] for im in marche[d]] for g, d in MIROIR.items()})
     return {d: marche[d] for d in HUIT}
 

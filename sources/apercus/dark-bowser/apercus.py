@@ -20,9 +20,9 @@ A, OUT = sys.argv[1], sys.argv[2]
 QUELS = sys.argv[3:]   # sans rien, tous les GIF ; sinon ceux dont le nom commence ainsi ; la page, toujours
 os.makedirs(OUT, exist_ok=True)
 RYTHMES = {"05-debout": 600}   # ms par frame, quand ce n'est pas celui de cases.py
-# Ce qui flotte ne pose rien au sol : la case le centre en hauteur sur sa masse, et non par ses pieds (D-0141).
+# Ce qui flotte ne pose rien au sol, et la petite boule n'atteint pas la hauteur du repère : la case le centre en hauteur sur sa masse, et non par ses pieds (D-0141).
 VOL = {"01-flotte-huit-directions", "02-morceaux-en-particules", "02bis-se-reconstitue", "03-flotte", "06-coup-de-poing-en-flottant",
-       "08-leve-la-tete", "09-aspire-et-souffle", "10-rugit-en-flottant"}
+       "08-leve-la-tete", "09-aspire-et-souffle", "10-rugit-en-flottant", "14-petite-boule-a-pics"}
 
 
 def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=False):
@@ -63,11 +63,12 @@ ACTIONS = [
      "boucle", [("h", "h · 24a", [T("g24a")], False)]),
     ("05-debout", "Museau beige : debout sur ses jambes, immobile, dans les huit directions (une image chacune)",
      "boucle", [(d, f"{d} · 23, image {k + 1}", [T("g23", k + 1, k + 1)], False) for k, d in enumerate(HUIT)]),
-    # la pose neutre l'encadre, et tout le coup se cale sur le corps : la planche le laissait 4 à 5 px à côté de son départ
+    # la pose neutre l'encadre, et tout le coup se cale sur le corps : la planche le laissait 4 à 5 px à côté de son départ ;
+    # de face, quatre frames de moins, il flotte quatre images de plus avant : les trois reviennent ensemble (D-0119)
     ("06-coup-de-poing-en-flottant", "Museau beige : coup de poing en flottant, de profil et de face (arme, tient, frappe, revient)",
      "action", [(d, f"{d} · {n.lstrip('0')} {a} {b} {c} {n.lstrip('0')}",
-                 [T(f"g{n}", 1, 3), T(f"g{a}", suit=True), T(f"g{b}", suit=True), T(f"g{c}", suit=True, retour=True), T(f"g{n}", 1, 1, suit=True)], False)
-                for d, n, a, b, c in (("g", "08b", "13a", "13b", "13c"), ("d", "08a", "12a", "12b", "12c"), ("b", "09", "10a", "10b", "11"))]),
+                 [T(f"g{n}", 1, debut), T(f"g{a}", suit=True), T(f"g{b}", suit=True), T(f"g{c}", suit=True, retour=True), T(f"g{n}", 1, 1, suit=True)], False)
+                for d, n, a, b, c, debut in (("g", "08b", "13a", "13b", "13c", 3), ("d", "08a", "12a", "12b", "12c", 3), ("b", "09", "10a", "10b", "11", 7))]),
     # les images du coup sur place du classique, de dos (b016_25, b016_33, b016_41 de la planche 11), et la forme que
     # l'humain y a validée (D-0140) : la pose debout l'encadre, la frappe une fois, le poing tenu cinq
     ("07-coup-de-poing-de-dos", "Museau beige : coup de poing de dos, sur ses jambes (arme, frappe, tient, revient)",
@@ -274,19 +275,27 @@ def changement(a, b):
     return 1 - (pa & pb & (np.abs(ta - tb)[..., :3].sum(-1) < 40)).sum() / (pa | pb).sum()
 
 
-def transition(cases):
+# Les boucles que la pose neutre ne juge pas : ce qui l'est lui-même, et la boule seule.
+NEUTRE_A_LA_MAIN = {"01": "c'en est une, au visage blanc", "03": "c'en est une, en flottant", "05": "c'en est une, debout",
+                    "14": "aucune : la boule seule, sans lui"}
+
+
+def transition(mode, cases):
     """Comment une action part de la pose neutre, et y revient (C-0020), par direction : 🟢 directe, sans plus de changement
-    que lui qui flotte sur place ; 🟡 en une image, un pas que l'action fait elle-même ; 🔴 ni l'un ni l'autre. Une phrase."""
+    que lui qui flotte sur place ; 🟡 en une image, un pas que l'action fait elle-même ; 🔴 ni l'un ni l'autre. Une boucle se
+    juge par sa frame la plus proche de la pose neutre, comme sur la planche 11. Une phrase."""
     dit = []
     for case, _, morceaux, miroir in cases:
         ims = [im for im, _ in sequence(morceaux, False)]
         pas = max(changement(a, b) for a, b in zip(ims, ims[1:]))
         neutres = [rangee(r)[i - 1] for r, k in NEUTRES["g" if miroir else case] for i in k]
-        signes = [("🟢" if c <= DIRECTE else "🟡" if c <= pas else "🔴") for c in (min(changement(n, im) for n in neutres) for im in (ims[0], ims[-1]))]
-        dit.append((case, *signes))
+        ecart = lambda im: min(changement(n, im) for n in neutres)
+        bouts = [ecart(ims[0]), ecart(ims[-1])] if mode == "action" else [min(map(ecart, ims))]
+        dit.append((case, *("🟢" if c <= DIRECTE else "🟡" if c <= pas else "🔴" for c in bouts)))
+    phrase = lambda signes: "au début {}, à la fin {}".format(*signes) if len(signes) == 2 else signes[0]
     if len({d[1:] for d in dit}) == 1:
-        return f"au début {dit[0][1]}, à la fin {dit[0][2]}"
-    return " ; ".join(f"{c} : au début {a}, à la fin {b}" for c, a, b in dit)
+        return phrase(dit[0][1:])
+    return " ; ".join(f"{d[0]} : {phrase(d[1:])}" for d in dit)
 
 
 def ecrire_page(dossier):
@@ -297,14 +306,16 @@ def ecrire_page(dossier):
                    "Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-0065) : si chacun\n"
                    "correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser\n"
                    "classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).\n\n"
-                   "Les traits bleus : le centre de la case, où tombe Dark Bowser. La pose neutre, flottant ou debout : 🟢\n"
-                   "l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
+                   "Les traits bleus se croisent au milieu de Dark Bowser ; debout, 32 px au-dessus de ses pieds, là où le\n"
+                   "jeu le centrera. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
                    "la planche n'a pas ce qui l'y relie.\n")
         for fichier, titre, mode, cases in ACTIONS:
             manque, onze = next(m for debut, m in MANQUES.items() if fichier.startswith(debut))
-            neutre = f"- pose neutre : {transition(cases)}\n" if mode == "action" and not fichier.startswith("02") else ""
+            # 02 et 02 bis : il se forme de rien, et se dissout ; 02 bis passe par lui entier, qui flotte
+            neutre = {"02": "aucune : des morceaux seuls", "02bis": "il devient 01, entier, puis se dissout"}.get(fichier.split("-")[0]) \
+                or NEUTRE_A_LA_MAIN.get(fichier.split("-")[0]) or transition(mode, cases)
             page.write(f"\n## {fichier.split('-')[0].replace('bis', ' bis')} — {titre}\n\n![{titre}]({fichier}.gif)\n\n"
-                       f"- il manque : {manque}\n- la planche 11 a : {onze}\n{neutre}")
+                       f"- il manque : {manque}\n- la planche 11 a : {onze}\n- pose neutre : {neutre}\n")
         page.write("\n## Ce que Dark Bowser n'a pas du tout\n\n"
                    "Le classique a aussi, entre autres, la nage (04), le souffle de feu (06), le saut (07) et la carapace qui\n"
                    "glisse (08), dans les huit directions ; rire (10), la rage (30) ou blessé (33), dans une ou deux.\n\n"

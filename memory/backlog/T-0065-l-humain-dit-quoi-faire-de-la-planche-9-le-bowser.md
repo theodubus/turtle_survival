@@ -19,6 +19,9 @@ Il a répondu le même jour sur 02, 03, 04, 05 et l'essai (D-0141), à reprendre
 T-0064 et T-0070. Restent 01 et 06 à 11, et quoi extraire, à lui demander sur les
 aperçus corrigés ; pas à quoi ils serviront (C-0023@cd2e5885).
 
+Corrigés le même soir (J-2026-12-22-AO), ils sont quinze, l'essai à part, et renumérotés : 06 à 11 d'alors
+sont 08 à 14 d'aujourd'hui (08, rugir, séparé en 10 et 11).
+
 ## Fait quand
 
 - [ ] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance

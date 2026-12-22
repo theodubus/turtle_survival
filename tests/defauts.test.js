@@ -8,7 +8,7 @@ import { SEUILS, casesDuGif, chercherDefauts, defautsDeLaCase, imagesDeLaCase, l
 
 const APERCUS = join(dirname(fileURLToPath(import.meta.url)), '..', 'sources', 'apercus');
 const PALETTE = [[236, 232, 222], [226, 221, 209], [40, 40, 40], [200, 60, 60], [60, 160, 60], [70, 90, 200], [250, 240, 120], [120, 60, 160]];
-const [LARGEUR, HAUTEUR, CASE] = [260, 140, 120];
+const [LARGEUR, HAUTEUR, CASE] = [520, 270, 120];
 
 // Un GIF sans compression : des codes de 4 bits, la table vidée avant qu'ils n'en demandent 5.
 function ecrireGif(images) {
@@ -31,17 +31,19 @@ function ecrireGif(images) {
     return Uint8Array.from([...octets, 0x3b]);
 }
 
-// Une image de l'aperçu : deux cases, un personnage dans chacune, décalé de (dx, dy) pixels de la planche, le bras levé de bras.
+// Une image de l'aperçu : une case par personnage, quatre par rangée, chacun décalé de (dx, dy) pixels de la planche, le bras
+// levé de bras ; une graine change tout son dessin.
 function image(personnages, duree = 80) {
     const pixels = new Array(LARGEUR * HAUTEUR).fill(0);
     const poser = (x, y, c) => {
         pixels[y * LARGEUR + x] = c;
     };
-    personnages.forEach(({ dx = 0, dy = 0, bras = 0 }, k) => {
-        const x0 = 5 + k * (CASE + 10);
-        for (let y = 10; y < 10 + CASE; y++) for (let x = x0; x < x0 + CASE; x++) poser(x, y, 1);
+    personnages.forEach(({ dx = 0, dy = 0, bras = 0, graine = 0 }, k) => {
+        const x0 = 5 + (k % 4) * (CASE + 10);
+        const y0 = 10 + (k >> 2) * (CASE + 10);
+        for (let y = y0; y < y0 + CASE; y++) for (let x = x0; x < x0 + CASE; x++) poser(x, y, 1);
         const dessin = (x, y, l, h, c) => {
-            for (let j = 0; j < 2 * h; j++) for (let i = 0; i < 2 * l; i++) poser(x0 + 60 + 2 * (x + dx) + i, 10 + 116 + 2 * (y + dy) + j, c(i >> 1, j >> 1));
+            for (let j = 0; j < 2 * h; j++) for (let i = 0; i < 2 * l; i++) poser(x0 + 60 + 2 * (x + dx) + i, y0 + 116 + 2 * (y + dy) + j, 2 + ((c(i >> 1, j >> 1) - 2 + graine * (1 + (i >> 1) + (j >> 1))) % 6));
         };
         dessin(-10, -40, 20, 32, (i, j) => 2 + ((i * 3 + j * 5 + ((i * j) >> 2)) % 6));
         dessin(-8, -8, 6, 8, (i, j) => 2 + ((i + 2 * j) % 5));
@@ -88,6 +90,22 @@ describe('le chercheur de défauts des aperçus', () => {
         // sous le seuil, rien : la planche elle-même bouge d'un ou deux pixels
         const petits = pas.map((_, i) => image([{ bras: i % 3 }, { bras: i % 3, dx: Math.min(i, SEUILS.pieds - 1) }], i === pas.length - 1 ? 600 : 80));
         expect(genres(ecrireGif(petits))).toEqual([]);
+    });
+
+    it('trouve la boule qui se déplace en tournant sur elle-même', () => {
+        // un dessin tout autre à chaque image, comme une carapace qui culbute
+        const boule = (tours) => tours.map(([graine, dx]) => ({ graine, dx }));
+        expect(genres(ecrireGif(boule([[1, 0], [2, 0], [3, 0], [4, 0]]).map((b) => image([b, {}]))))).toEqual([]);
+        expect(genres(ecrireGif(boule([[1, 0], [2, 3], [3, 6], [4, 3]]).map((b) => image([{ graine: b.graine }, b]))))).toEqual(['décentré 2', 'glisse 2']);
+    });
+
+    it('trouve, entre huit directions, celle qui finit son tour avant les autres', () => {
+        const tours = (court) => Array.from({ length: 4 }, (_, i) => image(Array.from({ length: 8 }, (_, k) => ({ bras: k === 2 ? i % court : i }))));
+        expect(genres(ecrireGif(tours(4)))).toEqual([]);
+        const [defaut, ...reste] = chercherDefauts(ecrireGif(tours(2)));
+        expect(reste).toEqual([]);
+        expect([defaut.genre, defaut.case, defaut.mesure]).toEqual(['rythme', 3, 2]);
+        expect(defaut.texte).toBe('un tour en 160 ms, 320 en case 1, 2, 4, 5, 6, 7, 8');
     });
 
     it('mesure le déplacement d’une image à la suivante, et le tour d’une boucle', () => {

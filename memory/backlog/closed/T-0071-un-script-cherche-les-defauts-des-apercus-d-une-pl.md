@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0071 — Un script cherche les défauts des aperçus d'une planche, sur toutes les cases, avant que l'humain les voie
 
-> statut : ouvert · origine : D-0141 · besoin : B-0028 · lu : backlog@3216b875
+> statut : fait · origine : D-0141 · besoin : B-0028 · lu : backlog@3216b875 · ref : J-2026-12-22-AO
 
 La troisième idée de la revue de cap (J-2026-12-22-AK), que l'humain valide sous
 une condition (D-0141) : « c'est faisable l'identification automatique de defauts ?
