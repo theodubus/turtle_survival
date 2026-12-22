@@ -16,14 +16,13 @@ l'humain, qui y répondra plus tard (D-0126). La page des aperçus, courte, son
 texte commun dans `explications.md` (J-2026-12-13-L). Le joueur est Bowser
 (F-0008).
 
-Le socle mis à jour le 22/12 (J-2026-12-22-A), ses fichiers protégés en
-attente de D-0130. La pull request de cette branche porte aussi
+Le socle mis à jour le 22/12 (J-2026-12-22-A), ses fichiers protégés
+approuvés (D-0130, J-2026-12-22-D). La pull request de cette branche porte aussi
 theodubus/turtle_survival#33, que sa fusion fusionne ; `prune-branches`
 après elle seulement.
 
 ## Prochaines étapes
 
-0. La réponse de l'humain à D-0130, consignée et poussée ; `socle ci`.
 1. Demander à l'humain ce qu'il attend par « renuméroter » (D-0126 ; la
    numérotation est faite, les trous de la page sont les validés) ; ses
    retours sur les aperçus ; sa réponse à D-0125 (les doublons), plus tard.
