@@ -18,65 +18,100 @@ classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overwor
 - il manque : rien
 - la planche 11 a : —
 
-## 03 — Museau beige : se déplace, en flottant de face et de profil, en marchant de dos
+## 02 bis — Visage blanc : se reconstitue entier, morceau par morceau, flotte, puis se dissout
 
-![Museau beige : se déplace, en flottant de face et de profil, en marchant de dos](03-se-deplace.gif)
+![Visage blanc : se reconstitue entier, morceau par morceau, flotte, puis se dissout](02bis-se-reconstitue.gif)
 
-- il manque : la marche dans sept directions ; flotter au museau beige de dos et de trois quarts
-- la planche 11 a : la marche dans les huit directions (01) : l'essai, plus bas ; rien qui flotte
+- il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, que l'aperçu fait descendre
+- la planche 11 a : —
 
-## 04 — Museau beige : debout sur ses jambes, se tourne sur lui-même, une image par direction
+## 03 — Museau beige : flotte sur place, ouvre et ferme la gueule, de profil et de face
 
-![Museau beige : debout sur ses jambes, se tourne sur lui-même, une image par direction](04-se-tourne.gif)
+![Museau beige : flotte sur place, ouvre et ferme la gueule, de profil et de face](03-flotte.gif)
+
+- il manque : flotter au museau beige de dos et de trois quarts
+- la planche 11 a : rien qui flotte
+
+## 04 — Museau beige : marche de dos, sur ses jambes
+
+![Museau beige : marche de dos, sur ses jambes](04-marche-de-dos.gif)
+
+- il manque : les sept autres directions
+- la planche 11 a : la marche dans les huit directions (01) : l'essai, plus bas
+
+## 05 — Museau beige : debout sur ses jambes, immobile, dans les huit directions (une image chacune)
+
+![Museau beige : debout sur ses jambes, immobile, dans les huit directions (une image chacune)](05-debout.gif)
 
 - il manque : il est immobile
 - la planche 11 a : la respiration, debout, huit directions (03)
 
-## 05 — Museau beige : coup de poing, quatre directions (arme, tient, frappe, revient)
+## 06 — Museau beige : coup de poing en flottant, de profil et de face (arme, tient, frappe, revient)
 
-![Museau beige : coup de poing, quatre directions (arme, tient, frappe, revient)](05-coup-de-poing.gif)
+![Museau beige : coup de poing en flottant, de profil et de face (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
 
-- il manque : les quatre directions de trois quarts ; b, d et g flottent, h est sur ses jambes
+- il manque : le dos et les quatre directions de trois quarts
+- la planche 11 a : rien en flottant
+- pose neutre : au début 🟢, à la fin 🟢
+
+## 07 — Museau beige : coup de poing de dos, sur ses jambes (arme, frappe, tient, revient)
+
+![Museau beige : coup de poing de dos, sur ses jambes (arme, frappe, tient, revient)](07-coup-de-poing-de-dos.gif)
+
+- il manque : les sept autres directions
 - la planche 11 a : le coup de poing dans les huit, glissé ou sur place, sur ses jambes (05)
+- pose neutre : au début 🟢, à la fin 🟢
 
-## 06 — Museau beige : lève la tête, gueule ouverte, puis revient (droite, gauche)
+## 08 — Museau beige : lève la tête, gueule ouverte, puis revient, en flottant (droite, gauche)
 
-![Museau beige : lève la tête, gueule ouverte, puis revient (droite, gauche)](06-leve-la-tete.gif)
+![Museau beige : lève la tête, gueule ouverte, puis revient, en flottant (droite, gauche)](08-leve-la-tete.gif)
 
 - il manque : six directions ; la fin du retour, jouée à l'envers
 - la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; se cabrer gueule ouverte, au début du souffle de feu, huit directions (06)
+- pose neutre : au début 🟡, à la fin 🟡
 
-## 07 — Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle
+## 09 — Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant
 
-![Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle](07-aspire-et-souffle.gif)
+![Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant](09-aspire-et-souffle.gif)
 
 - il manque : les autres directions que de profil
 - la planche 11 a : rien de pareil ; le souffle de feu, huit directions (06)
+- pose neutre : au début 🟡, à la fin 🟡
 
-## 08 — Museau beige : rugit de face, accroupi en flottant, ou debout sur ses jambes
+## 10 — Museau beige : rugit de face en flottant, se gonfle, puis se tasse
 
-![Museau beige : rugit de face, accroupi en flottant, ou debout sur ses jambes](08-rugit.gif)
+![Museau beige : rugit de face en flottant, se gonfle, puis se tasse](10-rugit-en-flottant.gif)
 
 - il manque : les autres directions que de face
-- la planche 11 a : rugir de dos (36), crier ou rugir de profil (35, 37) ; accroupi, de dos et de profil (`b035_01`, `b044`, `b072`, un aperçu retiré, D-0120)
+- la planche 11 a : rien en flottant ; accroupi, de dos et de profil (`b035_01`, `b044`, `b072`, un aperçu retiré, D-0120)
+- pose neutre : au début 🟡, à la fin 🟡
 
-## 09 — Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face
+## 11 — Museau beige : rugit de face, debout sur ses jambes
 
-![Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face](09-se-pose-sur-ses-jambes.gif)
+![Museau beige : rugit de face, debout sur ses jambes](11-rugit-debout.gif)
+
+- il manque : les autres directions que de face
+- la planche 11 a : rugir de dos (36), crier ou rugir de profil (35, 37)
+
+## 12 — Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face
+
+![Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face](12-se-pose-sur-ses-jambes.gif)
 
 - il manque : les autres directions que de face
 - la planche 11 a : rien de pareil
+- pose neutre : au début 🟡, à la fin 🟢
 
-## 10 — Museau beige : se met en boule à pics et roule, quatre directions
+## 13 — Museau beige : se met en boule à pics et roule, quatre directions
 
-![Museau beige : se met en boule à pics et roule, quatre directions](10-carapace-a-pics.gif)
+![Museau beige : se met en boule à pics et roule, quatre directions](13-carapace-a-pics.gif)
 
 - il manque : rouler de trois quarts ; se mettre en boule ailleurs que de face ; en sortir, joué à l'envers
 - la planche 11 a : les mêmes images, dans les huit directions : rouler en boule (14), se mettre en boule (15, la culbute)
+- pose neutre : h : au début 🔴, à la fin 🔴 ; g : au début 🔴, à la fin 🔴 ; d : au début 🔴, à la fin 🔴 ; b : au début 🟡, à la fin 🟡
 
-## 11 — La petite boule à pics qui tourne, deux séries
+## 14 — La petite boule à pics qui tourne, deux séries
 
-![La petite boule à pics qui tourne, deux séries](11-petite-boule-a-pics.gif)
+![La petite boule à pics qui tourne, deux séries](14-petite-boule-a-pics.gif)
 
 - il manque : rien
 - la planche 11 a : —
