@@ -1668,7 +1668,8 @@ VALIDES = {"00-calage": "D-0110", "07-saute": "D-0114", "11-tombe-a-plat-ventre"
            "15-culbute": "D-0135", "18-pousse": "D-0135", "20-tire-arc-boute": "D-0135",
            "22-avale-une-carapace": "D-0135", "19-poings-serres": "D-0136", "23-bouffees-de-profil": "D-0136",
            "30-poing-au-ciel-et-rage": "D-0137", "04-nage": "D-0138", "08-carapace": "D-0138",
-           "36-rugit-bras-ecartes": "D-0138", "38-etale-se-redresse-et-boude": "D-0138"}
+           "36-rugit-bras-ecartes": "D-0138", "38-etale-se-redresse-et-boude": "D-0138",
+           "04bis-entre-et-sort-de-la-nage": "D-0140", "05-coup-de-poing": "D-0140", "06-souffle-de-feu": "D-0140"}
 
 
 def numero(fichier):
@@ -1740,7 +1741,7 @@ def ecrire_page(dossier, transitions):
                    "(D-0120).\n\n"
                    "Les aperçus sont numérotés à la suite (D-0115, C-0021) ; 07 bis est une version de 07, et garde\n"
                    "son numéro ; 04 bis, la nage de 04 reliée à la pose debout par le saut de 07 bis, avec les seules images\n"
-                   "de la planche, hors les frames créées de la brasse : une proposition (D-0138) ; 08 bis, une autre sortie\n"
+                   "de la planche, hors les frames créées de la brasse (D-0138, D-0140) ; 08 bis, une autre sortie\n"
                    "de face, a pris la place de la sienne dans 08 (D-0137, D-0138). 04 est l'ancien 04 bis (D-0118, D-0122) ; 19 bis, la dernière case de l'ancien 19\n"
                    "calée par ses pieds, a pris sa place (D-0121), puis l'ancien 19 s'est séparé en deux, 19 et 20,\n"
                    "les suivants décalés d'un numéro (D-0122). Retirés : la réception, la fin du saut, réunie à\n"
@@ -1770,6 +1771,12 @@ def ecrire_page(dossier, transitions):
                    "Deux frames créées au milieu, quand il se jette en avant et quand il referme la gueule (D-0134).\n"
                    "En 08, de face, trois frames où il se redresse les bras le long du corps (D-0137, D-0138).\n")
     with open(os.path.join(dossier, "README.md"), "w") as page:
+        if all(fichier in VALIDES for fichier, _, _, _ in ACTIONS):
+            page.write("# Aperçus de la planche 11, le Bowser classique\n\n"
+                       f"Une action par GIF, ses directions dedans ; plus rien à retravailler : les {len(ACTIONS)} sont validés.\n"
+                       "Leurs liens, la lecture des cases et des repères, les rythmes, ce qui a été retiré :\n"
+                       "[les explications](explications.md).\n")
+            return
         page.write("# Aperçus de la planche 11, le Bowser classique\n\n"
                    "Une action par GIF, ses directions dedans ; seuls ceux qui sont peut-être encore à retravailler.\n"
                    "Les validés, la lecture des cases et des repères, les rythmes, ce qui a été retiré :\n"

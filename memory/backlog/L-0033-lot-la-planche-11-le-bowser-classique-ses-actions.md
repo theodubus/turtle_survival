@@ -153,3 +153,7 @@ Commits : 93e4be0..09fc7ee
 
 - Aucun bloquant. Deux constats écartés par le relecteur, corrigés quand même : la page disait que la légende de 04 bis marque les frames créées de la brasse, elle le fait maintenant ; deux commentaires du calage de 06, périmés
 - Ouvre : rien
+
+### Passe 22 — 2026-12-22
+
+Commits : c76e96d..c76e96d + arbre de travail f7bfaebe9304
