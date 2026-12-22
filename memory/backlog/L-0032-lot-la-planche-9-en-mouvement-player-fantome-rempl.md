@@ -30,3 +30,7 @@ Commits : 60657ed..20a87cd
 - Bloquant : l'aperçu 10 jouait quatre directions du roulé à la suite dans une seule case
 - Bloquant : la page disait que la planche 11 n'a rien pour l'aperçu 06, et de dos seulement pour 08
 - Ouvre : rien
+
+### Passe 3 — 2026-12-22
+
+Commits : bb3b6d3..5adb955 + arbre de travail 5a704b8a3366

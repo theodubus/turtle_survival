@@ -19,6 +19,6 @@ pixel dans la crinière en b, bd et bg, du bleu sur les piques.
 
 ## Fait quand
 
-- [ ] dans les huit directions, image par image, les dents et les yeux de la marche recolorée sont ceux des têtes de Dark Bowser de la planche 9, comparés côte à côte ; l'œil ne clignote plus
-- [ ] l'aperçu, avec ses repères de centrage, est refait par le script du dépôt (C-0018@a033b804)
+- [x] dans les huit directions, image par image, les dents et les yeux de la marche recolorée sont ceux des têtes de Dark Bowser de la planche 9, comparés côte à côte ; l'œil ne clignote plus
+- [x] l'aperçu, avec ses repères de centrage, est refait par le script du dépôt (C-0018@a033b804)
 - [ ] l'humain l'a revu et dit s'il le garde

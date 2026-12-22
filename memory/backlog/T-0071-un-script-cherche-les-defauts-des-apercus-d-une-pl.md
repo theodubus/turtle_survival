@@ -19,5 +19,5 @@ validées.
 
 ## Fait quand
 
-- [ ] sur des versions refusées et validées de la planche 11, le compte des défauts retrouvés, manqués et des fausses alertes est au journal, et l'humain a la réponse : faisable ou non, et pour quels défauts
-- [ ] si c'est faisable, le script du dépôt passe sur toutes les cases des aperçus de la planche 9 et liste les cas suspects ; un test le montre sur un défaut fabriqué
+- [x] sur des versions refusées et validées de la planche 11, le compte des défauts retrouvés, manqués et des fausses alertes est au journal, et l'humain a la réponse : faisable ou non, et pour quels défauts
+- [x] si c'est faisable, le script du dépôt passe sur toutes les cases des aperçus de la planche 9 et liste les cas suspects ; un test le montre sur un défaut fabriqué
