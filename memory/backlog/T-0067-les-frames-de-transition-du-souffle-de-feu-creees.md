@@ -85,10 +85,18 @@ remplace `crete` ; six frames créées au lieu de neuf, toutes avec elle. Valid�
 ces frames entrent dans l'outil avec l'extraction (ADR-0008@2fdf3b74). 08 n'a besoin d'aucune frame
 créée : la planche a la suite de sa sortie, le début du saut (`b042`).
 
+Le même jour, D-0137 : en b, la gueule ouverte « a une forme bizarre », la tête de la pose debout posée
+sur tout le souffle ; et des « déplacements haut/bas vertical quand il se redresse », en b et en h. Refait dans
+J-2026-12-22-Y : la gueule ouverte de la planche, le visage qui change en trois fois par une tête de la planche
+(`b071_05#15`), `visage` retirée ; les hauteurs du retour sans redescente (`plier_sprite`), les pieds fixes de dos, et une
+frame créée en h à la place de l'image où il parlait de dos. En b, quatre frames créées, et quatre de la planche
+retouchées. Validés, `retouchees` et ces frames entrent dans l'outil avec l'extraction (ADR-0008@2fdf3b74), comme
+`tourner_main` (04) et, si l'humain la choisit, `carapace_b` (08 bis).
+
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
 - [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)
 - [x] l'humain a revu 06 et validé les frames créées de J-2026-12-22-K et -L en d, g, bd et bg, qui remplacent celles de D-0112 (D-0134)
-- [ ] l'humain a revu 06 en b et validé ses frames créées et le visage de la pose debout de J-2026-12-22-V, qui remplacent ceux de J-2026-12-22-O et -R (D-0136)
-- [ ] 08 revient à la pose neutre dans les huit directions, par des frames de la planche ou créées, et l'humain l'a validé (D-0136)
+- [ ] l'humain a revu 06 en b et h et validé ses frames créées et retouchées de J-2026-12-22-Y, qui remplacent en b celles de J-2026-12-22-V (D-0137)
+- [ ] 08 revient à la pose neutre dans les huit directions, par des frames de la planche ou créées, et l'humain l'a validé (D-0136) ; en b, il a choisi entre les deux sorties de 08 bis (D-0137)

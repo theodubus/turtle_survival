@@ -38,7 +38,7 @@ def frames_de(morceaux, fichier):
     for nom, debut, fin, envers, *_ in morceaux:
         if nom.startswith("cree:") or nom.startswith(NEUTRES):
             continue
-        nom = G["sur_la_planche"](nom)   # le visage posé de « visage: » (06, b) ne fait pas une autre frame
+        nom = G["sur_la_planche"](nom)   # les retouches de « retouche: » (06, b et h) ne font pas une autre frame
         n = len(G["rangee"](nom))
         if "tenue" in (debut, fin):
             t = G["tenue"](G["rangee"](nom))
@@ -126,10 +126,16 @@ def comparer(f, g):
     return None
 
 
+# 08 bis, une autre sortie de 08 posée à côté de la sienne, faite des mêmes frames, le temps que l'humain choisisse (D-0137)
+PROPOSITIONS = {"08bis-carapace-autre-sortie"}
+
+
 def cases():
     """Chaque case de chaque aperçu : (fichier, nom de la case, ses frames)."""
     sortie = []
     for fichier, _, _, liste in G["ACTIONS"]:
+        if fichier in PROPOSITIONS:
+            continue
         noms = G["noms_cases"]([legende for _, legende, _, _ in liste])
         for (_, _, morceaux, _), nom in zip(liste, noms):
             vues = frames_de(morceaux, fichier)

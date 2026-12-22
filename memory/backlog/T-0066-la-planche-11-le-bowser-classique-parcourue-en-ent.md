@@ -30,7 +30,8 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
 -B), D-0122 (J-2026-12-13-C, -F), D-0132 (J-2026-12-22-G, -H), D-0133
-(J-2026-12-22-J à -L), D-0134 (J-2026-12-22-N, -O), D-0135 (J-2026-12-22-Q, -R), D-0136 (J-2026-12-22-T, -V). Les numéros d'aperçu changent à chaque
+(J-2026-12-22-J à -L), D-0134 (J-2026-12-22-N, -O), D-0135 (J-2026-12-22-Q, -R), D-0136 (J-2026-12-22-T, -V), D-0137
+(J-2026-12-22-Y). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P, J-2026-12-12-B, -C et J-2026-12-13-F. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -101,6 +102,14 @@ debout et y revient par le début du saut (`b042`), des images de la planche, sa
 gauche et à droite, qui enchaînent toutes les rages et le poing au ciel. Restent dans la page 04,
 05, 06, 08, 30, 36 et 38 : l'humain doit revoir 06 en b, 08 et 30, et dire ce qu'il pense des
 quatre autres.
+
+## Le dix-septième tour, traité
+
+D-0137, traité dans J-2026-12-22-Y : 30 validé, hors de la page ; 04 en hd et hg, la main
+levée en trois fois au lieu d'une et tenue deux images ; 06 en b et h (T-0067) ; 08 gardé tel quel, et
+08 bis, nouveau, deux sorties de face côte à côte, l'autre les bras le long du corps. Restent dans la
+page 04, 05, 06, 08, 08 bis, 36 et 38 : l'humain doit revoir 04 et 06, choisir la sortie de 08 en b, et dire ce
+qu'il pense de 05, 36 et 38. Le choix fait, 08 bis disparaît : la sortie gardée va dans 08.
 
 ## Fait quand
 

@@ -72,13 +72,13 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | case | avant | après |
 | --- | --- | --- |
 | h · b004_01 1 (2 fois), 2, 3, 4 (2 fois), 5, 6 | proche (0.55, frame 3 ~ respire h) | proche (0.55, frame 3 ~ respire h) |
-| hd · b004_02 1, 2 frames créées, 2, les mêmes à l'envers, 3 à 8 | non (0.40, frame 5 ~ respire hd) | non (0.40, frame 5 ~ respire hd) |
+| hd · b004_02 1, 2 frames créées, 2 (2 fois), les mêmes à l'envers, 3 à 8 | non (0.40, frame 6 ~ respire hd) | non (0.40, frame 6 ~ respire hd) |
 | d · b004_03 1, une frame créée, 2, la même, 3 à 6 | non (0.29, frame 2 ~ respire d) | non (0.29, frame 2 ~ respire d) |
 | bd · b004_04 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bd) | proche (0.40, frame 6 ~ respire bd) |
 | b · b004_05 2 à 10, puis frames créées : 3 à 9 en miroir | proche (0.45, frame 1 ~ respire b) | proche (0.45, frame 1 ~ respire b) |
 | bg · b004_06 1, 2 frames créées, 2, les mêmes à l'envers, 3, une frame créée, 4, 5, 6 (2 fois), 7, 8, la même | proche (0.40, frame 6 ~ respire bg) | proche (0.40, frame 6 ~ respire bg) |
 | g · b004_07 1, une frame créée, 2, la même, 3 à 6 | non (0.29, frame 2 ~ respire g) | non (0.29, frame 2 ~ respire g) |
-| hg · b004_08 1, 2 frames créées, 2, les mêmes à l'envers, 3 à 8 | non (0.40, frame 5 ~ respire hg) | non (0.40, frame 5 ~ respire hg) |
+| hg · b004_08 1, 2 frames créées, 2 (2 fois), les mêmes à l'envers, 3 à 8 | non (0.40, frame 6 ~ respire hg) | non (0.40, frame 6 ~ respire hg) |
 
 ## 05-coup-de-poing
 
@@ -105,11 +105,11 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 
 | case | avant | après |
 | --- | --- | --- |
-| h · b017_01 b017_09 b017_17 · avant : b047_01#1 · après : b047_01#1 | proche (0.62, première ~ respire h) ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.61, dernière ~ respire h) ; l'aperçu la relie à la pose debout par d'autres actions |
+| h · b017_01 b017_09 b017_17, la 3 retouchée · avant : une frame créée · après : une frame créée | proche (0.62, première ~ respire h) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.61, dernière ~ respire h) ; l'aperçu la relie à la pose debout par des frames créées |
 | hd · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hd) ; l'aperçu la relie à la pose debout par d'autres actions |
 | d · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : 2 frames créées | non (0.31, première ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.26, dernière ~ respire d) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | bd · b017_04 b017_12 b017_20 · avant : 2 frames créées · après : 2 frames créées | non (0.29, première ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.45, dernière ~ respire bd) ; l'aperçu la relie à la pose debout par des frames créées |
-| b · b017_05 b017_13 b017_21, le visage de la pose debout, 2 frames créées · avant : 2 frames créées · après : 2 frames créées | non (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par des frames créées | non (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par des frames créées |
+| b · b017_05 b017_13 b017_21, retouchées, 2 frames créées · avant : b071_05#15 · après : 2 frames créées | non (0.34, première ~ debout b) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.35, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | bg (miroir de bd) · b017_04 b017_12 b017_20 · avant : 2 frames créées · après : 2 frames créées | non (0.29, première ~ respire bg) ; l'aperçu la relie à la pose debout par des frames créées | proche (0.45, dernière ~ respire bg) ; l'aperçu la relie à la pose debout par des frames créées |
 | g (miroir de d) · b017_03 b017_11 b017_19 · avant : b043_02#1 b043_01#2 · après : 2 frames créées | non (0.31, première ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.26, dernière ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 | hg (miroir de hd) · b017_02 b017_10 b017_18 · avant : b061_02#2 b017_18#4 · après : b061_02#2,1 | proche (0.43, première ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions |
@@ -152,6 +152,13 @@ action à la pose debout (06, le souffle de feu), ni celles qu'il crée au milie
 | bg · b100_07 b096_01 · avant et après : b042_06#1 | proche (0.42, première ~ respire bg) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.42, dernière ~ respire bg) ; l'aperçu la relie à la pose debout par d'autres actions |
 | g · b100_08 b101_01 · avant et après : b042_07#1 | proche (0.45, première ~ respire g) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | proche (0.45, dernière ~ respire g) ; l'aperçu la relie à la pose debout par d'autres actions |
 | hg · b100_09 b100_01 · avant et après : b042_08#1 | oui (0.82, première ~ respire hg) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | oui (0.82, dernière ~ respire hg) ; l'aperçu la relie à la pose debout par d'autres actions |
+
+## 08bis-carapace-autre-sortie
+
+| case | avant | après |
+| --- | --- | --- |
+| b · celle de 08 · b100_06 b097_01 · avant et après : b042_05#1,2,3 | non (0.23, première ~ respire b) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions | non (0.23, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions |
+| b · l'autre · b100_06 b097_01 · avant : b042_05#1,2,3 · après : 3 frames créées | non (0.23, première ~ respire b) ; c'est la sortie jouée à l'envers ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées | non (0.23, dernière ~ respire b) ; l'aperçu la relie à la pose debout par d'autres actions et des frames créées |
 
 ## 09-carapace-culbute
 

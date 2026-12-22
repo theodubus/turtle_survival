@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0137-les-retours-de-l-humain-sur-les-apercus-de-la-plan.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-22"
+canal = "conversation"
+citation = "Reprends \n\n4 : j'ai remarqué que le bras avant pour les animations haut côté avait comme un glitch quand il était tout là haut, manque de frames ?\n\n6 : bas maintenant quand il ouvre la bouche, il a une forme bizarre j'ai l'impression, et que c'était pas le cas avant, tu as changé des frames de pendant qu'il ouvre la bouche et qu'elle est grande ouverte ? Ou t'as touché qu'à la fin ? Si t'as rien touché alors c'est peut etre juste moi\n\nBas : j'ai plus de changement de visage mais j'ai comme des déplacements haut/bas vertical quand il se redresse de quelques pixels (idem pour haut), meme si pas d'incohérence d'image ou glitch\n\n8 : toutes les transitions sont bonnes, juste y'a comme un petit effet bizarre à la fin sur \"bas\" quand il sort (ses bras se levent haut ou jsp y'a un truc pas naturel quand il sort uniquement) Garde cette version de côté et propose en une autre version \n\n30 parfait valider"
+empreinte = "sha256:02b1c0ab635b88ddb31daa608223b5887fe2d02b8288f60b261d8c53f6eba2de"

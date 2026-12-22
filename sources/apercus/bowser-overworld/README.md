@@ -42,13 +42,13 @@ Sous chaque aperçu, ses transitions avec la pose neutre : 🟢 directe ;
 
 |   |   |   |
 |:-:|:-:|:-:|
-| **hg**<br>🔵 → 🟢 | **h**<br>🔵 → 🔵 | **hd**<br>🔵 → 🟢 |
+| **hg**<br>🔵 → 🟢 | **h**<br>🟡 → 🟡 | **hd**<br>🔵 → 🟢 |
 | **g**<br>🔵 → 🔴 |   | **d**<br>🔵 → 🔴 |
-| **bg**<br>🔴 → 🟡 | **b**<br>🔴 → 🔴 | **bd**<br>🔴 → 🟡 |
+| **bg**<br>🔴 → 🟡 | **b**<br>🔵 → 🔴 | **bd**<br>🔴 → 🟡 |
 
 - une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
-- l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (h, hd, d, g, hg)
-- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (d, bd, b, bg, g)
+- l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (hd, d, b, g, hg)
+- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (h, d, bd, b, bg, g)
 - des frames créées dans l'action même, qui ne sont pas sur la planche et ne font aucune de ces transitions, marquées dans la légende (b)
 
 ## 08 — Debout, s'accroupit, rentre dans sa carapace, glisse, en ressort et se redresse, huit directions ; rentrer est ressortir joué à l'envers
@@ -65,18 +65,18 @@ Sous chaque aperçu, ses transitions avec la pose neutre : 🟢 directe ;
 - l'entrée n'est pas sur la planche : c'est la sortie jouée à l'envers (h, hd, d, bd, b, bg, g, hg)
 - l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (h, hd, d, bd, b, bg, g, hg)
 
-## 30 — De profil, à gauche et à droite. En haut, toute la rage à la suite : debout, serre le poing, grince des dents, la tête de plus en plus haute, lève le poing au ciel, l'abaisse, puis revient debout. Au milieu, lève le poing au ciel, l'abaisse en criant, puis grince des dents. En bas, il grince des dents, seul : la tête à mi-hauteur, puis levée
+## 08 bis — Le même, de face, sa sortie de deux façons : à gauche, celle de 08, gardée, les coudes qui s'écartent ; à droite, une autre, il se redresse les bras le long du corps
 
-![De profil, à gauche et à droite. En haut, toute la rage à la suite : debout, serre le poing, grince des dents, la tête de plus en plus haute, lève le poing au ciel, l'abaisse, puis revient debout. Au milieu, lève le poing au ciel, l'abaisse en criant, puis grince des dents. En bas, il grince des dents, seul : la tête à mi-hauteur, puis levée](30-poing-au-ciel-et-rage.gif)
+![Le même, de face, sa sortie de deux façons : à gauche, celle de 08, gardée, les coudes qui s'écartent ; à droite, une autre, il se redresse les bras le long du corps](08bis-carapace-autre-sortie.gif)
 
 |   |   |
 |:-:|:-:|
-| **g · tout à la suite**<br>🟡 → 🟡 | **d · tout à la suite**<br>🟡 → 🟡 |
-| **g · b074_05 b079_01 b074_01 b074_02**<br>🔴 → 🔴 | **d · b111_02 b116_01 b111_02 b108_01 b108_02**<br>🔴 → 🔴 |
-| **g · b074_03** ↻<br>🔴 → 🔴 | **d · b112_01** ↻<br>🔴 → 🔴 |
-| **g · b074_04** ↻<br>🔴 → 🔴 | **d · b111_01** ↻<br>🔴 → 🔴 |
+| **b · celle de 08**<br>🔵 → 🔵 | **b · l'autre**<br>🔵 → 🔴 |
 
-- des actions, et des cases qui bouclent, marquées ↻, où l'on entre et dont on sort par leur frame la plus proche de la pose neutre
+- une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
+- l'entrée n'est pas sur la planche : c'est la sortie jouée à l'envers (b (celle de 08, l'autre))
+- l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (b (celle de 08, l'autre))
+- et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (b (l'autre))
 
 ## 36 — Accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
 

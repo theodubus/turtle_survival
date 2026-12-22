@@ -576,13 +576,13 @@
   {
    "case": "h",
    "mode": "action",
-   "empruntees": true,
-   "creees": false,
+   "empruntees": false,
+   "creees": true,
    "creees_dedans": false,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "emprunt",
-   "apres": "emprunt"
+   "avant": "proche",
+   "apres": "proche"
   },
   {
    "case": "hd",
@@ -620,12 +620,12 @@
   {
    "case": "b",
    "mode": "action",
-   "empruntees": false,
+   "empruntees": true,
    "creees": true,
    "creees_dedans": true,
    "entree_envers": false,
    "sortie_envers": false,
-   "avant": "non",
+   "avant": "emprunt",
    "apres": "non"
   },
   {
@@ -930,6 +930,30 @@
    "sortie_envers": false,
    "avant": "oui",
    "apres": "oui"
+  }
+ ],
+ "08bis-carapace-autre-sortie": [
+  {
+   "case": "b · celle de 08",
+   "mode": "action",
+   "empruntees": true,
+   "creees": false,
+   "creees_dedans": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "emprunt",
+   "apres": "emprunt"
+  },
+  {
+   "case": "b · l'autre",
+   "mode": "action",
+   "empruntees": true,
+   "creees": true,
+   "creees_dedans": false,
+   "entree_envers": true,
+   "sortie_envers": false,
+   "avant": "emprunt",
+   "apres": "non"
   }
  ],
  "09-carapace-culbute": [

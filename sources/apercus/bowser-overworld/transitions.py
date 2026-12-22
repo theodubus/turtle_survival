@@ -90,7 +90,7 @@ def propres(morceaux, mode, fichier):
         return morceaux, False, False, False, (False, False)
     garde = [k for k, m in enumerate(morceaux) if not (cree[k] or raccord[k] or debout[k])]
     milieu = [mode == "boucle" or garde[0] < k < garde[-1] for k in range(len(morceaux))]
-    # la planche telle qu'elle est : sans le visage posé de « visage: » (06, b)
+    # la planche telle qu'elle est : sans les retouches de « retouche: » (06, b et h)
     return ([(G["sur_la_planche"](morceaux[k][0]), *morceaux[k][1:]) for k in garde], any(raccord),
             any(c and not m for c, m in zip(cree, milieu)), any(c and m for c, m in zip(cree, milieu)),
             tuple(any(raccord[cote]) and not any(cree[cote]) for cote in (slice(garde[0]), slice(garde[-1] + 1, None))))
