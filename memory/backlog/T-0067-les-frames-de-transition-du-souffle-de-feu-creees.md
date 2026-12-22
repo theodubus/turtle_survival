@@ -100,5 +100,5 @@ pied de devant, et non par sa masse ; en bd (bg), le pied du fond des deux frame
 - [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)
 - [x] l'humain a revu 06 et validé les frames créées de J-2026-12-22-K et -L en d, g, bd et bg, qui remplacent celles de D-0112 (D-0134)
 - [x] l'humain a revu 06 en b et h et validé ses frames créées et retouchées de J-2026-12-22-Y, qui remplacent en b celles de J-2026-12-22-V (D-0137, D-0138)
-- [ ] l'humain a revu les pieds de 06 en hd, hg, bd et bg, et les deux frames créées de bd retouchées dans J-2026-12-22-AA (D-0138)
+- [x] l'humain a revu les pieds de 06 en hd, hg, bd et bg, et les deux frames créées de bd retouchées dans J-2026-12-22-AA (D-0138, D-0140)
 - [x] 08 revient à la pose neutre dans les huit directions, par des frames de la planche ou créées, et l'humain l'a validé (D-0136, D-0137) ; en b, il a choisi entre les deux sorties de 08 bis (D-0138)
