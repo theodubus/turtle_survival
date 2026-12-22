@@ -622,7 +622,7 @@
    "mode": "action",
    "empruntees": false,
    "creees": true,
-   "creees_dedans": false,
+   "creees_dedans": true,
    "entree_envers": false,
    "sortie_envers": false,
    "avant": "non",

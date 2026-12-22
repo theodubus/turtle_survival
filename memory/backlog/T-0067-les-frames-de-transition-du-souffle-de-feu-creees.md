@@ -56,8 +56,15 @@ en b, trois en bd (bg ; J-2026-12-22-L), faites par `entre`, avec une rotation, 
 (`apercus.py`). À valider par l'humain ; validées, leur module entre dans
 l'outil avec l'extraction (ADR-0008@2fdf3b74).
 
+Le même jour, D-0134@b8c28007 : les frames créées de d (g) et de bd (bg) validées ; en
+b, l'humain voit encore un changement d'image. Refait dans J-2026-12-22-O : sept
+frames créées en b au lieu de trois, et la crête redressée sur onze frames de la
+planche (`crete`, `apercus.py`). Validées, `crete` entre aussi dans l'outil avec
+l'extraction (ADR-0008@2fdf3b74).
+
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
 - [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)
-- [ ] l'humain a revu 06 et validé les frames créées de J-2026-12-22-K et -L, qui remplacent celles de D-0112 (D-0133)
+- [x] l'humain a revu 06 et validé les frames créées de J-2026-12-22-K et -L en d, g, bd et bg, qui remplacent celles de D-0112 (D-0134)
+- [ ] l'humain a revu 06 en b et validé les frames créées et la crête redressée de J-2026-12-22-O

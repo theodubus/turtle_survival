@@ -43,8 +43,8 @@ coup ensemble, 400 ms pour sortir et 400 pour rentrer, leurs poses extrêmes ten
 frame, le rythme validé en D-0114 ; de profil, 100 ms. En bd et bg, la frame 6 de la planche, le
 bras de devant au plus loin derrière lui, est tenue deux frames, 80 ms : jouée une seule, 60 ms,
 elle passait comme un éclair, le glitch d'une frame que l'humain y voyait (D-0121, D-0122). Dans
-06, les huit cases durent le temps de la plus longue, et reviennent ensemble à la pose debout :
-leurs frames vont de 80 à 100 ms (D-0119). Aucune image du GIF ne dure moins de 20 ms : les
+06, les huit cases durent le même temps, et reviennent ensemble à la pose debout : leurs frames
+vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134). Aucune image du GIF ne dure moins de 20 ms : les
 navigateurs jouent à 100 ms une image de 10 ms (D-0116).
 
 En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le
@@ -74,5 +74,7 @@ rentre, et le bras de devant qui avance et revient en trois frames au lieu d'une
 pixels retouchés (D-0120) ; en hd et hg, le bras qui se lève et redescend en trois frames, et en
 d et g, le bras du fond qui sort et rentre en deux (D-0119). En 06 (D-0133), en b, bd et bg,
 la tête, les bras, puis les mains passent l'un après l'autre de la pose debout au souffle, et
-l'inverse après ; en b, une de plus, à mi-hauteur, quand il se redresse ; en d et g, après le
-souffle, la carapace qui tourne en trois fois, et non d'un coup.
+l'inverse après ; en d et g, après le souffle, la carapace qui tourne en trois fois, et non d'un
+coup. En b (D-0134), la crête garde le même dessin pendant tout le souffle : sur la planche, elle
+se penche et se redresse d'une frame à l'autre, onze frames retouchées ; et deux frames créées
+au milieu, quand il se jette en avant et quand il referme la gueule.

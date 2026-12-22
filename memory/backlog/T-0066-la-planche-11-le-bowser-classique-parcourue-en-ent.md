@@ -30,7 +30,7 @@ D-0110 (J-2026-12-09-N), D-0111@5ab73d10 (J-2026-12-10-C), D-0114
 (J-2026-12-10-P, sa revue comprise), D-0117@2a5d5a81 (J-2026-12-11-A, -B),
 D-0119@ceac5064 (J-2026-12-12-B), D-0120 (J-2026-12-12-C), D-0121 (J-2026-12-13-A,
 -B), D-0122 (J-2026-12-13-C, -F), D-0132 (J-2026-12-22-G, -H), D-0133
-(J-2026-12-22-J à -L). Les numéros d'aperçu changent à chaque
+(J-2026-12-22-J à -L), D-0134 (J-2026-12-22-N, -O). Les numéros d'aperçu changent à chaque
 renumérotation ; la correspondance est dans J-2026-12-10-L, -P, J-2026-12-12-B, -C et J-2026-12-13-F. Validés :
 00 (le calage), les carapaces qui ne se déplacent plus, 07 et sa transition
 vers la pose neutre (D-0111) ; 05 b, 06, 07, 08 et 08 bis, 11 et 11 bis, 16
@@ -76,6 +76,13 @@ g, après le souffle, la carapace tourne en trois fois ; 38 et 40 supprimés, 39
 devient 38. D-0125, en attente, cite 39 (étalé par terre, une pose partagée) :
 c'est 38 aujourd'hui, son sens ne change pas. L'humain doit revoir 06 et les
 frames créées.
+
+## Le quatorzième tour, traité
+
+D-0134@b8c28007 : 06 validé en d, g, bd et bg ; b, « encore le problème de
+changement d'image/glitch », refait dans J-2026-12-22-O : la crête du même dessin
+partout, des frames créées aux sauts, la tête qui se relève sans redescendre.
+L'humain doit revoir 06 en b.
 
 ## Fait quand
 

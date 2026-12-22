@@ -37,6 +37,7 @@ def frames_de(morceaux):
     for nom, debut, fin, envers, *_ in morceaux:
         if nom.startswith("cree:") or nom.startswith(NEUTRES):
             continue
+        nom = G["sur_la_planche"](nom)   # la crête redressée de « crete: » (06, b) ne fait pas une autre frame
         n = len(G["rangee"](nom))
         if "tenue" in (debut, fin):
             t = G["tenue"](G["rangee"](nom))

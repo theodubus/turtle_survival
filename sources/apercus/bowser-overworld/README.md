@@ -84,6 +84,7 @@ Sous chaque aperçu, ses transitions avec la pose neutre : 🟢 directe ;
 - une action : la première couleur dit comment elle part de la pose neutre, la seconde comment elle y revient
 - l'aperçu fait ces transitions d'images empruntées à d'autres actions, nommées dans la légende de chaque case (h, hd, d, g, hg)
 - et de frames créées, qui ne sont pas sur la planche, marquées dans la légende (d, bd, b, bg, g)
+- des frames créées dans l'action même, qui ne sont pas sur la planche et ne font aucune de ces transitions, marquées dans la légende (b)
 
 ## 07 bis — Le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu
 

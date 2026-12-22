@@ -92,7 +92,8 @@ def propres(morceaux, mode):
         return morceaux, False, False, False
     garde = [k for k, m in enumerate(morceaux) if not cree[k] and not raccord[k] and m[0] != "b001_09"]
     milieu = [mode == "boucle" or garde[0] < k < garde[-1] for k in range(len(morceaux))]
-    return ([morceaux[k] for k in garde], any(raccord),
+    # la planche telle qu'elle est : sans la crête redressée de « crete: » (06, b)
+    return ([(G["sur_la_planche"](morceaux[k][0]), *morceaux[k][1:]) for k in garde], any(raccord),
             any(c and not m for c, m in zip(cree, milieu)), any(c and m for c, m in zip(cree, milieu)))
 
 
