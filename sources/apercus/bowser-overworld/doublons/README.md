@@ -5,7 +5,7 @@ aperçu redit d'une autre case, du même aperçu ou d'un autre, validés compris
 redite **au pixel** (la même image), **presque** (au moins 90% de leurs pixels pleins
 pareils, au meilleur décalage de 1 px), ou en **miroir**. Ne comptent ni les frames
 créées, ni la pose debout et la respiration, que beaucoup d'actions partagent pour en partir ou y
-revenir, ni les raccords que 06 emprunte à d'autres actions. Les mesures sont dans
+revenir, ni les raccords que 06 et 08 empruntent à d'autres actions. Les mesures sont dans
 `doublons.json`.
 
 Sous chaque paire, une image : en haut, les frames redites de la première case ; en dessous,
@@ -114,7 +114,7 @@ de chaque case l'autre redit.
 
 ![22 et 38](20.png)
 
-### [08](../08-carapace.gif) — Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers ; [09](../09-carapace-culbute.gif) — La carapace seule, qui culbute en l'air, huit séries (validé, D-0135)
+### [08](../08-carapace.gif) — Debout, s'accroupit, rentre dans sa carapace, glisse, en ressort et se redresse, huit directions ; rentrer est ressortir joué à l'envers ; [09](../09-carapace-culbute.gif) — La carapace seule, qui culbute en l'air, huit séries (validé, D-0135)
 
 **08 · h** et **09 · b042_09** (21.png) : 2 frames redites (2 presque) ; 8% des 24 frames de la première, 12% des 8 de la seconde.
 
@@ -126,7 +126,8 @@ Nommé ici, sans image, et pas proposé au retrait : une direction dessinée en 
 dans la même action, dont le jeu a besoin (la planche dessine souvent la gauche en miroir de la
 droite, et l'aperçu fait la gauche de 06 du miroir de la droite) ; et deux versions
 d'une action que l'humain a voulues l'une et l'autre : 07 et 07 bis (D-0114), le coup de poing
-glissé et sur place de 05, faits des mêmes images (D-0110).
+glissé et sur place de 05, faits des mêmes images (D-0110), et dans 30, la case qui enchaîne toutes
+les autres (D-0136).
 
 - **En miroir** : 23 (d et g) ; 30 (g · b074_05 b079_01 b074_01 b074_02 et d · b111_02 b116_01 b111_02 b108_01 b108_02, g · b074_03 et d · b112_01, g · b074_04 et d · b111_01) ; 18 (d et g) ; 08 (hd et hg, d et g, bd et bg) ; 07 (bd et bg, hd et hg, d et g) ; 07 bis (bd et bg, hd et hg, d et g) ; 14 (b073_10 et b073_12, b073_02 et b073_04) ; 29 (d et g) ; 06 (bd et bg, hd et hg, d et g) ; 01 (hd et hg, d et g, bd et bg) ; 31 (g et d) ; 04 (hd et hg, bd et bg, d et g) ; 09 (b042_10 et b042_16, b042_11 et b042_15, b042_12 et b042_14) ; 15 (hd et hg, d et g, bd et bg) ; 19 (d et g)
-- **Versions** : 07 et 07 bis ; 05
+- **Versions** : 30 ; 07 et 07 bis ; 05

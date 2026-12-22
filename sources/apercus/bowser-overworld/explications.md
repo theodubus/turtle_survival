@@ -4,12 +4,13 @@ Ce qui vaut pour tous les aperçus de [la page des aperçus](README.md).
 
 Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,
 une action par GIF, ses directions dedans. La page ne montre que ce qui est peut-être encore à
-retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [01](01-marche.gif) (D-0135), [02](02-debout.gif) (D-0135), [03](03-respire.gif) (D-0135), [07](07-saute.gif) (D-0114), [07 bis](07bis-saute-plus-longtemps.gif) (D-0135), [09](09-carapace-culbute.gif) (D-0135), [10](10-rit.gif) (D-0122), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [14](14-boule-a-pics.gif) (D-0114), [15](15-culbute.gif) (D-0135), [16](16-tombe-du-ciel.gif) (D-0119), [17](17-se-releve.gif) (D-0119), [18](18-pousse.gif) (D-0135), [20](20-tire-arc-boute.gif) (D-0135), [21](21-avale-une-boule.gif) (D-0121), [22](22-avale-une-carapace.gif) (D-0135), [24](24-pleure.gif) (D-0120), [25](25-joint-les-mains-et-ricane.gif) (D-0120), [26](26-bras-croises.gif) (D-0120), [27](27-tend-le-bras.gif) (D-0120), [28](28-parle.gif) (D-0121), [29](29-boxe.gif) (D-0121), [31](31-grand-coup-de-poing.gif) (D-0120), [32](32-saute-sur-place.gif) (D-0121), [33](33-blesse.gif) (D-0121), [34](34-regarde-a-gauche-et-a-droite.gif) (D-0120), [35](35-se-tourne-et-crie.gif) (D-0121), [37](37-se-gonfle-et-se-tourne.gif) (D-0122).
+retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [01](01-marche.gif) (D-0135), [02](02-debout.gif) (D-0135), [03](03-respire.gif) (D-0135), [07](07-saute.gif) (D-0114), [07 bis](07bis-saute-plus-longtemps.gif) (D-0135), [09](09-carapace-culbute.gif) (D-0135), [10](10-rit.gif) (D-0122), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [14](14-boule-a-pics.gif) (D-0114), [15](15-culbute.gif) (D-0135), [16](16-tombe-du-ciel.gif) (D-0119), [17](17-se-releve.gif) (D-0119), [18](18-pousse.gif) (D-0135), [19](19-poings-serres.gif) (D-0136), [20](20-tire-arc-boute.gif) (D-0135), [21](21-avale-une-boule.gif) (D-0121), [22](22-avale-une-carapace.gif) (D-0135), [23](23-bouffees-de-profil.gif) (D-0136), [24](24-pleure.gif) (D-0120), [25](25-joint-les-mains-et-ricane.gif) (D-0120), [26](26-bras-croises.gif) (D-0120), [27](27-tend-le-bras.gif) (D-0120), [28](28-parle.gif) (D-0121), [29](29-boxe.gif) (D-0121), [31](31-grand-coup-de-poing.gif) (D-0120), [32](32-saute-sur-place.gif) (D-0121), [33](33-blesse.gif) (D-0121), [34](34-regarde-a-gauche-et-a-droite.gif) (D-0120), [35](35-se-tourne-et-crie.gif) (D-0121), [37](37-se-gonfle-et-se-tourne.gif) (D-0122).
 
 **Les transitions.** Sous chaque aperçu, un tableau disposé comme la grille de ses cases (le GIF
-passe à la ligne celles qui ne tiennent pas dans 720 px, en 30 et 36) : dans
+passe à la ligne celles qui ne tiennent pas dans 720 px, en 36) : dans
 chacune, son nom, puis comment elle part de la pose neutre (debout, ou qui respire) et comment
 elle y revient, avec les seules images de la planche (C-0020) : 🟢 **directe** ;
+🔵 **par des images de la planche prises à une autre action**, que l'aperçu joue et que la légende nomme (D-0136) ;
 🟡 **un saut d'une frame**, une pose debout qui en diffère par la gueule, un bras,
 une flexion ; 🔴 **impossible avec les images de la planche**, une autre posture, aucune transition n'existe sur
 la planche : il faut des frames prises ailleurs ou créées. Une boucle se juge par sa frame la plus
@@ -44,13 +45,15 @@ frame, le rythme validé en D-0114 ; de profil, 100 ms. En bd et bg, la frame 6 
 bras de devant au plus loin derrière lui, est tenue deux frames, 80 ms : jouée une seule, 60 ms,
 elle passait comme un éclair, le glitch d'une frame que l'humain y voyait (D-0121, D-0122). Dans
 06, les huit cases durent le même temps, et reviennent ensemble à la pose debout : leurs frames
-vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134, D-0135). Aucune image du GIF ne dure moins de 20 ms : les
+vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134). Aucune image du GIF ne dure moins de 20 ms : les
 navigateurs jouent à 100 ms une image de 10 ms (D-0116).
 
 En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le
 haut du saut partent du sol, et seul l'aperçu les soulève ; en 20, la dernière case (tête rejetée)
 se cale par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120,
-D-0121) ; en 29,
+D-0121) ; en 30, chaque case se cale par les griffes du pied de devant, que la planche fait glisser
+(D-0136) ; en 08, il s'accroupit et se redresse avec le début du saut de 07, que la planche dessine
+dans la même pose (D-0136) ; en 29,
 après la garde et le premier coup, les coups reprennent leur cycle sans repasser par la garde
 (D-0120).
 
@@ -75,7 +78,8 @@ pixels retouchés (D-0120) ; en hd et hg, le bras qui se lève et redescend en t
 d et g, le bras du fond qui sort et rentre en deux (D-0119). En 06 (D-0133), en b, bd et bg,
 la tête, les bras, puis les mains passent l'un après l'autre de la pose debout au souffle, et
 l'inverse après ; en d et g, après le souffle, la carapace qui tourne en trois fois, et non d'un
-coup. En b (D-0134), la crête garde le même dessin pendant tout le souffle : sur la planche, elle
-se penche et se redresse d'une frame à l'autre, onze frames retouchées ; deux frames créées au
-milieu, quand il se jette en avant et quand il referme la gueule ; et à la toute fin (D-0135), deux
-de plus, où les cornes et la crête se relèvent par étapes, puis la gueule se referme.
+coup. En b (D-0136), le visage de la pose debout pendant toute l'action : la planche dessine un autre
+visage pour le souffle (un museau lisse, sans narines, les yeux blancs, une crête qui se penche), et
+l'on passait de l'un à l'autre d'un coup ; la crête, les cornes, les yeux et le museau de la pose
+debout y sont posés à la même hauteur sur ses seize frames, seule la mâchoire s'ouvre. Deux frames
+créées au milieu, quand il se jette en avant et quand il referme la gueule (D-0134).

@@ -79,10 +79,16 @@ dessin du visage d'un bout à l'autre du retour, celui de la pose debout, la gue
 puis fermée. De même, D-0136 : les frames qui manquent à 08 pour revenir à la pose
 neutre se créent, si la planche ne les a pas (T-0066).
 
+Fait dans J-2026-12-22-V : la supposition vérifiée (deux têtes sur la planche). La tête de la pose
+debout est posée au pixel sur les seize frames du souffle de b (`visage`, `apercus.py`), qui
+remplace `crete` ; six frames créées au lieu de neuf, toutes avec elle. Validées, `visage` et
+ces frames entrent dans l'outil avec l'extraction (ADR-0008@2fdf3b74). 08 n'a besoin d'aucune frame
+créée : la planche a la suite de sa sortie, le début du saut (`b042`).
+
 ## Fait quand
 
 - [x] l'aperçu 07 va de la pose debout à la pose debout dans les huit directions, ses frames créées marquées dans la légende, fait par le script du dépôt (J-2026-12-09-N)
 - [x] l'humain a vu l'aperçu 07 et validé les frames créées (D-0112 : « 07 ok pour les frames créées »)
 - [x] l'humain a revu 06 et validé les frames créées de J-2026-12-22-K et -L en d, g, bd et bg, qui remplacent celles de D-0112 (D-0134)
-- [ ] l'humain a revu 06 en b et validé les frames créées et la crête redressée de J-2026-12-22-O et -R, le visage du même dessin (D-0136)
+- [ ] l'humain a revu 06 en b et validé ses frames créées et le visage de la pose debout de J-2026-12-22-V, qui remplacent ceux de J-2026-12-22-O et -R (D-0136)
 - [ ] 08 revient à la pose neutre dans les huit directions, par des frames de la planche ou créées, et l'humain l'a validé (D-0136)

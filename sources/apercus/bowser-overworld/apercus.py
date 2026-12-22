@@ -46,8 +46,8 @@ RYTHMES = {"00-calage": 400, "02-debout": 600, "13-leve-le-poing": 120}
 # g en 600, est retirée : l'ancien 04 bis l'a remplacée (D-0118, D-0122).
 NAGE_EN_COUPS = "04-nage"
 # Une action dont les cases reviennent à la pose neutre ensemble, quel que soit leur nombre de frames : 06, de 27
-# frames (h, d, g) à 35 (b), où h finissait avant les autres (D-0119) ; chaque case y dure le temps de 30 frames à IMAGE
-# ms, ses frames de 80 à 100 ms, de 60 à 80 en b : ses frames de plus (D-0134, D-0135) ne ralentissent pas les autres, validées
+# frames (h, d, g) à 32 (b), où h finissait avant les autres (D-0119) ; chaque case y dure le temps de 30 frames à IMAGE
+# ms, ses frames de 80 à 100 ms, de 60 à 80 en b : ses frames de plus (D-0134) ne ralentissent pas les autres, validées
 ENSEMBLE = {"06-souffle-de-feu": 30}
 # ms : la plus courte image d'un GIF ; les navigateurs jouent à 100 ms une image de 10 ms ou moins (D-0116)
 GRILLE = 20
@@ -64,7 +64,7 @@ VOL = {"09-carapace-culbute"}
 # ne tient rien (b039_05), la masse et les pieds tombent sur la même colonne.
 PAR_LES_PIEDS = {"10-rit", "21-avale-une-boule", "22-avale-une-carapace"}
 # fois=REMPLIR : dans une action, une case qui boucle se répète autant qu'elle tient dans la plus longue des
-# autres cases, au lieu de tenir sa dernière image (l'ancien 14, D-0115, supprimé en D-0120 ; aucun aperçu ne s'en sert)
+# autres cases, au lieu de tenir sa dernière image (30, les rages seules, D-0136 ; l'ancien 14, D-0115, supprimé en D-0120)
 REMPLIR = "remplir"
 HUIT = ["h", "hd", "d", "bd", "b", "bg", "g", "hg"]
 # La place de chaque direction dans le GIF, en rose des vents (colonne, ligne).
@@ -85,8 +85,13 @@ def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=Fal
     soulève d'autant, sans changer le calage de ce qui suit (un saut tenu en l'air, 07 bis). fois peut
     valoir REMPLIR : le morceau joué une fois, puis toute la case répétée par gif(). Avec sol et suit, les
     pieds restent au sol : chaque frame se cale sur la précédente en x seulement, son bas sur le bas de
-    l'autre (05, D-0116 : le corps qui pivote au moment du poing tirait le calage vers le haut)."""
+    l'autre (05, D-0116 : le corps qui pivote au moment du poing tirait le calage vers le haut). Avec sol sans suit, la
+    rangée garde ses places, et la première frame du morceau se pose sur la dernière frame posée, son bas sur le bas de
+    l'autre (08 : il s'accroupit, puis rentre dans sa carapace)."""
     return (rangee, debut, fin, envers, fois, suit, retour, cale, leve, sol)
+
+
+GRIFFES = 6   # px : les lignes du bas où CALES cherche les griffes
 
 
 def CALES(im, cale):
@@ -96,8 +101,15 @@ def CALES(im, cale):
     qui touche le sol, ses trois lignes du bas (des pieds qui restent posés, quand les bras, la queue
     ou la tête font bouger la boîte) ; « masse-sol », le centre des pixels pleins en largeur, le bas
     du sprite en hauteur (des pieds qui restent au sol quand il s'accroupit, sans suivre les lignes du
-    bas, où la queue ou un pied passent une frame sur deux)."""
+    bas, où la queue ou un pied passent une frame sur deux) ; « griffes », de profil, le milieu des griffes du pied de
+    devant (les gris de ses GRIFFES lignes du bas), et le bas du sprite : un pied qui reste posé quand la queue touche
+    le sol une frame sur deux (30)."""
     b = im.getbbox()
+    if cale == "griffes":
+        p = im.load()
+        gris = sorted(x for x in range(b[0], b[2]) for y in range(b[3] - GRIFFES, b[3])
+                      if p[x, y][3] and p[x, y][0] > 90 and max(p[x, y][:3]) - min(p[x, y][:3]) < 40)
+        return ((gris[(len(gris) - 1) // 2] + gris[len(gris) // 2]) / 2, b[3])   # la médiane : la queue a un ou deux pixels gris
     if cale in ("masse", "sol", "masse-sol"):
         a = im.getchannel("A").load()
         haut = b[3] - 3 if cale == "sol" else b[1]
@@ -117,15 +129,24 @@ def R(bloc, k):
 # finit sur la première frame de la rangée qui ressort (b100_02 à b100_09).
 GLISSE = {"h": R(80, 1), "hd": R(89, 1), "d": R(88, 1), "bd": R(92, 1), "b": R(97, 1), "bg": R(96, 1), "g": R(101, 1), "hg": R(100, 1)}
 
-# Les rangées où il en ressort découpées sprite par sprite, dans des cellules de hauteurs différentes
-# (b100_04, b100_08) : leurs frames ne gardent pas leur place, elles se calent l'une sur l'autre.
-DECOUPEES = {"d", "g"}
+# Les rangées où il en ressort de profil, découpées sprite par sprite dans des cellules de hauteurs différentes : leurs
+# frames perdaient leur place, et calées l'une sur l'autre, Bowser descendait de 21 px en ressortant (D-0136). Leur
+# place sur la planche, le coin de chaque sprite dans sa case (une tous les 90 px, comme les autres rangées de b100) ; la
+# septième frame, le sprite d'une autre rangée, n'y est pas.
+PLACES = {"b100_04": [(2, 24), (3, 22), (4, 19), (0, 11), (2, 2), (1, 0)],
+          "b100_08": [(13, 24), (14, 22), (15, 19), (11, 11), (1, 2), (0, 0)]}
+# 08 revient à la pose debout (D-0136) : sa sortie finit accroupi (b100, 6), et la planche a la suite ailleurs, le début du
+# saut (07 ; b042, 1 à 3 : il s'accroupit depuis la pose debout), le même dessin, ici joué à l'envers : il se redresse. De
+# face, où il est le plus bas (53 px, et 62 debout), les trois frames (57, 58, 60) ; ailleurs, la première suffit : dans
+# les suivantes, il redescend, et son bras recule puis revient.
+ACCROUPI = {"b": 3}
 
 # Le souffle de feu n'a sur la planche ni son entrée, depuis la pose debout, ni sa sortie, vers elle
 # (D-0109, T-0067). Par direction de droite : (avant, après), les frames (rangée, frame) jouées entre la pose debout et
-# le souffle. En b et bd, des frames créées seulement (CREEES), où une seule chose change à la fois : la tête, puis les bras,
-# puis les mains, et l'inverse après ; en b, la tête se lève en deux fois avant, en trois après. L'aperçu y jouait des images d'autres actions (le livre rangé, un
-# accroupi au visage sombre, la respiration), que l'humain voyait sans rapport (D-0133 : « plein d'images rien a voir »).
+# le souffle. En b et bd, des frames créées seulement (CREEES), où une seule chose change à la fois : en bd, la tête, puis les bras,
+# puis les mains, et l'inverse après ; en b, dont la tête est partout celle de la pose debout (visage), sa hauteur et les
+# bras. L'aperçu y jouait des images d'autres actions (le livre rangé, un accroupi au visage sombre, la respiration), que
+# l'humain voyait sans rapport (D-0133 : « plein d'images rien a voir »).
 # En d, après le souffle, la carapace tournait de 18 degrés d'un coup vers la pose debout (D-0133 : « la carapace bouge
 # d'un coup ») : deux frames créées, un tiers du chemin chacune ; avant, il rugit de profil, le dessin de la pose debout,
 # la main qui s'ouvre. h (parle de dos) et hd (respire, et la fin du retour du souffle), où l'humain n'a rien repris, ne
@@ -135,9 +156,13 @@ PONTS = {
     "hd": ([("b061_02", 2), ("b017_18", 4)], [("b061_02", 2), ("b061_02", 1)]),
     "d": ([("b043_02", 1), ("b043_01", 2)], [("cree:souffle_d", 1), ("cree:souffle_d", 2)]),
     "bd": ([("cree:souffle_bd", 3), ("cree:souffle_bd", 1)], [("cree:souffle_bd", 2), ("cree:souffle_bd", 3)]),
-    "b": ([("cree:souffle_b", 1), ("cree:souffle_b", 2), ("cree:souffle_b", 3)], [("cree:souffle_b", i) for i in (6, 7, 8, 9)]),
+    "b": ([("cree:souffle_b", 1), ("cree:souffle_b", 2)], [("cree:souffle_b", 5), ("cree:souffle_b", 6)]),
 }
 MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les directions de gauche, miroirs de celles de droite
+# Par aperçu, les frames qu'il prend à d'autres actions de la planche pour relier la sienne à la pose debout : ni
+# transitions.py ni doublons.py ne les comptent comme les siennes.
+EMPRUNTS = {"06-souffle-de-feu": {(r, i) for avant, apres in PONTS.values() for r, i in avant + apres if not r.startswith("cree:")},
+            "08-carapace": {(R(42, k + 1), i) for k, d in enumerate(HUIT) for i in range(1, ACCROUPI.get(d, 1) + 1)}}
 # 05 : les directions où le coup de poing se cale par le bas (sol), ses pieds sur le sol ; en g et bg, le calage au plus
 # près les faisait monter de 4 à 9 px pendant le poing (D-0116). Pas ailleurs : en hd, la planche dessine pendant le poing
 # la semelle du pied arrière 5 à 11 px plus bas que les pieds au repos, et le calage par le bas soulevait tout le corps
@@ -267,41 +292,48 @@ def assembler(corps, source, contour, dy=0, pleins=False):
     return sortie
 
 
-# La crête du souffle de face (06, b, D-0134 : « Bas a encore le problème de changement d'image/glitch »). Sur la planche, elle
-# change de dessin quatre fois : droite dans la pose debout (b001_09#5), penchée quand il se cabre (b017_05, 1 à 8), droite quand
-# il souffle (b017_05#9 à b017_21#1), penchée quand il revient (b017_21, 2 à 4), droite à la fin ; en d et bd, où l'humain
-# ne voit pas de défaut, elle ne change pas. Une rangée « crete:<rangée> » est celle de la planche, la crête penchée
-# remplacée par la droite de b017_05#9, au même endroit et à la même hauteur : les frames ne changent pas de taille.
-# CRETE : par ligne du haut du sprite, ses colonnes, comptées depuis le milieu. CRETES : par frame, le nombre de lignes
-# de la crête à remplacer, et si la carapace se voit derrière ; CRETE_LIGNES : les lignes gardées quand il y en a moins.
-CRETE = [(-1, 1), (-2, 2), (-3, 2), (-3, 5), (-4, 6), (-4, 6), (-5, 6), (-5, 6), (-5, 6), (-5, 6), (-5, 5)]
-CRETE_LIGNES = {11: range(11), 10: [0, 1, 2, 3, 4, 5, 6, 8, 9, 10], 8: [0, 1, 2, 3, 4, 6, 8, 10], 7: [0, 1, 2, 4, 6, 8, 9]}
-CRETES = {"b017_05": {1: (10, False), 2: (7, False), **{i: (8, False) for i in range(3, 9)}},
-          "b017_21": {i: (11, True) for i in (2, 3, 4)}}
+# Le visage du souffle de face (06, b, D-0136 : « 6 bas : y'a encore un changement de visage »). Sur la planche, la tête du souffle
+# (b017_05, b017_13, b017_21) n'est pas celle de la pose debout (b001_09#5) : un museau lisse et rectangulaire, sans narines,
+# les yeux blancs, les sourcils plats, la crête qui change elle-même de dessin quatre fois (D-0134) ; l'aperçu passait de
+# l'une à l'autre d'un coup, à l'entrée et à la sortie. Une rangée « visage:<rangée> » est celle de la planche, sa tête
+# remplacée par celle de la pose debout, la même au pixel d'un bout à l'autre : la crête, les cornes, les sourcils, les
+# yeux, le museau et ses crocs. Seule la mâchoire du souffle s'ouvre et se referme dessous.
+# VISAGE : par ligne du sprite de b001_09#5, ses colonnes, bornes comprises. VISAGES : par frame, la place des yeux de la planche,
+# comptée depuis ceux de b017_05#1, dans le sprite : la tête s'y pose, à la hauteur où la planche met la sienne.
+VISAGE = {**{y: [(24, 38)] for y in range(8)}, **{y: [(17, 41)] for y in (8, 9, 10, 11, 15, 16, 19)},
+          **{y: [(16, 42)] for y in (12, 13, 14, 20, 28)}, 17: [(18, 40)], 18: [(19, 39)], **{y: [(15, 43)] for y in (21, 22, 27)},
+          **{y: [(14, 44)] for y in (23, 24, 25, 26)}, 29: [(18, 40)], 30: [(22, 36)], 31: [(22, 25), (33, 36)]}
+VISAGES = {"b017_05": [(0, 0), (0, -3)] + [(3, -3)] * 5 + [(4, -3), (8, 0), (8, 0)], "b017_13": [(8, 3), (8, 3)],
+           "b017_21": [(5, 0), (5, 1), (1, 1), (1, 1)]}
+PLUS_HAUT = 6   # px : de combien la crête de la pose debout dépasse au plus celle de la planche, ajoutés en haut des frames
 
 
-def crete(im, lignes, carapace):
-    """La frame im, ses premières lignes, celles de la crête, remplacées par la crête droite (CRETE)."""
-    source = planche("b017_05", 9)
+def visage(im, x, y, vide=False):
+    """La frame im, la tête de la pose debout (VISAGE) posée à sa place, le coin de son sprite en (x, y). Ce qui dépasse de la
+    tête d'avant, entre les cornes et le museau, passe au noir du contour ; avec vide, ce qui dépasse au-dessus, sa crête et
+    ses cornes, est effacé."""
+    source = planche("b001_09", 5)
+    source = source.crop(source.getbbox()).load()
     sortie = im.copy()
-    p, ps = sortie.load(), source.load()
-    (x0, y0, x1, _), (sx0, sy0, sx1, _) = im.getbbox(), source.getbbox()
-    milieu, smilieu = x0 + (x1 - x0) // 2, sx0 + (sx1 - sx0) // 2
-    for y, ligne in enumerate(CRETE_LIGNES[lignes]):
-        for x in range(milieu - 7, milieu + 8):
-            if not carapace or y < 6:
-                p[x, y0 + y] = (0, 0, 0, 0)
-            elif p[x, y0 + y][0] > p[x, y0 + y][1] + 40:
-                p[x, y0 + y] = (0, 0, 0, 255)   # un rouge de la crête penchée, devant la carapace
-        for x in range(CRETE[ligne][0], CRETE[ligne][1] + 1):
-            if ps[smilieu + x, sy0 + ligne][3]:
-                p[milieu + x, y0 + y] = ps[smilieu + x, sy0 + ligne]
+    p = sortie.load()
+    if vide:
+        sortie.paste((0, 0, 0, 0), (x + 17, 0, x + 42, y + 13))
+    for j in range(13, 20):
+        for i in range(16, 43):
+            r, v, b, a = p[x + i, y + j]
+            if a and r > v and max(r, v, b) - min(r, v, b) > 25:   # la peau, les cornes : ni la carapace, ni son bord
+                p[x + i, y + j] = (0, 0, 0, 255)
+    for j, plages in VISAGE.items():
+        for debut, fin in plages:
+            for i in range(debut, fin + 1):
+                if source[i, j][3]:
+                    p[x + i, y + j] = source[i, j]
     return sortie
 
 
 def sur_la_planche(nom):
-    """La rangée de la planche dont vient une rangée, « crete:<rangée> » comprise."""
-    return nom.removeprefix("crete:")
+    """La rangée de la planche dont vient une rangée, « visage:<rangée> » comprise."""
+    return nom.removeprefix("visage:")
 
 
 # Les frames créées, qui ne sont pas sur la planche, chacune une rangée « cree:<nom> ».
@@ -313,17 +345,15 @@ def sur_la_planche(nom):
 # sur deux corps (assembler) : celui de la pose debout, et celui d'une frame aux bras déjà écartés, les poings fermés
 # (b002_04#13, sa main du fond à demi ouverte). De la pose debout au souffle, la tête change, puis les bras,
 # puis les mains, une chose par image ; à l'entrée, la tête 1 px plus haut, à la hauteur de la pose debout.
-# En b (D-0134, D-0135), neuf frames, les têtes à la crête droite (crete). À l'entrée, la tête du souffle (b017_05#1) à mi-hauteur
-# sous la crête de la pose debout, puis à sa place, puis sur le corps aux poings fermés (b071_05#15). Au milieu, le
-# saut (b017_21#1 sur les jambes de b017_05#8) et la gueule qui se ferme (la tête de b017_21#3 sur le corps de la 2). À la
-# sortie, la tête de la fin du retour (b017_21#4), 1 px plus haut, sur les poings fermés, puis sur la pose debout, dont les
-# yeux sont à la même hauteur, à 1 px près : la tête se relève sans dépasser sa place. Elle passait avant par celle de
-# b017_05#1, 4 px plus haut, puis redescendait. De là à la pose debout, la crête, les cornes et le menton montaient encore
-# de 3 px, et la gueule et la carapace changeaient de dessin, les yeux immobiles, en une image (D-0135 : « un petit truc bizarre avec la tête
-# sur la toute fin ») ; aucune tête de la planche n'est entre les deux. Deux frames de plus : la tête de b017_05#1, 3 px plus
-# bas, dont les yeux et le museau tombent sur ceux de la pose debout, sous la crête de la pose debout, 2 px trop basse
-# comme les cornes ; puis la pose debout, cette gueule encore ouverte. La dernière image ne fait que la refermer.
-# L'ancien essai, la fin du retour étirée en hauteur (D-0110), déformait les jambes.
+# En b (D-0136), six frames, toutes avec la tête de la pose debout (visage) ; seuls changent sa hauteur, la mâchoire (celle de
+# b017_05#1, MACHOIRE) et le corps qui les porte. À l'entrée, sur le corps de la pose debout, la tête 1 px plus haut ; puis
+# sur celui aux poings fermés (b071_05#15), 2 px plus haut, où b017_05#1, qui suit, la met à 3. Au milieu, le saut
+# (b017_21#1 sur les jambes de b017_05#8) et la gueule qui se ferme (la mâchoire de b017_21#3 sur le corps de la 2). À la
+# sortie, sur les poings fermés, 1 px trop bas ; puis la pose debout, la mâchoire encore ouverte d'un pixel : la tête se
+# relève sans dépasser sa place, et la dernière image ne fait que refermer la gueule.
+# L'ancien essai, la fin du retour étirée en hauteur (D-0110), déformait les jambes ; les suivants gardaient la tête du
+# souffle, d'abord avec sa crête penchée (D-0133), puis redressée (D-0134), puis relevée par étapes à la fin (D-0135) :
+# le visage changeait toujours, une image plus tôt ou plus tard.
 #
 # La brasse de face (D-0110, D-0111) : sur la planche, le bras droit de l'image monte en trois frames, reste
 # tendu, redescend en trois (b004_05, 2 à 10), quand le gauche sort et rentre d'un coup, une seule frame
@@ -350,15 +380,11 @@ def sur_la_planche(nom):
 # écarté, le poing à hauteur d'épaule, n'est pas sur la planche dans ce dessin : b065, plus grand et plus ombré que
 # les autres, n'a que ses trois rangées (b065_03 redit l'agitation de b065_02) ; le seul Bowser de face au poing à
 # hauteur d'épaule, b021_03#3, est d'un autre dessin, plus petit, et le collage se verrait.
-TETE_B = [(-2, -2), (63, -2), (63, 28), (43, 28), (40, 34), (38, 39), (22, 39), (20, 34), (17, 28), (-2, 28)]
-CRETE_DEBOUT = [(22, -4), (38, -4), (38, 8), (35, 11), (32, 12), (25, 12), (24, 10), (22, 7)]   # celle de b001_09#5
 HAUT_SAUT = [(-9, -9), (80, -9), (80, 53), (64, 53), (64, 50), (55, 50), (54, 52), (48, 52), (47, 48), (23, 48), (22, 52), (16, 52),
              (15, 50), (6, 50), (6, 53), (-9, 53)]   # b017_21#1 sans ses jambes
-TETE_RETOUR = [(-9, -9), (72, -9), (72, 22), (45, 22), (43, 35), (41, 48), (21, 48), (19, 35), (17, 22), (-9, 22)]   # b017_21#3
-TETE_FIN = [(-9, -9), (72, -9), (72, 24), (45, 24), (42, 35), (39, 40), (23, 40), (20, 35), (17, 24), (-9, 24)]   # b017_21#4
-TETE_LEVEE = [(18, 7), (22, 7), (24, 10), (36, 10), (38, 7), (42, 7), (42, 12), (40, 15), (40, 17), (43, 19), (45, 28), (42, 33),
-              (40, 39), (20, 39), (18, 33), (15, 28), (16, 19), (20, 17), (20, 15), (18, 12)]   # b017_05#1, cornes et gueule
-GUEULE_LEVEE = [(17, 18), (43, 18), (44, 20), (45, 28), (42, 33), (40, 39), (20, 39), (18, 33), (15, 28), (16, 20)]   # sa gueule seule
+MACHOIRE = [(18, 28), (42, 28), (41, 29), (41, 32), (40, 33), (40, 35), (39, 36), (38, 37), (38, 38), (37, 39), (23, 39), (22, 38),
+            (22, 37), (21, 36), (20, 35), (20, 33), (19, 32), (19, 29)]   # celle de b017_05#1, les joues et le menton compris
+MACHOIRE_RETOUR = [(17, 26), (45, 26), (43, 35), (41, 48), (21, 48), (19, 35)]   # celle de b017_21#3, le haut du ventre compris
 TETE_BD = [(24, -1), (60, -1), (60, 32), (52, 32), (52, 38), (49, 40), (36, 40), (33, 37), (31, 33), (29, 29), (28, 20),
            (25, 16), (24, 9)]
 TOUR_D = (18, -2, 1)   # le tour de la carapace, de b017_19#2 à b001_09#3 (entre)
@@ -371,18 +397,16 @@ def souffle_d():
 
 
 def souffle_b():
-    cabre, retour = rangee("crete:b017_05"), rangee("crete:b017_21")
-    debout, poings, souffle, saut, bras = map(toile, (planche("b001_09", 5), planche("b071_05", 15), cabre[0], cabre[7], retour[0]))
-    ouverte, ferme, fin = map(toile, retour[1:])
-    # la tête à mi-hauteur, sous la crête de la pose debout, qui ne bouge pas
-    leve = retoucher(assembler(assembler(debout, souffle, TETE_B, dy=2), debout, CRETE_DEBOUT), RETOUCHES["souffle_b"]["leve"])
-    fins = [retoucher(assembler(corps, fin, TETE_FIN, dy=-1), RETOUCHES["souffle_b"]["fin"]) for corps in (poings, debout)]
-    # la tête qui se relève, des yeux à la hauteur de la pose debout : les cornes et la crête d'abord, 2 px trop bas, puis à
-    # leur place avec la carapace, la gueule encore ouverte
-    monte = assembler(assembler(fins[1], souffle, TETE_LEVEE, dy=3, pleins=True), debout, CRETE_DEBOUT, dy=2, pleins=True)
-    return [leve, assembler(debout, souffle, TETE_B), assembler(poings, souffle, TETE_B),
-            assembler(saut, bras, HAUT_SAUT, dy=-5), assembler(ouverte, ferme, TETE_RETOUR)] + fins + [
-                monte, assembler(debout, souffle, GUEULE_LEVEE, dy=3)]
+    debout, poings, souffle, saut, bras, ouverte, ferme = map(toile, (planche("b001_09", 5), planche("b071_05", 15), planche("b017_05", 1),
+                                                                      planche("b017_05", 8), planche("b017_21", 1), planche("b017_21", 2),
+                                                                      planche("b017_21", 3)))
+    # de combien la tête et la mâchoire sont plus bas que celles de la pose debout, et le corps qui les porte ; sur la toile,
+    # la tête de la pose debout est en (20, 14), et la mâchoire de b017_05#1 finit 1 px plus haut que la sienne
+    tete = lambda corps, dy, machoire: visage(assembler(corps, souffle, MACHOIRE, dy=machoire + 1), 20, 14 + dy, vide=dy > 0)
+    creees = [tete(debout, -1, 0), tete(poings, -2, -1),
+              visage(assembler(saut, bras, HAUT_SAUT, dy=-5), 20, 11), visage(assembler(ouverte, ferme, MACHOIRE_RETOUR), 20, 16),
+              tete(poings, 1, 2), tete(debout, 0, 1)]
+    return [retoucher(im, RETOUCHES["souffle_b"][i]) if i in RETOUCHES["souffle_b"] else im for i, im in enumerate(creees)]
 
 
 def souffle_bd():
@@ -414,14 +438,18 @@ CREEES = {
 # la frame 2 n'a pas, noirci ; dans la première, un pixel jaune seul au bord de la patte, et sous la patte, cinq pixels
 # de la patte brune de la frame 2 (la revue, passe 12) : l'un noirci, au bout des griffes, les quatre autres vidés, sous
 # le contour. Dans les deux frames de profil du souffle, des restes de piques dans les trous laissés par la carapace qui
-# tourne, un pixel au-dessus d'une pique, et cinq pixels de couleur seuls dans le noir ; dans celles de face, deux trous
-# entre la crête et la corne, et un pixel gris qui dépasse de chaque épaule (D-0134) ; dans la dernière de bd, sous la mâchoire, l'épaule du souffle sur le brassard, et un bout du
+# tourne, un pixel au-dessus d'une pique, et cinq pixels de couleur seuls dans le noir ; dans celles de face (D-0136), le coin
+# du museau des poings fermés, et les griffes des mains de b017_05#8 sur ses jambes ; dans b017_13 au visage posé, le bout
+# de la pique derrière la crête, et le coin du museau de la planche ; dans la dernière de bd, sous la mâchoire, l'épaule du souffle sur le brassard, et un bout du
 # brassard qui dépasse (D-0133). Par frame créée, ses pixels « noir » et « vide ».
 RETOUCHES = {"nage_bd_bras": [{"noir": [(41, 43), (29, 53)], "vide": [(34, 53), (35, 53), (30, 54), (31, 54)]},
                               {"noir": [(23, 38), (24, 38), (25, 38), (26, 37)], "vide": []}],
              "souffle_d": [{"noir": [(43, 54), (43, 55), (42, 56), (49, 45)], "vide": [(41, 22), (51, 23), (19, 52), (20, 52), (19, 53)]},
                            {"noir": [(54, 33)], "vide": [(42, 17), (34, 22), (33, 23), (34, 23), (33, 24), (34, 24), (48, 24), (49, 24)]}],
-             "souffle_b": {"leve": {"noir": [(57, 24), (56, 25)], "vide": []}, "fin": {"noir": [], "vide": [(26, 41), (72, 41)]}},
+             "souffle_b": {1: {"noir": [(37, 41), (61, 41)], "vide": []},
+                           2: {"noir": [(29, 65), (30, 66), (31, 66), (67, 66), (68, 66), (69, 65)], "vide": []}},
+             "visage:b017_13": {0: {"noir": [], "vide": [(37, 7), (36, 8), (36, 9)]},
+                                1: {"noir": [(23, 33), (23, 34), (24, 34), (52, 34), (53, 34), (53, 33)], "vide": [(37, 6), (36, 7), (36, 8)]}},
              "souffle_bd": {"noir": [(71, 49), (69, 50), (70, 50), (71, 50), (66, 51), (67, 51), (68, 51), (69, 51), (70, 51)],
                             "vide": [(74, 46), (74, 47), (74, 48)]}}
 
@@ -455,17 +483,37 @@ def apres_souffle(s, k):
 
 def souffle(s, k):
     """Les morceaux du souffle même, 06, par direction de droite s, la k-ième de HUIT : il se cabre, souffle, revient. De face
-    (b), la crête du même dessin partout (crete), et trois sauts d'une image adoucis (D-0134) : quand il se jette en avant
+    (b), le visage de la pose debout partout (visage, D-0136), et trois sauts d'une image adoucis (D-0134) : quand il se jette en avant
     (b017_05, 8 à 9, le pire des trois quarts, du profil et de la face), une frame créée, la tête et la carapace d'après sur
     les jambes d'avant ; quand il cesse de souffler, b017_05#10 rejouée, la tête qui se relève avant les bras ; quand
     il rentre ses mains (b017_21, 2 à 3), une frame créée, la gueule d'abord."""
     cale = CALE_SOUFFLE[s]
     if s != "b":
         return [T(R(17, k + 1), cale=cale), T(R(17, k + 9), fois=3, cale=cale), T(R(17, k + 17), cale=cale, retour=True)]
-    va, tient, revient = "crete:" + R(17, k + 1), R(17, k + 9), "crete:" + R(17, k + 17)
-    return [T(va, 1, 8, cale=cale), T("cree:souffle_b", 4, 4, cale=cale), T(va, 9, 10, cale=cale), T(tient, fois=3, cale=cale),
-            T(va, 10, 10, cale=cale, retour=True), T(revient, 1, 2, cale=cale), T("cree:souffle_b", 5, 5, cale=cale),
+    va, tient, revient = (f"visage:{R(17, k + n)}" for n in (1, 9, 17))
+    return [T(va, 1, 8, cale=cale), T("cree:souffle_b", 3, 3, cale=cale), T(va, 9, 10, cale=cale), T(tient, fois=3, cale=cale),
+            T(va, 10, 10, cale=cale, retour=True), T(revient, 1, 2, cale=cale), T("cree:souffle_b", 4, 4, cale=cale),
             T(revient, 3, 4, cale=cale)]
+
+
+def carapace(d, k):
+    """Les morceaux de 08 pour la direction d, la k-ième de HUIT : debout, il s'accroupit (ACCROUPI), rentre dans sa carapace,
+    glisse, en ressort et se redresse. Debout plus longtemps quand il s'accroupit en moins de frames : les huit
+    directions rentrent, glissent et ressortent ensemble."""
+    n, debout, sortie = ACCROUPI.get(d, 1), (R(1, 9), k + 1, k + 1), (R(100, k + 2), 1, 6)
+    return [T(*debout, fois=7 - n), T(R(42, k + 1), 1, n, sol=True), T(*sortie, envers=True, sol=True),
+            T(GLISSE[d]), T(*sortie), T(R(42, k + 1), 1, n, envers=True, sol=True), T(*debout)]
+
+
+def rage():
+    """Les morceaux de 30, toute la rage à la suite, à gauche (D-0136) : de la pose debout, il baisse la tête, serre le poing
+    et grince des dents (b074_01), tremble la tête basse (b074_02), à mi-hauteur (b074_03), levée (b074_04), crie en
+    avançant le bras (b079_01, 7), lève le poing au ciel (b074_05), puis l'abaisse (b079_01), et finit sur la première image
+    de b074_01, d'où il était parti : la pose debout la suit. Rien que des images de la planche."""
+    debout = lambda fois: T(R(1, 9), 7, 7, fois=fois, cale="griffes")
+    return [debout(4), T(R(74, 1), cale="griffes")] + [T(R(74, k), fois=2, cale="griffes") for k in (2, 3, 4)] + [
+        T(R(79, 1), 7, 7, cale="griffes"), T(R(74, 5), 1, 1, cale="griffes"), T(R(74, 5), 3, cale="griffes"),
+        T(R(79, 1), cale="griffes"), debout(1)]
 
 
 def frames(liste):
@@ -579,7 +627,7 @@ ACTIONS = [
      # une direction de gauche est le miroir de celle de droite, comme sur la planche (b001_09, b017, b061).
      # Les pieds restent posés : chaque frame calée sur la précédente par ce qui touche le sol (la planche
      # fait glisser les pieds de 9 px pendant qu'il se cabre, en d)
-     "action", [(d, f"{d}{'' if d == s else f' (miroir de {s})'} · {R(17, k + 1)} {R(17, k + 9)} {R(17, k + 17)}{', la crête redressée, 2 frames créées' if s == 'b' else ''}\n"
+     "action", [(d, f"{d}{'' if d == s else f' (miroir de {s})'} · {R(17, k + 1)} {R(17, k + 9)} {R(17, k + 17)}{', le visage de la pose debout, 2 frames créées' if s == 'b' else ''}\n"
                     f"avant : {frames(PONTS[s][0])}\naprès : {frames(PONTS[s][1])}",
                  [T(R(1, 9), k + 1, k + 1, fois=4, cale=CALE_SOUFFLE[s])] + [T(r, i, i, cale=CALE_SOUFFLE[s]) for r, i in PONTS[s][0]]
                  + souffle(s, k) + apres_souffle(s, k), d != s)
@@ -602,10 +650,10 @@ ACTIONS = [
                   T(R(42, k + 1), 7, 7, fois=4, leve=SAUT[2:], suit=True, sol=True),
                   T(R(2, k + 1), 1, 14 if k == 0 else None)], False)
                 for k, d in enumerate(HUIT)]),
-    ("08-carapace", "Rentre dans sa carapace, glisse, puis en ressort, huit directions ; rentrer est ressortir joué à l'envers",
-     "action", [(d, f"{d} · {R(100, k + 2)} {GLISSE[d]}",
-                 [T(R(100, k + 2), 1, 6, envers=True, suit=d in DECOUPEES), T(GLISSE[d]), T(R(100, k + 2), 1, 6, suit=d in DECOUPEES)],
-                 False) for k, d in enumerate(HUIT)]),
+    ("08-carapace", "Debout, s'accroupit, rentre dans sa carapace, glisse, en ressort et se redresse, huit directions ; rentrer est "
+     "ressortir joué à l'envers",
+     "action", [(d, f"{d} · {R(100, k + 2)} {GLISSE[d]}\navant et après : {frames([(R(42, k + 1), i + 1) for i in range(ACCROUPI.get(d, 1))])}",
+                 carapace(d, k), False) for k, d in enumerate(HUIT)]),
     ("09-carapace-culbute", "La carapace seule, qui culbute en l'air, huit séries",
      # la planche déplace la carapace dans sa case (jusqu'à 12 px) : chaque frame calée sur son centre
      "boucle", [(k, R(42, k + 9), [T(R(42, k + 9), cale="masse")], False) for k in range(8)]),
@@ -723,14 +771,24 @@ ACTIONS = [
     ("29-boxe", "Se met en garde et enchaîne les coups de poing, dans quatre directions",
      "action", [(d, f"{d} · {R(70, k + 1)}, puis 3 à 18 deux fois", [T(R(70, k + 1)), T(R(70, k + 1), 3, fois=2)], False)
                 for k, d in enumerate(["h", "d", "b", "g"])]),
-    ("30-poing-au-ciel-et-rage", "De profil : lève le poing au ciel, l'abaisse en criant, puis grince des dents, le poing serré, "
-     "en tremblant de rage, à gauche et à droite ; puis d'autres façons de grincer des dents, de profil",
-     "action", [((0, 0), "g · b074_05 b079_01 b074_01 b074_02",
-                 [T(R(74, 5), 1, 1), T(R(74, 5), 3), T(R(79, 1)), T(R(74, 1)), T(R(74, 2), fois=2)], False),
-                ((1, 0), "d · b111_02 b116_01 b111_02 b108_01 b108_02",
-                 [T(R(111, 2), 1, 1), T(R(116, 1)), T(R(111, 2), 2), T(R(108, 1)), T(R(108, 2), fois=2)], False),
-                ((0, 1), "g · b074_03", [T(R(74, 3), fois=6)], False), ((1, 1), "g · b074_04", [T(R(74, 4), fois=6)], False),
-                ((2, 1), "d · b111_01", [T(R(111, 1), fois=6)], False), ((3, 1), "d · b112_01", [T(R(112, 1), fois=8)], False)]),
+    # chaque frame calée sur la première par les griffes du pied de devant : la planche le fait glisser de 1 à 5 px par
+    # frame quand le poing monte et descend, et de 1 px par frame dans deux des trois rages (b074_03, b074_04 et leurs
+    # miroirs), avant de le ramener d'un coup (D-0136 : « fixe aussi les pieds »). En haut, tout à la suite (D-0136), rage() ; à droite, son miroir : les rangées de droite sont, au pixel,
+    # les miroirs de celles de gauche (b108 de b074_01 et b074_02, b112_01 de b074_03, b111_01 de b074_04, b111_02 et
+    # b116_01 de b074_05 et b079_01). Deux des trois rages seules, en bas, bouclent (REMPLIR)
+    ("30-poing-au-ciel-et-rage", "De profil, à gauche et à droite. En haut, toute la rage à la suite : debout, serre le poing, grince "
+     "des dents, la tête de plus en plus haute, lève le poing au ciel, l'abaisse, puis revient debout. Au milieu, lève le poing "
+     "au ciel, l'abaisse en criant, puis grince des dents. En bas, il grince des dents, seul : la tête à mi-hauteur, puis levée",
+     "action", [((0, 0), "g · tout à la suite · b074_01 b074_02 b074_03 b074_04 b079_01#7 b074_05 b079_01", rage(), False),
+                ((1, 0), "d · tout à la suite (miroir de g) · b108_01 b108_02 b112_01 b111_01 b111_02 b116_01", rage(), True),
+                ((0, 1), "g · b074_05 b079_01 b074_01 b074_02",
+                 [T(R(74, 5), 1, 1, cale="griffes"), T(R(74, 5), 3, cale="griffes"), T(R(79, 1), cale="griffes"),
+                  T(R(74, 1), cale="griffes"), T(R(74, 2), fois=2, cale="griffes")], False),
+                ((1, 1), "d · b111_02 b116_01 b111_02 b108_01 b108_02",
+                 [T(R(111, 2), 1, 1, cale="griffes"), T(R(116, 1), cale="griffes"), T(R(111, 2), 2, cale="griffes"),
+                  T(R(108, 1), cale="griffes"), T(R(108, 2), fois=2, cale="griffes")], False)]
+               + [((x, y), f"{d} · {r}", [T(r, fois=REMPLIR, cale="griffes")], False)
+                  for x, y, d, r in ((0, 2, "g", R(74, 3)), (1, 2, "d", R(112, 1)), (0, 3, "g", R(74, 4)), (1, 3, "d", R(111, 1)))]),
     ("31-grand-coup-de-poing", "Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une "
      "traînée jaune, puis garde le poing levé en criant, à gauche et à droite",
      "action", [("g", "g · b157_01", [T(R(157, 1))], False), ("d", "d · b157_02", [T(R(157, 2))], False)]),
@@ -901,9 +959,16 @@ def rangee(nom):
     prend la direction b de l'animation g01."""
     if nom.startswith("cree:"):
         return CREEES[nom[5:]]()
-    if nom.startswith("crete:"):
-        nom = sur_la_planche(nom)
-        return [crete(im, *CRETES[nom][i]) if i in CRETES[nom] else im for i, im in enumerate(rangee(nom), 1)]
+    if nom.startswith("visage:"):
+        nom, frames = sur_la_planche(nom), []
+        for im, (dx, dy) in zip(rangee(nom), VISAGES[nom], strict=True):
+            grande = Image.new("RGBA", (im.width, im.height + PLUS_HAUT), (0, 0, 0, 0))
+            grande.paste(im, (0, PLUS_HAUT))
+            x, y = im.getbbox()[:2]
+            # b017_05#1 a les yeux une colonne plus à droite et trois lignes plus haut dans son sprite que la pose debout
+            frames.append(visage(grande, x + dx + 1, y + PLUS_HAUT + dy - 3))
+        retouches = RETOUCHES.get(f"visage:{nom}", {})
+        return [retoucher(im, retouches[i]) if i in retouches else im for i, im in enumerate(frames)]
     dossier, _, serie = nom.partition(":")
     frames, n = [], 1
     while True:
@@ -912,6 +977,12 @@ def rangee(nom):
             break
         frames.append(sans_poussiere(Image.open(f).convert("RGBA")))
         n += 1
+    if nom in PLACES:
+        sprites = [im.crop(im.getbbox()) for im in frames]
+        frames = [Image.new("RGBA", (max(x + im.width for im, (x, _) in zip(sprites, PLACES[nom])),
+                                     max(y + im.height for im, (_, y) in zip(sprites, PLACES[nom]))), (0, 0, 0, 0)) for _ in PLACES[nom]]
+        for grande, im, place in zip(frames, sprites, PLACES[nom]):
+            grande.paste(im, place)
     jointes = JOINTES.get(nom, {})
     empilees = EMPILEES.get(nom, [])
     if not (jointes or empilees) or not frames:
@@ -1019,7 +1090,7 @@ def sequence(morceaux, miroir):
             elif point:
                 (x, y), (px, py) = CALES(posees[-1][0], point[0]), point[1]
                 debut_place = (round(posees[-1][1][0] + x - px), round(posees[-1][1][1] + y - py))
-            elif suit:
+            elif suit or sol:
                 # une chaîne part de la dernière frame posée ; avec retour, elle est ramenée ensuite
                 (dx, dy), _ = superposition(posees[-1][0], choisies[0], rayon=SUIT, sol=sol)
                 debut_place = (posees[-1][1][0] + dx, posees[-1][1][1] + dy)
@@ -1254,7 +1325,8 @@ def gif(fichier, titre, mode, cases):
 # La page des aperçus, README.md : chacun dans l'ordre sous son titre, et ses transitions depuis et vers
 # la pose neutre (C-0020), que transitions.py mesure et range dans transitions.json ; les deux scripts la
 # refont, apercus.py avec le dernier transitions.json, transitions.py avec le sien.
-MOTS = {"oui": "directe", "proche": "un saut d'une frame", "non": "impossible avec les images de la planche"}
+MOTS = {"oui": "directe", "emprunt": "par des images de la planche prises à une autre action", "proche": "un saut d'une frame",
+        "non": "impossible avec les images de la planche"}
 
 
 def nom_court(legende):
@@ -1292,7 +1364,7 @@ def liste(noms):
     return ", ".join(f"{d} ({', '.join(f)})" if d else ", ".join(f) for d, f in groupes)
 
 
-ICONES = {"oui": "🟢", "proche": "🟡", "non": "🔴"}
+ICONES = {"oui": "🟢", "emprunt": "🔵", "proche": "🟡", "non": "🔴"}
 
 
 def grille(cles, cases):
@@ -1370,7 +1442,7 @@ VALIDES = {"00-calage": "D-0110", "07-saute": "D-0114", "11-tombe-a-plat-ventre"
            "10-rit": "D-0122", "37-se-gonfle-et-se-tourne": "D-0122", "01-marche": "D-0135", "02-debout": "D-0135",
            "03-respire": "D-0135", "07bis-saute-plus-longtemps": "D-0135", "09-carapace-culbute": "D-0135",
            "15-culbute": "D-0135", "18-pousse": "D-0135", "20-tire-arc-boute": "D-0135",
-           "22-avale-une-carapace": "D-0135"}
+           "22-avale-une-carapace": "D-0135", "19-poings-serres": "D-0136", "23-bouffees-de-profil": "D-0136"}
 
 
 def numero(fichier):
@@ -1392,9 +1464,10 @@ def ecrire_page(dossier, transitions):
                    "une action par GIF, ses directions dedans. La page ne montre que ce qui est peut-être encore à\n"
                    f"retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : {valides}.\n\n"
                    f"**Les transitions.** Sous chaque aperçu, un tableau disposé comme la grille de ses cases (le GIF\n"
-                   "passe à la ligne celles qui ne tiennent pas dans 720 px, en 30 et 36) : dans\n"
+                   "passe à la ligne celles qui ne tiennent pas dans 720 px, en 36) : dans\n"
                    "chacune, son nom, puis comment elle part de la pose neutre (debout, ou qui respire) et comment\n"
                    f"elle y revient, avec les seules images de la planche (C-0020) : {ICONES['oui']} **{MOTS['oui']}** ;\n"
+                   f"{ICONES['emprunt']} **{MOTS['emprunt']}**, que l'aperçu joue et que la légende nomme (D-0136) ;\n"
                    f"{ICONES['proche']} **{MOTS['proche']}**, une pose debout qui en diffère par la gueule, un bras,\n"
                    f"une flexion ; {ICONES['non']} **{MOTS['non']}**, une autre posture, aucune transition n'existe sur\n"
                    "la planche : il faut des frames prises ailleurs ou créées. Une boucle se juge par sa frame la plus\n"
@@ -1425,12 +1498,14 @@ def ecrire_page(dossier, transitions):
                    "bras de devant au plus loin derrière lui, est tenue deux frames, 80 ms : jouée une seule, 60 ms,\n"
                    "elle passait comme un éclair, le glitch d'une frame que l'humain y voyait (D-0121, D-0122). Dans\n"
                    "06, les huit cases durent le même temps, et reviennent ensemble à la pose debout : leurs frames\n"
-                   "vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134, D-0135). Aucune image du GIF ne dure moins de 20 ms : les\n"
+                   "vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134). Aucune image du GIF ne dure moins de 20 ms : les\n"
                    "navigateurs jouent à 100 ms une image de 10 ms (D-0116).\n\n"
                    "En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le\n"
                    "haut du saut partent du sol, et seul l'aperçu les soulève ; en 20, la dernière case (tête rejetée)\n"
                    "se cale par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120,\n"
-                   "D-0121) ; en 29,\n"
+                   "D-0121) ; en 30, chaque case se cale par les griffes du pied de devant, que la planche fait glisser\n"
+                   "(D-0136) ; en 08, il s'accroupit et se redresse avec le début du saut de 07, que la planche dessine\n"
+                   "dans la même pose (D-0136) ; en 29,\n"
                    "après la garde et le premier coup, les coups reprennent leur cycle sans repasser par la garde\n"
                    "(D-0120).\n\n"
                    "Les aperçus sont numérotés à la suite (D-0115, C-0021) ; 07 bis est une version de 07, et garde\n"
@@ -1453,16 +1528,18 @@ def ecrire_page(dossier, transitions):
                    "d et g, le bras du fond qui sort et rentre en deux (D-0119). En 06 (D-0133), en b, bd et bg,\n"
                    "la tête, les bras, puis les mains passent l'un après l'autre de la pose debout au souffle, et\n"
                    "l'inverse après ; en d et g, après le souffle, la carapace qui tourne en trois fois, et non d'un\n"
-                   "coup. En b (D-0134), la crête garde le même dessin pendant tout le souffle : sur la planche, elle\n"
-                   "se penche et se redresse d'une frame à l'autre, onze frames retouchées ; deux frames créées au\n"
-                   "milieu, quand il se jette en avant et quand il referme la gueule ; et à la toute fin (D-0135), deux\n"
-                   "de plus, où les cornes et la crête se relèvent par étapes, puis la gueule se referme.\n")
+                   "coup. En b (D-0136), le visage de la pose debout pendant toute l'action : la planche dessine un autre\n"
+                   "visage pour le souffle (un museau lisse, sans narines, les yeux blancs, une crête qui se penche), et\n"
+                   "l'on passait de l'un à l'autre d'un coup ; la crête, les cornes, les yeux et le museau de la pose\n"
+                   "debout y sont posés à la même hauteur sur ses seize frames, seule la mâchoire s'ouvre. Deux frames\n"
+                   "créées au milieu, quand il se jette en avant et quand il referme la gueule (D-0134).\n")
     with open(os.path.join(dossier, "README.md"), "w") as page:
         page.write("# Aperçus de la planche 11, le Bowser classique\n\n"
                    "Une action par GIF, ses directions dedans ; seuls ceux qui sont peut-être encore à retravailler.\n"
                    "Les validés, la lecture des cases et des repères, les rythmes, ce qui a été retiré :\n"
                    "[les explications](explications.md).\n\n"
                    f"Sous chaque aperçu, ses transitions avec la pose neutre : {ICONES['oui']} {MOTS['oui']} ;\n"
+                   f"{ICONES['emprunt']} {MOTS['emprunt']} ;\n"
                    f"{ICONES['proche']} {MOTS['proche']} ; {ICONES['non']} {MOTS['non']}.\n")
         for fichier, titre, mode, cases in ACTIONS:
             if fichier in VALIDES:

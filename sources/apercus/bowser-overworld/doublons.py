@@ -7,7 +7,7 @@
 # son sprite rogné (signature d'apercus.py), puis presque au pixel, PRESQUE des pixels pleins pareils sur leur union,
 # au meilleur décalage de DECALAGE px autour de leurs pieds posés l'un sur l'autre ; et de même en miroir. Ne
 # comptent ni les frames créées, ni la pose debout et la respiration, que beaucoup d'actions partagent pour en partir
-# ou y revenir, ni les raccords qu'un aperçu emprunte à d'autres actions (PONTS) : ils sont voulus.
+# ou y revenir, ni les raccords qu'un aperçu emprunte à d'autres actions (PONTS, EMPRUNTS) : ils sont voulus.
 import json, os, sys, tempfile
 from itertools import combinations
 import numpy as np
@@ -30,20 +30,21 @@ RACCORDS = {(r, i) for avant, apres in G["PONTS"].values() for r, i in avant + a
 K = 2             # agrandissement des images
 
 
-def frames_de(morceaux):
-    """Les frames de la planche que jouent les morceaux d'une case, (rangée, numéro), dans l'ordre, sans répétition
-    ni frame créée, pose neutre ou raccord."""
+def frames_de(morceaux, fichier):
+    """Les frames de la planche que jouent les morceaux d'une case de l'aperçu fichier, (rangée, numéro), dans l'ordre,
+    sans répétition ni frame créée, pose neutre ou raccord : ceux de PONTS partout, ceux de 08 dans 08 seulement, où
+    l'accroupi est emprunté à 07."""
     vues = []
     for nom, debut, fin, envers, *_ in morceaux:
         if nom.startswith("cree:") or nom.startswith(NEUTRES):
             continue
-        nom = G["sur_la_planche"](nom)   # la crête redressée de « crete: » (06, b) ne fait pas une autre frame
+        nom = G["sur_la_planche"](nom)   # le visage posé de « visage: » (06, b) ne fait pas une autre frame
         n = len(G["rangee"](nom))
         if "tenue" in (debut, fin):
             t = G["tenue"](G["rangee"](nom))
             debut, fin = (t + 1, None) if debut == "tenue" else (debut, t)
         for i in range(debut or 1, (fin or n) + 1):
-            if (nom, i) not in vues and (nom, i) not in RACCORDS:
+            if (nom, i) not in vues and (nom, i) not in RACCORDS | G["EMPRUNTS"].get(fichier, set()):
                 vues.append((nom, i))
     return vues
 
@@ -131,7 +132,7 @@ def cases():
     for fichier, _, _, liste in G["ACTIONS"]:
         noms = G["noms_cases"]([legende for _, legende, _, _ in liste])
         for (_, _, morceaux, _), nom in zip(liste, noms):
-            vues = frames_de(morceaux)
+            vues = frames_de(morceaux, fichier)
             if vues:
                 sortie.append((fichier, nom, vues))
     return sortie
@@ -178,6 +179,7 @@ def mesurer():
 # Ce qui se redit et doit se redire, que la page nomme sans le proposer au retrait : deux versions d'une action, que
 # l'humain a voulues l'une et l'autre (07 bis, D-0114 ; le coup de poing glissé et sur place, les mêmes images, D-0110)
 VERSIONS = [({"07-saute", "07bis-saute-plus-longtemps"}, None), ({"05-coup-de-poing"}, ("glissé", "sur place"))]
+SUITE = "tout à la suite"   # une case de 30 qui enchaîne toutes les autres, que l'humain a demandée en les gardant (D-0136)
 
 
 def voulu(p):
@@ -189,6 +191,8 @@ def voulu(p):
         if {fa, fb} <= fichiers and (fa != fb if cotes is None else
                                      {na.split(" · ")[0], nb.split(" · ")[0]} == set(cotes)):
             return "version"
+    if fa == fb and SUITE in na + nb:
+        return "version"
     if fa == fb:
         miroirs = {nom for fichier, _, _, liste in G["ACTIONS"] if fichier == fa
                    for (_, _, _, m), nom in zip(liste, G["noms_cases"]([l for _, l, _, _ in liste])) if m}
@@ -285,7 +289,7 @@ def page(paires, dossier):
                      f"redite **au pixel** (la même image), **presque** (au moins {PRESQUE:.0%} de leurs pixels pleins\n"
                      f"pareils, au meilleur décalage de {DECALAGE} px), ou en **miroir**. Ne comptent ni les frames\n"
                      "créées, ni la pose debout et la respiration, que beaucoup d'actions partagent pour en partir ou y\n"
-                     "revenir, ni les raccords que 06 emprunte à d'autres actions. Les mesures sont dans\n"
+                     "revenir, ni les raccords que 06 et 08 empruntent à d'autres actions. Les mesures sont dans\n"
                      "`doublons.json`.\n\n"
                      "Sous chaque paire, une image : en haut, les frames redites de la première case ; en dessous,\n"
                      "sous chacune, la frame de la seconde case qui la redit, avec son nom dans la recette\n"
@@ -311,7 +315,8 @@ def page(paires, dossier):
                      "dans la même action, dont le jeu a besoin (la planche dessine souvent la gauche en miroir de la\n"
                      "droite, et l'aperçu fait la gauche de 06 du miroir de la droite) ; et deux versions\n"
                      "d'une action que l'humain a voulues l'une et l'autre : 07 et 07 bis (D-0114), le coup de poing\n"
-                     "glissé et sur place de 05, faits des mêmes images (D-0110).\n\n")
+                     "glissé et sur place de 05, faits des mêmes images (D-0110), et dans 30, la case qui enchaîne toutes\n"
+                     "les autres (D-0136).\n\n")
         for nature, mots in (("miroir", "En miroir"), ("version", "Versions")):
             liste_ = [p for p in paires if voulu(p) == nature]
             groupes = {}

@@ -75,26 +75,25 @@ def jugement(s):
     return "oui" if s >= OUI else "proche" if s >= PROCHE else "non"
 
 
-# Les frames que l'aperçu ajoute autour d'une action pour la relier à la pose debout (PONTS, et la pose
-# debout elle-même) : le tableau juge ce que la planche donne à l'action, pas ces raccords (D-0109).
-RACCORDS = {(r, i) for avant, apres in G["PONTS"].values() for r, i in avant + apres if not r.startswith("cree:")}
-
-
-def propres(morceaux, mode):
-    """Les morceaux d'une case que la planche donne à l'action, sans ce que l'aperçu y ajoute, et ce que la
-    case en avait : des frames empruntées à d'autres actions ; des frames créées (CREEES) qui la relient à la
+def propres(morceaux, mode, fichier):
+    """Les morceaux d'une case que la planche donne à l'action, sans ce que l'aperçu y ajoute (D-0109 : le tableau juge
+    l'action, pas ses raccords), et ce que la case en avait : des frames empruntées à d'autres actions (EMPRUNTS) ; des frames créées (CREEES) qui la relient à la
     pose debout, avant son premier morceau de la planche ou après son dernier (06) ; des frames créées au
-    milieu de l'action, ou dans une boucle, qui n'en relient rien (04 : la revue, passe 7). Une case sans
-    rien de tout cela reste entière (la pose debout peut être l'action même)."""
+    milieu de l'action, ou dans une boucle, qui n'en relient rien (04 : la revue, passe 7) ; si l'aperçu la relie à la pose
+    debout par les seules images de la planche, avant, puis après (08). La pose debout que
+    l'aperçu joue autour d'une action n'en est pas (30) ; une case sans rien de tout cela reste entière (la pose debout
+    peut être l'action même)."""
     cree = [m[0].startswith("cree:") for m in morceaux]
-    raccord = [(m[0], m[1]) in RACCORDS for m in morceaux]
-    if not (any(cree) or any(raccord)):
-        return morceaux, False, False, False
-    garde = [k for k, m in enumerate(morceaux) if not cree[k] and not raccord[k] and m[0] != "b001_09"]
+    raccord = [(m[0], m[1]) in G["EMPRUNTS"].get(fichier, ()) for m in morceaux]
+    debout = [m[0] == "b001_09" for m in morceaux]
+    if not (any(cree) or any(raccord) or any(debout) and not all(debout)):
+        return morceaux, False, False, False, (False, False)
+    garde = [k for k, m in enumerate(morceaux) if not (cree[k] or raccord[k] or debout[k])]
     milieu = [mode == "boucle" or garde[0] < k < garde[-1] for k in range(len(morceaux))]
-    # la planche telle qu'elle est : sans la crête redressée de « crete: » (06, b)
+    # la planche telle qu'elle est : sans le visage posé de « visage: » (06, b)
     return ([(G["sur_la_planche"](morceaux[k][0]), *morceaux[k][1:]) for k in garde], any(raccord),
-            any(c and not m for c, m in zip(cree, milieu)), any(c and m for c, m in zip(cree, milieu)))
+            any(c and not m for c, m in zip(cree, milieu)), any(c and m for c, m in zip(cree, milieu)),
+            tuple(any(raccord[cote]) and not any(cree[cote]) for cote in (slice(garde[0]), slice(garde[-1] + 1, None))))
 
 
 def case(indices):
@@ -107,7 +106,7 @@ def case(indices):
     # proche, et non par sa première et sa dernière image (la revue, passe 8)
     if any(m[4] == G["REMPLIR"] for m in morceaux):
         mode = "boucle"
-    morceaux, empruntees, creees, creees_dedans = propres(morceaux, mode)
+    morceaux, empruntees, creees, creees_dedans, reliee = propres(morceaux, mode, fichier)
     page = {"case": G["nom_court"](legende), "mode": mode, "empruntees": empruntees, "creees": creees,
             "creees_dedans": creees_dedans, "entree_envers": False, "sortie_envers": False}
     frames = [im for im, _ in G["sequence"](morceaux, miroir)]
@@ -125,7 +124,9 @@ def case(indices):
     # ce que le tableau ne doit pas laisser croire de la planche
     note = (" ; l'aperçu la relie à la pose debout par d'autres actions" if empruntees else "") \
         + (" et des frames créées" if empruntees and creees else " ; l'aperçu la relie à la pose debout par des frames créées" if creees else "")
-    page.update(avant=jugement(d[0]), apres=jugement(f[0]), entree_envers=bool(morceaux[0][3]),
+    # la page dit d'abord qu'elle est reliée par des images de la planche, quand elle ne part pas, ou ne revient pas, seule
+    avant, apres = ("emprunt" if r and jugement(s) != "oui" else jugement(s) for r, (s, _) in zip(reliee, (d, f)))
+    page.update(avant=avant, apres=apres, entree_envers=bool(morceaux[0][3]),
                 sortie_envers=bool(morceaux[-1][3] and len(morceaux) > 1))
     entree = " ; c'est la sortie jouée à l'envers" if page["entree_envers"] else ""
     sortie = " ; c'est l'entrée jouée à l'envers" if page["sortie_envers"] else ""
