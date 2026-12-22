@@ -3,6 +3,7 @@
 #   python3 sources/apercus/bowser-overworld/doublons.py <frames> <sortie>
 # <frames> : les frames de la recette d'aperçu, comme pour apercus.py. Dans <sortie>, doublons.json, les paires de
 # cases qui se redisent, et pour chacune une image : ses frames redites, côte à côte avec celles qui les redisent.
+# Et les doublons complets en mouvement, un GIF chacun, l'animation à retirer à côté de celle qui reste (EN_MOUVEMENT, D-0142).
 # Une frame d'une case se compare à toutes celles des autres cases, de tous les aperçus, validés compris : au pixel,
 # son sprite rogné (signature d'apercus.py), puis presque au pixel, PRESQUE des pixels pleins pareils sur leur union,
 # au meilleur décalage de DECALAGE px autour de leurs pieds posés l'un sur l'autre ; et de même en miroir. Ne
@@ -260,6 +261,108 @@ def visuel(chemin, paire, par_ligne=12):
     t.save(chemin)
 
 
+# Les trois doublons qui redisent une case entière, montrés en mouvement, côte à côte (D-0142 : « j'aimerais un visuel sur ces
+# doublons en question ») : le nom du GIF, son titre, sa durée d'image, ses rangées de cases. Une case : ce qu'on en propose,
+# sa légende, l'aperçu et la rangée de cases dont elle vient, et la case à côté de laquelle ses images se comparent.
+RETIRER, RESTE = ("À RETIRER ?", (178, 58, 38)), ("RESTE", (38, 110, 62))
+EN_MOUVEMENT = [
+    ("a-21-dans-10", "21 est le début de 10 : les mêmes images, puis 10 continue", 80,
+     [[(RETIRER, "21 · avale un champignon", "21-avale-une-boule", 0), (RESTE, "10 · mange un champignon, puis rit", "10-rit", 1)]]),
+    ("b-36-deux-versions", "36 a deux versions du même rugissement (au ralenti) ; en magenta, les pixels qui changent", 200,
+     [[(RETIRER, "36 · de dos, b055_01", "36-rugit-bras-ecartes", 0), (RESTE, "36 · de dos, b102_01", "36-rugit-bras-ecartes", 2)],
+      [(RETIRER, "36 · de face, b055_02", "36-rugit-bras-ecartes", 1), (RESTE, "36 · de face, b102_02", "36-rugit-bras-ecartes", 3)]]),
+    ("c-rit-dans-10", "Dans 10, la case de gauche est la fin de celle de droite", 80,
+     [[(RESTE, "10 · rit", "10-rit", 0), (RESTE, "10 · mange un champignon, puis rit", "10-rit", 1)]]),
+]
+# Ce que l'on propose de retirer : l'aperçu, ses cases (toutes sans rien dire), et leurs rangées de la planche.
+PROPOSES = [("21-avale-une-boule", None), ("36-rugit-bras-ecartes", [0, 1])]
+
+
+def cases_de(fichier):
+    """Les cases d'un aperçu, et s'il se joue une fois ou en boucle."""
+    return next((cases, mode) for f, _, mode, cases in G["ACTIONS"] if f == fichier)
+
+
+def jouee(fichier, k):
+    """Les frames de la case k d'un aperçu, chacune et sa place, comme son GIF les pose."""
+    cases, mode = cases_de(fichier)
+    _, _, morceaux, miroir = cases[k]
+    return G["recentrer"](G["sequence"](morceaux, miroir), mode, fichier in G["VOL"], fichier in G["PAR_LES_PIEDS"]), mode
+
+
+def animer(nom, titre_, duree, lignes, dossier):
+    """Un GIF : les cases de deux aperçus qui se redisent, jouées ensemble. Deux actions s'alignent sur leurs images pareilles,
+    la plus courte attendant son tour, puis tenant sa fin, pâlie ; deux boucles, image par image, et une troisième case y
+    marque en magenta les pixels qui changent."""
+    signe = lambda s: [G["signature"](im) for im, _ in s]
+    plan = []   # par ligne : [(ce qu'on propose, légende, frames par image du GIF, pâlie ou non)]
+    for (qa, la, fa, ka), (qb, lb, fb, kb) in lignes:
+        (a, mode), (b, _) = jouee(fa, ka), jouee(fb, kb)
+        if mode == "action":
+            sa, sb = signe(a), signe(b)
+            debut = next((i for i in range(len(b) - len(a) + 1) if sb[i:i + len(a)] == sa), None)
+            if debut is None:
+                raise SystemExit(f"{nom} : {la} n'est plus tout entier dans {lb}")
+            dedans = lambda i: debut <= i < debut + len(a)
+            plan.append([(qa, la, [a[min(max(i - debut, 0), len(a) - 1)] for i in range(len(b))], [not dedans(i) for i in range(len(b))]),
+                         (qb, lb, b, [False] * len(b))])
+        else:
+            marques = []
+            for (ia, pa), (ib, _) in zip(a, b):
+                ca, cb = ia.crop(ia.getbbox()), ib.crop(ib.getbbox())
+                ta, tb = tableau(ca), tableau(cb)
+                if ta.shape != tb.shape:
+                    raise SystemExit(f"{nom} : {la} et {lb} n'ont plus la même taille")
+                ta[np.abs(ta - tb).sum(-1) > 0] = [255, 0, 255, 255]
+                marques.append((Image.fromarray(ta.astype("uint8"), "RGBA"), (pa[0] + ia.getbbox()[0], pa[1] + ia.getbbox()[1])))
+            non = [False] * len(a)
+            plan.append([(qa, la, a, non), (qb, lb, b, non), (("DIFFÉRENCE", (150, 0, 150)), "les pixels qui changent", marques, non)])
+    toutes = [f for ligne in plan for _, _, s, _ in ligne for f in s]
+    cw = round(2 * max(max(-p[0], p[0] + im.width) for im, p in toutes)) * K + 16
+    ch = round(max(-p[1] for _, p in toutes)) * K + 12
+    mesure = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    cw = max([cw] + [round(mesure.textlength(l, font=G["F"])) for ligne in plan for _, l, _, _ in ligne])
+    colonnes, marge, ecart = max(map(len, plan)), 12, 14
+    larg = 2 * marge + colonnes * cw + (colonnes - 1) * ecart
+    titre_ = G["plier"](titre_, larg - 2 * marge, G["FB"])
+    entete = 20 + 19 * (titre_.count("\n") + 1)
+    bande = ch + 52
+    images = []
+    for i in range(len(plan[0][0][2])):
+        t = Image.new("RGBA", (larg, entete + bande * len(plan)), (236, 232, 222, 255))
+        d = ImageDraw.Draw(t)
+        d.multiline_text((marge, 8), titre_, font=G["FB"], fill=(85, 84, 81), spacing=3)
+        for l, ligne in enumerate(plan):
+            for c, ((mot, couleur), legende, s, palie) in enumerate(ligne):
+                x, y = marge + c * (cw + ecart), entete + l * bande
+                d.text((x, y), mot, font=G["FB"], fill=couleur)
+                d.rectangle([x, y + 20, x + cw - 1, y + 20 + ch - 1], fill=(226, 221, 209), outline=couleur, width=2)
+                im, (px, py) = s[i]
+                grand = im.resize((im.width * K, im.height * K), Image.NEAREST)
+                if palie[i]:
+                    grand.putalpha(grand.getchannel("A").point(lambda v: v // 4))
+                t.alpha_composite(grand, (x + cw // 2 + round(px * K), y + 20 + ch - 6 + round(py * K)))
+                d.text((x, y + 22 + ch), legende, font=G["F"], fill=(85, 84, 81))
+        images.append(t.convert("RGB"))
+    durees = [duree] * len(images)
+    if len(images) > 8:
+        durees[-1] = 600
+    images[0].save(os.path.join(dossier, f"{nom}.gif"), save_all=True, append_images=images[1:], duration=durees, loop=0)
+
+
+def touchees():
+    """Pour chaque retrait proposé : ses rangées de la planche, et les autres aperçus qui les jouent."""
+    joue = lambda cases: {f[0] for _, _, morceaux, _ in cases for f in frames_de(morceaux, None)}
+    sortie = []
+    for fichier, lesquelles in PROPOSES:
+        cases, _ = cases_de(fichier)
+        partent = cases if lesquelles is None else [cases[k] for k in lesquelles]
+        rangees = joue(partent)
+        restent = [(f, [c for c in cs if c not in partent] if f == fichier else cs) for f, _, _, cs in G["ACTIONS"]]
+        sortie.append((fichier, sorted(rangees), [f for f, cs in restent if rangees & joue(cs)]))
+    return sortie
+
+
 def titre(fichier):
     return next(t for f, t, _, _ in G["ACTIONS"] if f == fichier)
 
@@ -303,7 +406,18 @@ def page(paires, dossier):
                      "(`rangée#frame`) ; quand elle n'est redite que presque, une troisième rangée marque en magenta\n"
                      "les pixels qui diffèrent (deux frames de même taille seulement). La part dit combien des frames\n"
                      "de chaque case l'autre redit.\n\n"
-                     "## À décider\n")
+                     "## En mouvement : les doublons complets\n")
+        for nom, titre_, _, _ in EN_MOUVEMENT:
+            sortie.write(f"\n![{titre_}]({nom}.gif)\n")
+        sortie.write("\n## Ce que retirer change aux animations validées\n\n"
+                     "Retirer, c'est ne plus montrer ni extraire deux fois la même chose : l'aperçu ou la case part, les images de la\n"
+                     "planche restent. Aucune autre animation ne change d'une image, sinon de numéro.\n\n"
+                     "| À retirer ? | Ses rangées de la planche | Qui d'autre les joue, et ne change pas |\n| --- | --- | --- |\n")
+        for fichier, rangees, autres in touchees():
+            quoi = f"{lien(fichier)}{valide(fichier)}" + ("" if dict(PROPOSES)[fichier] is None else ", ses deux cases `b055`")
+            sortie.write(f"| {quoi} | {', '.join(f'`{r}`' for r in rangees)} | "
+                         f"{', '.join(lien(f) + valide(f) for f in autres) or 'aucune ; 36 garde les deux mêmes en `b102`'} |\n")
+        sortie.write("\n## Tout ce qui se redit\n")
         precedent = None
         for p in a_decider(paires):
             (fa, na, ta), (fb, nb, tb) = p["a"], p["b"]
@@ -350,6 +464,8 @@ if __name__ == "__main__":
     for p in paires:
         if "image" in p:
             visuel(os.path.join(SORTIE, p["image"]), p)
+    for nom, titre_, duree, lignes in EN_MOUVEMENT:
+        animer(nom, titre_, duree, lignes, SORTIE)
     page(paires, SORTIE)
     print("doublons écrits sous", SORTIE, ":", sum(1 for p in paires if "image" in p), "paires à décider sur",
           len(paires))

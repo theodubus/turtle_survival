@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0142-les-retours-sur-la-planche-9-02-bis-une-version-ou.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-22"
+canal = "conversation"
+citation = "2 bis : tu peux ajouter une vesion ou tout apparait sur place directement (au lieu d'une vue éclatée qui ensuite s'assemble) ?\n6 : les poings ne sont pas synchronisés \n\nEssai : c'est mieux, \nCôté j'ai l'impression que le bout du visage a un trait un peu long\nCôté-bas : y'a des pixels qui débordent au niveau du menton\n\nPour les doublons : avant, j'aimerais un visuel sur ces doublons en question, et savoir si ça affectera les animations qu'on a validé"
+empreinte = "sha256:086c7d8cd6c76bc2e57ec9bf3fd6a96e6ff0df279faa7fdcc88f48d0975774d1"
