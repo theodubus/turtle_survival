@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0141-les-idees-1-et-2-de-la-revue-de-cap-rejetees-l-ide.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-22"
+canal = "conversation"
+citation = "Idée 1 : non on termine les animations avant, le rajout d'ennemis viendra apres \nIdee 2 : je déciderai apres de l'utilité des animations, l'idée c'est deja d'avoir le materiel pour facilement rajouter des fonctionnalités apres \n\n(Rejeter 1 et 2)\n\nIdee 3 : c'est faisable l'identification automatique de defauts ? Si oui alors je valide \n\nLes doublons sont ils toujours d'actualité au vu de ce qui a été validé/ecarté planche 11 ? \n\nRetour planche :\n\n2 : c'est envisageable de faire une version qui utilise tous les membres pour voir dark bowser entier se reconstituer ?\n\n3: non centré (tu peux remettre les coches sur les appercus comme on faisait avec la planche 11)\nEt aussi le haut marche tandis que les autres flottent, c'est pas les memes appercus \n\n4: c'est pas un tour sur lui meme si ? J'ai l'impression que c'est juste 8 images fixes de position neutre\n\n5: pas centré + idem que 3 haut a des jambes et pas les autres\n\nEssai de recoloration : dents mal faites et yeux mal coloriés, tu as pourtant des versions de la tête originale dans toutes les directions dans les autres images (en flottant, ou statique) pour t'inspirer et comparer (ou meme reprendre)\n\n\nRéponds pas ici, consigne et passe la main, je reprendrai manuellement sur un autre compte"
+empreinte = "sha256:2c935cb55c95e29825bb4b40654152c9b3a07a0e8c6c73ea71aef3acf1eb13a6"

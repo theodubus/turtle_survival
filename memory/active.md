@@ -12,17 +12,17 @@ J-2026-12-22-AI). Son extraction, T-0068, attend T-0069, l'humain qui dit
 quoi extraire, après D-0125, les doublons, qu'il garde pour plus tard
 (D-0126). Le joueur est Bowser (F-0008).
 
-La planche 9 (`dark-bowser.png`) : réaffichée à l'humain, une page de ses onze
-aperçus avec ce qui leur manque, et un essai, la marche du classique
-recolorée (J-2026-12-22-AL). L-0031 et L-0032 `bloqué`, sur T-0065, l'humain
-qui tranche.
+La planche 9 (`dark-bowser.png`), L-0032 : ses retours (D-0141) traités, la page refaite,
+`sources/apercus/dark-bowser/README.md` (J-2026-12-22-AO). Il attend que l'humain la revoie :
+T-0064, 02 bis à 07 ; T-0070, la marche recolorée aux vraies têtes ; puis T-0065, le reste et quoi
+extraire. T-0071 close : `outils/chercher-defauts.js` se passe sur les aperçus avant de les montrer.
+L-0031 après.
 
-La première revue de cap est tenue (J-2026-12-22-AK) : trois suggestions,
-que l'humain retient ou écarte. Rien n'en est au backlog.
+Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2e5885).
 
 ## Prochaines étapes
 
-1. Consigner les réponses de l'humain : les trois suggestions ; T-0065 (les
-   onze aperçus, quoi extraire, quoi créer en recolorant).
-2. Selon elles : le lot de la planche 9 (T-0062, T-0064), ou d'abord un premier
-   ajout jouable (JA-0003).
+1. L'humain revoit la page de la planche 9 : 02 bis à 07 et la marche recolorée (T-0064, T-0070) ;
+   01 et 08 à 14, jamais commentés ; et dit quoi extraire (T-0065).
+2. D-0125, les doublons de la planche 11 : la question tient toujours, puis T-0069.
+3. L'extraction de ce qu'il choisit : L-0031 (planche 9), T-0068 (planche 11).

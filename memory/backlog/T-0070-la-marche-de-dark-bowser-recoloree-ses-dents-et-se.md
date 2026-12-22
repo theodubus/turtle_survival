@@ -1,0 +1,24 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0070 — La marche de Dark Bowser recolorée : ses dents et ses yeux, repris de ses propres têtes
+
+> statut : ouvert · origine : D-0141 · besoin : B-0028 · lu : backlog@3216b875
+
+L'humain, sur l'essai (J-2026-12-22-AL, `sources/apercus/dark-bowser/recolorer.py`,
+`essai-marche-recoloree.gif`), D-0141 : « dents mal faites et yeux mal coloriés, tu
+as pourtant des versions de la tête originale dans toutes les directions dans les
+autres images (en flottant, ou statique) pour t'inspirer et comparer (ou meme
+reprendre) ». Seule la crinière y est prise à Dark Bowser ; le visage est celui du
+classique, recoloré.
+
+Où regarder : les têtes de Dark Bowser au museau beige, debout dans les huit
+directions (`g23`), qui flotte en d, g et b (`g08a`, `g08b`, `g09`), au visage blanc
+dans les huit (`g01`), de dos la vraie marche (`g24a`). La table de couleurs
+s'apprend déjà des frames debout ; la tête entière de `g23` peut se poser comme la
+crinière, en suivant celle du classique. Les autres défauts vus : des trous d'un
+pixel dans la crinière en b, bd et bg, du bleu sur les piques.
+
+## Fait quand
+
+- [x] dans les huit directions, image par image, les dents et les yeux de la marche recolorée sont ceux des têtes de Dark Bowser de la planche 9, comparés côte à côte ; l'œil ne clignote plus
+- [x] l'aperçu, avec ses repères de centrage, est refait par le script du dépôt (C-0018@a033b804)
+- [ ] l'humain l'a revu et dit s'il le garde

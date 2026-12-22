@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0065 — L'humain dit quoi faire de la planche 9, le Bowser classique vu : les onze aperçus validés ou repris, et quoi extraire (D-0102)
 
-> statut : ouvert · origine : J-2026-12-05-E · besoin : B-0028 · pour : humain · après : T-0066 · lu : backlog@15dac5c6
+> statut : ouvert · origine : J-2026-12-05-E · besoin : B-0028 · pour : humain · après : T-0064, T-0066 · lu : backlog@15dac5c6
 
 L'humain met la planche 9 de côté sans rien trancher (D-0102) : il
 décidera après avoir vu ce que permet le Bowser classique, la planche 11
@@ -15,6 +15,12 @@ J-2026-12-05-D), et quoi extraire de la planche 9 (T-0062).
 Le 22 décembre, la planche 11 finie : les onze aperçus, ce qui leur manque et
 un essai de recoloriage sont sur une page, `sources/apercus/dark-bowser/README.md`
 (J-2026-12-22-AL).
+Il a répondu le même jour sur 02, 03, 04, 05 et l'essai (D-0141), à reprendre dans
+T-0064 et T-0070. Restent 01 et 06 à 11, et quoi extraire, à lui demander sur les
+aperçus corrigés ; pas à quoi ils serviront (C-0023@cd2e5885).
+
+Corrigés le même soir (J-2026-12-22-AO), ils sont quinze, l'essai à part, et renumérotés : 06 à 11 d'alors
+sont 08 à 14 d'aujourd'hui (08, rugir, séparé en 10 et 11).
 
 ## Fait quand
 

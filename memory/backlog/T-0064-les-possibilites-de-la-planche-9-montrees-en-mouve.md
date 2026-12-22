@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0064 — Les possibilités de la planche 9 montrées en mouvement : un aperçu animé par groupe, fait par un script du dépôt
 
-> statut : ouvert · origine : J-2026-12-05-A · besoin : B-0028 · lu : backlog@5357e444 · après : T-0065
+> statut : ouvert · origine : J-2026-12-05-A · besoin : B-0028 · lu : backlog@5357e444
 
 L'humain, sur les vues de la planche 9 par groupes numérotés
 (J-2026-12-04-AF) : « montré moi sous forme animée les differentes
@@ -16,8 +16,32 @@ dépôt (C-0018@a033b804), comme les aperçus des planches d'avant. Le groupe
 2, doublon exact du 1, n'en a pas. Le rythme est celui de l'aperçu, pas
 celui du jeu.
 
+## Le premier tour de retours, à traiter
+
+D-0141, le 22 décembre, sur la page (J-2026-12-22-AL). Ses mots, par aperçu :
+
+- **02** : « c'est envisageable de faire une version qui utilise tous les membres
+  pour voir dark bowser entier se reconstituer ? » La planche donne la tête, le
+  bras, la boule et la carapace en particules (`g04` à `g07`), et le corps entier au
+  même visage blanc, qui flotte (`g01`) : la réponse lui est due, avec l'essai si
+  c'est possible.
+- **03** : « non centré (tu peux remettre les coches sur les appercus comme on
+  faisait avec la planche 11) », et « le haut marche tandis que les autres flottent,
+  c'est pas les memes appercus » : la marche de dos (`g24a`) à part de ce qui
+  flotte (`g08a`, `g08b`, `g09`).
+- **04** : « c'est pas un tour sur lui meme si ? J'ai l'impression que c'est juste 8
+  images fixes de position neutre » : `g23` a bien une image par direction ; le
+  titre et la forme sont à reprendre, comme 02 de la planche 11.
+- **05** : « pas centré + idem que 3 haut a des jambes et pas les autres » : le coup
+  de poing de dos, sur ses jambes (`g24b` à `g24d`), à part de ceux qui flottent.
+
+Les coches sont les repères de centrage de `sources/apercus/bowser-overworld/apercus.py`
+(les traits bleus, le calage des cases) : sur tous les aperçus de la page. Un aperçu
+séparé en deux renumérote les suivants (C-0021@ef0ae50d). Il n'a rien dit de 01, ni
+de 06 à 11 : ni validés, ni refusés.
+
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre
-- [x] les GIF, refaits par le script depuis la recette, sont commités à côté de lui : un par action, chacun une animation complète, du début à la fin, ses directions dedans, son titre vérifié frame par frame (C-0019, J-2026-12-05-C)
+- [x] les GIF, refaits par le script depuis la recette, sont commités à côté de lui : un par action, chacun une animation complète, du début à la fin, ses directions dedans, son titre vérifié frame par frame (C-0019, J-2026-12-05-C) ; repris pour 03, 04 et 05 (D-0141, J-2026-12-22-AO)
 - [ ] l'humain a vu les aperçus en mouvement et dit qu'ils correspondent à leur titre

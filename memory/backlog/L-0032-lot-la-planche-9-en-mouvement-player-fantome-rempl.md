@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064 · utilisation-début : inconnue
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071 · utilisation-début : 57 % @ 2026-12-22T22:20:00Z, 50 % @ 2026-12-28T14:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -10,6 +10,10 @@ galerie) ; T-0064 montre chaque groupe de la planche en mouvement
 (`sources/apercus/dark-bowser/`, `tests/planches.test.js`). Il suit
 T-0061, close, et non L-0031 : L-0031 attend que l'humain dise quoi
 extraire (T-0062), et il le dira sur ces aperçus.
+
+Le 22 décembre, l'humain a répondu sur les aperçus (D-0141) : le lot reprend, avec
+T-0064, ses retours ; T-0070, la marche recolorée ; T-0071, le script qui cherche
+les défauts, sur ces mêmes aperçus.
 
 ## Revues
 
@@ -25,4 +29,17 @@ Commits : 60657ed..20a87cd
 - Bloquant : la page disait la culbute absente de la planche 9 et la boule sans directions, quand 17b et 19a sont celles du classique
 - Bloquant : l'aperçu 10 jouait quatre directions du roulé à la suite dans une seule case
 - Bloquant : la page disait que la planche 11 n'a rien pour l'aperçu 06, et de dos seulement pour 08
+- Ouvre : rien
+
+### Passe 3 — 2026-12-22
+
+Commits : bb3b6d3..5adb955 + arbre de travail 5a704b8a3366
+
+- Ouvre : rien ; dossier refait avant d'être confié, le lot n'était pas tout commité
+
+### Passe 4 — 2026-12-22
+
+Commits : bb3b6d3..44468cb
+
+- Bloquant : la page ne disait pas comment l'aperçu 11, une boucle, se relie à la pose neutre (C-0020@a5d68929)
 - Ouvre : rien

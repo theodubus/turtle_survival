@@ -3,21 +3,22 @@
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames9>
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames11>
 #   python3 sources/apercus/dark-bowser/recolorer.py <frames9> <frames11> <sortie>
-# Les couleurs ne sont pas choisies à la main : debout, dans les huit directions, les deux Bowser ont le même dessin
-# (J-2026-12-09-C). Superposées, ces frames disent quelle couleur de l'un devient laquelle de l'autre, selon sa voisine
-# la plus présente autour : l'ombre de la peau et celle des cornes ont la même couleur sur la planche 11, pas sur la 9.
-# La crinière, plus haute et noire, n'a pas la même forme : elle se prend à Dark Bowser debout dans la même direction,
-# et suit la crinière rouge. La marche de dos, que Dark Bowser a aussi, n'apprend rien au script : elle dit ce que vaut
-# l'essai (mesure).
+# Les couleurs ne sont pas choisies à la main : debout, dans les huit directions, et dans le coup de poing de dos, les deux
+# Bowser ont le même dessin (J-2026-12-09-C). Superposées, ces frames disent quelle couleur de l'un devient laquelle de
+# l'autre, selon ses deux voisines les plus présentes autour : l'ombre de la peau et celle des cornes ont la même couleur sur
+# la planche 11, pas sur la 9. La tête n'est pas recolorée : c'est celle de Dark Bowser debout dans la même direction, qui suit
+# celle du classique image par image (D-0141) ; de dos, où l'on ne voit pas son visage, sa crinière seulement. La marche de
+# dos, que Dark Bowser a aussi, n'apprend rien au script : elle dit ce que vaut l'essai (mesure).
 import os, sys
 from collections import Counter, defaultdict
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
+from cases import HUIT, gif
 
 NEUF, ONZE, OUT = sys.argv[1:4]
-HUIT = ["h", "hd", "d", "bd", "b", "bg", "g", "hg"]
-ROSE = {"hg": (0, 0), "h": (1, 0), "hd": (2, 0), "g": (0, 1), "d": (2, 1), "bg": (0, 2), "b": (1, 2), "bd": (2, 2)}
 ROUGES = [(246, 49, 0), (197, 41, 0), (131, 24, 0)]   # la crinière de la planche 11
+# Le coup de poing de dos, que les deux planches ont, image pour image : ses piques et ses semelles s'y voient sous d'autres angles.
+POING = [("g24b", "b016_25", 8), ("g24c", "b016_33", 2), ("g24d", "b016_41", 5)]
 HAUT = 24    # px ajoutés au-dessus de chaque frame, pour la crinière
 AUTOUR = 2   # px : les voisins d'un pixel qui disent où il est
 ASSEZ = 6    # pixels vus avec cette voisine, au moins, pour la croire
@@ -53,31 +54,31 @@ def paire(neuf, onze):
 
 
 def cles(im):
-    """Pour chaque pixel plein : (y, x), sa couleur, et la couleur la plus présente autour de lui, hors la sienne et le noir."""
+    """Pour chaque pixel plein : (y, x), sa couleur, et les deux couleurs les plus présentes autour de lui, hors la sienne et le noir."""
     ys, xs = np.nonzero(im[..., 3])
     for y, x in zip(ys.tolist(), xs.tolist()):
         c = tuple(im[y, x, :3].tolist())
         autour = im[max(0, y - AUTOUR):y + AUTOUR + 1, max(0, x - AUTOUR):x + AUTOUR + 1].reshape(-1, 4).tolist()
         voisins = Counter(tuple(q[:3]) for q in autour if q[3] and tuple(q[:3]) not in (c, (0, 0, 0)))
-        yield (y, x), c, (voisins.most_common(1)[0][0] if voisins else None)
+        yield (y, x), c, tuple(v for v, _ in sorted(voisins.items(), key=lambda v: (-v[1], v[0]))[:2])
 
 
 def table(paires):
-    """Les couleurs apprises des paires de frames : par couleur, et par couleur et voisine."""
+    """Les couleurs apprises des paires de frames : par couleur, par couleur et voisine, et par couleur et ses deux voisines."""
     votes = defaultdict(Counter)
     for a, b in paires:
         for (y, x), c, v in cles(b):
             if a[y, x, 3]:
                 q = tuple(a[y, x, :3].tolist())
-                votes[c][q] += 1
-                votes[c, v][q] += 1
+                for cle in (c, (c, v[:1]), (c, v)):
+                    votes[cle][q] += 1
     return votes
 
 
 def recolorer(im, votes):
     sortie = im.copy()
     for (y, x), c, v in cles(im):
-        choix = votes[c, v] if sum(votes.get((c, v), Counter()).values()) >= ASSEZ else votes.get(c)
+        choix = next((votes[cle] for cle in ((c, v), (c, v[:1])) if sum(votes.get(cle, Counter()).values()) >= ASSEZ), votes.get(c))
         if choix:
             sortie[y, x, :3] = choix.most_common(1)[0][0]
     return sortie
@@ -118,15 +119,124 @@ def criniere(a, b):
     return piece, rouge(b)
 
 
-def creer(im, votes, piece, tete):
-    """La frame du classique aux couleurs de Dark Bowser, sa crinière noire posée où était la rouge."""
+# La tête de Dark Bowser debout (g23), son contour en pixels de la frame, dans les directions où l'on voit son visage : le
+# museau, la gueule et ses dents, les yeux, les cornes, la crinière (D-0141 : « dents mal faites et yeux mal coloriés, tu as
+# pourtant des versions de la tête originale dans toutes les directions »).
+TETES = {
+    "d": [(39, 8), (39, 17), (41, 18), (41, 22), (42, 31), (44, 35), (46, 38), (47, 44), (48, 49), (50, 50), (64, 50), (71, 40), (71, 27),
+          (64, 27), (61, 20), (56, 9), (51, 2), (49, 2), (44, 4)],
+    "bd": [(38, 8), (38, 16), (36, 16), (34, 20), (34, 31), (34, 34), (37, 39), (40, 43), (42, 46), (46, 48), (57, 47), (60, 44), (60, 41), (64, 38),
+           (64, 30), (60, 25), (58, 13), (53, 13), (52, 17), (50, 11), (46, 1), (43, 3)],
+    "b": [(35, 6), (31, 18), (28, 19), (27, 18), (23, 18), (22, 24), (24, 29), (20, 31), (20, 39), (23, 41), (25, 51), (46, 51), (48, 41), (51, 39),
+          (51, 31), (47, 29), (49, 24), (48, 18), (43, 18), (42, 19), (39, 18), (36, 6)],
+}
+# Les couleurs du classique qui ne sont que sur sa tête, debout comme en marche : le vert vif du front, la gueule ; et celles
+# de ses bras et de ses mains, qui passent devant elle.
+FRONT = [(24, 106, 0), (74, 172, 0), (57, 139, 0), (0, 65, 0)]
+BRAS = [(255, 230, 8), (246, 180, 8), (213, 139, 0)]
+# celles du corps, que la tête en partant ne doit pas emporter : les bras, le ventre, la carapace, les bracelets
+CORPS = BRAS + [(156, 98, 16), (205, 148, 57), (74, 74, 74), (98, 123, 131), (148, 164, 172), (205, 213, 213), (24, 148, 65), (8, 106, 32), (8, 131, 49)]
+CONTOUR = [(0, 0, 0), (74, 74, 74)]   # le contour du classique, et son gris vers le dehors
+MENTON = 5
+DEVANT = 12                    # pixels du bras sur la tête, au moins, pour qu'il passe devant
+
+
+def des_couleurs(im, couleurs):
+    return (im[..., 3] > 0) & np.any([np.all(im[..., :3] == c, axis=-1) for c in couleurs], axis=0)
+
+
+def tete(direction, a, b):
+    """La tête de Dark Bowser debout (a), celle du classique calé dessus (b), chacune seule sur sa toile, et Dark Bowser."""
+    ligne = Image.new("L", (a.shape[1], a.shape[0]), 0)
+    # le contour est en pixels de la frame de 72 px de large, posée en bas au milieu de la toile
+    x0, y0 = (a.shape[1] - 72) // 2, a.shape[0] - 78 - 8
+    ImageDraw.Draw(ligne).polygon([(x + x0, y + y0) for x, y in TETES[direction]], fill=255, outline=255)
+    dedans = np.asarray(ligne) > 0
+    return np.where(dedans[..., None], a, 0), np.where((dedans & (b[..., 3] > 0))[..., None], b, 0), a
+
+
+def suivre(im, visage, portee=14):
+    """Le déplacement qui pose le visage du classique debout sur celui de la frame im : le plus de pixels de même couleur."""
+    pleins = (visage[..., 3] > 0) & np.any(visage[..., :3] > 0, -1) & ~des_couleurs(visage, BRAS)
+    ys, xs = np.nonzero(pleins)
+    c = visage[ys, xs, :3]
+    H, L = im.shape[:2]
+
+    def pareils(dx, dy):
+        y, x = np.clip(ys + dy, 0, H - 1), np.clip(xs + dx, 0, L - 1)
+        return int((np.all(im[y, x, :3] == c, -1) & (im[y, x, 3] > 0)).sum())
+
+    dx, dy = max(((dx, dy) for dy in range(-portee, portee + 1) for dx in range(-portee, portee + 1)),
+                 key=lambda d: (pareils(*d), -abs(d[0]) - abs(d[1])))
+    return dx, dy, pareils(dx, dy) / len(ys)
+
+
+def noir(im):
+    return (im[..., 3] > 0) & np.all(im[..., :3] == 0, -1)
+
+
+def tenant(m, graines):
+    """Ce qui, dans le masque m, tient aux graines, de voisin en voisin."""
+    pris = m & graines
+    while True:
+        suite = m & np.any([pris, *(decaler(pris, i, j) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))], axis=0)
+        if suite.sum() == pris.sum():
+            return pris
+        pris = suite
+
+
+def elargir(m, n):
+    """Le masque m, élargi de n pixels tout autour."""
+    for _ in range(n):
+        m = np.any([decaler(m, i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
+    return m
+
+
+def vieux_menton(posee, contour):
+    """De face, ce qui dépasse de la gueule du classique sous le nouveau menton, jusqu'à son trait, à MENTON pixels au plus :
+    elle descend plus bas en marchant, et son trait resterait sur le ventre, comme un second menton."""
+    m = np.zeros_like(posee)
+    bas = np.nonzero(posee.any(1))[0].max()
+    for x in np.nonzero(posee[bas - 1:bas + 1].any(0))[0]:
+        traits = np.nonzero(contour[bas + 1:bas + 1 + MENTON, x])[0]
+        if len(traits):
+            m[bas + 1:bas + 2 + traits.max(), x] = True
+    return m
+
+
+def creer(im, votes, piece, rouge_debout, tetes=None, direction=None):
+    """La frame du classique aux couleurs de Dark Bowser. Sa crinière noire (piece) se pose où était la rouge. Avec tetes,
+    celle de Dark Bowser et celle du classique debout, c'est toute la tête qui se pose, à la place de l'autre ; le bras et la
+    main qui passent devant repassent devant."""
     im, piece = meme_toile(im, piece)
-    _, tete = meme_toile(im, np.repeat(tete[..., None], 4, 2).astype(np.uint8))
-    dx, dy = caler(rouge(im), tete[..., 3] > 0)
-    piece = decaler(piece, dx, dy)
+    if tetes is None:
+        _, debout = meme_toile(im, np.repeat(rouge_debout[..., None], 4, 2).astype(np.uint8))
+        piece = decaler(piece, *caler(rouge(im), debout[..., 3] > 0))
+        sortie = recolorer(im, votes)
+        ou = (piece[..., 3] > 0) & libre(im)
+        sortie[ou] = piece[ou]
+        return sortie
+    (_, neuve), (_, visage), (_, debout) = (meme_toile(im, t) for t in tetes)
+    dx, dy, _ = suivre(im, visage)
+    neuve, visage, debout = (decaler(t, dx, dy) for t in (neuve, visage, debout))
     sortie = recolorer(im, votes)
-    ou = (piece[..., 3] > 0) & libre(im)
-    sortie[ou] = piece[ou]
+    posee = neuve[..., 3] > 0
+    # le bras et la main qui passent devant la tête
+    devant = posee & des_couleurs(im, BRAS)
+    devant = posee & (devant | (noir(im) & elargir(devant, 1))) if devant.sum() > DEVANT else np.zeros_like(posee)
+    # ce que l'ancienne tête laisse voir autour de la nouvelle : sa crinière rouge, et sa gueule, qui s'ouvre en marchant ; ce
+    # qui y tient par la couleur, à cinq pixels au plus de sa pose debout, et le contour noir qui ne borde plus rien
+    chair = (im[..., 3] > 0) & ~noir(im) & ~des_couleurs(im, CORPS) & elargir(visage[..., 3] > 0, 5)
+    ancienne = rouge(im) | tenant(chair, des_couleurs(im, FRONT) & (visage[..., 3] > 0))
+    contour = des_couleurs(im, CONTOUR)
+    reste = (im[..., 3] > 0) & ~contour & ~ancienne
+    ancienne |= contour & elargir(ancienne, 2) & ~elargir(reste, 1)
+    if direction == "b":
+        ancienne |= vieux_menton(posee, contour) & (debout[..., 3] > 0)
+    ancienne &= ~posee | devant
+    # à sa place, le corps de Dark Bowser debout, ou rien
+    sortie[ancienne] = debout[ancienne]
+    sortie[posee & ~devant] = neuve[posee & ~devant]
     return sortie
 
 
@@ -137,30 +247,37 @@ def mesure(faite, vraie):
     return commun.sum() / plein.sum(), np.all(a == b, axis=-1)[commun].sum() / plein.sum()
 
 
+MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les deux planches dessinent la gauche en miroir exact de la droite
+
+
+def marcher(votes, debout):
+    """La marche du classique dans les huit directions, seize frames chacune, aux couleurs de Dark Bowser."""
+    marche = {}
+    for k, d in enumerate(HUIT[:5]):
+        a, b = debout[k]
+        tetes = tete(d, a, b) if d in TETES else None
+        marche[d] = [creer(lire(ONZE, f"b001_0{k + 1}", i), votes, *criniere(a, b), tetes, d) for i in range(1, 17)]
+    marche.update({g: [im[:, ::-1] for im in marche[d]] for g, d in MIROIR.items()})
+    return {d: marche[d] for d in HUIT}
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     debout = [paire(lire(NEUF, "g23", k), lire(ONZE, "b001_09", k)) for k in range(1, 9)]
-    votes, pieces = table(debout), [criniere(a, b) for a, b in debout]
-    marche = {d: [creer(lire(ONZE, f"b001_0{k + 1}", i), votes, *pieces[k]) for i in range(1, 17)] for k, d in enumerate(HUIT)}
+    poing = [paire(lire(NEUF, a, i), lire(ONZE, b, i)) for a, b, n in POING for i in range(1, n + 1)]
+    votes = table(debout + poing)
+    marche = marcher(votes, debout)
     ordre = [*range(1, 12), 13, 12, 14, 15, 16]   # la planche 9 range les frames 12 et 13 dans l'ordre inverse
     notes = np.array([mesure(marche["h"][j - 1], lire(NEUF, "g24a", i + 1)) for i, j in enumerate(ordre)])
     print("marche de dos, contre celle de la planche 9 : même dessin %.2f, même couleur au pixel %.2f" % tuple(notes.mean(0)))
-    F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
-    FB = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15)
+    # le visage, image par image : la tête de Dark Bowser debout, au pixel près, hors ce que le bras cache
+    for d in TETES:
+        a, b = debout[HUIT.index(d)]
+        neuve = tete(d, a, b)[0]
+        vus = [max((int((np.all(x == y, -1) & (x[..., 3] > 0)).sum()) for dx in range(-14, 15) for dy in range(-14, 15) for y in [decaler(y0, dx, dy)]), default=0)
+               for x, y0 in (meme_toile(neuve, im) for im in marche[d])]
+        print(f"{d} : {min(vus) / (neuve[..., 3] > 0).sum():.0%} de la tête au moins, d'une image à l'autre")
     vraie = [lire(NEUF, "g24a", i) for i in range(1, 17)]
-    toutes = [im for s in marche.values() for im in s] + vraie
-    ch, cw = (2 * max(im.shape[k] for im in toutes) for k in (0, 1))
-    images = []
-    for i in range(16):
-        t = Image.new("RGBA", (3 * (cw + 18) + 6, 58 + 3 * (ch + 24)), (236, 232, 222, 255))
-        e = ImageDraw.Draw(t)
-        e.text((12, 8), "Essai : la marche du Bowser classique, recolorée en Dark Bowser", font=FB, fill=(85, 84, 81))
-        e.text((12, 30), "au centre, la vraie marche de dos de Dark Bowser, pour comparer à h", font=F, fill=(85, 84, 81))
-        for (cx, cy), nom, im in [(ROSE[d], d, s[i]) for d, s in marche.items()] + [((1, 1), "h, la vraie (24a)", vraie[i])]:
-            x, y = 12 + cx * (cw + 18), 54 + cy * (ch + 24)
-            e.rectangle([x, y, x + cw - 1, y + ch - 1], fill=(226, 221, 209, 255))
-            s = Image.fromarray(im).resize((im.shape[1] * 2, im.shape[0] * 2), Image.NEAREST)
-            t.alpha_composite(s, (x + (cw - s.width) // 2, y + ch - s.height))
-            e.text((x, y + ch + 4), nom, font=F, fill=(85, 84, 81))
-        images.append(t.convert("RGB"))
-    images[0].save(os.path.join(OUT, "essai-marche-recoloree.gif"), save_all=True, append_images=images[1:], duration=80, loop=0)
+    cases = [(d, d, s) for d, s in marche.items()] + [("centre", "h, la vraie marche de Dark Bowser (24a)", vraie)]
+    gif(os.path.join(OUT, "essai-marche-recoloree.gif"), "Essai : la marche du Bowser classique, recolorée en Dark Bowser, ses vraies têtes posées dessus",
+        "boucle", [(c, l, [(Image.fromarray(im.astype(np.uint8)), (0, 0)) for im in s], 0) for c, l, s in cases])
