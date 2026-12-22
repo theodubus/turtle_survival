@@ -101,15 +101,19 @@ def CALES(im, cale):
     qui touche le sol, ses trois lignes du bas (des pieds qui restent posés, quand les bras, la queue
     ou la tête font bouger la boîte) ; « masse-sol », le centre des pixels pleins en largeur, le bas
     du sprite en hauteur (des pieds qui restent au sol quand il s'accroupit, sans suivre les lignes du
-    bas, où la queue ou un pied passent une frame sur deux) ; « griffes », de profil, le milieu des griffes du pied de
-    devant (les gris de ses GRIFFES lignes du bas), et le bas du sprite : un pied qui reste posé quand la queue touche
+    bas, où la queue ou un pied passent une frame sur deux) ; « griffes-g » et « griffes-d », de profil, tourné à
+    gauche ou à droite, le milieu des griffes du pied de devant (les gris de ses GRIFFES lignes du bas), et le bas du sprite : un pied qui reste posé quand la queue touche
     le sol une frame sur deux (30)."""
     b = im.getbbox()
-    if cale == "griffes":
+    if cale in ("griffes-g", "griffes-d"):
         p = im.load()
         gris = sorted(x for x in range(b[0], b[2]) for y in range(b[3] - GRIFFES, b[3])
                       if p[x, y][3] and p[x, y][0] > 90 and max(p[x, y][:3]) - min(p[x, y][:3]) < 40)
-        return ((gris[(len(gris) - 1) // 2] + gris[len(gris) // 2]) / 2, b[3])   # la médiane : la queue a un ou deux pixels gris
+        # les gris proches de leur médiane : la queue et la main en ont un ou deux ; puis leur milieu, un entier, pour qu'un même
+        # pied décalé d'un pixel se recale d'un pixel : la médiane, au demi-pixel, le faisait aller et venir (la revue, passe 19)
+        pied = [x for x in gris if abs(x - gris[len(gris) // 2]) <= GRIFFES]
+        # le demi-pixel arrondi vers le talon : quand le pied dessiné passe de 9 à 8 px de large, sa pointe reste en place
+        return ((pied[0] + pied[-1] + (cale == "griffes-g")) // 2, b[3])
     if cale in ("masse", "sol", "masse-sol"):
         a = im.getchannel("A").load()
         haut = b[3] - 3 if cale == "sol" else b[1]
@@ -510,10 +514,10 @@ def rage():
     et grince des dents (b074_01), tremble la tête basse (b074_02), à mi-hauteur (b074_03), levée (b074_04), crie en
     avançant le bras (b079_01, 7), lève le poing au ciel (b074_05), puis l'abaisse (b079_01), et finit sur la première image
     de b074_01, d'où il était parti : la pose debout la suit. Rien que des images de la planche."""
-    debout = lambda fois: T(R(1, 9), 7, 7, fois=fois, cale="griffes")
-    return [debout(4), T(R(74, 1), cale="griffes")] + [T(R(74, k), fois=2, cale="griffes") for k in (2, 3, 4)] + [
-        T(R(79, 1), 7, 7, cale="griffes"), T(R(74, 5), 1, 1, cale="griffes"), T(R(74, 5), 3, cale="griffes"),
-        T(R(79, 1), cale="griffes"), debout(1)]
+    debout = lambda fois: T(R(1, 9), 7, 7, fois=fois, cale="griffes-g")
+    return [debout(4), T(R(74, 1), cale="griffes-g")] + [T(R(74, k), fois=2, cale="griffes-g") for k in (2, 3, 4)] + [
+        T(R(79, 1), 7, 7, cale="griffes-g"), T(R(74, 5), 1, 1, cale="griffes-g"), T(R(74, 5), 3, cale="griffes-g"),
+        T(R(79, 1), cale="griffes-g"), debout(1)]
 
 
 def frames(liste):
@@ -782,12 +786,12 @@ ACTIONS = [
      "action", [((0, 0), "g · tout à la suite · b074_01 b074_02 b074_03 b074_04 b079_01#7 b074_05 b079_01", rage(), False),
                 ((1, 0), "d · tout à la suite (miroir de g) · b108_01 b108_02 b112_01 b111_01 b111_02 b116_01", rage(), True),
                 ((0, 1), "g · b074_05 b079_01 b074_01 b074_02",
-                 [T(R(74, 5), 1, 1, cale="griffes"), T(R(74, 5), 3, cale="griffes"), T(R(79, 1), cale="griffes"),
-                  T(R(74, 1), cale="griffes"), T(R(74, 2), fois=2, cale="griffes")], False),
+                 [T(R(74, 5), 1, 1, cale="griffes-g"), T(R(74, 5), 3, cale="griffes-g"), T(R(79, 1), cale="griffes-g"),
+                  T(R(74, 1), cale="griffes-g"), T(R(74, 2), fois=2, cale="griffes-g")], False),
                 ((1, 1), "d · b111_02 b116_01 b111_02 b108_01 b108_02",
-                 [T(R(111, 2), 1, 1, cale="griffes"), T(R(116, 1), cale="griffes"), T(R(111, 2), 2, cale="griffes"),
-                  T(R(108, 1), cale="griffes"), T(R(108, 2), fois=2, cale="griffes")], False)]
-               + [((x, y), f"{d} · {r}", [T(r, fois=REMPLIR, cale="griffes")], False)
+                 [T(R(111, 2), 1, 1, cale="griffes-d"), T(R(116, 1), cale="griffes-d"), T(R(111, 2), 2, cale="griffes-d"),
+                  T(R(108, 1), cale="griffes-d"), T(R(108, 2), fois=2, cale="griffes-d")], False)]
+               + [((x, y), f"{d} · {r}", [T(r, fois=REMPLIR, cale=f"griffes-{d}")], False)
                   for x, y, d, r in ((0, 2, "g", R(74, 3)), (1, 2, "d", R(112, 1)), (0, 3, "g", R(74, 4)), (1, 3, "d", R(111, 1)))]),
     ("31-grand-coup-de-poing", "Grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une "
      "traînée jaune, puis garde le poing levé en criant, à gauche et à droite",

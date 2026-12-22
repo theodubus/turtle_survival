@@ -131,3 +131,10 @@ Commits : 1443854..35627ba
 
 - Relue par l'agent (dossier court, moins de 150 lignes d'un script hors du jeu), image par image dans les GIF 06 et 19 écrits : aucun bloquant
 - Ouvre : rien
+
+### Passe 19 — 2026-12-22
+
+Commits : 6122e35..f5f3779
+
+- Bloquant : en 30, le calage par la médiane arrondie des griffes laissait le pied aller et venir de 1 px pendant les rages (le milieu entier des griffes, arrondi vers le talon ; mesuré ensuite sur les pixels du pied : aucun mouvement dans les huit cases)
+- Ouvre : rien
