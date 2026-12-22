@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071 · utilisation-début : 57 % @ 2026-12-22T22:20:00Z, 50 % @ 2026-12-28T14:00:00Z
+> statut : en cours · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071 · utilisation-début : 0 % @ 2026-12-23T03:20:00Z, 54 % @ 2026-12-28T14:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette

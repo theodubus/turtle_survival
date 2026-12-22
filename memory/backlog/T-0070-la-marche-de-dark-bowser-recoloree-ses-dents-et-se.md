@@ -17,6 +17,10 @@ s'apprend déjà des frames debout ; la tête entière de `g23` peut se poser co
 crinière, en suivant celle du classique. Les autres défauts vus : des trous d'un
 pixel dans la crinière en b, bd et bg, du bleu sur les piques.
 
+L'humain, sur la version aux vraies têtes (D-0142) : « c'est mieux » ; de profil, « le bout du visage a un trait
+un peu long » ; de trois quarts face, « des pixels qui débordent au niveau du menton ». Les deux corrigés
+(J-2026-12-22-AQ).
+
 ## Fait quand
 
 - [x] dans les huit directions, image par image, les dents et les yeux de la marche recolorée sont ceux des têtes de Dark Bowser de la planche 9, comparés côte à côte ; l'œil ne clignote plus

@@ -32,6 +32,14 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se dissout
 
+## 02 ter — Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout
+
+![Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout](02ter-se-reconstitue-d-un-coup.gif)
+
+- il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu
+- la planche 11 a : —
+- pose neutre : il devient 01, entier, puis se dissout
+
 ## 03 — Museau beige : flotte sur place, ouvre et ferme la gueule, de profil et de face
 
 ![Museau beige : flotte sur place, ouvre et ferme la gueule, de profil et de face](03-flotte.gif)

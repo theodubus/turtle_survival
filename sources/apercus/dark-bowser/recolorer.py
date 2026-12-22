@@ -125,8 +125,9 @@ def criniere(a, b):
 TETES = {
     "d": [(39, 8), (39, 17), (41, 18), (41, 22), (42, 31), (44, 35), (46, 38), (47, 44), (48, 49), (50, 50), (64, 50), (71, 40), (71, 27),
           (64, 27), (61, 20), (56, 9), (51, 2), (49, 2), (44, 4)],
-    "bd": [(38, 8), (38, 16), (36, 16), (34, 20), (34, 31), (34, 34), (37, 39), (40, 43), (42, 46), (46, 48), (57, 47), (60, 44), (60, 41), (64, 38),
-           (64, 30), (60, 25), (58, 13), (53, 13), (52, 17), (50, 11), (46, 1), (43, 3)],
+    # sous le menton, le bracelet du bras du fond, noir comme le contour, n'en est pas
+    "bd": [(38, 8), (38, 16), (36, 16), (34, 20), (34, 31), (34, 34), (37, 39), (40, 43), (42, 46), (44, 47), (50, 47), (51, 46), (55, 46), (56, 45),
+           (57, 44), (58, 43), (58, 41), (64, 38), (64, 30), (60, 25), (58, 13), (53, 13), (52, 17), (50, 11), (46, 1), (43, 3)],
     "b": [(35, 6), (31, 18), (28, 19), (27, 18), (23, 18), (22, 24), (24, 29), (20, 31), (20, 39), (23, 41), (25, 51), (46, 51), (48, 41), (51, 39),
           (51, 31), (47, 29), (49, 24), (48, 18), (43, 18), (42, 19), (39, 18), (36, 6)],
 }
@@ -134,10 +135,12 @@ TETES = {
 # de ses bras et de ses mains, qui passent devant elle.
 FRONT = [(24, 106, 0), (74, 172, 0), (57, 139, 0), (0, 65, 0)]
 BRAS = [(255, 230, 8), (246, 180, 8), (213, 139, 0)]
+OMBRES = [(156, 98, 16), (115, 65, 0)]   # le bord de la main, que la gueule a aussi : c'est la main où il touche une des siennes
 # celles du corps, que la tête en partant ne doit pas emporter : les bras, le ventre, la carapace, les bracelets
-CORPS = BRAS + [(156, 98, 16), (205, 148, 57), (74, 74, 74), (98, 123, 131), (148, 164, 172), (205, 213, 213), (24, 148, 65), (8, 106, 32), (8, 131, 49)]
+CORPS = BRAS + [OMBRES[0], (205, 148, 57), (74, 74, 74), (98, 123, 131), (148, 164, 172), (205, 213, 213), (24, 148, 65), (8, 106, 32), (8, 131, 49)]
 CONTOUR = [(0, 0, 0), (74, 74, 74)]   # le contour du classique, et son gris vers le dehors
 MENTON = 5
+GUEULE = 6                     # px du bas du menton à la gueule, de trois quarts : au-dessus, rien à remplir par en dessous
 DEVANT = 12                    # pixels du bras sur la tête, au moins, pour qu'il passe devant
 
 
@@ -204,6 +207,12 @@ def vieux_menton(posee, contour):
     return m
 
 
+def prolonger(sortie, trou):
+    """Remplit trou, colonne par colonne, de la couleur qui est juste en dessous : le bras ou la jambe y montent, ou le vide."""
+    for y, x in sorted(zip(*map(np.ndarray.tolist, np.nonzero(trou))), reverse=True):
+        sortie[y, x] = sortie[y + 1, x]
+
+
 def creer(im, votes, piece, rouge_debout, tetes=None, direction=None):
     """La frame du classique aux couleurs de Dark Bowser. Sa crinière noire (piece) se pose où était la rouge. Avec tetes,
     celle de Dark Bowser et celle du classique debout, c'est toute la tête qui se pose, à la place de l'autre ; le bras et la
@@ -223,19 +232,28 @@ def creer(im, votes, piece, rouge_debout, tetes=None, direction=None):
     posee = neuve[..., 3] > 0
     # le bras et la main qui passent devant la tête
     devant = posee & des_couleurs(im, BRAS)
+    devant |= posee & des_couleurs(im, OMBRES) & elargir(devant, 1)
     devant = posee & (devant | (noir(im) & elargir(devant, 1))) if devant.sum() > DEVANT else np.zeros_like(posee)
     # ce que l'ancienne tête laisse voir autour de la nouvelle : sa crinière rouge, et sa gueule, qui s'ouvre en marchant ; ce
     # qui y tient par la couleur, à cinq pixels au plus de sa pose debout, et le contour noir qui ne borde plus rien
     chair = (im[..., 3] > 0) & ~noir(im) & ~des_couleurs(im, CORPS) & elargir(visage[..., 3] > 0, 5)
     ancienne = rouge(im) | tenant(chair, des_couleurs(im, FRONT) & (visage[..., 3] > 0))
     contour = des_couleurs(im, CONTOUR)
-    reste = (im[..., 3] > 0) & ~contour & ~ancienne
-    ancienne |= contour & elargir(ancienne, 2) & ~elargir(reste, 1)
+    # le corps qu'on voit encore, la nouvelle tête posée : un trait qui ne borde que l'ancienne, même contre elle, s'en va
+    reste = (im[..., 3] > 0) & ~contour & ~ancienne & (~posee | devant)
+    chair = ancienne
+    ancienne = chair | (contour & elargir(chair, 2) & ~elargir(reste, 1))
     if direction == "b":
         ancienne |= vieux_menton(posee, contour) & (debout[..., 3] > 0)
     ancienne &= ~posee | devant
     # à sa place, le corps de Dark Bowser debout, ou rien
     sortie[ancienne] = debout[ancienne]
+    if direction == "bd":
+        # sous le menton, le bras du fond bouge : ce n'est pas celui de debout, mais ce que l'image a juste en dessous
+        menton = np.nonzero(posee.any(1))[0].max() - GUEULE
+        sous = (ancienne | (contour & elargir(chair & ~rouge(im), 1))) & ~posee
+        sous[:menton] = False
+        prolonger(sortie, sous)
     sortie[posee & ~devant] = neuve[posee & ~devant]
     return sortie
 
