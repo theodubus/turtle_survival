@@ -17,3 +17,12 @@ extraire (T-0062), et il le dira sur ces aperçus.
 
 Commits : 7f3de68..1c3f248
 - Ouvre : rien
+
+### Passe 2 — 2026-12-22
+
+Commits : 60657ed..20a87cd
+
+- Bloquant : la page disait la culbute absente de la planche 9 et la boule sans directions, quand 17b et 19a sont celles du classique
+- Bloquant : l'aperçu 10 jouait quatre directions du roulé à la suite dans une seule case
+- Bloquant : la page disait que la planche 11 n'a rien pour l'aperçu 06, et de dos seulement pour 08
+- Ouvre : rien

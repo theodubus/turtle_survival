@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0066 — La planche 11, le Bowser classique, parcourue en entier : ses actions complètes, chacune en un aperçu animé avec ses directions (C-0019@7975822a, D-0102)
 
-> statut : ouvert · origine : J-2026-12-05-E · besoin : B-0028 · lu : backlog@15dac5c6
+> statut : fait · origine : J-2026-12-05-E · besoin : B-0028 · lu : backlog@15dac5c6 · ref : J-2026-12-22-AI
 
 L'humain (D-0102) : une nouvelle session « prendra la planche de bowser
 classique et comme ici ira voir un peu partout dans la planche pour voir
@@ -122,6 +122,6 @@ pieds de 06.
 ## Fait quand
 
 - [x] un relevé au journal décrit la planche : ses actions, et pour chacune ses morceaux, ses frames et ses directions, et ce que Dark Bowser n'a pas (J-2026-12-05-F, J-2026-12-08-F à -H, J-2026-12-08-J)
-- [ ] une recette d'aperçu découpe la planche sans couper de sprite ; un test le montre
-- [ ] un script du dépôt fait un GIF par action, complet, ses directions dedans, son titre vérifié frame par frame, commité à côté de lui
+- [x] une recette d'aperçu découpe la planche sans couper de sprite ; un test le montre (`tests/planches.test.js`, « le Bowser classique »)
+- [x] un script du dépôt fait un GIF par action, complet, ses directions dedans, son titre vérifié frame par frame, commité à côté de lui (J-2026-12-22-AI)
 - [x] l'humain a vu les aperçus et dit qu'ils correspondent à leur titre (D-0140)

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0067 — Les frames de transition du souffle de feu créées : de la pose debout au souffle, et du souffle à la pose debout, dans les huit directions (D-0109)
 
-> statut : ouvert · origine : J-2026-12-09-F · besoin : B-0028 · après : T-0066 · lu : backlog@49cc34ce
+> statut : fait · origine : J-2026-12-09-F · besoin : B-0028 · après : T-0066 · lu : backlog@49cc34ce · ref : D-0140
 
 L'humain, sur l'aperçu 07 (D-0109) : « Ok crées les frames ». La planche
 n'a pas de quoi relier le souffle de feu à la pose debout : son début

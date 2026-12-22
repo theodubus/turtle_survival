@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0033 — Lot — la planche 11, le Bowser classique : ses actions complètes en aperçus animés
 
-> statut : en cours · origine : J-2026-12-05-E · lu : backlog@15dac5c6 · après : T-0066 · utilisation-début : 54 %, 70 %
+> statut : fait · origine : J-2026-12-05-E · lu : backlog@15dac5c6 · après : T-0066 · utilisation-début : 54 %, 70 % · ref : J-2026-12-22-AI · utilisation-fin : 52 % @ 2026-12-23T00:40:00Z, 7 % @ 2026-12-27T20:00:00Z
 
 Le Bowser classique, planche 11 (D-0102), mené dans une nouvelle session :
 T-0066, la planche parcourue en entier et ses actions montrées en
@@ -152,4 +152,11 @@ Commits : c85b0b8..240e3b8
 Commits : 93e4be0..09fc7ee
 
 - Aucun bloquant. Deux constats écartés par le relecteur, corrigés quand même : la page disait que la légende de 04 bis marque les frames créées de la brasse, elle le fait maintenant ; deux commentaires du calage de 06, périmés
+- Ouvre : rien
+
+### Passe 22 — 2026-12-22
+
+Commits : c76e96d..c76e96d + arbre de travail f7bfaebe9304
+
+- Relue par l'agent (dossier court, une dizaine de lignes de deux scripts hors du jeu) : la page des doublons relancée après le changement de nom, identique à l'octet ; aucun constat
 - Ouvre : rien

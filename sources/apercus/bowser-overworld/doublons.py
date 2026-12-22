@@ -126,15 +126,16 @@ def comparer(f, g):
     return None
 
 
-# 04 bis, la nage reliée à la pose debout par le saut, faite des frames de 04 et de 07, le temps que l'humain dise s'il la garde (D-0138)
-PROPOSITIONS = {G["NAGE_ET_SAUT"]}
+# 04 bis, gardé par l'humain (D-0140), relie la nage de 04 à la pose debout par le saut de 07 bis : il redit leurs frames par
+# construction, ses redites ne sont pas à décider
+ASSEMBLES = {G["NAGE_ET_SAUT"]}
 
 
 def cases():
     """Chaque case de chaque aperçu : (fichier, nom de la case, ses frames)."""
     sortie = []
     for fichier, _, _, liste in G["ACTIONS"]:
-        if fichier in PROPOSITIONS:
+        if fichier in ASSEMBLES:
             continue
         noms = G["noms_cases"]([legende for _, legende, _, _ in liste])
         for (_, _, morceaux, _), nom in zip(liste, noms):

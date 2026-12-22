@@ -12,6 +12,10 @@ la 11 et créer les images qui manqueront à la 9. Ce qu'il dira alors : si les 
 `sources/apercus/dark-bowser/` correspondent à leur titre (T-0064,
 J-2026-12-05-D), et quoi extraire de la planche 9 (T-0062).
 
+Le 22 décembre, la planche 11 finie : les onze aperçus, ce qui leur manque et
+un essai de recoloriage sont sur une page, `sources/apercus/dark-bowser/README.md`
+(J-2026-12-22-AL).
+
 ## Fait quand
 
 - [ ] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance
