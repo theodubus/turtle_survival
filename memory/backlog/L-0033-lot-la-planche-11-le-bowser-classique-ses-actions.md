@@ -124,3 +124,10 @@ Commits : a0fca7d..31cfef8
 
 - Relue par l'agent (dossier court, moins de 150 lignes d'un script hors du jeu), image par image dans le GIF écrit : aucun bloquant
 - Ouvre : rien
+
+### Passe 18 — 2026-12-22
+
+Commits : 1443854..35627ba
+
+- Relue par l'agent (dossier court, moins de 150 lignes d'un script hors du jeu), image par image dans les GIF 06 et 19 écrits : aucun bloquant
+- Ouvre : rien
