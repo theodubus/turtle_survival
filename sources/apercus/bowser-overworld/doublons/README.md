@@ -14,7 +14,25 @@ sous chacune, la frame de la seconde case qui la redit, avec son nom dans la rec
 les pixels qui diffèrent (deux frames de même taille seulement). La part dit combien des frames
 de chaque case l'autre redit.
 
-## À décider
+## En mouvement : les doublons complets
+
+![21 est le début de 10 : les mêmes images, puis 10 continue](a-21-dans-10.gif)
+
+![36 a deux versions du même rugissement (au ralenti) ; en magenta, les pixels qui changent](b-36-deux-versions.gif)
+
+![Dans 10, la case de gauche est la fin de celle de droite](c-rit-dans-10.gif)
+
+## Ce que retirer change aux animations validées
+
+Retirer, c'est ne plus montrer ni extraire deux fois la même chose : l'aperçu ou la case part, les images de la
+planche restent. Aucune autre animation ne change d'une image, sinon de numéro.
+
+| À retirer ? | Ses rangées de la planche | Qui d'autre les joue, et ne change pas |
+| --- | --- | --- |
+| [21](../21-avale-une-boule.gif) (validé, D-0121) | `b039_02`, `b039_03` | [10](../10-rit.gif) (validé, D-0122) |
+| [36](../36-rugit-bras-ecartes.gif) (validé, D-0138), ses deux cases `b055` | `b055_01`, `b055_02` | aucune ; 36 garde les deux mêmes en `b102` |
+
+## Tout ce qui se redit
 
 ### [10](../10-rit.gif) — Rit, de face : porte les mains à son visage, glousse derrière, puis rit la tête renversée, gueule grande ouverte ; à droite, mange d'abord un champignon et serre les poings (validé, D-0122)
 

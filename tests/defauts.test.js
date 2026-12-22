@@ -127,6 +127,52 @@ describe('le chercheur de défauts des aperçus', () => {
         expect(trouves).toEqual(['02bis décentré 1', '02bis décentré 2', '02bis décentré 3', '06 glisse 1', '06 glisse 2', '07 glisse 1', 'essai glisse 7', 'essai glisse 9']);
     });
 
+    // Une case d'un aperçu de la planche 9, comptée depuis 1, en rangées, de gauche à droite.
+    const caseDe = (fichier, k) => {
+        const gif = lireGif(readFileSync(join(APERCUS, 'dark-bowser', fichier)));
+        return imagesDeLaCase(gif, casesDuGif(gif)[k - 1]);
+    };
+
+    it('en 06, les trois poings sortent, restent tendus et rentrent aux mêmes images (D-0142)', () => {
+        // de quand à quand, en ms, la case garde à peu près la pose qu'elle a à l'instant donné
+        const tenue = (suite, instant) => {
+            let t = 0;
+            const debuts = suite.map(({ duree }) => (t += duree) - duree);
+            const pose = suite[debuts.findLastIndex((d) => d <= instant)];
+            const pareilles = suite.map((im, i) => i).filter((i) => mesurer([suite[i], pose], false).passages[0].part < 0.45);
+            return [debuts[pareilles[0]], debuts[pareilles.at(-1)] + suite[pareilles.at(-1)].duree];
+        };
+        const [g, d, b] = [1, 2, 3].map((k) => tenue(caseDe('06-coup-de-poing-en-flottant.gif', k), 1360));
+        expect(d).toEqual(g);
+        expect(b).toEqual(g);
+        expect(g).toEqual([1040, 1760]);
+    });
+
+    it('la marche recolorée garde le museau et le menton de Dark Bowser debout, sans trait ni pixel de plus autour (D-0142)', () => {
+        // le bord droit de la tête, rangée par rangée, compté depuis la pointe de la crinière
+        const bord = ({ l, h, pixels }, rangees) => {
+            const droite = (y) => {
+                for (let x = l - 1; x >= 0; x--) if (pixels[y * l + x] >= 0) return x;
+                return -1;
+            };
+            let haut = 0;
+            while (haut < h && droite(haut) < 0) haut++;
+            return Array.from({ length: rangees }, (_, y) => droite(haut + y) - droite(haut));
+        };
+        const marche = 'essai-marche-recoloree.gif';
+        // de profil, jusqu'au bas du museau ; plus bas, le poing passe devant
+        const profil = bord(caseDe('05-debout.gif', 5)[0], 37);
+        for (const im of caseDe(marche, 6)) expect(bord(im, 37)).toEqual(profil);
+        // de trois quarts, jusqu'à la gueule ; et jusqu'au bas du menton sur les images 3 à 8, où le bras du fond est derrière lui
+        const quart = bord(caseDe('05-debout.gif', 8)[0], 42);
+        const images = caseDe(marche, 9);
+        for (const im of images) expect(bord(im, 38)).toEqual(quart.slice(0, 38));
+        for (const im of images.slice(2, 8)) {
+            expect(bord(im, 42)).toEqual(quart);
+            expect(Math.max(...bord(im, 46).slice(42))).toBeLessThanOrEqual(quart[41]);
+        }
+    });
+
     it('la page de la planche 9 montre chacun de ses aperçus, une fois, dans l’ordre', () => {
         const dossier = join(APERCUS, 'dark-bowser');
         const montres = [...readFileSync(join(dossier, 'README.md'), 'utf8').matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);

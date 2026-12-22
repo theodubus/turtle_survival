@@ -40,6 +40,11 @@ Les coches sont les repères de centrage de `sources/apercus/bowser-overworld/ap
 séparé en deux renumérote les suivants (C-0021@ef0ae50d). Il n'a rien dit de 01, ni
 de 06 à 11 : ni validés, ni refusés.
 
+## Le second tour de retours
+
+D-0142, le même jour, sur la page refaite (J-2026-12-22-AQ) : une version de 02 bis « ou tout apparait sur
+place directement », faite, 02 ter ; 06, « les poings ne sont pas synchronisés », corrigé. Rien sur les autres.
+
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre

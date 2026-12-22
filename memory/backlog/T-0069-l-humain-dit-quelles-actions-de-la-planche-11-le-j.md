@@ -1,13 +1,13 @@
 <!-- socle: couche=backlog zone=publique -->
-# T-0069 — L'humain dit quelles actions de la planche 11 le jeu doit avoir, ses doublons tranchés (D-0125)
+# T-0069 — L'humain dit quelles actions de la planche 11 le jeu doit avoir, ses doublons tranchés (D-0143)
 
-> statut : ouvert · origine : J-2026-12-22-AH · besoin : B-0028 · pour : humain · après : D-0125 · lu : backlog@29a9dce8
+> statut : ouvert · origine : J-2026-12-22-AH · besoin : B-0028 · pour : humain · après : D-0143 · lu : backlog@29a9dce8
 
 Le protocole de la bibliothèque (C-0014@ff8d2779) : l'humain dit ce qu'il veut
 extraire de chaque planche. De la planche 11, il a validé les 41 aperçus un à
 un (D-0140), ce qui dit qu'ils sont justes, pas lesquels entrent dans
-`assets/`. Une fois les doublons tranchés (D-0125, qu'il garde pour plus tard,
-D-0126), il dit : toutes les actions, ou lesquelles. Les aperçus, par leur
+`assets/`. Une fois les doublons tranchés (D-0143, qui remplace
+D-0125), il dit : toutes les actions, ou lesquelles. Les aperçus, par leur
 numéro, sont dans `sources/apercus/bowser-overworld/explications.md`.
 
 ## Fait quand
