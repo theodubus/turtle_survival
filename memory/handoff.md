@@ -1,6 +1,0 @@
-<!-- socle: couche=passation zone=publique -->
-# Passation
-
-> écrite : 2026-12-22T21:13:09Z · branche : claude/peaceful-pasteur-na744u · chaîne : 0
-
-Ce qui attend : L'humain reprend à la main, sur un autre compte (D-0141 : son texte exact à lire d'abord). 1. Lui répondre, dès le premier message, à ses trois questions : l'identification automatique de défauts est-elle faisable (T-0071 : le mesurer sur des versions refusées de la planche 11 avant de l'affirmer) ; les doublons de la planche 11 sont-ils toujours d'actualité (les faits dans J-2026-12-22-AN ; D-0125, son 39 est le 38 d'aujourd'hui) ; Dark Bowser peut-il se reconstituer entier depuis ses morceaux (T-0064, 02). 2. Mener L-0032 : T-0064 (02 à 05 : repères de centrage de la planche 11, marcher et flotter séparés, 04 n'est pas un tour), T-0070 (la marche recolorée : les têtes de Dark Bowser reprises), T-0071. 3. Remontrer la page, sources/apercus/dark-bowser/README.md, et demander ce qu'il pense de 01 et de 06 à 11, et quoi extraire (T-0065). Ni ennemi ni question d'usage (C-0023@cd2e5885). Aucune extraction dans assets/ avant sa validation. apercus.py de la planche 9 prend deux minutes en tout, à découper par débuts de nom ; recolorer.py, dix secondes. Pas de pull request ouverte : la branche ne porte que de la mémoire.
