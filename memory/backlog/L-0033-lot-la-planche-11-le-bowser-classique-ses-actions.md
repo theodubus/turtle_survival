@@ -117,3 +117,10 @@ Commits : 38c6642..273e04f
 
 - Aucun bloquant. Un constat écarté par le relecteur, corrigé quand même : de la dernière frame créée à la pose debout, en b et bd, la tête et les bras changeaient ensemble (une troisième frame créée les sépare, J-2026-12-22-L)
 - Ouvre : rien
+
+### Passe 17 — 2026-12-22
+
+Commits : a0fca7d..31cfef8
+
+- Relue par l'agent (dossier court, moins de 150 lignes d'un script hors du jeu), image par image dans le GIF écrit : aucun bloquant
+- Ouvre : rien
