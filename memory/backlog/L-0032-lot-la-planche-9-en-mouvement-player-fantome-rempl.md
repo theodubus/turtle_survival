@@ -107,3 +107,10 @@ Commits : 14526e4..1eaa872
 Commits : f9f412d..c884e11
 - Bloquant : 06 passait de 588 à 762 px de large, au-delà des 720 de la page, par une goutte trop loin derrière la traîne
 - Ouvre : rien
+
+### Passe 13 — 2026-12-23
+
+Commits : ff8588b..12be9b3
+- Bloquant : `transitions.py` plantait sur les seize cases de 05, posées sur la grille sans la pose debout qui les encadre ; aucun test ne le lance
+- Bloquant : D-0156 taisait un glissement nouveau, `06 glisse 3`, la diagonale haut-droite pendant l'armement ; supprimé, la liste de la demande est exacte
+- Ouvre : rien

@@ -18,7 +18,7 @@ COUPS = {"hd": ("b016_02", [1, 2, 3, 4, 5, 6, 5, 6, 7, 8], [("b016_02", 10), *((
          "hg": ("b016_08", [1, 2, 3, 4, 5, 6, 7, 6, 7, 8], [("b016_08", 9), *(("b016_16", k) for k in (1, 2, 1, 2, 1, 2, 1, 2))], ("b016_16", [7, 8, 9]))}
 # Où chaque frame va, son corps en place, comme vers la gauche (PLACES_DE_GAUCHE, apercus.py) : (x, y) de son coin
 PLACES = {
-    "b016_02": [(-29, -67), (-30, -67), (-31, -67), (-31, -67), (-31, -67), (-32, -67), (-34, -67), (-34, -66), (-35, -67), (-35, -67)],
+    "b016_02": [(-29, -67), (-30, -67), (-31, -67), (-31, -67), (-31, -67), (-32, -67), (-35, -67), (-34, -66), (-35, -67), (-35, -67)],
     "b016_10": [(-27, -67), (-27, -67), (-27, -67), None, None, None, (-29, -67), (-31, -67), (-31, -67)],
     "b016_04": [(-31, -64), (-29, -64), (-29, -64), (-28, -64), (-27, -64), (-26, -64), (-30, -64)],
     "b016_12": [(-28, -63), (-31, -63), (-33, -63), None, None, None, None, (-33, -64), (-32, -63), (-31, -62)],
@@ -32,8 +32,9 @@ PLACES = {
 # longue ; vers la gauche, à l'opposé. Il arme, elle va un peu devant ; il frappe, elle s'étire derrière lui
 PENCHE = [(1, 1), (2, 1), (3, 1), (4, 1), (4, 1), (4, 1), (4, 1), (4, 1), (3, 1), (-5, 1.2), *[(-12, 1.7)] * 9, (-7, 1.3), (-4, 1), (-1, 1)]
 VERS_LE_BAS = (0.72, 0.69)   # vers où les gouttes reculent, vers la droite quand il frappe vers la gauche
-# De combien de px la pointe est à droite du plus bas du rebord, par rangée : le rebord penche, et son plus bas n'est pas sous son milieu
-SOUS = {"b016_02": [2, 3, 3, 3, 3, 3, 2, 0, 0, 0], "b016_10": [0] * 7 + [0, 2]}
+# De combien de px la pointe est à droite du plus bas du rebord, par rangée : le rebord penche, et son plus bas n'est pas sous son
+# milieu ; le poing tendu, il va et vient de 2 px d'une image à l'autre, et la brume non
+SOUS = {"b016_02": [2, 3, 3, 3, 3, 3, 2, 0, 0, 0], "b016_10": [0, 0, -2, 0, 0, 0, 0, 0, 2]}
 # Le bras qui descend jusqu'au rebord, où rien ne s'en va : par frame, sa colonne du côté de la carapace, et sa rangée la plus basse
 BRAS = {("b016_02", 1): (47, 49), ("b016_10", 8): (47, 45), ("b016_10", 9): (48, 48), ("b016_08", 8): (17, 47), ("b016_08", 9): (17, 47), ("b016_16", 1): (22, 47),
         ("b016_16", 2): (20, 47), ("b016_16", 7): (20, 47), ("b016_16", 8): (20, 49), ("b016_16", 9): (20, 49)}

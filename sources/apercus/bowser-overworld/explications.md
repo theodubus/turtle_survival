@@ -23,7 +23,7 @@ joue. Chaque case est centrée sur le centre des pixels pleins de Bowser, sa mas
 milieu de sa boîte, qu'un bras tendu élargit : dans une action, Bowser tel qu'il commence ; dans
 une boucle, en moyenne sur toutes ses frames. En 10, 21 et 22, où il tient quelque chose devant
 lui, la case est centrée sur ses pieds : l'objet ne compte pas (D-0114). Ses pieds sont sur le bas
-de la case, sauf en 09, où la carapace qui culbute en l'air est centrée en hauteur sur le repère
+de la case, sauf en 05, centré en hauteur sur son corps debout, et en 09, où la carapace qui culbute en l'air l'est sur le repère
 du centre.
 
 Un aperçu ne dépasse pas 720 px de large, pour que la page ne le réduise pas : son titre et ses

@@ -1334,6 +1334,8 @@ def sequence(morceaux, miroir):
             choisies = choisies[::-1]
         if cale == "grille":
             numerotees = lambda n, d, f: list(enumerate(rangee(n), 1))[(d or 1) - 1:f]
+            if "grille" not in places and not posees:   # le coup seul, sans la pose debout (transitions.py)
+                places["grille"] = (0, 0)
             if "grille" not in places:
                 dernier = [m for m in morceaux if m[7] == "grille"][-1]
                 deux = [(im, sur_la_grille(n, i, im)) for n, (i, im) in ((nom, numerotees(nom, debut, fin)[0]), (dernier[0], numerotees(*dernier[:3])[-1]))]
@@ -1776,7 +1778,7 @@ def ecrire_page(dossier, transitions):
                    "milieu de sa boîte, qu'un bras tendu élargit : dans une action, Bowser tel qu'il commence ; dans\n"
                    "une boucle, en moyenne sur toutes ses frames. En 10, 21 et 22, où il tient quelque chose devant\n"
                    "lui, la case est centrée sur ses pieds : l'objet ne compte pas (D-0114). Ses pieds sont sur le bas\n"
-                   "de la case, sauf en 09, où la carapace qui culbute en l'air est centrée en hauteur sur le repère\n"
+                   "de la case, sauf en 05, centré en hauteur sur son corps debout, et en 09, où la carapace qui culbute en l'air l'est sur le repère\n"
                    "du centre.\n\n"
                    "Un aperçu ne dépasse pas 720 px de large, pour que la page ne le réduise pas : son titre et ses\n"
                    "légendes se plient, ses cases passent à la ligne ; en 05, le coup de poing sur place est sous le\n"

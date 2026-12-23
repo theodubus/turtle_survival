@@ -129,15 +129,24 @@ describe('le chercheur de défauts des aperçus', () => {
         expect(trouves).toEqual(['02 décentré 1', '02 décentré 2', '06 glisse 1', '06 glisse 3', '06 glisse 4', '07 glisse 2', 'essai glisse 7', 'essai glisse 9']);
     }, 30_000);   // il lit tous les GIF : plus de 5 s dans la CI
 
-    // Une case d'un aperçu de la planche 9, comptée depuis 1, en rangées, de gauche à droite.
+    // Un aperçu de la planche 9 et ses cases, lu une fois : 06 et ses huit directions en prennent une seconde.
+    const lus = new Map();
+    const lire = (fichier) => {
+        if (!lus.has(fichier)) {
+            const gif = lireGif(readFileSync(join(APERCUS, 'dark-bowser', fichier)));
+            lus.set(fichier, { gif, cases: casesDuGif(gif) });
+        }
+        return lus.get(fichier);
+    };
+    // Une de ses cases, comptée depuis 1, en rangées, de gauche à droite.
     const caseDe = (fichier, k) => {
-        const gif = lireGif(readFileSync(join(APERCUS, 'dark-bowser', fichier)));
-        return imagesDeLaCase(gif, casesDuGif(gif)[k - 1]);
+        const { gif, cases } = lire(fichier);
+        return imagesDeLaCase(gif, cases[k - 1]);
     };
 
     // La case d'une direction de 06, en rose des vents : il en avait quatre, il en a huit (D-0155).
     const en06 = (direction) => {
-        const cases = casesDuGif(lireGif(readFileSync(join(APERCUS, 'dark-bowser', '06-coup-de-poing-en-flottant.gif'))));
+        const { cases } = lire('06-coup-de-poing-en-flottant.gif');
         return 1 + (cases.length === 4 ? ['h', 'g', 'd', 'b'] : ['hg', 'h', 'hd', 'g', 'd', 'bg', 'b', 'bd']).indexOf(direction);
     };
 
@@ -699,7 +708,7 @@ describe('le chercheur de défauts des aperçus', () => {
     });
 
     it('la boule à pics qui roule et la culbute sont deux aperçus : la planche n’a rien de l’une à l’autre (D-0155)', () => {
-        const images = (fichier) => casesDuGif(lireGif(readFileSync(join(APERCUS, 'dark-bowser', fichier)))).map((_, k) => refait(fichier, k + 1));
+        const images = (fichier) => lire(fichier).cases.map((_, k) => refait(fichier, k + 1));
         const boule = images('13-boule-a-pics.gif');
         expect(boule.map((suite) => suite.length)).toEqual([3, 3, 3, 3]);
         // ni visage ni ventre dans la boule ; la culbute montre l'un, puis l'autre
