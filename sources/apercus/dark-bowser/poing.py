@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 import recolorer
 from cases import HUIT
 from pixels import cotes, decaler, des_couleurs, elargir, rvb, taches
-from recolorer import BRAS, CONTOUR, FRONT, NEUF, NOIR, ONZE, POING, ROUGES, table
+from recolorer import BRAS, CONTOUR, FRONT, NEUF, NOIR, OMBRES, ONZE, POING, ROUGES, table
 
 BORD = 40       # px vides autour de chaque frame, pour la crête et les décalages
 # (rangée du classique, frame, rangée de Dark Bowser, frame, en miroir) ; les premières, entières, se calent par leur forme.
@@ -44,6 +44,11 @@ MUSEAU = [(246, 230, 172), (230, 189, 106)]
 OEIL = [(255, 0, 0), (197, 0, 0), (148, 0, 0)]
 PUPILLE = 8     # pixels du blanc d'un œil, au plus
 BLANCS = [(255, 255, 255), (230, 230, 230), (205, 213, 213)]
+BLEUS = [(24, 49, 82), (41, 65, 115), (49, 82, 156)]   # l'ombre de sa peau, du plus sombre au plus clair
+PIEDS = 20      # px au-dessus des pieds, où
+NUIT = 12       # pixels du plus sombre d'un seul tenant, au plus, sur les jambes de Dark Bowser debout, en marche et dans son coup de dos (g23, g24)
+POINT = 3       # pixels
+ENTOUR = 4      # px autour d'une tache trop sombre où l'ombre d'à côté s'éclaircit avec elle
 AUTOUR = [(i, j) for i in range(-2, 3) for j in range(-2, 3)]
 
 
@@ -228,7 +233,7 @@ class Peintre:
         """La frame i d'une rangée du coup de poing du classique, aux couleurs de Dark Bowser : BORD px autour d'elle."""
         if (rangee, i) not in self.faites:
             im = lire(ONZE, rangee, i)
-            self.faites[rangee, i] = self.coiffer(im, self.recolorer(im))
+            self.faites[rangee, i] = eclaircir(im, self.coiffer(im, self.recolorer(im)))
         return self.faites[rangee, i]
 
 
@@ -304,6 +309,28 @@ def rougir(im, sortie):
     oeil = petits & haut & ~des_couleurs(sortie, OEIL)
     sortie = sortie.copy()
     sortie[oeil, :3] = OEIL[0]
+    return sortie
+
+
+def eclaircir(im, sortie):
+    """Les jambes et la queue : la jambe du fond, que le classique ombre d'un brun de plus en plus sombre, passait du bleu clair au bleu
+    nuit et revenait en quatre images du coup (« effet bizarre au niveau des jambes », D-0154). Une tache de bleu nuit plus grande que
+    Dark Bowser n'en a jamais (NUIT) prend le bleu au-dessus, et l'ombre qui la borde aussi, dans le même membre. Et un point beige de cette
+    ombre, que le ventre a aussi chez le classique, est bleu."""
+    sortie = sortie.copy()
+    pieds = int(np.nonzero(im[..., 3].any(1))[0].max())
+    bas = np.arange(len(sortie))[:, None] >= pieds - JAMBES
+    beiges = bas & (sortie[..., 3] > 0) & (sortie[..., 0] > sortie[..., 2]) & ~des_couleurs(sortie, SOMBRES)
+    for tache in taches(beiges, coins=False):
+        ys, xs = np.array(tache).T
+        if len(tache) <= POINT and des_couleurs(im, OMBRES)[ys, xs].all():
+            sortie[ys, xs, :3] = BLEUS[1]
+    membres = (sortie[..., 3] > 0) & ~des_couleurs(sortie, SOMBRES)
+    for tache in taches(des_couleurs(sortie, BLEUS[:1]) & bas, coins=False):
+        if sum(y >= pieds - PIEDS for y, _ in tache) > NUIT:
+            nuit = masque(tache, membres)
+            sortie[recolorer.tenant(elargir(nuit, ENTOUR) & membres, nuit) & des_couleurs(sortie, BLEUS[1:2]) & bas, :3] = BLEUS[2]
+            sortie[nuit, :3] = BLEUS[1]
     return sortie
 
 

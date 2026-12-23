@@ -13,7 +13,7 @@ import os, sys
 from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image, ImageDraw
-from cases import HUIT, gif
+from cases import CASE, ENCRE, F, FB, FOND, HUIT, gif
 from pixels import cotes, decaler, des_couleurs, elargir, taches
 
 NEUF, ONZE, OUT = sys.argv[1:4]
@@ -138,13 +138,17 @@ OMBRES = [(156, 98, 16), (115, 65, 0)]   # le bord de la main, que la gueule a a
 CORPS = BRAS + [OMBRES[0], (205, 148, 57), (74, 74, 74), (98, 123, 131), (148, 164, 172), (205, 213, 213), (24, 148, 65), (8, 106, 32), (8, 131, 49)]
 TRAIT_VENTRE = (65, 32, 0)     # le trait brun qui sépare le ventre des jambes
 NOIR = (41, 41, 41)            # le trait de Dark Bowser
+SOMBRES = [NOIR, (32, 32, 32), (49, 49, 49), (74, 74, 74)]   # et ses nuances
 VENTRE = [(139, 106, 82), (180, 156, 139), (106, 82, 65), (164, 131, 106)]   # le ventre de Dark Bowser : son ombre, sa peau, ses raies
 RAIES = 3                      # px d'une raie du ventre à l'autre
 CONTOUR = [(0, 0, 0), (74, 74, 74)]   # le contour du classique, et son gris vers le dehors
 MENTON = 5
 GUEULE = 6                     # px du bas du menton à la gueule, de trois quarts : la hauteur de la mâchoire
-AVANT_BRAS = (41, 65, 115, 255)   # le bras du fond, dans l'ombre : le bleu le plus sombre de ses bras
-GRIS_HAUT = 2                  # px au-dessus du bas du menton : là où l'avant-bras commence
+AVANT_BRAS = (49, 82, 156, 255)   # le bras du fond, sous la mâchoire : le bleu de l'ombre de ses bras, celui de son poing
+JOUE = 12                      # px, la hauteur de la mâchoire sous la joue, de trois quarts
+OMBRE_BRAS = (41, 65, 115, 255)   # et l'ombre de celui-ci
+GRIS_HAUT = 3                  # px au-dessus du bas du menton : là où l'avant-bras commence
+POIGNET = 5                    # px sous le menton : ce qu'on voit de l'avant-bras entre le ventre et le poing levé
 DEDANS = 0.8                   # la part d'une tache de couleur dans la tête debout, au moins, pour qu'elle soit de la tête
 BOUT = 12                      # pixels : un bout de main plus petit que ça, sous le menton, ne se lit pas comme une main
 DEVANT = 12                    # pixels du bras sur la tête, au moins, pour qu'il passe devant
@@ -157,7 +161,34 @@ def tete(direction, a, b):
     x0, y0 = (a.shape[1] - 72) // 2, a.shape[0] - 78 - 8
     ImageDraw.Draw(ligne).polygon([(x + x0, y + y0) for x, y in TETES[direction]], fill=255, outline=255)
     dedans = np.asarray(ligne) > 0
-    return np.where(dedans[..., None], a, 0), np.where((dedans & (b[..., 3] > 0))[..., None], b, 0), a
+    return cerner(np.where(dedans[..., None], a, 0), a, direction), np.where((dedans & (b[..., 3] > 0))[..., None], b, 0), a
+
+
+def cerner(seule, a, direction):
+    """La tête seule, son trait refermé (D-0154) : le contour relevé en laissait des pixels de côté, et la mâchoire se fondait dans le corps.
+    Il a tous ceux de Dark Bowser debout (a) ; de trois quarts, il est aussi large sous la joue, deux px, que debout ; et un gris qui ne
+    touche pas le vide, un clou du bracelet d'à côté, y est noir."""
+    traits = des_couleurs(a, SOMBRES)
+    seule = seule.copy()
+    posee = seule[..., 3] > 0
+    chair = posee & ~traits
+    trait = traits & ~posee & (sum(cotes(chair)) > 0)
+    if direction == "bd":
+        trait |= posee & des_couleurs(seule, [CONTOUR[1]]) & (sum(cotes(a[..., 3] == 0)) == 0) & bas_de(posee, GUEULE)
+        bas = np.nonzero(posee.any(1))[0].max()
+        for y in range(bas - JOUE, bas):
+            joue = int(np.nonzero(chair[y] & (seule[y, :, 0] > seule[y, :, 2]))[0].min())   # beige, et non un bleu du corps
+            trait[y, joue - 2:joue] = True
+    seule[trait] = (*NOIR, 255)
+    return seule
+
+
+def bas_de(m, n):
+    """Les n dernières rangées du masque m."""
+    zone = np.zeros_like(m)
+    bas = np.nonzero(m.any(1))[0].max()
+    zone[bas - n + 1:bas + 1] = True
+    return zone
 
 
 def suivre(im, visage, portee=14):
@@ -272,7 +303,7 @@ def degager(im, sortie, posee, visage):
     # entre le ventre et la main, une main à droite de chacune de ses rangées
     ombre = bouts & (np.cumsum(mains[:, ::-1], 1)[:, ::-1] > 0)
     bouts &= ~ombre
-    sortie[ombre] = (*NOIR, 255)
+    sortie[ombre] = AVANT_BRAS
     # l'ancienne tête et son trait, hors le bracelet, entre elle et la main
     trou = (chair | (noirs & elargir(chair, 1) & ~elargir(mains, 3))) & ~posee
     trou[:bas - 2 * GUEULE] = False
@@ -289,20 +320,64 @@ def degager(im, sortie, posee, visage):
         plein = np.nonzero(sortie[dessous:dessous + 3, x, 3])[0]
         if len(plein) and x <= np.nonzero(posee[large])[0].max():
             sortie[dessous:dessous + plein[0], x] = (*NOIR, 255)
+    return corps & ~mains, mains
 
 
-def ombrer(sortie, posee):
-    """De trois quarts, sous la mâchoire, l'avant-bras du fond est un bras dans l'ombre, bleu sombre, avec son trait : le reflet et les
-    clous gris que son bracelet a chez le classique y restaient en points (D-0148), et, tout noir, il dépassait du menton comme un bout
-    gris (D-0151). Un coin du trait, adouci en gris contre le vide, reste."""
+def rattacher(im, sortie, posee, corps, mains):
+    """De trois quarts, sous la mâchoire, l'avant-bras du fond, entre le corps et la main : bleu comme elle, avec un trait d'un pixel, et pas
+    plus à droite que le menton. Il avait gardé le noir et les clous gris du bracelet du classique, puis un bleu presque gris, et dépassait
+    de la mâchoire (D-0148, D-0151) ; quand le poing se lève, il pendait entre le ventre et lui en un bout sombre, là où le fond passait en
+    blanc avant (D-0146, D-0154) : il va maintenant d'un bord à l'autre, sur POIGNET rangées, fermées par son trait."""
     bas = np.nonzero(posee.any(1))[0].max()
-    sous = np.zeros_like(posee)
-    sous[bas - GRIS_HAUT:bas + GUEULE, int(np.nonzero(posee[bas - GUEULE])[0].mean()):] = True
+    menton, machoire = np.nonzero(posee[bas])[0], np.nonzero(posee[bas - GUEULE:bas + 1].any(0))[0]
+    droite, sous = int(machoire.max()), np.zeros_like(posee)
+    sous[bas - GRIS_HAUT:bas + POIGNET + 1, int(menton.min()):] = True
+    if mains.any():
+        corps = corps | des_couleurs(sortie, VENTRE) | des_couleurs(im, [TRAIT_VENTRE])
+        haut, tour = int(np.nonzero(mains.any(1))[0].min()), elargir(mains, 1)
+        for y in range(bas - GRIS_HAUT, bas + 2 * POIGNET):
+            main = int(np.nonzero(mains[y])[0].min()) if mains[y].any() else droite + 1
+            entre = np.zeros(posee.shape[1], bool)
+            entre[max(menton.min(), np.nonzero(corps[y, :main])[0].max(initial=0) + 1):main - 1] = True
+            entre &= ~posee[y]
+            if y < haut - 1:   # au-dessus du poing : l'avant-bras, jusqu'au bord du menton ; rien, si le poing le touche
+                visible = haut - 1 > bas
+                bord = droite if visible else int(np.nonzero(posee[y])[0].max())
+                sortie[y, bord + 1:][~tour[y, bord + 1:]] = 0
+                if visible:
+                    sortie[y, entre] = AVANT_BRAS
+                    sortie[y, droite] = (*NOIR, 255)
+            elif mains[y].any() and y <= bas + POIGNET:
+                sortie[y, entre] = AVANT_BRAS if y < bas + POIGNET else (*NOIR, 255)
+                if not posee[y, main - 1]:
+                    sortie[y, main - 1] = (*NOIR, 255)
+            elif mains[y].any() and sortie[y, entre, 3].all() and entre.sum() > 1:   # plus bas, le trait de la jambe et celui du poing, sans plus
+                x = int(np.nonzero(entre)[0].min())
+                sortie[y, x:main - 2] = sortie[y, x - 1]
+    else:   # le bras est caché : du trait de la jambe, sous le menton, il ne reste qu'un pixel
+        for y in range(bas + 1, bas + POIGNET + 1):
+            dernier = int(np.nonzero(sortie[y, :droite + 1, 3])[0].max())
+            clairs = np.nonzero(~des_couleurs(sortie[y:y + 1, :dernier], SOMBRES)[0] & (sortie[y, :dernier, 2] > sortie[y, :dernier, 0]))[0]
+            sortie[y, int(clairs.max()) + 1:dernier] = AVANT_BRAS
+    noircir(sortie, posee, sous)
+
+
+def noircir(sortie, posee, sous):
+    """Dans la zone sous, sous la mâchoire, plus de gris : ce sont des clous de bracelet dans l'ombre, qui s'y lisent comme des bouts qui en
+    dépassent (D-0148, D-0154) ; un coin du trait, contre le vide, adouci en gris, reste."""
     coin = sum(cotes(sortie[..., 3] == 0)) >= 2
     sortie[sous & ~posee & ~coin & des_couleurs(sortie, [CONTOUR[1]])] = (*NOIR, 255)
-    # ce que ce noir a de plus épais que le trait du bras, de la main et du ventre
-    noirs = sous & ~posee & des_couleurs(sortie, [NOIR])
-    sortie[noirs & (sum(cotes(noirs | posee)) == 4)] = AVANT_BRAS
+
+
+def bleuir_restes(im, sortie, posee):
+    """Sous la mâchoire, un bout de bras ou de jambe pris pour du ventre, beige, retrouve son bleu."""
+    beiges = des_couleurs(sortie, VENTRE) & ~posee
+    beiges[:np.nonzero(posee.any(1))[0].max()] = False
+    for tache in taches(beiges, coins=False)[1:]:
+        ys, xs = np.array(tache).T
+        if len(tache) <= BOUT and des_couleurs(im, BRAS + OMBRES)[ys, xs].all():
+            for y, x in tache:
+                sortie[y, x] = AVANT_BRAS if im[y, x, 0] > 200 else OMBRE_BRAS
 
 
 def creer(im, votes, piece, rouge_debout, debout, tetes=None, direction=None):
@@ -353,10 +428,15 @@ def creer(im, votes, piece, rouge_debout, debout, tetes=None, direction=None):
         rayer(sortie, posee, ancienne)
     if direction == "bd":
         bleuir(im, sortie, votes)
-        degager(im, sortie, posee, visage)
+        bras = degager(im, sortie, posee, visage)
     sortie[posee & ~devant] = neuve[posee & ~devant]
+    if direction == "d":
+        sous = elargir(bas_de(posee, GUEULE), POIGNET)
+        sous[:np.nonzero(posee.any(1))[0].max() - GRIS_HAUT] = False
+        noircir(sortie, posee, sous)
     if direction == "bd":
-        ombrer(sortie, posee)
+        rattacher(im, sortie, posee, *bras)
+        bleuir_restes(im, sortie, posee)
     # un trou d'un seul pixel entre deux traits, comme entre le poing et la patte de trois quarts, passe en point blanc
     vide = sortie[..., 3] == 0
     sortie[vide & (sum(cotes(vide)) == 0)] = (*NOIR, 255)
@@ -384,6 +464,38 @@ def marcher(votes, debout):
     return {d: marche[d] for d in HUIT}
 
 
+# La planche des seize images de la marche de trois quarts face, pour que l'humain y montre un défaut du doigt (« montre moi les frames et je te
+# montre », D-0154) : autour de la mâchoire, chaque pixel LOUPE fois plus grand, un quadrillage de CARREAU px, ses colonnes en lettres.
+LOUPE, CARREAU, GRILLE = 7, 8, (240, 150, 40)
+CADRE = (-24, 14, 32, 62)   # px depuis la pointe de la crête : gauche, haut, droite, bas
+
+
+def planche(chemin, images):
+    g, h, d, b = CADRE
+    large, haut = (d - g) * LOUPE, (b - h) * LOUPE
+    pas_x, pas_y = large + 34, haut + 46
+    t = Image.new("RGB", (4 * pas_x + 12, 4 * pas_y + 44), FOND[:3])
+    trait = ImageDraw.Draw(t)
+    trait.text((12, 10), "La marche recolorée, de trois quarts face : ses seize images. Un défaut se dit par l'image et le carreau, comme « 12, D5 ».", font=FB, fill=ENCRE)
+    for n, im in enumerate(images):
+        ys, xs = np.nonzero(im[..., 3])
+        x0, y0 = int(xs[ys == ys.min()].min()) + g, int(ys.min()) + h
+        vue = Image.new("RGBA", (d - g, b - h), CASE)
+        vue.alpha_composite(Image.fromarray(np.pad(im, ((0, b), (-min(0, x0), d), (0, 0)))).crop((max(0, x0), y0, max(0, x0) + d - g, y0 + b - h)))
+        x, y = 24 + n % 4 * pas_x, 58 + n // 4 * pas_y
+        t.paste(vue.resize((large, haut), Image.NEAREST).convert("RGB"), (x, y + 16))
+        trait.text((x, y - 18), f"image {n + 1}", font=FB, fill=ENCRE)
+        for i in range((d - g) // CARREAU):
+            trait.text((x + (i + 0.5) * CARREAU * LOUPE - 4, y), "ABCDEFGHIJ"[i], font=F, fill=ENCRE)
+        for i in range((b - h) // CARREAU):
+            trait.text((x - 12, y + 16 + (i + 0.5) * CARREAU * LOUPE - 8), str(i + 1), font=F, fill=ENCRE)
+        for i in range(CARREAU * LOUPE, large, CARREAU * LOUPE):
+            trait.line([x + i, y + 16, x + i, y + 15 + haut], fill=GRILLE)
+        for i in range(CARREAU * LOUPE, haut, CARREAU * LOUPE):
+            trait.line([x, y + 16 + i, x + large - 1, y + 16 + i], fill=GRILLE)
+    t.save(chemin, optimize=True)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     debout = [paire(lire(NEUF, "g23", k), lire(ONZE, "b001_09", k)) for k in range(1, 9)]
@@ -400,6 +512,7 @@ if __name__ == "__main__":
         vus = [max((int((np.all(x == y, -1) & (x[..., 3] > 0)).sum()) for dx in range(-14, 15) for dy in range(-14, 15) for y in [decaler(y0, dx, dy)]), default=0)
                for x, y0 in (meme_toile(neuve, im) for im in marche[d])]
         print(f"{d} : {min(vus) / (neuve[..., 3] > 0).sum():.0%} de la tête au moins, d'une image à l'autre")
+    planche(os.path.join(OUT, "essai-marche-seize-images.png"), marche["bd"])
     vraie = [lire(NEUF, "g24a", i) for i in range(1, 17)]
     cases = [(d, d, s) for d, s in marche.items()] + [("centre", "h, la vraie marche de Dark Bowser (24a)", vraie)]
     # le ventre, de face, qui rebondit : le classique et la marche créée côte à côte (D-0146)

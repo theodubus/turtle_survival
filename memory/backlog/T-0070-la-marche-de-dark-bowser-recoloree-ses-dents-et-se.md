@@ -40,6 +40,10 @@ L'humain, sur celle-ci (D-0151) : « toujours un bout gris, si tu n'arrives pas 
 noir (41, 41, 41) depuis D-0148, un bloc carré à droite du menton, images 1, 2, 9, 10 et 16 ; il est maintenant bleu sombre, avec son trait (`ombrer`, dans `recolorer.py`). Si ce n'est pas
 lui, lui demander la frame.
 
+L'humain, sur celle-ci (D-0154) : « le trait noir de la jawline est un peu dégradé et pas assez large par endroit, et y'a toujours le bout gris qui dépasse ». Le trait est refermé, deux pixels sous la joue. Le bout,
+cherché dans les versions du GIF où il est passé du blanc au gris foncé : images 11, 12 et 14, entre le ventre et le poing levé ; c'est maintenant l'avant-bras, bleu, d'un bord à l'autre (J-2026-12-23-Q). Si ce n'est
+pas lui, l'humain le montre sur `essai-marche-seize-images.png`, par l'image et le carreau.
+
 ## Fait quand
 
 - [x] dans les huit directions, image par image, les dents et les yeux de la marche recolorée sont ceux des têtes de Dark Bowser de la planche 9, comparés côte à côte ; l'œil ne clignote plus
