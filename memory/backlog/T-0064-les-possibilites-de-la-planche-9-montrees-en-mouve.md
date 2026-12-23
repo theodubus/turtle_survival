@@ -89,7 +89,11 @@ D-0154, le 23 décembre (J-2026-12-23-Q). 03 a ses quatre directions de trois qu
 ## Le huitième tour de retours, traité
 
 D-0155, le 23 décembre (J-2026-12-23-S). De face, 05 était 5 px trop bas, corrigé, 07 et 11 aussi ; 03 descend de 2 px. 13 enchaînait deux animations de la planche, la culbute (`g17b`) et la boule (`g19a`) : 13 et 14
-désormais, la petite boule passe en 15. 06, voir T-0072 ; 07, T-0073 ; l'essai, T-0070, clos. 06 et 07 attendent D-0156, dans `sources/apercus/dark-bowser/a-valider/`.
+désormais, la petite boule passe en 15. 06, voir T-0072 ; 07, T-0073 ; l'essai, T-0070, clos. 06 et 07, D-0156 validée, sont à leur place (J-2026-12-23-V).
+
+## Le neuvième tour de retours
+
+D-0157, le 23 décembre (J-2026-12-23-V) : 06, voir T-0072 ; 13, la boule dans les huit directions, T-0075. Rien sur les autres.
 
 ## Fait quand
 

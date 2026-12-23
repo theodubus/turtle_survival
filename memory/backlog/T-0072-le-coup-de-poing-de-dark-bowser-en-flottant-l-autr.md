@@ -24,8 +24,7 @@ L'humain, sur 06 (D-0154) : les particules « ne sont pas pareilles », pas asse
 à gauche, la traîne que la planche couche derrière lui à droite (J-2026-12-23-Q).
 
 L'humain, sur 06 (D-0155) : « c'est tres bien, tu pourrais meme rajouter des particules qui prennent l'inertie pour "haut" [...] Tu pourrais aussi me faire les versions diagonales ? » Fait : en haut, la brume
-s'étire vers le bas et laisse ses gouttes ; les quatre diagonales, depuis `b016_02` à `b016_16`, recolorées, sans leurs jambes (`diagonale.py`) ; g, d et b, identiques au pixel. Une fois D-0156 validée, `a-valider/06-…gif`
-prend la place de l'ancien (J-2026-12-23-S).
+s'étire vers le bas et laisse ses gouttes ; les quatre diagonales, depuis `b016_02` à `b016_16`, recolorées, sans leurs jambes (`diagonale.py`) ; g, d et b, identiques au pixel. D-0156 validée, il est à sa place (J-2026-12-23-V).
 
 L'humain, sur 06 (D-0157), à reprendre : « haut : la trainée part en diagonale » ; « Hd et hg : il manque pas un bout de ventre au moment ou il lève le coude ? » ; « Bd : effet bizarre sous le
 poing au moment de lever le poing avant le coup » ; « Bg : un artefact bizarre bleu sort du ventre juste avant de lever le poing » ; « Bg et bd : la trainée part sur le côté alors qu'elle devrait

@@ -49,13 +49,7 @@ la planche n'a pas ce qui l'y relie.
 
 ## 06 — Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)
 
-<img src="a-valider/06-coup-de-poing-en-flottant.gif" alt="Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)">
-
-<details><summary>L'ancienne version</summary>
-
 ![Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
-
-</details>
 
 - il manque : rien. La planche n'a que le profil et la face ; créés par l'aperçu : de dos et de trois quarts, le coup du classique, recoloré, sans les jambes, sur la brume de 01 ; vers la gauche, le sien aussi, qui frappe du bras droit, celui du fond : la planche n'a qu'un profil, l'autre en est le miroir et changeait de bras ; le poing tendu, la brume étirée et ses gouttes, à l'opposé du coup, sauf de face, où elles seraient derrière lui. Partout il frappe du droit, sauf de face, où la planche frappe du gauche
 - la planche 11 a : rien en flottant
@@ -63,13 +57,7 @@ la planche n'a pas ce qui l'y relie.
 
 ## 07 — Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)
 
-<img src="a-valider/07-coup-de-poing-debout.gif" alt="Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)">
-
-<details><summary>L'ancienne version</summary>
-
 ![Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)](07-coup-de-poing-debout.gif)
-
-</details>
 
 - il manque : de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et les sourcils de Dark Bowser, et la jambe du fond moins sombre que chez lui
 - la planche 11 a : le même coup (05, sur place), où les huit poings ne vont pas ensemble

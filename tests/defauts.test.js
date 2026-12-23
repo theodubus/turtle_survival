@@ -126,7 +126,7 @@ describe('le chercheur de défauts des aperçus', () => {
         // 02 commence par quelques particules, à côté du corps qu'elles font ; en 06 et 07, le corps pivote et les jambes ou la pointe
         // de brume avec lui, comme dans le coup de poing validé du classique, et la planche le fait reculer quand il arme, avancer
         // quand il frappe ; la marche, comme celle du classique (D-0150, D-0152)
-        expect(trouves).toEqual(['02 décentré 1', '02 décentré 2', '06 glisse 1', '06 glisse 3', '06 glisse 4', '07 glisse 2', 'essai glisse 7', 'essai glisse 9']);
+        expect(trouves).toEqual(['02 décentré 1', '02 décentré 2', '06 glisse 5', '06 glisse 7', 'essai glisse 7', 'essai glisse 9']);
     }, 30_000);   // il lit tous les GIF : plus de 5 s dans la CI
 
     // Un aperçu de la planche 9 et ses cases, lu une fois : 06 et ses huit directions en prennent une seconde.
