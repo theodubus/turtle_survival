@@ -142,11 +142,6 @@ def flotte(debout, fantomes):
     return images
 
 
-def devant_la_brume(im, fantome, point, penche):
-    """Une frame qui flotte, telle quelle, et derrière elle la pointe de brume, sous le point (x, y) de la frame, qui penche."""
-    return poser(lire(im), brume(lire(fantome), penche), (point[0] + BORD, point[1] + BORD))
-
-
 def sur_la_brume(debout, fantome, penche):
     """Une frame du coup de poing de dos, sur ses jambes, posée sur la pointe de brume, qui penche de penche px."""
     im = lire(debout)

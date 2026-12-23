@@ -1,11 +1,11 @@
 <!-- socle: couche=demandes zone=publique -->
-# D-0152 — Changer deux tests de la planche 9, en renommer un, et mettre en place ses aperçus 02 et 07 refaits
+# D-0152 — Changer trois tests de la planche 9, en renommer un, et mettre en place ses aperçus 02, 06 et 07 refaits
 
 > date : 2026-12-23
 
 ## Décision demandée
 
-Accepter que trois tests automatiques suivent les retours que tu as donnés le 23 décembre 2026 sur les aperçus 02 et 07 de la planche 9.
+Accepter que quatre tests automatiques suivent les retours que tu as donnés le 23 décembre 2026 sur les aperçus 02, 06 et 07 de la planche 9.
 
 ## Contexte
 
@@ -17,7 +17,8 @@ dans le jeu. Des tests automatiques vérifient sur ces GIF que chaque correction
 d'en changer le résultat attendu sans ton accord écrit.
 
 **La question.** Tes derniers retours sont tous traités. 03, 06 et la marche recolorée sont déjà sur la page. 02 et 07 attendent à côté, parce
-que deux tests vérifient encore l'ancien état, et qu'un troisième porte l'ancien nom de l'aperçu 02.
+que deux tests vérifient encore l'ancien état, et qu'un troisième porte l'ancien nom de l'aperçu 02. Un quatrième vient d'une erreur de
+l'agent : il avait compris que tu voulais des particules de face, en 06, et les y a ajoutées, avec un test ; tu parlais de la droite.
 
 **Le premier test, à mettre à jour** :
 
@@ -42,39 +43,47 @@ classique (D-0148)`. Un test nouveau, déjà écrit, vérifie que les huit poing
 
 Il s'appelle `en 02, il se forme pendant que ses morceaux viennent de tous les côtés vers le centre (D-0148)`. Ce qu'il vérifie ne change pas.
 
+**Le quatrième test, à réduire et à renommer** :
+
+`en 06, le poing tendu, des gouttes de brume restent derrière lui, dans les quatre directions (D-0151)`
+
+Il vérifie les quatre directions. Il ne vérifie plus que la droite et la gauche, celles de tes retours, et s'appelle `en 06, de profil, le
+poing tendu, des gouttes de brume restent derrière lui, à l’opposé du coup (D-0151)`. De face, 06 redevient ce qu'il était.
+
 ## Éléments cités
 
 - D-0151@7a244ed6 — tes retours du 23 décembre, mot pour mot : 02 quater devient 02 et se disperse de tous les côtés, les poings de 07 à synchroniser.
+- D-0153@31b647c8 — ta précision du même jour : « le bas », c'était le bas du corps, pour l'image de droite.
 - D-0148@d700cc0f — tes retours précédents, du même jour, dont deux de ces tests portent le numéro dans leur nom.
 
 ## Où regarder
 
-- Les deux aperçus refaits : [a-valider/README.md](../../sources/apercus/dark-bowser/a-valider/README.md). Y vérifier que 02 se disperse de
-  tous les côtés, et que les huit poings de 07 vont ensemble.
+- Les trois aperçus refaits : [a-valider/README.md](../../sources/apercus/dark-bowser/a-valider/README.md). Y vérifier que 02 se disperse de
+  tous les côtés, que 06, de face, n'a plus de particules pendant le coup, et que les huit poings de 07 vont ensemble.
 
 ## Options
 
-- **Accepter** (la recommandation). Effort : quelques minutes de l'agent. Risque faible : les tests nouveaux surveillent ces deux corrections.
+- **Accepter** (la recommandation). Effort : quelques minutes de l'agent. Risque faible : les tests nouveaux surveillent ces corrections.
   Réversible : l'historique du dépôt garde l'ancien état.
 - **Refuser.** Effort : aucun. Risque : la page garde les aperçus que tu as demandé de changer. Réversible aussi.
 
 ## Conséquences
 
-- Si tu valides : 02 et 07 prennent leur place, les anciens 02, 02 bis et 02 ter disparaissent, les trois tests changent, et tout est fusionné.
-- Si tu refuses : la page garde les anciens 02 et 07.
+- Si tu valides : 02, 06 et 07 prennent leur place, les anciens 02, 02 bis et 02 ter disparaissent, les quatre tests changent, et tout est fusionné.
+- Si tu refuses : la page garde les anciens 02 et 07, et 06 garde ses particules de face.
 - Sans réponse : rien n'est fusionné ; les aperçus refaits restent visibles sur la branche.
 
 ## Recommandation
 
-Valider. Tu peux valider les tests et demander quand même d'autres retouches.
+Valider. Tu peux valider et demander quand même d'autres retouches, ou garder les particules de face si elles te plaisent : dis-le avec ta réponse.
 
-Vérifié : avec les deux aperçus en place, seuls les deux premiers tests échouent ; les tests nouveaux échouent sur les anciens GIF et passent
+Vérifié : avec les trois aperçus en place, seuls le premier, le deuxième et le quatrième échouent ; les tests nouveaux échouent sur les anciens GIF et passent
 sur les nouveaux.
 
 Supposé : que le rythme commun te plaise. Les images sont les mêmes ; certaines durent un peu plus longtemps, d'autres un peu moins.
 
 ## Réponses possibles
 
-- `valider` — 02 et 07 prennent leur place, et les trois tests changent.
+- `valider` — 02, 06 et 07 prennent leur place, et les quatre tests changent.
 - `refuser` — rien ne change.
 - `contexte-insuffisant` — la demande revient à l'agent, qui la réécrit.

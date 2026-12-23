@@ -17,9 +17,9 @@ ces images. Le rythme et la place : les mêmes instants que les autres direction
 
 L'humain, sur 06 (D-0151) : vers la droite, le coude part « beaucoup en arrière avant de ranger son bras, c'est normal ? », et « le bas n'émet pas de particules pendant le poing » ; vers la
 gauche, « les particules partent vers le [mot manquant] pendant le coup de poings alors qu'avec l'inertie ça fait bizarre », lu « vers le bas » : elles tombaient droit. Le coude est sur la
-planche (`g12c`, 14) ; cette image laisse la place à la pose neutre. « Le bas » est la
-direction de face : la brume et les gouttes de `g01:h` y dépassent maintenant sous la carapace, le poing tendu ; vers la droite, où il en manquait aussi, elles restent derrière lui ; vers la gauche, la
-brume penche derrière lui. Sur la page.
+planche (`g12c`, 14) ; cette image laisse la place à la pose neutre. « Le bas » est
+celui du corps, vers la droite (D-0153) : des gouttes de `g01:h` y restent derrière lui, le poing tendu ; vers la gauche, la brume penche derrière lui. De face, des gouttes ajoutées à tort s'en vont avec
+D-0152 : cette version attend dans `sources/apercus/dark-bowser/a-valider/`.
 
 ## Fait quand
 
