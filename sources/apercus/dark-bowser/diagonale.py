@@ -117,29 +117,39 @@ EPAIS = 3      # px de noir, au moins, dans les deux sens : un bracelet et ses c
 RESTE = 6      # pixels de bleu, au plus : ce qui reste d'une jambe
 
 
-def degager(t):
+# Le poing qui frappe, en bd, et au retour l'autre, à côté du ventre : un point de lui, par frame. Il passe devant la jambe, dont un liseré restait
+# entre lui et le vide : des points bleus sous le poing, pendant le coup (D-0161)
+POINGS = {("b016_04", 7): (33, 40), ("b016_12", 1): (48, 42), ("b016_12", 8): (36, 42), ("b016_12", 9): (50, 42)}
+AUTOUR = 5         # px
+LISERE = 12        # pixels de ce liseré, au plus
+
+
+def degager(t, poing):
     """Le vide entre le ventre et le bras du fond, net : la jambe du classique y passait, et l'ôter laissait des points bleu nuit et des bouts de
     trait, jamais les mêmes d'une image à l'autre (« quelques pixels parasites dans l'espace vide entre le bras et le corps », D-0160). Autour de lui,
-    un trait borde une couleur, ou il est d'un bracelet ; et une fente d'un pixel se ferme."""
+    un trait borde une couleur, ou il est d'un bracelet ; et une fente d'un pixel se ferme. De même sous le poing qui frappe, ce masque-là."""
     t = t.copy()
     plein = t[..., 3] > 0
     dessus = np.cumsum(plein, 0) > 0
     cote = lambda m: (np.cumsum(m, 1) > 0) & (np.cumsum(m[:, ::-1], 1)[:, ::-1] > 0)
     bas = np.nonzero(plein.any(1))[0].max()
     creux = [c for c in taches(~plein & dessus & cote(plein), coins=False) if len(c) >= CREUX * CREUX and max(y for y, _ in c) > bas - BAS]
-    if not creux:
+    if not creux and not poing.any():
         return t
-    ici = elargir(dos.masque([p for c in creux for p in c], plein), CREUX)
+    ici = elargir(dos.masque([p for c in creux for p in c], plein), CREUX) if creux else np.zeros_like(plein)
+    ys = np.nonzero(poing.any(1))[0]
+    dessous = elargir(poing, AUTOUR) & (np.arange(len(t))[:, None] > ys.mean() if len(ys) else False)
+    ici |= dessous
     sombre = des_couleurs(t, dos.TRAITS + profil.BLEUES[-1:])
-    bleu = des_couleurs(t, profil.BLEUES[:-1])
+    bleu, lisere = des_couleurs(t, profil.BLEUES[:-1]), np.zeros_like(plein)
     for tache in taches(bleu, coins=False):
-        if len(tache) <= RESTE:
-            m = dos.masque(tache, bleu)
-            if (m & ici).any():
-                sombre |= m
+        m = dos.masque(tache, bleu)
+        if len(tache) <= RESTE and (m & ici).any() or len(tache) <= LISERE and (m & dessous).any():
+            sombre |= m
+            lisere |= m & dessous
     t[sombre & ici & ~des_couleurs(t, dos.TRAITS)] = (*NOIR, 255)
     couleur = plein & ~sombre
-    noir, blocs = sombre | des_couleurs(t, dos.REBORD), np.ones_like(plein)
+    noir, blocs = sombre & ~lisere | des_couleurs(t, dos.REBORD), np.ones_like(plein)
     for i in range(EPAIS):
         for j in range(EPAIS):
             blocs &= np.roll(noir, (-i, -j), (0, 1))
@@ -178,7 +188,7 @@ COUPES = {
     ("b016_04", 7): ([(0, 43), (10, 43), (12, 47), (24, 48), (25, 46), (27, 47), (29, 48), (31, 50), (34, 50), (39, 49), (41, 47), (43, 44), (45, 42), (62, 42)], (13, 46), (40, 48), (27, 54)),
     ("b016_12", 1): ([(0, 45), (4, 45), (8, 46), (26, 47), (30, 50), (36, 49), (44, 50), (46, 53), (62, 53)], (6, 45), (42, 49), (26, 54)),
     ("b016_12", 2): ([(0, 45), (4, 45), (8, 46), (24, 47), (28, 49), (36, 50), (42, 50), (46, 54), (66, 55)], (7, 45), (43, 50), (26, 54)),
-    ("b016_12", 3): ([(0, 45), (5, 45), (9, 46), (25, 47), (29, 49), (37, 50), (43, 50), (47, 54), (68, 55)], (8, 45), (44, 50), (27, 54)),
+    ("b016_12", 3): ([(0, 45), (5, 45), (9, 46), (25, 47), (29, 49), (37, 50), (45, 50), (47, 54), (68, 55)], (8, 45), (44, 50), (27, 54)),
     ("b016_12", 8): ([(0, 41), (13, 41), (15, 44), (17, 48), (28, 49), (31, 51), (41, 51), (44, 47), (50, 44), (62, 44)], (16, 47), (48, 46), (29, 55)),
     ("b016_12", 9): ([(0, 41), (11, 41), (13, 46), (16, 46), (18, 54), (29, 54), (33, 51), (36, 51), (40, 49), (44, 47), (46, 44), (50, 45), (62, 45)], (18, 52), (46, 46), (30, 56)),
     ("b016_12", 10): ([(0, 41), (10, 41), (12, 46), (14, 46), (15, 53), (27, 53), (30, 50), (33, 50), (37, 47), (40, 45), (42, 42), (44, 41), (46, 48), (62, 48)], (15, 51), (38, 47), (28, 55)),
@@ -210,6 +220,7 @@ def derriere(trainee, taille, gauche, droite, etire, monte):
         ys = np.nonzero(colonne[:, 3])[0]
         toile[gauche[1] + ys - profil.TRAINEE - round(monte * (u / long) ** 2), gauche[0] + u] = colonne[ys]
     toile[des_couleurs(toile, dos.TRAITS + profil.BLEUES[-1:])] = 0   # son trait, refait plus bas : étirée, il s'y redit en dents
+    lisser(toile, gauche[0] + round(BOUT_CLAIR * long))
     plein = toile[..., 3] > 0
     tronc = plein.any(0) & ~plein & (yy > np.interp(xx, *zip(gauche, droite))) & (np.cumsum(plein, 0) == 0) & (xx <= droite[0])
     sombre = plein & (xx < gauche[0] + BOUT_CLAIR * long) | tronc   # le bout, plus clair, n'a pas de trait sur la planche
@@ -217,14 +228,32 @@ def derriere(trainee, taille, gauche, droite, etire, monte):
     return toile, tronc
 
 
+POINTE = 4         # px
+
+
+def lisser(toile, fin):
+    """Le dessous de la traîne, jusqu'à la colonne fin, d'une seule courbe : il descend, puis remonte, et son plus bas a POINTE px de large au moins.
+    Étirée et courbée, elle y laissait un pixel de plus ou de moins, dont le trait faisait des points sous le poing (D-0161)."""
+    plein = toile[..., 3] > 0
+    xs = np.nonzero(plein.any(0))[0]
+    xs = xs[xs < fin]
+    bas = len(toile) - 1 - np.argmax(plein[::-1, xs], 0)
+    lisse = np.minimum(np.maximum.accumulate(bas), np.maximum.accumulate(bas[::-1])[::-1])
+    while (lisse == lisse.max()).sum() < POINTE:
+        lisse[lisse == lisse.max()] -= 1
+    for x, y, neuf in zip(xs, bas, lisse):
+        toile[y + 1:neuf + 1, x] = toile[y, x]
+        toile[neuf + 1:, x] = 0
+
+
 PENOMBRE = 3       # px au-dessus de la coupe
 
 
-def entiere(im, nom, i, bord):
-    """Le masque de cette main (MAINS), et de son trait ; vide où elle n'est pas dite."""
+def entiere(im, nom, i, bord, mains=MAINS):
+    """Le masque de cette main, dans mains, et de son trait ; vide où elle n'est pas dite."""
     m = np.zeros(im.shape[:2], bool)
-    if (nom, i) in MAINS:
-        x, y = MAINS[nom, i]
+    if (nom, i) in mains:
+        x, y = mains[nom, i]
         m[y + bord, x + bord] = True
         m = recolorer.tenant(des_couleurs(im, profil.BLEUES), m)
         m |= elargir(m, 1) & des_couleurs(im, dos.TRAITS)
@@ -251,15 +280,15 @@ def de_face(im, nom, i, bord, fantome, penche, trainee, etire, monte):
     en miroir : la traîne part à droite."""
     miroir = nom in ("b016_04", "b016_12")
     ligne, gauche, droite, pointe = COUPES[nom, i]
-    main = entiere(im, nom, i, bord)
+    main, poing = entiere(im, nom, i, bord), entiere(im, nom, i, bord, POINGS)
     im = ombrer(im, ligne, bord, main)
     if miroir:
         large = im.shape[1] - 2 * bord - 1
         retourne = lambda p: (large - p[0], p[1])
-        im, main, ligne, gauche, droite, pointe = im[:, ::-1], main[:, ::-1], [retourne(p) for p in ligne[::-1]], retourne(droite), retourne(gauche), retourne(pointe)
+        im, main, poing, ligne, gauche, droite, pointe = im[:, ::-1], main[:, ::-1], poing[:, ::-1], [retourne(p) for p in ligne[::-1]], retourne(droite), retourne(gauche), retourne(pointe)
     pose = functools.partial(derriere, etire=etire, monte=monte)
     t = profil.flotter(im, nom, i, bord, fantome, penche or 0, trainee if penche is None else None, (ligne, gauche, droite, pointe), pose, main)
-    t = degager(nettoyer(t))
+    t = degager(nettoyer(t), poing)
     x, y = profil.bout(trainee)
     x, y = gauche[0] + bord + round(etire * (profil.JOINT - x)), gauche[1] + bord + y - profil.TRAINEE - monte
     return (t[:, ::-1], (t.shape[1] - 1 - x, y)) if miroir else (t, (x, y))

@@ -10,8 +10,13 @@ et les dents restent gris ou blancs : ils le sont aussi dans 08. 08 s'en va, et 
 
 Fait (J-2026-12-23-AB, `souffle.py`) : sur la page, en 08.
 
+L'humain, sur 08 (D-0161) : « bug bizarre a la fin de l'animation ou ses cheveux bougent d'un coup et il se fige, pourquoi ne pas juste avoir fait l'equivalent de l'ancien 9 mais avec les pics et ventre de bonne
+couleur ? » C'en était l'équivalent, image pour image, à une chose près : la rangée beige était découpée au pas de 103 px au lieu de 102, et il sautait de 5 px en recommençant. La crête qui se redresse d'une image à
+l'autre, puis l'arrêt de 600 ms, l'ancien 09 les avait déjà. Fait (J-2026-12-23-AD) : le pas corrigé, deux images créées pour la crête, et il flotte avant et après, en boucle.
+
 ## Fait quand
 
 - [x] l'aperçu qui aspire puis souffle n'a plus un pic ni un ventre gris, d'un bout à l'autre, le rebord de la carapace, les clous et les griffes inchangés ; un test le montre
 - [x] l'aperçu qui lève seulement la tête est retiré, les autres renumérotés, la page à jour
+- [x] à la fin, la crête se relève peu à peu, il ne se fige plus ni ne saute ; un test le montre
 - [ ] l'humain l'a vu et dit s'il le garde

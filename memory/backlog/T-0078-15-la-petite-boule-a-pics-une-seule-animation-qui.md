@@ -9,6 +9,9 @@ l'autre. La petite a donc deux rangées complètes, vers la gauche et vers la dr
 
 Fait (J-2026-12-23-AB) : sur la page, en 14.
 
+L'humain (D-0161) : « 14 serait dur a faire dans toutes les directions ? » Non : la grosse boule (12) a les mêmes dessins dans les huit directions, et la petite en est la réduction. Essayé, sans le garder : la grosse,
+réduite d'un calcul, est déjà reconnaissable, pics en place ; ses lignes et le tour des pics se perdent, et seraient à redessiner, ceux de la petite servant de modèle. Six directions de trois images. À lui de dire s'il la veut.
+
 ## Fait quand
 
 - [x] l'aperçu montre la petite boule qui roule en trois images, à gauche et à droite, les mêmes en miroir ; un test le montre

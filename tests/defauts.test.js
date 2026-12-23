@@ -1018,6 +1018,79 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    it('en 06, vers le bas-droite, rien ne traîne sous le poing pendant le coup : ni liseré bleu, ni dent sous la traînée (D-0161)', () => {
+        const bleus = new Set([0x183152, 0x294173, 0x31529c, 0x4162bd, 0x627bc5]);
+        for (const im of entre('bd', 920, 1840)) {
+            const { l, pixels, t } = im;
+            const bas = Math.max(...[...pixels].flatMap((p, i) => (TRAITS.has(p) ? [Math.floor(i / l)] : [])));
+            const ou = (i) => [i % l, Math.floor(i / l)];
+            // le poing : la plus grande tache des bleus les plus clairs dans la moitié droite du bas
+            const poing = taches(l, [...pixels].flatMap((p, i) => (bleus.has(p) && p !== 0x183152 && ou(i)[1] > bas - 24 && ou(i)[0] > l / 2 ? [i] : [])))
+                .sort((a, b) => b.filter((i) => pixels[i] === 0x627bc5).length - a.filter((i) => pixels[i] === 0x627bc5).length)[0];
+            const milieuDuPoing = poing.reduce((s, i) => s + ou(i)[1], 0) / poing.length;
+            const pres = (i) => poing.some((j) => Math.abs(ou(i)[0] - ou(j)[0]) <= 5 && Math.abs(ou(i)[1] - ou(j)[1]) <= 5);
+            const liseres = taches(l, [...pixels].flatMap((p, i) => (bleus.has(p) ? [i] : []))).filter((q) => q.length <= 12 && q.some((i) => ou(i)[1] > milieuDuPoing && pres(i)));
+            expect(liseres.map((q) => ou(q[0])), `à ${t} ms, un liseré`).toEqual([]);
+            if (t <= 1040 || t > 1760) continue;
+            // le dessous, colonne par colonne, du bout de la traînée au bracelet : il descend, puis remonte, sans une dent
+            const dessous = Array.from({ length: l }, (_, x) => Array.from({ length: bas + 1 }, (_, y) => y).findLast((y) => TRAITS.has(pixels[y * l + x])) ?? -1);
+            const trainee = dessous.slice(Math.floor(l / 2) - 16, Math.min(...poing.map((i) => ou(i)[0])) - 10);
+            const plusBas = trainee.lastIndexOf(Math.max(...trainee));
+            expect(trainee.slice(1, plusBas + 1).every((y, i) => y >= trainee[i]) && trainee.slice(plusBas + 1).every((y, i) => y <= trainee[plusBas + i]), `à ${t} ms : ${trainee}`).toBe(true);
+        }
+    });
+
+    it('en 08, sa crête se relève peu à peu quand il a soufflé, et il se remet à flotter sans se figer ni sauter (D-0161)', () => {
+        for (const [k, sens] of [[1, 1], [2, -1]]) {
+            const suite = caseDe(nomme('aspire-et-souffle.gif'), k);
+            // de combien la crête penche en arrière : sa pointe, le pixel sombre le plus haut, comptée depuis l'œil
+            const penche = suite.map((im) => {
+                const i = im.pixels.findIndex((p) => TRAITS.has(p));
+                return sens * ((i % im.l) - oeil(im)[0]);
+            });
+            // l'ancien 09 et 08 d'avant passaient de 19 px à 8 d'une image à la suivante, à la fin
+            const fin = penche.slice(-6);
+            for (const [i, p] of fin.slice(1).entries()) expect(fin[i] - p, `case ${k} : ${fin}`).toBeLessThanOrEqual(7);
+            expect(fin[0] - fin.at(-1)).toBeGreaterThan(14);
+            // il ne se fige pas : aucune image ne se tient plus de deux temps
+            expect(Math.max(...suite.map((im) => im.duree))).toBeLessThanOrEqual(160);
+            // il part de lui qui flotte, et y revient : la première et la dernière image sont deux des siennes, l'une après l'autre
+            const flotte = dePlanche('g08b')[0].map((im) => dessin(im));
+            const [premiere, derniere] = [suite[0], suite.at(-1)].map((im) => flotte.indexOf(dessin(im, sens)));
+            expect([derniere, premiere]).toEqual([3, 4]);
+            // et de la dernière à la première, son œil ne bouge que comme en 03
+            const [a, b] = [oeil(suite.at(-1)), oeil(suite[0])];
+            expect(Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]))).toBeLessThanOrEqual(2);
+        }
+    });
+
+    it('en 15, toutes les images de 11 puis celles de 10, reliées par deux images créées, les pieds posés au même endroit (D-0161)', () => {
+        const suite = caseDe(nomme('se-pose-puis-rugit.gif'), 1);
+        const vues = suite.map((im) => dessin(im));
+        const [pose, cri] = ['se-pose-sur-ses-jambes.gif', 'rugit-debout.gif'].map((nom) => caseDe(nomme(nom), 1).map((im) => dessin(im)));
+        const debut = vues.indexOf(pose[0]);
+        expect(vues.slice(debut, debut + pose.length)).toEqual(pose);
+        const rugit = vues.indexOf(cri[0]);
+        for (const tour of [0, 1, 2]) expect(vues.slice(rugit + tour * cri.length, rugit + (tour + 1) * cri.length)).toEqual(cri);
+        // les deux images créées avant le cri, puis les mêmes après, à l'envers ; aucune n'est sur la planche, aucune n'a une couleur du classique
+        const liens = vues.slice(rugit - 2, rugit);
+        expect(vues.slice(-3, -1)).toEqual([...liens].reverse());
+        const connues = new Set([...pose, ...cri, ...caseDe('05-debout.gif', 7).map((im) => dessin(im))].flatMap((im) => im.split(' ').map((q) => q.split(',')[2])));
+        for (const lien of liens) {
+            expect([...pose, ...cri]).not.toContain(lien);
+            expect(lien.split(' ').map((q) => q.split(',')[2]).filter((c) => !connues.has(c))).toEqual([]);
+        }
+        // les bras s'écartent à chaque pas, et les pieds ne bougent pas, de la pose à la fin
+        const boites = suite.map(etendue);
+        const large = (n) => boites[n].droite - boites[n].gauche;
+        expect(large(rugit - 3)).toBeLessThan(large(rugit - 2));
+        expect(large(rugit - 2)).toBeLessThan(large(rugit - 1));
+        expect(large(rugit - 1)).toBeLessThan(large(rugit));
+        const poses = boites.slice(debut + pose.length - 1);
+        expect(new Set(poses.map((b) => b.bas)).size).toBe(1);
+        for (const b of poses) expect(Math.abs(b.gauche + b.droite - poses[0].gauche - poses[0].droite)).toBeLessThanOrEqual(2);
+    });
+
     it('aucun aperçu de la planche 9 n’est plus large que la colonne de la page, qui le réduirait (D-0114, D-0154)', () => {
         const dossier = join(APERCUS, 'dark-bowser');
         const larges = readdirSync(dossier).filter((f) => f.endsWith('.gif') && readFileSync(join(dossier, f)).readUInt16LE(6) > 720);

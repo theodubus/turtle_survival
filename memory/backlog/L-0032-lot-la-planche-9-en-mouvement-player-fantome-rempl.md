@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078 · utilisation-début : 29 % @ 2026-12-23T23:30:00Z, 88 % @ 2026-12-28T14:00:00Z
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079 · utilisation-début : 95 % @ 2026-12-23T23:30:00Z, 97 % @ 2026-12-28T14:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -35,6 +35,8 @@ Dixième tour (D-0159), D-0158 validée et T-0075 close : 06 (T-0072) et la culb
 Onzième tour (D-0160) : le lot reprend, avec 03 (T-0064), 06 (T-0072), 08 et 09 réunis aux couleurs beiges (T-0077) et 15, une seule animation (T-0078).
 
 Onzième tour traité (J-2026-12-23-AB) : le lot attend le retour de l'humain sur la page (T-0065).
+
+Douzième tour (D-0161) traité (J-2026-12-23-AD) : 06 (T-0072), 08 (T-0077), un bonus, 15 (T-0079) ; le lot attend le retour de l'humain sur la page (T-0065), et s'il veut 14 dans toutes les directions (T-0078).
 
 ## Revues
 
