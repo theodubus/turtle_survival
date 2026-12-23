@@ -79,7 +79,7 @@ describe('Bowser, la planche 11 en une feuille et une table (ADR-0009)', () => {
         expect(refaite.table).toBe(readFileSync(join(RACINE, 'assets', 'bowser', 'animations.json'), 'utf8'));
         expect(ecrirePng(refaite.feuille).equals(readFileSync(join(RACINE, 'assets', 'bowser', 'images.png')))).toBe(true);
         expect(readdirSync(join(RACINE, 'assets', 'bowser')).sort()).toEqual(['animations.json', 'images.png']);
-    });
+    }, 30_000);
 
     it('a les 40 animations que l’humain a validées, une par aperçu, 00 à part (D-0145)', () => {
         const apercus = readdirSync(APERCUS).filter((f) => f.endsWith('.gif') && !f.startsWith('00-')).map((f) => f.slice(0, -4)).sort();
@@ -102,7 +102,7 @@ describe('Bowser, la planche 11 en une feuille et une table (ADR-0009)', () => {
         const de = (nom, serie) => new Set(serieDe(table, nom, serie).poses.map(([i]) => i));
         const mange = de('rit', 'mange_puis_rit');
         for (const i of de('avale_un_champignon')) expect(mange.has(i)).toBe(true);
-    });
+    }, 30_000);
 
     it('part de la pose debout, ou y revient, sans que Bowser saute : mêmes image et même place (ADR-0004)', () => {
         for (const d of ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']) {

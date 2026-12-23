@@ -126,7 +126,7 @@ describe('le chercheur de défauts des aperçus', () => {
         // la pointe de brume avec lui, comme dans le coup de poing validé du classique, et la planche le fait reculer quand il
         // arme, avancer quand il frappe ; la marche, comme celle du classique
         expect(trouves).toEqual(['02bis décentré 1', '02bis décentré 2', '02bis décentré 3', '06 glisse 1', '06 glisse 2', '06 glisse 3', '06 glisse 4', '07 glisse 1', 'essai glisse 7', 'essai glisse 9']);
-    });
+    }, 30_000);   // il lit tous les GIF : plus de 5 s dans la CI
 
     // Une case d'un aperçu de la planche 9, comptée depuis 1, en rangées, de gauche à droite.
     const caseDe = (fichier, k) => {
