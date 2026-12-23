@@ -226,6 +226,18 @@ describe('le chercheur de défauts des aperçus', () => {
             expect(l.length).toBeGreaterThan(64);
         }
         expect(Math.max(...debout.slice(62))).toBe(41);
+        // rien ne reste de la queue sur le rebord blanc, ni d'une jambe sous la carapace quand le bras droit est levé
+        let t = 0;
+        for (const im of caseDe('06-coup-de-poing-en-flottant.gif', 1)) {
+            const haut = bords(im).findIndex(Boolean);
+            const bruns = [...im.pixels].filter((p, i) => i >= (haut + 58) * im.l && p >= 0 && (p >> 16) > (p & 255) + 5);
+            expect(bruns.length, `à ${t} ms`).toBe(0);
+            if (t >= 320 && t < 960) {
+                const gauche = bords(im).slice(haut + 47, haut + 61).map((b) => b[0]);
+                expect(gauche, `à ${t} ms`).toEqual([...gauche].sort((u, v) => u - v));
+            }
+            t += im.duree;
+        }
     });
 
     it('en 02 ter, version 2, les particules des morceaux, celles de la planche, naissent à leur place (D-0146)', () => {

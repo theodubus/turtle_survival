@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : en cours · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071 · utilisation-début : 1 % @ 2026-12-23T13:00:00Z, 58 % @ 2026-12-28T14:00:00Z
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071 · utilisation-début : 1 % @ 2026-12-23T13:00:00Z, 58 % @ 2026-12-28T14:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -61,3 +61,6 @@ Commits : 11744ac..b5263e0
 ### Passe 7 — 2026-12-23
 
 Commits : e58aa51..8a8526b
+- Bloquant : 06 de dos gardait un bout de jambe sous la carapace, deux images, et la pique de la queue sur le rebord blanc
+- Bloquant : la page disait encore que le poing levé passe sous la mâchoire sans son avant-bras, que le lot remet
+- Ouvre : rien

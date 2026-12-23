@@ -45,18 +45,25 @@ def carapace(im):
 
 def sans_jambes(im):
     """La frame de dos sans ses jambes ni sa queue : les taches de couleur, hors de la carapace, qui descendent aussi bas que
-    son rebord, et les griffes ; puis leur trait, où il ne borde plus rien."""
+    son rebord, les griffes, et les bouts de peau qu'on voit d'une jambe derrière lui ; puis leur trait, où il ne borde plus
+    rien. La pique de la queue, qui passe devant le rebord, laisse sa place au blanc d'à côté."""
     dedans, (_, bas) = carapace(im)
     plein, trait = im[..., 3] > 0, des_couleurs(im, TRAITS)
     jambes = np.zeros_like(plein)
     for tache in taches(plein & ~trait & ~dedans, coins=False):
         ys = [y for y, _ in tache]
-        if max(ys) >= bas - 2 or (len(tache) <= CLOU and min(ys) >= bas - 8):
+        peau = all(int(im[y, x, 2]) > int(im[y, x, 0]) + 50 for y, x in tache)   # bleue, et non le gris d'un clou de bracelet
+        if max(ys) >= bas - 2 or (len(tache) <= CLOU and min(ys) >= bas - (JAMBES if peau else 8)):
             jambes |= masque(tache, jambes)
     reste = (plein & ~trait & ~jambes) | dedans
     bas_du_corps = np.arange(len(im))[:, None] >= bas - JAMBES
     libre = trait & ~dedans & bas_du_corps & ~elargir(reste, 1)
     sortie = im.copy()
+    rebord = des_couleurs(im, REBORD)
+    for y in range(bas - 2, bas + 1):
+        for x in np.nonzero(dedans[y] & ~rebord[y] & (im[y, :, 0] > im[y, :, 2]))[0]:   # brun : la pique de la queue
+            blancs = np.nonzero(rebord[y])[0]
+            sortie[y, x] = im[y, blancs[np.abs(blancs - x).argmin()]]
     # le bracelet, un noir épais, reste : seul s'en va le trait à deux pixels au plus des jambes
     sortie[jambes | (libre & elargir(jambes, 2))] = 0
     while (seul := libre & (sortie[..., 3] > 0) & (sum(cotes(sortie[..., 3] > 0)) <= 1)).any():

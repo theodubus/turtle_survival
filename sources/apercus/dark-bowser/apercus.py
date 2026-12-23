@@ -464,7 +464,7 @@ def ecrire_page(dossier):
                    "Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la\n"
                    "tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit\n"
                    "celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, rien ne dépasse de la\n"
-                   "mâchoire : le poing du fond, quand il se lève, passe dessous sans son avant-bras. De dos, la crête est la\n"
+                   "mâchoire : le poing du fond, quand il se lève, passe dessous, son avant-bras dans l'ombre, noir. De dos, la crête est la\n"
                    "sienne, fine. Le corps prend ses couleurs des frames que les deux Bowser ont en commun. Au centre, la vraie\n"
                    "marche de dos de Dark Bowser, pour comparer à h.\n\n"
                    "### Le ventre, de face\n\n"
