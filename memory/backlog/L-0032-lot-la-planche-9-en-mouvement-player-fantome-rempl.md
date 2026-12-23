@@ -92,3 +92,8 @@ Commits : 390e607..1e02e64
 - Bloquant : 06 de face, « le bas », n'avait toujours pas de particules, le poing tendu ; écarté depuis, l'humain parlait bien du bas du corps, vers la droite (D-0153)
 - Bloquant : la page disait encore noir l'avant-bras de la marche, passé en bleu, et de 07 qu'il a le rythme du classique
 - Ouvre : rien
+
+### Passe 11 — 2026-12-23
+
+Commits : 14526e4..1eaa872
+- Ouvre : rien
