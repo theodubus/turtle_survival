@@ -28,6 +28,8 @@ Le même jour, huitième tour (D-0155) traité, avec T-0074, le même coup de po
 
 Le même jour, neuvième tour (D-0157), D-0156 validée : le lot reprend, avec 06 (T-0072) et la boule dans les huit directions (T-0075).
 
+Neuvième tour traité (J-2026-12-23-W) : le lot attend D-0158, pour un test, et le retour de l'humain (T-0065).
+
 ## Revues
 
 ### Passe 1 — 2026-12-05

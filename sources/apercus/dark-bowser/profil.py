@@ -33,9 +33,9 @@ COUPES = {
 MEMES = {("b016_07", 4): (3, 0), ("b016_07", 5): (3, 0), ("b016_07", 7): (6, -1), **{("b016_15", k): (1, 0) for k in range(2, 7)}}
 
 
-def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pente=0, recul=0):
+def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose=None):
     """La frame i, peinte, bord px vides autour, sans ses jambes, sur la pointe de brume de fantome, penchée de penche px ; ou, avec
-    trainee, sur cette traîne-là, couchée derrière lui (coucher). coupe : la sienne, quand elle n'est pas dans COUPES."""
+    trainee, sur cette traîne-là, que pose met derrière lui (coucher, si elle n'est pas dite). coupe : la sienne, quand elle n'est pas dans COUPES."""
     comme, dx = MEMES.get((rangee, i), (i, 0))
     ligne, gauche, droite, pointe = coupe or COUPES[rangee, comme]
     yy, xx = np.indices(im.shape[:2]) - bord
@@ -55,7 +55,7 @@ def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pent
     toile = decaler(toile, x + dx + bord - x0, y + bord - bas - 2)[:im.shape[0], :im.shape[1]].copy()
     toile[yy < y] = 0
     if trainee is not None:
-        toile, tronc = coucher(trainee, im.shape, (gauche[0] + bord + dx, gauche[1] + bord), (droite[0] + bord + dx, droite[1] + bord), pente, recul)
+        toile, tronc = (pose or coucher)(trainee, im.shape, (gauche[0] + bord + dx, gauche[1] + bord), (droite[0] + bord + dx, droite[1] + bord))
     # le trait, d'un côté et de l'autre du corps, puis son ombre
     for y in np.nonzero(tronc.any(1))[0]:
         xs = np.nonzero(tronc[y])[0]
@@ -156,15 +156,15 @@ def couchee(im):
     return seule
 
 
-def coucher(trainee, taille, gauche, droite, pente=0, recul=0):
-    """La traîne, en miroir, sur une toile de cette taille : son joint au bout gauche du bas du corps, à recul px vers la droite, son dessus
-    arrondi depuis le bout droit, avec son trait ; pente, de combien elle monte par pixel vers la droite. Et le tronc qui la relie au corps, à peindre."""
+def coucher(trainee, taille, gauche, droite):
+    """La traîne, en miroir, sur une toile de cette taille : son joint au bout gauche du bas du corps, son dessus arrondi
+    depuis le bout droit, avec son trait. Et le tronc qui la relie au corps, à peindre."""
     toile = np.zeros(taille, np.uint8)
     ys, xs = np.nonzero(trainee[..., 3])
-    toile[gauche[1] + ys - TRAINEE - np.round(pente * (JOINT - xs)).astype(int), gauche[0] + JOINT - xs + recul] = trainee[ys, xs]
+    toile[gauche[1] + ys - TRAINEE, gauche[0] + JOINT - xs] = trainee[ys, xs]
     yy, xx = np.indices(taille[:2])
     # le bas du corps, puis le dos, qui rejoint le dessus du bout de la traîne
-    fin = (gauche[1] + BAS_DU_DOS - pente * (droite[0] + DOS[-1][0] - gauche[0] - recul) - droite[1]) / DOS[-1][1]
+    fin = (gauche[1] + BAS_DU_DOS - droite[1]) / DOS[-1][1]
     dessus = np.floor(np.interp(xx, *zip(gauche, *((droite[0] + a, droite[1] + b * fin) for a, b in DOS))))
     toile[yy <= dessus] = 0
     plein = toile[..., 3] > 0

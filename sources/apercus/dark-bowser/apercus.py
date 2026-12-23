@@ -5,7 +5,7 @@
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames>
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames11>
 #   python3 sources/apercus/dark-bowser/apercus.py <frames> <frames11> <sortie> [début de nom de GIF…]
-# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, diagonale.py, poing.py, profil.py).
+# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, diagonale.py, poing.py, profil.py), et de 13 (boule.py).
 # Une action réunit les morceaux de rangées qui la font, même loin l'un de l'autre sur la planche :
 # un coup de poing, c'est l'armer, le tenir, frapper et revenir. Chaque morceau se cale sur la
 # frame déjà posée qui lui ressemble le plus, au mieux de leur superposition, sauf où la planche dit elle-même sa place
@@ -16,7 +16,7 @@
 import functools, json, os, sys
 import numpy as np
 from PIL import Image, ImageOps
-import biais, diagonale, dos, poing, profil
+import biais, boule, diagonale, dos, poing, profil
 from cases import HUIT, IMAGE, gif
 
 A, ONZE, OUT = sys.argv[1:4]
@@ -106,8 +106,11 @@ ACTIONS = [
      "action", [("b", "b · 17a 18a 18b 18c 18d 20a 20b", [T("g17a"), T("g18a"), T("g18b"), T("g18c"), T("g18d"), T("g20a"), T("g20b")], False)]),
     # 19a tient quatre directions, trois frames chacune : les frames de la boule du classique (b073_01 et b073_03 de la planche 11, à l'envers en b et g),
     # et 17b celles de sa culbute de face (b073_21). Deux animations, que l'aperçu enchaînait de lui-même : la planche n'a pas d'image de l'une à l'autre (D-0155)
-    ("13-boule-a-pics", "Museau beige : la boule à pics, qui roule, quatre directions",
-     "boucle", [("h", "h · 19a, 1 à 3", [T("g19a", 1, 3)], False), ("g", "g · 19a, 10 à 12", [T("g19a", 10, 12)], False),
+    # de trois quarts : « tu saurais la faire dans toutes les directions ? » (D-0157)
+    ("13-boule-a-pics", "Museau beige : la boule à pics, qui roule, dans les huit directions",
+     "boucle", [("h", "h · 19a, 1 à 3", [T("g19a", 1, 3)], False),
+                *((d, f"{d} · créé : {boule.DIAGONALES[d][0]}", f"boule {d}", False) for d in ("hd", "hg", "bd", "bg")),
+                ("g", "g · 19a, 10 à 12", [T("g19a", 10, 12)], False),
                 ("d", "d · 19a, 4 à 6", [T("g19a", 4, 6)], False), ("b", "b · 19a, 7 à 9", [T("g19a", 7, 9)], False)]),
     ("14-culbute", "Museau beige : culbute, roulé sur lui-même, de face",
      "boucle", [("b", "b · 17b", [T("g17b")], False)]),
@@ -299,15 +302,15 @@ def assembler(miroir):
 
 
 # Le coup de poing de dos, image par image au rythme de moitié de 06 : (rangée, frame, combien d'images de 40 ms, de combien de
-# px la pointe de brume penche, de combien il descend, et combien de fois elle est plus longue). Elle penche à l'opposé du bras armé, puis du côté d'où il frappe, comme
-# de face (g10b, g11) ; le poing armé, puis tendu, il monte et descend d'un pixel, comme de profil (g13b, g13c). Armé, tendu et
+# px la pointe de brume penche, de combien il descend, et combien de fois elle est plus longue). Elle penche à l'opposé du bras armé, comme
+# de face (g10b), puis tombe droit, à l'opposé du coup (D-0157) ; le poing armé, puis tendu, il monte et descend d'un pixel, comme de profil (g13b, g13c). Armé, tendu et
 # de retour aux mêmes images que les autres (D-0142, D-0144). Il frappe vers le haut : tant que le poing est tendu, la brume s'étire vers le
 # bas et ses gouttes restent derrière lui, comme de profil (« des particules qui prennent l'inertie pour haut », D-0155).
 POING_DE_DOS = [("g24b", 1, 2, -1, 0, 1), ("g24b", 2, 2, -3, 0, 1), ("g24b", 3, 2, -4, 1, 1), ("g24b", 4, 2, -5, 1, 1), ("g24b", 5, 2, -5, 0, 1), ("g24b", 6, 2, -6, 1, 1),
-                ("g24b", 7, 2, -6, 0, 1), ("g24b", 6, 2, -6, 1, 1), ("g24b", 7, 2, -6, 0, 1), ("g24b", 8, 2, 0, 0, 1), ("g24c", 1, 2, 4, 0, 1.2),
-                *(("g24c", 2, 2, 5, k % 2, 1.7) for k in range(7)), ("g24d", 1, 2, 5, 0, 1.4),
-                ("g24d", 2, 2, 3, 0, 1.2), ("g24d", 3, 1, 2, 0, 1), ("g24d", 4, 2, 1, 0, 1), ("g24d", 5, 1, 0, 0, 1)]
-VERS_LE_BAS = (0.38, 0.92)   # vers où ses gouttes reculent, comme la pointe penche
+                ("g24b", 7, 2, -6, 0, 1), ("g24b", 6, 2, -6, 1, 1), ("g24b", 7, 2, -6, 0, 1), ("g24b", 8, 2, 0, 0, 1), ("g24c", 1, 2, 0, 0, 1.2),
+                *(("g24c", 2, 2, 0, k % 2, 1.7) for k in range(7)), ("g24d", 1, 2, 0, 0, 1.4),
+                ("g24d", 2, 2, 0, 0, 1.2), ("g24d", 3, 1, 0, 0, 1), ("g24d", 4, 2, 0, 0, 1), ("g24d", 5, 1, 0, 0, 1)]
+VERS_LE_BAS = (0, 1)   # vers où ses gouttes reculent : il frappe droit vers le haut (« la trainée part en diagonale », D-0157)
 
 
 def flotte_de_dos():
@@ -355,6 +358,7 @@ PLACES_DE_GAUCHE = {("b016_07", 1): (-35, -62), ("b016_07", 2): (-36, -62), ("b0
                     ("b016_07", 6): (-37, -60), ("b016_07", 7): (-37, -60), ("b016_07", 8): (-35, -60), ("b016_15", 2): (-35, -61), ("b016_15", 3): (-36, -61),
                     ("b016_15", 7): (-34, -61), ("b016_15", 8): (-35, -61), ("b016_15", 9): (-36, -61)}
 peintre = functools.cache(poing.Peintre)   # il apprend une fois, au premier aperçu qui s'en sert
+peintre_de_boule = functools.cache(boule.Peintre)
 
 
 def poing_de_gauche():
@@ -416,8 +420,13 @@ def poing_debout(direction):
     return poing.accorder_les_temps(poses, direction)
 
 
+def rouler(direction):
+    """La boule à pics qui roule de trois quarts, créée (boule.py)."""
+    return peintre_de_boule().rouler(direction)
+
+
 CREES = {"flotte de dos": flotte_de_dos, **{f"flotte {d}": functools.partial(flotte_de_biais, d) for d in ("hd", "bd", "bg", "hg")}, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite, **{f"poing {d}": functools.partial(poing_de_biais, d) for d in diagonale.COUPS},
-         **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}}
+         **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}, **{f"boule {d}": functools.partial(rouler, d) for d in boule.DIAGONALES}}
 
 
 # Par aperçu : ce qui lui manque sur la planche 9, puis ce que la planche 11, le Bowser classique, a pour le compléter, par
@@ -431,7 +440,7 @@ MANQUES = {
     "05-debout": ("il est immobile", "la respiration, debout, huit directions (03)"),
     "06-coup-de-poing-en-flottant": ("rien. La planche n'a que le profil et la face ; créés par l'aperçu : de dos et de trois quarts, le coup du classique, recoloré, sans les jambes, sur la brume de 01 ; "
                                      "vers la gauche, le sien aussi, qui frappe du bras droit, celui du fond : la planche n'a qu'un profil, l'autre en est le miroir et changeait de bras ; le poing tendu, la "
-                                     "brume étirée et ses gouttes, à l'opposé du coup, sauf de face, où elles seraient derrière lui. Partout il frappe du droit, sauf de face, où la planche "
+                                     "brume étirée et ses gouttes, à l'opposé du coup : de trois quarts face, il en cache une partie ; de face, tout. Partout il frappe du droit, sauf de face, où la planche "
                                      "frappe du gauche", "rien en flottant"),
     "07-coup-de-poing-debout": ("de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et "
                                 "les sourcils de Dark Bowser, et la jambe du fond moins sombre que chez lui", "le même coup (05, sur place), où les huit poings ne vont pas ensemble"),
@@ -443,7 +452,7 @@ MANQUES = {
                              "aperçu retiré, D-0120)"),
     "11-rugit-debout": ("les autres directions que de face", "rugir de dos (36), crier ou rugir de profil (35, 37)"),
     "12-se-pose": ("les autres directions que de face", "rien de pareil"),
-    "13-boule": ("rouler de trois quarts ; se mettre en boule et en sortir", "les mêmes images, dans les huit directions : rouler en boule (14)"),
+    "13-boule": ("se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées", "les mêmes images, dans les huit directions : rouler en boule (14)"),
     "14-culbute": ("les sept autres directions ; le passage à la boule (13), une autre animation", "les mêmes images, dans les huit directions : la culbute (15)"),
     "15-petite-boule": ("rien", "—"),
 }

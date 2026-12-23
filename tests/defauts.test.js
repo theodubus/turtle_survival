@@ -718,6 +718,86 @@ describe('le chercheur de défauts des aperçus', () => {
         expect([culbute[0], ...culbute.slice(2)].map((im) => Boolean(oeil(im)))).toEqual([true, false, false]);   // de face, puis de dos et sur le dos
     });
 
+    // les images d'une direction de 06 qui finissent après debut et au plus tard à fin, en ms, chacune avec l'heure où elle finit
+    const entre = (direction, debut, fin) => {
+        let t = 0;
+        return attend('06-coup-de-poing-en-flottant.gif', direction).map((im) => ({ ...im, t: (t += im.duree) })).filter((im) => im.t > debut && im.t <= fin);
+    };
+
+    it('en 06, vers le haut, la traînée et ses gouttes tombent droit, et non en diagonale (D-0157)', () => {
+        for (const im of entre('h', 1040, 1760)) {
+            const vues = detaches(im);
+            const [haut, bas] = [Math.min(...vues.map(([, y]) => y)), Math.max(...vues.map(([, y]) => y))];
+            expect(bas - haut).toBeGreaterThan(12);
+            const moyenne = (choisir) => vues.filter(choisir).reduce((a, [x], _, { length }) => a + x / length, 0);
+            // la moitié du bas est sous celle du haut
+            const milieuY = (haut + bas) / 2;
+            expect(Math.abs(moyenne(([, y]) => y > milieuY) - moyenne(([, y]) => y <= milieuY)), `à ${im.t} ms`).toBeLessThanOrEqual(1);
+        }
+    });
+
+    it('en 06, de trois quarts dos, son flanc est là, entre la carapace et le bras (D-0157)', () => {
+        const rebord = new Set([0xffffff, 0xe6e6e6, 0xbdc5cd]);
+        // le bras levé vers la droite, armé ; vers la gauche, le poing tendu
+        for (const [direction, sens, debut, fin] of [['hd', 1, 480, 880], ['hg', -1, 1200, 1760]]) {
+            for (const { l, pixels, t } of entre(direction, debut, fin)) {
+                const blancs = (y) => Array.from({ length: l }, (_, x) => x).filter((x) => rebord.has(pixels[y * l + x]));
+                const bas = Array.from({ length: pixels.length / l }, (_, y) => y).findLast((y) => blancs(y).length > 6);
+                // dans les rangées où le rebord remonte vers le bras, ce qui le touche, à 5 px de lui
+                for (let y = bas - 10; y <= bas - 4; y++) {
+                    const x = sens > 0 ? Math.max(...blancs(y)) : Math.min(...blancs(y));
+                    expect(pixels[y * l + x + sens * 5], `${direction}, à ${t} ms, ${bas - y} rangées au-dessus du bas`).toBeGreaterThanOrEqual(0);
+                }
+            }
+        }
+    });
+
+    it('en 06, de trois quarts face, rien d’une jambe ne sort du ventre ni ne pend sous le poing qui se lève (D-0157)', () => {
+        const [peau, ventre] = [new Set([0x4162bd, 0x627bc5]), (p) => p >= 0 && (p >> 16) > (p & 255) + 10];
+        for (const [direction, sens] of [['bg', -1], ['bd', 1]]) {
+            for (const im of entre(direction, 240, 880)) {
+                const { l, pixels, t } = im;
+                const [, y0] = oeil(im).map(Math.round);
+                const bleus = [];
+                // les rangées du ventre, sous la gueule : de son bord au vide, il n’y a que son trait et l’ombre du corps, jamais de peau claire
+                for (let y = y0 + 27; y < y0 + 32; y++) {
+                    const beiges = Array.from({ length: l }, (_, x) => x).filter((x) => ventre(pixels[y * l + x]) && Math.abs(x - l / 2) < 18);
+                    if (!beiges.length) continue;
+                    for (let x = (sens > 0 ? Math.max(...beiges) : Math.min(...beiges)) + sens; x >= 0 && x < l && pixels[y * l + x] >= 0; x += sens) if (peau.has(pixels[y * l + x])) bleus.push([x, y - y0]);
+                }
+                expect(bleus, `${direction}, à ${t} ms`).toEqual([]);
+            }
+        }
+    });
+
+    it('en 06, de trois quarts face, la traînée part derrière lui, qui la cache en partie, et non sur le côté (D-0157)', () => {
+        for (const [direction, cote] of [['bg', 1], ['bd', -1]]) {
+            for (const im of entre(direction, 1040, 1760)) {
+                const vues = detaches(im).sort(([a], [b]) => cote * (a - b));
+                const [, y0] = milieu(im, () => true);
+                // de la plus proche de lui à la plus loin, les gouttes montent ; toutes sont plus haut que le bas de son corps
+                expect(vues[0][1] - vues.at(-1)[1], `${direction}, à ${im.t} ms`).toBeGreaterThanOrEqual(4);
+                for (const [, y] of vues) expect(y - y0, `${direction}, à ${im.t} ms`).toBeLessThanOrEqual(8);
+            }
+        }
+    });
+
+    it('la boule à pics roule dans les huit directions : celles de la planche au pixel près, et celles de trois quarts sans rien des couleurs du classique (D-0157)', () => {
+        const recette = JSON.parse(readFileSync(join(APERCUS, 'dark-bowser', 'possibilites.json'), 'utf8'));
+        const planche = lirePng(readFileSync(join(APERCUS, '..', 'planches', 'dark-bowser.png')));
+        const [boule] = extraireRecette({ ...recette, animations: recette.animations.filter(({ nom }) => nom === 'g19a') }, () => planche).map((a) => a.frames);
+        const dePlanche = boule.map((f) => f.image ?? f).map(({ largeur, pixels: p }) => dessin({ l: largeur, pixels: Array.from({ length: p.length / 4 }, (_, i) => (p[4 * i + 3] ? (p[4 * i] << 16) | (p[4 * i + 1] << 8) | p[4 * i + 2] : -1)) }));
+        const suites = Object.fromEntries(HUIT.map((direction) => [direction, attend('13-boule-a-pics.gif', direction).map((im) => dessin(im))]));
+        for (const [direction, debut] of [['h', 0], ['d', 3], ['b', 6], ['g', 9]]) expect(suites[direction].map((im, i) => im === dePlanche[debut + i]), direction).toEqual([true, true, true]);
+        const siennes = new Set(dePlanche.flatMap((im) => im.split(' ').map((q) => q.split(',')[2])));
+        for (const [direction, envers] of [['hd', 'bg'], ['bd', 'hg']]) {
+            expect(new Set([...suites[direction], ...dePlanche]).size, direction).toBe(new Set(dePlanche).size + 3);
+            expect(suites[direction].flatMap((im) => im.split(' ').map((q) => q.split(',')[2])).filter((c) => !siennes.has(c)), direction).toEqual([]);
+            // vers l'opposé, les mêmes images à l'envers
+            expect(suites[envers], envers).toEqual([0, 2, 1].map((i) => suites[direction][i]));
+        }
+    });
+
     it('aucun aperçu de la planche 9 n’est plus large que la colonne de la page, qui le réduirait (D-0114, D-0154)', () => {
         const dossier = join(APERCUS, 'dark-bowser');
         const larges = readdirSync(dossier).filter((f) => f.endsWith('.gif') && readFileSync(join(dossier, f)).readUInt16LE(6) > 720);

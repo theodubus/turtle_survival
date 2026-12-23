@@ -51,7 +51,7 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
 
-- il manque : rien. La planche n'a que le profil et la face ; créés par l'aperçu : de dos et de trois quarts, le coup du classique, recoloré, sans les jambes, sur la brume de 01 ; vers la gauche, le sien aussi, qui frappe du bras droit, celui du fond : la planche n'a qu'un profil, l'autre en est le miroir et changeait de bras ; le poing tendu, la brume étirée et ses gouttes, à l'opposé du coup, sauf de face, où elles seraient derrière lui. Partout il frappe du droit, sauf de face, où la planche frappe du gauche
+- il manque : rien. La planche n'a que le profil et la face ; créés par l'aperçu : de dos et de trois quarts, le coup du classique, recoloré, sans les jambes, sur la brume de 01 ; vers la gauche, le sien aussi, qui frappe du bras droit, celui du fond : la planche n'a qu'un profil, l'autre en est le miroir et changeait de bras ; le poing tendu, la brume étirée et ses gouttes, à l'opposé du coup : de trois quarts face, il en cache une partie ; de face, tout. Partout il frappe du droit, sauf de face, où la planche frappe du gauche
 - la planche 11 a : rien en flottant
 - pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; b : au début 🟢, à la fin 🟢
 
@@ -103,11 +103,17 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : rien de pareil
 - pose neutre : au début 🟡, à la fin 🟢
 
-## 13 — Museau beige : la boule à pics, qui roule, quatre directions
+## 13 — Museau beige : la boule à pics, qui roule, dans les huit directions
 
-![Museau beige : la boule à pics, qui roule, quatre directions](13-boule-a-pics.gif)
+<img src="a-valider/13-boule-a-pics.gif" alt="Museau beige : la boule à pics, qui roule, dans les huit directions">
 
-- il manque : rouler de trois quarts ; se mettre en boule et en sortir
+<details><summary>L'ancienne version</summary>
+
+![Museau beige : la boule à pics, qui roule, dans les huit directions](13-boule-a-pics.gif)
+
+</details>
+
+- il manque : se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées
 - la planche 11 a : les mêmes images, dans les huit directions : rouler en boule (14)
 - pose neutre : 🔴
 
