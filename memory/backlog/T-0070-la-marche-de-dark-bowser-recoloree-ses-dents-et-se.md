@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0070 — La marche de Dark Bowser recolorée : ses dents et ses yeux, repris de ses propres têtes
 
-> statut : ouvert · origine : D-0141 · besoin : B-0028 · lu : backlog@3216b875
+> statut : bloqué · origine : D-0141 · besoin : B-0028 · lu : backlog@3216b875
 
 L'humain, sur l'essai (J-2026-12-22-AL, `sources/apercus/dark-bowser/recolorer.py`,
 `essai-marche-recoloree.gif`), D-0141 : « dents mal faites et yeux mal coloriés, tu
