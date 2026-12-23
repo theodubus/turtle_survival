@@ -77,11 +77,10 @@ Ce qui était demandé, D-0148, le 23 décembre. 06 de dos, « c'est bien ». Le
   la gueule presque fermée, grande ouverte, à demi ouverte, puis la pose neutre, fermée, 80 ms chacune. À adoucir, en retouchant la gueule, et à lui montrer.
 - L'autre profil du bon bras : T-0072. 07 dans les huit directions : T-0073.
 
-## Le sixième tour de retours, traité, en attente de D-0152
+## Le sixième tour de retours, traité
 
 D-0151, le 23 décembre (J-2026-12-23-L). 02, 02 bis et 02 ter supprimés ; 02 quater devient 02 et se disperse comme il s'est formé ; 03 de dos, la carapace bouge ; 06, voir T-0072.
-À la réponse `valider` : les trois GIF de `sources/apercus/dark-bowser/a-valider/` prennent leur place, l'ancien 02, 02 bis, 02 quater et 02 ter s'en vont, le dossier et `attend`
-(`tests/defauts.test.js`) aussi, la page se refait par `apercus.py`, et les quatre tests changent comme D-0152 le dit.
+D-0152 validée, tous sont sur la page (J-2026-12-23-O), et les quatre tests ont changé. Il donnera son retour sur la page complète.
 
 ## Fait quand
 

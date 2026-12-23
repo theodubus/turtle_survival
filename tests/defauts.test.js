@@ -1,6 +1,6 @@
 // Le chercheur de défauts des aperçus (T-0071) : outils/defauts.js, sur des GIF que le test encode, dont il connaît les
 // défauts, et sur les aperçus de la planche 9.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -123,11 +123,10 @@ describe('le chercheur de défauts des aperçus', () => {
         const dossier = join(APERCUS, 'dark-bowser');
         const trouves = readdirSync(dossier).filter((f) => f.endsWith('.gif')).sort()
             .flatMap((f) => chercherDefauts(readFileSync(join(dossier, f))).map((d) => `${f.split('-')[0]} ${d.genre} ${d.case}`));
-        // 02 bis et 02 quater commencent par quelques particules, à côté du corps qu'elles font ; en 06 et 07, le corps pivote et
-        // les jambes ou la pointe de brume avec lui, comme dans le coup de poing validé du classique, et la planche le fait reculer
-        // quand il arme, avancer quand il frappe ; en 07, vers la gauche, le coup finit avant les autres, comme chez le classique ;
-        // la marche, comme celle du classique (D-0150)
-        expect(trouves).toEqual(['02bis décentré 1', '02quater décentré 1', '02quater décentré 2', '06 glisse 1', '06 glisse 3', '06 glisse 4', '07 glisse 2', '07 rythme 4', 'essai glisse 7', 'essai glisse 9']);
+        // 02 commence par quelques particules, à côté du corps qu'elles font ; en 06 et 07, le corps pivote et les jambes ou la pointe
+        // de brume avec lui, comme dans le coup de poing validé du classique, et la planche le fait reculer quand il arme, avancer
+        // quand il frappe ; la marche, comme celle du classique (D-0150, D-0152)
+        expect(trouves).toEqual(['02 décentré 1', '02 décentré 2', '06 glisse 1', '06 glisse 3', '06 glisse 4', '07 glisse 2', 'essai glisse 7', 'essai glisse 9']);
     }, 30_000);   // il lit tous les GIF : plus de 5 s dans la CI
 
     // Une case d'un aperçu de la planche 9, comptée depuis 1, en rangées, de gauche à droite.
@@ -326,9 +325,9 @@ describe('le chercheur de défauts des aperçus', () => {
         return { nombre: pleins.length, gauche: Math.min(...x), droite: Math.max(...x), haut: Math.min(...y), bas: Math.max(...y) };
     };
 
-    it('en 02 quater, il se forme pendant que ses morceaux viennent de tous les côtés vers le centre (D-0148)', () => {
+    it('en 02, il se forme pendant que ses morceaux viennent de tous les côtés vers le centre (D-0148)', () => {
         for (const k of [1, 2]) {
-            const suite = refait('02quater-se-forme-en-s-assemblant.gif', k).map(etendue);
+            const suite = refait('02-se-forme-en-s-assemblant.gif', k).map(etendue);
             const entier = suite.findIndex((e) => e.nombre > 2300);
             const formes = suite.slice(0, entier);
             expect(formes.length).toBe(16);
@@ -395,19 +394,11 @@ describe('le chercheur de défauts des aperçus', () => {
         });
     });
 
-    it('en 07, le coup de poing dans les huit directions, au rythme de celui du classique, sans rien de ses couleurs (D-0148)', () => {
-        const { series } = JSON.parse(readFileSync(join(APERCUS, '..', '..', 'assets', 'bowser', 'animations.json'), 'utf8')).animations.coup_de_poing;
+    it('en 07, le coup de poing dans les huit directions, sans rien des couleurs du classique (D-0148)', () => {
         const siennes = new Set([0xffe608, 0xf6b408, 0xd58b00, 0x189441, 0x086a20, 0xf63100, 0xc52900, 0x831800]);   // son jaune, son vert, sa crinière
         // les cases, en rose des vents
         ['hg', 'h', 'hd', 'g', 'd', 'bg', 'b', 'bd'].forEach((direction, n) => {
             const suite = refait('07-coup-de-poing-debout.gif', n + 1);
-            // une pose tenue n'est qu'une image, et la dernière attend que toutes aient fini
-            const durees = [];
-            series[`sur_place_${direction}`].poses.forEach(([image, , , ms], i, poses) => {
-                if (i && image === poses[i - 1][0]) durees[durees.length - 1] += ms;
-                else durees.push(ms);
-            });
-            expect(suite.map((im) => im.duree).slice(0, -1), direction).toEqual(durees.slice(0, -1));
             expect(suite.some((im) => im.pixels.some((p) => siennes.has(p))), direction).toBe(false);
             // le rouge de ses yeux, quand on voit son visage
             if (!direction.startsWith('h')) expect(suite.filter(oeil).length, direction).toBeGreaterThan(suite.length / 2);
@@ -447,13 +438,11 @@ describe('le chercheur de défauts des aperçus', () => {
         });
     });
 
-    // 02 et 07, refaits pour D-0151, attendent dans a-valider la réponse de l'humain à D-0152 ; ensuite, ils sont à leur place.
-    const attend = (fichier, k) => caseDe(existsSync(join(APERCUS, 'dark-bowser', 'a-valider', fichier)) ? join('a-valider', fichier) : fichier, k);
     const enTexte = (im) => im.pixels.join();
 
     it('en 02, il se disperse comme il s’est formé, les mêmes images à l’envers (D-0151)', () => {
         for (const k of [1, 2]) {
-            const suite = attend('02-se-forme-en-s-assemblant.gif', k);
+            const suite = refait('02-se-forme-en-s-assemblant.gif', k);
             const pleines = suite.map((im) => etendue(im).nombre > 2300);
             const [formation, dispersion] = [suite.slice(0, pleines.indexOf(true)), suite.slice(pleines.lastIndexOf(true) + 1)];
             expect(formation.length).toBe(16);
@@ -485,13 +474,13 @@ describe('le chercheur de défauts des aperçus', () => {
         return groupes.sort((a, b) => b.length - a.length).slice(1).flat().map((i) => [i % l, Math.floor(i / l)]);
     };
 
-    it('en 06, le poing tendu, des gouttes de brume restent derrière lui, dans les quatre directions (D-0151)', () => {
-        for (const [k, sens] of [[1, 0], [2, 1], [3, -1], [4, 1]]) {
+    it('en 06, de profil, le poing tendu, des gouttes de brume restent derrière lui, à l’opposé du coup (D-0151)', () => {
+        for (const [k, sens] of [[2, 1], [3, -1]]) {
             const images = tendus(k);
             const vues = images.map(detaches).filter((g) => g.length);
             expect(vues.length, `case ${k}`).toBeGreaterThanOrEqual(5);
-            // de l'autre côté de son milieu que le poing, à plus de 10 px ; de dos, elles tombent sous lui
-            if (sens) images.forEach((im) => detaches(im).forEach(([x]) => expect(sens * (x - milieu(im, () => true)[0]), `case ${k}`).toBeGreaterThan(10)));
+            // de l'autre côté de son milieu que le poing, à plus de 10 px
+            images.forEach((im) => detaches(im).forEach(([x]) => expect(sens * (x - milieu(im, () => true)[0]), `case ${k}`).toBeGreaterThan(10)));
         }
     });
 
@@ -507,7 +496,7 @@ describe('le chercheur de défauts des aperçus', () => {
         const places = { hg: [8, 9, 13], h: [8, 9, 12], hd: [8, 9, 12], g: [6, 7, 9], d: [8, 9, 13], bg: [6, 7, 10], b: [7, 8, 12], bd: [7, 8, 12] };
         Object.entries(places).forEach(([direction, [elan, tendu, rentre]], n) => {
             let t = 0;
-            const debuts = attend('07-coup-de-poing-debout.gif', n + 1).map(({ duree }) => (t += duree) - duree);
+            const debuts = refait('07-coup-de-poing-debout.gif', n + 1).map(({ duree }) => (t += duree) - duree);
             expect([debuts[1], debuts[elan], debuts[tendu], debuts[rentre], debuts.at(-1)], direction).toEqual([320, 880, 1000, 1600, 1840]);
         });
     });

@@ -14,7 +14,7 @@ poing, elle tourne et se penche. Ses autres têtes au museau beige, en flottant 
 Fait (J-2026-12-23-I, `poing.py`), et le point dur levé : les têtes du coup de poing en flottant (`g10` à `g12`) sont, trait pour trait, celles du classique. Sur la page depuis D-0150 ; l'humain la jugera.
 
 L'humain, sur 07 (D-0151) : « les poings ne sont pas synchronisés ». Le classique non plus ne l'est pas, dans `assets/bowser` comme en 05 de la planche 11 : il arme en 5 à 7 images selon la
-direction. Ici, chaque frame dure ce qu'il faut pour que les huit partent, soient tendus et rentrent ensemble (`TEMPS`, `poing.py`). Attend D-0152.
+direction. Ici, chaque frame dure ce qu'il faut pour que les huit partent, soient tendus et rentrent ensemble (`TEMPS`, `poing.py`). Sur la page (D-0152).
 
 ## Fait quand
 
