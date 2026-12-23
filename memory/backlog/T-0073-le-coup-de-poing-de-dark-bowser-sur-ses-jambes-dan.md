@@ -1,0 +1,17 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0073 — Le coup de poing de Dark Bowser sur ses jambes dans les huit directions, depuis celui du classique, recoloré
+
+> statut : ouvert · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
+
+L'humain, sur 07 : « tu peux la faire dans toutes les directions ? On a des frames de bowser normal qui donne des coup de poing normalement ». Oui : le classique a le
+coup sur place dans les huit (`b016_25` à `b016_48`, 05 de la planche 11, validé en D-0140), et celui de dos est déjà, image pour image, celui de Dark Bowser
+(`g24b` à `g24d`), que `recolorer.py` lit pour apprendre ses couleurs. Reste à recolorer les sept autres comme la marche, à la forme de 05 : la pose
+debout, armer, frapper une fois, tenir cinq images, revenir.
+
+Le point dur : la tête. Pour la marche, celle de Dark Bowser debout (`g23`) se pose sur celle du classique, qui ne fait que monter et descendre ; dans le coup de
+poing, elle tourne et se penche. Ses autres têtes au museau beige, en flottant (`g10` à `g13`, `g15`, `g16`), en donnent d'autres angles.
+
+## Fait quand
+
+- [ ] l'aperçu 07 montre le coup de poing dans les huit directions, au rythme de 05 de la planche 11, dos inchangé ; un test le montre
+- [ ] l'humain l'a vu et dit s'il le garde
