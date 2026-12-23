@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0072 — Le coup de poing de Dark Bowser en flottant, l'autre profil frappé du même bras : ses images créées
 
-> statut : bloqué · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
+> statut : ouvert · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
 
 L'humain, sur 06 de profil : « tu peux créer des image pour faire l'autre côté avec le bon bras ? » La planche 9 n'a qu'un profil, l'autre en est le miroir
 au pixel (`g12`, `g13`) : c'est donc le bras de devant qui frappe des deux côtés, le droit vers la droite, le gauche vers la gauche. À créer : un des deux profils, où le même
@@ -14,6 +14,10 @@ dessins que la planche 9, celui du fond vers la gauche. Le profil gardé est don
 Où regarder, écrit avant de le faire : le coup de poing de profil du classique frappe du bras du fond (`b016_27`, `b016_35`, `b016_43` vers la droite, `b016_31`, `b016_39`, `b016_47` vers
 la gauche ; 05 de la planche 11, « sur place »). Recoloré (`recolorer.py`), sans ses jambes et sur la brume (`dos.py`, fait pour de dos), il donnerait
 ces images. Le rythme et la place : les mêmes instants que les autres directions de 06 (tests D-0142, D-0144).
+
+L'humain, sur 06 (D-0151) : vers la droite, le coude part « beaucoup en arrière avant de ranger son bras, c'est normal ? », et « le bas n'émet pas de particules pendant le poing » ; vers la
+gauche, « les particules partent vers le [mot manquant] pendant le coup de poings alors qu'avec l'inertie ça fait bizarre », lu « vers le bas » : elles tombaient droit. Le coude est sur la
+planche (`g12c`, 14) ; cette image laisse la place à la pose neutre. Des gouttes de `g01:h` restent derrière lui vers la droite, et la brume penche derrière lui vers la gauche. Sur la page.
 
 ## Fait quand
 

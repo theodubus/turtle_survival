@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0151-les-retours-sur-la-planche-9-02-02-bis-et-02-ter-s.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "2 et 2 bis et 2 ter tu peux supprimer\n2 quater devient le 2, et tu peux jusre modifier la sortie de l'animation, pour qu'il se redisperce dans tous les sens comme à la formation, et non verticalement\n\n3 ok c'est mieux, mais la carapace est immobile (alors que par ex quand on regarde bowser normal qui respire, lui a sa carapace qui bouge avec lui)\n\n\n6 : pour droite, j'ai l'impression qu'en rentrant le bras, son coude beaucoup en arrière avant de ranger son bras, c'est normal ?\nAussi, le bas n'émet pas de particules pendant le poing contrairement aux autres directions\nAussi, la version gauche, les particules partent vers le pendant le coup de poings alors qu'avec l'inertie ça fait bizarre\n\n7 les poings ne sont pas synchronisés\n\nEssai : toujours un bout gris, si tu n'arrives pas a l'identifier, je peux te donner la frame\n\n---\n\nTu as ete coupé par la limite de quota, reprends j'ai utilisé le reset"
+empreinte = "sha256:54918c77f6e9d091641f9611bdd4bab609548615415389c98ae952125cdf89ff"

@@ -103,13 +103,16 @@ def poser(corps, dessous, point):
 # rapprochent, de tant de pixels.
 TETE = [0, 1, 2, 2, 2, 1, 0]
 POINGS = [(0, 0), (1, -1), (2, -2), (2, -3), (2, -2), (1, -1), (0, 0)]
+# Et sa carapace, mesurée sur le classique qui respire de dos (b061_01 de la planche 11, sept images aussi) : elle monte d'un pixel, puis
+# descend de deux et remonte (« la carapace est immobile », D-0151).
+CARAPACE = [0, -1, 0, 1, 0, -1, 0]
 CRETE = 18     # px du haut de la crête au haut de la carapace, debout de dos (g23, frame 1)
 PIQUE = 4      # px de part et d'autre du milieu : la pique du haut de la carapace, devant la tête
 
 
 def flotte(debout, fantomes):
-    """De dos, museau beige, il flotte sur place, en sept frames comme de face : la carapace ne bouge pas, la tête descend
-    derrière elle, les bras montent et rentrent derrière elle. debout : g23, frame 1 ; fantomes : les quatre frames de g01:h."""
+    """De dos, museau beige, il flotte sur place, en sept frames comme de face : la carapace monte et descend, la pointe de brume
+    avec elle, la tête descend derrière elle, les bras montent et rentrent derrière elle. debout : g23, frame 1 ; fantomes : les quatre frames de g01:h."""
     im = lire(debout)
     corps = sans_jambes(im)
     dedans, (x, y) = carapace(im)
@@ -122,13 +125,14 @@ def flotte(debout, fantomes):
     bras = [cote & (xx < x), cote & (xx > x)]
     coque = np.where((plein & ~tete & ~bras[0] & ~bras[1])[..., None], corps, 0)
     images = []
-    for i, (t, (dx, dy)) in enumerate(zip(TETE, POINGS)):
+    for i, (t, (dx, dy), c) in enumerate(zip(TETE, POINGS, CARAPACE)):
         toile = np.zeros_like(corps)
         for m, ex, ey in ((tete, 0, t), (bras[0], dx, dy), (bras[1], -dx, dy)):
             piece = decaler(np.where(m[..., None], corps, 0), ex, ey)
             toile[piece[..., 3] > 0] = piece[piece[..., 3] > 0]
-        toile[coque[..., 3] > 0] = coque[coque[..., 3] > 0]
-        images.append(poser(toile, brume(lire(fantomes[i % 4]), 0), (x, y)))
+        dos = decaler(coque, 0, c)
+        toile[dos[..., 3] > 0] = dos[dos[..., 3] > 0]
+        images.append(poser(toile, brume(lire(fantomes[i % 4]), 0), (x, y + c)))
     return images
 
 

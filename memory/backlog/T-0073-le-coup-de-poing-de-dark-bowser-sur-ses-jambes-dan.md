@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0073 — Le coup de poing de Dark Bowser sur ses jambes dans les huit directions, depuis celui du classique, recoloré
 
-> statut : bloqué · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
+> statut : ouvert · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
 
 L'humain, sur 07 : « tu peux la faire dans toutes les directions ? On a des frames de bowser normal qui donne des coup de poing normalement ». Oui : le classique a le
 coup sur place dans les huit (`b016_25` à `b016_48`, 05 de la planche 11, validé en D-0140), et celui de dos est déjà, image pour image, celui de Dark Bowser
@@ -13,7 +13,10 @@ poing, elle tourne et se penche. Ses autres têtes au museau beige, en flottant 
 
 Fait (J-2026-12-23-I, `poing.py`), et le point dur levé : les têtes du coup de poing en flottant (`g10` à `g12`) sont, trait pour trait, celles du classique. Sur la page depuis D-0150 ; l'humain la jugera.
 
+L'humain, sur 07 (D-0151) : « les poings ne sont pas synchronisés ». Le classique non plus ne l'est pas, dans `assets/bowser` comme en 05 de la planche 11 : il arme en 5 à 7 images selon la
+direction. Ici, chaque frame dure ce qu'il faut pour que les huit partent, soient tendus et rentrent ensemble (`TEMPS`, `poing.py`). Attend D-0152.
+
 ## Fait quand
 
-- [x] l'aperçu 07 montre le coup de poing dans les huit directions, au rythme de 05 de la planche 11, dos inchangé ; un test le montre
+- [x] l'aperçu 07 montre le coup de poing dans les huit directions, les huit poings aux mêmes instants (D-0151), dos inchangé ; un test le montre
 - [ ] l'humain l'a vu et dit s'il le garde

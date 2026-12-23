@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0064 — Les possibilités de la planche 9 montrées en mouvement : un aperçu animé par groupe, fait par un script du dépôt
 
-> statut : bloqué · origine : J-2026-12-05-A · besoin : B-0028 · lu : backlog@5357e444
+> statut : ouvert · origine : J-2026-12-05-A · besoin : B-0028 · lu : backlog@5357e444
 
 L'humain, sur les vues de la planche 9 par groupes numérotés
 (J-2026-12-04-AF) : « montré moi sous forme animée les differentes
@@ -76,6 +76,12 @@ Ce qui était demandé, D-0148, le 23 décembre. 06 de dos, « c'est bien ». Le
 - **06 de profil** : « il ouvre et ferme très vite la bouche apres sont coup de poing ça fait bizarre c'est normal ? » C'est sur la planche : `g12c` et `g13c`, 12 à 14,
   la gueule presque fermée, grande ouverte, à demi ouverte, puis la pose neutre, fermée, 80 ms chacune. À adoucir, en retouchant la gueule, et à lui montrer.
 - L'autre profil du bon bras : T-0072. 07 dans les huit directions : T-0073.
+
+## Le sixième tour de retours, traité, en attente de D-0152
+
+D-0151, le 23 décembre (J-2026-12-23-L). 02, 02 bis et 02 ter supprimés ; 02 quater devient 02 et se disperse comme il s'est formé ; 03 de dos, la carapace bouge ; 06, voir T-0072.
+À la réponse `valider` : les deux GIF de `sources/apercus/dark-bowser/a-valider/` prennent leur place, l'ancien 02, 02 bis, 02 quater et 02 ter s'en vont, le dossier et `attend`
+(`tests/defauts.test.js`) aussi, la page se refait par `apercus.py`, et les trois tests changent comme D-0152 le dit.
 
 ## Fait quand
 
