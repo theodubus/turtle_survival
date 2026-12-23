@@ -83,3 +83,10 @@ Commits : 7134ffa..167880d
 
 Commits : 12f8db0..73d465e
 - Ouvre : rien
+
+### Passe 10 — 2026-12-23
+
+Commits : 390e607..1e02e64
+- Bloquant : 06 de face, « le bas », n'avait toujours pas de particules, le poing tendu : pris pour le bas du corps, vers la droite
+- Bloquant : la page disait encore noir l'avant-bras de la marche, passé en bleu, et de 07 qu'il a le rythme du classique
+- Ouvre : rien

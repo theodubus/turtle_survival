@@ -27,13 +27,12 @@ RYTHMES = {"05-debout": 600, "06-coup-de-poing-en-flottant": IMAGE // 2, "07-cou
 VOL = {"01-flotte-huit-directions", "02-se-forme-en-s-assemblant", "03-flotte", "06-coup-de-poing-en-flottant", "08-leve-la-tete", "09-aspire-et-souffle", "10-rugit-en-flottant", "14-petite-boule-a-pics"}
 
 
-def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=False, vite=False):
+def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=False):
     """Un morceau d'action : les frames debut à fin (comptées depuis 1) d'une rangée, à l'envers
     s'il le faut, répétées fois fois. Avec suit, chaque frame se cale sur la précédente au lieu de garder sa place dans
     la rangée : la planche y fait glisser le corps d'une image à l'autre. Avec retour, la dernière frame de la case tombe
-    sur la première, l'écart réparti depuis ce morceau. Comme en 05 de la planche 11 (D-0110, D-0111). Avec vite, ses frames
-    passent deux fois plus vite que celles des autres morceaux de l'aperçu, dont le rythme est alors de moitié (RYTHMES)."""
-    return (rangee, debut, fin, envers, fois, suit, retour, vite)
+    sur la première, l'écart réparti depuis ce morceau. Comme en 05 de la planche 11 (D-0110, D-0111)."""
+    return (rangee, debut, fin, envers, fois, suit, retour)
 
 
 # Les morceaux du groupe 2, posés sur le corps entier de profil, au visage blanc (g01:g) : la tête, le bras et la carapace y
@@ -66,17 +65,11 @@ ACTIONS = [
     # la pose neutre l'encadre, et chaque frame est où la planche la met (ORIGINES) : recalées sur le corps, elles faisaient
     # partir la tête en arrière quand il revient, puis en avant (D-0146) ; la planche, elle, la laisse où elle a frappé, puis la
     # relève. L'image d'avant le coup est celle de lui qui flotte la plus proche de l'armement.
-    # De face, la planche a quatre frames de moins, une à l'armement, trois à la frappe : le poing tendu y est tenu quatre images
-    # de plus, et tous commencent à armer, ont le poing tendu et reviennent à la même image (« les poings ne sont pas
-    # synchronisés », D-0142) ; il lui faut trois frames pour frapper où de profil une suffit, et il partait avant (D-0144) : il
-    # reste armé deux images de plus, les deux frames où il descend passent dans le temps de la leur, et la première, les bras
-    # à peine baissés, ne se joue pas
     ("06-coup-de-poing-en-flottant", "Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)",
      "action", [("h", "h · créé : 24b 24c 24d sans les jambes, sur la brume de 1", "poing de dos", False),
                 ("g", "g · créé : b016_07 b016_15, sur la brume de 1", "poing de gauche", False),
                 ("d", "d · 8a 12a 12b 12c 8a, retouché", "poing de droite", False),
-                ("b", "b · 9 10a 10b 11 9", [T("g09", 7, 7), T("g09", 1, 2), T("g10a"), T("g10b"), T("g10b", 1, 2), T("g11", 2, 3, vite=True), T("g11", 4, 4),
-                                            T("g11", 5, 8, fois=2), T("g11", 9, 11), T("g09", 1, 1)], False)]),
+                ("b", "b · 9 10a 10b 11 9, retouché", "poing de face", False)]),
     # les poses et les places du coup sur place du classique, que l'humain a validées (D-0140, D-0149) : la pose debout l'encadre ; de
     # dos, ce sont les images de la planche 9 ; ailleurs, celles du classique, aux couleurs de Dark Bowser (D-0148 : « tu peux la faire
     # dans toutes les directions ? ») ; les huit poings partent, sont tendus et rentrent ensemble (poing.TEMPS, D-0151)
@@ -164,7 +157,7 @@ SUIT = 10   # px : de combien, au plus, une frame marquée suit se cale autour d
 def sequence(morceaux, miroir):
     """Les frames d'une case, chacune avec sa place : [(image, (x, y))]."""
     places, sortie, depuis = {}, [], None
-    for nom, debut, fin, envers, fois, suit, retour, _ in morceaux:
+    for nom, debut, fin, envers, fois, suit, retour in morceaux:
         frames = rangee(nom)
         if not frames:
             raise SystemExit(f"la rangée {nom} manque sous {A}")
@@ -208,12 +201,6 @@ def sequence(morceaux, miroir):
         droite = max(p[0] + im.width for im, p in sortie)
         sortie = [(ImageOps.mirror(im), (droite - p[0] - im.width, p[1])) for im, p in sortie]
     return sortie
-
-
-def ralentir(s, morceaux):
-    """Les frames d'une case, chacune deux fois, au rythme de moitié : au même rythme qu'avant, sauf celles d'un morceau vite."""
-    vite = [v for nom, debut, fin, _, fois, _, _, v in morceaux for _ in range(fois * len(rangee(nom)[(debut or 1) - 1:fin or None]))]
-    return [f for f, v in zip(s, vite) for _ in range(1 if v else 2)]
 
 
 def sur_place(im, morceau, place):
@@ -343,6 +330,31 @@ def poing_de_gauche():
     return [f for f in pose + [(im, (a + x, b + y)) for im, (a, b) in frames] + pose[-1:] for _ in range(2)][:-1]
 
 
+# De face, au rythme de moitié de 06 : (rangée, frame, combien d'images de 40 ms). La planche y a quatre frames de moins que de profil, une à
+# l'armement, trois à la frappe : le poing tendu est tenu quatre images de plus, et tous commencent à armer, ont le poing tendu et
+# reviennent à la même image (« les poings ne sont pas synchronisés », D-0142) ; il lui faut trois frames pour frapper où de profil une
+# suffit, et il partait avant (D-0144) : il reste armé deux images de plus, les deux frames où il descend passent dans le temps de la
+# leur, et la première, les bras à peine baissés, ne se joue pas.
+POING_DE_FACE = [("g09", 7, 2), ("g09", 1, 2), ("g09", 2, 2), *(("g10a", k, 2) for k in range(1, 4)), *(("g10b", k, 2) for k in (1, 2, 3, 4, 1, 2)),
+                 ("g11", 2, 1), ("g11", 3, 1), *(("g11", k, 2) for k in (4, 5, 6, 7, 8, 5, 6, 7, 8, 9, 10, 11)), ("g09", 1, 1)]
+TENDU_DE_FACE = range(4, 9)   # les frames de g11 où le poing est tendu : la planche y cache la brume derrière lui, sans une goutte
+SOUS_LA_CARAPACE = (38, 47)   # px de ces frames : d'où la pointe de brume dépasse, derrière le bras
+
+
+def poing_de_face():
+    """Le coup de poing de face, en flottant, celui de la planche, chaque frame à la place qu'elle lui donne ; tant que le poing est tendu,
+    la pointe de brume et ses gouttes, qu'elle cache, dépassent sous la carapace, à l'opposé du coup (« le bas n'émet pas de
+    particules pendant le poing contrairement aux autres directions », D-0151)."""
+    fantomes, images = rangee("g01:h"), []
+    for n, (nom, k, fois) in enumerate(POING_DE_FACE):
+        im = rangee(nom)[k - 1]
+        x, y = origine(nom, k, im)
+        if nom == "g11" and k in TENDU_DE_FACE:
+            im, x, y = dos.devant_la_brume(im, fantomes[n % 4], SOUS_LA_CARAPACE, 5), x - dos.BORD, y - dos.BORD
+        images += [(im, (x, y))] * fois
+    return images
+
+
 RECUL = 3      # px : d'où la pose neutre revient à sa place, quand il a rentré le bras
 
 
@@ -373,7 +385,7 @@ def poing_debout(direction):
     return poing.accorder_les_temps(poses, direction)
 
 
-CREES = {"flotte de dos": flotte_de_dos, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite,
+CREES = {"flotte de dos": flotte_de_dos, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite, "poing de face": poing_de_face,
          **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}}
 
 
@@ -385,12 +397,12 @@ MANQUES = {
     "03-flotte": ("flotter au museau beige de trois quarts ; de dos, créé par l'aperçu : debout de dos (05) sans ses jambes, sur la brume de 01", "rien qui flotte"),
     "04-marche-de-dos": ("les sept autres directions", "la marche dans les huit directions (01) : l'essai, plus bas"),
     "05-debout": ("il est immobile", "la respiration, debout, huit directions (03)"),
-    "06-coup-de-poing-en-flottant": ("les quatre directions de trois quarts. Créés par l'aperçu : de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, "
+    "06-coup-de-poing-en-flottant": ("les quatre directions de trois quarts. Créés par l'aperçu : la brume derrière lui, le poing tendu, vers la droite et de face ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, "
                                      "le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même. La planche n'a qu'un profil, l'autre en est "
                                      "le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du "
                                      "gauche", "rien en flottant"),
     "07-coup-de-poing-debout": ("de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et "
-                                "les sourcils de Dark Bowser", "le même coup, au même rythme (05, sur place)"),
+                                "les sourcils de Dark Bowser", "le même coup (05, sur place), où les huit poings ne vont pas ensemble"),
     "08-leve-la-tete": ("six directions ; la fin du retour, jouée à l'envers",
                         "lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; se cabrer "
                         "gueule ouverte, au début du souffle de feu, huit directions (06)"),
@@ -476,7 +488,7 @@ def ecrire_page(dossier):
                    "Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la\n"
                    "tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit\n"
                    "celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, rien ne dépasse de la\n"
-                   "mâchoire : le poing du fond, quand il se lève, passe dessous, son avant-bras dans l'ombre, noir. De dos, la crête est la\n"
+                   "mâchoire : le poing du fond, quand il se lève, passe dessous, son avant-bras dans l'ombre, bleu sombre. De dos, la crête est la\n"
                    "sienne, fine. Le corps prend ses couleurs des frames que les deux Bowser ont en commun. Au centre, la vraie\n"
                    "marche de dos de Dark Bowser, pour comparer à h.\n\n"
                    "### Le ventre, de face\n\n"
@@ -495,10 +507,7 @@ if __name__ == "__main__":
                 images, repere = (CREES[morceaux](), 0) if morceaux in CREES else assembler(miroir)
                 seqs.append((case, legende, images, repere))
             else:
-                s = sequence(morceaux, miroir)
-                # un aperçu qui a un morceau vite joue ses autres frames deux fois, au rythme de moitié ; une case créée, une façon et
-                # non des morceaux, n'en dit rien : prise pour un morceau vite, elle ralentissait les autres de 03 (D-0148)
-                seqs.append((case, legende, ralentir(s, morceaux) if any(m[-1] for c in cases if not isinstance(c[2], str) for m in c[2]) else s, 0))
+                seqs.append((case, legende, sequence(morceaux, miroir), 0))
         gif(os.path.join(OUT, f"{fichier}.gif"), titre, mode, seqs, fichier in VOL, RYTHMES.get(fichier))
     ecrire_page(OUT)
     print("aperçus écrits sous", OUT)

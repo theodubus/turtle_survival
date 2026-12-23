@@ -485,13 +485,13 @@ describe('le chercheur de défauts des aperçus', () => {
         return groupes.sort((a, b) => b.length - a.length).slice(1).flat().map((i) => [i % l, Math.floor(i / l)]);
     };
 
-    it('en 06, de profil, le poing tendu, des gouttes de brume restent derrière lui, à l’opposé du coup (D-0151)', () => {
-        for (const [k, sens] of [[2, 1], [3, -1]]) {
+    it('en 06, le poing tendu, des gouttes de brume restent derrière lui, dans les quatre directions (D-0151)', () => {
+        for (const [k, sens] of [[1, 0], [2, 1], [3, -1], [4, 1]]) {
             const images = tendus(k);
             const vues = images.map(detaches).filter((g) => g.length);
             expect(vues.length, `case ${k}`).toBeGreaterThanOrEqual(5);
-            // de l'autre côté de son milieu que le poing, à plus de 10 px
-            images.forEach((im) => detaches(im).forEach(([x]) => expect(sens * (x - milieu(im, () => true)[0]), `case ${k}`).toBeGreaterThan(10)));
+            // de l'autre côté de son milieu que le poing, à plus de 10 px ; de dos, elles tombent sous lui
+            if (sens) images.forEach((im) => detaches(im).forEach(([x]) => expect(sens * (x - milieu(im, () => true)[0]), `case ${k}`).toBeGreaterThan(10)));
         }
     });
 

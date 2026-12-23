@@ -23,7 +23,7 @@ def lire(im):
 
 
 def masque(tache, m):
-    s = np.zeros_like(m)
+    s = np.zeros(m.shape, bool)
     s[tuple(np.array(tache).T)] = True
     return s
 
@@ -76,9 +76,15 @@ def brume(fantome, penche):
     penche px de côté. Et le point du rebord sous lequel elle est."""
     _, (x0, bas) = carapace(fantome)
     pointe = np.zeros_like(fantome)
-    ys = [y for y in range(bas + 1, len(fantome)) if fantome[y, :, 3].any()]
-    for y in ys:
-        pointe[y] = np.roll(fantome[y], round(penche * (y - bas) / 12), 0)
+    dessous = fantome.copy()
+    dessous[:bas + 1] = 0
+    corps, *gouttes = taches(dessous[..., 3] > 0)
+    for y in sorted({y for y, _ in corps}):
+        m = masque([p for p in corps if p[0] == y], pointe[..., 3])
+        pointe[decaler(m, round(penche * (y - bas) / 12), 0)] = dessous[m]
+    for goutte in gouttes:   # d'une pièce : rangée par rangée, elle se cassait en escalier
+        m = masque(goutte, pointe[..., 3])
+        pointe[decaler(m, round(penche * (min(y for y, _ in goutte) - bas) / 12), 0)] = dessous[m]
     large = np.nonzero(fantome[bas + 2, :, 3])[0]
     for j in range(6):
         g, d = large.min() - j, large.max() + j
@@ -134,6 +140,11 @@ def flotte(debout, fantomes):
         toile[dos[..., 3] > 0] = dos[dos[..., 3] > 0]
         images.append(poser(toile, brume(lire(fantomes[i % 4]), 0), (x, y + c)))
     return images
+
+
+def devant_la_brume(im, fantome, point, penche):
+    """Une frame qui flotte, telle quelle, et derrière elle la pointe de brume, sous le point (x, y) de la frame, qui penche."""
+    return poser(lire(im), brume(lire(fantome), penche), (point[0] + BORD, point[1] + BORD))
 
 
 def sur_la_brume(debout, fantome, penche):

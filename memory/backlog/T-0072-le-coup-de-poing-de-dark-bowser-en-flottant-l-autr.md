@@ -17,7 +17,9 @@ ces images. Le rythme et la place : les mêmes instants que les autres direction
 
 L'humain, sur 06 (D-0151) : vers la droite, le coude part « beaucoup en arrière avant de ranger son bras, c'est normal ? », et « le bas n'émet pas de particules pendant le poing » ; vers la
 gauche, « les particules partent vers le [mot manquant] pendant le coup de poings alors qu'avec l'inertie ça fait bizarre », lu « vers le bas » : elles tombaient droit. Le coude est sur la
-planche (`g12c`, 14) ; cette image laisse la place à la pose neutre. Des gouttes de `g01:h` restent derrière lui vers la droite, et la brume penche derrière lui vers la gauche. Sur la page.
+planche (`g12c`, 14) ; cette image laisse la place à la pose neutre. « Le bas » est la
+direction de face : la brume et les gouttes de `g01:h` y dépassent maintenant sous la carapace, le poing tendu ; vers la droite, où il en manquait aussi, elles restent derrière lui ; vers la gauche, la
+brume penche derrière lui. Sur la page.
 
 ## Fait quand
 
