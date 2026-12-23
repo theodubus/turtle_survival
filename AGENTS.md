@@ -8,7 +8,7 @@ construction ; publié sur GitHub Pages.
 http://localhost:8000).
 
 **Tester** : `npm ci`, puis `npm test` (vitest, jsdom) et `npm run
-test:fumee` (Playwright) ; ces dépendances ne servent qu'aux tests.
+test:fumee` (Playwright) (dépendances de test).
 `tests/preparation.js` bouche ce que jsdom n'a pas (`FontFace`, un contexte
 2D qui compte ses appels) et crée le canvas d'`index.html` ; un test charge
 le jeu par `game.js`.
@@ -16,14 +16,15 @@ le jeu par `game.js`.
 **Structure** : `index.html` crée le canvas et charge `game.js`, l'entrée.
 
 - `game.js` : les boucles (menu, transition, partie, mort, fin), le temps, la difficulté ;
-- `settings.js` : toutes les constantes du jeu ;
+- `settings.js` : les constantes du jeu ;
 - `player.js` : la tortue, ses barres, le score, le mode fantôme ;
-- `elements.js` : ennemis, nourriture, étoile, fantôme (apparitions, déplacements, collisions, flèches) ;
+- `elements.js` : ennemis, nourriture, étoile, fantôme (apparitions, collisions, flèches) ;
 - `projecteur.js` : les projecteurs du mode fantôme ;
-- `world.js` : le décor qui défile ; `canvas.js` : le canvas, le chrono, le score ;
-- `input.js`, `joystick.js` : le clavier, le joystick tactile et la souris ;
+- `world.js` : le décor ; `canvas.js` : le canvas, le chrono, le score ;
+- `input.js`, `joystick.js` : le clavier, le joystick et la souris ;
 - `menu.js`, `pause.js` : le menu, la pause, leurs boutons ;
-- `utils.js` : le temps de jeu, les tirages aléatoires, la géométrie.
+- `utils.js` : le temps de jeu, les tirages, la géométrie ;
+- `animations.js` : jouer une animation par son nom (`assets/bowser`).
 
 **Conventions** :
 

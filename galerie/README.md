@@ -8,6 +8,7 @@ ou du jeu quand il le fixe.
 Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand elle n'est plus à jour.
 Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, comme le jeu les jouera.
 
+- [Bowser, la planche 11](#bowser-la-planche-11)
 - [La tortue](#la-tortue)
 - [Les ennemis d'origine](#les-ennemis-dorigine)
 - [La nourriture et le fantôme](#la-nourriture-et-le-fantôme)
@@ -17,6 +18,55 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 - [Le wiggler](#le-wiggler)
 - [Les blocs](#les-blocs)
 - [Les images fixes](#les-images-fixes)
+
+## Bowser, la planche 11
+
+### `bowser`
+
+40 animations, 1063 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html).
+
+![bowser](bowser.gif)
+
+- [`marche`](../sources/apercus/bowser-overworld/01-marche.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : marche, dans les huit directions
+- [`debout`](../sources/apercus/bowser-overworld/02-debout.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : debout, immobile, dans les huit directions (une image chacune)
+- [`respire`](../sources/apercus/bowser-overworld/03-respire.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : debout, respire sur place, dans les huit directions
+- [`nage`](../sources/apercus/bowser-overworld/04-nage.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : nage la brasse, dans les huit directions, chaque coup de bras dans le même temps
+- [`nage_entre_et_sort`](../sources/apercus/bowser-overworld/04bis-entre-et-sort-de-la-nage.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : entre dans l'eau et en sort par un saut, huit directions : debout, s'accroupit, saute, retombe à la nage, fait 2 brasses, s'élance hors de l'eau, retombe accroupi et se redresse
+- [`coup_de_poing`](../sources/apercus/bowser-overworld/05-coup-de-poing.gif) · `glisse_h`, `glisse_hd`, `glisse_d`, `glisse_bd`, `glisse_b`, `glisse_bg`, `glisse_g`, `glisse_hg`, `sur_place_h`, `sur_place_hd`, `sur_place_d`, `sur_place_bd`, `sur_place_b`, `sur_place_bg`, `sur_place_g`, `sur_place_hg` : coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en glissant en avant, revient), en bas sur place (arme, frappe, tient, revient) ; de la pose debout à la pose debout
+- [`souffle_de_feu`](../sources/apercus/bowser-overworld/06-souffle-de-feu.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, revient) ; avant et après le souffle, des frames créées ou d'autres actions ; les flammes manquent
+- [`saute`](../sources/apercus/bowser-overworld/07-saute.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : s'accroupit, saute bras levés, retombe accroupi, fléchit plusieurs fois sur ses jambes, puis se redresse, huit directions
+- [`saute_plus_longtemps`](../sources/apercus/bowser-overworld/07bis-saute-plus-longtemps.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : le même saut, huit directions, plus longtemps en l'air : l'envol et le haut du saut tenus, Bowser soulevé par l'aperçu
+- [`carapace`](../sources/apercus/bowser-overworld/08-carapace.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : debout, s'accroupit, rentre dans sa carapace, glisse, en ressort et se redresse, huit directions ; rentrer est ressortir joué à l'envers
+- [`carapace_culbute`](../sources/apercus/bowser-overworld/09-carapace-culbute.gif) · `serie_1`, `serie_2`, `serie_3`, `serie_4`, `serie_5`, `serie_6`, `serie_7`, `serie_8` : la carapace seule, qui culbute en l'air, huit séries
+- [`rit`](../sources/apercus/bowser-overworld/10-rit.gif) · `rit`, `mange_puis_rit` : rit, de face : porte les mains à son visage, glousse derrière, puis rit la tête renversée, gueule grande ouverte ; à droite, mange d'abord un champignon et serre les poings
+- [`tombe_a_plat_ventre`](../sources/apercus/bowser-overworld/11-tombe-a-plat-ventre.gif) : bras en l'air, tombe à plat ventre, puis reste étendu (de face)
+- [`livre`](../sources/apercus/bowser-overworld/12-livre.gif) : se retourne, sort un livre rouge, le feuillette, le lit, puis le range
+- [`leve_le_poing`](../sources/apercus/bowser-overworld/13-leve-le-poing.gif) : se tourne vers nous et lève le poing, puis l'agite
+- [`boule_a_pics`](../sources/apercus/bowser-overworld/14-boule-a-pics.gif) · `h`, `hd`, `d`, `bd`, `autre_1`, `autre_2`, `autre_3` : roulé en boule à pics, roule sur lui-même, sept séries
+- [`culbute`](../sources/apercus/bowser-overworld/15-culbute.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : culbute en l'air, roulé sur lui-même, dans les huit directions
+- [`tombe_du_ciel`](../sources/apercus/bowser-overworld/16-tombe-du-ciel.gif) : tombe du ciel, vu de dessus, en agitant les bras, et s'écrase à plat
+- [`se_releve`](../sources/apercus/bowser-overworld/17-se-releve.gif) · `version_1`, `version_2` : étendu à plat ventre, se relève (de face, deux versions)
+- [`pousse`](../sources/apercus/bowser-overworld/18-pousse.gif) · `d`, `g` : de profil, se met en position, puis pousse devant lui, à droite et à gauche
+- [`poings_serres`](../sources/apercus/bowser-overworld/19-poings-serres.gif) · `h`, `d`, `b`, `g`, `b_poings_baisses` : énervé, serre les poings et les dents, dans quatre directions ; de face, de deux façons, les poings levés ou baissés
+- [`tire_arc_boute`](../sources/apercus/bowser-overworld/20-tire-arc-boute.gif) · `dents_serrees`, `yeux_plisses`, `tete_rejetee` : tire quelque chose vers lui, arc-bouté, de trois quarts (bd) : les dents serrées, les yeux plissés, puis en rejetant la tête en arrière
+- [`avale_un_champignon`](../sources/apercus/bowser-overworld/21-avale-une-boule.gif) : tient un champignon contre lui, le porte à sa bouche et l'avale (de face) ; le début de la case de droite de 10
+- [`avale_une_carapace`](../sources/apercus/bowser-overworld/22-avale-une-carapace.gif) : sort une carapace verte, la tient, la porte à sa bouche et l'avale (de face)
+- [`bouffees`](../sources/apercus/bowser-overworld/23-bouffees-de-profil.gif) · `d`, `g` : de profil, souffle de petites bouffées, puis porte la main à sa bouche, à droite et à gauche
+- [`pleure`](../sources/apercus/bowser-overworld/24-pleure.gif) : assis par terre, de face, pleure en se frottant les yeux avec les poings
+- [`joint_les_mains_et_ricane`](../sources/apercus/bowser-overworld/25-joint-les-mains-et-ricane.gif) : joint les mains devant lui, l'air rusé, ricane, puis rit gueule ouverte (de face)
+- [`bras_croises`](../sources/apercus/bowser-overworld/26-bras-croises.gif) · `version_1`, `version_2` : bras croisés, hoche la tête, puis décroise les bras (de face, deux versions)
+- [`tend_le_bras`](../sources/apercus/bowser-overworld/27-tend-le-bras.gif) : se tourne et tend le bras sur le côté, puis le garde tendu (de face)
+- [`parle`](../sources/apercus/bowser-overworld/28-parle.gif) : parle, la gueule qui s'ouvre et se ferme (de face)
+- [`boxe`](../sources/apercus/bowser-overworld/29-boxe.gif) · `h`, `d`, `b`, `g` : se met en garde et enchaîne les coups de poing, dans quatre directions
+- [`poing_au_ciel_et_rage`](../sources/apercus/bowser-overworld/30-poing-au-ciel-et-rage.gif) · `a_la_suite_g`, `a_la_suite_d`, `poing_au_ciel_g`, `poing_au_ciel_d`, `tete_a_mi_hauteur_g`, `tete_a_mi_hauteur_d`, `tete_levee_g`, `tete_levee_d` : de profil, à gauche et à droite. En haut, toute la rage à la suite : debout, serre le poing, grince des dents, la tête de plus en plus haute, lève le poing au ciel, l'abaisse, puis revient debout. Au milieu, lève le poing au ciel, l'abaisse en criant, puis grince des dents. En bas, il grince des dents, seul : la tête à mi-hauteur, puis levée
+- [`grand_coup_de_poing`](../sources/apercus/bowser-overworld/31-grand-coup-de-poing.gif) · `g`, `d` : grand coup de poing de profil : arme le poing derrière lui, frappe de bas en haut dans une traînée jaune, puis garde le poing levé en criant, à gauche et à droite
+- [`saute_sur_place`](../sources/apercus/bowser-overworld/32-saute-sur-place.gif) : de face, s'accroupit, saute sur place bras écartés (son ombre au sol), puis retombe accroupi
+- [`blesse`](../sources/apercus/bowser-overworld/33-blesse.gif) · `se_redresse`, `crie`, `parle`, `regarde`, `tourne_la_tete`, `ouvre_la_main` : blessé, couvert de pansements, un bras dans le plâtre (de face) : se redresse en criant, la tête d'abord renversée ; crie ; parle ; regarde autour de lui ; tourne la tête ; ouvre la main
+- [`regarde_a_gauche_et_a_droite`](../sources/apercus/bowser-overworld/34-regarde-a-gauche-et-a-droite.gif) : debout, de face, regarde à gauche et à droite
+- [`se_tourne_et_crie`](../sources/apercus/bowser-overworld/35-se-tourne-et-crie.gif) : de face, crie, les mains devant lui, puis se tourne vers sa droite en criant, et crie de profil en se penchant en avant
+- [`rugit_bras_ecartes`](../sources/apercus/bowser-overworld/36-rugit-bras-ecartes.gif) · `version_1_h`, `version_1_b`, `version_2_h`, `version_2_b`, `gueule_ouverte_b` : accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
+- [`se_gonfle_et_se_tourne`](../sources/apercus/bowser-overworld/37-se-gonfle-et-se-tourne.gif) : de face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil
+- [`etale_se_redresse_et_boude`](../sources/apercus/bowser-overworld/38-etale-se-redresse-et-boude.gif) : étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
 
 ## La tortue
 
