@@ -222,3 +222,23 @@ les planches se terminent avant qu'un ennemi entre dans le jeu, et une planche s
 montre et se corrige sans demander à quoi ses animations serviront. Dans le même
 sens que D-0036 et C-0014@ff8d2779 ; une revue de cap ne les repropose pas sans fait
 nouveau.
+
+## C-0024 — Une animation reste jouable par son nom, même redite par une autre ; une même image ne se stocke qu'une fois
+
+> statut : en vigueur · source : D-0143 · date : 2026-12-23
+
+> « Doublons 21 et 36 : attention a ne pas confondre 2 choses : la possibilité de construire l'animation et le stockage de l'image
+>
+> Meme si certaines de ces animations sont en partie identique, je veux toutes pouvoir les jouer facilement et qu'elles restent facilement identifiables
+>
+> En revanche oui ça ne sert a rien de stocker plusieurs fois les images effectivement
+>
+> C'est ce que tu avais en tête ? »
+
+Réponse à D-0143, qui proposait de retirer deux aperçus de la planche 11 dont
+les images sont déjà dans un autre. Deux choses distinctes : l'animation, qui
+garde son nom, son aperçu et sa façon de se jouer même si ses images servent
+ailleurs ; et l'image, que le dépôt ne garde qu'une fois, au pixel près, les
+animations qui s'en servent la désignant. Aucune animation ne se retire donc
+pour cause de doublon. Vaut pour toutes les planches, à l'extraction dans
+`assets/`.

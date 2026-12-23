@@ -45,6 +45,12 @@ de 06 à 11 : ni validés, ni refusés.
 D-0142, le même jour, sur la page refaite (J-2026-12-22-AQ) : une version de 02 bis « ou tout apparait sur
 place directement », faite, 02 ter ; 06, « les poings ne sont pas synchronisés », corrigé. Rien sur les autres.
 
+## Le troisième tour de retours
+
+D-0144, le 23 décembre (J-2026-12-23-A) : 02 ter, « ils apparaissent en vue eclatée toujours et non directement a leur
+bonne position », une version 2 faite, le ter gardé de côté ; 06, « le point bas part un tout petit peu avant les
+autres », corrigé. Rien sur les autres.
+
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre

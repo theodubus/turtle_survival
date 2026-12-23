@@ -32,11 +32,19 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se dissout
 
-## 02 ter — Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout
+## 02 ter (gardé de côté) — Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout
 
 ![Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout](02ter-se-reconstitue-d-un-coup.gif)
 
 - il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu
+- la planche 11 a : —
+- pose neutre : il devient 01, entier, puis se dissout
+
+## 02 ter, version 2 — Visage blanc : apparaît grain par grain, chacun déjà à sa place, flotte, puis se dissout
+
+![Visage blanc : apparaît grain par grain, chacun déjà à sa place, flotte, puis se dissout](02ter2-apparait-sur-place.gif)
+
+- il manque : apparaître et se dissoudre ainsi : ces images sont créées par l'aperçu, qui découvre 01 grain par grain ; la planche n'a que les particules de 02, au rythme desquelles il le fait
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se dissout
 
@@ -147,5 +155,7 @@ glisse (08), dans les huit directions ; rire (10), la rage (30) ou blessé (33),
 
 Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la
 tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit
-celle du classique, sa gueule ne bouge donc pas quand il marche. Le corps prend ses couleurs des frames que
-les deux Bowser ont en commun. Au centre, la vraie marche de dos de Dark Bowser, pour comparer à h.
+celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, rien ne dépasse de la
+mâchoire : le poing du fond, quand il se lève, passe dessous sans son avant-bras. De dos, la crête est la
+sienne, fine. Le corps prend ses couleurs des frames que les deux Bowser ont en commun. Au centre, la vraie
+marche de dos de Dark Bowser, pour comparer à h.

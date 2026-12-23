@@ -410,6 +410,8 @@ def page(paires, dossier):
         for nom, titre_, _, _ in EN_MOUVEMENT:
             sortie.write(f"\n![{titre_}]({nom}.gif)\n")
         sortie.write("\n## Ce que retirer change aux animations validées\n\n"
+                     "Décidé le 23 décembre 2026 (D-0143, C-0024) : rien ne se retire. Chaque animation garde son nom et se joue ;\n"
+                     "à l'extraction, une même image ne se stockera qu'une fois. Le tableau dit ce que retirer aurait changé.\n\n"
                      "Retirer, c'est ne plus montrer ni extraire deux fois la même chose : l'aperçu ou la case part, les images de la\n"
                      "planche restent. Aucune autre animation ne change d'une image, sinon de numéro.\n\n"
                      "| À retirer ? | Ses rangées de la planche | Qui d'autre les joue, et ne change pas |\n| --- | --- | --- |\n")

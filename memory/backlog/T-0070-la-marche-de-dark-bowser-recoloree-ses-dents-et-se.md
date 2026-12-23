@@ -21,6 +21,10 @@ L'humain, sur la version aux vraies têtes (D-0142) : « c'est mieux » ; de pro
 un peu long » ; de trois quarts face, « des pixels qui débordent au niveau du menton ». Les deux corrigés
 (J-2026-12-22-AQ).
 
+L'humain, sur celle-ci (D-0144) : « c'est mieux, juste », de dos, « sa crête est plus fine dans la version originale » ; de
+trois quarts face, « des pixels débordent encore un peu au niveau de sa mâchoire en bas ». Les deux corrigés
+(J-2026-12-23-A).
+
 ## Fait quand
 
 - [x] dans les huit directions, image par image, les dents et les yeux de la marche recolorée sont ceux des têtes de Dark Bowser de la planche 9, comparés côte à côte ; l'œil ne clignote plus

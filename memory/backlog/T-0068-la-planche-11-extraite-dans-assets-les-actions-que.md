@@ -21,8 +21,14 @@ carapace de face (08 : `carapace_b`). Les sprites joints que la recette
 d'aperçu prend pour une seule frame (`JOINTES`, `EMPILEES`) s'y séparent aussi.
 Rien n'entre dans `assets/` avant la réponse de l'humain (C-0014@ff8d2779).
 
+Deux animations peuvent partager des images, 21 et 10 par exemple : chacune garde son nom et se joue seule, et une même
+image ne se stocke qu'une fois (C-0024@42c57b2b, D-0143). L'outil écrit aujourd'hui un fichier par frame de chaque animation :
+la façon de les partager est à concevoir ici, d'abord. La recette d'aperçu découpe 5 057 frames, dont 2 022 différentes,
+miroirs compris (J-2026-12-23-A).
+
 ## Fait quand
 
 - [ ] la recette de la planche 11 redonne à l'octet chaque frame versée dans `assets/` pour les actions gardées, ses cellules ne coupent aucun sprite ; un test le montre
 - [ ] un module de création redonne les frames créées des actions gardées, identiques pixel à pixel à celles des aperçus validés ; un test le montre
+- [ ] chaque animation extraite se joue par son nom, et aucune image n'est stockée deux fois, au pixel près ; un test le montre (C-0024@42c57b2b)
 - [ ] la galerie montre chaque animation extraite, et l'humain les a vues et validées (C-0014@ff8d2779)

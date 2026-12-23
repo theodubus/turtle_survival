@@ -173,6 +173,90 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    // le bord d'un dessin, rangée par rangée, depuis son premier pixel plein : [gauche, droite], ou null
+    const bords = ({ l, h, pixels }) => Array.from({ length: h }, (_, y) => {
+        const pleins = Array.from({ length: l }, (_, x) => x).filter((x) => pixels[y * l + x] >= 0);
+        return pleins.length ? [pleins[0], pleins.at(-1)] : null;
+    });
+    const depuisLeHaut = (rangees) => rangees.slice(rangees.findIndex(Boolean));
+
+    it('en 06, les trois poings quittent la pose armée à la même image (D-0144)', () => {
+        const depart = (k) => {
+            const suite = caseDe('06-coup-de-poing-en-flottant.gif', k);
+            let t = 0;
+            const fins = suite.map(({ duree }) => (t += duree));
+            // la première image qui change plus que lui qui flotte le poing armé, une fois que les trois l'ont armé
+            const i = suite.findIndex((im, n) => fins[n] > 640 && mesurer([im, suite[n + 1]], false).passages[0].part > 0.5);
+            return fins[i];
+        };
+        expect([1, 2, 3].map(depart)).toEqual([960, 960, 960]);
+    });
+
+    it('en 02 ter, version 2, chaque grain est déjà à sa place, et sur tout le corps à la fois (D-0144)', () => {
+        for (let k = 1; k <= 8; k++) {
+            const suite = caseDe('02ter2-apparait-sur-place.gif', k);
+            const entier = suite[11];
+            const nombre = ({ pixels }) => pixels.filter((p) => p >= 0).length;
+            const boite = (im) => {
+                const rangees = bords(im).map((b, y) => b && [...b, y]).filter(Boolean);
+                return [Math.max(...rangees.map((r) => r[1])) - Math.min(...rangees.map((r) => r[0])), rangees.at(-1)[2] - rangees[0][2]];
+            };
+            for (const im of suite.slice(0, 11)) im.pixels.forEach((p, i) => p >= 0 && expect(p).toBe(entier.pixels[i]));
+            const formes = suite.slice(0, 12).map(nombre);
+            expect(formes).toEqual([...formes].sort((a, b) => a - b));
+            // dès la quatrième image, au dixième de ses pixels, ils tiennent presque toute sa largeur et toute sa hauteur
+            expect(formes[3] / formes[11]).toBeLessThan(0.1);
+            boite(suite[3]).forEach((cote, i) => expect(cote / boite(entier)[i]).toBeGreaterThan(0.85));
+        }
+    });
+
+    it('de dos, la crête de la marche recolorée est aussi fine que la vraie (D-0144)', () => {
+        const largeurs = (im) => depuisLeHaut(bords(im)).slice(0, 8).map(([g, d]) => d - g + 1);
+        const vraie = largeurs(caseDe('05-debout.gif', 2)[0]);
+        expect(vraie).toEqual([1, 1, 1, 3, 3, 3, 3, 3]);   // plus bas, les cornes
+        for (const im of caseDe('essai-marche-recoloree.gif', 2)) expect(largeurs(im)).toEqual(vraie);
+    });
+
+    it('de dos, au pied de la crête, la marche recolorée n’a que les piques de la vraie (D-0144)', () => {
+        const marche = 'essai-marche-recoloree.gif';
+        // les pixels bruns, à 9 px de côté et 16 px au plus sous la pointe de la crête, comptés depuis elle
+        const bruns = ({ l, h, pixels }) => {
+            const pointe = pixels.findIndex((p) => p >= 0);
+            const [x0, y0] = [pointe % l, Math.floor(pointe / l)];
+            const vus = [];
+            for (let y = y0; y <= Math.min(h - 1, y0 + 16); y++) {
+                for (let x = x0 - 9; x <= x0 + 9; x++) {
+                    const p = pixels[y * l + x];
+                    if (p >= 0 && (p >> 16) > (p & 255) + 5) vus.push([x - x0, y - y0]);
+                }
+            }
+            return vus;
+        };
+        const [faite, vraie] = [2, 5].map((k) => caseDe(marche, k).map(bruns));
+        expect([faite.length, vraie.length]).toEqual([16, 16]);
+        // la planche 9 range les images 12 et 13 dans l'ordre inverse
+        [vraie[11], vraie[12]] = [vraie[12], vraie[11]];
+        faite.forEach((image, i) => {
+            const loin = image.filter(([x, y]) => !vraie[i].some(([u, v]) => Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2));
+            expect(loin.length).toBeLessThanOrEqual(2);
+        });
+    });
+
+    it('de trois quarts face, rien ne dépasse de la mâchoire de la marche recolorée, hors le poing levé (D-0144)', () => {
+        const droite = (im) => {
+            const rangees = depuisLeHaut(bords(im));
+            return rangees.map((b) => b && b[1] - rangees[0][1]);
+        };
+        const debout = droite(caseDe('05-debout.gif', 8)[0]);
+        const machoire = Math.max(...debout.slice(38, 42));
+        caseDe('essai-marche-recoloree.gif', 9).forEach((im, i) => {
+            const bord = droite(im);
+            expect(bord.slice(0, 41)).toEqual(debout.slice(0, 41));
+            // les images 11 à 15, le poing du fond est levé contre le menton
+            if (i < 10 || i > 14) expect(Math.max(...bord.slice(41, 46))).toBeLessThanOrEqual(machoire);
+        });
+    });
+
     it('la page de la planche 9 montre chacun de ses aperçus, une fois, dans l’ordre', () => {
         const dossier = join(APERCUS, 'dark-bowser');
         const montres = [...readFileSync(join(dossier, 'README.md'), 'utf8').matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);

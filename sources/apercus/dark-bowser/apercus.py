@@ -14,23 +14,25 @@
 import os, sys
 import numpy as np
 from PIL import Image, ImageOps
-from cases import HUIT, gif
+from cases import HUIT, IMAGE, gif
 
 A, OUT = sys.argv[1], sys.argv[2]
 QUELS = sys.argv[3:]   # sans rien, tous les GIF ; sinon ceux dont le nom commence ainsi ; la page, toujours
 os.makedirs(OUT, exist_ok=True)
-RYTHMES = {"05-debout": 600}   # ms par frame, quand ce n'est pas celui de cases.py
+RYTHMES = {"05-debout": 600, "06-coup-de-poing-en-flottant": IMAGE // 2}   # ms par frame, quand ce n'est pas celui de cases.py
 # Ce qui flotte ne pose rien au sol, et la petite boule n'atteint pas la hauteur du repère : la case le centre en hauteur sur sa masse, et non par ses pieds (D-0141).
 VOL = {"01-flotte-huit-directions", "02-morceaux-en-particules", "02bis-se-reconstitue", "03-flotte", "06-coup-de-poing-en-flottant",
-       "02ter-se-reconstitue-d-un-coup", "08-leve-la-tete", "09-aspire-et-souffle", "10-rugit-en-flottant", "14-petite-boule-a-pics"}
+       "02ter-se-reconstitue-d-un-coup", "02ter2-apparait-sur-place", "08-leve-la-tete", "09-aspire-et-souffle", "10-rugit-en-flottant", "14-petite-boule-a-pics"}
 
 
-def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=False):
+def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=False, vite=False):
     """Un morceau d'action : les frames debut à fin (comptées depuis 1) d'une rangée, à l'envers
     s'il le faut, répétées fois fois. Avec suit, chaque frame se cale sur la précédente au lieu de garder sa place dans
     la rangée : la planche y fait glisser le corps d'une image à l'autre. Avec retour, la dernière frame de la case tombe
-    sur la première, l'écart réparti depuis ce morceau. Comme en 05 de la planche 11 (D-0110, D-0111)."""
-    return (rangee, debut, fin, envers, fois, suit, retour)
+    sur la première, l'écart réparti depuis ce morceau. Comme en 05 de la planche 11 (D-0110, D-0111). Avec vite, ses frames
+    passent deux fois plus vite que celles des autres morceaux de l'aperçu, dont le rythme est alors de moitié (RYTHMES).
+    Avec suit et fois=0, elles ne se jouent pas : elles ne servent qu'à caler celles d'après."""
+    return (rangee, debut, fin, envers, fois, suit, retour, vite)
 
 
 # Les morceaux du groupe 2, posés sur le corps entier de profil, au visage blanc (g01:g) : la tête, le bras et la carapace y
@@ -60,6 +62,10 @@ ACTIONS = [
     ("02ter-se-reconstitue-d-un-coup", "Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout",
      "action", [("g", "g · tous les morceaux se forment ensemble, à leur place", "ensemble", False),
                 ("d", "d · la même, en miroir", "ensemble", True)]),
+    # les particules de la planche se rassemblent : celles de chaque morceau partent serrées, loin des autres, « en vue éclatée
+    # toujours et non directement à leur bonne position » (D-0144) ; ici, chaque grain est un morceau de lui, à sa place
+    ("02ter2-apparait-sur-place", "Visage blanc : apparaît grain par grain, chacun déjà à sa place, flotte, puis se dissout",
+     "action", [(d, d, "grains", False) for d in HUIT]),
     ("03-flotte", "Museau beige : flotte sur place, ouvre et ferme la gueule, de profil et de face",
      "boucle", [("g", "g · 8b", [T("g08b")], False), ("d", "d · 8a", [T("g08a")], False), ("b", "b · 9", [T("g09")], False)]),
     ("04-marche-de-dos", "Museau beige : marche de dos, sur ses jambes",
@@ -68,14 +74,18 @@ ACTIONS = [
      "boucle", [(d, f"{d} · 23, image {k + 1}", [T("g23", k + 1, k + 1)], False) for k, d in enumerate(HUIT)]),
     # la pose neutre l'encadre, et tout le coup se cale sur le corps : la planche le laissait 4 à 5 px à côté de son départ ;
     # de face, la planche a quatre frames de moins, une à l'armement, trois à la frappe : le poing tendu y est tenu quatre images de plus, et
-    # les trois commencent à armer, ont le poing tendu et reviennent à la même image (« les poings ne sont pas synchronisés », D-0142)
+    # les trois commencent à armer, ont le poing tendu et reviennent à la même image (« les poings ne sont pas synchronisés », D-0142) ;
+    # il lui faut trois frames pour frapper où de profil une suffit, et il partait avant (D-0144) : il reste armé deux images de
+    # plus, les deux frames où il descend passent dans le temps de la leur, et la première, les bras à peine baissés, ne sert
+    # qu'à caler les autres
     ("06-coup-de-poing-en-flottant", "Museau beige : coup de poing en flottant, de profil et de face (arme, tient, frappe, revient)",
      "action", [(d, f"{d} · {n.lstrip('0')} {a} {b} {c} {n.lstrip('0')}",
                  [T(f"g{n}", 1, 3), T(f"g{a}", suit=True), T(f"g{b}", suit=True), *frappe, T(f"g{n}", 1, 1, suit=True)], False)
                 for d, n, a, b, c, frappe in (
                     ("g", "08b", "13a", "13b", "13c", [T("g13c", suit=True, retour=True)]),
                     ("d", "08a", "12a", "12b", "12c", [T("g12c", suit=True, retour=True)]),
-                    ("b", "09", "10a", "10b", "11", [T("g11", 1, 4, suit=True, retour=True), T("g11", 5, 8, suit=True, fois=2), T("g11", 9, 11, suit=True)]))]),
+                    ("b", "09", "10a", "10b", "11", [T("g10b", 1, 2, suit=True), T("g11", 1, 1, suit=True, retour=True, fois=0), T("g11", 2, 3, suit=True, vite=True), T("g11", 4, 4, suit=True),
+                                                   T("g11", 5, 8, suit=True, fois=2), T("g11", 9, 11, suit=True)]))]),
     # les images du coup sur place du classique, de dos (b016_25, b016_33, b016_41 de la planche 11), et la forme que
     # l'humain y a validée (D-0140) : la pose debout l'encadre, la frappe une fois, le poing tenu cinq
     ("07-coup-de-poing-de-dos", "Museau beige : coup de poing de dos, sur ses jambes (arme, frappe, tient, revient)",
@@ -139,8 +149,8 @@ SUIT = 10   # px : de combien, au plus, une frame marquée suit se cale autour d
 
 def sequence(morceaux, miroir):
     """Les frames d'une case, chacune avec sa place : [(image, (x, y))]."""
-    places, sortie, depuis = {}, [], None
-    for nom, debut, fin, envers, fois, suit, retour in morceaux:
+    places, sortie, depuis, muettes = {}, [], None, set()
+    for nom, debut, fin, envers, fois, suit, retour, _ in morceaux:
         frames = rangee(nom)
         if not frames:
             raise SystemExit(f"la rangée {nom} manque sous {A}")
@@ -150,7 +160,8 @@ def sequence(morceaux, miroir):
         if retour:
             depuis = len(sortie)
         if suit:
-            for n, im in enumerate(choisies * fois):
+            muettes |= set() if fois else set(range(len(sortie), len(sortie) + len(choisies)))
+            for n, im in enumerate(choisies * max(1, fois)):
                 if not sortie:
                     sortie.append((im, (0, 0)))
                 elif n >= len(choisies):
@@ -177,10 +188,17 @@ def sequence(morceaux, miroir):
         n = len(sortie) - depuis
         sortie = sortie[:depuis] + [(im, (x + round(ex * (k + 1) / n), y + round(ey * (k + 1) / n)))
                                     for k, (im, (x, y)) in enumerate(sortie[depuis:])]
+    sortie = [f for i, f in enumerate(sortie) if i not in muettes]
     if miroir:
         droite = max(p[0] + im.width for im, p in sortie)
         sortie = [(ImageOps.mirror(im), (droite - p[0] - im.width, p[1])) for im, p in sortie]
     return sortie
+
+
+def ralentir(s, morceaux):
+    """Les frames d'une case, chacune deux fois, au rythme de moitié : au même rythme qu'avant, sauf celles d'un morceau vite."""
+    vite = [v for nom, debut, fin, _, fois, _, _, v in morceaux for _ in range(fois * len(rangee(nom)[(debut or 1) - 1:fin or None]))]
+    return [f for f, v in zip(s, vite) for _ in range(1 if v else 2)]
 
 
 def reconstituer(facon, miroir):
@@ -262,6 +280,69 @@ def reconstituer(facon, miroir):
     return [(im, (0, 0)) for im in images], entier
 
 
+GRAIN = 2      # px : le côté d'un grain, celui des particules de la planche ; ses trois premières images en ont d'un pixel
+FINS = 3
+PREMIERS = 60  # grains : ceux de la première image, une quarantaine, et un peu plus
+
+
+def grains(direction):
+    """Dark Bowser entier (g01), qui apparaît sans que rien ne bouge : ses grains se découvrent sur place, répartis sur tout son
+    corps, chacun le plus loin possible de ceux d'avant, à la vitesse où la planche forme ses morceaux ; puis il flotte, et se
+    dissout de même. Les images, et la première où il est entier."""
+    corps = rangee(f"g01:{direction}")
+    h, l = max(im.height for im in corps), max(im.width for im in corps)
+    debout = np.zeros((h, l, 4), np.uint8)
+    debout[:corps[0].height, :corps[0].width] = np.asarray(corps[0])
+    ys, xs = np.nonzero(debout[..., 3])
+    lieux = np.unique(np.stack([ys // GRAIN, xs // GRAIN], 1), axis=0)
+    # l'ordre des grains : du milieu du corps, puis toujours le plus loin de tous les précédents, à un hasard près, le même à
+    # chaque fois, sans lequel ils dessineraient une grille, puis la rempliraient de haut en bas ; des premiers, celui qui, parmi
+    # les plus loin, garde le mieux leur milieu sur le sien : si peu nombreux, ils pencheraient d'un côté
+    n = lieux @ [374761393, 668265263] % 2 ** 32
+    n = (n ^ n >> 13) * 1274126177 % 2 ** 32
+    hasard = 1 + (n ^ n >> 16) / 2 ** 32
+    centres = lieux - lieux.mean(0)
+    k, loin, ordre = int((centres ** 2).sum(1).argmin()), np.full(len(lieux), np.inf), []
+    for _ in lieux:
+        ordre.append(k)
+        loin = np.minimum(loin, ((lieux - lieux[k]) ** 2).sum(1))
+        loin[k] = -1
+        eloignes = np.nonzero(loin * hasard >= (0.5 if len(ordre) < PREMIERS else 1) * (loin * hasard).max())[0]
+        k = int(eloignes[((centres[ordre].sum(0) + centres[eloignes]) ** 2).sum(1).argmin()])
+    rang = np.full((h // GRAIN + 1, l // GRAIN + 1), len(lieux))
+    rang[tuple(lieux[ordre].T)] = np.arange(len(lieux))
+    rang = rang.repeat(GRAIN, 0).repeat(GRAIN, 1)[:h, :l]
+    yy, xx = np.indices((h, l))
+    plein = lambda im: (np.asarray(im)[..., 3] > 0).sum()
+
+    def suite(lettre, tenue):
+        """La part du corps découverte à chaque image : celle des quatre morceaux de la planche, sans ses paliers de trois."""
+        series = [rangee(f"{m[0]}{lettre}") for m in MEMBRES]
+        entiers = sum(plein(rangee(m[0] + "b")[0]) for m in MEMBRES)
+        parts = [min(1, sum(plein(s[i]) for s in series) / entiers) for i in range(len(series[0]))]
+        parts = parts if tenue else parts[::-1]
+        marches = [i for i in range(len(parts)) if i == 0 or parts[i] > 1.2 * parts[i - 1]]
+        lisses = np.interp(range(len(parts)), marches, [parts[i] for i in marches])
+        return lisses if tenue else lisses[::-1]
+
+    forme, defait = suite("a", True), suite("c", False)
+    fine = forme[FINS - 1]
+
+    def voir(part):
+        """La part donnée de ses pixels : jusqu'à fine, des grains d'un pixel, quatre fois plus nombreux ; au-delà, ceux-ci
+        restent, et d'autres, entiers, s'y ajoutent ou les recouvrent."""
+        coin = (yy % GRAIN == 0) & (xx % GRAIN == 0)
+        im = debout.copy()
+        im[~((coin & (rang < GRAIN ** 2 * min(part, fine) * len(lieux))) | ((part > fine) & (rang < part * len(lieux))))] = 0
+        return Image.fromarray(im)
+
+    images = [voir(p) for p in forme]
+    entier = len(images)
+    images += [corps[i % len(corps)] for i in range(FLOTTE)]
+    images += [voir(p) for p in defait]
+    return [(im, (0, 0)) for im in images], entier
+
+
 # Par aperçu : ce qui lui manque sur la planche 9, puis ce que la planche 11, le Bowser classique, a pour le compléter, par
 # le numéro de ses aperçus (../bowser-overworld/explications.md).
 MANQUES = {
@@ -269,6 +350,8 @@ MANQUES = {
     "02-morceaux": ("rien", "—"),
     "02bis-se-reconstitue": ("les autres directions que de profil ; les particules de la pointe de brume du bas, que l'aperçu fait descendre", "—"),
     "02ter-se-reconstitue": ("les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu", "—"),
+    "02ter2-apparait": ("apparaître et se dissoudre ainsi : ces images sont créées par l'aperçu, qui découvre 01 grain par grain ; la planche n'a que "
+                        "les particules de 02, au rythme desquelles il le fait", "—"),
     "03-flotte": ("flotter au museau beige de dos et de trois quarts", "rien qui flotte"),
     "04-marche-de-dos": ("les sept autres directions", "la marche dans les huit directions (01) : l'essai, plus bas"),
     "05-debout": ("il est immobile", "la respiration, debout, huit directions (03)"),
@@ -291,6 +374,7 @@ MANQUES = {
 # La pose neutre de Dark Bowser, par direction : ce qui flotte, et debout.
 NEUTRES = {"g": [("g08b", range(1, 8)), ("g23", [7])], "d": [("g08a", range(1, 8)), ("g23", [3])], "b": [("g09", range(1, 8)), ("g23", [5])],
            "h": [("g23", [1])]}
+NOMS = {"02bis": "02 bis", "02ter": "02 ter (gardé de côté)", "02ter2": "02 ter, version 2"}   # ce que la page en dit, sinon leur numéro
 DIRECTE = 0.4   # la part des pixels qui changent, au plus, d'une image à l'autre quand il flotte sur place (g08b, g09)
 
 
@@ -344,9 +428,9 @@ def ecrire_page(dossier):
             manque, onze = next(m for debut, m in MANQUES.items() if fichier.startswith(debut))
             # 02, 02 bis et 02 ter : il se forme de rien, et se dissout ; les deux derniers passent par lui entier, qui flotte
             entier = "il devient 01, entier, puis se dissout"
-            neutre = {"02": "aucune : des morceaux seuls", "02bis": entier, "02ter": entier}.get(fichier.split("-")[0]) \
+            neutre = {"02": "aucune : des morceaux seuls", "02bis": entier, "02ter": entier, "02ter2": entier}.get(fichier.split("-")[0]) \
                 or NEUTRE_A_LA_MAIN.get(fichier.split("-")[0]) or transition(mode, cases)
-            page.write(f"\n## {fichier.split('-')[0].replace('bis', ' bis').replace('ter', ' ter')} — {titre}\n\n![{titre}]({fichier}.gif)\n\n"
+            page.write(f"\n## {NOMS.get(fichier.split('-')[0], fichier.split('-')[0])} — {titre}\n\n![{titre}]({fichier}.gif)\n\n"
                        f"- il manque : {manque}\n- la planche 11 a : {onze}\n- pose neutre : {neutre}\n")
         page.write("\n## Ce que Dark Bowser n'a pas du tout\n\n"
                    "Le classique a aussi, entre autres, la nage (04), le souffle de feu (06), le saut (07) et la carapace qui\n"
@@ -355,8 +439,10 @@ def ecrire_page(dossier):
                    "![La marche du Bowser classique, recolorée en Dark Bowser](essai-marche-recoloree.gif)\n\n"
                    "Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la\n"
                    "tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit\n"
-                   "celle du classique, sa gueule ne bouge donc pas quand il marche. Le corps prend ses couleurs des frames que\n"
-                   "les deux Bowser ont en commun. Au centre, la vraie marche de dos de Dark Bowser, pour comparer à h.\n")
+                   "celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, rien ne dépasse de la\n"
+                   "mâchoire : le poing du fond, quand il se lève, passe dessous sans son avant-bras. De dos, la crête est la\n"
+                   "sienne, fine. Le corps prend ses couleurs des frames que les deux Bowser ont en commun. Au centre, la vraie\n"
+                   "marche de dos de Dark Bowser, pour comparer à h.\n")
 
 
 if __name__ == "__main__":
@@ -367,10 +453,12 @@ if __name__ == "__main__":
         repere, seqs = 11 if fichier.startswith("02-") else 0, []
         for case, legende, morceaux, miroir in cases:
             if isinstance(morceaux, str):
-                images, repere = reconstituer(morceaux, miroir)
+                images, repere = grains(case) if morceaux == "grains" else reconstituer(morceaux, miroir)
                 seqs.append((case, legende, images, repere))
             else:
-                seqs.append((case, legende, sequence(morceaux, miroir), repere))
+                s = sequence(morceaux, miroir)
+                # un aperçu qui a un morceau vite joue ses autres frames deux fois, au rythme de moitié
+                seqs.append((case, legende, ralentir(s, morceaux) if any(m[-1] for c in cases for m in c[2]) else s, repere))
         gif(os.path.join(OUT, f"{fichier}.gif"), titre, mode, seqs, fichier in VOL, RYTHMES.get(fichier))
     ecrire_page(OUT)
     print("aperçus écrits sous", OUT)
