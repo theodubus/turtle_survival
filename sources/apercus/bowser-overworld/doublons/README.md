@@ -24,6 +24,9 @@ de chaque case l'autre redit.
 
 ## Ce que retirer change aux animations validées
 
+Décidé le 23 décembre 2026 (D-0143, C-0024) : rien ne se retire. Chaque animation garde son nom et se joue ;
+à l'extraction, une même image ne se stockera qu'une fois. Le tableau dit ce que retirer aurait changé.
+
 Retirer, c'est ne plus montrer ni extraire deux fois la même chose : l'aperçu ou la case part, les images de la
 planche restent. Aucune autre animation ne change d'une image, sinon de numéro.
 

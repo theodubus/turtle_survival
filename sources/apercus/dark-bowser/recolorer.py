@@ -95,15 +95,15 @@ def libre(im):
     return (im[..., 3] == 0) | r | (pres & np.all(im[..., :3] == 0, axis=-1))
 
 
-def taches(m):
-    """Les taches d'un masque (huit voisins), de la plus grande à la plus petite."""
+def taches(m, coins=True):
+    """Les taches d'un masque, de la plus grande à la plus petite ; sans coins, deux pixels ne se touchent que par un côté."""
     reste, sortie = set(zip(*map(np.ndarray.tolist, np.nonzero(m)))), []
     while reste:
         pile, tache = [reste.pop()], []
         while pile:
             y, x = pile.pop()
             tache.append((y, x))
-            voisins = {(y + i, x + j) for i in (-1, 0, 1) for j in (-1, 0, 1)} & reste
+            voisins = {(y + i, x + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if coins or not i or not j} & reste
             reste -= voisins
             pile += voisins
         sortie.append(tache)
@@ -111,12 +111,12 @@ def taches(m):
 
 
 def criniere(a, b):
-    """La crinière de Dark Bowser debout (a), là où le classique calé dessus (b) la laisse se poser ; et le rouge de b."""
+    """La crinière de Dark Bowser debout (a), là où le classique calé dessus (b) la laisse se poser ; le rouge de b ; et a."""
     m = (a[..., 3] > 0) & libre(b)
     piece = np.zeros_like(a)
     for y, x in taches(m)[0]:
         piece[y, x] = a[y, x]
-    return piece, rouge(b)
+    return piece, rouge(b), a
 
 
 # La tête de Dark Bowser debout (g23), son contour en pixels de la frame, dans les directions où l'on voit son visage : le
@@ -138,9 +138,13 @@ BRAS = [(255, 230, 8), (246, 180, 8), (213, 139, 0)]
 OMBRES = [(156, 98, 16), (115, 65, 0)]   # le bord de la main, que la gueule a aussi : c'est la main où il touche une des siennes
 # celles du corps, que la tête en partant ne doit pas emporter : les bras, le ventre, la carapace, les bracelets
 CORPS = BRAS + [OMBRES[0], (205, 148, 57), (74, 74, 74), (98, 123, 131), (148, 164, 172), (205, 213, 213), (24, 148, 65), (8, 106, 32), (8, 131, 49)]
+TRAIT_VENTRE = (65, 32, 0)     # le trait brun qui sépare le ventre des jambes
+NOIR = (41, 41, 41)            # le trait de Dark Bowser
 CONTOUR = [(0, 0, 0), (74, 74, 74)]   # le contour du classique, et son gris vers le dehors
 MENTON = 5
-GUEULE = 6                     # px du bas du menton à la gueule, de trois quarts : au-dessus, rien à remplir par en dessous
+GUEULE = 6                     # px du bas du menton à la gueule, de trois quarts : la hauteur de la mâchoire
+DEDANS = 0.8                   # la part d'une tache de couleur dans la tête debout, au moins, pour qu'elle soit de la tête
+BOUT = 12                      # pixels : un bout de main plus petit que ça, sous le menton, ne se lit pas comme une main
 DEVANT = 12                    # pixels du bras sur la tête, au moins, pour qu'il passe devant
 
 
@@ -178,11 +182,16 @@ def noir(im):
     return (im[..., 3] > 0) & np.all(im[..., :3] == 0, -1)
 
 
+def cotes(m):
+    """Le masque m vu des quatre côtés de chaque pixel, en 0 et 1 : leur somme compte les voisins pleins."""
+    return [decaler(m, i, j).astype(int) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+
+
 def tenant(m, graines):
     """Ce qui, dans le masque m, tient aux graines, de voisin en voisin."""
     pris = m & graines
     while True:
-        suite = m & np.any([pris, *(decaler(pris, i, j) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))], axis=0)
+        suite = m & (pris | (sum(cotes(pris)) > 0))
         if suite.sum() == pris.sum():
             return pris
         pris = suite
@@ -207,28 +216,102 @@ def vieux_menton(posee, contour):
     return m
 
 
-def prolonger(sortie, trou):
-    """Remplit trou, colonne par colonne, de la couleur qui est juste en dessous : le bras ou la jambe y montent, ou le vide."""
-    for y, x in sorted(zip(*map(np.ndarray.tolist, np.nonzero(trou))), reverse=True):
-        sortie[y, x] = sortie[y + 1, x]
+def vieille_tete(im, visage):
+    """De trois quarts, la tête du classique : ses taches de couleur, fermées par le noir et par le jaune des bras, celles qui
+    sont pour l'essentiel dans sa tête debout, plus basse d'un ou deux pixels en marchant."""
+    fermee = (im[..., 3] > 0) & ~des_couleurs(im, CONTOUR + BRAS)
+    dedans = elargir(visage[..., 3] > 0, 2)
+    chair = np.zeros_like(dedans)
+    for tache in taches(fermee, coins=False):
+        ys, xs = np.array(tache).T
+        if dedans[ys, xs].mean() >= DEDANS:
+            chair[ys, xs] = True
+    return chair
 
 
-def creer(im, votes, piece, rouge_debout, tetes=None, direction=None):
-    """La frame du classique aux couleurs de Dark Bowser. Sa crinière noire (piece) se pose où était la rouge. Avec tetes,
-    celle de Dark Bowser et celle du classique debout, c'est toute la tête qui se pose, à la place de l'autre ; le bras et la
-    main qui passent devant repassent devant."""
+def bleuir(im, sortie, votes):
+    """L'ombre des bras et des jambes a la couleur de celle du ventre : loin de lui, elle est bleue, pas beige."""
+    fermee = (im[..., 3] > 0) & ~des_couleurs(im, CONTOUR + [TRAIT_VENTRE])
+    for tache in taches(fermee, coins=False):
+        ys, xs = np.array(tache).T
+        seule = np.zeros_like(fermee)
+        seule[ys, xs] = True
+        if (seule & des_couleurs(im, OMBRES)).sum() and not (seule & ~des_couleurs(im, BRAS + OMBRES)).any():
+            for c in OMBRES:
+                bleu = next(q for q, _ in votes[c].most_common() if q[2] > q[0])
+                sortie[seule & des_couleurs(im, [c]), :3] = bleu
+
+
+def boucher(sortie, trou, tete, portee=8):
+    """Remplit trou, chaque pixel de la couleur du plus proche qui n'est ni de lui ni de la tête : le corps y avance, ou le
+    vide."""
+    ys, xs = np.nonzero(~trou & ~tete)
+    for y, x in zip(*np.nonzero(trou)):
+        pres = (np.abs(ys - y) <= portee) & (np.abs(xs - x) <= portee)
+        k = ((ys[pres] - y) ** 2 + (xs[pres] - x) ** 2).argmin()
+        sortie[y, x] = sortie[ys[pres][k], xs[pres][k]]
+
+
+def degager(im, sortie, posee, visage):
+    """De trois quarts, rien autour de la mâchoire que le corps (« des pixels débordent encore un peu », D-0144) : l'ancienne,
+    qui descend plus bas, laisse la place à ce que l'image a à côté, et non au bras de debout, qui bouge ; un bout de la main
+    du fond trop petit pour en être une s'en va ; à droite, son bracelet et son avant-bras, noirs comme le trait de la
+    mâchoire, aussi : il reste la main, avec le sien, et ce qui est sous le menton."""
+    noirs = des_couleurs(im, CONTOUR)
+    chair = vieille_tete(im, visage)
+    corps = (im[..., 3] > 0) & ~noirs & ~chair & ~posee
+    bas = np.nonzero(posee.any(1))[0].max()
+    machoire = posee[bas - GUEULE:bas + 1]
+    milieu = np.nonzero(machoire[0])[0].mean() - 2
+    mains, bouts = np.zeros_like(posee), np.zeros_like(posee)   # celles du fond, à droite du milieu du menton
+    for tache in taches(des_couleurs(im, BRAS + OMBRES) & corps, coins=False):
+        ys, xs = np.array(tache).T
+        if xs.min() >= milieu and ys.min() <= bas + MENTON:
+            (mains if len(tache) >= BOUT else bouts)[ys, xs] = True
+    corps &= ~bouts
+    # l'ancienne tête et son trait, hors le bracelet, entre elle et la main
+    trou = (chair | (noirs & elargir(chair, 1) & ~elargir(mains, 3))) & ~posee
+    trou[:bas - 2 * GUEULE] = False
+    boucher(sortie, trou, posee)
+    vides = bouts | (noirs & elargir(bouts, 2) & ~elargir(corps, 1))
+    large = bas - GUEULE + int(np.argmax([np.nonzero(r)[0].max(initial=0) for r in machoire]))   # la rangée la plus large du menton
+    for y in range(bas - 2 * GUEULE, bas + 1):
+        droite = np.nonzero(posee[min(y, large)])[0].max()
+        vides[y, droite + 1:] |= ~elargir(mains, 1)[y, droite + 1:]
+    sortie[vides & ~posee] = 0
+    # une fente d'un ou deux pixels entre le menton et ce qu'il a dessous se referme en noir
+    for x in np.nonzero(machoire.any(0))[0]:
+        dessous = np.nonzero(posee[:, x])[0].max() + 1
+        plein = np.nonzero(sortie[dessous:dessous + 3, x, 3])[0]
+        if len(plein) and x <= np.nonzero(posee[large])[0].max():
+            sortie[dessous:dessous + plein[0], x] = (*NOIR, 255)
+
+
+def creer(im, votes, piece, rouge_debout, debout, tetes=None, direction=None):
+    """La frame du classique aux couleurs de Dark Bowser. Sa crinière noire (piece) se pose où était la rouge, dont rien ne
+    reste autour : la sienne est plus fine. Avec tetes, celle de Dark Bowser et celle du classique debout, c'est toute la tête
+    qui se pose, à la place de l'autre ; le bras et la main qui passent devant repassent devant."""
     im, piece = meme_toile(im, piece)
+    sortie = recolorer(im, votes)
+    contour = des_couleurs(im, CONTOUR)
     if tetes is None:
-        _, debout = meme_toile(im, np.repeat(rouge_debout[..., None], 4, 2).astype(np.uint8))
-        piece = decaler(piece, *caler(rouge(im), debout[..., 3] > 0))
-        sortie = recolorer(im, votes)
+        _, seule = meme_toile(im, np.repeat(rouge_debout[..., None], 4, 2).astype(np.uint8))
+        pose = caler(rouge(im), seule[..., 3] > 0)
+        piece, debout = decaler(piece, *pose), decaler(meme_toile(im, debout)[1], *pose)
         ou = (piece[..., 3] > 0) & libre(im)
+        # l'ancienne crinière, et son trait où il ne borde rien d'autre : à sa place, Dark Bowser debout, ou rien
+        reste = (im[..., 3] > 0) & ~contour & ~rouge(im)
+        trait = contour & elargir(rouge(im), 2)
+        ancienne = rouge(im) | (trait & (sum(cotes(reste)) == 0))
+        sortie[ancienne] = debout[ancienne]
         sortie[ou] = piece[ou]
+        # un bout de ce trait qui ne tient plus que d'un côté, ou de rien, s'en va aussi, pixel par pixel
+        while (seul := trait & ~ou & (sortie[..., 3] > 0) & (sum(cotes(sortie[..., 3] > 0)) <= 1)).any():
+            sortie[seul] = 0
         return sortie
     (_, neuve), (_, visage), (_, debout) = (meme_toile(im, t) for t in tetes)
     dx, dy, _ = suivre(im, visage)
     neuve, visage, debout = (decaler(t, dx, dy) for t in (neuve, visage, debout))
-    sortie = recolorer(im, votes)
     posee = neuve[..., 3] > 0
     # le bras et la main qui passent devant la tête
     devant = posee & des_couleurs(im, BRAS)
@@ -238,22 +321,17 @@ def creer(im, votes, piece, rouge_debout, tetes=None, direction=None):
     # qui y tient par la couleur, à cinq pixels au plus de sa pose debout, et le contour noir qui ne borde plus rien
     chair = (im[..., 3] > 0) & ~noir(im) & ~des_couleurs(im, CORPS) & elargir(visage[..., 3] > 0, 5)
     ancienne = rouge(im) | tenant(chair, des_couleurs(im, FRONT) & (visage[..., 3] > 0))
-    contour = des_couleurs(im, CONTOUR)
     # le corps qu'on voit encore, la nouvelle tête posée : un trait qui ne borde que l'ancienne, même contre elle, s'en va
     reste = (im[..., 3] > 0) & ~contour & ~ancienne & (~posee | devant)
-    chair = ancienne
-    ancienne = chair | (contour & elargir(chair, 2) & ~elargir(reste, 1))
+    ancienne |= contour & elargir(ancienne, 2) & ~elargir(reste, 1)
     if direction == "b":
         ancienne |= vieux_menton(posee, contour) & (debout[..., 3] > 0)
     ancienne &= ~posee | devant
     # à sa place, le corps de Dark Bowser debout, ou rien
     sortie[ancienne] = debout[ancienne]
     if direction == "bd":
-        # sous le menton, le bras du fond bouge : ce n'est pas celui de debout, mais ce que l'image a juste en dessous
-        menton = np.nonzero(posee.any(1))[0].max() - GUEULE
-        sous = (ancienne | (contour & elargir(chair & ~rouge(im), 1))) & ~posee
-        sous[:menton] = False
-        prolonger(sortie, sous)
+        bleuir(im, sortie, votes)
+        degager(im, sortie, posee, visage)
     sortie[posee & ~devant] = neuve[posee & ~devant]
     return sortie
 

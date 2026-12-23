@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0143-retirer-ou-non-les-deux-doublons-complets-de-la-pl.md, dont l'empreinte suit.
+reponse = "refuser"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "Doublons 21 et 36 : attention a ne pas confondre 2 choses : la possibilité de construire l'animation et le stockage de l'image\n\nMeme si certaines de ces animations sont en partie identique, je veux toutes pouvoir les jouer facilement et qu'elles restent facilement identifiables \n\nEn revanche oui ça ne sert a rien de stocker plusieurs fois les images effectivement \n\nC'est ce que tu avais en tête ?"
+empreinte = "sha256:b8c1d72baac0203ed0c1e59a7fd171b3463b8a1fe55e9181fc68e098581fbe71"

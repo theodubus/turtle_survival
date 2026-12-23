@@ -7,7 +7,9 @@ Le protocole de la bibliothèque (C-0014@ff8d2779) : l'humain dit ce qu'il veut
 extraire de chaque planche. De la planche 11, il a validé les 41 aperçus un à
 un (D-0140), ce qui dit qu'ils sont justes, pas lesquels entrent dans
 `assets/`. Une fois les doublons tranchés (D-0143, qui remplace
-D-0125), il dit : toutes les actions, ou lesquelles. Les aperçus, par leur
+D-0125), il dit : toutes les actions, ou lesquelles. Le 23 décembre, il répond à D-0143 : aucune animation ne se
+retire, « je veux toutes pouvoir les jouer facilement » (C-0024@42c57b2b). Reste à lui faire confirmer que cela veut dire
+extraire les 41. Les aperçus, par leur
 numéro, sont dans `sources/apercus/bowser-overworld/explications.md`.
 
 ## Fait quand
