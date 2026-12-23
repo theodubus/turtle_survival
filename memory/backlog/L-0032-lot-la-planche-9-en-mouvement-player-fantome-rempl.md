@@ -57,3 +57,7 @@ Commits : 11744ac..b5263e0
 - Bloquant : de dos, un bout de la pique de la pose debout restait à côté de la vraie, au pied de la crête
 - Bloquant : la page disait que rien ne manquait à 02 ter, version 2, dont l'apparition est créée par l'aperçu
 - Ouvre : rien
+
+### Passe 7 — 2026-12-23
+
+Commits : e58aa51..8a8526b
