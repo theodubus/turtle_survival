@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0072 — Le coup de poing de Dark Bowser en flottant, l'autre profil frappé du même bras : ses images créées
 
-> statut : bloqué · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
+> statut : en cours · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
 
 L'humain, sur 06 de profil : « tu peux créer des image pour faire l'autre côté avec le bon bras ? » La planche 9 n'a qu'un profil, l'autre en est le miroir
 au pixel (`g12`, `g13`) : c'est donc le bras de devant qui frappe des deux côtés, le droit vers la droite, le gauche vers la gauche. À créer : un des deux profils, où le même
@@ -27,7 +27,12 @@ L'humain, sur 06 (D-0155) : « c'est tres bien, tu pourrais meme rajouter des pa
 s'étire vers le bas et laisse ses gouttes ; les quatre diagonales, depuis `b016_02` à `b016_16`, recolorées, sans leurs jambes (`diagonale.py`) ; g, d et b, identiques au pixel. Une fois D-0156 validée, `a-valider/06-…gif`
 prend la place de l'ancien (J-2026-12-23-S).
 
+L'humain, sur 06 (D-0157), à reprendre : « haut : la trainée part en diagonale » ; « Hd et hg : il manque pas un bout de ventre au moment ou il lève le coude ? » ; « Bd : effet bizarre sous le
+poing au moment de lever le poing avant le coup » ; « Bg : un artefact bizarre bleu sort du ventre juste avant de lever le poing » ; « Bg et bd : la trainée part sur le côté alors qu'elle devrait
+davantage partir derrière, un peu cachée par le personnage lui meme ducoup ».
+
 ## Fait quand
 
 - [x] dans 06, les deux profils frappent du même bras, aux mêmes instants que la face et le dos ; un test le montre
+- [ ] les cinq retours de D-0157 sur 06 sont traités, un test pour chacun
 - [ ] l'humain l'a vu et dit s'il le garde
