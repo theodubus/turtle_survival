@@ -11,7 +11,7 @@ if (!recette || !sortie || (option && option !== '--remplacer')) {
 }
 try {
     const ecrits = extrairePlanche(recette, sortie, { remplacer: option === '--remplacer' });
-    console.log(`${ecrits.length} frames écrites sous ${sortie}`);
+    console.log(`${ecrits.length} fichiers écrits sous ${sortie}`);
 } catch (erreur) {
     console.error(erreur.message);
     process.exit(1);

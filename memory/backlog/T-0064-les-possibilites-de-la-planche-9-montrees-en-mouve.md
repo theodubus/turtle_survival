@@ -51,6 +51,30 @@ D-0144, le 23 décembre (J-2026-12-23-A) : 02 ter, « ils apparaissent en vue ec
 bonne position », une version 2 faite, le ter gardé de côté ; 06, « le point bas part un tout petit peu avant les
 autres », corrigé. Rien sur les autres.
 
+## Le quatrième tour de retours
+
+D-0146, le 23 décembre (J-2026-12-23-D) : 02 ter version 2, refusée, refaite des seules particules de la planche, posées d'emblée sur leur morceau ;
+une version de dos pour 03 et 06, créée (`dos.py`) ; 06 de profil, la tête, dont les images sont maintenant où la planche les
+met. Sur le bras « toujours devant » : la planche a les deux profils, en miroir exact. Rien sur les autres.
+
+## Le cinquième tour de retours, à traiter
+
+D-0148, le 23 décembre. 06 de dos, « c'est bien ». Reste :
+
+- **à retirer** : 02 ter version 2, avec son code et son test (`en 02 ter, version 2, les particules des morceaux, celles de la planche, naissent à leur place (D-0146)`), et
+  les deux premières cases de 02 bis ;
+- **une version de plus, entre 02 ter et 02 bis** : « ça se genere en s'assemblant comme le 2 ter », « de tous les côtés comme le 3e du 2 bis ». Les
+  particules de chaque morceau (`g04` à `g07`) se forment pendant qu'il va de son écart (`MEMBRES`) à sa place, dans `reconstituer`. La dérive verticale des
+  particules de la planche s'ôte en posant chaque dessin sur son morceau : `sur_place` et la façon « directe » le font déjà, à garder pour elle.
+- **03 de dos** : « il a un mouvement plus rapide en respirant ». Il a sept images de 80 ms comme les autres, mais la tête y descend pendant que les bras montent :
+  mesurer ce qui bouge d'une image à l'autre dans les quatre directions, et l'accorder.
+- **06 de profil** : « il ouvre et ferme très vite la bouche apres sont coup de poing ça fait bizarre c'est normal ? » C'est sur la planche : `g12c` et `g13c`, 12 à 14,
+  la gueule presque fermée, grande ouverte, à demi ouverte, puis la pose neutre, fermée, 80 ms chacune. À adoucir, en retouchant la gueule, et à lui montrer.
+- L'autre profil du bon bras : T-0072. 07 dans les huit directions : T-0073.
+
+Retirer ce test, et changer la liste des défauts que compare `sur la planche 9, ne trouve plus ni aperçu décentré ni glissement au-delà de ceux qu’on a regardés` (deux
+cas de 02 bis en moins, d'autres en plus selon 07), demande l'accord de l'humain : une seule demande, qui nomme les deux, une fois la nouvelle liste connue.
+
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre

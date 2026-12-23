@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0068 — La planche 11 extraite dans assets/ : les actions que l'humain garde, chacune par une recette, ses frames créées par un module de création
 
-> statut : ouvert · origine : J-2026-12-22-AH · besoin : B-0028 · après : T-0069 · lu : backlog@29a9dce8
+> statut : fait · origine : J-2026-12-22-AH · besoin : B-0028 · après : T-0069 · lu : backlog@29a9dce8 · ref : D-0149
 
 Les 41 aperçus de la planche 11, `sources/planches/bowser-overworld.png`, sont
 validés (T-0066, D-0140) ; aucune de leurs frames n'est encore dans `assets/`,
@@ -26,9 +26,13 @@ image ne se stocke qu'une fois (C-0024@42c57b2b, D-0143). L'outil écrit aujourd
 la façon de les partager est à concevoir ici, d'abord. La recette d'aperçu découpe 5 057 frames, dont 2 022 différentes,
 miroirs compris (J-2026-12-23-A).
 
+Le 23 décembre, l'humain les veut toutes les 40 (D-0145). Elles tiennent sur une feuille, nommées par une table
+(ADR-0009) ; les images créées viennent d'une petite planche qu'écrit `recette.py` depuis `apercus.py`, et non d'un module porté en
+JavaScript : ce second code n'aurait servi qu'à redire le premier.
+
 ## Fait quand
 
-- [ ] la recette de la planche 11 redonne à l'octet chaque frame versée dans `assets/` pour les actions gardées, ses cellules ne coupent aucun sprite ; un test le montre
-- [ ] un module de création redonne les frames créées des actions gardées, identiques pixel à pixel à celles des aperçus validés ; un test le montre
-- [ ] chaque animation extraite se joue par son nom, et aucune image n'est stockée deux fois, au pixel près ; un test le montre (C-0024@42c57b2b)
-- [ ] la galerie montre chaque animation extraite, et l'humain les a vues et validées (C-0014@ff8d2779)
+- [x] la recette de la planche 11 redonne à l'octet ce qui est versé dans `assets/`, chaque image serrée dans son rectangle ; un test le montre
+- [x] les images créées sont celles des aperçus validés : chaque animation, jouée par son nom, redonne son aperçu image par image ; un test le montre
+- [x] chaque animation extraite se joue par son nom, et aucune image n'est stockée deux fois, au pixel près ; un test le montre (C-0024@42c57b2b)
+- [x] la galerie montre chaque animation extraite, et l'humain les a vues et validées (D-0149) (C-0014@ff8d2779)

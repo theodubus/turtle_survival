@@ -7,6 +7,8 @@
 # Une direction que le jeu retourne, parce qu'une décision le dit (RETOURNEES), est montrée
 # retournée, comme il le fera ; ailleurs, seules les directions stockées. Le rythme est celui de
 # la galerie : 100 ms par frame, sauf celui des aperçus validés ou du jeu (RYTHMES).
+# Un personnage dont les images tiennent sur une feuille (animations.json, ADR-0009) a un seul GIF, une case par animation,
+# et la liste de leurs noms, avec le lien de l'aperçu validé de chacune.
 import hashlib, json, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -25,6 +27,7 @@ FRAME = re.compile(r"^(?:(.+)_)?(\d+)\.(png|jpe?g)$")
 # Les personnages, dans l'ordre de la page : (titre, noms, préfixes). Une animation va au
 # personnage qui la nomme en toutes lettres, sinon au premier dont un préfixe la commence.
 PERSONNAGES = [
+    ("Bowser, la planche 11", ["bowser"], []),
     ("La tortue", ["player", "player_up", "player_death", "player_fantome", "eat_food", "boule"], []),
     ("Les ennemis d'origine", [], ["enemy"]),
     ("La nourriture et le fantôme", ["food", "fantome"], []),
@@ -34,6 +37,7 @@ PERSONNAGES = [
     ("Le wiggler", [], ["wiggler"]),
     ("Les blocs", [], ["bloc_"]),
 ]
+SOURCES = {"bowser": "bowser-overworld"}   # le dossier des aperçus d'un personnage en feuille
 # Les animations dont le jeu retourne des directions, et la décision qui le dit : le koopa ne
 # stocke pas bg, g, hg, retournements de bd, d, hd (ADR-0008, D-0078) ; la montée sur le balai du
 # magikoopa ne stocke pas d, hg, bg (ADR-0008). Le wiggler stocke ses huit directions (ADR-0007) :
@@ -170,6 +174,62 @@ def gif(nom):
     return genre, nb, [e for e, _, r, _ in cases if r]
 
 
+COLONNES, PAS = 6, 80   # la mosaïque d'une feuille : ses colonnes, et ms par image
+SOL = 6                 # px sous le point au sol, dans sa case
+
+
+def mosaique(nom):
+    """Le GIF d'un personnage en feuille : une case par animation, sa série de face quand elle en a une, sinon la première,
+    au rythme de la table, à l'échelle 1 ; et les lignes de la page, une par animation."""
+    with open(os.path.join(ASSETS, nom, "animations.json")) as f:
+        table = json.load(f)
+    feuille = Image.open(os.path.join(ASSETS, nom, "images.png")).convert("RGBA")
+    images = [feuille.crop((x, y, x + l, y + h)) for x, y, l, h in table["images"]]
+    cases, lignes = [], []
+    for animation, d in table["animations"].items():
+        s = d["series"]
+        dessinees = [c for c in s if "poses" in s[c]]   # les autres sont le miroir de l'une d'elles
+        montree = next((c for c in dessinees if c == "b" or c.endswith("_b")), dessinees[0])
+        poses = s[montree]["poses"]
+        cases.append((animation, poses, sum(p[3] for p in poses) + (0 if s[montree]["boucle"] else 600)))
+        lien = f"../sources/apercus/{SOURCES[nom]}/{d['apercu']}.gif"
+        noms = "" if list(s) == ["seule"] else " · " + ", ".join(f"`{c}`" for c in s)
+        lignes.append(f"- [`{animation}`]({lien}){noms} : {d['titre'][0].lower() + d['titre'][1:]}")
+    demi = max(max(-p[1], p[1] + images[p[0]].width) for _, ps, _ in cases for p in ps) + 2
+    haut = max(-p[2] for _, ps, _ in cases for p in ps) + 2
+    petite = police(9)
+    cw, ch = 2 * demi + 4, haut + SOL + 26
+    mesure = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+
+    def plier(nom):
+        """Le nom d'une animation, sur deux lignes s'il dépasse sa case."""
+        mots = nom.split("_")
+        tient = next(n for n in range(len(mots), 0, -1) if mesure.textlength("_".join(mots[:n]), font=petite) <= cw - 6)
+        return "_".join(mots[:tient]) + ("_\n" + "_".join(mots[tient:]) if tient < len(mots) else "")
+
+    pages = []
+    for i in range(max(duree for *_, duree in cases) // PAS):
+        toile = Image.new("RGBA", (COLONNES * cw + 4, -(-len(cases) // COLONNES) * ch + 4), FOND)
+        d = ImageDraw.Draw(toile)
+        for k, (animation, poses, duree) in enumerate(cases):
+            x, y = 4 + k % COLONNES * cw, 4 + k // COLONNES * ch
+            d.rectangle((x, y, x + cw - 5, y + haut + SOL - 1), fill=CASE)
+            t = i * PAS % duree
+            for pose in poses:
+                t -= pose[3]
+                if t < 0:
+                    break
+            im = images[pose[0]].transpose(Image.FLIP_LEFT_RIGHT) if len(pose) > 4 else images[pose[0]]
+            toile.alpha_composite(im, (x + demi - 2 + pose[1], y + haut + pose[2]))
+            d.multiline_text((x, y + haut + SOL + 1), plier(animation), font=petite, fill=ENCRE, spacing=1)
+        pages.append(toile.convert("RGB"))
+    q = pages[0].quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
+    q = [im.quantize(palette=q, dither=Image.NONE) for im in pages]
+    q[0].save(os.path.join(GALERIE, f"{nom}.gif"), save_all=True, append_images=q[1:], duration=PAS, loop=0)
+    return [f"{len(cases)} animations, {len(images)} images, chacune une seule fois. Jouées par leur nom par `animations.js` ; "
+            "[toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html)."], ["", *lignes]
+
+
 def personnage(nom):
     for titre, noms, _ in PERSONNAGES:
         if nom in noms:
@@ -213,13 +273,19 @@ def main():
     animations = sorted(n for n in os.listdir(ASSETS) if os.path.isdir(os.path.join(ASSETS, n)))
     fixes = sorted(n for n in os.listdir(ASSETS) if os.path.isfile(os.path.join(ASSETS, n)))
     manifeste, personnages, retournees, groupes = {}, {}, {}, {}
+    listes = {}   # les lignes sous le GIF d'un personnage en feuille
     for nom in animations:
-        genre, nb, retournes = gif(nom)
+        en_feuille = os.path.exists(os.path.join(ASSETS, nom, "animations.json"))
+        if en_feuille:
+            genre, retournes = "feuille", []
+            tete, listes[nom] = mosaique(nom)
+        else:
+            genre, nb, retournes = gif(nom)
         manifeste[nom] = empreinte(os.path.join(ASSETS, nom))
         personnages[nom] = personnage(nom)
         if retournes:
             retournees[nom] = retournes
-        groupes.setdefault(personnages[nom], []).append((nom, decrire(genre, nb, retournes, RETOURNEES.get(nom))))
+        groupes.setdefault(personnages[nom], []).append((nom, tete[0] if en_feuille else decrire(genre, nb, retournes, RETOURNEES.get(nom))))
         print(nom, genre)
     lignes = [
         "# La galerie des animations",
@@ -240,7 +306,7 @@ def main():
             continue
         lignes += [f"## {titre}", ""]
         for nom, description in groupes[titre]:
-            lignes += [f"### `{nom}`", "", description, "", f"![{nom}]({nom}.gif)", ""]
+            lignes += [f"### `{nom}`", "", description, "", f"![{nom}]({nom}.gif)", *listes.get(nom, []), ""]
     lignes += ["## Les images fixes", ""]
     for nom in fixes:
         lignes += [f"### `{nom}`", "", f'<img src="../assets/{nom}" alt="{nom}" width="200">', ""]

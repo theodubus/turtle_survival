@@ -1,0 +1,17 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0072 — Le coup de poing de Dark Bowser en flottant, l'autre profil frappé du même bras : ses images créées
+
+> statut : ouvert · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
+
+L'humain, sur 06 de profil : « tu peux créer des image pour faire l'autre côté avec le bon bras ? » La planche 9 n'a qu'un profil, l'autre en est le miroir
+au pixel (`g12`, `g13`) : c'est donc le bras de devant qui frappe des deux côtés, le droit vers la droite, le gauche vers la gauche. À créer : un des deux profils, où le même
+bras que de l'autre côté frappe, donc celui du fond. Lui montrer lequel des deux profils est gardé.
+
+Où regarder : le coup de poing de profil du classique frappe du bras du fond (`b016_27`, `b016_35`, `b016_43` vers la droite, `b016_31`, `b016_39`, `b016_47` vers
+la gauche ; 05 de la planche 11, « sur place »). Recoloré (`recolorer.py`), sans ses jambes et sur la brume (`dos.py`, fait pour de dos), il donnerait
+ces images. Le rythme et la place : les mêmes instants que les autres directions de 06 (tests D-0142, D-0144).
+
+## Fait quand
+
+- [ ] dans 06, les deux profils frappent du même bras, aux mêmes instants que la face et le dos ; un test le montre
+- [ ] l'humain l'a vu et dit s'il le garde

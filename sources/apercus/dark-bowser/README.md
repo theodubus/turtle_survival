@@ -40,19 +40,19 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se dissout
 
-## 02 ter, version 2 — Visage blanc : apparaît grain par grain, chacun déjà à sa place, flotte, puis se dissout
+## 02 ter, version 2 — Visage blanc : apparaît d'un coup, chaque morceau directement à sa place, flotte, puis se dissout
 
-![Visage blanc : apparaît grain par grain, chacun déjà à sa place, flotte, puis se dissout](02ter2-apparait-sur-place.gif)
+![Visage blanc : apparaît d'un coup, chaque morceau directement à sa place, flotte, puis se dissout](02ter2-apparait-sur-place.gif)
 
-- il manque : apparaître et se dissoudre ainsi : ces images sont créées par l'aperçu, qui découvre 01 grain par grain ; la planche n'a que les particules de 02, au rythme desquelles il le fait
+- il manque : les autres directions que de profil ; la pointe de brume du bas, sans particules sur la planche, arrive d'un coup avec lui entier
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se dissout
 
-## 03 — Museau beige : flotte sur place, ouvre et ferme la gueule, de profil et de face
+## 03 — Museau beige : flotte sur place, ouvre et ferme la gueule, de profil, de face et de dos
 
-![Museau beige : flotte sur place, ouvre et ferme la gueule, de profil et de face](03-flotte.gif)
+![Museau beige : flotte sur place, ouvre et ferme la gueule, de profil, de face et de dos](03-flotte.gif)
 
-- il manque : flotter au museau beige de dos et de trois quarts
+- il manque : flotter au museau beige de trois quarts ; de dos, créé par l'aperçu : debout de dos (05) sans ses jambes, sur la brume de 01
 - la planche 11 a : rien qui flotte
 - pose neutre : c'en est une, en flottant
 
@@ -72,11 +72,11 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : la respiration, debout, huit directions (03)
 - pose neutre : c'en est une, debout
 
-## 06 — Museau beige : coup de poing en flottant, de profil et de face (arme, tient, frappe, revient)
+## 06 — Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)
 
-![Museau beige : coup de poing en flottant, de profil et de face (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
+![Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
 
-- il manque : le dos et les quatre directions de trois quarts
+- il manque : les quatre directions de trois quarts ; de dos, créé par l'aperçu : 07 sans les jambes, sur la brume de 01. La planche a les deux profils, en miroir exact : le bras qui frappe y est toujours celui de devant
 - la planche 11 a : rien en flottant
 - pose neutre : au début 🟢, à la fin 🟢
 
@@ -156,6 +156,13 @@ glisse (08), dans les huit directions ; rire (10), la rage (30) ou blessé (33),
 Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la
 tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit
 celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, rien ne dépasse de la
-mâchoire : le poing du fond, quand il se lève, passe dessous sans son avant-bras. De dos, la crête est la
+mâchoire : le poing du fond, quand il se lève, passe dessous, son avant-bras dans l'ombre, noir. De dos, la crête est la
 sienne, fine. Le corps prend ses couleurs des frames que les deux Bowser ont en commun. Au centre, la vraie
 marche de dos de Dark Bowser, pour comparer à h.
+
+### Le ventre, de face
+
+![La marche de face, chez le Bowser classique et une fois recolorée](essai-ventre-de-face.gif)
+
+Il rebondit chez les deux : en cinq images, il descend de 5 px, puis remonte de 3 en une seule. Les raies sont aux
+mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.

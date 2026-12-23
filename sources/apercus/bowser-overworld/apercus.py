@@ -1432,6 +1432,25 @@ def disposer(cases, largeur_case):
     return pos
 
 
+def rythme(fichier, noms, longueurs):
+    """Pour chaque case, l'instant où commence chacune de ses frames, en ms, et la durée d'un tour, sa dernière frame comprise :
+    ce que le GIF joue, et ce que l'extraction garde (recette.py)."""
+    au_pas = lambda t: math.floor(t / GRILLE + 0.5) * GRILLE
+    if fichier == NAGE_EN_COUPS:
+        coups = [COUPS[c] for c in noms]
+        if [sum(c) for c in coups] != longueurs:
+            raise SystemExit(f"{fichier} : les coups de bras ne comptent pas les frames des cases")
+        return [([au_pas(k * COUP + i * COUP / n) for k, n in enumerate(c) for i in range(n)], COUP * len(c)) for c in coups]
+    if fichier == NAGE_ET_SAUT:
+        durees = [durees_nage_et_saut(d, n) for d, n in zip(noms, longueurs)]
+        return [([0, *itertools.accumulate(d[:-1])], sum(d)) for d in durees]
+    if fichier in ENSEMBLE:
+        derniere = (ENSEMBLE[fichier] - 1) * IMAGE
+        return [([au_pas(j * derniere / max(1, n - 1)) for j in range(n)], derniere + IMAGE) for n in longueurs]
+    pas = RYTHMES.get(fichier, IMAGE)
+    return [([i * pas for i in range(n)], n * pas) for n in longueurs]
+
+
 def gif(fichier, titre, mode, cases):
     seqs = [(case, legende, recentrer(sequence(m, miroir), mode, fichier in VOL, fichier in PAR_LES_PIEDS))
             for case, legende, m, miroir in cases]
@@ -1465,6 +1484,7 @@ def gif(fichier, titre, mode, cases):
     entete = 34 + 19 * titre.count("\n")   # le titre, une ligne de 19 px de plus par ligne pliée
     haut = entete + lignes * bande + MARGE
     longueurs = [len(s) for _, _, s in seqs]
+    debuts, tours = zip(*rythme(fichier, [c for c, _, _ in seqs], longueurs))
     # le plan du GIF : pour chacune de ses images, la frame de chaque case et sa durée
     if fichier == NAGE_EN_COUPS:
         # chaque coup de bras dure COUP ms, ses frames à parts égales (COUPS) : un tour, ses coups ; une image du
@@ -1473,12 +1493,6 @@ def gif(fichier, titre, mode, cases):
         # les navigateurs jouent à 100 ms une image de 10 ms ou moins ; en d, g et h, le bras tendu restait 310 ms
         # au lieu de 130 (D-0116). Le GIF dure le plus petit multiple commun des tours, où chaque case fait des
         # tours entiers.
-        grille = lambda t: math.floor(t / GRILLE + 0.5) * GRILLE
-        coups = [COUPS[case] for case, _, _ in seqs]
-        if [sum(c) for c in coups] != longueurs:
-            raise SystemExit(f"{fichier} : les coups de bras ne comptent pas les frames des cases")
-        tours = [COUP * len(c) for c in coups]
-        debuts = [[grille(k * COUP + i * COUP / n) for k, n in enumerate(c) for i in range(n)] for c in coups]
         periode = math.lcm(*tours)
         departs = [[c * tour + t for c in range(periode // tour) for t in d] for d, tour in zip(debuts, tours)]
         instants = sorted({t for d in departs for t in d})
@@ -1486,21 +1500,16 @@ def gif(fichier, titre, mode, cases):
                 for debut, fin in zip(instants, instants[1:] + [periode])]
     elif fichier == NAGE_ET_SAUT:
         # chaque frame a sa durée (durees_nage_et_saut) ; une image du GIF dure jusqu'au prochain changement d'une case
-        departs = [[0, *itertools.accumulate(durees_nage_et_saut(d, n)[:-1])] for (d, _, _), n in zip(seqs, longueurs)]
-        instants = sorted({t for d in departs for t in d})
-        plan = [([max(j for j, t in enumerate(d) if t <= debut) for d in departs], fin - debut)
+        instants = sorted({t for d in debuts for t in d})
+        plan = [([max(j for j, t in enumerate(d) if t <= debut) for d in debuts], fin - debut)
                 for debut, fin in zip(instants, instants[1:] + [instants[-1] + FIN])]
     elif fichier in ENSEMBLE:
         # une action dont toutes les cases durent le temps d'ENSEMBLE frames à IMAGE ms, chacune ses
         # frames à parts égales, sur la grille de GRILLE ms : elles partent ensemble, et leur dernière frame, la
         # pose neutre, tombe au même instant
-        grille = lambda t: math.floor(t / GRILLE + 0.5) * GRILLE
-        derniere = (ENSEMBLE[fichier] - 1) * IMAGE
-        total = derniere + IMAGE
-        departs = [[grille(j * derniere / max(1, n - 1)) for j in range(n)] for n in longueurs]
-        instants = sorted({t for d in departs for t in d})
-        plan = [([max(j for j, t in enumerate(d) if t <= debut) for d in departs], fin - debut)
-                for debut, fin in zip(instants, instants[1:] + [total])]
+        instants = sorted({t for d in debuts for t in d})
+        plan = [([max(j for j, t in enumerate(d) if t <= debut) for d in debuts], fin - debut)
+                for debut, fin in zip(instants, instants[1:] + [tours[0]])]
         plan[-1] = (plan[-1][0], FIN)
     else:
         # une boucle dure le plus petit multiple commun de ses cases, aucune ne repart au milieu ; s'il

@@ -14,6 +14,7 @@ const TYPES = {
     '.html': 'text/html; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.svg': 'image/svg+xml',
@@ -72,4 +73,31 @@ test('le jeu se charge, Play lance la partie, et cinq secondes passent sans erre
     expect(erreurs).toEqual([]);
     expect(fin.etape).toBe('game');
     expect(fin.chrono).toBeGreaterThan(3);
+});
+
+test('la page des animations de Bowser les joue toutes, l’une après l’autre, sans se figer', async ({ page }) => {
+    const erreurs = [];
+    page.on('console', (message) => {
+        if (message.type() === 'error') erreurs.push(`console : ${message.text()}`);
+    });
+    page.on('pageerror', (erreur) => erreurs.push(`page : ${erreur.message}`));
+    await page.route('**/*', servir);
+    // un processeur de téléphone : une image se dessine souvent entre le choix et ses cases
+    const session = await page.context().newCDPSession(page);
+    await session.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+
+    await page.goto(`${ORIGINE}/outils/jouer.html`);
+    await expect(page.locator('#series canvas')).toHaveCount(8);
+    const noms = await page.locator('#animation option').evaluateAll((options) => options.map((o) => o.value));
+    expect(noms.length).toBe(40);
+    for (const nom of [...noms, 'marche']) {
+        await page.locator('#animation').selectOption(nom);
+        await page.waitForTimeout(30);
+    }
+    // toujours vivante : la marche change encore d'image
+    await expect(page.locator('#series canvas')).toHaveCount(8);
+    const dessin = () => page.locator('#series canvas').first().evaluate((c) => c.toDataURL());
+    const avant = await dessin();
+    await expect.poll(dessin).not.toBe(avant);
+    expect(erreurs).toEqual([]);
 });

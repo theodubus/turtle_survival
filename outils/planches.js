@@ -10,6 +10,7 @@ import { crc32, deflateSync, inflateSync } from 'node:zlib';
 import * as blocs from './creations/blocs.js';
 import * as koopa from './creations/koopa.js';
 import * as magikoopa from './creations/magikoopa.js';
+import { feuilleDeLaRecette } from './feuille.js';
 
 // Les modules de création que nomment les recettes (`creation`, ADR-0008).
 const CREATIONS = { blocs, koopa, magikoopa };
@@ -427,7 +428,9 @@ export function animationsDeLaRecette(recette, lire) {
 // Lit la recette et ses planches, puis écrit chaque animation, extraite,
 // dérivée ou créée, sous `<sortie>/<nom>/`. Un dossier d'animation qui existe
 // déjà est refusé, sauf avec `remplacer`, pour ne jamais écraser un asset par
-// mégarde. Rend les chemins écrits.
+// mégarde. Rend les chemins écrits. Une recette qui nomme un `personnage`
+// donne un seul dossier, sa feuille `images.png` et ses `animations.json`
+// (ADR-0009, outils/feuille.js).
 export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {}) {
     const recette = JSON.parse(readFileSync(cheminRecette, 'utf8'));
     const lues = new Map();
@@ -435,6 +438,16 @@ export function extrairePlanche(cheminRecette, sortie, { remplacer = false } = {
         if (!lues.has(fichier)) lues.set(fichier, lirePng(readFileSync(resolve(dirname(cheminRecette), fichier))));
         return lues.get(fichier);
     };
+    if (recette.personnage) {
+        const dossier = join(sortie, recette.personnage);
+        if (existsSync(dossier) && !remplacer) throw new Error(`existe déjà, rien n'est écrit : ${dossier} (--remplacer pour écraser)`);
+        const { feuille, table } = feuilleDeLaRecette(recette, lire);
+        mkdirSync(dossier, { recursive: true });
+        const [image, texte] = [join(dossier, 'images.png'), join(dossier, 'animations.json')];
+        writeFileSync(image, ecrirePng(feuille));
+        writeFileSync(texte, table);
+        return [image, texte];
+    }
     const toutes = [...recette.animations, ...(recette.derivees ?? [])];
     const deja = [...new Set(toutes.map((animation) => join(sortie, animation.nom)))].filter((d) => existsSync(d));
     if (deja.length > 0 && !remplacer) {

@@ -1,6 +1,7 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-23T08:28:49Z · branche : claude/quirky-maxwell-peg6vg · chaîne : 0
+> écrite : 2026-12-23T10:06:13Z · branche : claude/trusting-davinci-46qcvi · chaîne : 0
+> départ : 2026-12-23T10:20:00Z · utilisation : 54 % @ 2026-12-23T13:00:00Z, 66 % @ 2026-12-28T14:00:00Z · coût : 35 % (--cost), 7 % (--cost)
 
-Ce qui attend : la réponse de l'humain : s'il confirme l'extraction des 40 animations de la planche 11 (T-0069), et si 02 ter version 2, 06, la marche recolorée et les autres aperçus de la planche 9 sont bons ; et la fusion de la pull request de claude/quirky-maxwell-peg6vg.
+Ce qui attend : la fusion de la pull request 42, de claude/trusting-davinci-46qcvi, CI verte ; puis le lot L-0032, les cinquièmes retours de l'humain sur la planche 9 (D-0148).

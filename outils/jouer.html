@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Les animations d'un personnage, jouées par leur nom depuis assets/ (ADR-0009) : outils/jouer.html, servi avec le jeu ;
+     #<animation> ouvre l'une d'elles. -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Les animations de Bowser</title>
+    <style>
+        body { margin: 0; padding: 12px; background: #ece8de; color: #55545a; font: 15px/1.4 system-ui, sans-serif; }
+        h1 { margin: 0 0 8px; font-size: 20px; }
+        .reglages { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; background: #ece8de; }
+        select, button { padding: 8px; border: 1px solid #b8b2a2; border-radius: 6px; background: #fff; color: inherit; font: inherit; }
+        select { flex: 1 1 220px; min-width: 0; }
+        #series { display: flex; flex-wrap: wrap; gap: 10px; }
+        figure { margin: 0; }
+        canvas { display: block; background: #e2ddd1; border-radius: 6px; image-rendering: pixelated; }
+        figcaption { padding-top: 2px; text-align: center; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>Les animations de Bowser</h1>
+    <div class="reglages">
+        <select id="animation" aria-label="Animation"></select>
+        <button id="rejouer" type="button">Rejouer</button>
+        <label>Vitesse <select id="vitesse"><option value="0.25">¼</option><option value="0.5">½</option><option value="1" selected>1</option></select></label>
+    </div>
+    <p id="titre"></p>
+    <div id="series"></div>
+    <script type="module">
+        import { chargerPersonnage, dessinerAnimation, serieDe } from '../animations.js';
+
+        const [ECHELLE, TENUE] = [2, 600]; // l'agrandissement ; ms : une action finie se tient, puis recommence
+        const $ = (id) => document.getElementById(id);
+        const bowser = await chargerPersonnage('../assets/bowser');
+        const noms = Object.keys(bowser.animations);
+        let debut = 0;
+        let montree = ''; // l'animation dont les cases sont à l'écran : la liste change avant elles
+        let cases = [];
+
+        // le cadre qui contient toutes les poses d'une animation, autour de son point au sol
+        function cadre(nom) {
+            const poses = Object.keys(bowser.animations[nom].series).flatMap((s) => serieDe(bowser, nom, s).poses);
+            const demi = Math.max(...poses.map(([i, x]) => Math.max(-x, x + bowser.images[i][2])));
+            const haut = Math.max(...poses.map(([, , y]) => -y));
+            const bas = Math.max(0, ...poses.map(([i, , y]) => y + bowser.images[i][3]));
+            return { demi: demi + 2, haut: haut + 2, bas: bas + 2 };
+        }
+
+        function montrer(nom) {
+            const { demi, haut, bas } = cadre(nom);
+            $('titre').textContent = bowser.animations[nom].titre;
+            cases = Object.keys(bowser.animations[nom].series).map((serie) => {
+                const figure = document.createElement('figure');
+                const canvas = Object.assign(document.createElement('canvas'), { width: 2 * demi * ECHELLE, height: (haut + bas) * ECHELLE });
+                const legende = Object.assign(document.createElement('figcaption'), { textContent: serie === 'seule' ? nom : serie });
+                figure.append(canvas, legende);
+                const ctx = canvas.getContext('2d');
+                ctx.imageSmoothingEnabled = false;
+                return { figure, ctx, serie, x: demi * ECHELLE, y: haut * ECHELLE };
+            });
+            $('series').replaceChildren(...cases.map((c) => c.figure));
+            montree = nom;
+            debut = performance.now();
+        }
+
+        function image(maintenant) {
+            const nom = montree;
+            const temps = (maintenant - debut) * Number($('vitesse').value);
+            const durees = cases.map(({ serie }) => serieDe(bowser, nom, serie));
+            const tour = Math.max(...durees.map((s) => s.duree)) + TENUE;
+            for (const { ctx, serie, x, y } of cases) {
+                ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+                const { boucle } = serieDe(bowser, nom, serie);
+                dessinerAnimation(ctx, bowser, nom, { serie, temps: boucle ? temps : temps % tour, x, y, echelle: ECHELLE });
+            }
+            requestAnimationFrame(image);
+        }
+
+        $('animation').append(...noms.map((nom) => new Option(`${bowser.animations[nom].apercu.split('-')[0]} · ${nom}`, nom)));
+        const choisir = () => {
+            const nom = decodeURIComponent(location.hash.slice(1));
+            $('animation').value = noms.includes(nom) ? nom : noms[0];
+            montrer($('animation').value);
+        };
+        $('animation').addEventListener('change', () => { location.hash = $('animation').value; });
+        $('rejouer').addEventListener('click', () => { debut = performance.now(); });
+        window.addEventListener('hashchange', choisir);
+        choisir();
+        requestAnimationFrame(image);
+    </script>
+</body>
+</html>

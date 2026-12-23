@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0146-les-retours-sur-la-planche-9-02-ter-version-2-les.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "2 ter version 2 : non c'est pas ce que j'ai demandé, j'ai demandé d'utiliser les bouts mais de les faire apparaître directement à leur place, pas d'utiliser bowser complet et de créer un effet apparition qui n'est pas initialement dans les frames\n\n3 et 6 : possible de créer une version haut ? (Juste haut pour l'instant, le reste on verra plus tard)\n\n6, côté : sa tête prend plein de positions bizarres avant de revenir a la normale, tu as pris uniquement les frames de l'animation ?\n6, côté : les côtés sont la meme image en miroir ? On a pas les deux côté dans la planche ? Car ducoup le bras qui tape est toujours devant\n\nEssai : c'est presque parfait \nBas côté : il a un petit bout blanc qui dépasse de la mâchoire sur 1 frame. Si t'arrives pas a identifier toi meme je peux identifier la frame\nBas : j'ai l'impression que son ventre rebondit en marchant, bug ou c'est aussi le cas de bowser original ?"
+empreinte = "sha256:e6c3300a761aa839f3d62fef31262e611eac57a0c9e0ea3765f0f5666282b061"
