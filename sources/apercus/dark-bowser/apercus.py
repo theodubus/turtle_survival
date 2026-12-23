@@ -479,37 +479,9 @@ def transition(mode, cases):
     return " ; ".join(f"{d[0]} : {phrase(d[1:])}" for d in dit)
 
 
-# Ce qui change dans les aperçus refaits qui attendent la réponse de l'humain (D-0148) : leur page, a-valider/README.md. Quand il
-# l'aura dit, ils remplaceront les autres, et cette page s'en ira.
-CHANGE = {
-    "02bis": "ses deux premières cases sont parties, comme demandé.",
-    "02quater": "la version nouvelle, entre 02 ter et 02 bis : chaque morceau se forme en particules pendant qu'il rejoint sa place, et ils viennent de tous "
-                "les côtés. Elle remplace 02 ter version 2, qui s'en va.",
-    "06": "**vers la gauche**, un coup créé, du bras droit, comme vers la droite et de dos : la planche n'avait qu'un profil et son miroir, qui changeait de "
-          "bras. De face, la planche frappe du gauche ; rien n'y a changé. **Vers la droite**, quand le poing revient, la gueule ne se rouvre plus : la planche la "
-          "montrait grande ouverte deux images, puis à demi, puis fermée ; elle est à demi ouverte, puis ne fait que se fermer.",
-    "07": "les sept autres directions, créées : les images du classique, recolorées, avec la crête, les yeux et les sourcils de Dark Bowser, au rythme du coup "
-          "que tu as validé chez le classique (05, sur place). De dos, rien n'a changé.",
-}
-
-
-def ecrire_attente(dossier):
-    """La page des aperçus refaits qui attendent : ce qui change dans chacun."""
-    with open(os.path.join(dossier, "README.md"), "w") as page:
-        page.write("# Aperçus de la planche 9 refaits, à valider\n\n"
-                   "Tes retours du 23 décembre (D-0148). Quand tu l'auras dit, ils prendront leur place sur [la page](../README.md). Deux autres y sont\n"
-                   "déjà : 03, où les quatre directions respirent maintenant au même rythme, et, tout en bas, la marche recolorée, sans points gris sous la mâchoire.\n")
-        for fichier, titre, _, _ in ACTIONS:
-            nom = fichier.split("-")[0]
-            if os.path.exists(os.path.join(dossier, f"{fichier}.gif")):
-                page.write(f"\n## {NOMS.get(nom, nom)}\n\n![{titre}]({fichier}.gif)\n\nCe qui change : {CHANGE[nom]}\n")
-
-
 def ecrire_page(dossier):
     """README.md dans dossier : une section par aperçu, ce qui lui manque et ce que la planche 11 a, puis l'essai de
     recolorer.py, s'il est là aussi. Un texte court : long, la page clignotait dans l'application GitHub (J-2026-12-13-L)."""
-    if os.path.basename(os.path.normpath(dossier)) == "a-valider":
-        return ecrire_attente(dossier)
     with open(os.path.join(dossier, "README.md"), "w") as page:
         page.write("# Aperçus de la planche 9, Dark Bowser\n\n"
                    "Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-0065) : si chacun\n"

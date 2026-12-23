@@ -24,11 +24,19 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : —
 - pose neutre : aucune : des morceaux seuls
 
-## 02 bis — Visage blanc : se reconstitue entier, morceau par morceau, flotte, puis se dissout
+## 02 bis — Visage blanc : ses morceaux se forment écartés, se réunissent, il flotte entier, puis se dissout
 
-![Visage blanc : se reconstitue entier, morceau par morceau, flotte, puis se dissout](02bis-se-reconstitue.gif)
+![Visage blanc : ses morceaux se forment écartés, se réunissent, il flotte entier, puis se dissout](02bis-se-reconstitue.gif)
 
 - il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, que l'aperçu fait descendre
+- la planche 11 a : —
+- pose neutre : il devient 01, entier, puis se dissout
+
+## 02 quater — Visage blanc : se forme en s'assemblant, de tous les côtés vers le centre, flotte, puis se dissout
+
+![Visage blanc : se forme en s'assemblant, de tous les côtés vers le centre, flotte, puis se dissout](02quater-se-forme-en-s-assemblant.gif)
+
+- il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se dissout
 
@@ -37,14 +45,6 @@ la planche n'a pas ce qui l'y relie.
 ![Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout](02ter-se-reconstitue-d-un-coup.gif)
 
 - il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu
-- la planche 11 a : —
-- pose neutre : il devient 01, entier, puis se dissout
-
-## 02 ter, version 2 — Visage blanc : apparaît d'un coup, chaque morceau directement à sa place, flotte, puis se dissout
-
-![Visage blanc : apparaît d'un coup, chaque morceau directement à sa place, flotte, puis se dissout](02ter2-apparait-sur-place.gif)
-
-- il manque : les autres directions que de profil ; la pointe de brume du bas, sans particules sur la planche, arrive d'un coup avec lui entier
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se dissout
 
@@ -76,16 +76,16 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
 
-- il manque : les quatre directions de trois quarts ; de dos, créé par l'aperçu : 07 sans les jambes, sur la brume de 01. La planche a les deux profils, en miroir exact : le bras qui frappe y est toujours celui de devant
+- il manque : les quatre directions de trois quarts. Créés par l'aperçu : de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même. La planche n'a qu'un profil, l'autre en est le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du gauche
 - la planche 11 a : rien en flottant
 - pose neutre : au début 🟢, à la fin 🟢
 
-## 07 — Museau beige : coup de poing de dos, sur ses jambes (arme, frappe, tient, revient)
+## 07 — Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)
 
-![Museau beige : coup de poing de dos, sur ses jambes (arme, frappe, tient, revient)](07-coup-de-poing-de-dos.gif)
+![Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)](07-coup-de-poing-debout.gif)
 
-- il manque : les sept autres directions
-- la planche 11 a : le coup de poing dans les huit, glissé ou sur place, sur ses jambes (05)
+- il manque : de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et les sourcils de Dark Bowser
+- la planche 11 a : le même coup, au même rythme (05, sur place)
 - pose neutre : au début 🟢, à la fin 🟢
 
 ## 08 — Museau beige : lève la tête, gueule ouverte, puis revient, en flottant (droite, gauche)

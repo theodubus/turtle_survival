@@ -11,7 +11,7 @@ debout, armer, frapper une fois, tenir cinq images, revenir.
 Le point dur : la tête. Pour la marche, celle de Dark Bowser debout (`g23`) se pose sur celle du classique, qui ne fait que monter et descendre ; dans le coup de
 poing, elle tourne et se penche. Ses autres têtes au museau beige, en flottant (`g10` à `g13`, `g15`, `g16`), en donnent d'autres angles.
 
-Fait (J-2026-12-23-I, `poing.py`), et le point dur levé : les têtes du coup de poing en flottant (`g10` à `g12`) sont, trait pour trait, celles du classique. Dans `a-valider/`, attend D-0150.
+Fait (J-2026-12-23-I, `poing.py`), et le point dur levé : les têtes du coup de poing en flottant (`g10` à `g12`) sont, trait pour trait, celles du classique. Sur la page depuis D-0150 ; l'humain la jugera.
 
 ## Fait quand
 

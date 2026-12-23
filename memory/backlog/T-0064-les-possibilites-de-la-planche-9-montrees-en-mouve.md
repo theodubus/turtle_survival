@@ -57,12 +57,10 @@ D-0146, le 23 décembre (J-2026-12-23-D) : 02 ter version 2, refusée, refaite d
 une version de dos pour 03 et 06, créée (`dos.py`) ; 06 de profil, la tête, dont les images sont maintenant où la planche les
 met. Sur le bras « toujours devant » : la planche a les deux profils, en miroir exact. Rien sur les autres.
 
-## Le cinquième tour de retours, traité, en attente de D-0150
+## Le cinquième tour de retours, traité
 
-Fait le 23 décembre (J-2026-12-23-I) : 03, en place ; 02 bis, 02 quater et 06, refaits, dans `sources/apercus/dark-bowser/a-valider/`, parce que trois tests vérifient
-encore l'ancien état. À la réponse `valider` (D-0150) : les GIF de `a-valider/` remplacent ceux d'à côté (`02ter2-apparait-sur-place` et `07-coup-de-poing-de-dos` s'en
-vont), le dossier, `CHANGE` et `ecrire_attente` (`apercus.py`) et `refait` (`tests/defauts.test.js`) aussi, la page se refait par le script, et les trois tests changent
-comme D-0150 le dit.
+Fait le 23 décembre (J-2026-12-23-I, J-2026-12-23-K) : 02 bis, 02 quater, 03 et 06, refaits, sont sur la page ; 02 ter version 2 n'y est plus, et les trois tests ont changé
+comme D-0150 le dit. L'humain a accepté les tests, pas encore les images : « je jugerai apres ».
 
 Pour 03, la cause n'était pas celle écrite plus bas : `ralentir` jouait les trois autres directions deux fois moins vite, la case créée étant prise pour un morceau « vite ».
 
@@ -78,9 +76,6 @@ Ce qui était demandé, D-0148, le 23 décembre. 06 de dos, « c'est bien ». Le
 - **06 de profil** : « il ouvre et ferme très vite la bouche apres sont coup de poing ça fait bizarre c'est normal ? » C'est sur la planche : `g12c` et `g13c`, 12 à 14,
   la gueule presque fermée, grande ouverte, à demi ouverte, puis la pose neutre, fermée, 80 ms chacune. À adoucir, en retouchant la gueule, et à lui montrer.
 - L'autre profil du bon bras : T-0072. 07 dans les huit directions : T-0073.
-
-Retirer ce test, et changer la liste des défauts que compare `sur la planche 9, ne trouve plus ni aperçu décentré ni glissement au-delà de ceux qu’on a regardés` (deux
-cas de 02 bis en moins, d'autres en plus selon 07), demande l'accord de l'humain : une seule demande, qui nomme les deux, une fois la nouvelle liste connue.
 
 ## Fait quand
 

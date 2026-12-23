@@ -9,7 +9,7 @@ bras que de l'autre côté frappe, donc celui du fond. Lui montrer lequel des de
 
 Corrigé en le faisant (J-2026-12-23-I) : le classique ne frappe pas du bras du fond des deux côtés, mais toujours du droit : celui de devant vers la droite, avec les mêmes
 dessins que la planche 9, celui du fond vers la gauche. Le profil gardé est donc celui de droite (`g12`), et la gauche se crée depuis `b016_07` et `b016_15` (`poing.py`,
-`profil.py`). De face, la planche 9 frappe du gauche. Dans `a-valider/`, attend D-0150.
+`profil.py`). De face, la planche 9 frappe du gauche. Sur la page depuis D-0150 ; l'humain la jugera.
 
 Où regarder, écrit avant de le faire : le coup de poing de profil du classique frappe du bras du fond (`b016_27`, `b016_35`, `b016_43` vers la droite, `b016_31`, `b016_39`, `b016_47` vers
 la gauche ; 05 de la planche 11, « sur place »). Recoloré (`recolorer.py`), sans ses jambes et sur la brume (`dos.py`, fait pour de dos), il donnerait

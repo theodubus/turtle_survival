@@ -1,6 +1,6 @@
 // Le chercheur de défauts des aperçus (T-0071) : outils/defauts.js, sur des GIF que le test encode, dont il connaît les
 // défauts, et sur les aperçus de la planche 9.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -123,10 +123,11 @@ describe('le chercheur de défauts des aperçus', () => {
         const dossier = join(APERCUS, 'dark-bowser');
         const trouves = readdirSync(dossier).filter((f) => f.endsWith('.gif')).sort()
             .flatMap((f) => chercherDefauts(readFileSync(join(dossier, f))).map((d) => `${f.split('-')[0]} ${d.genre} ${d.case}`));
-        // 02 bis commence par quelques particules, à côté du corps qu'elles font ; en 06 et 07, le corps pivote et les jambes ou
-        // la pointe de brume avec lui, comme dans le coup de poing validé du classique, et la planche le fait reculer quand il
-        // arme, avancer quand il frappe ; la marche, comme celle du classique
-        expect(trouves).toEqual(['02bis décentré 1', '02bis décentré 2', '02bis décentré 3', '06 glisse 1', '06 glisse 2', '06 glisse 3', '06 glisse 4', '07 glisse 1', 'essai glisse 7', 'essai glisse 9']);
+        // 02 bis et 02 quater commencent par quelques particules, à côté du corps qu'elles font ; en 06 et 07, le corps pivote et
+        // les jambes ou la pointe de brume avec lui, comme dans le coup de poing validé du classique, et la planche le fait reculer
+        // quand il arme, avancer quand il frappe ; en 07, vers la gauche, le coup finit avant les autres, comme chez le classique ;
+        // la marche, comme celle du classique (D-0150)
+        expect(trouves).toEqual(['02bis décentré 1', '02quater décentré 1', '02quater décentré 2', '06 glisse 1', '06 glisse 3', '06 glisse 4', '07 glisse 2', '07 rythme 4', 'essai glisse 7', 'essai glisse 9']);
     }, 30_000);   // il lit tous les GIF : plus de 5 s dans la CI
 
     // Une case d'un aperçu de la planche 9, comptée depuis 1, en rangées, de gauche à droite.
@@ -203,16 +204,13 @@ describe('le chercheur de défauts des aperçus', () => {
     };
 
     it('en 06, de profil, la tête revient d’où elle a frappé, puis se relève, comme sur la planche (D-0146)', () => {
-        const yeux = (k) => {
-            const suite = caseDe('06-coup-de-poing-en-flottant.gif', k);
-            const vus = suite.map((im) => milieu(im, (r, v, b) => r > 200 && v < 40 && b < 40));
-            const [avant, apres] = [vus.indexOf(null) - 1, vus.lastIndexOf(null) + 1];   // le corps la cache tant que le poing est tendu
-            const fin = [vus[avant], ...vus.slice(apres)];
-            return fin.map(([x, y]) => [Math.round(x - fin[0][0]), Math.round(y - fin[0][1])]);
-        };
-        // à gauche, puis à droite, en miroir : sur la planche 9, l'œil est à 33, 33, 35 et 37 px du bord de son pas de 104
-        expect(yeux(2)).toEqual([[0, 0], [0, -2], [2, -3], [4, -4], [1, -4]]);
-        expect(yeux(3)).toEqual(yeux(2).map(([x, y]) => [0 - x, y]));
+        const suite = caseDe('06-coup-de-poing-en-flottant.gif', 3);
+        const vus = suite.map((im) => milieu(im, (r, v, b) => r > 200 && v < 40 && b < 40));
+        const [avant, apres] = [vus.indexOf(null) - 1, vus.lastIndexOf(null) + 1];   // le corps la cache tant que le poing est tendu
+        const fin = [vus[avant], ...vus.slice(apres)];
+        // vers la droite : sur la planche 9, l'œil est à 33, 33, 35 et 37 px du bord de son pas de 104 ; vers la gauche, c'est un
+        // autre coup, créé, où l'on voit son visage (D-0150)
+        expect(fin.map(([x, y]) => [Math.round(x - fin[0][0]), Math.round(y - fin[0][1])])).toEqual([[0, 0], [0, -2], [-2, -3], [-4, -4], [-1, -4]]);
     });
 
     it('de dos, en 03 et en 06, il flotte : le corps de debout, sans jambes, sur la pointe de brume (D-0146)', () => {
@@ -238,23 +236,6 @@ describe('le chercheur de défauts des aperçus', () => {
                 expect(gauche, `à ${t} ms`).toEqual([...gauche].sort((u, v) => u - v));
             }
             t += im.duree;
-        }
-    });
-
-    it('en 02 ter, version 2, les particules des morceaux, celles de la planche, naissent à leur place (D-0146)', () => {
-        const nombre = ({ pixels }) => pixels.filter((p) => p >= 0).length;
-        const morceaux = [1, 2, 3, 4].map((k) => caseDe('02-morceaux-en-particules.gif', k));
-        for (const k of [1, 2]) {
-            const suite = caseDe('02ter2-apparait-sur-place.gif', k);
-            const entier = suite.find((im) => nombre(im) > 2300);
-            const formes = suite.slice(0, suite.indexOf(entier));
-            // les cinq dessins de la planche, chaque morceau entier dès le suivant ; au premier, toutes leurs particules, et rien d'autre
-            expect(formes.length).toBe(5);
-            expect(nombre(formes[0])).toBe(morceaux.reduce((t, m) => t + nombre(m[0]), 0));
-            for (const im of [...formes, ...suite.slice(-5)]) {
-                const dehors = im.pixels.filter((p, i) => p >= 0 && entier.pixels[i] < 0).length;
-                expect(dehors / nombre(im)).toBeLessThan(0.07);
-            }
         }
     });
 
@@ -334,8 +315,8 @@ describe('le chercheur de défauts des aperçus', () => {
         });
     });
 
-    // Les aperçus que l'humain a demandé de refaire attendent sa réponse dans a-valider ; ensuite, ils remplacent les autres (D-0148).
-    const refait = (fichier, k) => caseDe(existsSync(join(APERCUS, 'dark-bowser', 'a-valider', fichier)) ? join('a-valider', fichier) : fichier, k);
+    // Les aperçus refaits pour D-0148, à leur place depuis D-0150.
+    const refait = caseDe;
     const oeil = (im) => milieu(im, (r, v, b) => r > 140 && v < 40 && b < 40);
 
     // les pixels pleins d'une image, leur nombre et leur boîte
