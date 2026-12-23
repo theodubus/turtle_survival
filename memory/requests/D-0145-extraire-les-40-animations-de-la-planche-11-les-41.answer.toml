@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0145-extraire-les-40-animations-de-la-planche-11-les-41.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "Oui, extrais les 40 animations de la planche 11"
+empreinte = "sha256:263ff117230c6b2029a3549739ab39dc213b68c18bd76f6eb5c09a7b19577e79"
