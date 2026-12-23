@@ -145,7 +145,10 @@ def degager(t):
             blocs &= np.roll(noir, (-i, -j), (0, 1))
     epais = np.any([np.roll(blocs, (i, j), (0, 1)) for i in range(EPAIS) for j in range(EPAIS)], axis=0)
     gris = des_couleurs(t, dos.TRAITS[1:2])
-    t[ici & sombre & ~epais & ~elargir(couleur, 1) & ~(gris & elargir(couleur, 2))] = 0
+    ote = ici & sombre & ~epais & ~elargir(couleur, 1) & ~(gris & elargir(couleur, 2))
+    t[ote] = 0
+    while (seul := elargir(ote, 1) & ici & sombre & (t[..., 3] > 0) & (sum(cotes(t[..., 3] > 0)) <= 1)).any():   # le gris que ce trait tenait
+        t[seul] = 0
     while (fente := ici & (t[..., 3] == 0) & (sum(cotes(t[..., 3] > 0)) >= 3)).any():
         t[fente] = (*NOIR, 255)
     return t

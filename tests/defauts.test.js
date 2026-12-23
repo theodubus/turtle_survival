@@ -948,7 +948,7 @@ describe('le chercheur de défauts des aperçus', () => {
         const bleus = new Set([0x101831, 0x183152, 0x294173, 0x31529c, 0x4162bd, 0x627bc5]);
         const gris = new Set([0xe6e6e6, 0xbdc5cd, 0x94a4ac, 0x627b83]);   // les clous d'un bracelet
         for (const direction of ['bg', 'bd']) {
-            for (const im of [...entre(direction, 0, 1040), ...entre(direction, 1760, 2040)]) {
+            for (const im of entre(direction, 0, 2040)) {
                 const { l, pixels, t } = im;
                 const voisins = (i, n) => Array.from({ length: (2 * n + 1) ** 2 }, (_, k) => i + (Math.floor(k / (2 * n + 1)) - n) * l + (k % (2 * n + 1)) - n);
                 const ici = new Set(creux(im, direction).flatMap((i) => voisins(i, 2)).filter((i) => pixels[i] >= 0));
@@ -957,8 +957,10 @@ describe('le chercheur de défauts des aperçus', () => {
                 const couleur = (i) => pixels[i] >= 0 && !sombre(i) && !points.has(i);
                 const noir = (i) => sombre(i) || gris.has(pixels[i]);
                 const epais = (i) => voisins(i, 1).some((c) => voisins(c, 1).every(noir));   // d'un bracelet
-                const serre = (i) => [i - 1, i + 1, i - l, i + l].filter((v) => pixels[v] >= 0).length >= 3;   // au fond du vide, entre le bras et le ventre
-                const restes = [...ici].filter((i) => points.has(i) || (sombre(i) && !epais(i) && !serre(i) && !voisins(i, pixels[i] === 0x4a4a4a ? 2 : 1).some(couleur)));
+                const tenu = (i) => [i - 1, i + 1, i - l, i + l].filter((v) => pixels[v] >= 0).length;   // trois côtés : au fond du vide, entre le bras et le ventre
+                // une saillie : un pixel seul qui sort d'un trait droit, et non le coin arrondi d'une main
+                const saillie = (i) => tenu(i) === 1 && [1, -1, l, -l].some((d) => [0, d === l || d === -l ? 1 : l, d === l || d === -l ? -1 : -l].every((e) => pixels[i + d + e] >= 0));
+                const restes = [...ici].filter((i) => points.has(i) || (sombre(i) && saillie(i)) || (sombre(i) && !epais(i) && tenu(i) < 3 && !voisins(i, pixels[i] === 0x4a4a4a ? 2 : 1).some(couleur)));
                 expect(restes.map((i) => [i % l, Math.floor(i / l)]), `${direction}, à ${t} ms`).toEqual([]);
             }
         }
@@ -987,6 +989,16 @@ describe('le chercheur de défauts des aperçus', () => {
             const permis = ([, , de, vers]) => (clairs.has(de) ? beiges.has(vers) : [0x292929, 0x313131, 0x4a4a4a, 0x294173, 0x101831].includes(de) && (TRAITS.has(vers) || vers === 0x6a5241 || vers === 0x5a4139));
             expect(change.length).toBeGreaterThan(60);
             expect(change.filter((q) => !permis(q))).toEqual([]);
+            // une griffe ou un clou, six gris au plus dont un clair, reste gris : une griffe passait au beige une image sur deux, mains levées ; la pointe
+            // d'un pic, que la crête coupe, est à deux pixels de lui au plus
+            const ou = new Map(grise.map(([x, y, p], i) => [y * 200 + x, [p, jouee[i][2]]]));
+            const claires = taches(200, [...ou].flatMap(([i, [p]]) => (clairs.has(p) ? [i] : []))).filter((q) => q.some((i) => [0xe6e6e6, 0xbdc5cd].includes(ou.get(i)[0])));
+            const pics = claires.filter((q) => q.length > 6 && q.every((i) => beiges.has(ou.get(i)[1]))).flat();
+            expect(pics.length).toBeGreaterThan(40);
+            const pres = (i) => pics.some((j) => Math.abs((i % 200) - (j % 200)) <= 2 && Math.abs(Math.floor(i / 200) - Math.floor(j / 200)) <= 2);
+            const petites = claires.filter((q) => q.length <= 6 && !q.some(pres));
+            expect(petites.length).toBeGreaterThan(5);
+            expect(petites.flat().filter((i) => ou.get(i)[0] !== ou.get(i)[1]).map((i) => [i % 200, Math.floor(i / 200)])).toEqual([]);
         }
         // vers la droite, les mêmes images en miroir
         expect(suites[1].map((im) => dessin(im, -1))).toEqual(suites[0].map((im) => dessin(im)));

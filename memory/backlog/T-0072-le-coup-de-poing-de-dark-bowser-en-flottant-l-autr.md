@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0072 — Le coup de poing de Dark Bowser en flottant, l'autre profil frappé du même bras : ses images créées
 
-> statut : en cours · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
+> statut : bloqué · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
 
 L'humain, sur 06 de profil : « tu peux créer des image pour faire l'autre côté avec le bon bras ? » La planche 9 n'a qu'un profil, l'autre en est le miroir
 au pixel (`g12`, `g13`) : c'est donc le bras de devant qui frappe des deux côtés, le droit vers la droite, le gauche vers la gauche. À créer : un des deux profils, où le même

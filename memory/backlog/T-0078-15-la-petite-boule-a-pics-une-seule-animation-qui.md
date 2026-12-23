@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0078 — 15, la petite boule à pics : une seule animation, qui roule à droite et à gauche, et non une image fixe et deux autres
 
-> statut : en cours · origine : D-0160 · besoin : B-0028 · lu : backlog@5ece3ef3
+> statut : bloqué · origine : D-0160 · besoin : B-0028 · lu : backlog@5ece3ef3
 
 L'humain, sur 15 (D-0160) : « c'est vraiment une image fixe et deux autres images ? Pas une seule animation ? » Si, une seule. L'aperçu montrait la colonne de gauche de la planche (`g19b`, cinq fois la même
 image) à part des deux autres (`g19c`). La grosse boule, juste à côté (`g19a`), dit comment les lire : par rangée, trois images d'une boule qui roule, la première droite, les deux autres penchées d'un côté puis de

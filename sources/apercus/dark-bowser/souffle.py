@@ -19,7 +19,8 @@ BEIGES = [(205, 189, 172), (180, 156, 139), (164, 131, 106), (139, 106, 82), (10
 TOURS = [(41, 41, 41), (49, 49, 49), (74, 74, 74), (106, 82, 65), (90, 65, 57)]
 SOMBRES = [(41, 41, 41), (49, 49, 49), (74, 74, 74), (41, 65, 115), (16, 24, 49)]
 AUTOUR = 2         # px : l'épaisseur de ce tour
-PEAU = [(98, 123, 197)]   # le plus clair d'une main : ce qui le touche est une griffe, même dans les poses, mains levées, que les paires n'ont pas
+PETIT = 6          # pixels d'une griffe ou d'un clou, au plus, et un pic en a davantage : ce qui a du clair et n'est pas plus grand reste gris, même dans les
+#                    poses, mains levées, que les paires n'ont pas ; sauf à côté d'un pic : c'est sa pointe, que la crête coupe
 RAIE = (74, 74, 74)
 VENTRE = 5         # pixels, au moins, d'un bout de ventre entre deux griffes, sans rien de clair, que ses raies bordent
 
@@ -39,16 +40,22 @@ class Peintre(poing.Peintre):
         plein = im[..., 3] > 0
         for y, x, v in zip(*np.nonzero(plein), self.voisinages(im, plein)):
             appris[y, x] = (*(self.couleur(v)[0] if int(v[12]) in self.connus else im[y, x, :3]), 255)
-        sortie, clairs, grands = im.copy(), np.zeros_like(plein), np.zeros_like(plein)
-        peau, raies = (sum(cotes(des_couleurs(im, c))) for c in (PEAU, [RAIE]))
+        sortie, clairs, grands, pics = im.copy(), np.zeros_like(plein), np.zeros_like(plein), np.zeros_like(plein)
+        raies = sum(cotes(des_couleurs(im, [RAIE])))
         vus, vifs = des_couleurs(appris, BEIGES), des_couleurs(im, GRIS[:2])
-        for tache in taches(des_couleurs(im, GRIS), coins=False):   # un pic, une raie du ventre, un clou, une griffe ou le rebord : d'une pièce
+        for tache in taches(des_couleurs(im, GRIS), coins=False):   # un pic, une raie du ventre, un clou, une griffe ou le rebord, d'une pièce, les grandes d'abord
             ys, xs = np.array(tache).T
-            borde = raies[ys, xs].sum() >= 3
-            seul = len(tache) == 1
-            if not peau[ys, xs].any() and (vus[ys, xs].mean() > 0.5 and (borde or not seul) or borde and len(tache) >= VENTRE and not vifs[ys, xs].any()):
+            borde, seul, petite, clair = raies[ys, xs].sum() >= 3, len(tache) == 1, len(tache) <= PETIT, vifs[ys, xs].any()
+            if petite and elargir(pics, AUTOUR)[ys, xs].any():
+                beige = True
+            elif petite and clair:
+                beige = False
+            else:
+                beige = vus[ys, xs].mean() > 0.5 and (borde or not seul) or borde and len(tache) >= VENTRE and not clair
+            if beige:
                 clairs[ys, xs] = True
                 grands[ys, xs] = not seul
+                pics[ys, xs] = clair and not petite
         sortie[clairs & vus] = appris[clairs & vus]
         for c in GRIS:   # le peu qui n'a pas trouvé son beige prend le plus vu
             sortie[clairs & ~vus & des_couleurs(im, [c]), :3] = next(q for q in self.couleurs[c] if q in BEIGES)
