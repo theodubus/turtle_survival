@@ -273,7 +273,7 @@ def degager(im, sortie, posee, visage):
     trou = (chair | (noirs & elargir(chair, 1) & ~elargir(mains, 3))) & ~posee
     trou[:bas - 2 * GUEULE] = False
     boucher(sortie, trou, posee)
-    vides = bouts | (noirs & elargir(bouts, 2) & ~elargir(corps, 1))
+    vides = bouts | (noirs & elargir(bouts, 4) & ~elargir(corps, 1))
     large = bas - GUEULE + int(np.argmax([np.nonzero(r)[0].max(initial=0) for r in machoire]))   # la rangée la plus large du menton
     for y in range(bas - 2 * GUEULE, bas + 1):
         droite = np.nonzero(posee[min(y, large)])[0].max()
@@ -299,11 +299,13 @@ def creer(im, votes, piece, rouge_debout, debout, tetes=None, direction=None):
         pose = caler(rouge(im), seule[..., 3] > 0)
         piece, debout = decaler(piece, *pose), decaler(meme_toile(im, debout)[1], *pose)
         ou = (piece[..., 3] > 0) & libre(im)
-        # l'ancienne crinière, et son trait où il ne borde rien d'autre : à sa place, Dark Bowser debout, ou rien
+        # l'ancienne crinière, et son trait où il ne borde rien d'autre : à sa place, Dark Bowser debout, ou rien ; de sa pique, au
+        # pied de la crête, le noir seulement : la carapace pivote en marchant, et la pique n'y est plus
         reste = (im[..., 3] > 0) & ~contour & ~rouge(im)
         trait = contour & elargir(rouge(im), 2)
         ancienne = rouge(im) | (trait & (sum(cotes(reste)) == 0))
         sortie[ancienne] = debout[ancienne]
+        sortie[ancienne & (sortie[..., 3] > 0) & (sortie[..., 0] > sortie[..., 2].astype(int) + 5), :3] = NOIR
         sortie[ou] = piece[ou]
         # un bout de ce trait qui ne tient plus que d'un côté, ou de rien, s'en va aussi, pixel par pixel
         while (seul := trait & ~ou & (sortie[..., 3] > 0) & (sum(cotes(sortie[..., 3] > 0)) <= 1)).any():

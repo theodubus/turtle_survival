@@ -350,7 +350,8 @@ MANQUES = {
     "02-morceaux": ("rien", "—"),
     "02bis-se-reconstitue": ("les autres directions que de profil ; les particules de la pointe de brume du bas, que l'aperçu fait descendre", "—"),
     "02ter-se-reconstitue": ("les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu", "—"),
-    "02ter2-apparait": ("rien : les huit directions sont celles de 01", "—"),
+    "02ter2-apparait": ("apparaître et se dissoudre ainsi : ces images sont créées par l'aperçu, qui découvre 01 grain par grain ; la planche n'a que "
+                        "les particules de 02, au rythme desquelles il le fait", "—"),
     "03-flotte": ("flotter au museau beige de dos et de trois quarts", "rien qui flotte"),
     "04-marche-de-dos": ("les sept autres directions", "la marche dans les huit directions (01) : l'essai, plus bas"),
     "05-debout": ("il est immobile", "la respiration, debout, huit directions (03)"),

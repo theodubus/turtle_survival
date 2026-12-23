@@ -44,7 +44,7 @@ la planche n'a pas ce qui l'y relie.
 
 ![Visage blanc : apparaît grain par grain, chacun déjà à sa place, flotte, puis se dissout](02ter2-apparait-sur-place.gif)
 
-- il manque : rien : les huit directions sont celles de 01
+- il manque : apparaître et se dissoudre ainsi : ces images sont créées par l'aperçu, qui découvre 01 grain par grain ; la planche n'a que les particules de 02, au rythme desquelles il le fait
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se dissout
 

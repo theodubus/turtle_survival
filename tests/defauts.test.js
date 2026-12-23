@@ -217,6 +217,31 @@ describe('le chercheur de défauts des aperçus', () => {
         for (const im of caseDe('essai-marche-recoloree.gif', 2)) expect(largeurs(im)).toEqual(vraie);
     });
 
+    it('de dos, au pied de la crête, la marche recolorée n’a que les piques de la vraie (D-0144)', () => {
+        const marche = 'essai-marche-recoloree.gif';
+        // les pixels bruns, à 9 px de côté et 16 px au plus sous la pointe de la crête, comptés depuis elle
+        const bruns = ({ l, h, pixels }) => {
+            const pointe = pixels.findIndex((p) => p >= 0);
+            const [x0, y0] = [pointe % l, Math.floor(pointe / l)];
+            const vus = [];
+            for (let y = y0; y <= Math.min(h - 1, y0 + 16); y++) {
+                for (let x = x0 - 9; x <= x0 + 9; x++) {
+                    const p = pixels[y * l + x];
+                    if (p >= 0 && (p >> 16) > (p & 255) + 5) vus.push([x - x0, y - y0]);
+                }
+            }
+            return vus;
+        };
+        const [faite, vraie] = [2, 5].map((k) => caseDe(marche, k).map(bruns));
+        expect([faite.length, vraie.length]).toEqual([16, 16]);
+        // la planche 9 range les images 12 et 13 dans l'ordre inverse
+        [vraie[11], vraie[12]] = [vraie[12], vraie[11]];
+        faite.forEach((image, i) => {
+            const loin = image.filter(([x, y]) => !vraie[i].some(([u, v]) => Math.max(Math.abs(x - u), Math.abs(y - v)) <= 2));
+            expect(loin.length).toBeLessThanOrEqual(2);
+        });
+    });
+
     it('de trois quarts face, rien ne dépasse de la mâchoire de la marche recolorée, hors le poing levé (D-0144)', () => {
         const droite = (im) => {
             const rangees = depuisLeHaut(bords(im));

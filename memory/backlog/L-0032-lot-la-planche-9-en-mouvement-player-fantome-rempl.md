@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : en cours · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071 · utilisation-début : 8 % @ 2026-12-23T12:40:00Z, 14 % @ 2026-12-27T20:00:00Z
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071 · utilisation-début : 8 % @ 2026-12-23T12:40:00Z, 14 % @ 2026-12-27T20:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -53,3 +53,7 @@ Commits : 655b0a6..2e028e2
 ### Passe 6 — 2026-12-23
 
 Commits : 11744ac..b5263e0
+
+- Bloquant : de dos, un bout de la pique de la pose debout restait à côté de la vraie, au pied de la crête
+- Bloquant : la page disait que rien ne manquait à 02 ter, version 2, dont l'apparition est créée par l'aperçu
+- Ouvre : rien
