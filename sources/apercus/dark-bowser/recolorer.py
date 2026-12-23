@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image, ImageDraw
 from cases import HUIT, gif
+from pixels import cotes, decaler, des_couleurs, elargir, taches
 
 NEUF, ONZE, OUT = sys.argv[1:4]
 ROUGES = [(246, 49, 0), (197, 41, 0), (131, 24, 0)]   # la crinière de la planche 11
@@ -21,6 +22,7 @@ ROUGES = [(246, 49, 0), (197, 41, 0), (131, 24, 0)]   # la crinière de la planc
 POING = [("g24b", "b016_25", 8), ("g24c", "b016_33", 2), ("g24d", "b016_41", 5)]
 HAUT = 24    # px ajoutés au-dessus de chaque frame, pour la crinière
 AUTOUR = 2   # px : les voisins d'un pixel qui disent où il est
+ECLAT = 60   # rouge, vert et bleu en plus, en tout : un pixel plus clair que ses voisins
 ASSEZ = 6    # pixels vus avec cette voisine, au moins, pour la croire
 
 
@@ -29,10 +31,6 @@ def lire(dossier, nom, i):
     im = np.array(Image.open(os.path.join(dossier, nom, f"{i}.png")).convert("RGBA"))
     im[im[..., 3] == 0] = 0
     return np.pad(im, ((HAUT, 8), (8, 8), (0, 0)))
-
-
-def decaler(im, dx, dy):
-    return np.roll(im, (dy, dx), (0, 1))
 
 
 def caler(a, b, portee=12):
@@ -81,7 +79,22 @@ def recolorer(im, votes):
         choix = next((votes[cle] for cle in ((c, v), (c, v[:1])) if sum(votes.get(cle, Counter()).values()) >= ASSEZ), votes.get(c))
         if choix:
             sortie[y, x, :3] = choix.most_common(1)[0][0]
-    return sortie
+    return eteindre(im, sortie)
+
+
+def eteindre(im, sortie):
+    """Un pixel seul, plus clair que ses voisins qui ont chez le classique la même couleur que lui, prend la leur : au bord du
+    ventre, un point presque blanc s'allumait sur une image (D-0146)."""
+    s = sortie.copy()
+    for y, x in zip(*np.nonzero(im[..., 3])):
+        meme = np.all(im[y - 1:y + 2, x - 1:x + 2] == im[y, x], -1)
+        meme[1, 1] = False
+        voisins = Counter(map(tuple, sortie[y - 1:y + 2, x - 1:x + 2][meme][:, :3].tolist()))
+        if voisins:
+            q, n = voisins.most_common(1)[0]
+            if n > 1 and tuple(sortie[y, x, :3].tolist()) not in voisins and int(sortie[y, x, :3].sum()) > sum(q) + ECLAT:
+                s[y, x, :3] = q
+    return s
 
 
 def rouge(im):
@@ -93,21 +106,6 @@ def libre(im):
     r = rouge(im)
     pres = np.any([decaler(r, i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
     return (im[..., 3] == 0) | r | (pres & np.all(im[..., :3] == 0, axis=-1))
-
-
-def taches(m, coins=True):
-    """Les taches d'un masque, de la plus grande à la plus petite ; sans coins, deux pixels ne se touchent que par un côté."""
-    reste, sortie = set(zip(*map(np.ndarray.tolist, np.nonzero(m)))), []
-    while reste:
-        pile, tache = [reste.pop()], []
-        while pile:
-            y, x = pile.pop()
-            tache.append((y, x))
-            voisins = {(y + i, x + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if coins or not i or not j} & reste
-            reste -= voisins
-            pile += voisins
-        sortie.append(tache)
-    return sorted(sortie, key=len, reverse=True)
 
 
 def criniere(a, b):
@@ -140,16 +138,14 @@ OMBRES = [(156, 98, 16), (115, 65, 0)]   # le bord de la main, que la gueule a a
 CORPS = BRAS + [OMBRES[0], (205, 148, 57), (74, 74, 74), (98, 123, 131), (148, 164, 172), (205, 213, 213), (24, 148, 65), (8, 106, 32), (8, 131, 49)]
 TRAIT_VENTRE = (65, 32, 0)     # le trait brun qui sépare le ventre des jambes
 NOIR = (41, 41, 41)            # le trait de Dark Bowser
+VENTRE = [(139, 106, 82), (180, 156, 139), (106, 82, 65), (164, 131, 106)]   # le ventre de Dark Bowser : son ombre, sa peau, ses raies
+RAIES = 3                      # px d'une raie du ventre à l'autre
 CONTOUR = [(0, 0, 0), (74, 74, 74)]   # le contour du classique, et son gris vers le dehors
 MENTON = 5
 GUEULE = 6                     # px du bas du menton à la gueule, de trois quarts : la hauteur de la mâchoire
 DEDANS = 0.8                   # la part d'une tache de couleur dans la tête debout, au moins, pour qu'elle soit de la tête
 BOUT = 12                      # pixels : un bout de main plus petit que ça, sous le menton, ne se lit pas comme une main
 DEVANT = 12                    # pixels du bras sur la tête, au moins, pour qu'il passe devant
-
-
-def des_couleurs(im, couleurs):
-    return (im[..., 3] > 0) & np.any([np.all(im[..., :3] == c, axis=-1) for c in couleurs], axis=0)
 
 
 def tete(direction, a, b):
@@ -182,11 +178,6 @@ def noir(im):
     return (im[..., 3] > 0) & np.all(im[..., :3] == 0, -1)
 
 
-def cotes(m):
-    """Le masque m vu des quatre côtés de chaque pixel, en 0 et 1 : leur somme compte les voisins pleins."""
-    return [decaler(m, i, j).astype(int) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-
-
 def tenant(m, graines):
     """Ce qui, dans le masque m, tient aux graines, de voisin en voisin."""
     pris = m & graines
@@ -195,13 +186,6 @@ def tenant(m, graines):
         if suite.sum() == pris.sum():
             return pris
         pris = suite
-
-
-def elargir(m, n):
-    """Le masque m, élargi de n pixels tout autour."""
-    for _ in range(n):
-        m = np.any([decaler(m, i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
-    return m
 
 
 def vieux_menton(posee, contour):
@@ -214,6 +198,19 @@ def vieux_menton(posee, contour):
         if len(traits):
             m[bas + 1:bas + 2 + traits.max(), x] = True
     return m
+
+
+def rayer(sortie, posee, vus):
+    """De face, le ventre que la gueule du classique cachait, sous le nouveau menton : ses raies, une toutes les trois rangées,
+    suivent celles que l'image a plus bas, et non celles de debout, dont une se montrait puis s'effaçait (D-0146) ; ses deux
+    premières rangées sont dans l'ombre du menton, comme debout."""
+    ventre = des_couleurs(sortie, VENTRE)
+    bas = np.nonzero(posee.any(1))[0].max()
+    for y in range(bas + MENTON + RAIES, bas - RAIES, -1):
+        suit = vus[y] & ventre[y] & ventre[y + RAIES]
+        sortie[y, suit] = sortie[y + RAIES, suit]
+    ombre = ventre[bas + 1] & vus[bas + 1]   # la première est déjà dans le tracé de la tête
+    sortie[bas + 1, ombre, :3] = VENTRE[0]
 
 
 def vieille_tete(im, visage):
@@ -255,7 +252,8 @@ def boucher(sortie, trou, tete, portee=8):
 def degager(im, sortie, posee, visage):
     """De trois quarts, rien autour de la mâchoire que le corps (« des pixels débordent encore un peu », D-0144) : l'ancienne,
     qui descend plus bas, laisse la place à ce que l'image a à côté, et non au bras de debout, qui bouge ; un bout de la main
-    du fond trop petit pour en être une s'en va ; à droite, son bracelet et son avant-bras, noirs comme le trait de la
+    du fond trop petit pour en être une s'en va, sauf celui qui est entre le ventre et cette main, l'avant-bras dans l'ombre,
+    noir : sans lui, le fond clair passait en trait blanc sous la mâchoire (D-0146) ; à droite, son bracelet et son avant-bras, noirs comme le trait de la
     mâchoire, aussi : il reste la main, avec le sien, et ce qui est sous le menton."""
     noirs = des_couleurs(im, CONTOUR)
     chair = vieille_tete(im, visage)
@@ -269,6 +267,10 @@ def degager(im, sortie, posee, visage):
         if xs.min() >= milieu and ys.min() <= bas + MENTON:
             (mains if len(tache) >= BOUT else bouts)[ys, xs] = True
     corps &= ~bouts
+    # entre le ventre et la main, une main à droite de chacune de ses rangées
+    ombre = bouts & (np.cumsum(mains[:, ::-1], 1)[:, ::-1] > 0)
+    bouts &= ~ombre
+    sortie[ombre] = (*NOIR, 255)
     # l'ancienne tête et son trait, hors le bracelet, entre elle et la main
     trou = (chair | (noirs & elargir(chair, 1) & ~elargir(mains, 3))) & ~posee
     trou[:bas - 2 * GUEULE] = False
@@ -331,10 +333,15 @@ def creer(im, votes, piece, rouge_debout, debout, tetes=None, direction=None):
     ancienne &= ~posee | devant
     # à sa place, le corps de Dark Bowser debout, ou rien
     sortie[ancienne] = debout[ancienne]
+    if direction == "b":
+        rayer(sortie, posee, ancienne)
     if direction == "bd":
         bleuir(im, sortie, votes)
         degager(im, sortie, posee, visage)
     sortie[posee & ~devant] = neuve[posee & ~devant]
+    # un trou d'un seul pixel entre deux traits, comme entre le poing et la patte de trois quarts, passe en point blanc
+    vide = sortie[..., 3] == 0
+    sortie[vide & (sum(cotes(vide)) == 0)] = (*NOIR, 255)
     return sortie
 
 
@@ -377,5 +384,9 @@ if __name__ == "__main__":
         print(f"{d} : {min(vus) / (neuve[..., 3] > 0).sum():.0%} de la tête au moins, d'une image à l'autre")
     vraie = [lire(NEUF, "g24a", i) for i in range(1, 17)]
     cases = [(d, d, s) for d, s in marche.items()] + [("centre", "h, la vraie marche de Dark Bowser (24a)", vraie)]
-    gif(os.path.join(OUT, "essai-marche-recoloree.gif"), "Essai : la marche du Bowser classique, recolorée en Dark Bowser, ses vraies têtes posées dessus",
-        "boucle", [(c, l, [(Image.fromarray(im.astype(np.uint8)), (0, 0)) for im in s], 0) for c, l, s in cases])
+    # le ventre, de face, qui rebondit : le classique et la marche créée côte à côte (D-0146)
+    classique = [lire(ONZE, "b001_05", i) for i in range(1, 17)]
+    for nom, titre, cases in (
+            ("essai-marche-recoloree", "Essai : la marche du Bowser classique, recolorée en Dark Bowser, ses vraies têtes posées dessus", cases),
+            ("essai-ventre-de-face", "Essai : la marche de face, chez le Bowser classique et une fois recolorée", [(0, "le classique, planche 11", classique), (1, "la marche recolorée", marche["b"])])):
+        gif(os.path.join(OUT, f"{nom}.gif"), titre, "boucle", [(c, l, [(Image.fromarray(im.astype(np.uint8)), (0, 0)) for im in s], 0) for c, l, s in cases])

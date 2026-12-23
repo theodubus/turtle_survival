@@ -123,8 +123,9 @@ describe('le chercheur de défauts des aperçus', () => {
         const trouves = readdirSync(dossier).filter((f) => f.endsWith('.gif')).sort()
             .flatMap((f) => chercherDefauts(readFileSync(join(dossier, f))).map((d) => `${f.split('-')[0]} ${d.genre} ${d.case}`));
         // 02 bis commence par quelques particules, à côté du corps qu'elles font ; en 06 et 07, le corps pivote et les jambes ou
-        // la pointe de brume avec lui, comme dans le coup de poing validé du classique ; la marche, comme celle du classique
-        expect(trouves).toEqual(['02bis décentré 1', '02bis décentré 2', '02bis décentré 3', '06 glisse 1', '06 glisse 2', '07 glisse 1', 'essai glisse 7', 'essai glisse 9']);
+        // la pointe de brume avec lui, comme dans le coup de poing validé du classique, et la planche le fait reculer quand il
+        // arme, avancer quand il frappe ; la marche, comme celle du classique
+        expect(trouves).toEqual(['02bis décentré 1', '02bis décentré 2', '02bis décentré 3', '06 glisse 1', '06 glisse 2', '06 glisse 3', '06 glisse 4', '07 glisse 1', 'essai glisse 7', 'essai glisse 9']);
     });
 
     // Une case d'un aperçu de la planche 9, comptée depuis 1, en rangées, de gauche à droite.
@@ -142,9 +143,10 @@ describe('le chercheur de défauts des aperçus', () => {
             const pareilles = suite.map((im, i) => i).filter((i) => mesurer([suite[i], pose], false).passages[0].part < 0.45);
             return [debuts[pareilles[0]], debuts[pareilles.at(-1)] + suite[pareilles.at(-1)].duree];
         };
-        const [g, d, b] = [1, 2, 3].map((k) => tenue(caseDe('06-coup-de-poing-en-flottant.gif', k), 1360));
+        const [h, g, d, b] = [1, 2, 3, 4].map((k) => tenue(caseDe('06-coup-de-poing-en-flottant.gif', k), 1360));
         expect(d).toEqual(g);
         expect(b).toEqual(g);
+        expect(h).toEqual(g);
         expect(g).toEqual([1040, 1760]);
     });
 
@@ -190,23 +192,56 @@ describe('le chercheur de défauts des aperçus', () => {
             return fins[i];
         };
         expect([1, 2, 3].map(depart)).toEqual([960, 960, 960]);
+        expect(depart(4)).toBe(960);
     });
 
-    it('en 02 ter, version 2, chaque grain est déjà à sa place, et sur tout le corps à la fois (D-0144)', () => {
-        for (let k = 1; k <= 8; k++) {
+    // les pixels d'une couleur, au milieu : [x, y], ou null
+    const milieu = ({ l, pixels }, choisir) => {
+        const vus = [...pixels].flatMap((p, i) => (p >= 0 && choisir(p >> 16, (p >> 8) & 255, p & 255) ? [[i % l, Math.floor(i / l)]] : []));
+        return vus.length ? [0, 1].map((k) => vus.reduce((t, v) => t + v[k], 0) / vus.length) : null;
+    };
+
+    it('en 06, de profil, la tête revient d’où elle a frappé, puis se relève, comme sur la planche (D-0146)', () => {
+        const yeux = (k) => {
+            const suite = caseDe('06-coup-de-poing-en-flottant.gif', k);
+            const vus = suite.map((im) => milieu(im, (r, v, b) => r > 200 && v < 40 && b < 40));
+            const [avant, apres] = [vus.indexOf(null) - 1, vus.lastIndexOf(null) + 1];   // le corps la cache tant que le poing est tendu
+            const fin = [vus[avant], ...vus.slice(apres)];
+            return fin.map(([x, y]) => [Math.round(x - fin[0][0]), Math.round(y - fin[0][1])]);
+        };
+        // à gauche, puis à droite, en miroir : sur la planche 9, l'œil est à 33, 33, 35 et 37 px du bord de son pas de 104
+        expect(yeux(2)).toEqual([[0, 0], [0, -2], [2, -3], [4, -4], [1, -4]]);
+        expect(yeux(3)).toEqual(yeux(2).map(([x, y]) => [0 - x, y]));
+    });
+
+    it('de dos, en 03 et en 06, il flotte : le corps de debout, sans jambes, sur la pointe de brume (D-0146)', () => {
+        const largeurs = (im) => depuisLeHaut(bords(im)).map((b) => (b ? b[1] - b[0] + 1 : 0));
+        const debout = largeurs(caseDe('05-debout.gif', 2)[0]);
+        const flotte = caseDe('03-flotte.gif', 1);
+        expect(largeurs(flotte[0]).slice(0, 50)).toEqual(debout.slice(0, 50));
+        for (const im of [...flotte, ...caseDe('06-coup-de-poing-en-flottant.gif', 1)]) {
+            const l = largeurs(im);
+            // sous la carapace, la pointe seule : debout, les jambes y font 41 px de large
+            expect(Math.max(...l.slice(62))).toBeLessThanOrEqual(16);
+            expect(l.length).toBeGreaterThan(64);
+        }
+        expect(Math.max(...debout.slice(62))).toBe(41);
+    });
+
+    it('en 02 ter, version 2, les particules des morceaux, celles de la planche, naissent à leur place (D-0146)', () => {
+        const nombre = ({ pixels }) => pixels.filter((p) => p >= 0).length;
+        const morceaux = [1, 2, 3, 4].map((k) => caseDe('02-morceaux-en-particules.gif', k));
+        for (const k of [1, 2]) {
             const suite = caseDe('02ter2-apparait-sur-place.gif', k);
-            const entier = suite[11];
-            const nombre = ({ pixels }) => pixels.filter((p) => p >= 0).length;
-            const boite = (im) => {
-                const rangees = bords(im).map((b, y) => b && [...b, y]).filter(Boolean);
-                return [Math.max(...rangees.map((r) => r[1])) - Math.min(...rangees.map((r) => r[0])), rangees.at(-1)[2] - rangees[0][2]];
-            };
-            for (const im of suite.slice(0, 11)) im.pixels.forEach((p, i) => p >= 0 && expect(p).toBe(entier.pixels[i]));
-            const formes = suite.slice(0, 12).map(nombre);
-            expect(formes).toEqual([...formes].sort((a, b) => a - b));
-            // dès la quatrième image, au dixième de ses pixels, ils tiennent presque toute sa largeur et toute sa hauteur
-            expect(formes[3] / formes[11]).toBeLessThan(0.1);
-            boite(suite[3]).forEach((cote, i) => expect(cote / boite(entier)[i]).toBeGreaterThan(0.85));
+            const entier = suite.find((im) => nombre(im) > 2300);
+            const formes = suite.slice(0, suite.indexOf(entier));
+            // les cinq dessins de la planche, chaque morceau entier dès le suivant ; au premier, toutes leurs particules, et rien d'autre
+            expect(formes.length).toBe(5);
+            expect(nombre(formes[0])).toBe(morceaux.reduce((t, m) => t + nombre(m[0]), 0));
+            for (const im of [...formes, ...suite.slice(-5)]) {
+                const dehors = im.pixels.filter((p, i) => p >= 0 && entier.pixels[i] < 0).length;
+                expect(dehors / nombre(im)).toBeLessThan(0.07);
+            }
         }
     });
 
@@ -254,6 +289,35 @@ describe('le chercheur de défauts des aperçus', () => {
             expect(bord.slice(0, 41)).toEqual(debout.slice(0, 41));
             // les images 11 à 15, le poing du fond est levé contre le menton
             if (i < 10 || i > 14) expect(Math.max(...bord.slice(41, 46))).toBeLessThanOrEqual(machoire);
+        });
+    });
+
+    it('de trois quarts face, le fond ne passe pas entre la mâchoire et le poing, ni par un trou d’un pixel (D-0146)', () => {
+        for (const im of caseDe('essai-marche-recoloree.gif', 9)) {
+            const { l, pixels } = im;
+            const vide = (i) => pixels[i] < 0;
+            expect(pixels.filter((_, i) => i > l && i % l && vide(i) && ![i - 1, i + 1, i - l, i + l].some(vide)).length).toBe(0);
+            // les trois rangées sous le menton, 45 à 47 px sous la pointe de la crinière, sont pleines du ventre au poing
+            const haut = bords(im).findIndex(Boolean);
+            for (const y of [45, 46, 47].map((d) => haut + d)) {
+                const [g, d] = bords(im)[y];
+                expect(pixels.slice(y * l + g, y * l + d + 1).filter((p) => p < 0).length).toBe(0);
+            }
+        }
+    });
+
+    it('de face, le ventre de la marche recolorée bouge comme celui du classique, ses raies toutes les trois rangées (D-0146)', () => {
+        const raies = (k, couleur) => caseDe('essai-ventre-de-face.gif', k).map(({ l, h, pixels }) => {
+            const x = milieu({ l, h, pixels }, () => true)[0] | 0;
+            const bas = bords({ l, h, pixels }).findLastIndex(Boolean);
+            return Array.from({ length: h }, (_, y) => y).filter((y) => pixels[y * l + x] === couleur).map((y) => y - bas);
+        });
+        const [classique, creee] = [raies(1, 0x9c6210), raies(2, 0x6a5241)];
+        expect(classique.length).toBe(16);
+        classique.forEach((lignes, i) => {
+            const ventre = creee[i];
+            for (const y of lignes) expect(ventre).toContain(y);
+            for (const [a, b] of ventre.slice(1).map((y, n) => [ventre[n], y])) expect(b - a).toBe(3);
         });
     });
 

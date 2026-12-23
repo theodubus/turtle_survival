@@ -51,6 +51,12 @@ D-0144, le 23 décembre (J-2026-12-23-A) : 02 ter, « ils apparaissent en vue ec
 bonne position », une version 2 faite, le ter gardé de côté ; 06, « le point bas part un tout petit peu avant les
 autres », corrigé. Rien sur les autres.
 
+## Le quatrième tour de retours
+
+D-0146, le 23 décembre (J-2026-12-23-D) : 02 ter version 2, refusée, refaite des seules particules de la planche, posées d'emblée sur leur morceau ;
+une version de dos pour 03 et 06, créée (`dos.py`) ; 06 de profil, la tête, dont les images sont maintenant où la planche les
+met. Sur le bras « toujours devant » : la planche a les deux profils, en miroir exact. Rien sur les autres.
+
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre

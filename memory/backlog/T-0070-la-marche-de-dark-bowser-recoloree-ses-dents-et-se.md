@@ -25,6 +25,10 @@ L'humain, sur celle-ci (D-0144) : « c'est mieux, juste », de dos, « sa crête
 trois quarts face, « des pixels débordent encore un peu au niveau de sa mâchoire en bas ». Les deux corrigés
 (J-2026-12-23-A).
 
+L'humain, sur celle-ci (D-0146) : « c'est presque parfait » ; de trois quarts face, « un petit bout blanc qui dépasse de la
+mâchoire sur 1 frame » : le fond, entre le ventre et le poing, corrigé ; de face, « son ventre rebondit en marchant, bug ou
+c'est aussi le cas de bowser original ? » : aussi chez l'original, montré côte à côte (`essai-ventre-de-face.gif`, J-2026-12-23-D).
+
 ## Fait quand
 
 - [x] dans les huit directions, image par image, les dents et les yeux de la marche recolorée sont ceux des têtes de Dark Bowser de la planche 9, comparés côte à côte ; l'œil ne clignote plus
