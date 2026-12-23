@@ -32,6 +32,8 @@ quinze : 13 est la boule, 14 la culbute, 15 la petite boule.
 
 Le même jour, dixième tour (D-0159) : la boule est « bien ». Il demande si 08 et 09 sont deux animations : c'est le même geste, 09 le continue (J-2026-12-23-Z) ; à lui de dire si elles n'en font qu'une.
 
+Le même jour, onzième tour (D-0160) : 08 et 09 n'en font qu'un, 08, et les suivants se renumérotent jusqu'à 14, la petite boule. Il ne dit rien de 01, 02, 04, 05, 07, 10 à 12, ni de la boule et de la culbute refaites ; à lui demander une fois, avec quoi extraire.
+
 ## Fait quand
 
 - [ ] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance

@@ -4,7 +4,7 @@ Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-00
 correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser
 classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).
 
-Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04 et 12, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
+Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04 et 11, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
 la planche n'a pas ce qui l'y relie.
 
 ## 01 — Visage blanc : flotte sur place, dans les huit directions
@@ -63,67 +63,59 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : le même coup (05, sur place), où les huit poings ne vont pas ensemble
 - pose neutre : au début 🟢, à la fin 🟢
 
-## 08 — Museau beige : lève la tête, gueule ouverte, puis revient, en flottant (droite, gauche)
+## 08 — Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant
 
-![Museau beige : lève la tête, gueule ouverte, puis revient, en flottant (droite, gauche)](08-leve-la-tete.gif)
+![Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant](08-aspire-et-souffle.gif)
 
-- il manque : six directions ; la fin du retour, jouée à l'envers
-- la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; se cabrer gueule ouverte, au début du souffle de feu, huit directions (06)
+- il manque : les autres directions que de profil. Quand il retient son souffle et souffle, la planche n'a que des images au ventre et aux pics gris : l'aperçu les recolorie, avec les couleurs qu'elle donne elle-même à la tête qui se lève, dessinée dans les deux versions
+- la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)
 - pose neutre : au début 🟡, à la fin 🟡
 
-## 09 — Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant
+## 09 — Museau beige : rugit de face en flottant, se gonfle, puis se tasse
 
-![Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant](09-aspire-et-souffle.gif)
-
-- il manque : les autres directions que de profil
-- la planche 11 a : rien de pareil ; le souffle de feu, huit directions (06)
-- pose neutre : au début 🟡, à la fin 🟡
-
-## 10 — Museau beige : rugit de face en flottant, se gonfle, puis se tasse
-
-![Museau beige : rugit de face en flottant, se gonfle, puis se tasse](10-rugit-en-flottant.gif)
+![Museau beige : rugit de face en flottant, se gonfle, puis se tasse](09-rugit-en-flottant.gif)
 
 - il manque : les autres directions que de face
 - la planche 11 a : rien en flottant ; accroupi, de dos et de profil (`b035_01`, `b044`, `b072`, un aperçu retiré, D-0120)
 - pose neutre : au début 🟡, à la fin 🟡
 
-## 11 — Museau beige : rugit de face, debout sur ses jambes
+## 10 — Museau beige : rugit de face, debout sur ses jambes
 
-![Museau beige : rugit de face, debout sur ses jambes](11-rugit-debout.gif)
+![Museau beige : rugit de face, debout sur ses jambes](10-rugit-debout.gif)
 
 - il manque : les autres directions que de face
 - la planche 11 a : rugir de dos (36), crier ou rugir de profil (35, 37)
 - pose neutre : 🔴
 
-## 12 — Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face
+## 11 — Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face
 
-![Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face](12-se-pose-sur-ses-jambes.gif)
+![Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face](11-se-pose-sur-ses-jambes.gif)
 
 - il manque : les autres directions que de face
 - la planche 11 a : rien de pareil
 - pose neutre : au début 🟡, à la fin 🟢
 
-## 13 — Museau beige : la boule à pics, qui roule, dans les huit directions
+## 12 — Museau beige : la boule à pics, qui roule, dans les huit directions
 
-![Museau beige : la boule à pics, qui roule, dans les huit directions](13-boule-a-pics.gif)
+![Museau beige : la boule à pics, qui roule, dans les huit directions](12-boule-a-pics.gif)
 
 - il manque : se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées
 - la planche 11 a : les mêmes images, dans les huit directions : rouler en boule (14)
 - pose neutre : 🔴
 
-## 14 — Museau beige : culbute, roulé sur lui-même, dans les huit directions
+## 13 — Museau beige : culbute, roulé sur lui-même, dans les huit directions
 
-![Museau beige : culbute, roulé sur lui-même, dans les huit directions](14-culbute.gif)
+![Museau beige : culbute, roulé sur lui-même, dans les huit directions](13-culbute.gif)
 
-- il manque : le passage à la boule (13), une autre animation. La planche ne l'a que de face ; de dos, les mêmes images, la tête en bas ; ailleurs, créé par l'aperçu : celles du classique, recolorées, où la crête garde la forme de sa crinière
+- il manque : le passage à la boule (12), une autre animation. La planche ne l'a que de face ; de dos, les mêmes images, la tête en bas ; ailleurs, créé par l'aperçu : celles du classique, recolorées, où la crête garde la forme de sa crinière
 - la planche 11 a : les mêmes images, dans les huit directions : la culbute (15)
 - pose neutre : 🟡
 
-## 15 — La petite boule à pics qui tourne, deux séries
+## 14 — La petite boule à pics, qui roule, à gauche et à droite
 
-![La petite boule à pics qui tourne, deux séries](15-petite-boule-a-pics.gif)
+![La petite boule à pics, qui roule, à gauche et à droite](14-petite-boule-a-pics.gif)
 
-- il manque : rien
+- il manque : les six autres directions : vers le haut et vers le bas, la planche n'a que l'image droite
 - la planche 11 a : —
 - pose neutre : aucune : la boule seule, sans lui
 

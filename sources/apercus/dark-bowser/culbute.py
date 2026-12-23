@@ -1,4 +1,4 @@
-# La culbute de Dark Bowser dans les huit directions (14, T-0076) : l'humain la demande (D-0159), et la planche 9 ne l'a que de face (g17b), quatre
+# La culbute de Dark Bowser dans les huit directions (13, T-0076) : l'humain la demande (D-0159), et la planche 9 ne l'a que de face (g17b), quatre
 # images qui sont, au contour près, celles du classique (b073_21). Le classique la fait dans les huit (b073_17 à b073_24), et n'y a que neuf dessins :
 # de dos, ce sont les quatre de face, la tête en bas ; de profil, un seul, quatre fois tourné d'un quart de tour ; de trois quarts, quatre, en miroir
 # d'une direction à l'autre. De dos vient donc de la planche 9, au pixel ; les cinq autres se peignent ici. Les quatre images de face disent la

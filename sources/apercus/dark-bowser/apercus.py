@@ -5,18 +5,19 @@
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames>
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames11>
 #   python3 sources/apercus/dark-bowser/apercus.py <frames> <frames11> <sortie> [début de nom de GIF…]
-# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, diagonale.py, poing.py, profil.py), de 13 (boule.py) et de 14 (culbute.py).
+# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, diagonale.py, poing.py, profil.py), de 12 (boule.py) et de 13
+# (culbute.py). En 08, les images grises de la planche 9 prennent les couleurs de ses beiges (souffle.py).
 # Une action réunit les morceaux de rangées qui la font, même loin l'un de l'autre sur la planche :
 # un coup de poing, c'est l'armer, le tenir, frapper et revenir. Chaque morceau se cale sur la
 # frame déjà posée qui lui ressemble le plus, au mieux de leur superposition, sauf où la planche dit elle-même sa place
 # (ORIGINES) ; une rangée déjà posée garde la sienne. Ce qui n'est pas sur la planche est dit dans la légende : un retour joué à
 # l'envers, une direction faite par miroir. Le rythme est celui de l'aperçu, pas celui du jeu.
-# Laissés de côté : les groupes 2 et 3, qui redisent le groupe 1 ; 22d, qui redit 22b ; 21c, la
+# Laissés de côté : les groupes 2 et 3, qui redisent le groupe 1 ; 15c et 16c, le retour de la tête levée, que 08 ne prend pas : il souffle ; 22d, qui redit 22b ; 21c, la
 # variante de 22c qui ne se tourne pas ; 14d, une boucle sans début ni fin sur la planche.
 import functools, json, os, sys
 import numpy as np
 from PIL import Image, ImageOps
-import biais, boule, culbute, diagonale, dos, poing, profil
+import biais, boule, culbute, diagonale, dos, poing, profil, souffle
 from cases import HUIT, IMAGE, gif
 
 A, ONZE, OUT = sys.argv[1:4]
@@ -25,8 +26,8 @@ os.makedirs(OUT, exist_ok=True)
 RYTHMES = {"05-debout": 600, "06-coup-de-poing-en-flottant": IMAGE // 2, "07-coup-de-poing-debout": IMAGE // 2}   # ms par frame, quand ce n'est pas celui de cases.py
 # La case centre en hauteur la masse de Dark Bowser, et non ses pieds : ce qui flotte ou roule ne pose rien au sol (D-0141) ; et debout, de face, il est plus
 # ramassé, sa masse 27 px au-dessus de ses pieds, et 32 ou 33 ailleurs : calé par eux, il paraissait 5 px trop bas (« pas centrés verticalement », D-0155)
-PAR_LA_MASSE = {"01-flotte-huit-directions", "02-se-forme-en-s-assemblant", "03-flotte", "05-debout", "06-coup-de-poing-en-flottant", "07-coup-de-poing-debout", "08-leve-la-tete",
-                "09-aspire-et-souffle", "10-rugit-en-flottant", "11-rugit-debout", "13-boule-a-pics", "14-culbute", "15-petite-boule-a-pics"}
+PAR_LA_MASSE = {"01-flotte-huit-directions", "02-se-forme-en-s-assemblant", "03-flotte", "05-debout", "06-coup-de-poing-en-flottant", "07-coup-de-poing-debout",
+                "08-aspire-et-souffle", "09-rugit-en-flottant", "10-rugit-debout", "12-boule-a-pics", "13-culbute", "14-petite-boule-a-pics"}
 # De combien de px une case descend encore. De face, en 03, sa brume est presque toute cachée par son ventre et ses poings : sa masse le mettait trop haut (D-0155).
 # De debout (05) à flottant, sa tête descend de 3 à 5 px dans les autres directions, et de 1 seulement de face ; de 3 ainsi
 BAISSE = {"03-flotte": {"b": 2}}
@@ -92,36 +93,39 @@ ACTIONS = [
     # dans toutes les directions ? ») ; les huit poings partent, sont tendus et rentrent ensemble (poing.TEMPS, D-0151)
     ("07-coup-de-poing-debout", "Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)",
      "action", [(d, "h · 23 24b 24c 24d 23" if d == "h" else f"{d} · créé : {', '.join(poing.R16(d))}", f"poing debout {d}", False) for d in HUIT]),
-    ("08-leve-la-tete", "Museau beige : lève la tête, gueule ouverte, puis revient, en flottant (droite, gauche)",
-     "action", [("g", "g · 16a 16b 16c, puis 16a à l'envers", [T("g16a"), T("g16b"), T("g16c"), T("g16a", 1, 6, envers=True)], False),
-                ("d", "d · 15a 15b 15c, puis 15a à l'envers", [T("g15a"), T("g15b"), T("g15c"), T("g15a", 1, 6, envers=True)], False)]),
-    ("09-aspire-et-souffle", "Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant",
-     "action", [("g", "g · 21a 21b 22c 22a 22b", [T("g21a"), T("g21b"), T("g22c"), T("g22a", fois=2), T("g22b")], False),
-                ("d", "d · les mêmes, en miroir", [T("g21a"), T("g21b"), T("g22c"), T("g22a", fois=2), T("g22b")], True)]),
-    ("10-rugit-en-flottant", "Museau beige : rugit de face en flottant, se gonfle, puis se tasse",
+    # la planche a la tête qui se lève deux fois, grise (21a, 21b) et beige (16a, 16b) ; la suite, que grise : « j'aimerais garder que la 9, mais en
+    # version ventre et pics beige » (D-0160), et 08, qui ne faisait que lever la tête, s'en va
+    ("08-aspire-et-souffle", "Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant",
+     "action", [("g", "g · 16a 16b, puis 22c 22a 22b, recolorés", [T("g16a"), T("g16b"), T("g22c"), T("g22a", fois=2), T("g22b")], False),
+                ("d", "d · les mêmes, en miroir", [T("g16a"), T("g16b"), T("g22c"), T("g22a", fois=2), T("g22b")], True)]),
+    ("09-rugit-en-flottant", "Museau beige : rugit de face en flottant, se gonfle, puis se tasse",
      "action", [("b", "b · 14a 14b 14c", [T("g14a"), T("g14b", fois=4), T("g14c")], False)]),
-    ("11-rugit-debout", "Museau beige : rugit de face, debout sur ses jambes",
+    ("10-rugit-debout", "Museau beige : rugit de face, debout sur ses jambes",
      "boucle", [("b", "b · 25", [T("g25")], False)]),
-    ("12-se-pose-sur-ses-jambes", "Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face",
+    ("11-se-pose-sur-ses-jambes", "Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face",
      "action", [("b", "b · 17a 18a 18b 18c 18d 20a 20b", [T("g17a"), T("g18a"), T("g18b"), T("g18c"), T("g18d"), T("g20a"), T("g20b")], False)]),
     # 19a tient quatre directions, trois frames chacune : les frames de la boule du classique (b073_01 et b073_03 de la planche 11, à l'envers en b et g),
     # et 17b celles de sa culbute de face (b073_21). Deux animations, que l'aperçu enchaînait de lui-même : la planche n'a pas d'image de l'une à l'autre (D-0155)
     # de trois quarts : « tu saurais la faire dans toutes les directions ? » (D-0157)
-    ("13-boule-a-pics", "Museau beige : la boule à pics, qui roule, dans les huit directions",
+    ("12-boule-a-pics", "Museau beige : la boule à pics, qui roule, dans les huit directions",
      "boucle", [("h", "h · 19a, 1 à 3", [T("g19a", 1, 3)], False),
                 *((d, f"{d} · créé : {boule.DIAGONALES[d][0]}", f"boule {d}", False) for d in ("hd", "hg", "bd", "bg")),
                 ("g", "g · 19a, 10 à 12", [T("g19a", 10, 12)], False),
                 ("d", "d · 19a, 4 à 6", [T("g19a", 4, 6)], False), ("b", "b · 19a, 7 à 9", [T("g19a", 7, 9)], False)]),
     # « ça se fait aussi dans toutes les directions en utilisant les frames de bowser classique ? » (D-0159)
-    ("14-culbute", "Museau beige : culbute, roulé sur lui-même, dans les huit directions",
+    ("13-culbute", "Museau beige : culbute, roulé sur lui-même, dans les huit directions",
      "boucle", [(d, {"b": "b · 17b", "h": "h · 17b, la tête en bas"}.get(d, f"{d} · créé : {culbute.NOMS[d]}"), f"culbute {d}", False) for d in HUIT]),
-    ("15-petite-boule-a-pics", "La petite boule à pics qui tourne, deux séries",
-     "boucle", [(0, "19b", [T("g19b")], False), (1, "19c", [T("g19c")], False)]),
+    # « c'est vraiment une image fixe et deux autres images ? Pas une seule animation ? » (D-0160) : une seule, rangée comme la grosse (19a), une rangée
+    # par direction, une image droite puis deux penchées
+    ("14-petite-boule-a-pics", "La petite boule à pics, qui roule, à gauche et à droite",
+     "boucle", [("g", "g · 19b, 19c 1 et 2", "petite boule g", False), ("d", "d · 19b, 19c 3 et 4", "petite boule d", False)]),
 ]
 
 
 def rangee(nom):
-    """Les frames d'une rangée ; « g01:b » prend la direction b de l'animation g01."""
+    """Les frames d'une rangée ; « g01:b » prend la direction b de l'animation g01 ; les grises que souffle.py peint, beiges."""
+    if nom in souffle.GRISES:
+        return souffle.rangee(nom)
     dossier, _, serie = nom.partition(":")
     frames, n = [], 1
     while True:
@@ -426,9 +430,20 @@ def rouler(direction):
     return peintre_de_boule().rouler(direction)
 
 
+# La petite boule à pics : (rangée, frame, sa première colonne depuis le milieu de la boule). La planche en range trois par direction, le milieu de l'une à
+# 47 px de celui de la suivante ; vers la gauche et vers la droite, les images penchées sont le miroir l'une de l'autre.
+PETITE_BOULE = {"g": [("g19b", 2, -15), ("g19c", 1, -18), ("g19c", 2, -16)], "d": [("g19b", 4, -15), ("g19c", 3, -16), ("g19c", 4, -18)]}
+
+
+def rouler_la_petite(direction):
+    """Les trois images de la petite boule qui roule, celles de la planche, chacune où elle la met."""
+    images = [(rangee(nom)[k - 1], x) for nom, k, x in PETITE_BOULE[direction]]
+    return [(im.crop(im.getbbox()), (x, 0)) for im, x in images]
+
+
 CREES = {"flotte de dos": flotte_de_dos, **{f"flotte {d}": functools.partial(flotte_de_biais, d) for d in ("hd", "bd", "bg", "hg")}, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite, **{f"poing {d}": functools.partial(poing_de_biais, d) for d in diagonale.COUPS},
          **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}, **{f"boule {d}": functools.partial(rouler, d) for d in boule.DIAGONALES},
-         **{f"culbute {d}": functools.partial(culbute.culbuter, d) for d in HUIT}}
+         **{f"culbute {d}": functools.partial(culbute.culbuter, d) for d in HUIT}, **{f"petite boule {d}": functools.partial(rouler_la_petite, d) for d in PETITE_BOULE}}
 
 
 # Par aperçu : ce qui lui manque sur la planche 9, puis ce que la planche 11, le Bowser classique, a pour le compléter, par
@@ -446,18 +461,17 @@ MANQUES = {
                                      "frappe du gauche", "rien en flottant"),
     "07-coup-de-poing-debout": ("de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et "
                                 "les sourcils de Dark Bowser, et la jambe du fond moins sombre que chez lui", "le même coup (05, sur place), où les huit poings ne vont pas ensemble"),
-    "08-leve-la-tete": ("six directions ; la fin du retour, jouée à l'envers",
-                        "lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; se cabrer "
-                        "gueule ouverte, au début du souffle de feu, huit directions (06)"),
-    "09-aspire": ("les autres directions que de profil", "rien de pareil ; le souffle de feu, huit directions (06)"),
-    "10-rugit-en-flottant": ("les autres directions que de face", "rien en flottant ; accroupi, de dos et de profil (`b035_01`, `b044`, `b072`, un "
+    "08-aspire": ("les autres directions que de profil. Quand il retient son souffle et souffle, la planche n'a que des images au ventre et aux pics gris : l'aperçu les recolorie, "
+                  "avec les couleurs qu'elle donne elle-même à la tête qui se lève, dessinée dans les deux versions",
+                  "lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)"),
+    "09-rugit-en-flottant": ("les autres directions que de face", "rien en flottant ; accroupi, de dos et de profil (`b035_01`, `b044`, `b072`, un "
                              "aperçu retiré, D-0120)"),
-    "11-rugit-debout": ("les autres directions que de face", "rugir de dos (36), crier ou rugir de profil (35, 37)"),
-    "12-se-pose": ("les autres directions que de face", "rien de pareil"),
-    "13-boule": ("se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées", "les mêmes images, dans les huit directions : rouler en boule (14)"),
-    "14-culbute": ("le passage à la boule (13), une autre animation. La planche ne l'a que de face ; de dos, les mêmes images, la tête en bas ; ailleurs, créé par l'aperçu : celles du classique, recolorées, où "
+    "10-rugit-debout": ("les autres directions que de face", "rugir de dos (36), crier ou rugir de profil (35, 37)"),
+    "11-se-pose": ("les autres directions que de face", "rien de pareil"),
+    "12-boule": ("se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées", "les mêmes images, dans les huit directions : rouler en boule (14)"),
+    "13-culbute": ("le passage à la boule (12), une autre animation. La planche ne l'a que de face ; de dos, les mêmes images, la tête en bas ; ailleurs, créé par l'aperçu : celles du classique, recolorées, où "
                    "la crête garde la forme de sa crinière", "les mêmes images, dans les huit directions : la culbute (15)"),
-    "15-petite-boule": ("rien", "—"),
+    "14-petite-boule": ("les six autres directions : vers le haut et vers le bas, la planche n'a que l'image droite", "—"),
 }
 
 
@@ -481,7 +495,7 @@ def changement(a, b):
 
 # Les boucles que la pose neutre ne juge pas : ce qui l'est lui-même, et la boule seule.
 NEUTRE_A_LA_MAIN = {"01": "c'en est une, au visage blanc", "02": "il devient 01, entier, puis se disperse", "03": "c'en est une, en flottant", "05": "c'en est une, debout",
-                    "15": "aucune : la boule seule, sans lui"}
+                    "14": "aucune : la boule seule, sans lui"}
 
 
 def transition(mode, cases):
@@ -513,7 +527,7 @@ def ecrire_page(dossier):
                    "Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-0065) : si chacun\n"
                    "correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser\n"
                    "classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).\n\n"
-                   "Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04 et 12, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
+                   "Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04 et 11, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
                    "la planche n'a pas ce qui l'y relie.\n")
         for fichier, titre, mode, cases in ACTIONS:
             if not os.path.exists(os.path.join(dossier, f"{fichier}.gif")):

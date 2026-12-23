@@ -1,4 +1,4 @@
-# La boule à pics de Dark Bowser qui roule de trois quarts (13, T-0075) : l'humain la demande dans toutes les directions (D-0157), et la planche 9
+# La boule à pics de Dark Bowser qui roule de trois quarts (12, T-0075) : l'humain la demande dans toutes les directions (D-0157), et la planche 9
 # n'en a que quatre (g19a). Ses douze images sont, au contour près, celles du classique (b073_01 et b073_03, à l'envers vers l'opposé) : elles
 # disent la couleur de chaque pixel d'après ce qu'il a autour de lui, et les images de trois quarts du classique (b073_02, b073_04) la prennent, comme
 # le coup de poing (poing.Peintre). Pour apercus.py.

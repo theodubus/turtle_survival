@@ -95,9 +95,14 @@ désormais, la petite boule passe en 15. 06, voir T-0072 ; 07, T-0073 ; l'essai,
 
 D-0157, le 23 décembre (J-2026-12-23-V) : 06, voir T-0072 ; 13, la boule dans les huit directions, T-0075. Rien sur les autres.
 
+## Le onzième tour de retours
+
+D-0160, le 23 décembre (J-2026-12-23-AB), traité. 03, « il y a des pixels parasites dans l'espace vide entre le bras et le corps pour les 4 versions diagonales » ; 06, voir T-0072 ; 08 et 09, T-0077 ; 15, T-0078.
+
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre
 - [x] les GIF, refaits par le script depuis la recette, sont commités à côté de lui : un par action, chacun une animation complète, du début à la fin, ses directions dedans, son titre vérifié frame par frame (C-0019, J-2026-12-05-C) ; repris pour 03, 04 et 05 (D-0141, J-2026-12-22-AO)
 - [x] les cinquièmes retours (D-0148) sont traités par le script, et un test vérifie chacun de ceux qui changent un GIF
+- [x] les pixels parasites de 03 (D-0160) sont partis, un test le montre
 - [ ] l'humain a vu les aperçus en mouvement et dit qu'ils correspondent à leur titre

@@ -36,8 +36,8 @@ VERS_LE_BAS = (0.72, 0.69)   # vers où les gouttes reculent, vers la droite qua
 # De combien de px la pointe est à droite du plus bas du rebord, par rangée : le rebord penche, et son plus bas n'est pas sous son
 # milieu ; le poing tendu, il va et vient de 2 px d'une image à l'autre, et la brume non
 SOUS = {"b016_02": [2, 3, 3, 3, 3, 3, 2, 0, 0, 0], "b016_10": [0, 0, -2, 0, 0, 0, 0, 0, 2]}
-# Le bras qui descend jusqu'au rebord, où rien ne s'en va : par frame, sa colonne du côté de la carapace, et sa rangée la plus basse
-BRAS = {("b016_02", 1): (47, 49), ("b016_10", 8): (47, 45), ("b016_10", 9): (48, 48), ("b016_08", 8): (17, 47), ("b016_08", 9): (17, 47), ("b016_16", 1): (22, 47),
+# Le bras qui descend jusqu'au rebord, où rien ne s'en va (« une partie de son poing disparaît avant de donner le coup », D-0160) : par frame, sa colonne du côté de la carapace, et sa rangée la plus basse
+BRAS = {("b016_02", 1): (47, 49), ("b016_02", 6): (46, 48), ("b016_10", 8): (47, 45), ("b016_10", 9): (48, 48), ("b016_08", 8): (17, 47), ("b016_08", 9): (17, 47), ("b016_16", 1): (22, 47),
         ("b016_16", 2): (20, 47), ("b016_16", 7): (20, 47), ("b016_16", 8): (20, 49), ("b016_16", 9): (20, 49)}
 # Le flanc, entre le rebord de la carapace et le bras qui se lève ou frappe : chez le classique, une seule tache avec la jambe, il s'en allait avec
 # elle (« il manque pas un bout de ventre au moment ou il lève le coude ? », D-0157). Par frame, son contour, jusqu'à la pointe : fin, et tout
@@ -109,6 +109,48 @@ def nettoyer(t):
     for tache in taches(t[..., 3] == 0, coins=False)[1:]:
         if len(tache) <= TROU:
             t[tuple(np.array(tache).T)] = (*NOIR, 255)
+    return t
+
+
+CREUX = 3      # px autour du vide entre le bras et le corps
+EPAIS = 3      # px de noir, au moins, dans les deux sens : un bracelet et ses clous, et non un bout de trait
+RESTE = 6      # pixels de bleu, au plus : ce qui reste d'une jambe
+
+
+def degager(t):
+    """Le vide entre le ventre et le bras du fond, net : la jambe du classique y passait, et l'ôter laissait des points bleu nuit et des bouts de
+    trait, jamais les mêmes d'une image à l'autre (« quelques pixels parasites dans l'espace vide entre le bras et le corps », D-0160). Autour de lui,
+    un trait borde une couleur, ou il est d'un bracelet ; et une fente d'un pixel se ferme."""
+    t = t.copy()
+    plein = t[..., 3] > 0
+    dessus = np.cumsum(plein, 0) > 0
+    cote = lambda m: (np.cumsum(m, 1) > 0) & (np.cumsum(m[:, ::-1], 1)[:, ::-1] > 0)
+    bas = np.nonzero(plein.any(1))[0].max()
+    creux = [c for c in taches(~plein & dessus & cote(plein), coins=False) if len(c) >= CREUX * CREUX and max(y for y, _ in c) > bas - BAS]
+    if not creux:
+        return t
+    ici = elargir(dos.masque([p for c in creux for p in c], plein), CREUX)
+    sombre = des_couleurs(t, dos.TRAITS + profil.BLEUES[-1:])
+    bleu = des_couleurs(t, profil.BLEUES[:-1])
+    for tache in taches(bleu, coins=False):
+        if len(tache) <= RESTE:
+            m = dos.masque(tache, bleu)
+            if (m & ici).any():
+                sombre |= m
+    t[sombre & ici & ~des_couleurs(t, dos.TRAITS)] = (*NOIR, 255)
+    couleur = plein & ~sombre
+    noir, blocs = sombre | des_couleurs(t, dos.REBORD), np.ones_like(plein)
+    for i in range(EPAIS):
+        for j in range(EPAIS):
+            blocs &= np.roll(noir, (-i, -j), (0, 1))
+    epais = np.any([np.roll(blocs, (i, j), (0, 1)) for i in range(EPAIS) for j in range(EPAIS)], axis=0)
+    gris = des_couleurs(t, dos.TRAITS[1:2])
+    ote = ici & sombre & ~epais & ~elargir(couleur, 1) & ~(gris & elargir(couleur, 2))
+    t[ote] = 0
+    while (seul := elargir(ote, 1) & ici & sombre & (t[..., 3] > 0) & (sum(cotes(t[..., 3] > 0)) <= 1)).any():   # le gris que ce trait tenait
+        t[seul] = 0
+    while (fente := ici & (t[..., 3] == 0) & (sum(cotes(t[..., 3] > 0)) >= 3)).any():
+        t[fente] = (*NOIR, 255)
     return t
 
 
@@ -217,7 +259,7 @@ def de_face(im, nom, i, bord, fantome, penche, trainee, etire, monte):
         im, main, ligne, gauche, droite, pointe = im[:, ::-1], main[:, ::-1], [retourne(p) for p in ligne[::-1]], retourne(droite), retourne(gauche), retourne(pointe)
     pose = functools.partial(derriere, etire=etire, monte=monte)
     t = profil.flotter(im, nom, i, bord, fantome, penche or 0, trainee if penche is None else None, (ligne, gauche, droite, pointe), pose, main)
-    t = nettoyer(t)
+    t = degager(nettoyer(t))
     x, y = profil.bout(trainee)
     x, y = gauche[0] + bord + round(etire * (profil.JOINT - x)), gauche[1] + bord + y - profil.TRAINEE - monte
     return (t[:, ::-1], (t.shape[1] - 1 - x, y)) if miroir else (t, (x, y))
