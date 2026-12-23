@@ -99,3 +99,9 @@ Commits : 390e607..1e02e64
 
 Commits : 14526e4..1eaa872
 - Ouvre : rien
+
+### Passe 12 — 2026-12-23
+
+Commits : f9f412d..c884e11
+- Bloquant : 06 passait de 588 à 762 px de large, au-delà des 720 de la page, par une goutte trop loin derrière la traîne
+- Ouvre : rien

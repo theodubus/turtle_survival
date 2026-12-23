@@ -22,7 +22,8 @@ DERRIERE = [(35, 0), (35, 17), (38, 18), (41, 19), (43, 20), (43, 21), (44, 22),
 EPAULE = 33        # la première rangée du bras, dans g23, frame 2
 POINGS = 46        # de trois quarts face, la première rangée des mains, dans g23, frame 4
 VENTRE = (30, 47)  # et les colonnes du ventre, entre les deux
-GUEULE = (44, 34, 60, 46)   # et la gueule, à droite : là, rien n'est bleu, et une ombre du fond prise pour celle de la peau l'était
+GUEULE = (44, 34, 60, 46)   # et la gueule, à droite : là, rien n'est bleu, et une ombre du fond prise pour celle de la peau l'était ; dans son
+COIN = 36                   # coin, à gauche jusqu'à cette colonne, un point de trois pixels au plus aussi
 FOND = (90, 65, 57, 255)    # sa couleur, dans g23
 SOL = 10           # rangées, les pieds du classique, par où ses images se calent
 JAMBES = 30        # px au-dessus des pieds : ni les jambes ni la queue n'y montent plus haut
@@ -71,8 +72,9 @@ def neutre(debout, fantomes):
         for tache in taches(d[..., 3] > 0):   # un bout du trait d'une main, seul
             if traits(d)[tuple(np.array(tache).T)].all():
                 d[tuple(np.array(tache).T)] = 0
-        for y, x in zip(*np.nonzero((d[..., 3] > 0) & ~bleu(d) & ~traits(d))):
-            d[y, x, :3] = beige[tuple(d[y, x, :3].tolist())].most_common(1)[0][0] if y < haut + VENTRE_BAS else d[y, x, :3]
+        for tache in taches((d[..., 3] > 0) & ~bleu(d) & ~traits(d), coins=False):
+            for y, x in (p for p in tache if p[0] < haut + VENTRE_BAS):   # deux pixels ou moins : un point du rebord, et non le ventre
+                d[y, x] = (*beige[tuple(d[y, x, :3].tolist())].most_common(1)[0][0], 255) if len(tache) > 2 else 0
         dessous.append(d)
     return corps, dessous
 
@@ -140,7 +142,11 @@ def de_face(debout, fantomes, peintes):
         dx = max(range(-60, 61), key=lambda d: int(np.all(poser(pieds, d, sol - bas, taille) == entier, -1)[sol - SOL:sol + 1].sum()))
         im = poser(im, dx, int(sol) - bas, taille)
         g, h, d, b = GUEULE
-        im[(xx >= g) & (xx <= d) & (yy >= h) & (yy <= b) & des_couleurs(im, BLEUS)] = FOND
+        bleus = des_couleurs(im, BLEUS) & (yy >= h) & (yy <= b) & (xx <= d)
+        im[bleus & (xx >= g)] = FOND
+        for tache in taches(bleus, coins=False):
+            if len(tache) <= 3 and min(x for _, x in tache) >= COIN + dos.BORD:
+                im[tuple(np.array(tache).T)] = FOND
         toile = np.zeros_like(corps)
         fondre(toile, brumes[i % 4], c)
         fondre(toile, np.where(ventre[..., None], corps, 0), c)

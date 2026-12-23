@@ -176,8 +176,9 @@ def coucher(trainee, taille, gauche, droite):
 # Les gouttes : celles de la planche (g01), du même dessin et des mêmes couleurs, de plus en plus petites, une par âge, en images de 80 ms
 VIE = [[(0, 0, PEAU[1]), (1, 0, PEAU[1]), (0, 1, PEAU[0]), (1, 1, PEAU[0])], [(0, 0, PEAU[1]), (1, 0, PEAU[1]), (0, 1, PEAU[1]), (1, 1, PEAU[1])],
        [(0, 0, PEAU[1]), (1, 0, PEAU[1]), (0, 1, PEAU[1]), (1, 1, PEAU[1])], [(0, 0, PEAU[1]), (1, 0, PEAU[1])], [(0, 0, (98, 123, 131))]]
-# Celles qui naissent à chaque image, à tour de rôle : (leur hauteur au bout de la traîne, de combien de px elles reculent par image)
-NAISSANCES = [[(0, 4), (-3, 6)], [(0, 5), (-2, 3)], [(-1, 5), (0, 3), (-3, 4)], [(-2, 4), (0, 6)], [(0, 3), (-3, 5), (-1, 4)], [(-1, 6), (-3, 3)]]
+# Celles qui naissent à chaque image, à tour de rôle : (leur hauteur au bout de la traîne, de combien de px elles reculent par image) ; pas plus
+# de 5 : une goutte plus loin élargirait les quatre cases de 06 au-delà de la colonne de la page, qui le réduirait (cases.LARGEUR)
+NAISSANCES = [[(0, 4), (-3, 5)], [(0, 5), (-2, 3)], [(-1, 5), (0, 3), (-3, 4)], [(-2, 4), (0, 5)], [(0, 3), (-3, 5), (-1, 4)], [(-1, 5), (-3, 3)]]
 AVANT = 3      # images : les gouttes déjà semées quand le poing sort, là d'où il est parti
 CHUTE = 0.6    # px par image
 MARGE = 24     # px ajoutés autour de lui

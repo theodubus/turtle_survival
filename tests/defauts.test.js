@@ -625,6 +625,12 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    it('aucun aperçu de la planche 9 n’est plus large que la colonne de la page, qui le réduirait (D-0114, D-0154)', () => {
+        const dossier = join(APERCUS, 'dark-bowser');
+        const larges = readdirSync(dossier).filter((f) => f.endsWith('.gif') && readFileSync(join(dossier, f)).readUInt16LE(6) > 720);
+        expect(larges).toEqual([]);
+    });
+
     it('la page de la planche 9 montre chacun de ses aperçus, une fois, dans l’ordre', () => {
         const dossier = join(APERCUS, 'dark-bowser');
         const montres = [...readFileSync(join(dossier, 'README.md'), 'utf8').matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
