@@ -4,7 +4,7 @@ Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-00
 correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser
 classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).
 
-Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04 et 11, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
+Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04, 11 et 15, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
 la planche n'a pas ce qui l'y relie.
 
 ## 01 — Visage blanc : flotte sur place, dans les huit directions
@@ -67,9 +67,9 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant](08-aspire-et-souffle.gif)
 
-- il manque : les autres directions que de profil. Quand il retient son souffle et souffle, la planche n'a que des images au ventre et aux pics gris : l'aperçu les recolorie, avec les couleurs qu'elle donne elle-même à la tête qui se lève, dessinée dans les deux versions
+- il manque : les autres directions que de profil. Quand il retient son souffle et souffle, la planche n'a que des images au ventre et aux pics gris : l'aperçu les recolorie, avec les couleurs qu'elle donne elle-même à la tête qui se lève, dessinée dans les deux versions. À la fin, elle redresse la crête d'un coup : deux images, créées par l'aperçu, la relèvent peu à peu
 - la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)
-- pose neutre : au début 🟡, à la fin 🟡
+- pose neutre : 🟢
 
 ## 09 — Museau beige : rugit de face en flottant, se gonfle, puis se tasse
 
@@ -83,7 +83,7 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : rugit de face, debout sur ses jambes](10-rugit-debout.gif)
 
-- il manque : les autres directions que de face
+- il manque : les autres directions que de face, et le passage de la pose debout au cri, que 15 crée
 - la planche 11 a : rugir de dos (36), crier ou rugir de profil (35, 37)
 - pose neutre : 🔴
 
@@ -118,6 +118,14 @@ la planche n'a pas ce qui l'y relie.
 - il manque : les six autres directions : vers le haut et vers le bas, la planche n'a que l'image droite
 - la planche 11 a : —
 - pose neutre : aucune : la boule seule, sans lui
+
+## 15 — Museau beige : se fait pousser les jambes, se pose, puis rugit, debout, de face (bonus : 11 puis 10)
+
+![Museau beige : se fait pousser les jambes, se pose, puis rugit, debout, de face (bonus : 11 puis 10)](15-se-pose-puis-rugit.gif)
+
+- il manque : les autres directions que de face. La planche ne relie pas 11 à 10 : deux images, créées par l'aperçu, ouvrent ses mains avant qu'il rugisse, et les referment après, avec les bras du classique, recolorés
+- la planche 11 a : ouvrir les bras et crier, de face (`b048_01`)
+- pose neutre : au début 🟢, à la fin 🟢
 
 ## Ce que Dark Bowser n'a pas du tout
 

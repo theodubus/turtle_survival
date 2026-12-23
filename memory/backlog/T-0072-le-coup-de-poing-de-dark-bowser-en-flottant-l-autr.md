@@ -41,10 +41,14 @@ L'humain, sur 06 (D-0160) : « hd : une partie de son poing disparaît avant de 
 
 Fait (J-2026-12-23-AB) : ôter les jambes prenait aussi le dessous du poing, sur une image qui revient deux fois ; et, dans le vide, il restait des points et des bouts de trait de la jambe du fond. h, g, d et b, identiques au pixel.
 
+L'humain, sur 06 (D-0161) : « Bd : quelques pixels parasites sous le poing pendant le coup ». Fait (J-2026-12-23-AD) : le liseré de la jambe entre le poing et le vide, un ressaut près du bracelet une image sur deux, et
+des dents sous la traînée. g, d, h, hd, hg et b, identiques au pixel ; bg change de 12 pixels au plus par image, le dessous de sa traînée.
+
 ## Fait quand
 
 - [x] dans 06, les deux profils frappent du même bras, aux mêmes instants que la face et le dos ; un test le montre
 - [x] les cinq retours de D-0157 sur 06 sont traités, un test pour chacun
 - [x] les quatre retours de D-0159 sur 06 sont traités, un test pour chacun
 - [x] les deux retours de D-0160 sur 06 sont traités, un test pour chacun
+- [x] le retour de D-0161 sur 06 est traité, un test le montre
 - [ ] l'humain l'a vu et dit s'il le garde

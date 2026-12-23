@@ -34,6 +34,8 @@ Le même jour, dixième tour (D-0159) : la boule est « bien ». Il demande si 0
 
 Le même jour, onzième tour (D-0160) : 08 et 09 n'en font qu'un, 08, et les suivants se renumérotent jusqu'à 14, la petite boule. Il ne dit rien de 01, 02, 04, 05, 07, 10 à 12, ni de la boule et de la culbute refaites ; à lui demander une fois, avec quoi extraire.
 
+Le même jour, douzième tour (D-0161) : 06 et 08 repris, un bonus, 15 ; il demande si 14 serait dur dans toutes les directions. Il ne dit rien des autres : pas validés pour autant.
+
 ## Fait quand
 
 - [ ] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance

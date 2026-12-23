@@ -1467,6 +1467,25 @@ describe('Dark Bowser (planche 9, L-0031)', () => {
         expect(animations[0].frames.map((f) => f.nom)).toEqual(nomsDesFrames(32, ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']));
     });
 
+    it('les rangées en miroir de la tête qui se lève sont découpées au pas de la planche : chaque frame est au miroir de l’autre, à sa place dans la case (D-0161)', () => {
+        // au pas de 103 px au lieu de 102, celles de gauche dérivaient d'un pixel par image, et 08 sautait de 5 px en recommençant
+        const frames = (nom) => extraireRecette({ ...apercu, animations: apercu.animations.filter((a) => a.nom === nom) }, () => sa)[0].frames.map((f) => f.image);
+        const miroirs = frames('g16a');
+        frames('g15a').forEach(({ largeur, hauteur, pixels }, k) => {
+            const autre = miroirs[k];
+            expect([largeur, hauteur], `image ${k + 1}`).toEqual([autre.largeur, autre.hauteur]);
+            let ecarts = 0;
+            for (let i = 0; i < largeur * hauteur; i++) {
+                const j = (Math.floor(i / largeur) + 1) * largeur - 1 - (i % largeur);
+                if (pixels[4 * i + 3] !== autre.pixels[4 * j + 3] || (pixels[4 * i + 3] && [0, 1, 2].some((c) => pixels[4 * i + c] !== autre.pixels[4 * j + c]))) ecarts += 1;
+            }
+            expect(ecarts, `image ${k + 1}`).toBe(0);
+        });
+        // et le pas est le même dans les six rangées du geste : deux dérives opposées se répondraient aussi en miroir
+        const pas = apercu.animations.filter((a) => /^g1[56][abc]$/.test(a.nom)).map((a) => a.grilles[0].largeur);
+        expect(pas).toEqual(Array(6).fill(102));
+    });
+
     it('les cellules de l’aperçu ne coupent aucun sprite, et chaque pixel de la planche tombe dans une seule, hors du doublon', () => {
         const p = sa.pixels;
         const fond = couleurDeFond(sa);

@@ -116,7 +116,7 @@
                 {"x": 276, "y": 3043, "largeur": 87, "hauteur": 72, "colonnes": 1, "lignes": 1, "appui": [43, 71]}
         ]},
         {"nom": "g15a", "grilles": [
-                {"x": 2, "y": 3118, "largeur": 101, "hauteur": 79, "colonnes": 8, "lignes": 1}
+                {"x": 0, "y": 3118, "largeur": 102, "hauteur": 79, "colonnes": 8, "lignes": 1}
         ]},
         {"nom": "g15b", "grilles": [
                 {"x": 0, "y": 3199, "largeur": 102, "hauteur": 85, "colonnes": 14, "lignes": 1}
@@ -125,7 +125,7 @@
                 {"x": 0, "y": 3288, "largeur": 102, "hauteur": 79, "colonnes": 2, "lignes": 1}
         ]},
         {"nom": "g16a", "grilles": [
-                {"x": 0, "y": 3373, "largeur": 103, "hauteur": 79, "colonnes": 8, "lignes": 1}
+                {"x": 0, "y": 3373, "largeur": 102, "hauteur": 79, "colonnes": 8, "lignes": 1}
         ]},
         {"nom": "g16b", "grilles": [
                 {"x": 0, "y": 3454, "largeur": 102, "hauteur": 86, "colonnes": 14, "lignes": 1}
