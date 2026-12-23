@@ -78,3 +78,8 @@ Commits : 7134ffa..167880d
 - Bloquant : 06 vers la droite, un trou de deux pixels entre le menton et la main
 - Bloquant : aucun test ne montrait que 07, de dos, est inchangé
 - Ouvre : rien
+
+### Passe 9 — 2026-12-23
+
+Commits : 12f8db0..73d465e
+- Ouvre : rien
