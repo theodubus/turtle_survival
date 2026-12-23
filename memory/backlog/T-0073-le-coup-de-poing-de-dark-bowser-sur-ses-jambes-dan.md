@@ -16,6 +16,9 @@ Fait (J-2026-12-23-I, `poing.py`), et le point dur levé : les têtes du coup de
 L'humain, sur 07 (D-0151) : « les poings ne sont pas synchronisés ». Le classique non plus ne l'est pas, dans `assets/bowser` comme en 05 de la planche 11 : il arme en 5 à 7 images selon la
 direction. Ici, chaque frame dure ce qu'il faut pour que les huit partent, soient tendus et rentrent ensemble (`TEMPS`, `poing.py`). Sur la page (D-0152).
 
+L'humain, sur 07 (D-0154) : à gauche, « effet bizarre au niveau des jambes pendant le coup, pb de coloration ? » Oui : la jambe du fond passait du bleu nuit au bleu clair et revenait. Plus de grande tache de bleu
+nuit, dans aucune direction (`eclaircir`, `poing.py`, J-2026-12-23-Q).
+
 ## Fait quand
 
 - [x] l'aperçu 07 montre le coup de poing dans les huit directions, les huit poings aux mêmes instants (D-0151), dos inchangé ; un test le montre

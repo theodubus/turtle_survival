@@ -5,7 +5,7 @@
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames>
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames11>
 #   python3 sources/apercus/dark-bowser/apercus.py <frames> <frames11> <sortie> [début de nom de GIF…]
-# Les frames de la planche 11, le Bowser classique, servent aux images créées de 06 et 07 (poing.py, profil.py).
+# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, poing.py, profil.py).
 # Une action réunit les morceaux de rangées qui la font, même loin l'un de l'autre sur la planche :
 # un coup de poing, c'est l'armer, le tenir, frapper et revenir. Chaque morceau se cale sur la
 # frame déjà posée qui lui ressemble le plus, au mieux de leur superposition, sauf où la planche dit elle-même sa place
@@ -16,7 +16,7 @@
 import functools, json, os, sys
 import numpy as np
 from PIL import Image, ImageOps
-import dos, poing, profil
+import biais, dos, poing, profil
 from cases import HUIT, IMAGE, gif
 
 A, ONZE, OUT = sys.argv[1:4]
@@ -56,8 +56,11 @@ ACTIONS = [
     ("02-se-forme-en-s-assemblant", "Visage blanc : se forme en s'assemblant, de tous les côtés vers le centre, flotte, puis se disperse de tous les côtés",
      "action", [("g", "g · chaque morceau se forme en rejoignant sa place, et se défait en la quittant", "assemble", False),
                 ("d", "d · la même, en miroir", "assemble", True)]),
-    ("03-flotte", "Museau beige : flotte sur place, ouvre et ferme la gueule, de profil, de face et de dos",
+    # de trois quarts : « tu peux faire les versions diagonales maintenant ? » (D-0154)
+    ("03-flotte", "Museau beige : flotte sur place, ouvre et ferme la gueule, dans les huit directions",
      "boucle", [("h", "h · créé : 23 sans ses jambes, sur la brume de 1", "flotte de dos", False),
+                ("hd", "hd · créé : 23 sur la brume de 1", "flotte hd", False), ("hg", "hg · hd en miroir", "flotte hg", False),
+                ("bd", "bd · créé : b061_04 sur la brume de 1", "flotte bd", False), ("bg", "bg · bd en miroir", "flotte bg", False),
                 ("g", "g · 8b", [T("g08b")], False), ("d", "d · 8a", [T("g08a")], False), ("b", "b · 9", [T("g09")], False)]),
     ("04-marche-de-dos", "Museau beige : marche de dos, sur ses jambes",
      "boucle", [("h", "h · 24a", [T("g24a")], False)]),
@@ -303,6 +306,15 @@ def flotte_de_dos():
     return [(im, (0, 0)) for im in dos.flotte(rangee("g23")[0], rangee("g01:h"))]
 
 
+def flotte_de_biais(direction):
+    """Les sept frames de Dark Bowser qui flotte, de trois quarts, au museau beige : créées (biais.py)."""
+    if direction in ("hg", "bg"):
+        return [(ImageOps.mirror(im), p) for im, p in flotte_de_biais(direction.replace("g", "d"))]
+    debout, fantomes = rangee("g23")[HUIT.index(direction)], rangee(f"g01:{direction}")
+    images = biais.de_dos(debout, fantomes) if direction == "hd" else biais.de_face(debout, fantomes, [peintre().frame("b061_04", k) for k in range(1, 8)])
+    return [(im, (0, 0)) for im in images]
+
+
 def poing_de_dos():
     """Le coup de poing de dos, en flottant, créé (dos.py) : chaque frame du coup sur ses jambes, à la place qu'elle a en 07,
     sans elles et sur la pointe de brume, dont les quatre images se suivent sans s'arrêter ; la pose qui flotte l'encadre."""
@@ -320,9 +332,10 @@ def poing_de_dos():
 # Le coup vers la gauche, du bras droit, aux instants des trois autres (D-0142, D-0144) : (rangée du classique, frame), 80 ms
 # chacune, entre deux poses qui flottent. Il arme, attend, frappe ; le poing tendu vibre, deux images qui reviennent, comme dans le
 # coup glissé du classique, sans la première, où il l'est presque ; puis il revient. Et de combien de px la pointe de brume et ses
-# gouttes penchent, à la dernière rangée : il file en avant, elles restent derrière lui, au lieu de tomber droit (D-0151).
+# gouttes penchent, à la dernière rangée : il file en avant, elles restent derrière lui, au lieu de tomber droit (D-0151) ; None, le
+# poing tendu : c'est la traîne couchée de la planche, en miroir, et les gouttes du coup vers la droite (D-0154).
 POING_DE_GAUCHE = [*(("b016_07", k) for k in (1, 2, 3, 4, 5, 6, 7, 6, 7, 8)), *(("b016_15", k) for k in (2, 3, 2, 3, 2, 3, 2, 3, 2, 7, 8, 9))]
-TRAINE = [0] * 9 + [2] + [7, 10, 11, 11, 11, 11, 11, 11, 10] + [6, 3, 1]
+TRAINE = [0] * 9 + [2] + [None] * 9 + [6, 3, 1]
 peintre = functools.cache(poing.Peintre)   # il apprend une fois, au premier aperçu qui s'en sert
 
 
@@ -331,10 +344,13 @@ def poing_de_gauche():
     classique lui donne (assets/bowser) ; la pose qui flotte l'encadre, la première frame calée dessus."""
     neutre, fantomes = rangee("g08b"), rangee("g01:h")
     places, frames = poing.places("glisse_g"), []
+    couchee = profil.couchee(rangee("g12c")[4])
     for n, ((nom, k), penche) in enumerate(zip(POING_DE_GAUCHE, TRAINE)):
-        im = Image.fromarray(profil.flotter(peintre().frame(nom, k), nom, k, poing.BORD, fantomes[n % 4], penche))
+        im = Image.fromarray(profil.flotter(peintre().frame(nom, k), nom, k, poing.BORD, fantomes[n % 4], penche or 0, couchee if penche is None else None))
         x, y = places[nom, k]
         frames.append((im, (x - poing.BORD, y - poing.BORD)))
+    tendus = [n for n, p in enumerate(TRAINE) if p is None]
+    frames[tendus[0]:] = profil.trainer(frames[tendus[0]:], [profil.bout_de_gauche(*POING_DE_GAUCHE[n], poing.BORD, couchee) for n in tendus], 1)
     (dx, dy), _ = superposition(neutre[0], frames[0][0])
     x0, y0 = origine("g08b", 1, neutre[0])
     x, y = x0 + dx - frames[0][1][0], y0 + dy - frames[0][1][1]
@@ -348,14 +364,15 @@ RECUL = 3      # px : d'où la pose neutre revient à sa place, quand il a rentr
 
 def poing_de_droite():
     """Le coup de poing vers la droite, en flottant, celui de la planche, chaque frame à la place qu'elle lui donne, retouché (profil.py) :
-    la gueule au retour du poing, des gouttes de brume tant qu'il est tendu, et, au lieu de la dernière frame du retour, où le bras part
+    la gueule au retour du poing, des gouttes derrière sa traîne tant qu'il est tendu, et, au lieu de la dernière frame du retour, où le bras part
     en arrière avant de revenir devant d'un coup, la pose neutre, RECUL px plus en arrière (D-0151)."""
-    fantomes, demi = rangee("g01:h"), rangee("g08a")[1]
+    demi = rangee("g08a")[1]
     pose = lambda nom, ks: [(rangee(nom)[k - 1], origine(nom, k, rangee(nom)[k - 1])) for k in ks]
     coup = []
-    for k, (im, (x, y)) in enumerate(pose("g12c", range(1, 14)), 1):
-        tendu = k in profil.TENDU
-        coup.append((profil.trainer(im, fantomes[k % 4]), (x - profil.MARGE, y)) if tendu else (profil.fermer(im, k, demi), (x, y)))
+    for k, (im, place) in enumerate(pose("g12c", range(1, 14)), 1):
+        coup.append((profil.fermer(im, k, demi), place))
+    debut = profil.TENDU[0] - 1
+    coup[debut:] = profil.trainer(coup[debut:], [profil.bout(profil.couchee(coup[k - 1][0])) for k in profil.TENDU], -1)
     neutre, = pose("g08a", [1])
     frames = pose("g08a", (6, 7, 1)) + pose("g12a", range(1, len(rangee("g12a")) + 1)) + pose("g12b", range(1, len(rangee("g12b")) + 1)) + coup
     # deux fois chacune, au rythme de moitié de 06
@@ -373,7 +390,7 @@ def poing_debout(direction):
     return poing.accorder_les_temps(poses, direction)
 
 
-CREES = {"flotte de dos": flotte_de_dos, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite,
+CREES = {"flotte de dos": flotte_de_dos, **{f"flotte {d}": functools.partial(flotte_de_biais, d) for d in ("hd", "bd", "bg", "hg")}, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite,
          **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}}
 
 
@@ -382,15 +399,16 @@ CREES = {"flotte de dos": flotte_de_dos, "poing de dos": poing_de_dos, "poing de
 MANQUES = {
     "01-flotte": ("rien ; déjà dans `assets/player_fantome` (D-0101)", "—"),
     "02-se-forme": ("les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu", "—"),
-    "03-flotte": ("flotter au museau beige de trois quarts ; de dos, créé par l'aperçu : debout de dos (05) sans ses jambes, sur la brume de 01", "rien qui flotte"),
+    "03-flotte": ("de dos et de trois quarts, créés par l'aperçu : debout (05) sans ses jambes, sur la brume de 01 ; de trois quarts, il respire comme le "
+                  "classique, dont les images, recolorées, ouvrent la gueule", "rien qui flotte ; la respiration, debout, huit directions (03)"),
     "04-marche-de-dos": ("les sept autres directions", "la marche dans les huit directions (01) : l'essai, plus bas"),
     "05-debout": ("il est immobile", "la respiration, debout, huit directions (03)"),
-    "06-coup-de-poing-en-flottant": ("les quatre directions de trois quarts. Créés par l'aperçu : des gouttes de brume, le poing tendu vers la droite ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, "
-                                     "le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même. La planche n'a qu'un profil, l'autre en est "
+    "06-coup-de-poing-en-flottant": ("les quatre directions de trois quarts. Créés par l'aperçu : le poing tendu, des gouttes de brume, les mêmes à droite et à gauche ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, "
+                                     "le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même, sur la traîne de la droite, en miroir. La planche n'a qu'un profil, l'autre en est "
                                      "le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du "
                                      "gauche", "rien en flottant"),
     "07-coup-de-poing-debout": ("de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et "
-                                "les sourcils de Dark Bowser", "le même coup (05, sur place), où les huit poings ne vont pas ensemble"),
+                                "les sourcils de Dark Bowser, et la jambe du fond moins sombre que chez lui", "le même coup (05, sur place), où les huit poings ne vont pas ensemble"),
     "08-leve-la-tete": ("six directions ; la fin du retour, jouée à l'envers",
                         "lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; se cabrer "
                         "gueule ouverte, au début du souffle de feu, huit directions (06)"),
@@ -475,8 +493,9 @@ def ecrire_page(dossier):
                    "![La marche du Bowser classique, recolorée en Dark Bowser](essai-marche-recoloree.gif)\n\n"
                    "Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la\n"
                    "tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit\n"
-                   "celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, rien ne dépasse de la\n"
-                   "mâchoire : le poing du fond, quand il se lève, passe dessous, son avant-bras dans l'ombre, bleu sombre. De dos, la crête est la\n"
+                   "celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, le\n"
+                   "trait de la mâchoire est noir partout, et l'avant-bras du fond, dessous, est du bleu de sa main, sans rien qui pende. Un bout\n"
+                   "dépasse encore ? Le montrer sur [ses seize images, quadrillées](essai-marche-seize-images.png). De dos, la crête est la\n"
                    "sienne, fine. Le corps prend ses couleurs des frames que les deux Bowser ont en commun. Au centre, la vraie\n"
                    "marche de dos de Dark Bowser, pour comparer à h.\n\n"
                    "### Le ventre, de face\n\n"

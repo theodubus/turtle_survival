@@ -215,7 +215,7 @@ describe('le chercheur de défauts des aperçus', () => {
     it('de dos, en 03 et en 06, il flotte : le corps de debout, sans jambes, sur la pointe de brume (D-0146)', () => {
         const largeurs = (im) => depuisLeHaut(bords(im)).map((b) => (b ? b[1] - b[0] + 1 : 0));
         const debout = largeurs(caseDe('05-debout.gif', 2)[0]);
-        const flotte = caseDe('03-flotte.gif', 1);
+        const flotte = caseDe('03-flotte.gif', 2);
         expect(largeurs(flotte[0]).slice(0, 50)).toEqual(debout.slice(0, 50));
         for (const im of [...flotte, ...caseDe('06-coup-de-poing-en-flottant.gif', 1)]) {
             const l = largeurs(im);
@@ -368,7 +368,7 @@ describe('le chercheur de défauts des aperçus', () => {
             const [x, y] = oeil(im).map(Math.round);
             return Array.from({ length: 18 * 21 }, (_, i) => im.pixels[(y + 2 + Math.floor(i / 21)) * im.l + x - 8 + (i % 21)]);
         };
-        const [fermee, demi] = caseDe('03-flotte.gif', 3).map(visage);
+        const [fermee, demi] = caseDe('03-flotte.gif', 5).map(visage);
         const pareils = (im, tete) => visage(im).filter((p, i) => p === tete[i]).length / tete.length;
         let t = 0;
         const retour = refait('06-coup-de-poing-en-flottant.gif', 3).map((im) => ({ im, fin: (t += im.duree) })).filter(({ fin }) => fin > 1760);
@@ -453,7 +453,7 @@ describe('le chercheur de défauts des aperçus', () => {
     it('en 03, de dos, la carapace monte d’un pixel puis descend de deux, comme celle du classique qui respire (D-0151)', () => {
         // le bas de son rebord blanc, au milieu
         const bas = ({ l, pixels }) => Math.max(...[...pixels].flatMap((p, i) => (p === 0xffffff || p === 0xe6e6e6 ? [Math.floor(i / l)] : [])));
-        const suite = caseDe('03-flotte.gif', 1).map(bas);
+        const suite = caseDe('03-flotte.gif', 2).map(bas);
         expect(suite.map((y) => y - suite[0])).toEqual([0, -1, 0, 1, 0, -1, 0]);
     });
 
@@ -517,6 +517,110 @@ describe('le chercheur de défauts des aperçus', () => {
                     }
                 }
                 expect(blocs, `case ${k}, image ${i + 1}`).toEqual([]);
+            });
+        }
+    });
+
+    // les taches d'un masque de pixels, qui se touchent par un côté, de la plus grande à la plus petite
+    const taches = (l, indices) => {
+        const reste = new Set(indices);
+        const groupes = [];
+        for (const depart of reste) {
+            const groupe = [depart];
+            reste.delete(depart);
+            for (const i of groupe) for (const v of [i - l, i - 1, i + 1, i + l]) if (reste.delete(v)) groupe.push(v);
+            groupes.push(groupe);
+        }
+        return groupes.sort((a, b) => b.length - a.length);
+    };
+    // un dessin rogné, tel quel ou en miroir : ses pixels pleins, depuis son coin
+    const dessin = ({ l, pixels }, sens = 1) => {
+        const pleins = [...pixels].flatMap((p, i) => (p >= 0 ? [[sens * (i % l), Math.floor(i / l), p]] : []));
+        const [x0, y0] = [0, 1].map((c) => Math.min(...pleins.map((q) => q[c])));
+        return pleins.map(([x, y, p]) => `${x - x0},${y - y0},${p}`).sort().join(' ');
+    };
+
+    it('en 03, de trois quarts, il flotte sans jambes sur sa brume, et ouvre puis ferme la gueule de face ; la gauche en miroir (D-0154)', () => {
+        const [hg, , hd, , , bg, , bd] = [1, 2, 3, 4, 5, 6, 7, 8].map((k) => caseDe('03-flotte.gif', k));
+        for (const suite of [hg, hd, bg, bd]) expect(suite.map((im) => im.duree)).toEqual(Array(7).fill(80));
+        for (const [gauche, droite] of [[hg, hd], [bg, bd]]) expect(gauche.map((im, i) => dessin(im) === dessin(droite[i], -1))).toEqual(Array(7).fill(true));
+        for (const [suite, large] of [[hd, 41], [bd, 41]]) {
+            for (const im of suite) {
+                // debout, ses jambes font plus de 40 px de large jusqu'à ses pieds ; ici, sous les mains, il n'y a plus que la pointe de brume
+                const rangees = depuisLeHaut(bords(im)).map((b) => (b ? b[1] - b[0] + 1 : 0));
+                expect(Math.max(...rangees)).toBeGreaterThan(large);
+                expect(Math.max(...rangees.slice(70))).toBeLessThanOrEqual(16);
+            }
+        }
+        // ce qu'il a de presque noir, 0x202020, dans la gueule : rien quand elle est presque fermée, le plus au milieu du souffle
+        const gueule = bd.map((im) => {
+            const [x, y] = oeil(im).map(Math.round);
+            return im.pixels.filter((p, i) => p === 0x202020 && Math.floor(i / im.l) > y + 8 && Math.floor(i / im.l) < y + 24 && i % im.l > x - 8).length;
+        });
+        expect(gueule.indexOf(Math.max(...gueule))).toBe(3);
+        expect([gueule[0], gueule[6]]).toEqual([0, 0]);
+    });
+
+    it('en 06, de profil, les mêmes gouttes des deux côtés, en miroir, et plus d’une à la fois (D-0154)', () => {
+        const gouttes = (k, sens) => tendus(k).map((im) => {
+            const vues = detaches(im).map(([x, y]) => [sens * x, y]);
+            const [x0, y0] = [0, 1].map((c) => Math.min(...vues.map((v) => v[c])));
+            return vues.map(([x, y]) => `${x - x0},${y - y0}`).sort();
+        });
+        const [gauche, droite] = [gouttes(2, 1), gouttes(3, -1)];
+        expect(gauche.length).toBe(9);
+        expect(droite).toEqual(gauche);
+        // une seule image de la planche, quand il flotte, en a sept pixels au plus
+        for (const image of gauche) expect(image.length).toBeGreaterThanOrEqual(12);
+    });
+
+    it('en 06, vers la gauche, le poing tendu, la traîne file derrière lui au lieu de tomber (D-0154)', () => {
+        // de combien le bout de la traîne, le bas du corps hors des gouttes, est derrière son milieu, en px ; tombante, elle y était à 24 au plus
+        for (const im of tendus(2)) {
+            const seules = new Set(detaches(im).map(([x, y]) => y * im.l + x));
+            const corps = [...im.pixels].flatMap((p, i) => (p >= 0 && !seules.has(i) ? [i] : []));
+            const bas = Math.floor(corps.at(-1) / im.l);
+            const bout = Math.max(...corps.filter((i) => Math.floor(i / im.l) >= bas - 5).map((i) => i % im.l));
+            expect(bout - corps.reduce((a, i) => a + (i % im.l), 0) / corps.length).toBeGreaterThan(28);
+        }
+    });
+
+    it('en 07, la jambe du fond ne passe pas au bleu nuit : jamais plus de 12 pixels d’un seul tenant, comme sur la planche 9 (D-0154)', () => {
+        for (let k = 1; k <= 8; k++) {
+            caseDe('07-coup-de-poing-debout.gif', k).forEach(({ l, pixels }, n) => {
+                const bas = Math.floor(pixels.findLastIndex((p) => p >= 0) / l);
+                const nuit = [...pixels].flatMap((p, i) => (p === 0x183152 && i >= (bas - 20) * l ? [i] : []));
+                expect(taches(l, nuit)[0]?.length ?? 0, `case ${k}, image ${n + 1}`).toBeLessThanOrEqual(12);
+            });
+        }
+    });
+
+    it('de trois quarts face, le trait de la mâchoire de la marche recolorée est noir partout, de deux pixels sous la joue (D-0154)', () => {
+        const beige = (p) => p >= 0 && (p >> 16) > (p & 255) + 10;
+        caseDe('essai-marche-recoloree.gif', 9).forEach(({ l, h, pixels }, i) => {
+            const haut = bords({ l, h, pixels }).findIndex(Boolean);
+            const pointe = pixels.findIndex((p) => p >= 0) % l;
+            // la mâchoire : ce que le bas de son museau, sous l'œil, a de beige d'un seul tenant
+            const chair = taches(l, [...pixels].flatMap((p, n) => (beige(p) && n >= (haut + 28) * l && n < (haut + 45) * l && n % l > pointe - 14 ? [n] : [])));
+            const machoire = new Set(chair[0]);
+            for (let y = haut + 33; y < haut + 45; y++) {
+                const x = Math.min(...[...machoire].filter((n) => Math.floor(n / l) === y).map((n) => n % l));
+                expect([1, 2].map((d) => pixels[y * l + x - d]), `image ${i + 1}, rangée ${y - haut}`).toEqual([0x292929, 0x292929]);
+            }
+        });
+    });
+
+    it('de trois quarts face, rien de sombre ni de gris ne pend de la mâchoire, entre le ventre et le poing (D-0154)', () => {
+        for (const [k, sens] of [[7, -1], [9, 1]]) {
+            caseDe('essai-marche-recoloree.gif', k).forEach((im, i) => {
+                const { l, pixels } = im;
+                const haut = bords(im).findIndex(Boolean);
+                const pointe = pixels.findIndex((p) => p >= 0) % l;
+                const sombre = (x, y) => [0x292929, 0x4a4a4a].includes(pixels[(haut + y) * l + pointe + sens * x]);
+                const vus = [];
+                // sous le menton, trois pixels sombres de large sur deux de haut : plus que deux traits côte à côte
+                for (let y = 46; y < 49; y++) for (let x = 1; x < 6; x++) if ([0, 1, 2].every((d) => sombre(x + d, y) && sombre(x + d, y + 1))) vus.push([x, y]);
+                expect(vus, `case ${k}, image ${i + 1}`).toEqual([]);
             });
         }
     });

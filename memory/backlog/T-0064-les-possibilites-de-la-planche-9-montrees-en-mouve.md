@@ -82,6 +82,10 @@ Ce qui était demandé, D-0148, le 23 décembre. 06 de dos, « c'est bien ». Le
 D-0151, le 23 décembre (J-2026-12-23-L). 02, 02 bis et 02 ter supprimés ; 02 quater devient 02 et se disperse comme il s'est formé ; 03 de dos, la carapace bouge ; 06, voir T-0072.
 D-0152 validée, tous sont sur la page (J-2026-12-23-O), et les quatre tests ont changé. Il donnera son retour sur la page complète.
 
+## Le septième tour de retours, traité
+
+D-0154, le 23 décembre (J-2026-12-23-Q). 03 a ses quatre directions de trois quarts, créées (`biais.py`). 06, voir T-0072 ; 07, T-0073 ; la marche, T-0070.
+
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre

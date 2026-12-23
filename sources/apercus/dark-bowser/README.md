@@ -24,12 +24,12 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : —
 - pose neutre : il devient 01, entier, puis se disperse
 
-## 03 — Museau beige : flotte sur place, ouvre et ferme la gueule, de profil, de face et de dos
+## 03 — Museau beige : flotte sur place, ouvre et ferme la gueule, dans les huit directions
 
-![Museau beige : flotte sur place, ouvre et ferme la gueule, de profil, de face et de dos](03-flotte.gif)
+![Museau beige : flotte sur place, ouvre et ferme la gueule, dans les huit directions](03-flotte.gif)
 
-- il manque : flotter au museau beige de trois quarts ; de dos, créé par l'aperçu : debout de dos (05) sans ses jambes, sur la brume de 01
-- la planche 11 a : rien qui flotte
+- il manque : de dos et de trois quarts, créés par l'aperçu : debout (05) sans ses jambes, sur la brume de 01 ; de trois quarts, il respire comme le classique, dont les images, recolorées, ouvrent la gueule
+- la planche 11 a : rien qui flotte ; la respiration, debout, huit directions (03)
 - pose neutre : c'en est une, en flottant
 
 ## 04 — Museau beige : marche de dos, sur ses jambes
@@ -52,7 +52,7 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
 
-- il manque : les quatre directions de trois quarts. Créés par l'aperçu : des gouttes de brume, le poing tendu vers la droite ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même. La planche n'a qu'un profil, l'autre en est le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du gauche
+- il manque : les quatre directions de trois quarts. Créés par l'aperçu : le poing tendu, des gouttes de brume, les mêmes à droite et à gauche ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même, sur la traîne de la droite, en miroir. La planche n'a qu'un profil, l'autre en est le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du gauche
 - la planche 11 a : rien en flottant
 - pose neutre : au début 🟢, à la fin 🟢
 
@@ -60,7 +60,7 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)](07-coup-de-poing-debout.gif)
 
-- il manque : de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et les sourcils de Dark Bowser
+- il manque : de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et les sourcils de Dark Bowser, et la jambe du fond moins sombre que chez lui
 - la planche 11 a : le même coup (05, sur place), où les huit poings ne vont pas ensemble
 - pose neutre : au début 🟢, à la fin 🟢
 
@@ -131,8 +131,9 @@ glisse (08), dans les huit directions ; rire (10), la rage (30) ou blessé (33),
 
 Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la
 tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit
-celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, rien ne dépasse de la
-mâchoire : le poing du fond, quand il se lève, passe dessous, son avant-bras dans l'ombre, bleu sombre. De dos, la crête est la
+celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, le
+trait de la mâchoire est noir partout, et l'avant-bras du fond, dessous, est du bleu de sa main, sans rien qui pende. Un bout
+dépasse encore ? Le montrer sur [ses seize images, quadrillées](essai-marche-seize-images.png). De dos, la crête est la
 sienne, fine. Le corps prend ses couleurs des frames que les deux Bowser ont en commun. Au centre, la vraie
 marche de dos de Dark Bowser, pour comparer à h.
 

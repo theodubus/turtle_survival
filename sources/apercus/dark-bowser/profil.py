@@ -2,8 +2,9 @@
 # l'autre côté avec le bon bras »). La planche 9 n'a qu'un profil, l'autre en est le miroir exact : le même coup, du bras de
 # devant. Le classique, lui, frappe du bras droit des deux côtés : vers la droite, avec les dessins de la planche 9 ; vers la
 # gauche, b016_07 puis b016_15, que poing.py met aux couleurs de Dark Bowser. Ici, ses jambes et sa queue s'en vont, et son
-# corps se prolonge dans l'ombre jusqu'à la pointe de brume de la planche, comme de dos (dos.py). Vers la droite, le coup est celui
-# de la planche, dont la gueule est retouchée au retour (fermer). Pour apercus.py.
+# corps se prolonge dans l'ombre jusqu'à la pointe de brume de la planche, comme de dos (dos.py) ; le poing tendu, c'est la traîne que la
+# planche couche derrière lui vers la droite, en miroir (coucher). Vers la droite, le coup est celui de la planche, dont la gueule est
+# retouchée au retour (fermer). Des deux côtés, les mêmes gouttes suivent la traîne (trainer). Pour apercus.py.
 import numpy as np
 from PIL import Image, ImageDraw
 import dos
@@ -32,8 +33,9 @@ COUPES = {
 MEMES = {("b016_07", 4): (3, 0), ("b016_07", 5): (3, 0), ("b016_07", 7): (6, -1), **{("b016_15", k): (1, 0) for k in range(2, 7)}}
 
 
-def flotter(im, rangee, i, bord, fantome, penche):
-    """La frame i, peinte, bord px vides autour, sans ses jambes, sur la pointe de brume de fantome, penchée de penche px."""
+def flotter(im, rangee, i, bord, fantome, penche, trainee=None):
+    """La frame i, peinte, bord px vides autour, sans ses jambes, sur la pointe de brume de fantome, penchée de penche px ; ou, avec
+    trainee, sur cette traîne-là, couchée derrière lui."""
     comme, dx = MEMES.get((rangee, i), (i, 0))
     ligne, gauche, droite, pointe = COUPES[rangee, comme]
     yy, xx = np.indices(im.shape[:2]) - bord
@@ -52,12 +54,17 @@ def flotter(im, rangee, i, bord, fantome, penche):
     toile = np.pad(toile, ((0, max(0, im.shape[0] - toile.shape[0])), (0, max(0, im.shape[1] - toile.shape[1])), (0, 0)))
     toile = decaler(toile, x + dx + bord - x0, y + bord - bas - 2)[:im.shape[0], :im.shape[1]].copy()
     toile[yy < y] = 0
+    if trainee is not None:
+        toile, tronc = coucher(trainee, im.shape, (gauche[0] + bord + dx, gauche[1] + bord), (droite[0] + bord + dx, droite[1] + bord))
     # le trait, d'un côté et de l'autre du corps, puis son ombre
     for y in np.nonzero(tronc.any(1))[0]:
         xs = np.nonzero(tronc[y])[0]
         p = profond[y, xs]
         toile[y, xs] = np.where((p <= RANGS[0])[:, None], OMBRE[0], np.where((p <= RANGS[1])[:, None], OMBRE[1], OMBRE[2]))
-        toile[y, xs[[0, -1]]] = (*NOIR, 255)
+        bords = xs[[0, -1]]
+        if trainee is not None:   # contre le vide seulement : la traîne le prolonge
+            bords = bords[(toile[y, bords + (-1, 1), 3] == 0) & (corps[y, bords + (-1, 1), 3] == 0)]
+        toile[y, bords] = (*NOIR, 255)
     plein = corps[..., 3] > 0
     toile[plein] = corps[plein]
     # ce que la coupe a mis à nu, une main, le rebord de la carapace, retrouve son trait
@@ -126,31 +133,86 @@ def fermer(im, k, demi):
     return Image.fromarray(a)
 
 
-# Tant que le poing est tendu vers la droite (g12c, 3 à 11), la planche couche la pointe de brume derrière lui, sans une goutte, quand
-# elle en a partout ailleurs (« le bas n'émet pas de particules pendant le poing », D-0151). Celles de g01:h, qui tombent sous la pointe,
-# y partent derrière elle : il file en avant.
+# Tant que le poing est tendu vers la droite (g12c, 3 à 11), la planche couche la pointe de brume derrière lui, sans une goutte, quand elle en
+# a partout ailleurs (« le bas n'émet pas de particules pendant le poing », D-0151) ; vers la gauche, la pointe créée tombait encore presque
+# droit, et les gouttes de chaque côté venaient d'un calcul à elles (« ça devrait donner à peu près le même effet visuel », D-0154). La
+# traîne de la planche sert donc aux deux, et les gouttes aussi : les mêmes, au même instant, au même endroit derrière elle, en miroir.
 TENDU = range(3, 12)
-MARGE = 12     # px ajoutés derrière lui
-CHUTE = 0.4    # de combien une goutte descend, par px de recul
-GOUTTE = 4     # pixels, au plus
+TRAINEE = 55       # la première rangée de la traîne, dans g12c, sous le rebord de la carapace
+JOINT = 47         # et sa colonne où elle tient au ventre, le bout de son trait du dessous
+DOS = [(0, 0), (3, 3), (7, 5), (12, 7), (16, 11)]   # le dessus de la traîne, que la carapace cache vers la droite : en px depuis le bas du dos
+BLEUES = PEAU + [OMBRE[0][:3], OMBRE[1][:3], dos.NUIT[:3], (16, 24, 49)]
 
 
-def trainer(im, fantome):
-    """La frame im, MARGE px ajoutés à sa gauche, et derrière sa pointe de brume les gouttes de celle de fantome."""
-    source, sortie = np.array(fantome), np.pad(np.array(im), ((0, MARGE), (MARGE, 0), (0, 0)))
-    source[source[..., 3] == 0] = sortie[sortie[..., 3] == 0] = 0
-    corps, *autres = taches(source[..., 3] > 0)
-    sol = max(y for y, _ in corps)
-    milieu = np.mean([x for y, x in corps if y == sol])
-    pleins = np.argwhere(sortie[..., 3] > 0)
-    bas = pleins[:, 0].max()
-    bout = pleins[pleins[:, 0] >= bas - 3]   # les dernières rangées de la pointe : son bout est à gauche
-    x0, y0 = bout[:, 1].min(), bas - 2
-    for goutte in autres:
-        if len(goutte) <= GOUTTE:
-            y, x = min(y for y, _ in goutte), min(x for _, x in goutte)
-            recul = max(1, y - sol)
-            dx, dy = x0 - 2 - recul - x, y0 + round(CHUTE * recul + (x - milieu) / 2) - y
-            for v, u in goutte:
-                sortie[v + dy, u + dx] = source[v, u]
-    return Image.fromarray(sortie)
+def couchee(im):
+    """La traîne de im, une frame de g12c où le poing est tendu, seule."""
+    a = np.array(im)
+    a[a[..., 3] == 0] = 0
+    a[:TRAINEE] = 0
+    seule = np.zeros_like(a)
+    for y, x in taches(des_couleurs(a, BLEUES + dos.TRAITS[1:2]))[0]:
+        seule[y, x] = a[y, x]
+    return seule
+
+
+def coucher(trainee, taille, gauche, droite):
+    """La traîne, en miroir, sur une toile de cette taille : son joint au bout gauche du bas du corps, son dessus arrondi depuis le bout
+    droit, avec son trait. Et le tronc qui la relie au corps, à peindre."""
+    toile = np.zeros(taille, np.uint8)
+    ys, xs = np.nonzero(trainee[..., 3])
+    toile[gauche[1] + ys - TRAINEE, gauche[0] + JOINT - xs] = trainee[ys, xs]
+    yy, xx = np.indices(taille[:2])
+    dessus = np.floor(np.interp(xx, *zip(gauche, *((droite[0] + a, droite[1] + b) for a, b in DOS))))   # le bas du corps, puis le dos
+    toile[yy <= dessus] = 0
+    plein = toile[..., 3] > 0
+    large = (xx >= gauche[0]) & plein.any(0) & (xx <= droite[0] + DOS[-1][0])
+    tronc = large & ~plein & (yy > dessus) & (np.cumsum(plein, 0) == 0)
+    plein |= tronc
+    ferme = tronc | des_couleurs(toile, [dos.NUIT[:3]])   # le bout, plus clair, n'a pas de trait sur la planche
+    toile[(sum(cotes(ferme)) > 0) & ~plein & (yy <= dessus) & (xx >= droite[0])] = (*NOIR, 255)
+    return toile, tronc
+
+
+# Les gouttes : celles de la planche (g01), du même dessin et des mêmes couleurs, de plus en plus petites, une par âge, en images de 80 ms
+VIE = [[(0, 0, PEAU[1]), (1, 0, PEAU[1]), (0, 1, PEAU[0]), (1, 1, PEAU[0])], [(0, 0, PEAU[1]), (1, 0, PEAU[1]), (0, 1, PEAU[1]), (1, 1, PEAU[1])],
+       [(0, 0, PEAU[1]), (1, 0, PEAU[1]), (0, 1, PEAU[1]), (1, 1, PEAU[1])], [(0, 0, PEAU[1]), (1, 0, PEAU[1])], [(0, 0, (98, 123, 131))]]
+# Celles qui naissent à chaque image, à tour de rôle : (leur hauteur au bout de la traîne, de combien de px elles reculent par image)
+NAISSANCES = [[(0, 4), (-3, 6)], [(0, 5), (-2, 3)], [(-1, 5), (0, 3), (-3, 4)], [(-2, 4), (0, 6)], [(0, 3), (-3, 5), (-1, 4)], [(-1, 6), (-3, 3)]]
+AVANT = 3      # images : les gouttes déjà semées quand le poing sort, là d'où il est parti
+CHUTE = 0.6    # px par image
+MARGE = 24     # px ajoutés autour de lui
+
+
+def trainer(frames, bouts, sens):
+    """Les images (image, place) depuis la première où le poing est tendu, des gouttes derrière le bout de sa traîne. bouts : ce bout, par image
+    où il est tendu, en px de l'image ; sens : -1 si la traîne part à gauche. Tant qu'il file, les gouttes reculent et tombent un peu ; quand
+    il ramène le poing, il n'en naît plus, et elles finissent de tomber."""
+    sortie = []
+    for n, (im, (x, y)) in enumerate(frames):
+        t = np.pad(np.array(im), ((0, MARGE), (MARGE, MARGE), (0, 0)))
+        t[t[..., 3] == 0] = 0
+        libre = t[..., 3] == 0
+        for ne in range(max(-AVANT, n - len(VIE) + 1), min(n + 1, len(bouts))):
+            file = min(n, len(bouts) - 1)   # la dernière image où il file
+            bx, by = (b + p for b, p in zip(bouts[file], frames[file][1]))
+            for haut, vitesse in NAISSANCES[ne % len(NAISSANCES)]:
+                gx, gy = bx + sens * (2 + vitesse * (file - ne)), by + haut + round(CHUTE * (n - ne))
+                for i, j, c in VIE[n - ne]:
+                    v, u = gy + j - y, gx + sens * i - x + MARGE
+                    if libre[v, u]:
+                        t[v, u] = (*c, 255)
+        sortie.append((Image.fromarray(t), (x - MARGE, y)))
+    return sortie
+
+
+def bout(trainee):
+    """Le bout clair de la traîne : sa première colonne, et sa rangée du milieu."""
+    ys, xs = np.nonzero(trainee[..., 3])
+    return int(xs.min()), int(round(ys[xs <= xs.min() + 1].mean()))
+
+
+def bout_de_gauche(rangee, i, bord, trainee):
+    """Le bout de la traîne couchée en miroir sous la frame i, bord px vides autour d'elle."""
+    comme, dx = MEMES.get((rangee, i), (i, 0))
+    (gx, gy), (x, y) = COUPES[rangee, comme][1], bout(trainee)
+    return gx + bord + dx + JOINT - x, gy + bord + y - TRAINEE
