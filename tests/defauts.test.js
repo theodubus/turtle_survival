@@ -1032,9 +1032,10 @@ describe('le chercheur de défauts des aperçus', () => {
             const liseres = taches(l, [...pixels].flatMap((p, i) => (bleus.has(p) ? [i] : []))).filter((q) => q.length <= 12 && q.some((i) => ou(i)[1] > milieuDuPoing && pres(i)));
             expect(liseres.map((q) => ou(q[0])), `à ${t} ms, un liseré`).toEqual([]);
             if (t <= 1040 || t > 1760) continue;
-            // le dessous, colonne par colonne, du bout de la traînée au bracelet : il descend, puis remonte, sans une dent
+            // le dessous, colonne par colonne, du bout de la traînée au bord du bracelet, où un bout de cuisse revenait une image sur deux : il
+            // descend, puis remonte, sans une dent ni un ressaut
             const dessous = Array.from({ length: l }, (_, x) => Array.from({ length: bas + 1 }, (_, y) => y).findLast((y) => TRAITS.has(pixels[y * l + x])) ?? -1);
-            const trainee = dessous.slice(Math.floor(l / 2) - 16, Math.min(...poing.map((i) => ou(i)[0])) - 10);
+            const trainee = dessous.slice(Math.floor(l / 2) - 16, Math.min(...poing.map((i) => ou(i)[0])) - 8);
             const plusBas = trainee.lastIndexOf(Math.max(...trainee));
             expect(trainee.slice(1, plusBas + 1).every((y, i) => y >= trainee[i]) && trainee.slice(plusBas + 1).every((y, i) => y <= trainee[plusBas + i]), `à ${t} ms : ${trainee}`).toBe(true);
         }

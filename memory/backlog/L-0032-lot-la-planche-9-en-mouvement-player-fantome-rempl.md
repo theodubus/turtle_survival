@@ -147,3 +147,10 @@ Commits : bcd9f3d..3195094
 - Bloquant : en 08, mains levées, une griffe passait au beige une image sur deux ; le test acceptait tout gris devenu beige
 - Bloquant : en 06, bg, à la première image du poing tendu, le nettoyage du vide laissait dépasser un pixel gris ; le test sautait ces images
 - Ouvre : rien
+
+### Passe 17 — 2026-12-23
+
+Commits : 95e9452..a2454ed
+
+- Bloquant : en 06, bd, aucun test ne voyait revenir le ressaut près du bracelet ; il s'arrêtait deux colonnes avant
+- Ouvre : rien
