@@ -33,19 +33,21 @@ COUPES = {
 MEMES = {("b016_07", 4): (3, 0), ("b016_07", 5): (3, 0), ("b016_07", 7): (6, -1), **{("b016_15", k): (1, 0) for k in range(2, 7)}}
 
 
-def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose=None):
+def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose=None, main=None):
     """La frame i, peinte, bord px vides autour, sans ses jambes, sur la pointe de brume de fantome, penchée de penche px ; ou, avec
-    trainee, sur cette traîne-là, que pose met derrière lui (coucher, si elle n'est pas dite). coupe : la sienne, quand elle n'est pas dans COUPES."""
+    trainee, sur cette traîne-là, que pose met derrière lui (coucher, si elle n'est pas dite). coupe : la sienne, quand elle n'est pas dans COUPES.
+    main : le masque d'une main qui passe devant les jambes, et que la coupe ne touche pas."""
     comme, dx = MEMES.get((rangee, i), (i, 0))
     ligne, gauche, droite, pointe = coupe or COUPES[rangee, comme]
     yy, xx = np.indices(im.shape[:2]) - bord
     xx = xx - dx
     sous = yy - np.interp(xx, *zip(*ligne))
-    corps = np.where((sous <= 0)[..., None], im, 0)
+    main = np.zeros(im.shape[:2], bool) if main is None else main
+    corps = np.where(((sous <= 0) | main)[..., None], im, 0)
     # l'ombre se compte depuis le bas du corps, tout droit d'un bout à l'autre : la coupe, elle, contourne la main qui passe devant
     profond = yy - np.interp(xx, *zip(gauche, droite))
     # la peau s'assombrit déjà au-dessus de la coupe, entre les deux bouts du corps
-    corps[(sous > -2) & (np.abs(profond - sous) < 2) & (xx >= gauche[0]) & (xx <= droite[0]) & des_couleurs(corps, PEAU)] = OMBRE[0]
+    corps[(sous > -2) & (np.abs(profond - sous) < 2) & (xx >= gauche[0]) & (xx <= droite[0]) & ~main & des_couleurs(corps, PEAU)] = OMBRE[0]
     dessin = Image.new("L", im.shape[1::-1], 0)
     (x, y) = pointe
     ImageDraw.Draw(dessin).polygon([(a + bord + dx, b + bord) for a, b in (gauche, droite, (x + LARGE, y), (x - LARGE + 1, y))], fill=255, outline=255)
@@ -67,6 +69,12 @@ def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose
         toile[y, bords] = (*NOIR, 255)
     plein = corps[..., 3] > 0
     toile[plein] = corps[plein]
+    if coupe is not None:   # entre la coupe et le bas du corps, sa peau : ce creux se fermait en un trait noir en travers de lui
+        creux = (sous > 0) & ~plein & (profond <= 0) & (xx >= gauche[0]) & (xx <= droite[0])
+        dehors = np.zeros_like(creux)
+        dehors[tuple(np.array(taches(toile[..., 3] == 0, coins=False)[0]).T)] = True
+        toile[creux & ~dehors & (sum(cotes(dehors)) == 0)] = OMBRE[0]
+        toile[tronc & ~plein & (sum(cotes(dehors)) > 0)] = (*NOIR, 255)
     # ce que la coupe a mis à nu, une main, le rebord de la carapace, retrouve son trait
     nu = (sous > 0) & (toile[..., 3] == 0) & (sum(cotes(plein & ~des_couleurs(corps, dos.TRAITS))) > 0)
     toile[nu] = (*NOIR, 255)

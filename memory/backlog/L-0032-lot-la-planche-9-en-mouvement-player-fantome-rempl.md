@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075 · utilisation-début : 4 % @ 2026-12-23T22:10:00Z, 13 % @ 2026-12-28T02:00:00Z
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076 · utilisation-début : 4 % @ 2026-12-23T22:10:00Z, 13 % @ 2026-12-28T02:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -29,6 +29,8 @@ Le même jour, huitième tour (D-0155) traité, avec T-0074, le même coup de po
 Le même jour, neuvième tour (D-0157), D-0156 validée : le lot reprend, avec 06 (T-0072) et la boule dans les huit directions (T-0075).
 
 Neuvième tour traité (J-2026-12-23-W) : le lot attend D-0158, pour un test, et le retour de l'humain (T-0065).
+
+Dixième tour (D-0159), D-0158 validée et T-0075 close : 06 (T-0072) et la culbute dans les huit directions (T-0076), traités (J-2026-12-23-Z) ; le lot attend le retour de l'humain (T-0065), et ce qu'il fait de 08 et 09.
 
 ## Revues
 

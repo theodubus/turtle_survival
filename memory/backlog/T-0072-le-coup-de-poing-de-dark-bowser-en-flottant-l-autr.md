@@ -32,8 +32,14 @@ davantage partir derrière, un peu cachée par le personnage lui meme ducoup ».
 
 Fait (J-2026-12-23-W) : la brume tombe droit en haut ; le flanc est repeint en hd et hg ; plus de bout de jambe en bd et bg ; de trois quarts face, la traînée monte derrière lui. g, d et b, identiques au pixel.
 
+L'humain, sur 06 (D-0159) : « hd : je sais pas si le ventre est trop gros ou si c'est qu'on devrait afficher un bout du ventre beige mais ça fait bizarre » ; « Meme effet sur hg mais en un peu moins prononcé » ; « Bg et bd :
+quelques pixels parasites se glissent pendant l'animation au niveau de la mâchoire/visage » ; « Bg une partie du poing qui ne donne pas le coup disparait par moments ».
+
+Fait (J-2026-12-23-Z) : il était trop gros, et non sans beige ; le flanc est fin, dans l'ombre du bras. Au visage, plus de bleu. L'autre poing garde tout son trait, dans la pose neutre aussi (03). h et d, identiques au pixel ; b, au pixel ; g, à trois pixels près.
+
 ## Fait quand
 
 - [x] dans 06, les deux profils frappent du même bras, aux mêmes instants que la face et le dos ; un test le montre
 - [x] les cinq retours de D-0157 sur 06 sont traités, un test pour chacun
+- [x] les quatre retours de D-0159 sur 06 sont traités, un test pour chacun
 - [ ] l'humain l'a vu et dit s'il le garde

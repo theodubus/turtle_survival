@@ -105,23 +105,17 @@ la planche n'a pas ce qui l'y relie.
 
 ## 13 — Museau beige : la boule à pics, qui roule, dans les huit directions
 
-<img src="a-valider/13-boule-a-pics.gif" alt="Museau beige : la boule à pics, qui roule, dans les huit directions">
-
-<details><summary>L'ancienne version</summary>
-
 ![Museau beige : la boule à pics, qui roule, dans les huit directions](13-boule-a-pics.gif)
-
-</details>
 
 - il manque : se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées
 - la planche 11 a : les mêmes images, dans les huit directions : rouler en boule (14)
 - pose neutre : 🔴
 
-## 14 — Museau beige : culbute, roulé sur lui-même, de face
+## 14 — Museau beige : culbute, roulé sur lui-même, dans les huit directions
 
-![Museau beige : culbute, roulé sur lui-même, de face](14-culbute.gif)
+![Museau beige : culbute, roulé sur lui-même, dans les huit directions](14-culbute.gif)
 
-- il manque : les sept autres directions ; le passage à la boule (13), une autre animation
+- il manque : le passage à la boule (13), une autre animation. La planche ne l'a que de face ; de dos, les mêmes images, la tête en bas ; ailleurs, créé par l'aperçu : celles du classique, recolorées, où la crête garde la forme de sa crinière
 - la planche 11 a : les mêmes images, dans les huit directions : la culbute (15)
 - pose neutre : 🟡
 

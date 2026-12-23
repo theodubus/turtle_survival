@@ -50,6 +50,16 @@ NUIT = 12       # pixels du plus sombre d'un seul tenant, au plus, sur les jambe
 POINT = 3       # pixels
 ENTOUR = 4      # px autour d'une tache trop sombre où l'ombre d'à côté s'éclaircit avec elle
 AUTOUR = [(i, j) for i in range(-2, 3) for j in range(-2, 3)]
+# Le visage du classique, du plus clair au plus sombre, et les couleurs que Dark Bowser y a au même endroit, la plus vue d'abord. Son brun ombre
+# aussi la peau, bleue chez Dark Bowser : pris pour elle, il semait des pixels bleus sur la joue et la mâchoire, jamais aux mêmes places d'une image
+# à l'autre (« quelques pixels parasites se glissent pendant l'animation au niveau de la mâchoire/visage », D-0159)
+VISAGE = {(246, 230, 172): [(205, 189, 172)], (230, 189, 106): [(180, 156, 139)], (205, 148, 57): [(164, 131, 106)], (156, 98, 16): [(139, 106, 82), (106, 82, 65)],
+          (115, 65, 0): [(106, 82, 65), (90, 65, 57), *SOMBRES], (65, 32, 0): [(49, 32, 24)]}
+CLAIRS = 40     # pixels de la plus claire, au moins : le museau, et non une corne ni le ventre
+LEVRE = 12      # pixels, au plus, d'un bout de visage que la gueule ou un bras sépare du reste
+PRES = 3        # px autour du visage où un trait, ou l'intérieur de la gueule, n'est ni bleu ni beige
+BEIGES = [(205, 189, 172), (180, 156, 139), (164, 131, 106), (139, 106, 82), (106, 82, 65), (90, 65, 57)]
+MEMBRE = 10     # pixels de la peau, au moins : un bras ou un flanc, où rien n'est beige
 
 
 def lire(dossier, nom, i):
@@ -233,7 +243,7 @@ class Peintre:
         """La frame i d'une rangée du coup de poing du classique, aux couleurs de Dark Bowser : BORD px autour d'elle."""
         if (rangee, i) not in self.faites:
             im = lire(ONZE, rangee, i)
-            self.faites[rangee, i] = eclaircir(im, self.coiffer(im, self.recolorer(im)))
+            self.faites[rangee, i] = eclaircir(im, self.coiffer(im, demasquer(im, self.recolorer(im), de_trois_quarts(rangee))))
         return self.faites[rangee, i]
 
 
@@ -309,6 +319,44 @@ def rougir(im, sortie):
     oeil = petits & haut & ~des_couleurs(sortie, OEIL)
     sortie = sortie.copy()
     sortie[oeil, :3] = OEIL[0]
+    return sortie
+
+
+def visage(im):
+    """Le visage du classique, museau, joue et mâchoire : la tache de ses couleurs qui touche le front vert, et les petits bouts tout près."""
+    tons, clairs = des_couleurs(im, list(VISAGE)), des_couleurs(im, list(VISAGE)[:1])
+    front, morceaux = elargir(des_couleurs(im, FRONT), 1), [masque(t, tons) for t in taches(tons, coins=False)]
+    face = sum((m for m in morceaux if (m & clairs).sum() >= CLAIRS and (m & front).any()), np.zeros_like(tons)) > 0
+    peau, clair = elargir(des_couleurs(im, BRAS), 1), des_couleurs(im, list(VISAGE)[:3])
+    return face | (sum((m for m in morceaux if m.sum() <= LEVRE and (m & clair).any() and not (m & ~elargir(face, PRES)).any() and not (m & peau).any()), np.zeros_like(tons)) > 0)
+
+
+def de_trois_quarts(rangee):
+    """Si une rangée du classique, huit directions qui se suivent dans l'ordre de HUIT, le montre de trois quarts face."""
+    return HUIT[(int(rangee.split("_")[1]) - 1) % 8] in ("bd", "bg")
+
+
+def demasquer(im, sortie, net):
+    """Le visage n'a que ses couleurs (VISAGE), et son trait que du noir ; et un bras ou un flanc, loin du visage et du ventre, rien de beige. Sans net,
+    de face et de profil, où la planche 9 a elle-même ombré la joue, une nuance de beige pour une autre reste : seul s'en va ce qui n'en est pas, et ne touche pas un bras."""
+    sortie, face = sortie.copy(), visage(im)
+    face &= net | ~elargir(des_couleurs(im, BRAS), 2)
+    for c, permises in VISAGE.items():
+        permises = permises if net else permises + BEIGES + SOMBRES + [(49, 32, 24)]
+        sortie[face & des_couleurs(im, [c]) & ~des_couleurs(sortie, permises), :3] = permises[0]
+    autour = elargir(face, PRES) & ~face
+    bleus_ou_beiges = des_couleurs(sortie, BLEUS + BEIGES + [(65, 98, 189), (98, 123, 197)])
+    sortie[autour & bleus_ou_beiges & des_couleurs(im, CONTOUR[:1]), :3] = NOIR
+    sortie[autour & bleus_ou_beiges & des_couleurs(im, CONTOUR[1:]), :3] = CONTOUR[1]
+    langue = autour & des_couleurs(im, ROUGES[2:]) & ~elargir(criniere(im), 1)
+    sortie[langue & ~des_couleurs(sortie, SOMBRES), :3] = NOIR
+    beige = elargir(des_couleurs(im, list(VISAGE)[:3]), 2) | face
+    pleins = (im[..., 3] > 0) & ~des_couleurs(im, CONTOUR)
+    for t in taches(pleins & des_couleurs(sortie, BEIGES) & des_couleurs(im, OMBRES) & ~beige, coins=False):
+        m = masque(t, pleins)
+        if (elargir(m, ENTOUR) & des_couleurs(im, BRAS)).sum() >= MEMBRE:
+            sortie[m & des_couleurs(im, OMBRES[:1]), :3] = BLEUS[1]
+            sortie[m & des_couleurs(im, OMBRES[1:]), :3] = BLEUS[0]
     return sortie
 
 

@@ -5,7 +5,7 @@
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames>
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames11>
 #   python3 sources/apercus/dark-bowser/apercus.py <frames> <frames11> <sortie> [début de nom de GIF…]
-# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, diagonale.py, poing.py, profil.py), et de 13 (boule.py).
+# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, diagonale.py, poing.py, profil.py), de 13 (boule.py) et de 14 (culbute.py).
 # Une action réunit les morceaux de rangées qui la font, même loin l'un de l'autre sur la planche :
 # un coup de poing, c'est l'armer, le tenir, frapper et revenir. Chaque morceau se cale sur la
 # frame déjà posée qui lui ressemble le plus, au mieux de leur superposition, sauf où la planche dit elle-même sa place
@@ -16,7 +16,7 @@
 import functools, json, os, sys
 import numpy as np
 from PIL import Image, ImageOps
-import biais, boule, diagonale, dos, poing, profil
+import biais, boule, culbute, diagonale, dos, poing, profil
 from cases import HUIT, IMAGE, gif
 
 A, ONZE, OUT = sys.argv[1:4]
@@ -112,8 +112,9 @@ ACTIONS = [
                 *((d, f"{d} · créé : {boule.DIAGONALES[d][0]}", f"boule {d}", False) for d in ("hd", "hg", "bd", "bg")),
                 ("g", "g · 19a, 10 à 12", [T("g19a", 10, 12)], False),
                 ("d", "d · 19a, 4 à 6", [T("g19a", 4, 6)], False), ("b", "b · 19a, 7 à 9", [T("g19a", 7, 9)], False)]),
-    ("14-culbute", "Museau beige : culbute, roulé sur lui-même, de face",
-     "boucle", [("b", "b · 17b", [T("g17b")], False)]),
+    # « ça se fait aussi dans toutes les directions en utilisant les frames de bowser classique ? » (D-0159)
+    ("14-culbute", "Museau beige : culbute, roulé sur lui-même, dans les huit directions",
+     "boucle", [(d, {"b": "b · 17b", "h": "h · 17b, la tête en bas"}.get(d, f"{d} · créé : {culbute.NOMS[d]}"), f"culbute {d}", False) for d in HUIT]),
     ("15-petite-boule-a-pics", "La petite boule à pics qui tourne, deux séries",
      "boucle", [(0, "19b", [T("g19b")], False), (1, "19c", [T("g19c")], False)]),
 ]
@@ -426,7 +427,8 @@ def rouler(direction):
 
 
 CREES = {"flotte de dos": flotte_de_dos, **{f"flotte {d}": functools.partial(flotte_de_biais, d) for d in ("hd", "bd", "bg", "hg")}, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite, **{f"poing {d}": functools.partial(poing_de_biais, d) for d in diagonale.COUPS},
-         **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}, **{f"boule {d}": functools.partial(rouler, d) for d in boule.DIAGONALES}}
+         **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}, **{f"boule {d}": functools.partial(rouler, d) for d in boule.DIAGONALES},
+         **{f"culbute {d}": functools.partial(culbute.culbuter, d) for d in HUIT}}
 
 
 # Par aperçu : ce qui lui manque sur la planche 9, puis ce que la planche 11, le Bowser classique, a pour le compléter, par
@@ -453,7 +455,8 @@ MANQUES = {
     "11-rugit-debout": ("les autres directions que de face", "rugir de dos (36), crier ou rugir de profil (35, 37)"),
     "12-se-pose": ("les autres directions que de face", "rien de pareil"),
     "13-boule": ("se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées", "les mêmes images, dans les huit directions : rouler en boule (14)"),
-    "14-culbute": ("les sept autres directions ; le passage à la boule (13), une autre animation", "les mêmes images, dans les huit directions : la culbute (15)"),
+    "14-culbute": ("le passage à la boule (13), une autre animation. La planche ne l'a que de face ; de dos, les mêmes images, la tête en bas ; ailleurs, créé par l'aperçu : celles du classique, recolorées, où "
+                   "la crête garde la forme de sa crinière", "les mêmes images, dans les huit directions : la culbute (15)"),
     "15-petite-boule": ("rien", "—"),
 }
 

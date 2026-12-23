@@ -21,6 +21,7 @@ TETE = [0, 1, 2, 2, 2, 1, 0]
 DERRIERE = [(35, 0), (35, 17), (38, 18), (41, 19), (43, 20), (43, 21), (44, 22), (45, 23), (47, 24), (49, 25), (51, 26), (53, 27), (53, 28), (57, 28), (60, 0)]
 EPAULE = 33        # la première rangée du bras, dans g23, frame 2
 POINGS = 46        # de trois quarts face, la première rangée des mains, dans g23, frame 4
+POIGNETS = 38      # et des bracelets
 VENTRE = (30, 47)  # et les colonnes du ventre, entre les deux
 GUEULE = (44, 34, 60, 46)   # et la gueule, à droite : là, rien n'est bleu, et une ombre du fond prise pour celle de la peau l'était ; dans son
 COIN = 36                   # coin, à gauche jusqu'à cette colonne, un point de trois pixels au plus aussi
@@ -29,6 +30,7 @@ SOL = 10           # rangées, les pieds du classique, par où ses images se cal
 JAMBES = 30        # px au-dessus des pieds : ni les jambes ni la queue n'y montent plus haut
 HORS = 0.6         # la part d'une tache de couleur hors du corps qui flotte, au moins, pour qu'elle soit d'une jambe ou de la queue
 TROU = 8           # pixels
+MIETTE = 3         # pixels : un bout de queue ou de jambe resté seul au bord d'une main
 VENTRE_BAS = 18    # rangées sous le haut des jambes : plus bas, un gris de g01 est une goutte de brume, et non le ventre
 
 
@@ -91,6 +93,21 @@ def fondre(toile, piece, dy=0):
     toile[p[..., 3] > 0] = p[p[..., 3] > 0]
 
 
+def ourler(toile, piece, ici):
+    """Les mains, où ici est vrai, ont tout leur trait : ôter les jambes l'entamait, en bas du poing et au bord des bracelets, et laissait parfois un bout
+    de queue à côté (« une partie du poing qui ne donne pas le coup disparait par moments », D-0159). piece : le corps, sans la brume."""
+    traits, vide = des_couleurs(piece, dos.TRAITS), lambda: toile[..., 3] == 0
+    ici = ici & (piece[..., 3] > 0)
+    for tache in taches(ici & ~traits, coins=False):
+        ys, xs = np.array(tache).T
+        if len(tache) <= MIETTE and des_couleurs(piece, BLEUS)[ys, xs].all() and (sum(cotes(vide()))[ys, xs] > 0).any():
+            toile[ys, xs] = 0
+    while (seul := ici & traits & ~vide() & (sum(cotes(~vide())) <= 1)).any():
+        toile[seul] = 0
+    main = ici & ~traits & ~vide()
+    toile[vide() & ((sum(cotes(main)) > 0) | (sum(cotes(ici & ~vide())) >= 3))] = (*NOIR, 255)
+
+
 def fermer(toile):
     """Un trou de TROU pixels au plus, entre deux morceaux qui n'ont pas glissé pareil, est noir."""
     for tache in taches(toile[..., 3] == 0, coins=False)[1:]:
@@ -149,8 +166,11 @@ def de_face(debout, fantomes, peintes):
                 im[tuple(np.array(tache).T)] = FOND
         toile = np.zeros_like(corps)
         fondre(toile, brumes[i % 4], c)
+        toile[(xx < VENTRE[0]) & (yy < POINGS + JAMBES // 2)] = 0   # un bout de la main de g01, à côté de celle-ci
         fondre(toile, np.where(ventre[..., None], corps, 0), c)
         garde = decaler(ventre, 0, c) | decaler(mains, 0, a) | (yy < POINGS + a)
-        fondre(toile, sans_jambes(im, garde))
+        piece = sans_jambes(im, garde)
+        fondre(toile, piece)
+        ourler(toile, piece, ((xx < VENTRE[0]) | (xx > VENTRE[1])) & (yy >= POIGNETS))
         images.append(fermer(toile))
     return images

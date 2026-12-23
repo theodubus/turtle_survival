@@ -8,7 +8,7 @@ import functools
 import numpy as np
 from PIL import Image, ImageDraw
 import dos, profil, recolorer
-from pixels import cotes, des_couleurs, taches
+from pixels import cotes, des_couleurs, elargir, taches
 from recolorer import NOIR
 
 # Par direction, les 22 images du coup, 80 ms chacune, aux instants des autres (POING_DE_GAUCHE) : dix pour armer, dont la dernière est l'élan,
@@ -40,22 +40,24 @@ SOUS = {"b016_02": [2, 3, 3, 3, 3, 3, 2, 0, 0, 0], "b016_10": [0, 0, -2, 0, 0, 0
 BRAS = {("b016_02", 1): (47, 49), ("b016_10", 8): (47, 45), ("b016_10", 9): (48, 48), ("b016_08", 8): (17, 47), ("b016_08", 9): (17, 47), ("b016_16", 1): (22, 47),
         ("b016_16", 2): (20, 47), ("b016_16", 7): (20, 47), ("b016_16", 8): (20, 49), ("b016_16", 9): (20, 49)}
 # Le flanc, entre le rebord de la carapace et le bras qui se lève ou frappe : chez le classique, une seule tache avec la jambe, il s'en allait avec
-# elle (« il manque pas un bout de ventre au moment ou il lève le coude ? », D-0157). Par frame, son contour, sans la jambe, jusqu'à la pointe
-FLANCS = {("b016_02", 1): [(41, 41), (43, 43), (44, 46), (42, 50), (38, 54), (32, 57), (28, 54), (33, 50), (38, 45)],
-          ("b016_02", 2): [(41, 40), (44, 43), (45, 46), (43, 50), (38, 54), (32, 57), (28, 54), (33, 50), (38, 45)],
-          ("b016_02", 3): [(39, 36), (45, 45), (46, 47), (44, 51), (39, 55), (33, 58), (28, 54), (33, 49), (37, 42)],
-          ("b016_02", 4): [(39, 35), (46, 43), (47, 46), (45, 50), (40, 55), (33, 58), (28, 54), (33, 49), (37, 41)],
-          ("b016_02", 5): [(40, 33), (45, 41), (47, 45), (46, 49), (41, 54), (34, 58), (28, 54), (33, 49), (37, 40)],
-          ("b016_02", 6): [(42, 32), (47, 38), (48, 45), (46, 50), (41, 54), (34, 58), (28, 54), (34, 49), (38, 40)],
-          ("b016_02", 7): [(45, 32), (50, 34), (49, 46), (47, 50), (42, 54), (35, 58), (30, 54), (36, 50), (40, 41)],
-          ("b016_08", 8): [(18, 45), (18, 48), (21, 52), (26, 55), (33, 57), (34, 54), (27, 52), (22, 48), (19, 44)],
-          ("b016_08", 9): [(17, 30), (16, 49), (19, 52), (25, 55), (33, 57), (36, 53), (30, 50), (26, 45), (22, 37), (20, 30)],
-          ("b016_16", 1): [(23, 30), (21, 47), (24, 50), (29, 53), (37, 56), (40, 52), (34, 48), (30, 43), (27, 36), (24, 30)],
-          ("b016_16", 2): [(21, 30), (19, 47), (22, 50), (27, 53), (35, 56), (38, 52), (32, 48), (28, 43), (25, 36), (22, 30)],
-          ("b016_16", 7): [(20, 30), (17, 47), (20, 50), (25, 53), (32, 56), (38, 57), (38, 52), (31, 48), (27, 43), (23, 35), (21, 30)],
-          ("b016_16", 8): [(21, 30), (18, 48), (21, 51), (26, 54), (33, 57), (39, 58), (39, 53), (32, 48), (28, 43), (24, 35), (22, 30)],
-          ("b016_16", 9): [(20, 38), (18, 50), (21, 53), (26, 55), (33, 57), (36, 53), (30, 51), (26, 47), (22, 40)]}
-PEAU_DU_FLANC = 48   # la dernière rangée où il garde les couleurs de l'image ; dessous, il s'assombrit vers la pointe
+# elle (« il manque pas un bout de ventre au moment ou il lève le coude ? », D-0157). Par frame, son contour, jusqu'à la pointe : fin, et tout
+# dans l'ombre du bras, il suit le rebord. Large comme la cuisse, et clair, il faisait un gros ventre bleu (D-0159). Rien n'y est beige : ni le
+# classique, de trois quarts dos, ni la planche 9, de dos, le poing tendu (g12c), ne montrent le ventre
+FLANCS = {("b016_02", 1): [(41, 41), (43, 44), (41, 47), (38, 50), (34, 53), (29, 56), (28, 54), (33, 50), (38, 45)],
+          ("b016_02", 2): [(41, 40), (43, 43), (42, 46), (39, 50), (35, 53), (30, 56), (28, 54), (33, 50), (38, 45)],
+          ("b016_02", 3): [(39, 36), (43, 42), (42, 45), (39, 49), (35, 53), (30, 56), (28, 54), (33, 49), (37, 42)],
+          ("b016_02", 4): [(39, 35), (44, 41), (42, 45), (39, 49), (35, 53), (30, 56), (28, 54), (33, 49), (37, 41)],
+          ("b016_02", 5): [(40, 33), (44, 40), (43, 43), (40, 48), (36, 52), (31, 56), (28, 54), (33, 49), (37, 40)],
+          ("b016_02", 6): [(42, 32), (46, 36), (45, 41), (42, 46), (37, 51), (31, 56), (28, 54), (34, 49), (38, 40)],
+          ("b016_02", 7): [(45, 32), (49, 34), (48, 40), (45, 45), (40, 51), (34, 56), (30, 54), (36, 50), (40, 41)],
+          ("b016_08", 8): [(18, 45), (20, 48), (24, 52), (28, 54), (34, 56), (34, 54), (27, 52), (22, 48), (19, 44)],
+          ("b016_08", 9): [(17, 30), (17, 44), (20, 48), (24, 51), (29, 54), (36, 55), (36, 53), (30, 50), (26, 45), (22, 37), (20, 30)],
+          ("b016_16", 1): [(23, 30), (22, 42), (25, 47), (29, 50), (34, 53), (40, 54), (40, 52), (34, 48), (30, 43), (27, 36), (24, 30)],
+          ("b016_16", 2): [(21, 30), (20, 42), (23, 47), (27, 50), (32, 53), (38, 54), (38, 52), (32, 48), (28, 43), (25, 36), (22, 30)],
+          ("b016_16", 7): [(20, 30), (18, 42), (21, 46), (25, 50), (31, 53), (38, 55), (38, 52), (31, 48), (27, 43), (23, 35), (21, 30)],
+          ("b016_16", 8): [(21, 30), (19, 44), (22, 48), (26, 51), (32, 54), (39, 56), (39, 53), (32, 48), (28, 43), (24, 35), (22, 30)],
+          ("b016_16", 9): [(20, 38), (19, 46), (22, 50), (26, 53), (32, 55), (36, 55), (36, 53), (30, 51), (26, 47), (22, 40)]}
+PEAU_DU_FLANC = 46   # la dernière rangée où il est de l'ombre la plus claire ; dessous, il s'assombrit vers la pointe
 COLLE = 2      # px
 MARGE = 40     # px ajoutés autour de la brume, pour qu'elle s'étire
 
@@ -78,21 +80,18 @@ def de_dos(im, nom, i, bord, fantome, penche, etire):
     yy = np.arange(len(t))[:, None]
     t[~plein & (yy <= y) & (yy > bas + COLLE)] = 0
     if (nom, i) in FLANCS:
-        flanc(t, im, plein, FLANCS[nom, i], bord)
+        flanc(t, plein, FLANCS[nom, i], bord)
     return nettoyer(t), dos.bout(pointe, ou, (x, y))
 
 
-def flanc(t, im, corps, contour, bord):
-    """Peint dans t, derrière le corps, le flanc que borne ce contour : la peau de im, puis son ombre, et son trait contre le vide."""
+def flanc(t, corps, contour, bord):
+    """Peint dans t, derrière le corps, le flanc que borne ce contour : l'ombre de sa peau, de plus en plus sombre, et son trait contre le vide."""
     dessin = Image.new("L", t.shape[1::-1], 0)
     ImageDraw.Draw(dessin).polygon([(x + bord, y + bord) for x, y in contour], fill=255, outline=255)
     ici = (np.asarray(dessin) > 0) & ~corps
     dessous = np.arange(len(t))[:, None] - bord - PEAU_DU_FLANC   # rangées sous la peau
     for haut, couleur in zip((None, *profil.RANGS), profil.OMBRE):
         t[ici if haut is None else ici & (dessous > haut)] = couleur
-    peau = ici & (dessous <= 0) & (im[..., 2] > im[..., 0]) & ~des_couleurs(im, dos.TRAITS)
-    t[peau] = im[peau]
-    t[ici & des_couleurs(t, profil.PEAU[1:])] = (*profil.PEAU[0], 255)   # le reflet du genou
     t[ici & (sum(cotes(t[..., 3] == 0)) > 0)] = (*NOIR, 255)
 
 
@@ -120,7 +119,7 @@ COUPES = {
     ("b016_06", 3): ([(0, 47), (22, 47), (24, 44), (27, 44), (30, 47), (34, 50), (39, 49), (42, 51), (44, 53), (53, 53), (55, 51), (57, 46), (58, 42), (70, 42)], (32, 49), (51, 49), (43, 55)),
     ("b016_06", 4): ([(0, 40), (24, 40), (30, 48), (36, 50), (40, 49), (42, 51), (45, 53), (54, 53), (56, 50), (57, 42), (70, 42)], (30, 48), (57, 49), (44, 55)),
     ("b016_06", 5): ([(0, 38), (22, 38), (29, 48), (35, 49), (40, 48), (42, 50), (45, 52), (54, 52), (56, 49), (57, 41), (70, 41)], (29, 48), (57, 48), (43, 54)),
-    ("b016_06", 7): ([(0, 46), (18, 46), (22, 45), (31, 50), (36, 51), (39, 49), (41, 51), (46, 53), (57, 54), (59, 50), (60, 41), (70, 41)], (31, 50), (58, 49), (44, 55)),
+    ("b016_06", 7): ([(0, 46), (18, 46), (22, 45), (31, 50), (36, 51), (39, 49), (41, 51), (46, 53), (54, 53), (55, 45), (58, 43), (60, 41), (70, 41)], (31, 50), (54, 51), (44, 55)),
     ("b016_06", 8): ([(0, 56), (19, 56), (20, 44), (27, 50), (35, 52), (36, 48), (46, 48), (50, 52), (60, 52), (61, 40), (70, 40)], (30, 50), (52, 49), (42, 56)),
     ("b016_14", 1): ([(0, 62), (24, 62), (25, 52), (33, 52), (34, 48), (44, 49), (50, 50), (57, 49), (58, 40), (70, 40)], (29, 51), (50, 48), (40, 56)),
     ("b016_14", 2): ([(0, 68), (30, 68), (31, 51), (34, 50), (36, 47), (44, 48), (50, 50), (57, 49), (58, 40), (70, 40)], (31, 50), (50, 48), (40, 56)),
@@ -134,14 +133,20 @@ COUPES = {
     ("b016_04", 4): ([(0, 45), (2, 45), (5, 48), (15, 48), (18, 47), (21, 47), (24, 50), (29, 50), (31, 49), (33, 46), (36, 43), (37, 41), (40, 41), (42, 43), (45, 44), (47, 47), (62, 47)], (6, 47), (34, 47), (24, 54)),
     ("b016_04", 5): ([(0, 45), (2, 45), (5, 47), (14, 47), (17, 47), (20, 47), (23, 50), (28, 50), (30, 49), (32, 46), (35, 43), (36, 41), (39, 41), (41, 43), (44, 44), (46, 47), (62, 47)], (5, 47), (33, 47), (23, 54)),
     ("b016_04", 6): ([(0, 44), (1, 44), (4, 46), (13, 46), (16, 46), (18, 47), (22, 50), (27, 50), (29, 49), (31, 46), (34, 42), (35, 41), (37, 40), (40, 42), (43, 43), (45, 46), (62, 46)], (4, 46), (32, 46), (22, 54)),
-    ("b016_04", 7): ([(0, 46), (6, 46), (9, 47), (24, 48), (25, 46), (27, 47), (29, 48), (31, 50), (34, 50), (39, 49), (41, 47), (43, 44), (45, 42), (62, 42)], (9, 46), (40, 48), (27, 54)),
+    ("b016_04", 7): ([(0, 43), (10, 43), (12, 47), (24, 48), (25, 46), (27, 47), (29, 48), (31, 50), (34, 50), (39, 49), (41, 47), (43, 44), (45, 42), (62, 42)], (13, 46), (40, 48), (27, 54)),
     ("b016_12", 1): ([(0, 45), (4, 45), (8, 46), (26, 47), (30, 50), (36, 49), (44, 50), (46, 53), (62, 53)], (6, 45), (42, 49), (26, 54)),
     ("b016_12", 2): ([(0, 45), (4, 45), (8, 46), (24, 47), (28, 49), (36, 50), (42, 50), (46, 54), (66, 55)], (7, 45), (43, 50), (26, 54)),
     ("b016_12", 3): ([(0, 45), (5, 45), (9, 46), (25, 47), (29, 49), (37, 50), (43, 50), (47, 54), (68, 55)], (8, 45), (44, 50), (27, 54)),
-    ("b016_12", 8): ([(0, 41), (11, 41), (12, 48), (28, 49), (31, 51), (41, 51), (44, 47), (50, 44), (62, 44)], (12, 47), (48, 46), (29, 55)),
-    ("b016_12", 9): ([(0, 42), (11, 42), (14, 51), (18, 54), (29, 54), (33, 51), (36, 51), (40, 49), (44, 47), (46, 44), (50, 45), (62, 45)], (14, 50), (46, 46), (30, 56)),
-    ("b016_12", 10): ([(0, 41), (9, 41), (11, 50), (15, 53), (27, 53), (30, 50), (33, 50), (37, 47), (40, 45), (42, 42), (44, 41), (46, 48), (62, 48)], (12, 49), (38, 47), (28, 55)),
+    ("b016_12", 8): ([(0, 41), (13, 41), (15, 44), (17, 48), (28, 49), (31, 51), (41, 51), (44, 47), (50, 44), (62, 44)], (16, 47), (48, 46), (29, 55)),
+    ("b016_12", 9): ([(0, 41), (11, 41), (13, 46), (16, 46), (18, 54), (29, 54), (33, 51), (36, 51), (40, 49), (44, 47), (46, 44), (50, 45), (62, 45)], (18, 52), (46, 46), (30, 56)),
+    ("b016_12", 10): ([(0, 41), (10, 41), (12, 46), (14, 46), (15, 53), (27, 53), (30, 50), (33, 50), (37, 47), (40, 45), (42, 42), (44, 41), (46, 48), (62, 48)], (15, 51), (38, 47), (28, 55)),
 }
+# La main qui ne frappe pas, devant la jambe : un point d'elle, par frame. La coupe suit le bas du corps, et mordait sur elle : elle perdait son trait du
+# bas, d'une image à l'autre (« une partie du poing qui ne donne pas le coup disparait par moments », D-0159). Elle reste donc entière, avec son trait
+MAINS = {("b016_06", 1): (47, 46), ("b016_06", 2): (47, 46), ("b016_06", 3): (48, 46), ("b016_06", 4): (49, 46), ("b016_06", 5): (49, 46), ("b016_06", 7): (47, 46), ("b016_06", 8): (51, 43),
+         ("b016_14", 1): (49, 42), ("b016_14", 2): (47, 40), ("b016_14", 3): (46, 39), ("b016_14", 7): (46, 41), ("b016_14", 8): (45, 47), ("b016_14", 9): (45, 48),
+         ("b016_04", 1): (15, 46), ("b016_04", 2): (8, 40), ("b016_04", 3): (8, 39), ("b016_04", 4): (8, 38), ("b016_04", 5): (8, 37), ("b016_04", 6): (8, 36), ("b016_04", 7): (33, 40),
+         ("b016_12", 8): (36, 42), ("b016_12", 9): (19, 48), ("b016_12", 10): (18, 48)}
 # Par image du coup, de combien de px la pointe penche, vers la gauche ; vers la droite, à l'opposé. Le poing tendu, c'est la traîne
 TRAINE = [0, -1, -2, -2, -2, -2, -2, -2, -2, 3, *[None] * 9, 6, 3, 1]
 # Il plonge vers nous : la traîne part donc derrière lui, qui la cache en partie, et non sur le côté (D-0157). Combien de fois elle est plus longue
@@ -172,16 +177,29 @@ def derriere(trainee, taille, gauche, droite, etire, monte):
 PENOMBRE = 3       # px au-dessus de la coupe
 
 
-def ombrer(im, ligne, bord):
+def entiere(im, nom, i, bord):
+    """Le masque de la main qui ne frappe pas (MAINS), et de son trait ; vide où elle n'est pas dite."""
+    m = np.zeros(im.shape[:2], bool)
+    if (nom, i) in MAINS:
+        x, y = MAINS[nom, i]
+        m[y + bord, x + bord] = True
+        m = recolorer.tenant(des_couleurs(im, profil.BLEUES), m)
+        m |= elargir(m, 1) & des_couleurs(im, dos.TRAITS)
+    return m
+
+
+def ombrer(im, ligne, bord, main):
     """im, la peau que la coupe tranche assombrie vers elle, comme le bas du corps dessous : le haut d'une cuisse, éclairé, restait une tache claire
-    sous le poing qui se lève (D-0157). Un poing, que son trait sépare de la coupe, reste tel quel."""
+    sous le poing qui se lève (D-0157). Un poing, que son trait sépare de la coupe, reste tel quel ; la main aussi, sauf un demi-ton entre
+    son plus clair et une ombre qu'il touche."""
     yy, xx = np.indices(im.shape[:2]) - bord
     sous = yy - np.interp(xx, *zip(*ligne))
-    bleu = des_couleurs(im, profil.BLEUES) & (sous <= 0) & (sous > -2 * PENOMBRE)
+    bleu = des_couleurs(im, profil.BLEUES) & ~main & (sous <= 0) & (sous > -2 * PENOMBRE)
     tranchee = recolorer.tenant(bleu, bleu & (sous > -1))
     im = im.copy()
     im[tranchee & des_couleurs(im, profil.PEAU[1:])] = (*profil.PEAU[0], 255)
     im[tranchee & (sous > -PENOMBRE) & des_couleurs(im, profil.PEAU)] = profil.OMBRE[0]
+    im[main & des_couleurs(im, profil.PEAU[1:]) & (sum(cotes(des_couleurs(im, [c[:3] for c in profil.OMBRE[1:]]))) > 0)] = (*profil.PEAU[0], 255)
     return im
 
 
@@ -190,13 +208,14 @@ def de_face(im, nom, i, bord, fantome, penche, trainee, etire, monte):
     en miroir : la traîne part à droite."""
     miroir = nom in ("b016_04", "b016_12")
     ligne, gauche, droite, pointe = COUPES[nom, i]
-    im = ombrer(im, ligne, bord)
+    main = entiere(im, nom, i, bord)
+    im = ombrer(im, ligne, bord, main)
     if miroir:
         large = im.shape[1] - 2 * bord - 1
         retourne = lambda p: (large - p[0], p[1])
-        im, ligne, gauche, droite, pointe = im[:, ::-1], [retourne(p) for p in ligne[::-1]], retourne(droite), retourne(gauche), retourne(pointe)
+        im, main, ligne, gauche, droite, pointe = im[:, ::-1], main[:, ::-1], [retourne(p) for p in ligne[::-1]], retourne(droite), retourne(gauche), retourne(pointe)
     pose = functools.partial(derriere, etire=etire, monte=monte)
-    t = profil.flotter(im, nom, i, bord, fantome, penche or 0, trainee if penche is None else None, (ligne, gauche, droite, pointe), pose)
+    t = profil.flotter(im, nom, i, bord, fantome, penche or 0, trainee if penche is None else None, (ligne, gauche, droite, pointe), pose, main)
     t = nettoyer(t)
     x, y = profil.bout(trainee)
     x, y = gauche[0] + bord + round(etire * (profil.JOINT - x)), gauche[1] + bord + y - profil.TRAINEE - monte

@@ -710,10 +710,10 @@ describe('le chercheur de défauts des aperçus', () => {
     it('la boule à pics qui roule et la culbute sont deux aperçus : la planche n’a rien de l’une à l’autre (D-0155)', () => {
         const images = (fichier) => lire(fichier).cases.map((_, k) => refait(fichier, k + 1));
         const boule = images('13-boule-a-pics.gif');
-        expect(boule.map((suite) => suite.length)).toEqual([3, 3, 3, 3]);
+        expect(boule.map((suite) => suite.length)).toEqual([3, 3, 3, 3, 3, 3, 3, 3]);
         // ni visage ni ventre dans la boule ; la culbute montre l'un, puis l'autre
         expect(boule.flat().some(oeil)).toBe(false);
-        const [culbute] = images('14-culbute.gif');
+        const culbute = attend('14-culbute.gif', 'b');   // celle de la planche, parmi ses huit directions (D-0159)
         expect(culbute.length).toBe(4);
         expect([culbute[0], ...culbute.slice(2)].map((im) => Boolean(oeil(im)))).toEqual([true, false, false]);   // de face, puis de dos et sur le dos
     });
@@ -802,6 +802,80 @@ describe('le chercheur de défauts des aperçus', () => {
             // vers l'opposé, les mêmes images à l'envers
             expect(suites[envers], envers).toEqual([0, 2, 1].map((i) => suites[direction][i]));
         }
+    });
+
+    it('en 06, de trois quarts dos, son flanc est fin et dans l’ombre, et non un gros ventre bleu (D-0159)', () => {
+        const [rebord, clairs] = [new Set([0xffffff, 0xe6e6e6, 0xbdc5cd]), new Set([0x4162bd, 0x627bc5])];
+        for (const [direction, sens, debut, fin] of [['hd', 1, 480, 880], ['hg', -1, 1200, 1760]]) {
+            for (const { l, pixels, t } of entre(direction, debut, fin)) {
+                const blancs = (y) => Array.from({ length: l }, (_, x) => x).filter((x) => rebord.has(pixels[y * l + x]));
+                const bas = Array.from({ length: pixels.length / l }, (_, y) => y).findLast((y) => blancs(y).length > 6);
+                // du rebord de la carapace au vide, sous le bras
+                for (let y = bas - 3; y <= bas; y++) {
+                    const x = sens > 0 ? Math.max(...blancs(y)) : Math.min(...blancs(y));
+                    const flanc = [];
+                    for (let u = x + sens; pixels[y * l + u] >= 0; u += sens) flanc.push(pixels[y * l + u]);
+                    const ou = `${direction}, à ${t} ms, ${bas - y} rangées au-dessus du bas`;
+                    expect(flanc.length, ou).toBeLessThanOrEqual(17);
+                    expect(flanc.filter((p) => clairs.has(p)), ou).toEqual([]);
+                }
+            }
+        }
+    });
+
+    it('en 06, de trois quarts face, aucun pixel bleu ne se glisse dans la joue ni la mâchoire (D-0159)', () => {
+        const bleus = new Set([0x101831, 0x183152, 0x294173, 0x31529c, 0x4162bd, 0x627bc5]);
+        const beige = (p) => p >= 0 && (p >> 16) > (p & 255) + 10 && (p >> 16) < 0xe0 && ((p >> 8) & 255) > 0x30;
+        for (const direction of ['bg', 'bd']) {
+            for (const { l, pixels, t } of entre(direction, 0, 2040)) {
+                const [x0, y0] = oeil({ l, pixels }).map(Math.round);
+                const vus = [...pixels].flatMap((p, i) => {
+                    const [x, y] = [i % l, Math.floor(i / l)];
+                    if (!bleus.has(p) || y < y0 + 6 || y > y0 + 21 || Math.abs(x - x0) > 24) return [];
+                    // la joue des deux côtés, ou au-dessus et au-dessous : il est dedans
+                    return (beige(pixels[i - 1]) && beige(pixels[i + 1])) || (beige(pixels[i - l]) && beige(pixels[i + l])) ? [[x - x0, y - y0]] : [];
+                });
+                expect(vus, `${direction}, à ${t} ms`).toEqual([]);
+            }
+        }
+    });
+
+    it('en 06, de trois quarts face, le poing qui ne frappe pas reste entier, son trait tout autour (D-0159)', () => {
+        const peau = new Set([0x31529c, 0x4162bd, 0x627bc5]);
+        for (const direction of ['bg', 'bd']) {
+            for (const { l, pixels, t } of [...entre(direction, 0, 1040), ...entre(direction, 1760, 2040)]) {
+                const [, y0] = oeil({ l, pixels }).map(Math.round);
+                const nus = [...pixels].flatMap((p, i) => {
+                    const y = Math.floor(i / l);
+                    return peau.has(p) && y > y0 + 15 && y < y0 + 34 && [i - 1, i + 1, i - l, i + l].some((v) => pixels[v] < 0) ? [[i % l - l / 2, y - y0]] : [];
+                });
+                // les gouttes qui finissent de tomber sont loin de lui, d'un côté
+                const seules = new Set(detaches({ l, pixels }).map(([x, y]) => `${x - l / 2},${y - y0}`));
+                expect(nus.filter((q) => !seules.has(q.join())), `${direction}, à ${t} ms`).toEqual([]);
+            }
+        }
+    });
+
+    it('la culbute se fait dans les huit directions : de face, la planche au pixel près ; ailleurs, aucune couleur du classique (D-0159)', () => {
+        const recette = JSON.parse(readFileSync(join(APERCUS, 'dark-bowser', 'possibilites.json'), 'utf8'));
+        const planche = lirePng(readFileSync(join(APERCUS, '..', 'planches', 'dark-bowser.png')));
+        const [face] = extraireRecette({ ...recette, animations: recette.animations.filter(({ nom }) => nom === 'g17b') }, () => planche).map((a) => a.frames.map((f) => f.image ?? f))
+            .map((frames) => frames.map(({ largeur, pixels: p }) => ({ l: largeur, pixels: Array.from({ length: p.length / 4 }, (_, i) => (p[4 * i + 3] ? (p[4 * i] << 16) | (p[4 * i + 1] << 8) | p[4 * i + 2] : -1)) })));
+        // une image tournée d'un quart de tour, et retournée de haut en bas
+        const quart = ({ l, pixels }) => {
+            const h = pixels.length / l;
+            return { l: h, pixels: Array.from({ length: pixels.length }, (_, i) => pixels[(h - 1 - (i % h)) * l + Math.floor(i / h)]) };
+        };
+        const retourner = ({ l, pixels }) => ({ l, pixels: Array.from({ length: pixels.length }, (_, i) => pixels[(pixels.length / l - 1 - Math.floor(i / l)) * l + (i % l)]) });
+        const suites = Object.fromEntries(HUIT.map((direction) => [direction, attend('14-culbute.gif', direction)]));
+        expect(HUIT.map((direction) => suites[direction].length)).toEqual(Array(8).fill(4));
+        expect(suites.b.map((im) => dessin(im))).toEqual(face.map((im) => dessin(im)));
+        expect(suites.h.map((im) => dessin(im))).toEqual([2, 3, 0, 1].map((k) => dessin(retourner(face[k]))));
+        const siennes = new Set(face.flatMap(({ pixels }) => [...pixels]).concat(0xff0000, 0xc50000));
+        for (const direction of HUIT) expect(suites[direction].flatMap(({ pixels }) => [...pixels]).filter((p) => p >= 0 && !siennes.has(p)), direction).toEqual([]);
+        // de profil, un seul dessin, un quart de tour à chaque image ; à gauche, à droite, en miroir
+        suites.d.forEach((im, k) => expect(dessin(suites.d[(k + 1) % 4]), `d, image ${k + 1}`).toBe(dessin(quart(im))));
+        for (const [gauche, droite] of [['g', 'd'], ['hg', 'hd'], ['bg', 'bd']]) expect(suites[gauche].map((im) => dessin(im, -1)), gauche).toEqual(suites[droite].map((im) => dessin(im)));
     });
 
     it('aucun aperçu de la planche 9 n’est plus large que la colonne de la page, qui le réduirait (D-0114, D-0154)', () => {
