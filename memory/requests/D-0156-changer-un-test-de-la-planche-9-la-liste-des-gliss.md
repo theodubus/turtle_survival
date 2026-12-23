@@ -16,8 +16,8 @@ de planches de sprites, des images où chaque animation est une suite de petites
 Des tests automatiques vérifient sur ces GIF que chaque correction demandée y reste. Une règle du projet interdit à l'agent d'en changer le
 résultat attendu sans ton accord écrit.
 
-**La question.** Tes derniers retours sont tous traités. Deux aperçus refaits attendent à côté de la page, 06 (le coup de poing en flottant) et 07 (le coup de
-poing debout), parce qu'un test vérifie encore l'ancien état.
+**La question.** Tes derniers retours sont tous traités, et la page montre tous les aperçus dans leur dernière version. Mais pour deux d'entre eux, 06 (le coup de
+poing en flottant) et 07 (le coup de poing debout), un test vérifie encore l'ancien état : l'ancienne version reste dans le dépôt, repliée sous la nouvelle.
 
 **Le test à mettre à jour** :
 
@@ -37,8 +37,8 @@ Ces deux cases-là sont les mêmes images qu'avant, au pixel près.
 
 ## Où regarder
 
-- Les aperçus refaits, sur une seule page : [a-valider/README.md](../../sources/apercus/dark-bowser/a-valider/README.md). Y vérifier que les pieds de 07 restent
-  posés en bas et en bas à droite, et que les diagonales et le haut de 06 te plaisent.
+- La page complète, tous les aperçus : [dark-bowser/README.md](../../sources/apercus/dark-bowser/README.md). Pour cette demande, y vérifier que les pieds de 07
+  restent posés en bas et en bas à droite, et que les diagonales et le haut de 06 te plaisent.
 
 ## Options
 
@@ -48,9 +48,9 @@ Ces deux cases-là sont les mêmes images qu'avant, au pixel près.
 
 ## Conséquences
 
-- Si tu valides : 06 et 07 prennent leur place sur la page, la liste du test change, et tout est fusionné.
-- Si tu refuses : la page garde les anciens 06 et 07.
-- Sans réponse : les aperçus refaits restent visibles sur la branche, et la page garde les anciens.
+- Si tu valides : les nouveaux 06 et 07 remplacent les anciens, qui s'en vont, la liste du test change, et tout est fusionné.
+- Si tu refuses : la page revient aux anciens 06 et 07.
+- Sans réponse : la page montre les nouveaux, les anciens repliés dessous, et rien n'est fusionné.
 
 ## Recommandation
 

@@ -493,7 +493,9 @@ def transition(mode, cases):
 
 def ecrire_page(dossier):
     """README.md dans dossier : une section par aperçu, ce qui lui manque et ce que la planche 11 a, puis l'essai de
-    recolorer.py, s'il est là aussi. Un texte court : long, la page clignotait dans l'application GitHub (J-2026-12-13-L)."""
+    recolorer.py, s'il est là aussi. Un texte court : long, la page clignotait dans l'application GitHub (J-2026-12-13-L). Toujours tous les
+    aperçus, dans leur dernière version (C-0025) : celle qui attend dans a-valider/ la réponse de l'humain sur un test se montre à sa place,
+    l'ancienne repliée dessous, puisque le dossier l'a encore."""
     with open(os.path.join(dossier, "README.md"), "w") as page:
         page.write("# Aperçus de la planche 9, Dark Bowser\n\n"
                    "Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-0065) : si chacun\n"
@@ -507,7 +509,10 @@ def ecrire_page(dossier):
             manque, onze = next(m for debut, m in MANQUES.items() if fichier.startswith(debut))
             numero = fichier.split("-")[0]
             neutre = NEUTRE_A_LA_MAIN.get(numero) or transition(mode, cases)
-            page.write(f"\n## {numero} — {titre}\n\n![{titre}]({fichier}.gif)\n\n"
+            image = f"![{titre}]({fichier}.gif)"
+            if os.path.exists(os.path.join(dossier, "a-valider", f"{fichier}.gif")):
+                image = f'<img src="a-valider/{fichier}.gif" alt="{titre}">\n\n<details><summary>L\'ancienne version</summary>\n\n{image}\n\n</details>'
+            page.write(f"\n## {numero} — {titre}\n\n{image}\n\n"
                        f"- il manque : {manque}\n- la planche 11 a : {onze}\n- pose neutre : {neutre}\n")
         if not os.path.exists(os.path.join(dossier, "essai-marche-recoloree.gif")):
             return
@@ -526,7 +531,12 @@ def ecrire_page(dossier):
                    "### Le ventre, de face\n\n"
                    "![La marche de face, chez le Bowser classique et une fois recolorée](essai-ventre-de-face.gif)\n\n"
                    "Il rebondit chez les deux : en cinq images, il descend de 5 px, puis remonte de 3 en une seule. Les raies sont aux\n"
-                   "mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.\n")
+                   "mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.\n\n"
+                   # il attend l'humain comme les autres, et 07 en reprend les places (T-0074)
+                   "## Le coup de poing du Bowser classique, corrigé comme 07\n\n"
+                   '<img src="../bowser-overworld/05-coup-de-poing.gif" alt="Coup de poing du Bowser classique, glissé, puis sur place, dans les huit directions">\n\n'
+                   "C'est 05 de la planche 11 : en haut glissé, en bas sur place. En b et bd, le pied qui le porte reste posé ; ailleurs, il fait\n"
+                   "un vrai pas, un pied posé pendant que l'autre avance.\n")
 
 
 if __name__ == "__main__":

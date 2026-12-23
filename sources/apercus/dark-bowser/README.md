@@ -47,21 +47,29 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : la respiration, debout, huit directions (03)
 - pose neutre : c'en est une, debout
 
-## 06 — Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)
+## 06 — Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)
 
-![Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
+<img src="a-valider/06-coup-de-poing-en-flottant.gif" alt="Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)">
 
-**Refait, il attend ta réponse à D-0156** : [le voir](a-valider/README.md). Ci-dessus, l'ancien.
+<details><summary>L'ancienne version</summary>
 
-- il manque : les quatre directions de trois quarts. Créés par l'aperçu : le poing tendu, des gouttes de brume, les mêmes à droite et à gauche ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même, sur la traîne de la droite, en miroir. La planche n'a qu'un profil, l'autre en est le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du gauche
+![Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
+
+</details>
+
+- il manque : rien. La planche n'a que le profil et la face ; créés par l'aperçu : de dos et de trois quarts, le coup du classique, recoloré, sans les jambes, sur la brume de 01 ; vers la gauche, le sien aussi, qui frappe du bras droit, celui du fond : la planche n'a qu'un profil, l'autre en est le miroir et changeait de bras ; le poing tendu, la brume étirée et ses gouttes, à l'opposé du coup, sauf de face, où elles seraient derrière lui. Partout il frappe du droit, sauf de face, où la planche frappe du gauche
 - la planche 11 a : rien en flottant
-- pose neutre : au début 🟢, à la fin 🟢
+- pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; b : au début 🟢, à la fin 🟢
 
 ## 07 — Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)
 
+<img src="a-valider/07-coup-de-poing-debout.gif" alt="Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)">
+
+<details><summary>L'ancienne version</summary>
+
 ![Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)](07-coup-de-poing-debout.gif)
 
-**Refait, il attend ta réponse à D-0156** : [le voir](a-valider/README.md). Ci-dessus, l'ancien.
+</details>
 
 - il manque : de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et les sourcils de Dark Bowser, et la jambe du fond moins sombre que chez lui
 - la planche 11 a : le même coup (05, sur place), où les huit poings ne vont pas ensemble
@@ -154,3 +162,10 @@ marche de dos de Dark Bowser, pour comparer à h.
 
 Il rebondit chez les deux : en cinq images, il descend de 5 px, puis remonte de 3 en une seule. Les raies sont aux
 mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.
+
+## Le coup de poing du Bowser classique, corrigé comme 07
+
+<img src="../bowser-overworld/05-coup-de-poing.gif" alt="Coup de poing du Bowser classique, glissé, puis sur place, dans les huit directions">
+
+C'est 05 de la planche 11 : en haut glissé, en bas sur place. En b et bd, le pied qui le porte reste posé ; ailleurs, il fait
+un vrai pas, un pied posé pendant que l'autre avance.
