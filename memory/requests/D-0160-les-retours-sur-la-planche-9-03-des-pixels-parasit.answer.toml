@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0160-les-retours-sur-la-planche-9-03-des-pixels-parasit.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "3 : il y a des pixels parasites dans l'espace vide entre le bras et le corps pour les 4 versions diagonales \n\n6. \nhd : une partie de son poing disparaît avant de donner le coup\nBg bd : comme pour 3, quelques pixels parasites dans l'espace vide entre le bras et le corps \n\n\n8 et 9 : oui c'est la meme chose, j'aimerais garder que la 9, mais en version ventre et pics beige, tu peux avoir ça en recoloriant les frames qui manquent qui sont qu'en version gris ?\n\n15 : c'est vraiment une image fixe et deux autres images ? Pas une seule animation ?"
+empreinte = "sha256:6237bad064f84e0a84cea93b9f190c01a4b37fd0aa903ef8d16e3ca8d0ed955a"
