@@ -414,13 +414,16 @@ def accorder_les_temps(poses, direction):
 
 
 def jouer(peintre, serie):
-    """Les images de Dark Bowser, pose par pose, et leur place. Debout, c'est la frame de la planche 9."""
+    """Les images de Dark Bowser, pose par pose, et leur place, celle du classique (D-0155). Debout, et dans le coup de dos, ce sont les
+    frames de la planche 9, que leurs paires posent sur les siennes."""
     ou, suite = places(serie), []
+    siennes = {(nom, i): n for n, (nom, i, *_) in enumerate(ENTIERES)}
     for nom, i in frames(serie):
         x, y = ou[nom, i]
-        if nom == "b001_09":
-            # au-delà de b, le miroir de l'autre côté
-            n, miroir = (i - 1, False) if i <= 5 else (9 - i, True)
+        # debout, au-delà de b, le miroir de l'autre côté
+        miroir = nom == "b001_09" and i > 5
+        n = siennes.get((nom, 10 - i if miroir else i))
+        if n is not None:
             a, b = (t[:, ::-1] if miroir else t for t in peintre.paires[n])
             (cx, cy), (bx, by) = coin(lire(ONZE, nom, i)), coin(b)
             suite.append((a, (x - BORD + cx - bx, y - BORD + cy - by)))

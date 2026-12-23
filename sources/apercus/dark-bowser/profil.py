@@ -33,11 +33,11 @@ COUPES = {
 MEMES = {("b016_07", 4): (3, 0), ("b016_07", 5): (3, 0), ("b016_07", 7): (6, -1), **{("b016_15", k): (1, 0) for k in range(2, 7)}}
 
 
-def flotter(im, rangee, i, bord, fantome, penche, trainee=None):
+def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pente=0, recul=0):
     """La frame i, peinte, bord px vides autour, sans ses jambes, sur la pointe de brume de fantome, penchée de penche px ; ou, avec
-    trainee, sur cette traîne-là, couchée derrière lui."""
+    trainee, sur cette traîne-là, couchée derrière lui (coucher). coupe : la sienne, quand elle n'est pas dans COUPES."""
     comme, dx = MEMES.get((rangee, i), (i, 0))
-    ligne, gauche, droite, pointe = COUPES[rangee, comme]
+    ligne, gauche, droite, pointe = coupe or COUPES[rangee, comme]
     yy, xx = np.indices(im.shape[:2]) - bord
     xx = xx - dx
     sous = yy - np.interp(xx, *zip(*ligne))
@@ -55,7 +55,7 @@ def flotter(im, rangee, i, bord, fantome, penche, trainee=None):
     toile = decaler(toile, x + dx + bord - x0, y + bord - bas - 2)[:im.shape[0], :im.shape[1]].copy()
     toile[yy < y] = 0
     if trainee is not None:
-        toile, tronc = coucher(trainee, im.shape, (gauche[0] + bord + dx, gauche[1] + bord), (droite[0] + bord + dx, droite[1] + bord))
+        toile, tronc = coucher(trainee, im.shape, (gauche[0] + bord + dx, gauche[1] + bord), (droite[0] + bord + dx, droite[1] + bord), pente, recul)
     # le trait, d'un côté et de l'autre du corps, puis son ombre
     for y in np.nonzero(tronc.any(1))[0]:
         xs = np.nonzero(tronc[y])[0]
@@ -141,6 +141,7 @@ TENDU = range(3, 12)
 TRAINEE = 55       # la première rangée de la traîne, dans g12c, sous le rebord de la carapace
 JOINT = 47         # et sa colonne où elle tient au ventre, le bout de son trait du dessous
 DOS = [(0, 0), (3, 3), (7, 5), (12, 7), (16, 11)]   # le dessus de la traîne, que la carapace cache vers la droite : en px depuis le bas du dos
+BAS_DU_DOS = 6     # px sous le bout gauche du bas du corps : le dessus de la traîne, à son bout
 BLEUES = PEAU + [OMBRE[0][:3], OMBRE[1][:3], dos.NUIT[:3], (16, 24, 49)]
 
 
@@ -155,14 +156,16 @@ def couchee(im):
     return seule
 
 
-def coucher(trainee, taille, gauche, droite):
-    """La traîne, en miroir, sur une toile de cette taille : son joint au bout gauche du bas du corps, son dessus arrondi depuis le bout
-    droit, avec son trait. Et le tronc qui la relie au corps, à peindre."""
+def coucher(trainee, taille, gauche, droite, pente=0, recul=0):
+    """La traîne, en miroir, sur une toile de cette taille : son joint au bout gauche du bas du corps, à recul px vers la droite, son dessus
+    arrondi depuis le bout droit, avec son trait ; pente, de combien elle monte par pixel vers la droite. Et le tronc qui la relie au corps, à peindre."""
     toile = np.zeros(taille, np.uint8)
     ys, xs = np.nonzero(trainee[..., 3])
-    toile[gauche[1] + ys - TRAINEE, gauche[0] + JOINT - xs] = trainee[ys, xs]
+    toile[gauche[1] + ys - TRAINEE - np.round(pente * (JOINT - xs)).astype(int), gauche[0] + JOINT - xs + recul] = trainee[ys, xs]
     yy, xx = np.indices(taille[:2])
-    dessus = np.floor(np.interp(xx, *zip(gauche, *((droite[0] + a, droite[1] + b) for a, b in DOS))))   # le bas du corps, puis le dos
+    # le bas du corps, puis le dos, qui rejoint le dessus du bout de la traîne
+    fin = (gauche[1] + BAS_DU_DOS - pente * (droite[0] + DOS[-1][0] - gauche[0] - recul) - droite[1]) / DOS[-1][1]
+    dessus = np.floor(np.interp(xx, *zip(gauche, *((droite[0] + a, droite[1] + b * fin) for a, b in DOS))))
     toile[yy <= dessus] = 0
     plein = toile[..., 3] > 0
     large = (xx >= gauche[0]) & plein.any(0) & (xx <= droite[0] + DOS[-1][0])
@@ -181,28 +184,32 @@ VIE = [[(0, 0, PEAU[1]), (1, 0, PEAU[1]), (0, 1, PEAU[0]), (1, 1, PEAU[0])], [(0
 NAISSANCES = [[(0, 4), (-3, 5)], [(0, 5), (-2, 3)], [(-1, 5), (0, 3), (-3, 4)], [(-2, 4), (0, 5)], [(0, 3), (-3, 5), (-1, 4)], [(-1, 5), (-3, 3)]]
 AVANT = 3      # images : les gouttes déjà semées quand le poing sort, là d'où il est parti
 CHUTE = 0.6    # px par image
-MARGE = 24     # px ajoutés autour de lui
+MARGE = 30     # px ajoutés autour de lui
 
 
-def trainer(frames, bouts, sens):
+def trainer(frames, bouts, vers, par=1):
     """Les images (image, place) depuis la première où le poing est tendu, des gouttes derrière le bout de sa traîne. bouts : ce bout, par image
-    où il est tendu, en px de l'image ; sens : -1 si la traîne part à gauche. Tant qu'il file, les gouttes reculent et tombent un peu ; quand
-    il ramène le poing, il n'en naît plus, et elles finissent de tomber."""
-    sortie = []
-    for n, (im, (x, y)) in enumerate(frames):
-        t = np.pad(np.array(im), ((0, MARGE), (MARGE, MARGE), (0, 0)))
+    où il est tendu, en px de l'image ; vers : de combien elles vont, en x et en y, quand elles reculent d'un px, à l'opposé du coup. Tant qu'il
+    file, les gouttes reculent et tombent un peu ; quand il ramène le poing, il n'en naît plus, et elles finissent de tomber. par : combien
+    d'images durent 80 ms, le pas des gouttes."""
+    (ax, ay), sens, sortie = vers, -1 if vers[0] < 0 else 1, []
+    milieu = round(1.5 * abs(ay))   # leur hauteur au bout de la traîne, de 0 à -3, se compte en travers d'elle : autour de son milieu, si elle descend
+    for image, (im, (x, y)) in enumerate(frames):
+        n = image // par
+        t = np.pad(np.array(im), ((MARGE, MARGE), (MARGE, MARGE), (0, 0)))
         t[t[..., 3] == 0] = 0
         libre = t[..., 3] == 0
         for ne in range(max(-AVANT, n - len(VIE) + 1), min(n + 1, len(bouts))):
             file = min(n, len(bouts) - 1)   # la dernière image où il file
-            bx, by = (b + p for b, p in zip(bouts[file], frames[file][1]))
+            bx, by = (b + p for b, p in zip(bouts[file], frames[file * par][1]))
             for haut, vitesse in NAISSANCES[ne % len(NAISSANCES)]:
-                gx, gy = bx + sens * (2 + vitesse * (file - ne)), by + haut + round(CHUTE * (n - ne))
+                recule = 2 + vitesse * (file - ne)
+                gx, gy = bx + round(ax * recule - sens * ay * (haut + milieu)), by + round(ay * recule + abs(ax) * (haut + milieu)) + round(CHUTE * (n - ne))
                 for i, j, c in VIE[n - ne]:
-                    v, u = gy + j - y, gx + sens * i - x + MARGE
+                    v, u = gy + j - y + MARGE, gx + sens * i - x + MARGE
                     if libre[v, u]:
                         t[v, u] = (*c, 255)
-        sortie.append((Image.fromarray(t), (x - MARGE, y)))
+        sortie.append((Image.fromarray(t), (x - MARGE, y - MARGE)))
     return sortie
 
 

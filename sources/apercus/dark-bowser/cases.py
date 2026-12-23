@@ -98,10 +98,10 @@ def ecrire(chemin, images, durees):
     pages[0].save(chemin, save_all=True, append_images=pages[1:], duration=durees, loop=0)
 
 
-def gif(chemin, titre, mode, cases, vol=False, rythme=None):
+def gif(chemin, titre, mode, cases, vol=False, rythme=None, baisse=None):
     """Un aperçu : ses cases jouées ensemble. Le mode « action » les joue une fois et tient leur dernière image ;
-    « boucle » boucle chacune sur elle-même."""
-    seqs = [(case, legende, recentrer(s, mode, vol, repere)) for case, legende, s, repere in cases]
+    « boucle » boucle chacune sur elle-même. baisse : par case, de combien de px elle descend, une fois centrée."""
+    seqs = [(case, legende, [(im, (x, y + (baisse or {}).get(case, 0))) for im, (x, y) in recentrer(s, mode, vol, repere)]) for case, legende, s, repere in cases]
     toutes = [f for _, _, s in seqs for f in s]
     demi = max(max(-p[0], p[0] + im.width) for im, p in toutes)
     dessus, dessous = max(-p[1] for _, p in toutes), max(p[1] + im.height for im, p in toutes)

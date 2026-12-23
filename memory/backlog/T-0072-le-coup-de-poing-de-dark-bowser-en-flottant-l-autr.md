@@ -23,6 +23,10 @@ celui du corps, vers la droite (D-0153) : des gouttes de `g01:h` y restent derri
 L'humain, sur 06 (D-0154) : les particules « ne sont pas pareilles », pas assez à droite, et à gauche elles « devraient suivre encore un peu davantage l'inertie ». Les mêmes gouttes des deux côtés, en miroir, plus nombreuses ;
 à gauche, la traîne que la planche couche derrière lui à droite (J-2026-12-23-Q).
 
+L'humain, sur 06 (D-0155) : « c'est tres bien, tu pourrais meme rajouter des particules qui prennent l'inertie pour "haut" [...] Tu pourrais aussi me faire les versions diagonales ? » Fait : en haut, la brume
+s'étire vers le bas et laisse ses gouttes ; les quatre diagonales, depuis `b016_02` à `b016_16`, recolorées, sans leurs jambes (`diagonale.py`) ; g, d et b, identiques au pixel. Une fois D-0156 validée, `a-valider/06-…gif`
+prend la place de l'ancien (J-2026-12-23-S).
+
 ## Fait quand
 
 - [x] dans 06, les deux profils frappent du même bras, aux mêmes instants que la face et le dos ; un test le montre

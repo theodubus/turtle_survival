@@ -5,7 +5,7 @@
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames>
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames11>
 #   python3 sources/apercus/dark-bowser/apercus.py <frames> <frames11> <sortie> [début de nom de GIF…]
-# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, poing.py, profil.py).
+# Les frames de la planche 11, le Bowser classique, servent aux images créées de 03, 06 et 07 (biais.py, diagonale.py, poing.py, profil.py).
 # Une action réunit les morceaux de rangées qui la font, même loin l'un de l'autre sur la planche :
 # un coup de poing, c'est l'armer, le tenir, frapper et revenir. Chaque morceau se cale sur la
 # frame déjà posée qui lui ressemble le plus, au mieux de leur superposition, sauf où la planche dit elle-même sa place
@@ -16,15 +16,20 @@
 import functools, json, os, sys
 import numpy as np
 from PIL import Image, ImageOps
-import biais, dos, poing, profil
+import biais, diagonale, dos, poing, profil
 from cases import HUIT, IMAGE, gif
 
 A, ONZE, OUT = sys.argv[1:4]
 QUELS = sys.argv[4:]   # sans rien, tous les GIF ; sinon ceux dont le nom commence ainsi ; la page montre ceux qui sont dans la sortie
 os.makedirs(OUT, exist_ok=True)
 RYTHMES = {"05-debout": 600, "06-coup-de-poing-en-flottant": IMAGE // 2, "07-coup-de-poing-debout": IMAGE // 2}   # ms par frame, quand ce n'est pas celui de cases.py
-# Ce qui flotte ne pose rien au sol, et la petite boule n'atteint pas la hauteur du repère : la case le centre en hauteur sur sa masse, et non par ses pieds (D-0141).
-VOL = {"01-flotte-huit-directions", "02-se-forme-en-s-assemblant", "03-flotte", "06-coup-de-poing-en-flottant", "08-leve-la-tete", "09-aspire-et-souffle", "10-rugit-en-flottant", "14-petite-boule-a-pics"}
+# La case centre en hauteur la masse de Dark Bowser, et non ses pieds : ce qui flotte ou roule ne pose rien au sol (D-0141) ; et debout, de face, il est plus
+# ramassé, sa masse 27 px au-dessus de ses pieds, et 32 ou 33 ailleurs : calé par eux, il paraissait 5 px trop bas (« pas centrés verticalement », D-0155)
+PAR_LA_MASSE = {"01-flotte-huit-directions", "02-se-forme-en-s-assemblant", "03-flotte", "05-debout", "06-coup-de-poing-en-flottant", "07-coup-de-poing-debout", "08-leve-la-tete",
+                "09-aspire-et-souffle", "10-rugit-en-flottant", "11-rugit-debout", "13-boule-a-pics", "14-culbute", "15-petite-boule-a-pics"}
+# De combien de px une case descend encore. De face, en 03, sa brume est presque toute cachée par son ventre et ses poings : sa masse le mettait trop haut (D-0155).
+# De debout (05) à flottant, sa tête descend de 3 à 5 px dans les autres directions, et de 1 seulement de face ; de 3 ainsi
+BAISSE = {"03-flotte": {"b": 2}}
 
 
 def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=False, vite=False):
@@ -74,8 +79,10 @@ ACTIONS = [
     # synchronisés », D-0142) ; il lui faut trois frames pour frapper où de profil une suffit, et il partait avant (D-0144) : il
     # reste armé deux images de plus, les deux frames où il descend passent dans le temps de la leur, et la première, les bras
     # à peine baissés, ne se joue pas
-    ("06-coup-de-poing-en-flottant", "Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)",
+    # de trois quarts : « tu pourrais aussi me faire les versions diagonales ? » (D-0155)
+    ("06-coup-de-poing-en-flottant", "Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)",
      "action", [("h", "h · créé : 24b 24c 24d sans les jambes, sur la brume de 1", "poing de dos", False),
+                *((d, f"{d} · créé : {diagonale.COUPS[d][0]} {diagonale.COUPS[d][3][0]}, sur la brume de 1", f"poing {d}", False) for d in ("hd", "hg", "bd", "bg")),
                 ("g", "g · créé : b016_07 b016_15, sur la brume de 1", "poing de gauche", False),
                 ("d", "d · 8a 12a 12b 12c 8a, retouché", "poing de droite", False),
                 ("b", "b · 9 10a 10b 11 9", [T("g09", 7, 7), T("g09", 1, 2), T("g10a"), T("g10b"), T("g10b", 1, 2), T("g11", 2, 3, vite=True), T("g11", 4, 4),
@@ -97,14 +104,14 @@ ACTIONS = [
      "boucle", [("b", "b · 25", [T("g25")], False)]),
     ("12-se-pose-sur-ses-jambes", "Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face",
      "action", [("b", "b · 17a 18a 18b 18c 18d 20a 20b", [T("g17a"), T("g18a"), T("g18b"), T("g18c"), T("g18d"), T("g20a"), T("g20b")], False)]),
-    # 19a tient quatre directions, trois frames chacune : les frames de la boule du classique (b073_01 et b073_03 de la
-    # planche 11, à l'envers en b et g), et 17b celles de sa culbute de face (b073_21)
-    ("13-carapace-a-pics", "Museau beige : se met en boule à pics et roule, quatre directions",
-     "action", [("h", "h · 19a, 1 à 3", [T("g19a", 1, 3, fois=9)], False),
-                ("g", "g · 19a, 10 à 12", [T("g19a", 10, 12, fois=9)], False),
-                ("d", "d · 19a, 4 à 6", [T("g19a", 4, 6, fois=9)], False),
-                ("b", "b · 17b, 19a 7 à 9, puis 17b à l'envers", [T("g17b"), T("g19a", 7, 9, fois=6), T("g17b", envers=True)], False)]),
-    ("14-petite-boule-a-pics", "La petite boule à pics qui tourne, deux séries",
+    # 19a tient quatre directions, trois frames chacune : les frames de la boule du classique (b073_01 et b073_03 de la planche 11, à l'envers en b et g),
+    # et 17b celles de sa culbute de face (b073_21). Deux animations, que l'aperçu enchaînait de lui-même : la planche n'a pas d'image de l'une à l'autre (D-0155)
+    ("13-boule-a-pics", "Museau beige : la boule à pics, qui roule, quatre directions",
+     "boucle", [("h", "h · 19a, 1 à 3", [T("g19a", 1, 3)], False), ("g", "g · 19a, 10 à 12", [T("g19a", 10, 12)], False),
+                ("d", "d · 19a, 4 à 6", [T("g19a", 4, 6)], False), ("b", "b · 19a, 7 à 9", [T("g19a", 7, 9)], False)]),
+    ("14-culbute", "Museau beige : culbute, roulé sur lui-même, de face",
+     "boucle", [("b", "b · 17b", [T("g17b")], False)]),
+    ("15-petite-boule-a-pics", "La petite boule à pics qui tourne, deux séries",
      "boucle", [(0, "19b", [T("g19b")], False), (1, "19c", [T("g19c")], False)]),
 ]
 
@@ -292,13 +299,15 @@ def assembler(miroir):
 
 
 # Le coup de poing de dos, image par image au rythme de moitié de 06 : (rangée, frame, combien d'images de 40 ms, de combien de
-# px la pointe de brume penche, de combien il descend). Elle penche à l'opposé du bras armé, puis du côté d'où il frappe, comme
+# px la pointe de brume penche, de combien il descend, et combien de fois elle est plus longue). Elle penche à l'opposé du bras armé, puis du côté d'où il frappe, comme
 # de face (g10b, g11) ; le poing armé, puis tendu, il monte et descend d'un pixel, comme de profil (g13b, g13c). Armé, tendu et
-# de retour aux mêmes images que les autres (D-0142, D-0144).
-POING_DE_DOS = [("g24b", 1, 2, -1, 0), ("g24b", 2, 2, -3, 0), ("g24b", 3, 2, -4, 1), ("g24b", 4, 2, -5, 1), ("g24b", 5, 2, -5, 0), ("g24b", 6, 2, -6, 1),
-                ("g24b", 7, 2, -6, 0), ("g24b", 6, 2, -6, 1), ("g24b", 7, 2, -6, 0), ("g24b", 8, 2, 0, 0), ("g24c", 1, 2, 4, 0),
-                *(("g24c", 2, 2, 6, k % 2) for k in range(7)), ("g24d", 1, 2, 5, 0),
-                ("g24d", 2, 2, 3, 0), ("g24d", 3, 1, 2, 0), ("g24d", 4, 2, 1, 0), ("g24d", 5, 1, 0, 0)]
+# de retour aux mêmes images que les autres (D-0142, D-0144). Il frappe vers le haut : tant que le poing est tendu, la brume s'étire vers le
+# bas et ses gouttes restent derrière lui, comme de profil (« des particules qui prennent l'inertie pour haut », D-0155).
+POING_DE_DOS = [("g24b", 1, 2, -1, 0, 1), ("g24b", 2, 2, -3, 0, 1), ("g24b", 3, 2, -4, 1, 1), ("g24b", 4, 2, -5, 1, 1), ("g24b", 5, 2, -5, 0, 1), ("g24b", 6, 2, -6, 1, 1),
+                ("g24b", 7, 2, -6, 0, 1), ("g24b", 6, 2, -6, 1, 1), ("g24b", 7, 2, -6, 0, 1), ("g24b", 8, 2, 0, 0, 1), ("g24c", 1, 2, 4, 0, 1.2),
+                *(("g24c", 2, 2, 5, k % 2, 1.7) for k in range(7)), ("g24d", 1, 2, 5, 0, 1.4),
+                ("g24d", 2, 2, 3, 0, 1.2), ("g24d", 3, 1, 2, 0, 1), ("g24d", 4, 2, 1, 0, 1), ("g24d", 5, 1, 0, 0, 1)]
+VERS_LE_BAS = (0.38, 0.92)   # vers où ses gouttes reculent, comme la pointe penche
 
 
 def flotte_de_dos():
@@ -322,11 +331,15 @@ def poing_de_dos():
     calees = sequence([T("g23", 1, 1), T("g24b", suit=True), T("g24c", suit=True), T("g24d", suit=True, retour=True)], False)
     places = dict(zip([("g23", 1), *(("g24b", k) for k in range(1, 9)), ("g24c", 1), ("g24c", 2), *(("g24d", k) for k in range(1, 6))], calees))
     images = [neutre[k] for k in (5, 6, 0) for _ in range(2)]
-    for nom, k, fois, penche, bas in POING_DE_DOS:
+    bouts = []
+    for nom, k, fois, penche, bas, etire in POING_DE_DOS:
         im, (x, y) = places[nom, k]
         for _ in range(fois):
-            images.append((dos.sur_la_brume(im, fantomes[len(images) // 2 % 4], penche), (x, y + bas)))
-    return images + [neutre[0]]
+            image, bout = dos.sur_la_brume(im, fantomes[len(images) // 2 % 4], penche, etire)
+            images.append((image, (x, y + bas)))
+            bouts.append(bout)
+    tendu = 6 + 2 * 10   # après la pose neutre et l'armement ; le poing l'est neuf fois deux images
+    return images[:tendu] + profil.trainer(images[tendu:], bouts[tendu - 6:tendu - 6 + 18:2], VERS_LE_BAS, 2) + [neutre[0]]
 
 
 # Le coup vers la gauche, du bras droit, aux instants des trois autres (D-0142, D-0144) : (rangée du classique, frame), 80 ms
@@ -336,27 +349,44 @@ def poing_de_dos():
 # poing tendu : c'est la traîne couchée de la planche, en miroir, et les gouttes du coup vers la droite (D-0154).
 POING_DE_GAUCHE = [*(("b016_07", k) for k in (1, 2, 3, 4, 5, 6, 7, 6, 7, 8)), *(("b016_15", k) for k in (2, 3, 2, 3, 2, 3, 2, 3, 2, 7, 8, 9))]
 TRAINE = [0] * 9 + [2] + [None] * 9 + [6, 3, 1]
+# Où chaque frame va, son corps au même endroit, puisqu'il flotte : (x, y) de son coin. Sur ses jambes, le même coup le fait avancer sur son
+# pied d'appui (07, D-0155) ; en flottant, l'humain le trouve « très bien » ainsi.
+PLACES_DE_GAUCHE = {("b016_07", 1): (-35, -62), ("b016_07", 2): (-36, -62), ("b016_07", 3): (-37, -62), ("b016_07", 4): (-38, -62), ("b016_07", 5): (-38, -62),
+                    ("b016_07", 6): (-37, -60), ("b016_07", 7): (-37, -60), ("b016_07", 8): (-35, -60), ("b016_15", 2): (-35, -61), ("b016_15", 3): (-36, -61),
+                    ("b016_15", 7): (-34, -61), ("b016_15", 8): (-35, -61), ("b016_15", 9): (-36, -61)}
 peintre = functools.cache(poing.Peintre)   # il apprend une fois, au premier aperçu qui s'en sert
 
 
 def poing_de_gauche():
-    """Le coup de poing vers la gauche, en flottant, créé (poing.py, profil.py), chaque frame à la place que le coup glissé du
-    classique lui donne (assets/bowser) ; la pose qui flotte l'encadre, la première frame calée dessus."""
+    """Le coup de poing vers la gauche, en flottant, créé (poing.py, profil.py), chaque frame à sa place (PLACES_DE_GAUCHE) ; la
+    pose qui flotte l'encadre, la première frame calée dessus."""
     neutre, fantomes = rangee("g08b"), rangee("g01:h")
-    places, frames = poing.places("glisse_g"), []
+    places, frames = PLACES_DE_GAUCHE, []
     couchee = profil.couchee(rangee("g12c")[4])
     for n, ((nom, k), penche) in enumerate(zip(POING_DE_GAUCHE, TRAINE)):
         im = Image.fromarray(profil.flotter(peintre().frame(nom, k), nom, k, poing.BORD, fantomes[n % 4], penche or 0, couchee if penche is None else None))
         x, y = places[nom, k]
         frames.append((im, (x - poing.BORD, y - poing.BORD)))
     tendus = [n for n, p in enumerate(TRAINE) if p is None]
-    frames[tendus[0]:] = profil.trainer(frames[tendus[0]:], [profil.bout_de_gauche(*POING_DE_GAUCHE[n], poing.BORD, couchee) for n in tendus], 1)
+    frames[tendus[0]:] = profil.trainer(frames[tendus[0]:], [profil.bout_de_gauche(*POING_DE_GAUCHE[n], poing.BORD, couchee) for n in tendus], (1, 0))
     (dx, dy), _ = superposition(neutre[0], frames[0][0])
     x0, y0 = origine("g08b", 1, neutre[0])
     x, y = x0 + dx - frames[0][1][0], y0 + dy - frames[0][1][1]
     pose = [(neutre[k - 1], origine("g08b", k, neutre[k - 1])) for k in (6, 7, 1)]
     # deux fois chacune, au rythme de moitié de 06
     return [f for f in pose + [(im, (a + x, b + y)) for im, (a, b) in frames] + pose[-1:] for _ in range(2)][:-1]
+
+
+def poing_de_biais(direction):
+    """Le coup de poing de trois quarts, en flottant, créé (poing.py, diagonale.py) ; la pose qui flotte de 03 l'encadre, la première frame
+    calée dessus."""
+    neutre = flotte_de_biais(direction)
+    fantomes = rangee(f"g01:{direction}" if direction[0] == "h" else "g01:h")
+    frames = diagonale.coup(direction, peintre().frame, poing.BORD, fantomes, profil.couchee(rangee("g12c")[4]))
+    (dx, dy), _ = superposition(neutre[0][0], frames[0][0])
+    x, y = (d - p for d, p in zip((dx, dy), frames[0][1]))
+    # deux fois chacune, au rythme de moitié de 06
+    return [f for f in [neutre[k] for k in (5, 6, 0)] + [(im, (a + x, b + y)) for im, (a, b) in frames] + neutre[:1] for _ in range(2)][:-1]
 
 
 RECUL = 3      # px : d'où la pose neutre revient à sa place, quand il a rentré le bras
@@ -372,7 +402,7 @@ def poing_de_droite():
     for k, (im, place) in enumerate(pose("g12c", range(1, 14)), 1):
         coup.append((profil.fermer(im, k, demi), place))
     debut = profil.TENDU[0] - 1
-    coup[debut:] = profil.trainer(coup[debut:], [profil.bout(profil.couchee(coup[k - 1][0])) for k in profil.TENDU], -1)
+    coup[debut:] = profil.trainer(coup[debut:], [profil.bout(profil.couchee(coup[k - 1][0])) for k in profil.TENDU], (-1, 0))
     neutre, = pose("g08a", [1])
     frames = pose("g08a", (6, 7, 1)) + pose("g12a", range(1, len(rangee("g12a")) + 1)) + pose("g12b", range(1, len(rangee("g12b")) + 1)) + coup
     # deux fois chacune, au rythme de moitié de 06
@@ -382,15 +412,11 @@ def poing_de_droite():
 def poing_debout(direction):
     """Le coup de poing sur ses jambes : de dos, les images de la planche 9 ; ailleurs, celles du classique (assets/bowser), ses poses, une
     à une, aux couleurs de Dark Bowser ; les huit directions aux mêmes instants."""
-    if direction == "h":
-        poses = sequence([T("g23", 1, 1, fois=4), T("g24b", suit=True), T("g24c", 1, 1, suit=True), T("g24c", 2, 2, suit=True, fois=5),
-                          T("g24d", suit=True, retour=True), T("g23", 1, 1, suit=True)], False)
-    else:
-        poses = [(Image.fromarray(im), place) for im, place in poing.jouer(peintre(), f"sur_place_{direction}")]
+    poses = [(Image.fromarray(im), place) for im, place in poing.jouer(peintre(), f"sur_place_{direction}")]
     return poing.accorder_les_temps(poses, direction)
 
 
-CREES = {"flotte de dos": flotte_de_dos, **{f"flotte {d}": functools.partial(flotte_de_biais, d) for d in ("hd", "bd", "bg", "hg")}, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite,
+CREES = {"flotte de dos": flotte_de_dos, **{f"flotte {d}": functools.partial(flotte_de_biais, d) for d in ("hd", "bd", "bg", "hg")}, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite, **{f"poing {d}": functools.partial(poing_de_biais, d) for d in diagonale.COUPS},
          **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}}
 
 
@@ -403,10 +429,10 @@ MANQUES = {
                   "classique, dont les images, recolorées, ouvrent la gueule", "rien qui flotte ; la respiration, debout, huit directions (03)"),
     "04-marche-de-dos": ("les sept autres directions", "la marche dans les huit directions (01) : l'essai, plus bas"),
     "05-debout": ("il est immobile", "la respiration, debout, huit directions (03)"),
-    "06-coup-de-poing-en-flottant": ("les quatre directions de trois quarts. Créés par l'aperçu : le poing tendu, des gouttes de brume, les mêmes à droite et à gauche ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, "
-                                     "le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même, sur la traîne de la droite, en miroir. La planche n'a qu'un profil, l'autre en est "
-                                     "le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du "
-                                     "gauche", "rien en flottant"),
+    "06-coup-de-poing-en-flottant": ("rien. La planche n'a que le profil et la face ; créés par l'aperçu : de dos et de trois quarts, le coup du classique, recoloré, sans les jambes, sur la brume de 01 ; "
+                                     "vers la gauche, le sien aussi, qui frappe du bras droit, celui du fond : la planche n'a qu'un profil, l'autre en est le miroir et changeait de bras ; le poing tendu, la "
+                                     "brume étirée et ses gouttes, à l'opposé du coup, sauf de face, où elles seraient derrière lui. Partout il frappe du droit, sauf de face, où la planche "
+                                     "frappe du gauche", "rien en flottant"),
     "07-coup-de-poing-debout": ("de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et "
                                 "les sourcils de Dark Bowser, et la jambe du fond moins sombre que chez lui", "le même coup (05, sur place), où les huit poings ne vont pas ensemble"),
     "08-leve-la-tete": ("six directions ; la fin du retour, jouée à l'envers",
@@ -417,9 +443,9 @@ MANQUES = {
                              "aperçu retiré, D-0120)"),
     "11-rugit-debout": ("les autres directions que de face", "rugir de dos (36), crier ou rugir de profil (35, 37)"),
     "12-se-pose": ("les autres directions que de face", "rien de pareil"),
-    "13-carapace": ("rouler de trois quarts ; se mettre en boule ailleurs que de face ; en sortir, joué à l'envers",
-                    "les mêmes images, dans les huit directions : rouler en boule (14), se mettre en boule (15, la culbute)"),
-    "14-petite-boule": ("rien", "—"),
+    "13-boule": ("rouler de trois quarts ; se mettre en boule et en sortir", "les mêmes images, dans les huit directions : rouler en boule (14)"),
+    "14-culbute": ("les sept autres directions ; le passage à la boule (13), une autre animation", "les mêmes images, dans les huit directions : la culbute (15)"),
+    "15-petite-boule": ("rien", "—"),
 }
 
 
@@ -443,7 +469,7 @@ def changement(a, b):
 
 # Les boucles que la pose neutre ne juge pas : ce qui l'est lui-même, et la boule seule.
 NEUTRE_A_LA_MAIN = {"01": "c'en est une, au visage blanc", "02": "il devient 01, entier, puis se disperse", "03": "c'en est une, en flottant", "05": "c'en est une, debout",
-                    "14": "aucune : la boule seule, sans lui"}
+                    "15": "aucune : la boule seule, sans lui"}
 
 
 def transition(mode, cases):
@@ -473,8 +499,7 @@ def ecrire_page(dossier):
                    "Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-0065) : si chacun\n"
                    "correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser\n"
                    "classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).\n\n"
-                   "Les traits bleus se croisent au milieu de Dark Bowser ; debout, 32 px au-dessus de ses pieds, là où le\n"
-                   "jeu le centrera. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
+                   "Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
                    "la planche n'a pas ce qui l'y relie.\n")
         for fichier, titre, mode, cases in ACTIONS:
             if not os.path.exists(os.path.join(dossier, f"{fichier}.gif")):
@@ -518,6 +543,6 @@ if __name__ == "__main__":
                 # un aperçu qui a un morceau vite joue ses autres frames deux fois, au rythme de moitié ; une case créée, une façon et
                 # non des morceaux, n'en dit rien : prise pour un morceau vite, elle ralentissait les autres de 03 (D-0148)
                 seqs.append((case, legende, ralentir(s, morceaux) if any(m[-1] for c in cases if not isinstance(c[2], str) for m in c[2]) else s, 0))
-        gif(os.path.join(OUT, f"{fichier}.gif"), titre, mode, seqs, fichier in VOL, RYTHMES.get(fichier))
+        gif(os.path.join(OUT, f"{fichier}.gif"), titre, mode, seqs, fichier in PAR_LA_MASSE, RYTHMES.get(fichier), BAISSE.get(fichier))
     ecrire_page(OUT)
     print("aperçus écrits sous", OUT)

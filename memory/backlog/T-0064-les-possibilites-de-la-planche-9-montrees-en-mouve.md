@@ -86,6 +86,11 @@ D-0152 validée, tous sont sur la page (J-2026-12-23-O), et les quatre tests ont
 
 D-0154, le 23 décembre (J-2026-12-23-Q). 03 a ses quatre directions de trois quarts, créées (`biais.py`). 06, voir T-0072 ; 07, T-0073 ; la marche, T-0070.
 
+## Le huitième tour de retours, traité
+
+D-0155, le 23 décembre (J-2026-12-23-S). De face, 05 était 5 px trop bas, corrigé, 07 et 11 aussi ; 03 descend de 2 px. 13 enchaînait deux animations de la planche, la culbute (`g17b`) et la boule (`g19a`) : 13 et 14
+désormais, la petite boule passe en 15. 06, voir T-0072 ; 07, T-0073 ; l'essai, T-0070, clos. 06 et 07 attendent D-0156, dans `sources/apercus/dark-bowser/a-valider/`.
+
 ## Fait quand
 
 - [x] les cellules de la recette d'aperçu ne coupent aucun sprite, et chaque pixel des groupes tombe dans une seule ; un test le montre

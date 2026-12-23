@@ -11,7 +11,9 @@ REBORD = [(255, 255, 255), (230, 230, 230), (189, 197, 205), (148, 164, 172), (9
 TRAITS = [(41, 41, 41), (74, 74, 74), (49, 49, 49), (32, 32, 32)]
 NUIT = (24, 49, 82, 255)   # le haut de la pointe de brume
 CLOU = 6       # pixels : une tache du rebord plus petite est un clou de bracelet
+PRES = 3       # px
 JAMBES = 14    # px au-dessus du bas du rebord : les jambes n'y montent pas plus haut
+GOUTTE = 8     # pixels d'une goutte de brume, au plus
 BORD = 24      # px ajoutés autour de chaque frame, pour la brume
 
 
@@ -43,21 +45,26 @@ def carapace(im):
     return dedans, (int(round(np.nonzero(bord[bas - 1:bas + 1].any(0))[0].mean())), int(bas))
 
 
-def sans_jambes(im):
+def sans_jambes(im, sous=-2, garde=None):
     """La frame de dos sans ses jambes ni sa queue : les taches de couleur, hors de la carapace, qui descendent aussi bas que
-    son rebord, les griffes, et les bouts de peau qu'on voit d'une jambe derrière lui ; puis leur trait, où il ne borde plus
-    rien. La pique de la queue, qui passe devant le rebord, laisse sa place au blanc d'à côté."""
+    son rebord, à sous px près, les griffes, et les bouts de peau qu'on voit d'une jambe derrière lui ; puis leur trait, où il ne borde plus
+    rien. La pique de la queue, qui passe devant le rebord, laisse sa place au blanc d'à côté. garde, de trois quarts : un masque où rien ne
+    s'en va, un bras ; hors de lui, tout ce qui commence plus bas que le rebord, à PRES px près, est d'une jambe."""
     dedans, (_, bas) = carapace(im)
     plein, trait = im[..., 3] > 0, des_couleurs(im, TRAITS)
     jambes = np.zeros_like(plein)
     for tache in taches(plein & ~trait & ~dedans, coins=False):
         ys = [y for y, _ in tache]
         peau = all(int(im[y, x, 2]) > int(im[y, x, 0]) + 50 for y, x in tache)   # bleue, et non le gris d'un clou de bracelet
-        if max(ys) >= bas - 2 or (len(tache) <= CLOU and min(ys) >= bas - (JAMBES if peau else 8)):
+        if garde is not None and garde[tuple(np.array(tache).T)].mean() > 0.5:
+            continue
+        if max(ys) >= bas + sous or (garde is not None and min(ys) >= bas - PRES) or (len(tache) <= CLOU and min(ys) >= bas - (JAMBES if peau else 8)):
             jambes |= masque(tache, jambes)
     reste = (plein & ~trait & ~jambes) | dedans
     bas_du_corps = np.arange(len(im))[:, None] >= bas - JAMBES
     libre = trait & ~dedans & bas_du_corps & ~elargir(reste, 1)
+    if garde is not None:
+        libre &= ~garde
     sortie = im.copy()
     rebord = des_couleurs(im, REBORD)
     for y in range(bas - 2, bas + 1):
@@ -71,23 +78,26 @@ def sans_jambes(im):
     return sortie
 
 
-def brume(fantome, penche):
-    """La pointe de brume d'une frame de g01:h, seule, son haut prolongé de six rangées, et penchée : sa dernière rangée est à
-    penche px de côté. Et le point du rebord sous lequel elle est."""
+def brume(fantome, penche, etire=1):
+    """La pointe de brume d'une frame de g01 vue de dos, seule, son haut prolongé de six rangées, et penchée : sa douzième rangée est à
+    penche px de côté. etire : combien de fois elle est plus longue, ses gouttes ôtées. Et le point du rebord sous lequel elle est."""
     _, (x0, bas) = carapace(fantome)
     pointe = np.zeros_like(fantome)
     dessous = fantome.copy()
     dessous[:bas + 1] = 0
     corps, *gouttes = taches(dessous[..., 3] > 0)
-    for y in sorted({y for y, _ in corps}):
-        m = masque([p for p in corps if p[0] == y], pointe[..., 3])
-        pointe[decaler(m, round(penche * (y - bas) / 12), 0)] = dessous[m]
+    rangs = {y: np.array([x for v, x in corps if v == y]) for y in {y for y, _ in corps}}
+    for y in range(bas + 1, bas + 1 + round(etire * (max(rangs) - bas))):
+        de = min(max(rangs), bas + 1 + int((y - bas - 1) / etire + 0.5))
+        if de in rangs:
+            pointe[y, rangs[de] + round(penche * (y - bas) / 12)] = dessous[de, rangs[de]]
+    # de trois quarts, le bas d'une main descend aussi sous le rebord : ce n'est pas une goutte
+    gouttes = [g for g in gouttes if len(g) <= GOUTTE and min(y for y, _ in g) > bas + 3 and etire == 1]
     for goutte in gouttes:   # d'une pièce : rangée par rangée, elle se cassait en escalier
         m = masque(goutte, pointe[..., 3])
         pointe[decaler(m, round(penche * (min(y for y, _ in goutte) - bas) / 12), 0)] = dessous[m]
-    large = np.nonzero(fantome[bas + 2, :, 3])[0]
     for j in range(6):
-        g, d = large.min() - j, large.max() + j
+        g, d = rangs[bas + 2].min() - j, rangs[bas + 2].max() + j
         pointe[bas + 1 - j, g:d + 1] = NUIT
         pointe[bas + 1 - j, [g, d]] = (*TRAITS[0], 255)
     return pointe, (x0, bas)
@@ -142,7 +152,15 @@ def flotte(debout, fantomes):
     return images
 
 
-def sur_la_brume(debout, fantome, penche):
-    """Une frame du coup de poing de dos, sur ses jambes, posée sur la pointe de brume, qui penche de penche px."""
+def bout(pointe, ou, point):
+    """Où tombe le bout de la pointe de brume, (x, y), quand son rebord, ou, se pose sur point."""
+    ys, xs = np.nonzero(pointe[..., 3])
+    return int(round(xs[ys == ys.max()].mean())) + point[0] - ou[0], int(ys.max()) + point[1] - ou[1]
+
+
+def sur_la_brume(debout, fantome, penche, etire=1):
+    """Une frame du coup de poing de dos, sur ses jambes, posée sur la pointe de brume, qui penche de penche px, etire fois plus longue ; et le
+    bout de la pointe."""
     im = lire(debout)
-    return poser(sans_jambes(im), brume(lire(fantome), penche), carapace(im)[1])
+    dessous, point = brume(np.pad(lire(fantome), ((0, BORD), (0, 0), (0, 0))), penche, etire), carapace(im)[1]
+    return poser(sans_jambes(im), dessous, point), bout(*dessous, point)
