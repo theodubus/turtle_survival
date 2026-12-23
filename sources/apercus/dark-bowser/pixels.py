@@ -22,8 +22,14 @@ def taches(m, coins=True):
     return sorted(sortie, key=len, reverse=True)
 
 
+def rvb(im):
+    """La couleur de chaque pixel, en un nombre."""
+    r, v, b = (im[..., k].astype(np.int32) for k in range(3))
+    return (r << 16) + (v << 8) + b
+
+
 def des_couleurs(im, couleurs):
-    return (im[..., 3] > 0) & np.any([np.all(im[..., :3] == c, axis=-1) for c in couleurs], axis=0)
+    return (im[..., 3] > 0) & np.isin(rvb(im), [(r << 16) + (v << 8) + b for r, v, b in couleurs])
 
 
 def cotes(m):

@@ -1,6 +1,6 @@
 // Le chercheur de défauts des aperçus (T-0071) : outils/defauts.js, sur des GIF que le test encode, dont il connaît les
 // défauts, et sur les aperçus de la planche 9.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -330,6 +330,103 @@ describe('le chercheur de défauts des aperçus', () => {
             const ventre = creee[i];
             for (const y of lignes) expect(ventre).toContain(y);
             for (const [a, b] of ventre.slice(1).map((y, n) => [ventre[n], y])) expect(b - a).toBe(3);
+        });
+    });
+
+    // Les aperçus que l'humain a demandé de refaire attendent sa réponse dans a-valider ; ensuite, ils remplacent les autres (D-0148).
+    const refait = (fichier, k) => caseDe(existsSync(join(APERCUS, 'dark-bowser', 'a-valider', fichier)) ? join('a-valider', fichier) : fichier, k);
+    const oeil = (im) => milieu(im, (r, v, b) => r > 140 && v < 40 && b < 40);
+
+    // les pixels pleins d'une image, leur nombre et leur boîte
+    const etendue = (im) => {
+        const pleins = [...im.pixels].flatMap((p, i) => (p >= 0 ? [[i % im.l, Math.floor(i / im.l)]] : []));
+        const [x, y] = [0, 1].map((k) => pleins.map((q) => q[k]));
+        return { nombre: pleins.length, gauche: Math.min(...x), droite: Math.max(...x), haut: Math.min(...y), bas: Math.max(...y) };
+    };
+
+    it('en 02 quater, il se forme pendant que ses morceaux viennent de tous les côtés vers le centre (D-0148)', () => {
+        for (const k of [1, 2]) {
+            const suite = refait('02quater-se-forme-en-s-assemblant.gif', k).map(etendue);
+            const entier = suite.findIndex((e) => e.nombre > 2300);
+            const formes = suite.slice(0, entier);
+            expect(formes.length).toBe(16);
+            // de plus en plus de particules, de moins en moins éparpillées
+            expect(formes[0].nombre).toBeLessThan(100);
+            formes.slice(1).forEach((b, i) => {
+                const a = formes[i];
+                expect(b.nombre).toBeGreaterThan(a.nombre * 0.8);
+                // un dessin plus plein que celui d'avant déborde un peu plus
+                expect(b.droite - b.gauche + b.bas - b.haut).toBeLessThanOrEqual(a.droite - a.gauche + a.bas - a.haut + 8);
+            });
+            // les premières sont hors de lui, à gauche, à droite et en bas ; juste avant qu'il soit entier, plus aucune
+            const lui = suite[entier];
+            const dehors = (e) => [lui.gauche - e.gauche, e.droite - lui.droite, e.bas - lui.bas];
+            expect(Math.min(...dehors(formes[0]))).toBeGreaterThanOrEqual(4);
+            expect(Math.max(...dehors(formes.at(-1)))).toBeLessThanOrEqual(4);
+        }
+    });
+
+    it('en 03, il respire au même rythme dans les quatre directions (D-0148)', () => {
+        for (const k of [1, 2, 3, 4]) expect(caseDe('03-flotte.gif', k).map((im) => im.duree)).toEqual(Array(7).fill(80));
+    });
+
+    it('en 06, les deux profils frappent du bras droit : on voit son dos vers la droite, son visage vers la gauche (D-0148)', () => {
+        // les images où le poing est tendu, de 1040 à 1760 ms
+        const tendu = (k) => {
+            let t = 0;
+            return refait('06-coup-de-poing-en-flottant.gif', k).filter(({ duree }) => (t += duree) > 1040 && t <= 1760);
+        };
+        const [gauche, droite] = [tendu(2), tendu(3)];
+        expect(gauche.length).toBe(9);
+        for (const im of gauche) expect(oeil(im)[0]).toBeLessThan(im.l / 2);
+        expect(droite.slice(1).some(oeil)).toBe(false);
+    });
+
+    it('en 06, au retour du poing, la gueule ne se rouvre pas : à demi ouverte, la tête de 03, puis fermée (D-0148)', () => {
+        const visage = (im) => {
+            const [x, y] = oeil(im).map(Math.round);
+            return Array.from({ length: 18 * 21 }, (_, i) => im.pixels[(y + 2 + Math.floor(i / 21)) * im.l + x - 8 + (i % 21)]);
+        };
+        const demi = visage(caseDe('03-flotte.gif', 3)[1]);
+        let t = 0;
+        const retour = refait('06-coup-de-poing-en-flottant.gif', 3).filter(({ duree }) => (t += duree) > 1760 && t <= 1920);
+        expect(retour.length).toBe(2);
+        for (const im of retour) expect(visage(im).filter((p, i) => p === demi[i]).length / demi.length).toBeGreaterThan(0.8);
+    });
+
+    it('en 07, le coup de poing dans les huit directions, au rythme de celui du classique, sans rien de ses couleurs (D-0148)', () => {
+        const { series } = JSON.parse(readFileSync(join(APERCUS, '..', '..', 'assets', 'bowser', 'animations.json'), 'utf8')).animations.coup_de_poing;
+        const siennes = new Set([0xffe608, 0xf6b408, 0xd58b00, 0x189441, 0x086a20, 0xf63100, 0xc52900, 0x831800]);   // son jaune, son vert, sa crinière
+        // les cases, en rose des vents
+        ['hg', 'h', 'hd', 'g', 'd', 'bg', 'b', 'bd'].forEach((direction, n) => {
+            const suite = refait('07-coup-de-poing-debout.gif', n + 1);
+            // une pose tenue n'est qu'une image, et la dernière attend que toutes aient fini
+            const durees = [];
+            series[`sur_place_${direction}`].poses.forEach(([image, , , ms], i, poses) => {
+                if (i && image === poses[i - 1][0]) durees[durees.length - 1] += ms;
+                else durees.push(ms);
+            });
+            expect(suite.map((im) => im.duree).slice(0, -1), direction).toEqual(durees.slice(0, -1));
+            expect(suite.some((im) => im.pixels.some((p) => siennes.has(p))), direction).toBe(false);
+            // le rouge de ses yeux, quand on voit son visage
+            if (!direction.startsWith('h')) expect(suite.filter(oeil).length, direction).toBeGreaterThan(suite.length / 2);
+        });
+    });
+
+    it('de trois quarts face, l’avant-bras du fond n’a pas de point gris sous la mâchoire (D-0148)', () => {
+        caseDe('essai-marche-recoloree.gif', 9).forEach((im, i) => {
+            const { l, pixels } = im;
+            const haut = bords(im).findIndex(Boolean);
+            const pointe = pixels.findIndex((p) => p >= 0) % l;
+            const gris = [];
+            // à droite du menton, de son bas au poing ; un coin du trait, contre le vide de deux côtés, est gris partout
+            for (let y = haut + 43; y < haut + 47; y++) {
+                for (let x = pointe + 8; x < l - 1; x++) {
+                    const n = y * l + x;
+                    if (pixels[n] === 0x4a4a4a && [n - 1, n + 1, n - l, n + l].filter((k) => pixels[k] < 0).length < 2) gris.push([x - pointe, y - haut]);
+                }
+            }
+            expect(gris, `image ${i + 1}`).toEqual([]);
         });
     });
 

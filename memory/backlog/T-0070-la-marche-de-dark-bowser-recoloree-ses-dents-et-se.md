@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0070 — La marche de Dark Bowser recolorée : ses dents et ses yeux, repris de ses propres têtes
 
-> statut : ouvert · origine : D-0141 · besoin : B-0028 · lu : backlog@3216b875
+> statut : bloqué · origine : D-0141 · besoin : B-0028 · lu : backlog@3216b875
 
 L'humain, sur l'essai (J-2026-12-22-AL, `sources/apercus/dark-bowser/recolorer.py`,
 `essai-marche-recoloree.gif`), D-0141 : « dents mal faites et yeux mal coloriés, tu
@@ -32,6 +32,9 @@ c'est aussi le cas de bowser original ? » : aussi chez l'original, montré côt
 L'humain, sur celle-ci (D-0148) : « y'a encore le petit truc blanc qui depasse de la machoire, mais moins visible (gris foncé maintenant) » ; « ok pour le ventre c'était
 pas un défaut ». À chercher, de trois quarts face : des pixels gris (74, 74, 74) dans l'avant-bras noir, à droite et juste sous le menton, images 1, 2, 9, 10 et 16, là où le
 classique a le reflet et les clous du bracelet du fond ; et ce que `degager` et `ombre` y laissent. Les passer au noir du trait, puis comparer image par image.
+
+Fait le même jour (J-2026-12-23-I) : sous la mâchoire, l'avant-bras du fond est noir, sans point gris (`noircir`, dans `recolorer.py`). En place sur la page ; attend que l'humain la revoie, avec
+toute la page (D-0149).
 
 ## Fait quand
 
