@@ -6,3 +6,9 @@
 L'extraction que l'humain confirme (D-0145), en un lot : T-0068. Une feuille, une table et un module qui la joue (ADR-0009).
 Fichiers : `sources/apercus/bowser-overworld/recette.py`, `sources/planches/`, `outils/feuille.js`, `outils/galerie.py`, `assets/bowser/`,
 `animations.js`, `outils/jouer.html`, `tests/bowser.test.js`. Il ne touche pas au jeu, ni à la planche 9 (L-0032, qui attend l'humain).
+
+## Revues
+
+### Passe 1 — 2026-12-23
+
+Commits : 3fd23db..95a1ee0
