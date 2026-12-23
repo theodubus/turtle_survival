@@ -19,6 +19,11 @@ PLANCHE = os.path.join(ICI, "../../planches/bowser-overworld.png")
 ECART = 2        # px entre deux images de l'atelier
 LARGEUR = 640    # px : la largeur de l'atelier, au plus
 MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}
+# Ce qui commence couché et finit sur ses pieds : ce sont ceux de la dernière image qui sont au sol.
+SE_RELEVE = {("se_releve", "version_1"), ("se_releve", "version_2"), ("blesse", "se_redresse")}
+# Ce qui ne commence pas les pieds au sol, et garde la place de son aperçu : la carapace et lui qui culbutent, la boule qui
+# roule, posée par sa pique la plus basse, et lui qui tombe du ciel, posé quand il s'écrase.
+EN_L_AIR = {"carapace_culbute", "culbute", "boule_a_pics", "tombe_du_ciel"}
 
 # Le nom de chaque aperçu, et ceux de ses cases quand ce ne sont pas ses directions, dans l'ordre d'ACTIONS. Une case seule
 # n'a pas besoin de nom : « seule ».
@@ -65,16 +70,40 @@ def series(fichier, cases):
 
 
 def jouer(cle):
-    """Une case d'un aperçu : ses images, leur coin compté depuis le milieu de Bowser, sous ses pieds, en pixels."""
+    """Une case d'un aperçu : ses images, leur coin compté depuis le milieu de Bowser, sous ses pieds, en pixels. Ses pieds sont
+    ceux de la première image, sauf en l'air (EN_L_AIR) : l'aperçu pose sur le bas de sa case l'image la plus basse, qu'elle soit
+    en plein saut, ou une semelle dessinée plus bas que les pieds, et Bowser sautait d'une action à l'autre (ADR-0004)."""
     a, c = cle
     fichier, _, mode, cases = A.ACTIONS[a]
     _, _, morceaux, miroir = cases[c]
     s = A.recentrer(A.sequence(morceaux, miroir), mode, fichier in A.VOL, fichier in A.PAR_LES_PIEDS)
-    debout = morceaux[0][0] == A.R(1, 9)
-    # une action qui part de la pose debout garde ses pieds là où cette pose les a, même si une image descend plus bas
-    # (05, hd : la semelle du pied arrière), pour s'enchaîner aux autres sans que Bowser saute (ADR-0004)
-    dy = s[0][1][1] + s[0][0].getbbox()[3] if debout else 0
-    return cle, [(np.asarray(im), x, y - dy) for im, (x, y) in s], debout and dy
+    nom = NOMS[fichier]
+    dy = 0 if (nom if isinstance(nom, str) else nom[0]) in EN_L_AIR else s[0][1][1] + s[0][0].getbbox()[3]
+    return cle, [(np.asarray(im), x, y - dy) for im, (x, y) in s]
+
+
+def caler(animations, debouts):
+    """Pose les séries les unes sur les autres, en place : une image au même endroit dans toutes celles qui la jouent, pour que
+    Bowser passe de l'une à l'autre sans sauter. La pose debout d'abord, puis les actions qui en partent (debouts), puis, dans
+    l'ordre, chacune des autres sur la première image qu'elle partage avec une série déjà posée ; sans image partagée, elle garde
+    ses pieds au sol."""
+    places = {}
+    toutes = [(nom, serie) for nom, s in animations.items() for serie in s]
+    for nom, serie in sorted(toutes, key=lambda k: (k[0] != "debout", k not in debouts)):   # le tri garde l'ordre des autres
+        poses = animations[nom][serie]
+        if (nom, serie) in SE_RELEVE:
+            bas = poses[-1]["y"] + poses[-1]["h"]
+            for p in poses:
+                p["y"] -= bas
+        ou = lambda p: (p["image"], p["miroir"] and not p["symetrique"])
+        commune = next((p for p in poses if ou(p) in places), None)
+        if commune and nom not in EN_L_AIR:
+            x, y = places[ou(commune)]
+            dx, dy = x - commune["x"], y - commune["y"]
+            for p in poses:
+                p["x"], p["y"] = p["x"] + dx, p["y"] + dy
+        for p in poses:
+            places.setdefault(ou(p), (p["x"], p["y"]))
 
 
 def rogner(t):
@@ -134,17 +163,17 @@ def main(sortie):
     if oubliees:
         raise SystemExit(f"sans nom : {oubliees}")
     with Pool() as p:
-        jouees = {cle: (s, dy) for cle, s, dy in p.map(jouer, sorted(cles, key=lambda k: -len(A.ACTIONS[k[0]][3][k[1]][2])), chunksize=1)}
-    ou, rangs, images, animations = sprites(), {}, [], {}
-    for a, (fichier, titre, mode, cases) in enumerate(A.ACTIONS):
+        jouees = dict(p.map(jouer, sorted(cles, key=lambda k: -len(A.ACTIONS[k[0]][3][k[1]][2])), chunksize=1))
+    ou, rangs, images, faites, boucles, debouts = sprites(), {}, [], {}, {}, set()
+    for a, (fichier, _, mode, cases) in enumerate(A.ACTIONS):
         if fichier not in NOMS:
             continue
         nom, noms = series(fichier, cases)
-        longueurs = [len(jouees[a, c][0]) for c in range(len(cases))]
-        faites = {}
+        longueurs = [len(jouees[a, c]) for c in range(len(cases))]
+        faites[nom] = {}
         for c, (serie, (debuts, tour)) in enumerate(zip(noms, A.rythme(fichier, [k for k, *_ in cases], longueurs))):
             poses = []
-            for (t, x, y), debut, fin in zip(jouees[a, c][0], debuts, debuts[1:] + [tour]):
+            for (t, x, y), debut, fin in zip(jouees[a, c], debuts, debuts[1:] + [tour]):
                 t, dx, dy = rogner(t)
                 cle, retournee = cle_de(t), cle_de(t[:, ::-1])
                 if cle not in rangs and retournee not in rangs:
@@ -153,18 +182,27 @@ def main(sortie):
                     rangs[k] = len(images)
                     images.append((ou.get(k), t if k == cle else t[:, ::-1]))
                 k = cle if cle in rangs else retournee
-                poses.append({"image": rangs[k], "x": math.floor(x + dx + 0.5), "y": math.floor(y + dy + 0.5), "l": t.shape[1],
+                poses.append({"image": rangs[k], "x": math.floor(x + dx + 0.5), "y": math.floor(y + dy + 0.5), "l": t.shape[1], "h": t.shape[0],
                               "ms": fin - debut, "miroir": k != cle, "symetrique": cle == retournee})
-            faites[serie] = poses
-        boucles = [mode == "boucle" or any(m[4] == A.REMPLIR for m in morceaux) for _, _, morceaux, _ in cases]
+            faites[nom][serie] = poses
+            morceaux = cases[c][2]
+            boucles[nom, serie] = mode == "boucle" or any(m[4] == A.REMPLIR for m in morceaux)
+            if morceaux[0][0] == A.R(1, 9):
+                debouts.add((nom, serie))
+    caler(faites, debouts)
+    animations = {}
+    for fichier, titre, *_ in A.ACTIONS:
+        if fichier not in NOMS:
+            continue
+        nom = NOMS[fichier] if isinstance(NOMS[fichier], str) else NOMS[fichier][0]
         ecrites = {}
-        for (serie, poses), boucle in zip(faites.items(), boucles):
+        for serie, poses in faites[nom].items():
             debut, _, d = serie.rpartition("_")
             droite = f"{debut}_{MIROIR[d]}" if debut and d in MIROIR else MIROIR.get(d)
-            if droite in faites and miroir_de(poses, faites[droite]):
+            if droite in faites[nom] and miroir_de(poses, faites[nom][droite]):
                 ecrites[serie] = {"miroir": droite}
             else:
-                ecrites[serie] = {"boucle": boucle, "poses": [[p["image"], p["x"], p["y"], p["ms"], *([1] if p["miroir"] else [])] for p in poses]}
+                ecrites[serie] = {"boucle": boucles[nom, serie], "poses": [[p["image"], p["x"], p["y"], p["ms"], *([1] if p["miroir"] else [])] for p in poses]}
         animations[nom] = {"apercu": fichier, "titre": titre, "series": ecrites}
     feuille, places = atelier([t for rect, t in images if rect is None])
     restent = iter(places)
@@ -181,10 +219,7 @@ def main(sortie):
         f.write("\n    }\n}\n")
     toutes = [v for d in animations.values() for v in d["series"].values()]
     print(f"{len(animations)} animations, {len(toutes)} séries dont {sum('miroir' in v for v in toutes)} miroirs, "
-          f"{len(images)} images dont {len(places)} à l'atelier, pour {sum(len(s) for s, _ in jouees.values())} jouées")
-    for (a, c), (_, dy) in sorted(jouees.items()):
-        if dy:
-            print(f"  {A.ACTIONS[a][0]} {c} : une image descend {-dy:.0f} px sous les pieds de la pose debout")
+          f"{len(images)} images dont {len(places)} à l'atelier, pour {sum(len(s) for s in jouees.values())} jouées")
 
 
 if __name__ == "__main__":

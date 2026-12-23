@@ -26,9 +26,10 @@ pour rien : 44 images seulement ne sont pas telles quelles sur la planche.
   compris ; `assets/bowser/animations.json`, leurs rectangles, puis chaque animation par son nom, le numéro de son aperçu, son
   titre et ses séries.
 - **Une série** est une suite de poses, `[image, x, y, ms]`, suivies de 1 si l'image se retourne : `x` et `y`, le coin de
-  l'image compté depuis le point au sol, au milieu du personnage. Une action qui part de la pose debout a ce point là où
-  cette pose l'a : elles s'enchaînent sans que Bowser saute, comme dans ADR-0004@b5a4e860, sans cadre commun à remplir de vide. `boucle`
-  dit si elle recommence. Une série qui est le retournement d'une autre la nomme (`miroir`) ; une direction de gauche que
+  l'image compté depuis le point au sol, au milieu du personnage. Ce point est sous
+  les pieds de la première image, ou de la dernière quand il commence couché, et une image que deux séries partagent est au
+  même endroit dans les deux au départ : elles s'enchaînent sans que Bowser saute, comme dans ADR-0004@b5a4e860, sans cadre commun à remplir
+  de vide. Ce qui commence en l'air ou roulé en boule garde la place de son aperçu. `boucle` dit si elle recommence. Une série qui est le retournement d'une autre la nomme (`miroir`) ; une direction de gauche que
   l'aperçu validé place autrement que la droite garde ses poses, l'image restant partagée.
 - **Les noms** : l'action, comme son aperçu ; la série, sa direction (`bd`), sa version (`version_1`), ou les deux
   (`sur_place_bd`), comme les états d'ADR-0003@527e8df5 ; `seule` quand il n'y en a qu'une.

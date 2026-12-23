@@ -120,20 +120,45 @@ describe('Bowser, la planche 11 en une feuille et une table (ADR-0009)', () => {
         }
     });
 
+    // Les pieds de Bowser au point au sol : ceux de la première image, ou de la dernière quand il commence couché ; pas ce qui
+    // commence en l'air ou roulé en boule. La nage est posée comme dans « nage_entre_et_sort », où il y retombe.
+    it('pose les pieds au même point dans toutes les animations, et une image partagée au même endroit au départ (ADR-0004)', () => {
+        const enLAir = ['carapace_culbute', 'culbute', 'boule_a_pics', 'tombe_du_ciel'];
+        const couche = ['se_releve version_1', 'se_releve version_2', 'blesse se_redresse'];
+        const places = new Map();
+        for (const [nom, serie] of series.filter(([n]) => !enLAir.includes(n))) {
+            const { poses, duree } = serieDe(table, nom, serie);
+            const p = poseA(table, nom, serie, couche.includes(`${nom} ${serie}`) ? duree - 1 : 0);
+            expect(Math.abs(p.y + p.hauteur), `${nom} ${serie} : les pieds`).toBeLessThanOrEqual(nom === 'nage' || nom.startsWith('etale') ? 2 : 1);
+            // le milieu du corps est au-dessus de ce point : à 12 px au plus, un bras tendu ou un objet compris
+            expect(Math.abs(p.x + p.largeur / 2), `${nom} ${serie} : le milieu`).toBeLessThanOrEqual(12);
+            const debut = poseA(table, nom, serie, 0);
+            const cle = `${poses[0][0]} ${debut.retourne}`;
+            const [x, y, autre] = places.get(cle) ?? [debut.x, debut.y];
+            expect([Math.abs(debut.x - x) <= 1, Math.abs(debut.y - y) <= 1], `${nom} ${serie}, comme ${autre}`).toEqual([true, true]);
+            places.set(cle, [debut.x, debut.y, `${nom} ${serie}`]);
+        }
+    });
+
     it.each(Object.keys(table.animations))('%s, jouée par son nom, redonne image par image l’aperçu validé', (nom) => {
         const { apercu, series: s } = table.animations[nom];
         const gif = lireGif(readFileSync(join(APERCUS, `${apercu}.gif`)));
         const cases = casesDuGif(gif).map((c) => imagesDeLaCase(gif, c));
-        const restent = new Map(Object.keys(s).map((serie) => [serie, jouer(nom, serie)]));
-        expect(cases.length).toBe(restent.size);
-        for (const cas of cases) {
-            const juste = [...restent].find(([serie, jouee]) => {
-                const { pire, couleur } = comparer(jouee, cas, serieDe(table, nom, serie).boucle);
-                return pire < 0.002 && couleur < 20;
-            });
-            expect(juste, `${nom} : une case de l'aperçu qu'aucune série ne redonne`).toBeTruthy();
-            restent.delete(juste[0]);
-        }
+        // la case de chaque série : en rose des vents pour des directions, sinon dans l'ordre
+        const noms = Object.keys(s);
+        const rose = ['hg', 'h', 'hd', 'g', 'd', 'bg', 'b', 'bd'];
+        const rang = (serie) => {
+            const [, facon, d] = serie.match(/^(?:(.+)_)?([a-z]+)$/);
+            const facons = [...new Set(noms.map((n) => n.replace(/_?[a-z]+$/, '')))];
+            return facons.indexOf(facon ?? '') * 8 + rose.indexOf(d);
+        };
+        const enRose = apercu !== '14-boule-a-pics' && !['18', '19', '23', '30', '36'].includes(apercu.slice(0, 2)) && noms.every((n) => rose.includes(n.split('_').at(-1)));
+        const ordre = enRose ? [...noms].sort((a, b) => rang(a) - rang(b)) : noms;
+        expect(cases.length).toBe(ordre.length);
+        ordre.forEach((serie, i) => {
+            const { pire, couleur } = comparer(jouer(nom, serie), cases[i], serieDe(table, nom, serie).boucle);
+            expect([pire < 0.002, couleur < 20], `${nom} ${serie}, contre la case ${i + 1} de l'aperçu`).toEqual([true, true]);
+        });
     }, 60_000);
 });
 

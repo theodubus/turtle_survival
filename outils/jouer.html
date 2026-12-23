@@ -35,6 +35,7 @@
         const bowser = await chargerPersonnage('../assets/bowser');
         const noms = Object.keys(bowser.animations);
         let debut = 0;
+        let montree = ''; // l'animation dont les cases sont à l'écran : la liste change avant elles
         let cases = [];
 
         // le cadre qui contient toutes les poses d'une animation, autour de son point au sol
@@ -59,11 +60,12 @@
                 return { figure, ctx, serie, x: demi * ECHELLE, y: haut * ECHELLE };
             });
             $('series').replaceChildren(...cases.map((c) => c.figure));
+            montree = nom;
             debut = performance.now();
         }
 
         function image(maintenant) {
-            const nom = $('animation').value;
+            const nom = montree;
             const temps = (maintenant - debut) * Number($('vitesse').value);
             const durees = cases.map(({ serie }) => serieDe(bowser, nom, serie));
             const tour = Math.max(...durees.map((s) => s.duree)) + TENUE;
