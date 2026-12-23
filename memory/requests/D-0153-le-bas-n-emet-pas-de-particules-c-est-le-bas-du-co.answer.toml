@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0153-le-bas-n-emet-pas-de-particules-c-est-le-bas-du-co.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "Une erreur de ma part, corrigée : par « le bas n'émet pas de particules\n\nNon je parlais bien du bas du corps, pour l'image de droite"
+empreinte = "sha256:3cc60e4678d914823547c570a646face8ea0511c6f393c02e7498a54d3dfce98"

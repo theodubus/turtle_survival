@@ -366,6 +366,26 @@ def places(serie):
     return sortie
 
 
+# Le coup du classique dure de 20 à 24 images selon la direction : il arme en 5 à 7, et ses poings ne partaient ni ne rentraient ensemble
+# (« les poings ne sont pas synchronisés », D-0151). Ici, combien d'images de 40 ms dure chaque frame de l'armement, de la frappe et du
+# retour : l'élan part 14 images après la pose debout, le poing est tendu 3 plus tard, il rentre après 15, et la pose debout revient 6
+# après. Une direction qui arme en moins de frames tient plus longtemps le poing armé ; en bg et g, où la première frame du retour l'a déjà
+# rentré, il reste tendu d'autant.
+TEMPS = {"h": ([2] * 7 + [3], [3, 10], [2, 2, 1, 2, 1]), "hd": ([2] * 7 + [3], [3, 10], [2, 3, 3]), "d": ([2] * 7 + [3, 2], [1, 10], [2, 3, 3]),
+         "bd": ([2] * 5 + [4, 3, 2], [1, 10], [2, 2, 2, 2]), "b": ([2] * 4 + [4, 2, 3, 2], [1, 10], [2, 3, 3]),
+         "bg": ([2, 2, 2, 4, 4, 3, 2], [1, 12], [2, 2, 2]), "g": ([2, 2, 3, 3, 4, 3], [3, 12], [2, 2, 2]), "hg": ([2] * 7 + [3, 2], [1, 10], [2, 3, 3])}
+DEBOUT = 8      # images de 40 ms : la pose debout, avant
+
+
+def accorder_les_temps(poses, direction):
+    """Les poses du coup sur place, une par image de 80 ms (jouer), rejouées aux instants communs (TEMPS), une par image de 40 ms."""
+    arme, frappe, revient = TEMPS[direction]
+    n = 4 + len(arme)   # la pose debout y est quatre fois, et le poing tendu cinq
+    assert len(poses) == n + 6 + len(revient) + 1, f"{direction} : {len(poses)} poses"
+    uniques = poses[3:n + 2] + poses[n + 6:-1]
+    return [p for p, t in zip(uniques, [DEBOUT, *arme, *frappe, *revient]) for _ in range(t)] + poses[-1:]
+
+
 def jouer(peintre, serie):
     """Les images de Dark Bowser, pose par pose, et leur place. Debout, c'est la frame de la planche 9."""
     ou, suite = places(serie), []

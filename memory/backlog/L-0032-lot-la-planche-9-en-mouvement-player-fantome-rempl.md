@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073 · utilisation-début : 62 % @ 2026-12-23T13:00:00Z, 66 % @ 2026-12-28T14:00:00Z
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073 · utilisation-début : 3 % @ 2026-12-23T17:00:00Z, 0 % @ 2026-12-28T02:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -19,6 +19,8 @@ Le 23 décembre, cinquième tour (D-0148) : T-0064 et T-0070 reprennent, avec T-
 session neuve, programmée.
 
 Le même jour, D-0150 validée, tous les aperçus corrigés sont sur la page : le lot attend que l'humain la juge (T-0065).
+
+Le même jour, sixième tour (D-0151) traité et D-0152 validée : la page est complète, le lot attend le retour de l'humain (T-0065).
 
 ## Revues
 
@@ -82,4 +84,16 @@ Commits : 7134ffa..167880d
 ### Passe 9 — 2026-12-23
 
 Commits : 12f8db0..73d465e
+- Ouvre : rien
+
+### Passe 10 — 2026-12-23
+
+Commits : 390e607..1e02e64
+- Bloquant : 06 de face, « le bas », n'avait toujours pas de particules, le poing tendu ; écarté depuis, l'humain parlait bien du bas du corps, vers la droite (D-0153)
+- Bloquant : la page disait encore noir l'avant-bras de la marche, passé en bleu, et de 07 qu'il a le rythme du classique
+- Ouvre : rien
+
+### Passe 11 — 2026-12-23
+
+Commits : 14526e4..1eaa872
 - Ouvre : rien

@@ -15,6 +15,11 @@ Où regarder, écrit avant de le faire : le coup de poing de profil du classique
 la gauche ; 05 de la planche 11, « sur place »). Recoloré (`recolorer.py`), sans ses jambes et sur la brume (`dos.py`, fait pour de dos), il donnerait
 ces images. Le rythme et la place : les mêmes instants que les autres directions de 06 (tests D-0142, D-0144).
 
+L'humain, sur 06 (D-0151) : vers la droite, le coude part « beaucoup en arrière avant de ranger son bras, c'est normal ? », et « le bas n'émet pas de particules pendant le poing » ; vers la
+gauche, « les particules partent vers le [mot manquant] pendant le coup de poings alors qu'avec l'inertie ça fait bizarre », lu « vers le bas » : elles tombaient droit. Le coude est sur la
+planche (`g12c`, 14) ; cette image laisse la place à la pose neutre. « Le bas » est
+celui du corps, vers la droite (D-0153) : des gouttes de `g01:h` y restent derrière lui, le poing tendu ; vers la gauche, la brume penche derrière lui. De face, rien n'a changé. Sur la page (D-0152).
+
 ## Fait quand
 
 - [x] dans 06, les deux profils frappent du même bras, aux mêmes instants que la face et le dos ; un test le montre

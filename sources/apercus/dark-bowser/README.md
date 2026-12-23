@@ -16,37 +16,13 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : —
 - pose neutre : c'en est une, au visage blanc
 
-## 02 — Visage blanc : la tête, le bras, la boule et la carapace se forment en particules, tiennent, se dissolvent
+## 02 — Visage blanc : se forme en s'assemblant, de tous les côtés vers le centre, flotte, puis se disperse de tous les côtés
 
-![Visage blanc : la tête, le bras, la boule et la carapace se forment en particules, tiennent, se dissolvent](02-morceaux-en-particules.gif)
-
-- il manque : rien
-- la planche 11 a : —
-- pose neutre : aucune : des morceaux seuls
-
-## 02 bis — Visage blanc : ses morceaux se forment écartés, se réunissent, il flotte entier, puis se dissout
-
-![Visage blanc : ses morceaux se forment écartés, se réunissent, il flotte entier, puis se dissout](02bis-se-reconstitue.gif)
-
-- il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, que l'aperçu fait descendre
-- la planche 11 a : —
-- pose neutre : il devient 01, entier, puis se dissout
-
-## 02 quater — Visage blanc : se forme en s'assemblant, de tous les côtés vers le centre, flotte, puis se dissout
-
-![Visage blanc : se forme en s'assemblant, de tous les côtés vers le centre, flotte, puis se dissout](02quater-se-forme-en-s-assemblant.gif)
+![Visage blanc : se forme en s'assemblant, de tous les côtés vers le centre, flotte, puis se disperse de tous les côtés](02-se-forme-en-s-assemblant.gif)
 
 - il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu
 - la planche 11 a : —
-- pose neutre : il devient 01, entier, puis se dissout
-
-## 02 ter (gardé de côté) — Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout
-
-![Visage blanc : apparaît entier d'un coup, sur place, flotte, puis se dissout](02ter-se-reconstitue-d-un-coup.gif)
-
-- il manque : les autres directions que de profil ; les particules de la pointe de brume du bas, faites par l'aperçu
-- la planche 11 a : —
-- pose neutre : il devient 01, entier, puis se dissout
+- pose neutre : il devient 01, entier, puis se disperse
 
 ## 03 — Museau beige : flotte sur place, ouvre et ferme la gueule, de profil, de face et de dos
 
@@ -76,7 +52,7 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
 
-- il manque : les quatre directions de trois quarts. Créés par l'aperçu : de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même. La planche n'a qu'un profil, l'autre en est le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du gauche
+- il manque : les quatre directions de trois quarts. Créés par l'aperçu : des gouttes de brume, le poing tendu vers la droite ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même. La planche n'a qu'un profil, l'autre en est le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du gauche
 - la planche 11 a : rien en flottant
 - pose neutre : au début 🟢, à la fin 🟢
 
@@ -85,7 +61,7 @@ la planche n'a pas ce qui l'y relie.
 ![Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)](07-coup-de-poing-debout.gif)
 
 - il manque : de dos, rien ; les sept autres directions, créées par l'aperçu : les images du classique, recolorées, avec la crête, les yeux et les sourcils de Dark Bowser
-- la planche 11 a : le même coup, au même rythme (05, sur place)
+- la planche 11 a : le même coup (05, sur place), où les huit poings ne vont pas ensemble
 - pose neutre : au début 🟢, à la fin 🟢
 
 ## 08 — Museau beige : lève la tête, gueule ouverte, puis revient, en flottant (droite, gauche)
@@ -156,7 +132,7 @@ glisse (08), dans les huit directions ; rire (10), la rage (30) ou blessé (33),
 Faite par `recolorer.py`, sans retouche à la main (D-0141). De face, de profil et de trois quarts face, la
 tête est celle de Dark Bowser debout (05), entière : ses yeux, ses dents, ses cornes, sa crinière ; elle suit
 celle du classique, sa gueule ne bouge donc pas quand il marche. De trois quarts face, rien ne dépasse de la
-mâchoire : le poing du fond, quand il se lève, passe dessous, son avant-bras dans l'ombre, noir. De dos, la crête est la
+mâchoire : le poing du fond, quand il se lève, passe dessous, son avant-bras dans l'ombre, bleu sombre. De dos, la crête est la
 sienne, fine. Le corps prend ses couleurs des frames que les deux Bowser ont en commun. Au centre, la vraie
 marche de dos de Dark Bowser, pour comparer à h.
 

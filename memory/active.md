@@ -7,8 +7,8 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 B-0028 : les planches une à une (C-0014@ff8d2779) ; les 1 à 8 faites.
 
-La planche 9 (`dark-bowser.png`), L-0032 : ses cinquièmes retours (D-0148) sont traités, et tous les aperçus corrigés sont sur la page,
-`sources/apercus/dark-bowser/README.md` (D-0150). L'humain les juge quand il veut ; le lot attend ce qu'il en dira.
+La planche 9 (`dark-bowser.png`), L-0032 : ses sixièmes retours (D-0151, D-0153) sont traités, et la page est complète et à jour,
+`sources/apercus/dark-bowser/README.md` (D-0152). L'humain donne son retour dessus ; le lot attend ce qu'il en dira.
 
 La planche 11, finie : ses 40 animations sont dans `assets/bowser`, jouées par leur nom (`animations.js`, ADR-0009), et l'humain
 les a validées (D-0149, L-0034 clos).

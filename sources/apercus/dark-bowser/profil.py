@@ -70,18 +70,16 @@ def flotter(im, rangee, i, bord, fantome, penche):
 
 
 # Quand il ramène le poing, la planche le montre la gueule grande ouverte (g12c, 12 et 13), à demi ouverte (14), puis fermée, 80 ms
-# chacune ; son dos la cachait tant que le poing était tendu : on la voyait s'ouvrir et se fermer d'un trait (D-0148). Ces trois frames
-# prennent la tête de lui qui flotte (g08a), à demi ouverte deux fois, puis presque fermée, celle de la pose neutre : elle ne fait plus
-# que se fermer. Les contours, en px des frames : la tête à poser, celle de la frame 1 de g08a, dont la 2 est à 1 px à droite et a le
-# menton 1 px plus bas ; et par frame, celle qu'elle remplace, la frame de g08a, et de combien la déplacer, l'œil sur l'œil.
-TETE = [(39, 15), (41, 6), (42, 5), (44, 8), (46, 5), (48, 2), (50, 5), (53, 0), (55, 5), (57, 12), (59, 19), (60, 26), (67, 26), (68, 30), (68, 34),
-        (64, 38), (59, 41), (57, 45), (55, 46), (51, 46), (47, 43), (45, 41), (43, 36), (42, 31), (40, 30), (39, 22)]
+# chacune ; son dos la cachait tant que le poing était tendu : on la voyait s'ouvrir et se fermer d'un trait (D-0148). Les deux
+# premières prennent la tête à demi ouverte de lui qui flotte (g08a, 2) ; la dernière, où en plus le bras pendait derrière lui avant de
+# revenir devant d'un coup, laisse la place à la pose neutre (D-0151, apercus.py) : la gueule ne fait plus que se fermer. Les
+# contours, en px des frames : la tête à poser, et par frame celle qu'elle remplace et de combien la déplacer, l'œil sur l'œil.
+TETE = [(40, 15), (42, 6), (43, 5), (45, 8), (47, 5), (49, 2), (51, 5), (54, 0), (56, 5), (58, 12), (60, 19), (61, 26), (68, 26), (69, 30), (69, 34),
+        (65, 38), (60, 41), (58, 45), (56, 46), (52, 46), (48, 43), (46, 41), (44, 36), (43, 31), (41, 30), (40, 22)]
 OUVERTES = {12: ([(43, 28), (43, 15), (45, 8), (48, 10), (51, 5), (54, 7), (57, 2), (59, 8), (61, 16), (61, 22), (62, 29), (67, 29), (69, 31), (69, 37), (66, 41),
-                  (56, 43), (56, 47), (54, 49), (51, 49), (50, 43), (48, 41), (45, 38), (43, 34)], 2, (1, 3)),
+                  (56, 43), (56, 47), (54, 49), (51, 49), (50, 43), (48, 41), (45, 38), (43, 34)], (1, 3)),
             13: ([(41, 26), (41, 15), (42, 8), (43, 7), (46, 9), (49, 4), (52, 7), (55, 2), (57, 9), (58, 16), (60, 28), (66, 28), (67, 31), (67, 36), (63, 41),
-                  (54, 41), (54, 45), (51, 47), (46, 47), (44, 43), (42, 38), (42, 30)], 2, (-1, 2)),
-            14: ([(37, 28), (36, 19), (36, 10), (38, 10), (41, 4), (44, 9), (46, 0), (49, 3), (51, 8), (54, 13), (58, 22), (59, 25), (65, 25), (67, 28), (67, 34),
-                  (62, 39), (59, 44), (57, 47), (48, 47), (45, 44), (43, 40), (42, 34), (40, 31)], 1, (-2, 1))}
+                  (54, 41), (54, 45), (51, 47), (46, 47), (44, 43), (42, 38), (42, 30)], (-1, 2))}
 FENTE = 4          # pixels
 COU = 10           # px au-dessus du cou où la tête le touche
 MENTON = 40        # px : plus bas, dans g08a, la main touche le menton, et n'est pas de la tête
@@ -93,17 +91,16 @@ def dedans(contour, taille):
     return np.asarray(dessin) > 0
 
 
-def fermer(im, k, tetes):
-    """La frame k de g12c, sa gueule moins ouverte (OUVERTES) : la tête d'une des frames de g08a, tetes, à la place de la sienne,
-    derrière la main ; toute autre frame telle quelle."""
+def fermer(im, k, demi):
+    """La frame k de g12c, sa gueule moins ouverte (OUVERTES) : la tête de demi, la frame 2 de g08a, à la place de la sienne, derrière
+    la main ; toute autre frame telle quelle."""
     if k not in OUVERTES:
         return im
-    contour, n, (dx, dy) = OUVERTES[k]
-    neutre = tetes[n - 1]
+    contour, (dx, dy) = OUVERTES[k]
     a, neuve = np.array(im), np.zeros((im.height, im.width, 4), np.uint8)
     vieille = dedans(contour, im.size)
     a[a[..., 3] == 0] = 0
-    b = np.where(dedans([(x + n - 1, y) for x, y in TETE], neutre.size)[..., None], np.array(neutre), 0)
+    b = np.where(dedans(TETE, demi.size)[..., None], np.array(demi), 0)
     b[MENTON:][des_couleurs(b[MENTON:], PEAU + [OMBRE[0][:3], OMBRE[1][:3]])] = 0
     ys, xs = np.nonzero(b[..., 3])
     neuve[ys + dy, xs + dx] = b[ys, xs]
@@ -127,3 +124,33 @@ def fermer(im, k, tetes):
         if len(tache) <= FENTE:
             a[tuple(np.array(tache).T)] = (*NOIR, 255)
     return Image.fromarray(a)
+
+
+# Tant que le poing est tendu vers la droite (g12c, 3 à 11), la planche couche la pointe de brume derrière lui, sans une goutte, quand
+# elle en a partout ailleurs (« le bas n'émet pas de particules pendant le poing », D-0151). Celles de g01:h, qui tombent sous la pointe,
+# y partent derrière elle : il file en avant.
+TENDU = range(3, 12)
+MARGE = 12     # px ajoutés derrière lui
+CHUTE = 0.4    # de combien une goutte descend, par px de recul
+GOUTTE = 4     # pixels, au plus
+
+
+def trainer(im, fantome):
+    """La frame im, MARGE px ajoutés à sa gauche, et derrière sa pointe de brume les gouttes de celle de fantome."""
+    source, sortie = np.array(fantome), np.pad(np.array(im), ((0, MARGE), (MARGE, 0), (0, 0)))
+    source[source[..., 3] == 0] = sortie[sortie[..., 3] == 0] = 0
+    corps, *autres = taches(source[..., 3] > 0)
+    sol = max(y for y, _ in corps)
+    milieu = np.mean([x for y, x in corps if y == sol])
+    pleins = np.argwhere(sortie[..., 3] > 0)
+    bas = pleins[:, 0].max()
+    bout = pleins[pleins[:, 0] >= bas - 3]   # les dernières rangées de la pointe : son bout est à gauche
+    x0, y0 = bout[:, 1].min(), bas - 2
+    for goutte in autres:
+        if len(goutte) <= GOUTTE:
+            y, x = min(y for y, _ in goutte), min(x for _, x in goutte)
+            recul = max(1, y - sol)
+            dx, dy = x0 - 2 - recul - x, y0 + round(CHUTE * recul + (x - milieu) / 2) - y
+            for v, u in goutte:
+                sortie[v + dy, u + dx] = source[v, u]
+    return Image.fromarray(sortie)

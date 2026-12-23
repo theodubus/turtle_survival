@@ -23,7 +23,7 @@ def lire(im):
 
 
 def masque(tache, m):
-    s = np.zeros_like(m)
+    s = np.zeros(m.shape, bool)
     s[tuple(np.array(tache).T)] = True
     return s
 
@@ -76,9 +76,15 @@ def brume(fantome, penche):
     penche px de côté. Et le point du rebord sous lequel elle est."""
     _, (x0, bas) = carapace(fantome)
     pointe = np.zeros_like(fantome)
-    ys = [y for y in range(bas + 1, len(fantome)) if fantome[y, :, 3].any()]
-    for y in ys:
-        pointe[y] = np.roll(fantome[y], round(penche * (y - bas) / 12), 0)
+    dessous = fantome.copy()
+    dessous[:bas + 1] = 0
+    corps, *gouttes = taches(dessous[..., 3] > 0)
+    for y in sorted({y for y, _ in corps}):
+        m = masque([p for p in corps if p[0] == y], pointe[..., 3])
+        pointe[decaler(m, round(penche * (y - bas) / 12), 0)] = dessous[m]
+    for goutte in gouttes:   # d'une pièce : rangée par rangée, elle se cassait en escalier
+        m = masque(goutte, pointe[..., 3])
+        pointe[decaler(m, round(penche * (min(y for y, _ in goutte) - bas) / 12), 0)] = dessous[m]
     large = np.nonzero(fantome[bas + 2, :, 3])[0]
     for j in range(6):
         g, d = large.min() - j, large.max() + j
@@ -103,13 +109,16 @@ def poser(corps, dessous, point):
 # rapprochent, de tant de pixels.
 TETE = [0, 1, 2, 2, 2, 1, 0]
 POINGS = [(0, 0), (1, -1), (2, -2), (2, -3), (2, -2), (1, -1), (0, 0)]
+# Et sa carapace, mesurée sur le classique qui respire de dos (b061_01 de la planche 11, sept images aussi) : elle monte d'un pixel, puis
+# descend de deux et remonte (« la carapace est immobile », D-0151).
+CARAPACE = [0, -1, 0, 1, 0, -1, 0]
 CRETE = 18     # px du haut de la crête au haut de la carapace, debout de dos (g23, frame 1)
 PIQUE = 4      # px de part et d'autre du milieu : la pique du haut de la carapace, devant la tête
 
 
 def flotte(debout, fantomes):
-    """De dos, museau beige, il flotte sur place, en sept frames comme de face : la carapace ne bouge pas, la tête descend
-    derrière elle, les bras montent et rentrent derrière elle. debout : g23, frame 1 ; fantomes : les quatre frames de g01:h."""
+    """De dos, museau beige, il flotte sur place, en sept frames comme de face : la carapace monte et descend, la pointe de brume
+    avec elle, la tête descend derrière elle, les bras montent et rentrent derrière elle. debout : g23, frame 1 ; fantomes : les quatre frames de g01:h."""
     im = lire(debout)
     corps = sans_jambes(im)
     dedans, (x, y) = carapace(im)
@@ -122,13 +131,14 @@ def flotte(debout, fantomes):
     bras = [cote & (xx < x), cote & (xx > x)]
     coque = np.where((plein & ~tete & ~bras[0] & ~bras[1])[..., None], corps, 0)
     images = []
-    for i, (t, (dx, dy)) in enumerate(zip(TETE, POINGS)):
+    for i, (t, (dx, dy), c) in enumerate(zip(TETE, POINGS, CARAPACE)):
         toile = np.zeros_like(corps)
         for m, ex, ey in ((tete, 0, t), (bras[0], dx, dy), (bras[1], -dx, dy)):
             piece = decaler(np.where(m[..., None], corps, 0), ex, ey)
             toile[piece[..., 3] > 0] = piece[piece[..., 3] > 0]
-        toile[coque[..., 3] > 0] = coque[coque[..., 3] > 0]
-        images.append(poser(toile, brume(lire(fantomes[i % 4]), 0), (x, y)))
+        dos = decaler(coque, 0, c)
+        toile[dos[..., 3] > 0] = dos[dos[..., 3] > 0]
+        images.append(poser(toile, brume(lire(fantomes[i % 4]), 0), (x, y + c)))
     return images
 
 

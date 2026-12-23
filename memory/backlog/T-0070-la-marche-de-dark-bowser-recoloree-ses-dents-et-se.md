@@ -36,6 +36,10 @@ classique a le reflet et les clous du bracelet du fond ; et ce que `degager` et 
 Fait le même jour (J-2026-12-23-I) : sous la mâchoire, l'avant-bras du fond est noir, sans point gris (`noircir`, dans `recolorer.py`). En place sur la page ; attend que l'humain la revoie, avec
 toute la page (D-0149).
 
+L'humain, sur celle-ci (D-0151) : « toujours un bout gris, si tu n'arrives pas a l'identifier, je peux te donner la frame ». Pris pour ce bout : l'avant-bras du fond, tout
+noir (41, 41, 41) depuis D-0148, un bloc carré à droite du menton, images 1, 2, 9, 10 et 16 ; il est maintenant bleu sombre, avec son trait (`ombrer`, dans `recolorer.py`). Si ce n'est pas
+lui, lui demander la frame.
+
 ## Fait quand
 
 - [x] dans les huit directions, image par image, les dents et les yeux de la marche recolorée sont ceux des têtes de Dark Bowser de la planche 9, comparés côte à côte ; l'œil ne clignote plus
