@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0150-changer-trois-tests-de-la-planche-9-et-remplacer-s.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "theodubus"
+date = "2026-12-23"
+canal = "conversation"
+citation = "Je valide D0150\nMets tous les nouveaux appercus corrigés dans la page des appercus, je jugerai apres"
+empreinte = "sha256:e2c552485802fd1f871ecf1e6a7ad9bb7dbe55f005d8891c382a7829fd78d1bc"

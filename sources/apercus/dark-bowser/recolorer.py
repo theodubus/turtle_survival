@@ -143,6 +143,7 @@ RAIES = 3                      # px d'une raie du ventre à l'autre
 CONTOUR = [(0, 0, 0), (74, 74, 74)]   # le contour du classique, et son gris vers le dehors
 MENTON = 5
 GUEULE = 6                     # px du bas du menton à la gueule, de trois quarts : la hauteur de la mâchoire
+GRIS_HAUT = 2                  # px au-dessus du bas du menton : là où l'avant-bras commence
 DEDANS = 0.8                   # la part d'une tache de couleur dans la tête debout, au moins, pour qu'elle soit de la tête
 BOUT = 12                      # pixels : un bout de main plus petit que ça, sous le menton, ne se lit pas comme une main
 DEVANT = 12                    # pixels du bras sur la tête, au moins, pour qu'il passe devant
@@ -289,6 +290,17 @@ def degager(im, sortie, posee, visage):
             sortie[dessous:dessous + plein[0], x] = (*NOIR, 255)
 
 
+def noircir(sortie, posee):
+    """De trois quarts, sous la mâchoire, l'avant-bras du fond est dans l'ombre, noir : le reflet et les clous gris que son bracelet
+    a chez le classique y restaient en points, et dépassaient du menton (« gris foncé maintenant », D-0148). Un coin du trait,
+    adouci en gris contre le vide, reste."""
+    bas = np.nonzero(posee.any(1))[0].max()
+    sous = np.zeros_like(posee)
+    sous[bas - GRIS_HAUT:bas + GUEULE, int(np.nonzero(posee[bas - GUEULE])[0].mean()):] = True
+    coin = sum(cotes(sortie[..., 3] == 0)) >= 2
+    sortie[sous & ~posee & ~coin & des_couleurs(sortie, [CONTOUR[1]])] = (*NOIR, 255)
+
+
 def creer(im, votes, piece, rouge_debout, debout, tetes=None, direction=None):
     """La frame du classique aux couleurs de Dark Bowser. Sa crinière noire (piece) se pose où était la rouge, dont rien ne
     reste autour : la sienne est plus fine. Avec tetes, celle de Dark Bowser et celle du classique debout, c'est toute la tête
@@ -339,6 +351,8 @@ def creer(im, votes, piece, rouge_debout, debout, tetes=None, direction=None):
         bleuir(im, sortie, votes)
         degager(im, sortie, posee, visage)
     sortie[posee & ~devant] = neuve[posee & ~devant]
+    if direction == "bd":
+        noircir(sortie, posee)
     # un trou d'un seul pixel entre deux traits, comme entre le poing et la patte de trois quarts, passe en point blanc
     vide = sortie[..., 3] == 0
     sortie[vide & (sum(cotes(vide)) == 0)] = (*NOIR, 255)

@@ -25,6 +25,8 @@ sont 08 à 14 d'aujourd'hui (08, rugir, séparé en 10 et 11).
 Le 23 décembre (D-0149) : « pour les appercus, je les validerai tous d'un coup quand ça sera bon ». Ne plus lui redemander, tour après tour, ceux dont il
 n'a rien dit : attendre que les retours en cours soient traités (L-0032), puis poser la question une fois, pour toute la page, avec quoi extraire.
 
+Le même jour, les retours en cours traités (D-0148) et D-0150 validée, tous les aperçus corrigés sont sur la page (J-2026-12-23-K) : elle attend qu'il la juge, d'un coup.
+
 ## Fait quand
 
 - [ ] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : ouvert · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073 · utilisation-début : 1 % @ 2026-12-23T13:00:00Z, 58 % @ 2026-12-28T14:00:00Z
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073 · utilisation-début : 62 % @ 2026-12-23T13:00:00Z, 66 % @ 2026-12-28T14:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -17,6 +17,8 @@ les défauts, sur ces mêmes aperçus.
 
 Le 23 décembre, cinquième tour (D-0148) : T-0064 et T-0070 reprennent, avec T-0072 et T-0073, les images à créer pour 06 et 07. L'humain demande que ce soit dans une
 session neuve, programmée.
+
+Le même jour, D-0150 validée, tous les aperçus corrigés sont sur la page : le lot attend que l'humain la juge (T-0065).
 
 ## Revues
 
@@ -66,4 +68,18 @@ Commits : 11744ac..b5263e0
 Commits : e58aa51..8a8526b
 - Bloquant : 06 de dos gardait un bout de jambe sous la carapace, deux images, et la pique de la queue sur le rebord blanc
 - Bloquant : la page disait encore que le poing levé passe sous la mâchoire sans son avant-bras, que le lot remet
+- Ouvre : rien
+
+### Passe 8 — 2026-12-23
+
+Commits : 7134ffa..167880d
+- Bloquant : 06 vers la droite, au retour du poing, la gueule s'ouvrait encore un peu sur la dernière image retouchée
+- Bloquant : 06 vers la gauche gardait un bout de jambe à côté de la brume, sur trois frames
+- Bloquant : 06 vers la droite, un trou de deux pixels entre le menton et la main
+- Bloquant : aucun test ne montrait que 07, de dos, est inchangé
+- Ouvre : rien
+
+### Passe 9 — 2026-12-23
+
+Commits : 12f8db0..73d465e
 - Ouvre : rien
