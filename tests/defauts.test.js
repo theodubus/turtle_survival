@@ -755,7 +755,8 @@ describe('le chercheur de défauts des aperçus', () => {
     it('en 06, de trois quarts face, rien d’une jambe ne sort du ventre ni ne pend sous le poing qui se lève (D-0157)', () => {
         const [peau, ventre] = [new Set([0x4162bd, 0x627bc5]), (p) => p >= 0 && (p >> 16) > (p & 255) + 10];
         for (const [direction, sens] of [['bg', -1], ['bd', 1]]) {
-            for (const im of entre(direction, 240, 880)) {
+            // il arme, puis revient ; le poing tendu, le ventre passe derrière le bras
+            for (const im of [...entre(direction, 240, 1040), ...entre(direction, 1760, 2000)]) {
                 const { l, pixels, t } = im;
                 const [, y0] = oeil(im).map(Math.round);
                 const bleus = [];
@@ -766,6 +767,11 @@ describe('le chercheur de défauts des aperçus', () => {
                     for (let x = (sens > 0 ? Math.max(...beiges) : Math.min(...beiges)) + sens; x >= 0 && x < l && pixels[y * l + x] >= 0; x += sens) if (peau.has(pixels[y * l + x])) bleus.push([x, y - y0]);
                 }
                 expect(bleus, `${direction}, à ${t} ms`).toEqual([]);
+                // en bd, c'est le poing proche qui se lève : dessous, le haut d'une cuisse, éclairé, contre l'ombre du bas du corps
+                if (direction !== 'bd') continue;
+                const ombre = new Set([0x294173, 0x183152]);
+                const cuisse = [...pixels].flatMap((p, n) => (p === 0x627bc5 && n >= (y0 + 27) * l && [n - 1, n + 1, n + l].some((v) => ombre.has(pixels[v])) ? [[n % l, Math.floor(n / l) - y0]] : []));
+                expect(cuisse, `${direction}, à ${t} ms, sous le poing`).toEqual([]);
             }
         }
     });

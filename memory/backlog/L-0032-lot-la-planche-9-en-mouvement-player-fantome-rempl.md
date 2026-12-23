@@ -118,3 +118,9 @@ Commits : ff8588b..12be9b3
 - Bloquant : `transitions.py` plantait sur les seize cases de 05, posées sur la grille sans la pose debout qui les encadre ; aucun test ne le lance
 - Bloquant : D-0156 taisait un glissement nouveau, `06 glisse 3`, la diagonale haut-droite pendant l'armement ; supprimé, la liste de la demande est exacte
 - Ouvre : rien
+
+### Passe 14 — 2026-12-23
+
+Commits : d07095b..91c6442
+- Bloquant : en bd, un reste de cuisse sous le poing proche, celui qui se lève, et le test regardait sous l'autre
+- Ouvre : rien
