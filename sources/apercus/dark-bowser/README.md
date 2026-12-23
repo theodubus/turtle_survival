@@ -4,8 +4,7 @@ Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-00
 correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser
 classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).
 
-Les traits bleus se croisent au milieu de Dark Bowser ; debout, 32 px au-dessus de ses pieds, là où le
-jeu le centrera. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
+Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04 et 12, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴
 la planche n'a pas ce qui l'y relie.
 
 ## 01 — Visage blanc : flotte sur place, dans les huit directions
@@ -48,13 +47,13 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : la respiration, debout, huit directions (03)
 - pose neutre : c'en est une, debout
 
-## 06 — Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)
+## 06 — Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)
 
-![Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
+![Museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
 
-- il manque : les quatre directions de trois quarts. Créés par l'aperçu : le poing tendu, des gouttes de brume, les mêmes à droite et à gauche ; de dos, 07 sans les jambes, sur la brume de 01 ; vers la gauche, le coup du classique, qui frappe du bras droit, celui du fond, recoloré de même, sur la traîne de la droite, en miroir. La planche n'a qu'un profil, l'autre en est le miroir et changeait de bras : est gardé celui vers la droite, du bras droit aussi, comme de dos. De face, elle frappe du gauche
+- il manque : rien. La planche n'a que le profil et la face ; créés par l'aperçu : de dos et de trois quarts, le coup du classique, recoloré, sans les jambes, sur la brume de 01 ; vers la gauche, le sien aussi, qui frappe du bras droit, celui du fond : la planche n'a qu'un profil, l'autre en est le miroir et changeait de bras ; le poing tendu, la brume étirée et ses gouttes, à l'opposé du coup : de trois quarts face, il en cache une partie ; de face, tout. Partout il frappe du droit, sauf de face, où la planche frappe du gauche
 - la planche 11 a : rien en flottant
-- pose neutre : au début 🟢, à la fin 🟢
+- pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; b : au début 🟢, à la fin 🟢
 
 ## 07 — Museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)
 
@@ -104,17 +103,25 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : rien de pareil
 - pose neutre : au début 🟡, à la fin 🟢
 
-## 13 — Museau beige : se met en boule à pics et roule, quatre directions
+## 13 — Museau beige : la boule à pics, qui roule, dans les huit directions
 
-![Museau beige : se met en boule à pics et roule, quatre directions](13-carapace-a-pics.gif)
+![Museau beige : la boule à pics, qui roule, dans les huit directions](13-boule-a-pics.gif)
 
-- il manque : rouler de trois quarts ; se mettre en boule ailleurs que de face ; en sortir, joué à l'envers
-- la planche 11 a : les mêmes images, dans les huit directions : rouler en boule (14), se mettre en boule (15, la culbute)
-- pose neutre : h : au début 🔴, à la fin 🔴 ; g : au début 🔴, à la fin 🔴 ; d : au début 🔴, à la fin 🔴 ; b : au début 🟡, à la fin 🟡
+- il manque : se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées
+- la planche 11 a : les mêmes images, dans les huit directions : rouler en boule (14)
+- pose neutre : 🔴
 
-## 14 — La petite boule à pics qui tourne, deux séries
+## 14 — Museau beige : culbute, roulé sur lui-même, dans les huit directions
 
-![La petite boule à pics qui tourne, deux séries](14-petite-boule-a-pics.gif)
+![Museau beige : culbute, roulé sur lui-même, dans les huit directions](14-culbute.gif)
+
+- il manque : le passage à la boule (13), une autre animation. La planche ne l'a que de face ; de dos, les mêmes images, la tête en bas ; ailleurs, créé par l'aperçu : celles du classique, recolorées, où la crête garde la forme de sa crinière
+- la planche 11 a : les mêmes images, dans les huit directions : la culbute (15)
+- pose neutre : 🟡
+
+## 15 — La petite boule à pics qui tourne, deux séries
+
+![La petite boule à pics qui tourne, deux séries](15-petite-boule-a-pics.gif)
 
 - il manque : rien
 - la planche 11 a : —
@@ -143,3 +150,10 @@ marche de dos de Dark Bowser, pour comparer à h.
 
 Il rebondit chez les deux : en cinq images, il descend de 5 px, puis remonte de 3 en une seule. Les raies sont aux
 mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.
+
+## Le coup de poing du Bowser classique, corrigé comme 07
+
+<img src="../bowser-overworld/05-coup-de-poing.gif" alt="Coup de poing du Bowser classique, glissé, puis sur place, dans les huit directions">
+
+C'est 05 de la planche 11 : en haut glissé, en bas sur place. En b et bd, le pied qui le porte reste posé ; ailleurs, il fait
+un vrai pas, un pied posé pendant que l'autre avance.

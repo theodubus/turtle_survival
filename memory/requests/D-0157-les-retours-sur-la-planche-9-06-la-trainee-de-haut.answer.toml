@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0157-les-retours-sur-la-planche-9-06-la-trainee-de-haut.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "6 :\nhaut : la trainée part en diagonale \nHd et hg : il manque pas un bout de ventre au moment ou il lève le coude ?\nBd : effet bizarre sous le poing au moment de lever le poing avant le coup\nBg : un artefact bizarre bleu sort du ventre juste avant de lever le poing\nBg et bd : la trainée part sur le côté alors qu'elle devrait davantage partir derrière, un peu cachée par le personnage lui meme ducoup \n\n13 : tu saurais la faire dans toutes les directions ? (En te servant des frames bowser classique si ça t'aide)"
+empreinte = "sha256:252a988f482feecd47ebe6439a33d056d5e455ae8a303ec991a8d2ef2208b51b"

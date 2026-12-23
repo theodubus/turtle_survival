@@ -27,6 +27,11 @@ n'a rien dit : attendre que les retours en cours soient traités (L-0032), puis 
 
 Le même jour, les retours en cours traités (D-0148) et D-0150 validée, tous les aperçus corrigés sont sur la page (J-2026-12-23-K) : elle attend qu'il la juge, d'un coup.
 
+Le même jour, huitième tour (D-0155) : l'essai, la marche recolorée, lui convient (« c'est parfait »), et 06 est « tres bien ». Il ne dit rien de 01, 02, 04, 08 à 12 et de la petite boule. Les aperçus sont
+quinze : 13 est la boule, 14 la culbute, 15 la petite boule.
+
+Le même jour, dixième tour (D-0159) : la boule est « bien ». Il demande si 08 et 09 sont deux animations : c'est le même geste, 09 le continue (J-2026-12-23-Z) ; à lui de dire si elles n'en font qu'une.
+
 ## Fait quand
 
 - [ ] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance

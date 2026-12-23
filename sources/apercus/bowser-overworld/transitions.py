@@ -20,7 +20,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 # les fonctions d'apercus.py, sans ce qu'il fait lancé seul (écrire les GIF)
 source = open(os.path.join(ICI, "apercus.py")).read()
 sys.argv = ["apercus.py", A, tempfile.gettempdir()]   # apercus.py veut un dossier de sortie
-G = {"__name__": "transitions"}
+G = {"__name__": "transitions", "__file__": os.path.join(ICI, "apercus.py")}
 exec(compile(source, "apercus.py", "exec"), G)
 R = 5             # px : le calage cherché autour des pieds
 TOILE = 120       # px : la toile où chaque sprite se pose, ses pieds au bas, au milieu

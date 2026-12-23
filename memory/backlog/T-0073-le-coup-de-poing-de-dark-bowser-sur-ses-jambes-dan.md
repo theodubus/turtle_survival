@@ -19,6 +19,9 @@ direction. Ici, chaque frame dure ce qu'il faut pour que les huit partent, soien
 L'humain, sur 07 (D-0154) : à gauche, « effet bizarre au niveau des jambes pendant le coup, pb de coloration ? » Oui : la jambe du fond passait du bleu nuit au bleu clair et revenait. Plus de grande tache de bleu
 nuit, dans aucune direction (`eclaircir`, `poing.py`, J-2026-12-23-Q).
 
+L'humain, sur 07 (D-0155) : « b et bd ont leurs pieds qui se deplacent pendant le coup ». Chaque image prend la place que le classique corrigé lui donne (T-0074), de dos compris. D-0156 validée,
+il est à sa place (J-2026-12-23-V).
+
 ## Fait quand
 
 - [x] l'aperçu 07 montre le coup de poing dans les huit directions, les huit poings aux mêmes instants (D-0151), dos inchangé ; un test le montre

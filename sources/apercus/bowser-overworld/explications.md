@@ -4,7 +4,7 @@ Ce qui vaut pour tous les aperçus de [la page des aperçus](README.md).
 
 Faits par `apercus.py` (L-0033, T-0066), hors de `assets/` : ce que la planche permet de faire,
 une action par GIF, ses directions dedans. La page ne montre que ce qui est peut-être encore à
-retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [01](01-marche.gif) (D-0135), [02](02-debout.gif) (D-0135), [03](03-respire.gif) (D-0135), [04](04-nage.gif) (D-0138), [04 bis](04bis-entre-et-sort-de-la-nage.gif) (D-0140), [05](05-coup-de-poing.gif) (D-0140), [06](06-souffle-de-feu.gif) (D-0140), [07](07-saute.gif) (D-0114), [07 bis](07bis-saute-plus-longtemps.gif) (D-0135), [08](08-carapace.gif) (D-0138), [09](09-carapace-culbute.gif) (D-0135), [10](10-rit.gif) (D-0122), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [14](14-boule-a-pics.gif) (D-0114), [15](15-culbute.gif) (D-0135), [16](16-tombe-du-ciel.gif) (D-0119), [17](17-se-releve.gif) (D-0119), [18](18-pousse.gif) (D-0135), [19](19-poings-serres.gif) (D-0136), [20](20-tire-arc-boute.gif) (D-0135), [21](21-avale-une-boule.gif) (D-0121), [22](22-avale-une-carapace.gif) (D-0135), [23](23-bouffees-de-profil.gif) (D-0136), [24](24-pleure.gif) (D-0120), [25](25-joint-les-mains-et-ricane.gif) (D-0120), [26](26-bras-croises.gif) (D-0120), [27](27-tend-le-bras.gif) (D-0120), [28](28-parle.gif) (D-0121), [29](29-boxe.gif) (D-0121), [30](30-poing-au-ciel-et-rage.gif) (D-0137), [31](31-grand-coup-de-poing.gif) (D-0120), [32](32-saute-sur-place.gif) (D-0121), [33](33-blesse.gif) (D-0121), [34](34-regarde-a-gauche-et-a-droite.gif) (D-0120), [35](35-se-tourne-et-crie.gif) (D-0121), [36](36-rugit-bras-ecartes.gif) (D-0138), [37](37-se-gonfle-et-se-tourne.gif) (D-0122), [38](38-etale-se-redresse-et-boude.gif) (D-0138).
+retravailler (C-0022) ; validés, leurs GIF restent dans ce dossier : [00](00-calage.gif) (D-0110), [01](01-marche.gif) (D-0135), [02](02-debout.gif) (D-0135), [03](03-respire.gif) (D-0135), [04](04-nage.gif) (D-0138), [04 bis](04bis-entre-et-sort-de-la-nage.gif) (D-0140), [06](06-souffle-de-feu.gif) (D-0140), [07](07-saute.gif) (D-0114), [07 bis](07bis-saute-plus-longtemps.gif) (D-0135), [08](08-carapace.gif) (D-0138), [09](09-carapace-culbute.gif) (D-0135), [10](10-rit.gif) (D-0122), [11](11-tombe-a-plat-ventre.gif) (D-0119), [12](12-livre.gif) (D-0119), [13](13-leve-le-poing.gif) (D-0119), [14](14-boule-a-pics.gif) (D-0114), [15](15-culbute.gif) (D-0135), [16](16-tombe-du-ciel.gif) (D-0119), [17](17-se-releve.gif) (D-0119), [18](18-pousse.gif) (D-0135), [19](19-poings-serres.gif) (D-0136), [20](20-tire-arc-boute.gif) (D-0135), [21](21-avale-une-boule.gif) (D-0121), [22](22-avale-une-carapace.gif) (D-0135), [23](23-bouffees-de-profil.gif) (D-0136), [24](24-pleure.gif) (D-0120), [25](25-joint-les-mains-et-ricane.gif) (D-0120), [26](26-bras-croises.gif) (D-0120), [27](27-tend-le-bras.gif) (D-0120), [28](28-parle.gif) (D-0121), [29](29-boxe.gif) (D-0121), [30](30-poing-au-ciel-et-rage.gif) (D-0137), [31](31-grand-coup-de-poing.gif) (D-0120), [32](32-saute-sur-place.gif) (D-0121), [33](33-blesse.gif) (D-0121), [34](34-regarde-a-gauche-et-a-droite.gif) (D-0120), [35](35-se-tourne-et-crie.gif) (D-0121), [36](36-rugit-bras-ecartes.gif) (D-0138), [37](37-se-gonfle-et-se-tourne.gif) (D-0122), [38](38-etale-se-redresse-et-boude.gif) (D-0138).
 
 **Les transitions.** Sous chaque aperçu, un tableau disposé comme la grille de ses cases (le GIF
 passe à la ligne celles qui ne tiennent pas dans 720 px, en 36) : dans
@@ -23,7 +23,7 @@ joue. Chaque case est centrée sur le centre des pixels pleins de Bowser, sa mas
 milieu de sa boîte, qu'un bras tendu élargit : dans une action, Bowser tel qu'il commence ; dans
 une boucle, en moyenne sur toutes ses frames. En 10, 21 et 22, où il tient quelque chose devant
 lui, la case est centrée sur ses pieds : l'objet ne compte pas (D-0114). Ses pieds sont sur le bas
-de la case, sauf en 09, où la carapace qui culbute en l'air est centrée en hauteur sur le repère
+de la case, sauf en 05, centré en hauteur sur son corps debout, et en 09, où la carapace qui culbute en l'air l'est sur le repère
 du centre.
 
 Un aperçu ne dépasse pas 720 px de large, pour que la page ne le réduise pas : son titre et ses
@@ -50,7 +50,10 @@ hg, de même, la frame 2, le bras levé (D-0137). Dans
 vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134). Aucune image du GIF ne dure moins de 20 ms : les
 navigateurs jouent à 100 ms une image de 10 ms (D-0116).
 
-En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le
+En 05, chaque image est où la planche la met, sur la grille de 115 × 81 px où elle range tout le coup : un
+pied reste posé pendant que l'autre fait un pas ; en b et bd, où il n'y a pas de pas et où ses deux
+pieds glissaient, celui qui le porte est tenu en place. Il y est centré en hauteur sur son corps debout, et non par
+ses pieds : de face, plus ramassé, il paraissait trop bas (D-0155). En 07 bis, l'envol et le
 haut du saut partent du sol, et seul l'aperçu les soulève ; en 20, la dernière case (tête rejetée)
 se cale par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120,
 D-0121) ; en 30, chaque case se cale par les griffes du pied de devant, que la planche fait glisser

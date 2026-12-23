@@ -242,3 +242,12 @@ ailleurs ; et l'image, que le dépôt ne garde qu'une fois, au pixel près, les
 animations qui s'en servent la désignant. Aucune animation ne se retire donc
 pour cause de doublon. Vaut pour toutes les planches, à l'extraction dans
 `assets/`.
+
+## C-0025 — La page donnée à l'humain montre tous les aperçus de la planche, à jour, jamais les seuls refaits à part
+
+> statut : en vigueur · source : J-2026-12-23-U · date : 2026-12-23
+
+> « J'ai deja dit plusieurs fois que je veux la page avec tous les appercus, pas juste ceux refaits »
+
+Il l'avait dit dans D-0149 (« je les validerai tous d'un coup ») et D-0152 (« quand le readme complet des appercus sera a jour »). Un seul lien, le README de la planche, où chaque aperçu est là dans sa dernière version, même quand un test attend
+encore sa réponse : la nouvelle version s'y montre, l'ancienne repliée dessous. C-0022@803b3c10 reste : seul ce qu'il a validé sort de la page ; la planche 9 se valide d'un coup, tout y reste donc jusque-là.

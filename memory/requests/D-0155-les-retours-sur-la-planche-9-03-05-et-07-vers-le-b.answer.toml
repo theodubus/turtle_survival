@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0155-les-retours-sur-la-planche-9-03-05-et-07-vers-le-b.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "3 bas et 5 bas : j'ai l'impression qu'ils sont pas centrés verticalement (l'un trop haut et l'autre trop bas) c'est le cas ? Aussi 7 bas meme impression \n\n6 c'est tres bien, tu pourrais meme rajouter des particules qui prennent l'inertie pour \"haut\" car j'aime beaucoup l'effet que ça fait pour gauche et droite \nTu pourrais aussi me faire les versions diagonales ?\n\n7 : b et bd ont leurs pieds qui se deplacent pendant le coup, je viens de voir c'est aussi le cas pour bowser classique il faut tout me refaire valider \n\n13 bas : y'a vraiment une transition entre bowser boule et bowser qui tourne en rond ? Ou c'est deux animations differentes ?\n\nEssai : c'est parfait rien a redire, le bout gênant a disparu"
+empreinte = "sha256:85f4e236d388e14243f45e110bfbb2cd1236f8032fb69a505123f9825d266670"

@@ -21,7 +21,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 # les fonctions d'apercus.py, sans ce qu'il fait lancé seul (écrire les GIF)
 source = open(os.path.join(ICI, "apercus.py")).read()
 sys.argv = ["apercus.py", A, tempfile.gettempdir()]   # apercus.py veut un dossier de sortie
-G = {"__name__": "doublons"}
+G = {"__name__": "doublons", "__file__": os.path.join(ICI, "apercus.py")}
 exec(compile(source, "apercus.py", "exec"), G)
 PRESQUE = 0.9     # la part des pixels pareils sur l'union des deux sprites
 DECALAGE = 1      # px
@@ -41,9 +41,6 @@ def frames_de(morceaux, fichier):
             continue
         nom = G["sur_la_planche"](nom)   # les retouches de « retouche: » (06, b et h) ne font pas une autre frame
         n = len(G["rangee"](nom))
-        if "tenue" in (debut, fin):
-            t = G["tenue"](G["rangee"](nom))
-            debut, fin = (t + 1, None) if debut == "tenue" else (debut, t)
         for i in range(debut or 1, (fin or n) + 1):
             if (nom, i) not in vues and (nom, i) not in RACCORDS | G["EMPRUNTS"].get(fichier, set()):
                 vues.append((nom, i))

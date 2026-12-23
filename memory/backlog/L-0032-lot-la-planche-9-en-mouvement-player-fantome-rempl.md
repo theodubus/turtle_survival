@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073 · utilisation-début : 3 % @ 2026-12-23T17:00:00Z, 0 % @ 2026-12-28T02:00:00Z
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076 · utilisation-début : 4 % @ 2026-12-23T22:10:00Z, 13 % @ 2026-12-28T02:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -23,6 +23,14 @@ Le même jour, D-0150 validée, tous les aperçus corrigés sont sur la page : l
 Le même jour, sixième tour (D-0151) traité et D-0152 validée : la page est complète, le lot attend le retour de l'humain (T-0065).
 
 Le même jour, septième tour (D-0154) traité : le lot attend de nouveau le retour de l'humain (T-0065).
+
+Le même jour, huitième tour (D-0155) traité, avec T-0074, le même coup de poing chez le classique ; T-0070 close. D-0156 attend l'humain, pour un test, et le lot son retour (T-0065).
+
+Le même jour, neuvième tour (D-0157), D-0156 validée : le lot reprend, avec 06 (T-0072) et la boule dans les huit directions (T-0075).
+
+Neuvième tour traité (J-2026-12-23-W) : le lot attend D-0158, pour un test, et le retour de l'humain (T-0065).
+
+Dixième tour (D-0159), D-0158 validée et T-0075 close : 06 (T-0072) et la culbute dans les huit directions (T-0076), traités (J-2026-12-23-Z) ; le lot attend le retour de l'humain (T-0065), et ce qu'il fait de 08 et 09.
 
 ## Revues
 
@@ -104,4 +112,24 @@ Commits : 14526e4..1eaa872
 
 Commits : f9f412d..c884e11
 - Bloquant : 06 passait de 588 à 762 px de large, au-delà des 720 de la page, par une goutte trop loin derrière la traîne
+- Ouvre : rien
+
+### Passe 13 — 2026-12-23
+
+Commits : ff8588b..12be9b3
+- Bloquant : `transitions.py` plantait sur les seize cases de 05, posées sur la grille sans la pose debout qui les encadre ; aucun test ne le lance
+- Bloquant : D-0156 taisait un glissement nouveau, `06 glisse 3`, la diagonale haut-droite pendant l'armement ; supprimé, la liste de la demande est exacte
+- Ouvre : rien
+
+### Passe 14 — 2026-12-23
+
+Commits : d07095b..91c6442
+- Bloquant : en bd, un reste de cuisse sous le poing proche, celui qui se lève, et le test regardait sous l'autre
+- Ouvre : rien
+
+### Passe 15 — 2026-12-23
+
+Commits : fe12a49..cc79c1b
+
+- Bloquant : en 06, bg, le clou et le bord droit du bracelet du poing qui ne frappe pas disparaissaient encore une image sur deux ; la protection s'arrêtait à la main, et le test ne cherchait que de la peau nue
 - Ouvre : rien

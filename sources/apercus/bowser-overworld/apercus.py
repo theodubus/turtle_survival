@@ -12,11 +12,12 @@
 # Des sprites qui se touchent sur la planche ne font qu'une composante, donc une seule cellule de
 # la recette et une seule frame : le script les sépare (JOINTES), la recette et ses tests restent
 # tels quels.
-import itertools, json, math, os, sys
+import functools, itertools, json, math, os, sys
 from collections import deque
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 A, OUT = sys.argv[1], sys.argv[2]
+ICI = os.path.dirname(os.path.abspath(__file__))
 QUELS = sys.argv[3:]   # sans rien, tous les GIF ; sinon ceux dont le nom commence ainsi
 os.makedirs(OUT, exist_ok=True)
 FOND = (236, 232, 222, 255)
@@ -63,6 +64,10 @@ VOL = {"09-carapace-culbute"}
 # le champignon qu'il tient à gauche comptant dans sa masse). De face, ses pieds sont sous son milieu : quand il
 # ne tient rien (b039_05), la masse et les pieds tombent sur la même colonne.
 PAR_LES_PIEDS = {"10-rit", "21-avale-une-boule", "22-avale-une-carapace"}
+# Ce que la case centre en hauteur sur le corps debout, sa masse sur le repère du centre, et non par ses pieds : de face, il est plus
+# ramassé, sa masse 28 px au-dessus de ses pieds, et 32 ou 33 ailleurs, et il y paraissait trop bas (« pas centrés verticalement », D-0155). Le
+# jeu, lui, le pose toujours par ses pieds (recette.py).
+PAR_LE_CORPS = {"05-coup-de-poing"}
 # fois=REMPLIR : dans une action, une case qui boucle se répète autant qu'elle tient dans la plus longue des
 # autres cases, au lieu de tenir sa dernière image (30, les rages seules, D-0136 ; l'ancien 14, D-0115, supprimé en D-0120)
 REMPLIR = "remplir"
@@ -88,7 +93,8 @@ def T(rangee, debut=None, fin=None, envers=False, fois=1, suit=False, retour=Fal
     l'autre (05, D-0116 : le corps qui pivote au moment du poing tirait le calage vers le haut). Avec sol sans suit, la
     rangée garde ses places, et la première frame du morceau se pose sur la dernière frame posée, son bas sur le bas de
     l'autre (08 : il s'accroupit, puis rentre dans sa carapace). Avec sol et cale, le morceau se pose sur la première frame de la
-    case, et non sur la dernière posée : ses pieds retombent là d'où ils sont partis (04 bis)."""
+    case, et non sur la dernière posée : ses pieds retombent là d'où ils sont partis (04 bis). cale peut valoir « grille » : chaque
+    frame est où la planche la met, dans le pas de ses rangées (sur_la_grille, 05)."""
     return (rangee, debut, fin, envers, fois, suit, retour, cale, leve, sol)
 
 
@@ -188,11 +194,26 @@ MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les directions de gauche, miroir
 # transitions.py ni doublons.py ne les comptent comme les siennes.
 EMPRUNTS = {"06-souffle-de-feu": {(r, i) for avant, apres in PONTS.values() for r, i in avant + apres if not r.startswith("cree:")},
             "08-carapace": {(R(42, k + 1), i) for k, d in enumerate(HUIT) for i in range(1, ACCROUPI.get(d, 1) + 1)}}
-# 05 : les directions où le coup de poing se cale par le bas (sol), ses pieds sur le sol ; en g et bg, le calage au plus
-# près les faisait monter de 4 à 9 px pendant le poing (D-0116). Pas ailleurs : en hd, la planche dessine pendant le poing
-# la semelle du pied arrière 5 à 11 px plus bas que les pieds au repos, et le calage par le bas soulevait tout le corps
-# d'autant (la revue, passe 9) ; l'humain disait le côté droit sans défaut
-POSES = {"g", "bg"}
+# 05 : la planche range tout le coup de poing (b016_01 à b016_48) au pas de PAS px, en x et en y : dans son pas, chaque image a
+# gardé la place qu'elle a dans le jeu. La recette d'aperçu, elle, découpe chaque rangée à un pas un peu différent (112 à 117 px), et
+# Bowser semblait avancer de 1 à 2 px par image (D-0110) ; calées l'une sur l'autre pour l'arrêter, au mieux de leur superposition,
+# les images gardaient le corps en place, et les pieds glissaient dessous (« leurs pieds se déplacent pendant le coup », D-0155).
+# Au vrai pas, le coup part et revient au même point à 3 px près, le poing tendu ne bouge pas, et un pied reste posé pendant que l'autre fait un pas.
+PAS = (115, 81)
+COUP_DE_POING = 699   # px : le haut de la rangée b016_01
+# Sauf en b et bd : Bowser n'y fait pas de pas, et ses deux pieds glissent ensemble dans le jeu aussi, de 6 px vers le haut de face,
+# de 12 px vers l'avant de trois quarts. Par image, de combien la ramener pour que le pied qui le porte reste posé : de face, celui
+# de droite ; de trois quarts, celui de devant.
+APPUIS = {(f"b016_{r:02d}", i): ou for lignes in (
+    # b : ses griffes, le même dessin partout, au même pixel
+    {(5, 29): [(1, 1), (0, 0), (0, 0), (-1, 0), (-2, 0), (-2, 0), (-2, 0), (-2, 0)], (13,): [(-2, 0)] * 7 + [(-1, 1), (0, 1)],
+     (37,): [(-3, 4), (-3, 6)], (45,): [(-2, 5), (-1, 4), (0, 3)]},
+    # bd : le milieu de ses griffes, le pied tournant sur elles, à 2 px près
+    {(4, 28): [(-1, 0), (0, 0), (1, 1), (2, 1), (2, 1), (2, 1), (-6, 1), (-9, 1)], (12,): [(-5, 1)] * 7 + [(-8, 0), (-5, -1), (-3, -1)],
+     (36,): [(-9, 2), (-9, 2)], (44,): [(-5, 1), (-8, 0), (-5, -1), (-3, -1)]})
+    for rangees, places in lignes.items() for r in rangees for i, ou in enumerate(places, 1)}
+# Et la même chose entre la pose debout et ces deux coups, par leur première rangée
+DEPARTS = {"b016_05": (0, -1), "b016_29": (0, -1), "b016_04": (2, 0), "b016_28": (2, 0)}
 # 07 bis : de combien l'aperçu soulève Bowser, en pixels de la planche, à chacune des six frames tenues en
 # l'air ; une parabole de 16 px au plus, 4 h t (1 - t), t de 1/7 à 6/7, la réception à t = 1
 SAUT = [round(16 * 4 * t / 7 * (1 - t / 7)) for t in range(1, 7)]
@@ -821,14 +842,8 @@ ACTIONS = [
                 for d, s, k in ((d, MIROIR.get(d, d), HUIT.index(MIROIR.get(d, d))) for d in HUIT)]),
     ("05-coup-de-poing", "Coup de poing, huit directions, de deux façons : en haut glissé (arme, frappe, tient le poing en "
      "glissant en avant, revient), en bas sur place (arme, frappe, tient, revient) ; de la pose debout à la pose debout",
-     # le glissé : la planche décale la même image de frame en frame (5 à 7 px), recalée sur le corps
-     # (suit) ; en jeu, c'est le monde qui défile sous Bowser. L'élan aussi : la planche le place de
-     # 1 à 2 px plus loin à chaque frame, et pas de la même façon pour le glissé et le sur place, qui
-     # ont pourtant les mêmes images (D-0110) ; tout le coup se cale sur le corps, et revient à la pose
-     # du début (retour)
-     # (retour). La tenue du glissé, deux ou trois images qui reviennent (le poing qui vibre), reste en
-     # place, et l'écart ne se répartit que sur le retour qui la suit : réparti sur la tenue aussi, Bowser y
-     # montait ou descendait pendant le poing (D-0111). La tenue du sur place n'a que deux images sur la
+     # chaque image du coup est où la planche la met (PAS, APPUIS), et la pose debout, avant et après, à la même place. La tenue du
+     # glissé est de deux ou trois images qui reviennent, le poing qui vibre ; celle du sur place n'en a que deux sur la
      # planche, la frappe (il se fend en avant) puis le poing tenu : la frappe une fois, le poing tenu cinq,
      # six frames comme le glissé ; son bras revenait aussitôt (D-0111). Rejouées ensemble, les deux images
      # le faisaient frapper trois fois (la revue, passe 6). Le sur place sous le glissé, et non à côté : côte à
@@ -836,12 +851,11 @@ ACTIONS = [
      # debut/fin toujours ? ») : l'aperçu passait de la fin au début du coup sans elle, et la page disait rouge un passage plus
      # doux, dans les huit directions, que deux de ceux que le coup fait lui-même
      "action", [((ROSE[d][0], ROSE[d][1]), f"glissé · {d} · {R(16, k + 1)} {R(16, k + 9)}",
-                 [T(R(1, 9), k + 1, k + 1, fois=4), T(R(16, k + 1), suit=True, sol=d in POSES), T(R(16, k + 9), fin="tenue", suit=True, sol=d in POSES),
-                  T(R(16, k + 9), debut="tenue", suit=True, sol=d in POSES, retour=True), T(R(1, 9), k + 1, k + 1, suit=True, sol=d in POSES)], False)
+                 [T(R(1, 9), k + 1, k + 1, fois=4), T(R(16, k + 1), cale="grille"), T(R(16, k + 9), cale="grille"), T(R(1, 9), k + 1, k + 1)], False)
                 for k, d in enumerate(HUIT)]
                + [((ROSE[d][0], ROSE[d][1] + 3), f"sur place · {d} · {R(16, k + 25)} {R(16, k + 33)} (2 : 5 fois) {R(16, k + 41)}",
-                   [T(R(1, 9), k + 1, k + 1, fois=4), T(R(16, k + 25), suit=True, sol=d in POSES), T(R(16, k + 33), 1, 1, suit=True, sol=d in POSES), T(R(16, k + 33), 2, 2, suit=True, sol=d in POSES, fois=5),
-                    T(R(16, k + 41), suit=True, sol=d in POSES, retour=True), T(R(1, 9), k + 1, k + 1, suit=True, sol=d in POSES)], False)
+                   [T(R(1, 9), k + 1, k + 1, fois=4), T(R(16, k + 25), cale="grille"), T(R(16, k + 33), 1, 1, cale="grille"),
+                    T(R(16, k + 33), 2, 2, cale="grille", fois=5), T(R(16, k + 41), cale="grille"), T(R(1, 9), k + 1, k + 1)], False)
                   for k, d in enumerate(HUIT)]),
     ("06-souffle-de-feu", "Souffle du feu, huit directions, de la pose debout à la pose debout (se cabre, inspire, souffle, "
      "revient) ; avant et après le souffle, des frames créées ou d'autres actions ; les flammes manquent",
@@ -1258,6 +1272,46 @@ def superposition(a, b, rayon=None, sol=False):
     return (x, y), commun / max(1, na + nb - commun)
 
 
+@functools.cache
+def cellules(nom):
+    """Les cases d'une rangée dans la recette d'aperçu, (x, y, largeur, hauteur) sur la planche."""
+    recette = json.load(open(os.path.join(ICI, "possibilites.json")))["animations"]
+    grilles = next(a["grilles"] for a in recette if a["nom"] == nom)
+    return [(g["x"] + c * g.get("pasX", 0), g["y"], g["largeur"], g["hauteur"]) for g in grilles for c in range(g["colonnes"])]
+
+
+@functools.cache
+def feuille():
+    return Image.open(os.path.join(ICI, "../../planches/bowser-overworld.png")).convert("RGB")
+
+
+def sur_la_grille(nom, i, im):
+    """La place de l'image im, la frame i (comptée depuis 1) d'une rangée du coup de poing, comptée depuis le coin de son pas (PAS), son
+    appui posé (APPUIS) : son sprite est cherché sur la planche, l'outil ayant rogné la case de la recette."""
+    x, y, l, h = cellules(nom)[i - 1]
+    case = feuille().crop((x, y, x + l, y + h))
+    b, bi = ImageChops.difference(case, Image.new("RGB", case.size, feuille().getpixel((0, 0)))).getbbox(), im.getbbox()
+    if (b[2] - b[0], b[3] - b[1]) != (bi[2] - bi[0], bi[3] - bi[1]):
+        raise SystemExit(f"{nom}, {i} : son sprite n'est pas celui de la planche")
+    x, y = x + b[0], y + b[1]
+    colonne = (x + (b[2] - b[0]) // 2) // PAS[0]
+    ax, ay = APPUIS.get((nom, i), (0, 0))
+    return x - colonne * PAS[0] - bi[0] + ax, y - COUP_DE_POING - (int(nom[5:]) - 1) * PAS[1] - bi[1] + ay
+
+
+def entre_deux(neutre, premiere, derniere):
+    """Où poser le coin du pas pour que la première et la dernière image du coup, (image, sa place dans le pas), tombent au mieux sur la
+    pose debout qui l'encadre, elle en (0, 0) : en y, la première, et ses pieds restent au sol ; en x, les deux à la fois."""
+    def communs(im, place, dx, dy):
+        toile = Image.new("L", neutre.size, 0)
+        toile.paste(masque(im), (place[0] + dx, place[1] + dy))
+        return ImageChops.logical_and(masque(neutre).convert("1"), toile.convert("1")).convert("L").histogram()[255]
+
+    (x, y), _ = superposition(neutre, premiere[0], rayon=SUIT)
+    x, y = x - premiere[1][0], y - premiere[1][1]
+    return max(((x + i, y) for i in range(-4, 5)), key=lambda d: communs(*premiere, *d) + communs(*derniere, *d))
+
+
 def signature(im):
     """Le sprite d'une frame, rogné : deux frames de même signature montrent la même image au pixel, même
     si la planche la place ailleurs dans sa case (le poing tenu du glissé, qui avance)."""
@@ -1265,16 +1319,8 @@ def signature(im):
     return (b[2] - b[0], b[3] - b[1], im.crop(b).tobytes())
 
 
-def tenue(frames):
-    """Le nombre de frames d'une rangée jusqu'à la dernière qui redit au pixel une frame d'avant : la
-    tenue du poing qui vibre, avant le retour (05)."""
-    sig = [signature(im) for im in frames]
-    return max(j for j in range(len(sig)) if sig[j] in sig[:j]) + 1
-
-
 def sequence(morceaux, miroir):
-    """Les frames d'une case, chacune avec sa place : [(image, (x, y))]. debut ou fin à « tenue » : la
-    rangée coupée après sa tenue (tenue)."""
+    """Les frames d'une case, chacune avec sa place : [(image, (x, y))]."""
     places, posees, sortie = {}, [], []
     depuis = None   # la première frame d'un morceau suit marqué retour : la case revient à son début
     au_sol = False  # ce morceau marqué retour garde les pieds au sol (sol)
@@ -1283,12 +1329,25 @@ def sequence(morceaux, miroir):
         frames = rangee(nom)
         if not frames:
             raise SystemExit(f"la rangée {nom} manque sous {A}")
-        if "tenue" in (debut, fin):
-            n = tenue(frames)
-            debut, fin = (n + 1, None) if debut == "tenue" else (debut, n)
         choisies = frames[(debut or 1) - 1:fin or len(frames)]
         if envers:
             choisies = choisies[::-1]
+        if cale == "grille":
+            numerotees = lambda n, d, f: list(enumerate(rangee(n), 1))[(d or 1) - 1:f]
+            if "grille" not in places and not posees:   # le coup seul, sans la pose debout (transitions.py)
+                places["grille"] = (0, 0)
+            if "grille" not in places:
+                dernier = [m for m in morceaux if m[7] == "grille"][-1]
+                deux = [(im, sur_la_grille(n, i, im)) for n, (i, im) in ((nom, numerotees(nom, debut, fin)[0]), (dernier[0], numerotees(*dernier[:3])[-1]))]
+                (x, y), (px, py), (ex, ey) = entre_deux(posees[-1][0], *deux), posees[-1][1], DEPARTS.get(nom, (0, 0))
+                places["grille"] = (px + x + ex, py + y + ey)
+            x, y = places["grille"]
+            for i, im in numerotees(nom, debut, fin) * fois:
+                gx, gy = sur_la_grille(nom, i, im)
+                sortie.append((im, (x + gx, y + gy)))
+                posees.append(sortie[-1])
+                levees.append(0)
+            continue
         point = None
         if cale:
             # chaque frame posée sur la première par son point (CALES), et la première sur la dernière
@@ -1370,14 +1429,15 @@ def masse(im):
     return CALES(im, "masse")
 
 
-def recentrer(s, mode, vol=False, pieds=False):
+def recentrer(s, mode, vol=False, pieds=False, corps=False):
     """Les frames d'une case, déplacées pour que Bowser soit au milieu de la case en x, et ses pieds sur
     son bas en y (le bas de la plus basse frame en y = 0). Le milieu : le centre de ses pixels pleins, sa
     masse, et non le milieu de sa boîte, qu'un bras tendu élargit (D-0111) ; dans une action, celui de
     la première frame, Bowser tel qu'il commence ; dans une boucle, leur moyenne sur toutes ses frames,
     qu'aucune ne compte plus qu'une autre. Avec pieds, le milieu de ce qui touche le sol, et non la masse :
     un objet qu'il tient ne la tire plus de son côté (PAR_LES_PIEDS). En vol, la masse moyenne tombe sur le
-    repère du centre (CENTRE au-dessus du bas) : ce qui culbute en l'air ne pose rien sur le bas de la case."""
+    repère du centre (CENTRE au-dessus du bas) : ce qui culbute en l'air ne pose rien sur le bas de la case. Avec corps, c'est celle
+    de la première frame, la pose debout (PAR_LE_CORPS)."""
     centres = [(p[0] + x, p[1] + y) for (im, p), (x, y) in zip(s, (masse(im) for im, _ in s))]
     if pieds:
         centres = [(p[0] + CALES(im, "sol")[0], y) for (im, p), (_, y) in zip(s, centres)]
@@ -1387,6 +1447,8 @@ def recentrer(s, mode, vol=False, pieds=False):
         milieu = sum(x for x, _ in centres) / len(centres)
     if vol:
         bas = sum(y for _, y in centres) / len(centres) + CENTRE
+    elif corps:
+        bas = round(centres[0][1]) + CENTRE
     else:
         bas = max(p[1] + im.getbbox()[3] for im, p in s)
     return [(im, (p[0] - milieu, p[1] - bas)) for im, p in s]
@@ -1452,17 +1514,18 @@ def rythme(fichier, noms, longueurs):
 
 
 def gif(fichier, titre, mode, cases):
-    seqs = [(case, legende, recentrer(sequence(m, miroir), mode, fichier in VOL, fichier in PAR_LES_PIEDS))
+    seqs = [(case, legende, recentrer(sequence(m, miroir), mode, fichier in VOL, fichier in PAR_LES_PIEDS, fichier in PAR_LE_CORPS))
             for case, legende, m, miroir in cases]
     # une case marquée REMPLIR se répète autant qu'elle tient dans la plus longue des autres
     remplit = [any(mo[4] == REMPLIR for mo in m) for _, _, m, _ in cases]
     longue = max([len(s) for (_, _, s), r in zip(seqs, remplit) if not r] or [1])
     seqs = [(c, l, s * max(1, longue // len(s)) if r else s) for (c, l, s), r in zip(seqs, remplit)]
-    # la case : assez large pour la plus grande demi-largeur de part et d'autre du milieu, assez
-    # haute pour la plus haute frame au-dessus du bas
+    # la case : assez large pour la plus grande demi-largeur de part et d'autre du milieu, assez haute pour la plus haute frame
+    # au-dessus du bas, et pour ce qui descend dessous (PAR_LE_CORPS : le poing, quand il se fend en avant)
     demi = max(max(max(-p[0], p[0] + im.width) for im, p in s) for _, _, s in seqs)
     cw = math.ceil(2 * demi) * K + 2 * K
-    ch = math.ceil(max(max(-p[1] for im, p in s) for _, _, s in seqs)) * K + 2 * K
+    dessous = max(0, max(p[1] + im.getbbox()[3] for _, _, s in seqs for im, p in s)) * K if fichier in PAR_LE_CORPS else 0
+    ch = math.ceil(max(max(-p[1] for im, p in s) for _, _, s in seqs)) * K + 2 * K + dessous
     rose = all(isinstance(c, str) for c, _, _ in seqs)
     mesure = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     # une légende peut tenir sur plusieurs lignes : sa largeur est celle de la plus longue
@@ -1533,7 +1596,7 @@ def gif(fichier, titre, mode, cases):
             d.rectangle([x, y, x + cw - 1, y + ch - 1], fill=CASE)
             # des repères sur les bords de la case : la ligne de ses pieds (le bas), et le point où
             # le jeu centrera Bowser (CENTRE au-dessus), à la croisée des quatre traits
-            cx, cy = x + cw // 2, y + ch - K - CENTRE * K
+            cx, cy = x + cw // 2, y + ch - K - dessous - CENTRE * K
             d.line([cx, y, cx, y + 6], fill=CROIX)
             d.line([cx, y + ch - 7, cx, y + ch - 1], fill=CROIX)
             if cy > y:
@@ -1542,7 +1605,7 @@ def gif(fichier, titre, mode, cases):
             im, (px, py) = s[j]
             # le milieu de la case en x, son bas (moins un pixel de marge) en y
             t.alpha_composite(im.resize((im.width * K, im.height * K), Image.NEAREST),
-                              (x + cw // 2 + round(px * K), y + ch - K + round(py * K)))
+                              (x + cw // 2 + round(px * K), y + ch - K - dessous + round(py * K)))
             # la légende sous le bord gauche de la case, ramenée à gauche si elle dépasse de sa colonne
             gauche = min(x, MARGE + c * (largeur_case + ECART) + largeur_case - long(legende))
             d.multiline_text((gauche, y + ch + 4), legende, font=F, fill=ENCRE, spacing=1)
@@ -1678,7 +1741,7 @@ VALIDES = {"00-calage": "D-0110", "07-saute": "D-0114", "11-tombe-a-plat-ventre"
            "22-avale-une-carapace": "D-0135", "19-poings-serres": "D-0136", "23-bouffees-de-profil": "D-0136",
            "30-poing-au-ciel-et-rage": "D-0137", "04-nage": "D-0138", "08-carapace": "D-0138",
            "36-rugit-bras-ecartes": "D-0138", "38-etale-se-redresse-et-boude": "D-0138",
-           "04bis-entre-et-sort-de-la-nage": "D-0140", "05-coup-de-poing": "D-0140", "06-souffle-de-feu": "D-0140"}
+           "04bis-entre-et-sort-de-la-nage": "D-0140", "06-souffle-de-feu": "D-0140"}
 
 
 def numero(fichier):
@@ -1715,7 +1778,7 @@ def ecrire_page(dossier, transitions):
                    "milieu de sa boîte, qu'un bras tendu élargit : dans une action, Bowser tel qu'il commence ; dans\n"
                    "une boucle, en moyenne sur toutes ses frames. En 10, 21 et 22, où il tient quelque chose devant\n"
                    "lui, la case est centrée sur ses pieds : l'objet ne compte pas (D-0114). Ses pieds sont sur le bas\n"
-                   "de la case, sauf en 09, où la carapace qui culbute en l'air est centrée en hauteur sur le repère\n"
+                   "de la case, sauf en 05, centré en hauteur sur son corps debout, et en 09, où la carapace qui culbute en l'air l'est sur le repère\n"
                    "du centre.\n\n"
                    "Un aperçu ne dépasse pas 720 px de large, pour que la page ne le réduise pas : son titre et ses\n"
                    "légendes se plient, ses cases passent à la ligne ; en 05, le coup de poing sur place est sous le\n"
@@ -1738,7 +1801,10 @@ def ecrire_page(dossier, transitions):
                    "06, les huit cases durent le même temps, et reviennent ensemble à la pose debout : leurs frames\n"
                    "vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134). Aucune image du GIF ne dure moins de 20 ms : les\n"
                    "navigateurs jouent à 100 ms une image de 10 ms (D-0116).\n\n"
-                   "En 05, en g et bg, les pieds restent sur le sol pendant tout le coup ; en 07 bis, l'envol et le\n"
+                   "En 05, chaque image est où la planche la met, sur la grille de 115 × 81 px où elle range tout le coup : un\n"
+                   "pied reste posé pendant que l'autre fait un pas ; en b et bd, où il n'y a pas de pas et où ses deux\n"
+                   "pieds glissaient, celui qui le porte est tenu en place. Il y est centré en hauteur sur son corps debout, et non par\n"
+                   "ses pieds : de face, plus ramassé, il paraissait trop bas (D-0155). En 07 bis, l'envol et le\n"
                    "haut du saut partent du sol, et seul l'aperçu les soulève ; en 20, la dernière case (tête rejetée)\n"
                    "se cale par ses pieds, que la planche décale de 15 px pendant qu'il rejette la tête (D-0120,\n"
                    "D-0121) ; en 30, chaque case se cale par les griffes du pied de devant, que la planche fait glisser\n"

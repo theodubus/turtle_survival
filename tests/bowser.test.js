@@ -140,6 +140,41 @@ describe('Bowser, la planche 11 en une feuille et une table (ADR-0009)', () => {
         }
     });
 
+    // Le coup de poing, hors la pose debout qui l'encadre : par image, son rectangle sur la planche, sa place, et ses pixels sur la feuille.
+    const coup = (serie) => serieDe(table, 'coup_de_poing', serie).poses.filter(([i]) => recette.images[i][1] >= 699 && recette.images[i][1] < 699 + 48 * 81)
+        .map(([i, x, y]) => ({ planche: recette.images[i], feuille: table.images[i], x, y }));
+
+    it('place chaque image du coup de poing où la planche la met, sur sa grille de 115 × 81 px (D-0155)', () => {
+        for (const facon of ['glisse', 'sur_place']) {
+            for (const d of ['h', 'hd', 'd', 'bg', 'g', 'hg']) {
+                const ecarts = coup(`${facon}_${d}`).map(({ planche: [x, y, l], x: ou, y: haut }) => [ou - (x - 115 * Math.floor((x + l / 2) / 115)), haut - ((y - 699) % 81)]);
+                expect(ecarts.length, `${facon} ${d}`).toBeGreaterThan(10);
+                for (const [dx, dy] of ecarts) expect([Math.abs(dx - ecarts[0][0]) <= 1, dy], `${facon} ${d}`).toEqual([true, ecarts[0][1]]);
+            }
+        }
+    });
+
+    it('en b et bd, le pied qui porte Bowser ne bouge pas de tout le coup de poing (D-0155)', () => {
+        // ses griffes, grises, dans les cinq rangées au-dessus du sol : en b, le même dessin au même pixel ; en bd, où il tourne sur elles, à 2 px près
+        for (const [d, sens, ecart] of [['b', 1, 0.6], ['bd', -1, 2]]) {
+            for (const facon of ['glisse', 'sur_place']) {
+                const vues = coup(`${facon}_${d}`).map(({ feuille: [sx, sy, l, h], x, y }) => {
+                    const griffes = [];
+                    for (let v = Math.max(0, -6 - y); v < Math.min(h, -y); v++) {
+                        for (let u = 0; u < l; u++) {
+                            const [r, w, b, a] = feuille.pixels.subarray(4 * ((sy + v) * feuille.largeur + sx + u));
+                            if (a && sens * (x + u) > 3 && sens * (x + u) < 25 && Math.max(r, w, b) >= 100 && Math.max(r, w, b) - Math.min(r, w, b) <= 40) griffes.push([x + u, y + v]);
+                        }
+                    }
+                    return [griffes.reduce((t, [u]) => t + u, 0) / griffes.length, Math.max(...griffes.map(([, v]) => v)), griffes.length];
+                }).filter(([, , n]) => n > 15);   // en glissé, son poing en cache la moitié une image sur deux
+                expect(vues.length, `${facon} ${d}`).toBeGreaterThan(10);
+                expect(new Set(vues.map(([, v]) => v)).size, `${facon} ${d}, en hauteur`).toBe(1);
+                for (const [u] of vues) expect(Math.abs(u - vues[0][0]), `${facon} ${d}`).toBeLessThanOrEqual(ecart);
+            }
+        }
+    });
+
     it.each(Object.keys(table.animations))('%s, jouée par son nom, redonne image par image l’aperçu validé', (nom) => {
         const { apercu, series: s } = table.animations[nom];
         const gif = lireGif(readFileSync(join(APERCUS, `${apercu}.gif`)));
