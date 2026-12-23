@@ -35,7 +35,7 @@ Fait (J-2026-12-23-W) : la brume tombe droit en haut ; le flanc est repeint en h
 L'humain, sur 06 (D-0159) : « hd : je sais pas si le ventre est trop gros ou si c'est qu'on devrait afficher un bout du ventre beige mais ça fait bizarre » ; « Meme effet sur hg mais en un peu moins prononcé » ; « Bg et bd :
 quelques pixels parasites se glissent pendant l'animation au niveau de la mâchoire/visage » ; « Bg une partie du poing qui ne donne pas le coup disparait par moments ».
 
-Fait (J-2026-12-23-Z) : il était trop gros, et non sans beige ; le flanc est fin, dans l'ombre du bras. Au visage, plus de bleu. L'autre poing garde tout son trait, dans la pose neutre aussi (03). h et d, identiques au pixel ; b, au pixel ; g, à trois pixels près.
+Fait (J-2026-12-23-Z) : il était trop gros, et non sans beige ; le flanc est fin, dans l'ombre du bras. Au visage, plus de bleu. L'autre poing garde tout son trait, et son bracelet, dans la pose neutre aussi (03). h et d, identiques au pixel ; b, au pixel ; g, à trois pixels près.
 
 ## Fait quand
 

@@ -126,3 +126,10 @@ Commits : ff8588b..12be9b3
 Commits : d07095b..91c6442
 - Bloquant : en bd, un reste de cuisse sous le poing proche, celui qui se lève, et le test regardait sous l'autre
 - Ouvre : rien
+
+### Passe 15 — 2026-12-23
+
+Commits : fe12a49..cc79c1b
+
+- Bloquant : en 06, bg, le clou et le bord droit du bracelet du poing qui ne frappe pas disparaissaient encore une image sur deux ; la protection s'arrêtait à la main, et le test ne cherchait que de la peau nue
+- Ouvre : rien

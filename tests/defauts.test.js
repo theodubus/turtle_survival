@@ -856,6 +856,18 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    it('en 06, vers le bas-gauche, le bracelet du poing qui ne frappe pas garde son clou et son bord à chaque image (D-0159)', () => {
+        // il arme, puis revient, le bras levé (à 1840 ms) à part : le clou est au bord droit, et le noir du bracelet continue après lui
+        for (const { l, pixels, t } of [...entre('bg', 240, 960), ...entre('bg', 1840, 2000)]) {
+            const [x0, y0] = oeil({ l, pixels }).map(Math.round);
+            const clous = [...pixels].flatMap((p, i) => {
+                const [x, y] = [(i % l) - x0, Math.floor(i / l) - y0];
+                return p === 0x627b83 && x > 28 && x < 38 && y > 20 && y < 30 ? [[0, 1, 2].map((d) => pixels[i + d * l + 1])] : [];
+            });
+            expect(clous, `à ${t} ms`).toEqual([[0x292929, 0x292929, 0x292929]]);
+        }
+    });
+
     it('la culbute se fait dans les huit directions : de face, la planche au pixel près ; ailleurs, aucune couleur du classique (D-0159)', () => {
         const recette = JSON.parse(readFileSync(join(APERCUS, 'dark-bowser', 'possibilites.json'), 'utf8'));
         const planche = lirePng(readFileSync(join(APERCUS, '..', 'planches', 'dark-bowser.png')));
