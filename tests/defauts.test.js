@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { extraireRecette, lirePng } from '../outils/planches.js';
 import { SEUILS, casesDuGif, chercherDefauts, defautsDeLaCase, imagesDeLaCase, lireGif, mesurer, tour } from '../outils/defauts.js';
 
 const APERCUS = join(dirname(fileURLToPath(import.meta.url)), '..', 'sources', 'apercus');
@@ -382,16 +383,35 @@ describe('le chercheur de défauts des aperçus', () => {
         expect(droite.slice(1).some(oeil)).toBe(false);
     });
 
-    it('en 06, au retour du poing, la gueule ne se rouvre pas : à demi ouverte, la tête de 03, puis fermée (D-0148)', () => {
+    it('en 06, au retour du poing, la gueule ne se rouvre pas : à demi ouverte, puis presque fermée, les têtes de 03 (D-0148)', () => {
         const visage = (im) => {
             const [x, y] = oeil(im).map(Math.round);
             return Array.from({ length: 18 * 21 }, (_, i) => im.pixels[(y + 2 + Math.floor(i / 21)) * im.l + x - 8 + (i % 21)]);
         };
-        const demi = visage(caseDe('03-flotte.gif', 3)[1]);
+        const [fermee, demi] = caseDe('03-flotte.gif', 3).map(visage);
+        const pareils = (im, tete) => visage(im).filter((p, i) => p === tete[i]).length / tete.length;
         let t = 0;
-        const retour = refait('06-coup-de-poing-en-flottant.gif', 3).filter(({ duree }) => (t += duree) > 1760 && t <= 1920);
-        expect(retour.length).toBe(2);
-        for (const im of retour) expect(visage(im).filter((p, i) => p === demi[i]).length / demi.length).toBeGreaterThan(0.8);
+        const retour = refait('06-coup-de-poing-en-flottant.gif', 3).map((im) => ({ im, fin: (t += im.duree) })).filter(({ fin }) => fin > 1760);
+        expect(retour.length).toBeGreaterThan(3);
+        for (const { im, fin } of retour) {
+            expect(pareils(im, fin <= 1920 ? demi : fermee), `à ${fin} ms`).toBeGreaterThan(0.75);
+            // et rien du fond ne passe par un trou, entre le menton et la main
+            const vide = (i) => im.pixels[i] < 0;
+            const vus = new Set([0]);
+            for (const i of vus) for (const v of [i - 1, i + 1, i - im.l, i + im.l]) if (v >= 0 && v < im.pixels.length && Math.abs((v % im.l) - (i % im.l)) < 2 && vide(v)) vus.add(v);
+            expect(im.pixels.filter((p, i) => p < 0 && !vus.has(i)).length, `à ${fin} ms`).toBe(0);
+        }
+    });
+
+    it('en 06, vers la gauche, rien d’une jambe ne reste au-dessus de la pointe de brume (D-0148)', () => {
+        refait('06-coup-de-poing-en-flottant.gif', 2).forEach(({ l, h, pixels }, n) => {
+            const bas = Math.floor(pixels.findLastIndex((p) => p >= 0) / l);
+            const dernieres = [...pixels].flatMap((p, i) => (p >= 0 && i >= (bas - 5) * l ? [i % l] : []));
+            const pointe = Math.round(dernieres.reduce((a, b) => a + b, 0) / dernieres.length);
+            const peau = [];
+            for (let y = bas - 11; y <= bas - 7; y++) for (let x = pointe - 7; x <= pointe + 7; x++) if ([0x4162bd, 0x627bc5].includes(pixels[y * l + x])) peau.push([x - pointe, y - bas]);
+            expect(peau, `image ${n}`).toEqual([]);
+        });
     });
 
     it('en 07, le coup de poing dans les huit directions, au rythme de celui du classique, sans rien de ses couleurs (D-0148)', () => {
@@ -411,6 +431,22 @@ describe('le chercheur de défauts des aperçus', () => {
             // le rouge de ses yeux, quand on voit son visage
             if (!direction.startsWith('h')) expect(suite.filter(oeil).length, direction).toBeGreaterThan(suite.length / 2);
         });
+    });
+
+    it('en 07, de dos, ce sont les images de la planche 9, au pixel près (D-0148)', () => {
+        const recette = JSON.parse(readFileSync(join(APERCUS, 'dark-bowser', 'possibilites.json'), 'utf8'));
+        const voulues = recette.animations.filter(({ nom }) => ['g23', 'g24b', 'g24c', 'g24d'].includes(nom));
+        const planche = lirePng(readFileSync(join(APERCUS, '..', 'planches', 'dark-bowser.png')));
+        const [debout, arme, frappe, revient] = extraireRecette({ ...recette, animations: voulues }, () => planche).map((a) => a.frames);
+        // un sprite rogné : ses pixels pleins, depuis son coin
+        const sprite = (l, couleurs) => {
+            const pleins = couleurs.flatMap((c, i) => (c >= 0 ? [[i % l, Math.floor(i / l), c]] : []));
+            const [x0, y0] = [0, 1].map((k) => Math.min(...pleins.map((q) => q[k])));
+            return pleins.map(([x, y, c]) => `${x - x0},${y - y0},${c}`).join(' ');
+        };
+        const dePlanche = ({ largeur, pixels: p }) => sprite(largeur, Array.from({ length: p.length / 4 }, (_, i) => (p[4 * i + 3] ? (p[4 * i] << 16) | (p[4 * i + 1] << 8) | p[4 * i + 2] : -1)));
+        const attendues = [debout[0], ...arme, ...frappe, ...revient, debout[0]].map((f) => dePlanche(f.image ?? f));
+        expect(refait('07-coup-de-poing-debout.gif', 2).map((im) => sprite(im.l, [...im.pixels]) === attendues.shift())).toEqual(Array(17).fill(true));
     });
 
     it('de trois quarts face, l’avant-bras du fond n’a pas de point gris sous la mâchoire (D-0148)', () => {

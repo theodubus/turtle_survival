@@ -31,6 +31,7 @@ HAUTS = {("g23", 4): [(32, 14), (33, 6), (35, 5), (38, 0), (41, 0), (43, 6), (45
 PAREILLE = 0.75   # la part de la crinière et de son tour qui se redit, au moins, pour que la tête soit celle de la paire
 PRESQUE = 0.9
 DE_FACE = 40      # pixels du front vert, au moins, quand on voit le visage
+DE_DOS = 20       # et au plus, quand on ne le voit pas
 CORNES = [((156, 98, 16), (139, 106, 82)), ((115, 65, 0), (106, 82, 65))]   # l'ombre des cornes et des piques : la même que celle de la peau chez le classique
 JAMBES = 27     # px au-dessus des pieds du classique : là où Dark Bowser qui flotte n'a que de la brume, rien ne s'apprend
 POIDS = np.array([[1, 1, 1, 1, 1], [1, 2, 3, 2, 1], [1, 3, 0, 3, 1], [1, 2, 3, 2, 1], [1, 1, 1, 1, 1]], np.uint8).ravel()   # du voisinage
@@ -187,8 +188,6 @@ class Peintre:
             ciel = np.cumsum(corps, 0) == 0
             sortie[ancienne & ciel] = 0
             sortie[ancienne & ~ciel] = (*NOIR, 255)
-            if not visage:   # un bout de sourcil, derrière la corne
-                sortie[elargir(crin, 5) & des_couleurs(im, ROUGES) & (sortie[..., 3] > 0)] = (*NOIR, 255)
             if self.hauts[n] is not None:
                 pose |= poser(np.where(self.hauts[n][..., None], self.paires[n][0], 0), dx, dy, im.shape)[..., 3] > 0
         for c, q in CORNES:
@@ -198,6 +197,8 @@ class Peintre:
         trait = contour & elargir(crin, 2) & ~ancienne
         sortie[trait & (~des_couleurs(sortie, SOMBRES) | (sum(cotes(sortie[..., 3] == 0)) == 0))] = (*NOIR, 255)
         sortie[pose] = a[pose]
+        if des_couleurs(im, FRONT).sum() <= DE_DOS:   # un bout de sourcil derrière la corne, et non un œil
+            sortie[des_couleurs(sortie, OEIL)] = (*NOIR, 255)
         return nettoyer(sortie, elargir(crin, 4) | pose, pose)
 
     def meme_criniere(self, im, crin, portee=7, relevees=False):

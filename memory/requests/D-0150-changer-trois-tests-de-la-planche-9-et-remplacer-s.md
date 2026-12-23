@@ -37,7 +37,7 @@ Il compare les défauts qu'un script trouve dans les GIF à la liste de ceux dé
   glisse plus) et `07 glisse 1` (la même case porte maintenant un autre numéro) ;
 - ajoutés : `02quater décentré 1` et `02quater décentré 2` (il commence par quelques particules éparpillées, comme 02 bis),
   `07 glisse 2` (c'est l'ancien `07 glisse 1`, le coup de poing de dos, inchangé au pixel près) et `07 rythme 4` (vers la gauche,
-  le coup finit 0,3 seconde avant les autres, comme chez le Bowser classique, où tu l'as validé).
+  le coup finit jusqu'à 0,3 seconde avant les autres, comme chez le Bowser classique, où tu l'as validé).
 
 **Le troisième test, à réduire au profil droit** :
 

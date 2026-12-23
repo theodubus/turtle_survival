@@ -201,7 +201,7 @@ def sequence(morceaux, miroir):
             continue
         if nom not in places:
             if nom in ORIGINES:
-                sortie += [(profil.fermer(im, k, rangee("g08a")[1]) if nom == "g12c" else im, origine(nom, k, im))
+                sortie += [(profil.fermer(im, k, rangee("g08a")) if nom == "g12c" else im, origine(nom, k, im))
                            for k, im in zip(range(debut or 1, len(frames) + 1), choisies)] * fois
                 continue
             if not sortie:
@@ -487,7 +487,7 @@ CHANGE = {
                 "les côtés. Elle remplace 02 ter version 2, qui s'en va.",
     "06": "**vers la gauche**, un coup créé, du bras droit, comme vers la droite et de dos : la planche n'avait qu'un profil et son miroir, qui changeait de "
           "bras. De face, la planche frappe du gauche ; rien n'y a changé. **Vers la droite**, quand le poing revient, la gueule ne se rouvre plus : la planche la "
-          "montrait grande ouverte deux images, puis à demi, puis fermée ; elle est à demi ouverte, puis fermée.",
+          "montrait grande ouverte deux images, puis à demi, puis fermée ; elle est à demi ouverte, puis ne fait que se fermer.",
     "07": "les sept autres directions, créées : les images du classique, recolorées, avec la crête, les yeux et les sourcils de Dark Bowser, au rythme du coup "
           "que tu as validé chez le classique (05, sur place). De dos, rien n'a changé.",
 }

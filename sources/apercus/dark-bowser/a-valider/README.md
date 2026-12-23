@@ -19,7 +19,7 @@ Ce qui change : la version nouvelle, entre 02 ter et 02 bis : chaque morceau se 
 
 ![Museau beige : coup de poing en flottant, de profil, de face et de dos (arme, tient, frappe, revient)](06-coup-de-poing-en-flottant.gif)
 
-Ce qui change : **vers la gauche**, un coup créé, du bras droit, comme vers la droite et de dos : la planche n'avait qu'un profil et son miroir, qui changeait de bras. De face, la planche frappe du gauche ; rien n'y a changé. **Vers la droite**, quand le poing revient, la gueule ne se rouvre plus : la planche la montrait grande ouverte deux images, puis à demi, puis fermée ; elle est à demi ouverte, puis fermée.
+Ce qui change : **vers la gauche**, un coup créé, du bras droit, comme vers la droite et de dos : la planche n'avait qu'un profil et son miroir, qui changeait de bras. De face, la planche frappe du gauche ; rien n'y a changé. **Vers la droite**, quand le poing revient, la gueule ne se rouvre plus : la planche la montrait grande ouverte deux images, puis à demi, puis fermée ; elle est à demi ouverte, puis ne fait que se fermer.
 
 ## 07
 

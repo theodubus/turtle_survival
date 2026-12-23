@@ -67,3 +67,12 @@ Commits : e58aa51..8a8526b
 - Bloquant : 06 de dos gardait un bout de jambe sous la carapace, deux images, et la pique de la queue sur le rebord blanc
 - Bloquant : la page disait encore que le poing levé passe sous la mâchoire sans son avant-bras, que le lot remet
 - Ouvre : rien
+
+### Passe 8 — 2026-12-23
+
+Commits : 7134ffa..167880d
+- Bloquant : 06 vers la droite, au retour du poing, la gueule s'ouvrait encore un peu sur la dernière image retouchée
+- Bloquant : 06 vers la gauche gardait un bout de jambe à côté de la brume, sur trois frames
+- Bloquant : 06 vers la droite, un trou de deux pixels entre le menton et la main
+- Bloquant : aucun test ne montrait que 07, de dos, est inchangé
+- Ouvre : rien
