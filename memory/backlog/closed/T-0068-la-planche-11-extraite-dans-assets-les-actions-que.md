@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0068 — La planche 11 extraite dans assets/ : les actions que l'humain garde, chacune par une recette, ses frames créées par un module de création
 
-> statut : ouvert · origine : J-2026-12-22-AH · besoin : B-0028 · après : T-0069 · lu : backlog@29a9dce8
+> statut : fait · origine : J-2026-12-22-AH · besoin : B-0028 · après : T-0069 · lu : backlog@29a9dce8 · ref : D-0149
 
 Les 41 aperçus de la planche 11, `sources/planches/bowser-overworld.png`, sont
 validés (T-0066, D-0140) ; aucune de leurs frames n'est encore dans `assets/`,
@@ -35,4 +35,4 @@ JavaScript : ce second code n'aurait servi qu'à redire le premier.
 - [x] la recette de la planche 11 redonne à l'octet ce qui est versé dans `assets/`, chaque image serrée dans son rectangle ; un test le montre
 - [x] les images créées sont celles des aperçus validés : chaque animation, jouée par son nom, redonne son aperçu image par image ; un test le montre
 - [x] chaque animation extraite se joue par son nom, et aucune image n'est stockée deux fois, au pixel près ; un test le montre (C-0024@42c57b2b)
-- [ ] la galerie montre chaque animation extraite, et l'humain les a vues et validées (C-0014@ff8d2779)
+- [x] la galerie montre chaque animation extraite, et l'humain les a vues et validées (D-0149) (C-0014@ff8d2779)

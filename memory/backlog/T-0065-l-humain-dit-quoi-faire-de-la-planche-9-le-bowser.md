@@ -22,6 +22,9 @@ aperçus corrigés ; pas à quoi ils serviront (C-0023@cd2e5885).
 Corrigés le même soir (J-2026-12-22-AO), ils sont quinze, l'essai à part, et renumérotés : 06 à 11 d'alors
 sont 08 à 14 d'aujourd'hui (08, rugir, séparé en 10 et 11).
 
+Le 23 décembre (D-0149) : « pour les appercus, je les validerai tous d'un coup quand ça sera bon ». Ne plus lui redemander, tour après tour, ceux dont il
+n'a rien dit : attendre que les retours en cours soient traités (L-0032), puis poser la question une fois, pour toute la page, avec quoi extraire.
+
 ## Fait quand
 
 - [ ] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance

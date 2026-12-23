@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0149-les-40-animations-de-bowser-extraites-sont-bonnes.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-23"
+canal = "conversation"
+citation = "Les 40 sont bons si c'est ceux que j'avais validé en sessions \nJ'ai regardé ça m'a l'air ok\nBranche supprimée\n\nPour les appercus, je les validerai tous d'un coup quand ça sera bon"
+empreinte = "sha256:64e3fcbebb180c39e71e1216652818c359eb3bffcb1e9e5f4908609ef417dc26"
