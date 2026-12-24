@@ -318,8 +318,10 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Reporté** : non.
 - **Toujours là en 0.3.3** : la note 2026-12-22-s annule les exécutions d'un push
   plus ancien, pas le doublon : son groupe se nomme de la référence, qui
-  diffère entre la branche et la pull request. Les commits bee94fa et 14d171d
-  ont encore eu deux exécutions chacun, sous l'ancien workflow.
+  diffère entre la branche et la pull request. Vu sous le nouveau
+  workflow, le 24 décembre : c2d78b8 et 254f4ac ont eu deux exécutions
+  chacun. Celles de 254f4ac se contredisaient : le push, jugé contre le commit
+  d'avant, réussi ; la pull request, jugée contre `main`, refusée.
 
 ## 2026-12-21 — La garde refuse la reprise après une mise à jour du socle fusionnée pendant que la passation attendait
 
