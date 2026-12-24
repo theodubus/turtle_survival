@@ -15,8 +15,11 @@ réduite d'un calcul, est déjà reconnaissable, pics en place ; ses lignes et l
 L'humain (D-0162) : « 14 ok fais dans toutes les directions ». Fait (J-2026-12-24-A, `petite.py`) : six images redessinées, trois vers le haut et trois de trois quarts, avec les pics de la petite, là où la grosse a les siens ;
 les autres directions sont les mêmes, à l'envers ou en miroir. La gauche et la droite, celles de la planche, sont inchangées. D-0163 validée, il est à sa place (J-2026-12-24-C).
 
+L'humain, sur 14 (D-0165) : « le pic qui est dans l'axe de rotation qui est donc censé pas trop bouger, oscille pour les 4 versions diagonales ». Fait (J-2026-12-24-G) : le même pic, au même endroit, aux trois images, comme la grosse.
+
 ## Fait quand
 
+- [x] de trois quarts, le pic de l'axe ne bouge pas (D-0165) ; un test le montre
 - [x] l'aperçu montre la petite boule qui roule en trois images, à gauche et à droite, les mêmes en miroir ; un test le montre
 - [x] elle roule dans les huit directions, trois images chacune (D-0162) ; un test le montre
 - [ ] l'humain l'a vu et dit s'il le garde

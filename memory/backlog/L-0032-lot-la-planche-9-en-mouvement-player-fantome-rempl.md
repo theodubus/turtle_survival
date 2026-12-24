@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080 · utilisation-début : 57 % @ 2026-12-24T03:30:00Z, 8 % @ 2026-12-28T14:00:00Z
+> statut : en cours · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080 · utilisation-début : 55 % @ 2026-12-24T14:10:00Z, 59 % @ 2026-12-27T20:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -39,6 +39,8 @@ Onzième tour traité (J-2026-12-23-AB) : le lot attend le retour de l'humain su
 Douzième tour (D-0161) traité (J-2026-12-23-AD) : 06 (T-0072), 08 (T-0077), un bonus, 15 (T-0079) ; le lot attend le retour de l'humain sur la page (T-0065), et s'il veut 14 dans toutes les directions (T-0078).
 
 Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions, et 16, la même sur ses jambes (T-0080) ; 14 partout (T-0078) ; 15, ses mains (T-0079). D-0163 validée : le lot attend le retour de l'humain sur la page, après la mise à jour du socle (J-2026-12-24-C).
+
+Quatorzième tour (D-0165) : le lot reprend, avec 09 et 16, le museau et le ventre (T-0080), 14, le pic de l'axe (T-0078), 08 bis, l'ancienne 08 grise (T-0077), et le coup de poing du classique validé, T-0074 close (J-2026-12-24-G).
 
 ## Revues
 

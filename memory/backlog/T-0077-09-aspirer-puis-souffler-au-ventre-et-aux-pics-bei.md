@@ -14,8 +14,12 @@ L'humain, sur 08 (D-0161) : « bug bizarre a la fin de l'animation ou ses cheveu
 couleur ? » C'en était l'équivalent, image pour image, à une chose près : la rangée beige était découpée au pas de 103 px au lieu de 102, et il sautait de 5 px en recommençant. La crête qui se redresse d'une image à
 l'autre, puis l'arrêt de 600 ms, l'ancien 09 les avait déjà. Fait (J-2026-12-23-AD) : le pas corrigé, deux images créées pour la crête, et il flotte avant et après, en boucle.
 
+L'humain, sur 08 (D-0165) : « remontre moi juste ce que donnait l'animation de base avec le ventre et pics gris (tout en gardant celle ci), vraiment la meme qui était dans le readme d'avant ». Fait (J-2026-12-24-G) : 08 bis,
+l'ancienne, identique à l'octet près ; 08 ne change pas.
+
 ## Fait quand
 
+- [x] 08 bis montre l'ancienne animation, au ventre et aux pics gris, telle qu'elle était (D-0165) ; un test le montre
 - [x] l'aperçu qui aspire puis souffle n'a plus un pic ni un ventre gris, d'un bout à l'autre, le rebord de la carapace, les clous et les griffes inchangés ; un test le montre
 - [x] l'aperçu qui lève seulement la tête est retiré, les autres renumérotés, la page à jour
 - [x] à la fin, la crête se relève peu à peu, il ne se fige plus ni ne saute ; un test le montre

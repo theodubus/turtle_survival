@@ -18,7 +18,7 @@
 import functools, json, os, sys
 import numpy as np
 from PIL import Image, ImageOps
-import biais, boule, cri, culbute, diagonale, dos, petite, poing, profil, rugir, souffle
+import biais, boule, buste, cri, culbute, diagonale, dos, petite, poing, profil, rugir, souffle
 from cases import HUIT, IMAGE, gif
 
 A, ONZE, OUT = sys.argv[1:4]
@@ -28,7 +28,7 @@ RYTHMES = {"05-debout": 600, "06-coup-de-poing-en-flottant": IMAGE // 2, "07-cou
 # La case centre en hauteur la masse de Dark Bowser, et non ses pieds : ce qui flotte ou roule ne pose rien au sol (D-0141) ; et debout, de face, il est plus
 # ramassé, sa masse 27 px au-dessus de ses pieds, et 32 ou 33 ailleurs : calé par eux, il paraissait 5 px trop bas (« pas centrés verticalement », D-0155)
 PAR_LA_MASSE = {"01-flotte-huit-directions", "02-se-forme-en-s-assemblant", "03-flotte", "05-debout", "06-coup-de-poing-en-flottant", "07-coup-de-poing-debout",
-                "08-aspire-et-souffle", "09-rugit-en-flottant", "10-rugit-debout", "12-boule-a-pics", "13-culbute", "14-petite-boule-a-pics", "16-rugit-sur-ses-jambes"}
+                "08-aspire-et-souffle", "08bis-aspire-et-souffle-gris", "09-rugit-en-flottant", "10-rugit-debout", "12-boule-a-pics", "13-culbute", "14-petite-boule-a-pics", "16-rugit-sur-ses-jambes"}
 # De combien de px une case descend encore. De face, en 03, sa brume est presque toute cachée par son ventre et ses poings : sa masse le mettait trop haut (D-0155).
 # De debout (05) à flottant, sa tête descend de 3 à 5 px dans les autres directions, et de 1 seulement de face ; de 3 ainsi
 BAISSE = {"03-flotte": {"b": 2}}
@@ -56,6 +56,9 @@ PAREILLES = 60 # deux couleurs dont le rouge, le vert et le bleu diffèrent de m
 # 08 : il flotte, aspire, retient son souffle, souffle, sa crête se relève (deux images créées, « crete »), et il flotte. La gueule grande ouverte est, chez lui
 # qui flotte, celle de l'image 4 : il part de là, y revient, et la boucle reprend à la 5
 SOUFFLE = [T("g08b", 5, 7), T("g08b"), T("g08b", 1, 4), T("g16a"), T("g16b"), T("g22c"), T("g22a", fois=2), T("g22b", 1, 19), T("crete"), T("g22b", 20, 20), T("g08b", 4, 4)]
+
+# 08 bis : l'animation d'avant (D-0141 à D-0160), les images grises telles que la planche les a, chaque rangée calée sur la précédente
+GRISE = [T("telle:g21a"), T("telle:g21b"), T("telle:g22c"), T("telle:g22a", fois=2), T("telle:g22b")]
 
 # 09 et 16 : par direction, les rangées du souffle de feu du classique
 CRIS = {d: " ".join(f"b017_{n + k:02d}" for n in (1, 9, 17)) for k, d in enumerate(HUIT)}
@@ -108,9 +111,12 @@ ACTIONS = [
     ("08-aspire-et-souffle", "Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant",
      "boucle", [("g", "g · 8b 16a 16b, puis 22c 22a 22b, recolorés, 8b", SOUFFLE, False),
                 ("d", "d · les mêmes, en miroir", SOUFFLE, True)]),
+    # « remontre moi juste ce que donnait l'animation de base avec le ventre et pics gris (tout en gardant celle ci) » (D-0165) : celle que 08 a remplacée, au pixel
+    ("08bis-aspire-et-souffle-gris", "Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant",
+     "action", [("g", "g · 21a 21b 22c 22a 22b", GRISE, False), ("d", "d · les mêmes, en miroir", GRISE, True)]),
     # « faire les deux variantes dans les 8 directions » (D-0162) : la planche n'a que la face ; le souffle de feu du classique est le même geste (cri.py). La
     # pose qui flotte l'encadre
-    ("09-rugit-en-flottant", "Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)",
+    ("09-rugit-en-flottant", "Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)",
      "action", [(d, "b · 9 14a 14b 14c 9" if d == "b" else f"{d} · créé : {CRIS[d]}, sur la brume de 1", f"cri en flottant {d}", False) for d in HUIT]),
     ("10-rugit-debout", "Museau beige : rugit de face, debout sur ses jambes",
      "boucle", [("b", "b · 25", [T("g25")], False)]),
@@ -136,14 +142,23 @@ ACTIONS = [
     ("15-se-pose-puis-rugit", "Museau beige : se fait pousser les jambes, se pose, puis rugit, debout, de face (bonus : 11 puis 10)",
      "action", [("b", "b · 9, 17a à 20b, 25 trois fois, 23", "se pose et rugit", False)]),
     # « 09 tu peux le faire avec une version avec des pieds » (D-0162)
-    ("16-rugit-sur-ses-jambes", "Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se gonfle, se jette en avant, rugit, revient)",
+    ("16-rugit-sur-ses-jambes", "Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)",
      "action", [(d, "b · créé : 14a 14b 14c, sur les jambes de 20b et de b017" if d == "b" else f"{d} · créé : {CRIS[d]}", f"cri debout {d}", False) for d in HUIT]),
 ]
 
+# Ce qui attend la réponse de l'humain sur un test (D-0166) : l'aperçu, le suffixe de sa version dans a-valider/, les cases qui y changent, et ce que la page dit de
+# celle qui est à sa place, repliée dessous
+A_VALIDER = {"09-rugit-en-flottant": ("buste", {"b": ("b · 9 14a (buste retouché) 14b 14c 9", "cri en flottant b, sans gonfler")},
+                                      "La même, avec, de face, le ventre qui gonfle, comme la planche le dessine")}
+# Le titre d'une section, quand celui du GIF ne suffit pas : 08 bis garde le sien, mot pour mot
+SECTIONS = {"08bis-aspire-et-souffle-gris": "L'ancienne 08, au ventre et aux pics gris : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant"}
+
 
 def rangee(nom):
-    """Les frames d'une rangée ; « g01:b » prend la direction b de l'animation g01 ; les grises que souffle.py peint, beiges."""
-    if nom in souffle.GRISES:
+    """Les frames d'une rangée ; « g01:b » prend la direction b de l'animation g01 ; les grises que souffle.py peint, beiges, sauf « telle:g22a »."""
+    if nom.startswith("telle:"):
+        nom = nom.removeprefix("telle:")
+    elif nom in souffle.GRISES:
         return souffle.rangee(nom)
     if nom == "crete":
         return souffle.relever(*rangee("g22b")[18:20], rangee("g16a")[6])
@@ -500,11 +515,18 @@ def flotte(direction):
     return flotte_de_biais(direction)
 
 
-def crier_en_flottant(direction):
-    """09 (cri.py), entre deux poses qui flottent ; de face, les images de la planche, à la place qu'elle leur donne."""
+def crier_de_face(nom, k, gonfle=False):
+    """L'image k d'une rangée de 09, de face, à la place que la planche lui donne ; où il se cabre, son buste ne gonfle plus (buste.py, D-0165)."""
+    im = rangee(nom)[k - 1]
+    retouche = nom == buste.RANGEE and k in buste.GONFLEES and not gonfle
+    return buste.mincir(im, rangee(nom)[buste.MINCE - 1]) if retouche else im, origine(nom, k, im)
+
+
+def crier_en_flottant(direction, gonfle=True):
+    """09 (cri.py), entre deux poses qui flottent ; de face, les images de la planche, à la place qu'elle leur donne, ou celles où son buste ne gonfle pas."""
     n = flotte(direction)
     if direction == "b":
-        frames = [(rangee(nom)[k - 1], origine(nom, k, rangee(nom)[k - 1])) for nom, k in cri.FACE] + [n[5], n[6]]
+        frames = [crier_de_face(nom, k, gonfle) for nom, k in cri.FACE] + [n[5], n[6]]
         return [n[k] for k in (5, 6, 0)] + frames + n[:1]
     frames = cri.flottant(direction, rangee("g01:h" if direction[0] != "h" else "g01:hd" if direction == "hg" else f"g01:{direction}"))
     (dx, dy), _ = superposition(n[0][0], frames[0][0])
@@ -514,13 +536,15 @@ def crier_en_flottant(direction):
 
 def crier_debout(direction):
     """16 : 09 sur ses jambes (cri.py)."""
-    return cri.de_face(rangee, origine) if direction == "b" else cri.debout(direction)
+    return cri.de_face(crier_de_face) if direction == "b" else cri.debout(direction)
 
 
 CREES = {"flotte de dos": flotte_de_dos, "se pose et rugit": se_poser_et_rugir, **{f"flotte {d}": functools.partial(flotte_de_biais, d) for d in ("hd", "bd", "bg", "hg")}, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite, **{f"poing {d}": functools.partial(poing_de_biais, d) for d in diagonale.COUPS},
          **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}, **{f"boule {d}": functools.partial(rouler, d) for d in boule.DIAGONALES},
-         **{f"culbute {d}": functools.partial(culbute.culbuter, d) for d in HUIT}, **{f"cri en flottant {d}": functools.partial(crier_en_flottant, d) for d in HUIT}, **{f"cri debout {d}": functools.partial(crier_debout, d) for d in HUIT},
+         **{f"culbute {d}": functools.partial(culbute.culbuter, d) for d in HUIT}, **{f"cri en flottant {d}": functools.partial(crier_en_flottant, d) for d in HUIT}, "cri en flottant b, sans gonfler": functools.partial(crier_en_flottant, "b", False), **{f"cri debout {d}": functools.partial(crier_debout, d) for d in HUIT},
          **{f"petite boule {d}": functools.partial(rouler_la_petite, d) for d in HUIT}}
+
+creer = functools.cache(lambda facon: CREES[facon]())   # une fois par façon : la page les relit
 
 
 # Par aperçu : ce qui lui manque sur la planche 9, puis ce que la planche 11, le Bowser classique, a pour le compléter, par
@@ -542,8 +566,10 @@ MANQUES = {
                   "avec les couleurs qu'elle donne elle-même à la tête qui se lève, dessinée dans les deux versions. À la fin, elle redresse la crête d'un coup : deux images, "
                   "créées par l'aperçu, la relèvent peu à peu",
                   "lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)"),
-    "09-rugit-en-flottant": ("rien. La planche ne l'a que de face ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, avec la crête, le front et les yeux de Dark Bowser, sans "
-                             "les jambes, sur la brume de 01", "le même geste : le souffle de feu, huit directions (06)"),
+    "08bis-aspire": ("les autres directions que de profil. Ce sont les images de la planche, sans retouche : le même GIF qu'avant que 08 le remplace ; à la fin, sa crête se redresse d'un coup", "—"),
+    "09-rugit-en-flottant": ("rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : "
+                             "le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, et sa crête, de profil celle de 08 quand il lève la tête ; sans les jambes, "
+                             "sur la brume de 01", "le même geste : le souffle de feu, huit directions (06)"),
     "10-rugit-debout": ("les autres directions que de face, et le passage de la pose debout au cri, que 15 crée", "rugir de dos (36), crier ou rugir de profil (35, 37)"),
     "11-se-pose": ("les autres directions que de face", "rien de pareil"),
     "12-boule": ("se mettre en boule et en sortir. La planche roule dans quatre directions ; de trois quarts, créé par l'aperçu : les images du classique, recolorées", "les mêmes images, dans les huit directions : rouler en boule (14)"),
@@ -551,8 +577,8 @@ MANQUES = {
                    "la crête garde la forme de sa crinière", "les mêmes images, dans les huit directions : la culbute (15)"),
     "15-se-pose-puis-rugit": ("les autres directions que de face. La planche ne relie pas 11 à 10 : deux images, créées par l'aperçu, lèvent ses poings avant qu'il rugisse, et les referment puis "
                               "les baissent après, avec ses propres bras, ceux de 11", "ouvrir les bras et crier, de face (`b048_01`)"),
-    "16-rugit-sur-ses-jambes": ("rien. Créé par l'aperçu : de face, les images de 09 sur les jambes de 11, et quand il se jette en avant, sur celles du classique ; ailleurs, le souffle de feu du "
-                                "classique, recoloré, avec la crête, le front et les yeux de Dark Bowser", "le même geste : le souffle de feu, huit directions (06)"),
+    "16-rugit-sur-ses-jambes": ("rien. Créé par l'aperçu : de face, les images de 09 sur les jambes de 11, et quand il se jette en avant, sur celles du classique ; ailleurs, les mêmes que 09, avec les "
+                                "jambes du classique", "le même geste : le souffle de feu, huit directions (06)"),
     "14-petite-boule": ("rien. La planche ne roule qu'à gauche et à droite ; ailleurs, redessinée par l'aperçu, avec ses pics, là où la grosse (12) a les siens", "—"),
 }
 
@@ -587,7 +613,7 @@ def transition(mode, cases):
     dit = []
     for case, _, morceaux, miroir in cases:
         cree = isinstance(morceaux, str)
-        ims = [im for im, _ in (CREES[morceaux]() if cree else sequence(morceaux, False))]
+        ims = [im for im, _ in (creer(morceaux) if cree else sequence(morceaux, False))]
         pas = max(changement(a, b) for a, b in zip(ims, ims[1:]))
         neutres = [rangee(r)[i - 1] for r, k in NEUTRES["g" if miroir else case] for i in k] + ([im for im, _ in flotte_de_dos()] if cree and case == "h" else [])
         ecart = lambda im: min(changement(n, im) for n in neutres)
@@ -612,7 +638,8 @@ def ecrire_page(dossier):
                    "Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04, 11 et 15, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
                    "la planche n'a pas ce qui l'y relie.\n")
         for fichier, titre, mode, cases in ACTIONS:
-            ancienne, attend = (os.path.exists(os.path.join(dossier, d, f"{fichier}.gif")) for d in ("", "a-valider"))
+            nouvelle = "-".join([fichier, *A_VALIDER.get(fichier, ())[:1]])
+            ancienne, attend = (os.path.exists(os.path.join(dossier, f"{f}.gif")) for f in (fichier, f"a-valider/{nouvelle}"))
             if not ancienne and not attend:
                 continue
             manque, onze = next(m for debut, m in MANQUES.items() if fichier.startswith(debut))
@@ -620,9 +647,9 @@ def ecrire_page(dossier):
             neutre = NEUTRE_A_LA_MAIN.get(numero) or transition(mode, cases)
             image = f"![{titre}]({fichier}.gif)"
             if attend:
-                repliee = f"\n\n<details><summary>L'ancienne version</summary>\n\n{image}\n\n</details>" if ancienne else ""
-                image = f'<img src="a-valider/{fichier}.gif" alt="{titre}">{repliee}'
-            page.write(f"\n## {numero} — {titre}\n\n{image}\n\n"
+                repliee = f"\n\n<details><summary>{A_VALIDER.get(fichier, ("", "", "L'ancienne version"))[2]}</summary>\n\n{image}\n\n</details>" if ancienne else ""
+                image = f'<img src="a-valider/{nouvelle}.gif" alt="{titre}">{repliee}'
+            page.write(f"\n## {numero.replace('bis', ' bis')} — {SECTIONS.get(fichier, titre)}\n\n{image}\n\n"
                        f"- il manque : {manque}\n- la planche 11 a : {onze}\n- pose neutre : {neutre}\n")
         if not os.path.exists(os.path.join(dossier, "essai-marche-recoloree.gif")):
             return
@@ -641,28 +668,29 @@ def ecrire_page(dossier):
                    "### Le ventre, de face\n\n"
                    "![La marche de face, chez le Bowser classique et une fois recolorée](essai-ventre-de-face.gif)\n\n"
                    "Il rebondit chez les deux : en cinq images, il descend de 5 px, puis remonte de 3 en une seule. Les raies sont aux\n"
-                   "mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.\n\n"
-                   # il attend l'humain comme les autres, et 07 en reprend les places (T-0074)
-                   "## Le coup de poing du Bowser classique, corrigé comme 07\n\n"
-                   '<img src="../bowser-overworld/05-coup-de-poing.gif" alt="Coup de poing du Bowser classique, glissé, puis sur place, dans les huit directions">\n\n'
-                   "C'est 05 de la planche 11 : en haut glissé, en bas sur place. En b et bd, le pied qui le porte reste posé ; ailleurs, il fait\n"
-                   "un vrai pas, un pied posé pendant que l'autre avance.\n")
+                   "mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.\n")
 
 
 if __name__ == "__main__":
     for fichier, titre, mode, cases in ACTIONS:
         if QUELS and not fichier.startswith(tuple(QUELS)):
             continue
-        seqs = []   # une action se centre sur sa première image ; en 02, sur la première où il est entier, et non sur ses premières particules
-        for case, legende, morceaux, miroir in cases:
-            if isinstance(morceaux, str):
-                images, repere = (CREES[morceaux](), 0) if morceaux in CREES else assembler(miroir)
-                seqs.append((case, legende, images, repere))
-            else:
-                s = sequence(morceaux, miroir)
-                # un aperçu qui a un morceau vite joue ses autres frames deux fois, au rythme de moitié ; une case créée, une façon et
-                # non des morceaux, n'en dit rien : prise pour un morceau vite, elle ralentissait les autres de 03 (D-0148)
-                seqs.append((case, legende, ralentir(s, morceaux) if any(m[-1] for c in cases if not isinstance(c[2], str) for m in c[2]) else s, 0))
-        gif(os.path.join(OUT, f"{fichier}.gif"), titre, mode, seqs, fichier in PAR_LA_MASSE, RYTHMES.get(fichier), BAISSE.get(fichier))
+        def dessiner(chemin, cases):
+            seqs = []   # une action se centre sur sa première image ; en 02, sur la première où il est entier, et non sur ses premières particules
+            for case, legende, morceaux, miroir in cases:
+                if isinstance(morceaux, str):
+                    images, repere = (creer(morceaux), 0) if morceaux in CREES else assembler(miroir)
+                    seqs.append((case, legende, images, repere))
+                else:
+                    s = sequence(morceaux, miroir)
+                    # un aperçu qui a un morceau vite joue ses autres frames deux fois, au rythme de moitié ; une case créée, une façon et
+                    # non des morceaux, n'en dit rien : prise pour un morceau vite, elle ralentissait les autres de 03 (D-0148)
+                    seqs.append((case, legende, ralentir(s, morceaux) if any(m[-1] for c in cases if not isinstance(c[2], str) for m in c[2]) else s, 0))
+            gif(os.path.join(OUT, f"{chemin}.gif"), titre, mode, seqs, fichier in PAR_LA_MASSE, RYTHMES.get(fichier), BAISSE.get(fichier))
+        dessiner(fichier, cases)
+        if fichier in A_VALIDER:
+            suffixe, autres, _ = A_VALIDER[fichier]
+            os.makedirs(os.path.join(OUT, "a-valider"), exist_ok=True)
+            dessiner(f"a-valider/{fichier}-{suffixe}", [(c, *autres[c], m) if c in autres else (c, l, x, m) for c, l, x, m in cases])
     ecrire_page(OUT)
     print("aperçus écrits sous", OUT)

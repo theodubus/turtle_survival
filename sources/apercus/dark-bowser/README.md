@@ -71,11 +71,25 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)
 - pose neutre : 🟢
 
-## 09 — Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)
+## 08 bis — L'ancienne 08, au ventre et aux pics gris : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant
 
-![Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)](09-rugit-en-flottant.gif)
+![Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant](08bis-aspire-et-souffle-gris.gif)
 
-- il manque : rien. La planche ne l'a que de face ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, avec la crête, le front et les yeux de Dark Bowser, sans les jambes, sur la brume de 01
+- il manque : les autres directions que de profil. Ce sont les images de la planche, sans retouche : le même GIF qu'avant que 08 le remplace ; à la fin, sa crête se redresse d'un coup
+- la planche 11 a : —
+- pose neutre : au début 🟡, à la fin 🟡
+
+## 09 — Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)
+
+<img src="a-valider/09-rugit-en-flottant-buste.gif" alt="Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)">
+
+<details><summary>La même, avec, de face, le ventre qui gonfle, comme la planche le dessine</summary>
+
+![Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)](09-rugit-en-flottant.gif)
+
+</details>
+
+- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, et sa crête, de profil celle de 08 quand il lève la tête ; sans les jambes, sur la brume de 01
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)
 - pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; b : au début 🟢, à la fin 🟢 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢
 
@@ -127,11 +141,11 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : ouvrir les bras et crier, de face (`b048_01`)
 - pose neutre : au début 🟢, à la fin 🟢
 
-## 16 — Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se gonfle, se jette en avant, rugit, revient)
+## 16 — Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)
 
-![Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se gonfle, se jette en avant, rugit, revient)](16-rugit-sur-ses-jambes.gif)
+![Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)](16-rugit-sur-ses-jambes.gif)
 
-- il manque : rien. Créé par l'aperçu : de face, les images de 09 sur les jambes de 11, et quand il se jette en avant, sur celles du classique ; ailleurs, le souffle de feu du classique, recoloré, avec la crête, le front et les yeux de Dark Bowser
+- il manque : rien. Créé par l'aperçu : de face, les images de 09 sur les jambes de 11, et quand il se jette en avant, sur celles du classique ; ailleurs, les mêmes que 09, avec les jambes du classique
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)
 - pose neutre : au début 🟢, à la fin 🟢
 
@@ -158,10 +172,3 @@ marche de dos de Dark Bowser, pour comparer à h.
 
 Il rebondit chez les deux : en cinq images, il descend de 5 px, puis remonte de 3 en une seule. Les raies sont aux
 mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.
-
-## Le coup de poing du Bowser classique, corrigé comme 07
-
-<img src="../bowser-overworld/05-coup-de-poing.gif" alt="Coup de poing du Bowser classique, glissé, puis sur place, dans les huit directions">
-
-C'est 05 de la planche 11 : en haut glissé, en bas sur place. En b et bd, le pied qui le porte reste posé ; ailleurs, il fait
-un vrai pas, un pied posé pendant que l'autre avance.
