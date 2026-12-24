@@ -19,6 +19,6 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 ## Prochaines étapes
 
 1. D-0170, les cheveux de 08, 09 et 16 (T-0081) : validée, les GIF d'`a-valider/` et leur correctif prennent leur place, puis la pull request 54 se fusionne.
-2. Les flammes des deux Bowser à chercher (T-0082).
+2. Les flammes des deux Bowser (T-0082) : l'humain télécharge deux planches (T-0083), l'agent les montre.
 3. L'humain juge toute la page d'un coup (D-0149), et dit quoi en extraire (T-0065) ; L-0032 se clôt alors.
 4. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.

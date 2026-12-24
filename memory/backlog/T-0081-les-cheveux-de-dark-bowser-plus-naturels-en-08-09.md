@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0081 — Les cheveux de Dark Bowser plus naturels en 08, 09 et 16 : sans bouger d'un coup quand le personnage, lui, ne bouge pas
 
-> statut : ouvert · origine : D-0169 · besoin : B-0028 · lu : backlog@8c0a89e7
+> statut : bloqué · origine : D-0169 · besoin : B-0028 · lu : backlog@8c0a89e7
 
 L'humain, sur « les deux versions de crache feu + 8 » (D-0169), 09, 16 et 08 : « la manière dont les cheveux bougent d'un coup avant/arrière genre c'est pas naturel y'a pas toujours d'inertie du personnage au moment ou les cheveux bougent, je
 sais pas si la solution c'est de les faire bouger autrement ou pas les faire bouger du tout ». Le choix est laissé à l'agent.
