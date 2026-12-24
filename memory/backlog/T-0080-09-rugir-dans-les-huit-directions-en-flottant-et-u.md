@@ -13,11 +13,19 @@ L'humain, sur 09 et 16 (D-0165) : « le museau a une forme bizarre/mal fait sur 
 cracher du feu, c'est pas le cas pour bowser classique, si ?? ». Fait (J-2026-12-24-G) : le museau est celui du classique, entier, et de profil le haut de la tête est celui que la planche 9 dessine quand il la lève. Le ventre qui gonfle est
 sur la planche, pas chez le classique : il ne gonfle plus (`buste.py`) ; D-0166 attend l'humain, pour un test, et cette version de 09 est dans `a-valider/`.
 
+L'humain, sur 09, et sur 16, qu'il nomme 15 (D-0167) : « gauche et droite ses yeux sont bizarres » ; vers le bas, « des sacrés problèmes de ventre, qui se gonfle, a des artefacts, vient puis part d'un coup » ; et « avoir le bowser
+classique qui crache du feu comme référentiel pour comparer ». Fait (J-2026-12-24-I) : de profil, l'œil de la pose debout à toutes les images ; 16, de face, sur son propre corps quand il rugit debout (`g25`), qui ne bouge pas, au lieu
+du buste de lui qui flotte ; le classique sous 09 et 16, aux mêmes instants (`reference/`). D-0168 nomme les tests qui changent, avec celui de 08 bis (T-0077).
+
 ## Fait quand
 
 - [x] en 09 et 16, de profil et de trois quarts face, le museau est entier, celui du classique, l'œil au-dessus (D-0165) ; deux tests le montrent
 - [x] en 16, et dans la version de 09 qui attend, de face, le ventre ne gonfle plus (D-0165) ; un test le montre
+- [x] en 09 et 16, de profil, l'œil est celui de la pose debout, à toutes les images (D-0167) ; un test le montre
+- [x] en 16, de face, le ventre et les jambes ne bougent pas tant qu'il se cabre et quand il revient, sans apparaître ni repartir d'un coup (D-0167) ; un test le montre
+- [x] le Bowser classique qui crache du feu est sous 09 et 16, aux mêmes instants (D-0167) ; un test le montre
 - [ ] D-0166 répondue, 09 a de face la version qu'elle dit
+- [ ] D-0168 répondue, les trois tests sont comme elle le dit
 - [x] 09 et 16 montrent le même geste dans les huit directions, aux mêmes instants, sans une couleur que la planche 9 n'a pas ; un test le montre
 - [x] D-0163 répondue, 09, 14 et 16 sont à leur place, et les deux tests changés comme elle le dit
 - [ ] l'humain l'a vu et dit s'il le garde

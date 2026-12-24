@@ -1251,38 +1251,48 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
-    it('en 09 et 16, de profil, tête levée, l’œil est celui que la planche dessine quand il lève la tête en 08, et la crête aussi, qui se couche et se relève sans saut (D-0165)', () => {
+    it('en 09 et 16, de profil, l’œil est celui de la pose debout à toutes les images, dans le creux entre la joue et le nez, et la crête, celle de 08 quand il lève la tête, se couche et se relève sans saut (D-0165, D-0167)', () => {
         const rouges = new Set([0xff0000, 0xc50000, 0x940000]);
-        const forme = ({ l, pixels }, tons) => {
-            const ou = [...pixels].flatMap((p, i) => (tons.has(p) ? [[i % l, Math.floor(i / l), p]] : []));
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52]);
+        const rouge = ({ l, pixels }) => [...pixels].flatMap((p, i) => (rouges.has(p) ? [[i % l, Math.floor(i / l), p]] : []));
+        const forme = (im) => {
+            const ou = rouge(im);
             const [x, y] = [Math.min(...ou.map((q) => q[0])), Math.min(...ou.map((q) => q[1]))];
             return ou.map(([u, v, p]) => [u - x, v - y, p].join()).join(' ');
         };
-        const [leve] = dePlanche('g15a').map((frames) => frames[6]);
-        // de combien la pointe de la crête est derrière l'œil, et au-dessus
-        const pointe = (im) => {
-            const { haut } = etendue(im);
-            const [x, y] = oeil(im);
-            return [Math.round(x - ([...im.pixels].findIndex((p) => p >= 0) % im.l)), Math.round(y - haut)];
+        // de combien de pixels sombres son coin bas droit est séparé du museau, dessous, puis du nez, devant
+        const jour = (im) => {
+            const [x, y] = rouge(im).at(-1);
+            const loin = (dx, dy) => {
+                let n = 1;
+                while (TRAITS.has(im.pixels[(y + n * dy) * im.l + x + n * dx])) n++;
+                return beiges.has(im.pixels[(y + n * dy) * im.l + x + n * dx]) ? n - 1 : Infinity;
+            };
+            return [loin(0, 1), loin(1, 1)];
         };
+        const trouver = (rangee, k) => dePlanche(rangee)[0][k - 1];
+        const [debout, leve] = [trouver('g23', 3), trouver('g15a', 7)];
         for (const nom of VARIANTES) {
             const suite = instants(nom, 'd');
-            for (const [t, im] of suite.slice(5, 27).entries()) {
-                expect(forme(im, rouges), `${nom}, image ${t + 6}`).toBe(forme(leve, rouges));
-                expect(pointe(im), `${nom}, image ${t + 6}`).toEqual(pointe(leve));
+            for (const [t, im] of suite.slice(3, 28).entries()) {
+                const quoi = `${nom}, image ${t + 4}`;
+                // la planche l'écrase en un trait rouge sombre quand il lève la tête : sur ce museau, il flottait dans du noir (« ses yeux sont bizarres »)
+                expect(forme(im), quoi).toBe(forme(debout));
+                expect(Math.max(...jour(im)), quoi).toBeLessThanOrEqual(2);
+                if (t >= 2 && t < 24) expect(haut(im, 3), quoi).toBe(haut(leve, 3));
             }
             // la planche la couche de 8 px d'une image à l'autre (« ses cheveux bougent d'un coup », D-0161) : ici, en deux fois, à l'aller et au retour
-            const recule = suite.slice(3).map((im) => pointe(im)[0]);
+            const recule = suite.slice(3).map((im) => Math.round(oeil(im)[0] - ([...im.pixels].findIndex((p) => p >= 0) % im.l)));
             expect(Math.max(...recule.slice(1).map((x, i) => Math.abs(x - recule[i]))), `${nom} : ${recule}`).toBeLessThanOrEqual(5);
         }
     });
 
     it('en 09 et 16, de face, son ventre ne gonfle plus avant le cri : sa largeur reste celle de la pose neutre, comme chez le classique (D-0165)', () => {
         const ventre = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
-        // la plus grande largeur du ventre, d'un seul tenant autour du milieu, sur ses douze dernières rangées
+        // la plus grande largeur du ventre, d'un seul tenant autour du milieu, sur ses huit dernières rangées, toutes sous la mâchoire
         const large = ({ l, pixels }) => {
             const x = Math.round(oeil({ l, pixels })[0]);
-            const rangees = Array.from({ length: pixels.length / l }, (_, y) => y).filter((y) => ventre.has(pixels[y * l + x])).slice(-12);
+            const rangees = Array.from({ length: pixels.length / l }, (_, y) => y).filter((y) => ventre.has(pixels[y * l + x])).slice(-8);
             return Math.max(...rangees.map((y) => {
                 let [g, d] = [x, x];
                 while (ventre.has(pixels[y * l + g - 1])) g--;
@@ -1300,21 +1310,41 @@ describe('le chercheur de défauts des aperçus', () => {
         for (const d of attend ? HUIT.filter((c) => c !== 'b') : []) expect(caseDe(buste, 1 + HUIT.indexOf(d)).map((im) => dessin(im)), d).toEqual(caseDe(nomme(VARIANTES[0]), 1 + HUIT.indexOf(d)).map((im) => dessin(im)));
     });
 
+    it('en 16, de face, son ventre et ses jambes sont ceux de 10, à la même place à chaque image, tant qu’il se cabre et quand il revient : rien n’apparaît ni ne repart (D-0167)', () => {
+        // autour de son milieu, sous la mâchoire : le bas du ventre, l'entrejambe, le dedans des cuisses et des pieds
+        const bas = (im) => {
+            const x = Math.round(oeil(im)[0]);
+            const sol = etendue(im).bas;
+            return Array.from({ length: 13 }, (_, j) => Array.from({ length: 19 }, (_, i) => im.pixels[(sol - j) * im.l + x - 9 + i]));
+        };
+        const attendu = bas(dePlanche('g25')[0][4]);
+        const suite = instants(VARIANTES[1], 'b');
+        // le buste de lui qui flotte, une goutte de brume, pendait devant ses jambes, et s'en allait d'un coup quand il se jette en avant
+        for (const t of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 25, 26, 27]) expect(bas(suite[t]), `image ${t + 1}`).toEqual(attendu);
+    });
+
+    it('le Bowser classique qui crache du feu est en référence sous 09 et 16 : ses images du jeu, aux mêmes instants qu’eux (D-0167)', () => {
+        const reference = join('reference', 'souffle-de-feu-du-classique.gif');
+        for (const [d, sens] of [['h', 1], ['hd', 1], ['d', 1], ['bd', 1], ['b', 1], ['bg', -1], ['g', -1], ['hg', -1]]) {
+            const siennes = new Set(souffleClassique(sens < 0 ? d.replace('g', 'd') : d).map((im) => dessin(im)));
+            const suite = caseDe(reference, 1 + HUIT.indexOf(d)).flatMap((im) => Array(im.duree >= 600 ? 1 + (im.duree - 600) / 80 : im.duree / 80).fill(im)).map((im) => dessin(im, sens));
+            expect(suite.length, d).toBe(31);
+            expect(suite.filter((im) => !siennes.has(im)), d).toEqual([]);
+            // la gueule grande ouverte, deux images à tour de rôle, de la 17e à la 24e, comme en 09 et 16 ; de face, sa série la referme à la 24e
+            for (let t = 16; t < (d === 'b' ? 21 : 22); t++) expect(suite[t + 2] === suite[t], `${d}, image ${t + 1}`).toBe(true);
+            expect(suite[15]).not.toBe(suite[17]);
+        }
+        const page = readFileSync(join(APERCUS, 'dark-bowser', 'README.md'), 'utf8').split('\n## ');
+        const montree = page.filter((section) => section.includes('<img src="reference/souffle-de-feu-du-classique.gif"')).map((section) => section.slice(0, 2));
+        expect(montree).toEqual(['09', '16']);
+    });
+
     it('la petite boule, de trois quarts, roule autour d’un pic qui ne bouge pas : le même, au même endroit, aux trois images (D-0165)', () => {
         const clairs = new Set([0xe6e6e6, 0xbdc5cd, 0x94a4ac]);
         for (const d of ['hd', 'hg', 'bd', 'bg']) {
             const pics = instants('petite-boule-a-pics.gif', d).map(({ l, pixels }) => new Set(taches(l, [...pixels].flatMap((p, i) => (clairs.has(p) ? [i] : []))).filter((q) => q.length >= 10)
                 .map((q) => q.map((i) => `${i % l},${Math.floor(i / l)},${pixels[i]}`).sort().join(' '))));
             expect([...pics[0]].filter((q) => pics[1].has(q) && pics[2].has(q)).length, d).toBe(1);
-        }
-    });
-
-    it('08 bis est l’ancienne animation au ventre et aux pics gris : les images de la planche, sans une retouche, dans l’ordre (D-0165)', () => {
-        const [a, b, retient, souffle, c] = dePlanche('g21a', 'g21b', 'g22a', 'g22b', 'g22c').map((frames) => frames.map((im) => dessin(im)));
-        const attendues = [...a, ...b, ...c, ...retient, ...retient, ...souffle].filter((im, i, toutes) => im !== toutes[i - 1]);
-        for (const [k, sens] of [[1, 1], [2, -1]]) {
-            const vues = caseDe('08bis-aspire-et-souffle-gris.gif', k).map((im) => dessin(im, sens));
-            expect(vues.filter((im, i) => im !== vues[i - 1]).map((im, i) => im === attendues[i]), `case ${k}`).toEqual(attendues.map(() => true));
         }
     });
 

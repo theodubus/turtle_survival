@@ -1,7 +1,7 @@
 # Le buste de Dark Bowser quand il se cabre de face, avant de rugir (09 et 16, T-0080). La planche 9 l'y fait gonfler : le ventre passe de 17 à 23 px de large, et
 # tout le buste s'arrondit (g14a, 3 à 9). Le Bowser classique, au même moment, garde le sien, et les sept autres directions aussi, qui viennent de lui : « son ventre
 # se gonfle beaucoup avant de cracher du feu, c'est pas le cas pour bowser classique, si ?? » (D-0165). Ces images gardent donc leur tête, leurs épaules et leurs
-# bras, et prennent, sous la mâchoire, le buste de la frame d'avant qu'il gonfle (g14a, 2). Pour apercus.py et cri.py.
+# bras, et prennent, sous la mâchoire, le buste de la frame d'avant qu'il gonfle (g14a, 2). Sur ses jambes (16), le buste entier est un autre (cri.CORPS). Pour apercus.py et cri.py.
 import numpy as np
 from PIL import Image
 import poing

@@ -71,14 +71,6 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)
 - pose neutre : 🟢
 
-## 08 bis — L'ancienne 08, au ventre et aux pics gris : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant
-
-![Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant](08bis-aspire-et-souffle-gris.gif)
-
-- il manque : les autres directions que de profil. Ce sont les images de la planche, sans retouche : le même GIF qu'avant que 08 le remplace ; à la fin, sa crête se redresse d'un coup
-- la planche 11 a : —
-- pose neutre : au début 🟡, à la fin 🟡
-
 ## 09 — Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)
 
 <img src="a-valider/09-rugit-en-flottant-buste.gif" alt="Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)">
@@ -89,7 +81,11 @@ la planche n'a pas ce qui l'y relie.
 
 </details>
 
-- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, et sa crête, de profil celle de 08 quand il lève la tête, à demi penchée sur l'image d'avant et d'après ; sans les jambes, sur la brume de 01
+Pour comparer, le Bowser classique, le même geste aux mêmes instants :
+
+<img src="reference/souffle-de-feu-du-classique.gif" alt="Le Bowser classique : souffle du feu, dans les huit directions, aux mêmes instants que 09 et 16">
+
+- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, de profil ceux de la pose debout à toutes les images, et sa crête, de profil celle de 08 quand il lève la tête, à demi penchée sur l'image d'avant et d'après ; sans les jambes, sur la brume de 01
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)
 - pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; b : au début 🟢, à la fin 🟢 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢
 
@@ -145,7 +141,11 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)](16-rugit-sur-ses-jambes.gif)
 
-- il manque : rien. Créé par l'aperçu : de face, les images de 09 sur les jambes de 11, et quand il se jette en avant, sur celles du classique ; ailleurs, les mêmes que 09, avec les jambes du classique
+Pour comparer, le Bowser classique, le même geste aux mêmes instants :
+
+<img src="reference/souffle-de-feu-du-classique.gif" alt="Le Bowser classique : souffle du feu, dans les huit directions, aux mêmes instants que 09 et 16">
+
+- il manque : rien. Créé par l'aperçu : de face, la tête et les bras de 09 sur le corps de 10, ventre compris, et quand il se jette en avant, sur les jambes du classique ; ailleurs, les mêmes que 09, avec les jambes du classique
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)
 - pose neutre : au début 🟢, à la fin 🟢
 

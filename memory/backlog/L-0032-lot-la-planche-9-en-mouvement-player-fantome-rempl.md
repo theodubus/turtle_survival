@@ -25,6 +25,8 @@ Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions,
 
 Quatorzième tour (D-0165) : le lot reprend, avec 09 et 16, le museau et le ventre (T-0080), 14, le pic de l'axe (T-0078), 08 bis, l'ancienne 08 grise (T-0077), et le coup de poing du classique validé, T-0074 close (J-2026-12-24-G).
 
+Quinzième tour (D-0167) : 09 et 16, les yeux de profil, 16, le ventre de face, le classique en référence (T-0080) ; 08 bis retirée (T-0077) (J-2026-12-24-I).
+
 ## Revues
 
 ### Passe 1 — 2026-12-05

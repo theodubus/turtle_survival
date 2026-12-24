@@ -2,13 +2,13 @@
 # faire les deux variantes dans les 8 directions ? (Y'a un bowser classique qui crache du feu et qui fait déjà la même tête je crois) » (D-0162). Oui : le
 # souffle de feu du classique (b017 de la planche 11) est ce geste-là. De face, il se cabre, se jette en avant et revient aux mêmes hauteurs, à deux pixels près, que
 # Dark Bowser sur la planche 9 (g14), qui n'a que cette direction. Les sept autres sont donc les images du classique, telles que l'humain les a validées
-# (assets/bowser, « souffle_de_feu », D-0140) : ses poses, leur ordre et leur place, aux couleurs de Dark Bowser. De face, sur ses jambes, ce sont ses
-# propres images (g14), où son buste ne gonfle plus (buste.py), posées sur ses propres jambes (g20b), et quand il se jette en avant, sur celles du classique.
+# (assets/bowser, « souffle_de_feu », D-0140) : ses poses, leur ordre et leur place, aux couleurs de Dark Bowser. De face, sur ses jambes, ce sont sa
+# tête et ses bras (g14), sur son propre corps quand il rugit debout (g25), et quand il se jette en avant, sur les jambes du classique.
 # Pour apercus.py.
 import functools, json, os
 import numpy as np
 from PIL import Image
-import culbute, dos, poing, profil, recolorer
+import buste, culbute, dos, poing, profil, recolorer
 from cases import HUIT
 from pixels import cotes, decaler, des_couleurs, elargir, taches
 from recolorer import NOIR, ROUGES
@@ -41,12 +41,16 @@ CONTOURS = {"h": (("g23", 1), [(35, 3), (33, 12), (32, 17), (32, 21), (39, 21), 
             "hd": (("g23", 2), [(34, 5), (38, 0), (44, 0), (47, 9), (48, 16), (42, 18), (40, 20), (36, 19), (34, 15)], (14, 99)),
             "d": (("g23", 3), [(39, 9), (45, 4), (50, 2), (54, 8), (58, 19), (62, 28), (61, 31), (55, 30), (54, 27), (55, 22), (52, 18), (48, 18), (47, 27), (44, 34), (40, 22)], (99, 48)),
             "bd": (("g23", 4), [(x + 6, y + 2) for x, y in poing.HAUTS["g23", 4]], (12, 40)),
-            # de profil, la tête levée : la crête part en arrière et l'œil s'allonge, comme quand il aspire (08)
-            "leve": (("g15a", 7), [(32, 4), (36, 7), (52, 23), (52, 28), (44, 28), (44, 21), (38, 19), (36, 28), (28, 27), (25, 17)], (21, 40))}
+            # de profil, la tête levée : la crête part en arrière, comme quand il aspire (08)
+            "leve": (("g15a", 7), [(32, 3), (34, 3), (54, 23), (52, 28), (44, 28), (44, 21), (38, 19), (36, 28), (28, 27), (25, 17)], (21, 40))}
 VISAGE = ("d", "bd")
 # De profil, le haut de la tête image par image (INSTANTS) : levée, sauf aux bouts. La planche couche la crête d'une image à la suivante (g15a, 6 et 7), et « ses cheveux
 # bougent d'un coup » (D-0161) : entre les deux, la crête debout, à demi penchée, comme à la fin de 08 (souffle.relever)
 TETES = {0: "d", 1: "mi", 24: "mi", 25: "d", 26: "d"}
+# De profil, son œil est celui de la pose debout (g23, 3), le même à toutes les images. Quand il lève la tête, la planche l'écrase en un trait rouge sombre, sur une gueule
+# qui monte jusqu'à lui ; sur le museau du classique, plus bas, il flottait dans du noir (« ses yeux sont bizarres », D-0167). Où : là où
+# le classique a le sien, à un pixel près : de combien de px il finit avant le nez ; et AIR rangées au-dessus du museau, comme debout. Du noir l'entoure
+AVANT_LE_NEZ, AIR, SOUS = 4, 1, 4
 PIED, PENCHER = 20, 0.2   # la crête, de combien de rangées sous sa pointe elle part ; de combien de px elle recule, par rangée
 AUTOUR = 9         # px : où chercher la place de la crête, autour du milieu de la crinière
 CORNE = 6          # px autour de la crinière
@@ -113,6 +117,23 @@ class Peintre(poing.Peintre):
                 haut[tuple(np.array(bout).T)] = 0
         return haut, (nuque[0] + dy, nuque[1] + dx), a
 
+    def regarder(self, sortie, museau):
+        """L'œil de la pose debout, de profil, posé sur cette image, au-dessus du museau, à la place de celui qu'elle a."""
+        (rangee, frame), _, _ = CONTOURS["d"]
+        a = poing.lire(recolorer.NEUF, rangee, frame)
+        rouge = des_couleurs(a, poing.OEIL)
+        ys, xs = np.nonzero(rouge)
+        x = nez(museau)[0] - AVANT_LE_NEZ
+        dessus = np.where(museau.any(0), museau.argmax(0), len(museau))
+        y = int(dessus[x - int(xs.max() - xs.min()):x + 1].min()) - 1 - AIR
+        oeil = poing.poser(np.where(rouge[..., None], a, 0), x - int(xs.max()), y - int(ys.max()), sortie.shape)
+        ici = oeil[..., 3] > 0
+        autour = elargir(ici, 1) | des_couleurs(sortie, poing.OEIL)
+        autour[y:y + SOUS, x - 1:x + AVANT_LE_NEZ + 1] = True   # le creux entre la joue et le nez, noir aussi
+        autour &= (sortie[..., 3] > 0) & ~museau
+        sortie[autour] = (*NOIR, 255)
+        sortie[ici] = oeil[ici]
+
     @staticmethod
     def ancienne(im, crin, contour):
         """La crinière du classique, avec le trait qui ne borde qu'elle."""
@@ -164,6 +185,8 @@ class Peintre(poing.Peintre):
             sortie[oeil] = np.where((sum(cotes(sortie[..., 3] == 0)) > 0)[oeil][:, None], (0, 0, 0, 0), (*NOIR, 255))
         sortie[ici] = crete[ici]
         sortie[contour & elargir(crin, 2) & ~ancienne & ~ici] = (*NOIR, 255)
+        if direction == "d":
+            self.regarder(sortie, poing.visage(im))
         vide = sortie[..., 3] == 0
         for tache in taches(vide, coins=False)[1:]:
             if len(tache) <= TROU:
@@ -260,6 +283,14 @@ def neutre(direction):
     return Image.fromarray(a), (x + cx - bx, y + cy - by)
 
 
+def modele(direction):
+    """Le classique qui crache du feu, tel quel, aux instants de 09 et 16 ; de face, sa série en a autant qu'eux."""
+    if direction in MIROIR:
+        return retourner(modele(MIROIR[direction]))
+    poses = range(len(SERIES["b"]["poses"])) if direction == "b" else [0] * AVANT + INSTANTS[direction] + [0]
+    return [(Image.fromarray(im), place) for im, place in (classique(direction, k) for k in poses)]
+
+
 def debout(direction):
     """09 sur ses jambes, de la pose debout à la pose debout, hors la face (de_face)."""
     if direction in MIROIR:
@@ -268,57 +299,36 @@ def debout(direction):
     return [au_repos] * AVANT + [(Image.fromarray(t), place) for t, _, place in (peintre().pose(direction, k, tete(direction, n)) for n, k in enumerate(INSTANTS[direction]))] + [au_repos]
 
 
-# De face, sur ses jambes. Ses images de 09, (rangée, frame), aux mêmes instants ; la place du corps vient de 09 : debout, la tête est à la même hauteur au-dessus du
-# corps que quand il flotte (g09, 1), et ses pieds SOL px sous le haut de cette image
+# De face, sur ses jambes. Ses images de 09, (rangée, frame), aux mêmes instants ; la place de la tête et des bras vient de 09 : debout, la tête est à la même
+# hauteur au-dessus du corps que quand il flotte (g09, 1), et ses pieds SOL px sous le haut de cette image
 FACE = [*(("g14a", k) for k in range(1, 14)), *[("g14b", 1), ("g14b", 2)] * 4, *(("g14c", k) for k in range(1, 5))]
 SOL = 66
-# Ses jambes, celles qu'il a quand il se pose (g20b) : la frame, à partir de combien de px de ses yeux à ses pieds, et le contour de la gauche, en px depuis son
-# milieu et ses pieds ; la droite est son miroir
-JAMBES = [(54, 7), (51, 8), (0, 10)]
-JAMBE = [(-14, -23), (-6, -23), (-6, -15), (-4, -11), (-4, 0), (-21, 0), (-21, -11), (-17, -15), (-17, -19), (-14, -19)]
-# Quand il se jette en avant, il plie les genoux : la pose du classique dont viennent alors ses jambes et ses flancs
+# Dessous, un seul corps, qui ne bouge pas : le sien quand il rugit debout (10), son ventre entre ses cuisses, ses flancs. La frame, et son contour, en px depuis son
+# milieu et ses pieds. Le buste de 09 est celui de lui qui flotte, une goutte qui finit en brume : posé devant ses jambes, il y pendait comme un sac, apparu d'une
+# image à l'autre et reparti de même (« le ventre se gonfle, a des artefacts, vient puis part d'un coup », D-0167) ; le classique, lui, garde le sien d'un bout à l'autre
+CORPS = ("g25", 5), [(-15, -32), (15, -32), (15, -22), (14, -19), (18, -8), (19, -4), (19, 1), (-19, 1), (-19, -4), (-18, -8), (-14, -19), (-15, -22)]
+# Quand il se jette en avant, il plie les genoux, et sa mâchoire cache son ventre : la pose du classique dont viennent alors ses jambes et ses flancs
 PLIEES = {("g14a", 12): 15, ("g14a", 13): 16, ("g14b", 1): 16, ("g14b", 2): 17}
+MANCHE = 4         # rangées au-dessus du trait de sa mâchoire, d'où une main se suit jusqu'à son bout
 PEAU = [(98, 123, 197), (65, 98, 189), (49, 82, 156), (41, 65, 115), (24, 49, 82), (16, 24, 49)]
 VENTRE = [(205, 189, 172), (180, 156, 139), (164, 131, 106), (139, 106, 82), (106, 82, 65), (90, 65, 57)]
-LARGE = 12         # px de part et d'autre du milieu : le ventre, et la brume dessous
-QUEUE = 3          # rangées qu'on en voit sous le ventre, au lieu de la brume
 
 
-def yeux(im):
-    """La rangée du milieu de ses yeux."""
-    return np.nonzero(des_couleurs(im, poing.OEIL))[0].mean()
+def sans_buste(im):
+    """Une image de 09, de face, sans le buste ni la brume de lui qui flotte : sous le trait de sa mâchoire, il n'en reste que les bras."""
+    loin, plein, rangees = np.abs(np.arange(im.shape[1]) - buste.milieu(im)), im[..., 3] > 0, np.arange(len(im))[:, None]
+    clairs = des_couleurs(im, VENTRE[:1]) & (loin <= buste.PRES)
+    trait = int(np.nonzero(clairs.any(1))[0].max()) + 2   # le clair de sa mâchoire, que son ventre n'a pas ; puis le creux du menton, et le trait
+    corps, bras = poing.masque(taches(plein)[0], plein), np.zeros_like(plein)
+    corps &= ~(des_couleurs(im, PEAU) & (loin <= buste.PRES) & (rangees >= trait - 1))   # une goutte de brume, sous le menton
+    for tache in taches(corps & (rangees > trait - MANCHE) & ~des_couleurs(im, buste.SOMBRES), coins=False):
+        if max(loin[u] for _, u in tache) > buste.MAIN:
+            bras |= poing.masque(tache, plein)
+    return np.where((corps & ((rangees <= trait) | elargir(bras, 1)))[..., None], im, 0)
 
 
-def sans_brume(im):
-    """Une image de 09, de face, sans sa brume : sous le ventre, il n'en reste que le haut, sa queue, de plus en plus étroite, avec son trait. Un pixel vide autour."""
-    im = np.pad(im, ((1, 1), (1, 1), (0, 0)))
-    for goutte in taches(im[..., 3] > 0)[1:]:
-        im[tuple(np.array(goutte).T)] = 0
-    milieu = int(round(np.nonzero(des_couleurs(im, poing.OEIL))[1].mean()))
-    pres = np.abs(np.arange(im.shape[1]) - milieu) <= LARGE
-    bas = int(np.nonzero((des_couleurs(im, VENTRE) & pres).any(1))[0].max())
-    gouttes = des_couleurs(im, PEAU[:2]) & pres   # les plus claires, qui touchent encore la brume
-    gouttes[:bas - 1] = False
-    im[gouttes] = 0
-    large = pres
-    for y in range(bas + 1, len(im)):
-        plein = im[y, :, 3] > 0
-        suite = np.zeros_like(plein)
-        for sens in (1, -1):   # d'un seul tenant depuis le milieu, et pas plus large que la rangée d'au-dessus
-            x = milieu
-            while y <= bas + QUEUE and plein[x] and large[x]:
-                suite[x], x = True, x + sens
-        im[y, pres & ~suite] = 0
-        large = suite
-    vide = im[..., 3] == 0
-    trait = vide & pres & (sum(cotes(~vide)) > 0)
-    trait[:bas] = False
-    im[trait] = (*NOIR, 255)
-    return im
-
-
-def jambes(im, rang, hauteur):
-    """Ses jambes sous l'image de 09 rang, seules, et la place de ce coin."""
+def jambes(rang):
+    """Son corps sous l'image de 09 rang, sans tête ni bras, et la place de ce coin."""
     if rang in PLIEES:
         peinte, c, place = peintre().pose("b", PLIEES[rang])
         m, sol = np.zeros(c.shape[:2], bool), int(np.nonzero(c[..., 3].any(1))[0].max())
@@ -328,33 +338,29 @@ def jambes(im, rang, hauteur):
                 m[ys, xs] = True
         m |= elargir(m, 1) & des_couleurs(c, recolorer.CONTOUR)
         return Image.fromarray(np.where(m[..., None], peinte, 0)), place
-    frame = next(k for h, k in JAMBES if hauteur >= h)
-    j = poing.lire(recolorer.NEUF, "g20b", frame)
-    ys, xs = np.nonzero(j[..., 3])
-    x, y = (int(xs.min()) + int(xs.max()) + 1) // 2, int(ys.max())
-    m = profil.dedans([(x + u, y + v) for u, v in JAMBE], j.shape[1::-1]) | profil.dedans([(x - u, y + v) for u, v in JAMBE], j.shape[1::-1])
-    m &= ~des_couleurs(j, VENTRE)
-    return Image.fromarray(np.where(m[..., None], j, 0)), (-x, -y - 1)
+    (rangee, frame), contour = CORPS
+    g = poing.lire(recolorer.NEUF, rangee, frame)
+    x, y = buste.milieu(g), int(np.nonzero(g[..., 3].any(1))[0].max())
+    return Image.fromarray(np.where(profil.dedans([(x + u, y + v) for u, v in contour], g.shape[1::-1])[..., None], g, 0)), (-x, -y - 1)
 
 
 def de_face(image):
     """09 sur ses jambes, de face. image(nom, k) donne une image de 09, et sa place, depuis son milieu."""
     n, images = neutre("b"), []
-    for nom, k in FACE:
-        im, (x, y) = image(nom, k)
-        x, y = x - 1, y - 1 - SOL
-        corps = sans_brume(np.array(im))
-        dessous, (u, v) = jambes(corps, (nom, k), -(yeux(corps) + y))
-        x0, y0 = min(x, u), min(y, v)
-        toile = Image.new("RGBA", (max(x + corps.shape[1], u + dessous.width) - x0, max(y + corps.shape[0], v + dessous.height) - y0), (0, 0, 0, 0))
+    for rang in FACE:
+        im, (x, y) = image(*rang)
+        dessus, y = Image.fromarray(sans_buste(np.array(im))), y - SOL
+        dessous, (u, v) = jambes(rang)
+        x0, y0 = min(x, u) - 1, min(y, v) - 1
+        toile = Image.new("RGBA", (max(x + im.width, u + dessous.width) + 1 - x0, max(y + im.height, v + dessous.height) + 1 - y0), (0, 0, 0, 0))
         toile.alpha_composite(dessous, (u - x0, v - y0))
-        toile.alpha_composite(Image.fromarray(corps), (x - x0, y - y0))
-        t = np.pad(np.array(toile), ((1, 1), (1, 1), (0, 0)))
+        toile.alpha_composite(dessus, (x - x0, y - y0))
+        t = np.array(toile)
         t[(t[..., 3] == 0) & (sum(cotes(des_couleurs(t, PEAU))) > 0)] = (*NOIR, 255)   # le haut d'une cuisse, entre le bras et la gueule
         for tache in taches(t[..., 3] == 0, coins=False)[1:]:
             if len(tache) <= POINT:
                 t[tuple(np.array(tache).T)] = (*NOIR, 255)
-        images.append((Image.fromarray(t), (x0 - 1, y0 - 1)))
+        images.append((Image.fromarray(t), (x0, y0)))
     return [n] * AVANT + images + [n] * (len(INSTANTS["bd"]) + 1 - len(images))
 
 
