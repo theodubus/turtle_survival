@@ -18,25 +18,8 @@ les défauts, sur ces mêmes aperçus.
 Le 23 décembre, cinquième tour (D-0148) : T-0064 et T-0070 reprennent, avec T-0072 et T-0073, les images à créer pour 06 et 07. L'humain demande que ce soit dans une
 session neuve, programmée.
 
-Le même jour, D-0150 validée, tous les aperçus corrigés sont sur la page : le lot attend que l'humain la juge (T-0065).
-
-Le même jour, sixième tour (D-0151) traité et D-0152 validée : la page est complète, le lot attend le retour de l'humain (T-0065).
-
-Le même jour, septième tour (D-0154) traité : le lot attend de nouveau le retour de l'humain (T-0065).
-
-Le même jour, huitième tour (D-0155) traité, avec T-0074, le même coup de poing chez le classique ; T-0070 close. D-0156 attend l'humain, pour un test, et le lot son retour (T-0065).
-
-Le même jour, neuvième tour (D-0157), D-0156 validée : le lot reprend, avec 06 (T-0072) et la boule dans les huit directions (T-0075).
-
-Neuvième tour traité (J-2026-12-23-W) : le lot attend D-0158, pour un test, et le retour de l'humain (T-0065).
-
-Dixième tour (D-0159), D-0158 validée et T-0075 close : 06 (T-0072) et la culbute dans les huit directions (T-0076), traités (J-2026-12-23-Z) ; le lot attend le retour de l'humain (T-0065), et ce qu'il fait de 08 et 09.
-
-Onzième tour (D-0160) : le lot reprend, avec 03 (T-0064), 06 (T-0072), 08 et 09 réunis aux couleurs beiges (T-0077) et 15, une seule animation (T-0078).
-
-Onzième tour traité (J-2026-12-23-AB) : le lot attend le retour de l'humain sur la page (T-0065).
-
-Douzième tour (D-0161) traité (J-2026-12-23-AD) : 06 (T-0072), 08 (T-0077), un bonus, 15 (T-0079) ; le lot attend le retour de l'humain sur la page (T-0065), et s'il veut 14 dans toutes les directions (T-0078).
+Du 23 décembre au soir : les tours suivants, tous traités, chacun au journal. Sixième (D-0151) ; septième (D-0154) ; huitième (D-0155, T-0074) ; neuvième (D-0157, J-2026-12-23-W : T-0072, T-0075) ; dixième (D-0159, J-2026-12-23-Z : T-0072, T-0076) ;
+onzième (D-0160, J-2026-12-23-AB : T-0064, T-0072, T-0077, T-0078) ; douzième (D-0161, J-2026-12-23-AD : T-0072, T-0077, T-0079).
 
 Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions, et 16, la même sur ses jambes (T-0080) ; 14 partout (T-0078) ; 15, ses mains (T-0079). D-0163 validée : le lot attend le retour de l'humain sur la page, après la mise à jour du socle (J-2026-12-24-C).
 
@@ -167,3 +150,7 @@ Commits : 5495c8c..95eb1bc
 - Bloquant : en 09 et 16, des points bleus dans les pics, entre les dents et dans la gueule, un point beige dans un poing, un clou de bracelet dans le vide
 - Bloquant : en 09, de profil, la brume disparaissait au retour, derrière la main
 - Ouvre : rien
+
+### Passe 19 — 2026-12-24
+
+Commits : 49f1d64..762be7b
