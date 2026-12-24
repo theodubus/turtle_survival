@@ -19,8 +19,9 @@ quatre d'entre eux. Le museau de 09 et de 16, le pic de la petite boule et l'anc
 classique : son ventre fait 17 à 19 pixels de large du début à la fin. Chez Dark Bowser, c'est la planche elle-même qui le dessine ainsi : il passe de 17 à 23 pixels, et tout le buste s'arrondit, sur
 sept images. L'agent a donc retouché ces sept images : la tête, les épaules et les bras restent ceux de la planche, et le buste est celui de l'image juste avant qu'il gonfle.
 
-16, la version avec des pieds, est déjà ainsi : aucun test ne s'y opposait. Pour 09, un test exige encore, de face, les images de la planche au pixel près, et une règle du projet interdit à l'agent de
-changer le résultat attendu d'un test sans ton accord écrit.
+La question ne porte plus que sur 09. Dans 16, la version avec des pieds, tu as trouvé le même jour le ventre encore mal fait : elle a maintenant, de face, le corps de Dark Bowser quand il rugit debout, qui
+ne bouge pas, et aucun test ne s'y oppose. Pour 09, un test exige encore, de face, les images de la planche au pixel près, et une règle du projet interdit à l'agent de changer le résultat attendu d'un test
+sans ton accord écrit.
 
 **Le test à mettre à jour** :
 
@@ -32,23 +33,24 @@ ne change pas.
 ## Éléments cités
 
 - D-0165@b0dd0c9c — tes retours du 24 décembre, mot pour mot, dont celui sur le ventre qui gonfle.
+- D-0167@2d7409df — tes retours suivants, le même jour, dont celui sur le ventre de la version avec des pieds.
 - D-0162@55fb79f7 — ta demande d'avant : le rugissement dans les huit directions, et une version avec des pieds ; le test la vérifie.
 
 ## Où regarder
 
 - La page complète, tous les aperçus : [dark-bowser/README.md](../../sources/apercus/dark-bowser/README.md). À 09, la nouvelle version, et, repliée dessous, la même avec le ventre qui gonfle : comparer la case « b », en
-  bas au milieu, juste avant qu'il rugisse. À 16, la nouvelle version, avec des pieds.
+  bas au milieu, juste avant qu'il rugisse. Juste dessous, le Bowser classique qui crache du feu, aux mêmes instants.
 
 ## Options
 
 - **Le ventre ne gonfle plus** (la recommandation). Effort : quelques minutes de l'agent. Risque faible : un test nouveau mesure la largeur du ventre à chaque image. Réversible : la planche et l'historique gardent
   l'ancienne version.
-- **Garder la planche telle quelle.** Effort : quelques minutes, pour remettre 16 comme avant. Risque : de face, il gonfle, quand les sept autres directions, faites depuis le classique, ne gonflent pas. Réversible aussi.
+- **Garder la planche telle quelle.** Effort : quelques minutes. Risque : de face, 09 gonfle, quand ses sept autres directions, faites depuis le classique, et 16 ne gonflent pas. Réversible aussi.
 
 ## Conséquences
 
 - Si tu valides : la nouvelle version de 09 prend sa place, le test change comme ci-dessus, et tout est fusionné.
-- Si tu refuses : 09 et 16 gardent, de face, le ventre qui gonfle de la planche ; les autres corrections restent.
+- Si tu refuses : 09 garde, de face, le ventre qui gonfle de la planche ; 16 et les autres corrections restent.
 - Sans réponse : la page montre les deux versions de 09, et rien n'est fusionné.
 
 ## Recommandation
@@ -62,5 +64,5 @@ Supposé : que ta question voulait dire que ce gonflement te gêne.
 ## Réponses possibles
 
 - `valider` — le ventre ne gonfle plus, 09 prend sa nouvelle version, et le test change.
-- `refuser` — 09 et 16 gardent, de face, le ventre de la planche.
+- `refuser` — 09 garde, de face, le ventre de la planche.
 - `contexte-insuffisant` — la demande revient à l'agent, qui la réécrit.
