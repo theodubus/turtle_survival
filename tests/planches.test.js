@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { lireGif } from '../outils/defauts.js';
 import { getSettings } from '../settings.js';
 import {
     boite,
@@ -1530,6 +1531,37 @@ describe('Dark Bowser (planche 9, L-0031)', () => {
     });
 });
 
+// Où sont les Bowser d'une image sans flammes, de haut en bas puis de gauche à droite : les grandes taches d'une autre couleur que le fond.
+function corpsDebout(pixels, largeur) {
+    const compte = new Map();
+    for (const p of pixels) compte.set(p, (compte.get(p) ?? 0) + 1);
+    const fond = [...compte].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+    const vus = new Uint8Array(pixels.length);
+    const corps = [];
+    for (let depart = 0; depart < pixels.length; depart++) {
+        if (vus[depart] || pixels[depart] === fond) continue;
+        const tache = { n: 0, x0: Infinity, y0: Infinity, x1: 0, y1: 0 };
+        const pile = [depart];
+        vus[depart] = 1;
+        while (pile.length) {
+            const k = pile.pop();
+            const [x, y] = [k % largeur, Math.floor(k / largeur)];
+            tache.n += 1;
+            Object.assign(tache, { x0: Math.min(tache.x0, x), y0: Math.min(tache.y0, y), x1: Math.max(tache.x1, x), y1: Math.max(tache.y1, y) });
+            for (const v of [x > 0 && k - 1, x + 1 < largeur && k + 1, k - largeur, k + largeur]) {
+                if (v !== false && v >= 0 && v < pixels.length && !vus[v] && pixels[v] !== fond) {
+                    vus[v] = 1;
+                    pile.push(v);
+                }
+            }
+        }
+        // ni une lettre, ni le tour de la page, qui touche le bord
+        if (tache.n > 800 && tache.x0 > 0) corps.push(tache);
+    }
+    const rangee = (t) => Math.round((t.y0 + t.y1) / 80);
+    return corps.sort((a, b) => rangee(a) - rangee(b) || a.x0 - b.x0);
+}
+
 describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     const DOSSIER = join(PLANCHES, '..', 'apercus', 'dark-bowser-combat');
     const recette = JSON.parse(readFileSync(join(DOSSIER, 'possibilites.json'), 'utf8'));
@@ -1563,6 +1595,46 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         expect(gifs(FLAMMES)).not.toEqual([]);
         expect(montres).toEqual([...gifs(FLAMMES), ...gifs(DOSSIER).map((f) => `../dark-bowser-combat/${f}`)]);
     });
+
+    // « il ouvre puis ferme puis ouvre la bouche au lieu de la garder ouverte tout le long du crachat de feu » (D-0175) : une image où elle s'ouvre
+    // encore revenait à chaque tour de la boucle. Ici, chaque Bowser est regardé une fois par pose, 80 ms, sur la moitié de son corps que ses
+    // flammes ne touchent pas : tant qu'il souffle, les mêmes poses reviennent toutes les quatre, sans qu'une autre s'y mêle.
+    const ROSE = ['hg', 'h', 'hd', 'g', 'd', 'bg', 'b', 'bd'];
+    it.each([
+        ['dark-bowser-combat/02-bowser-crache-du-feu', ROSE],
+        ['dark-bowser-combat/03-dark-bowser-crache-du-feu', ROSE],
+        ['flammes/10-melanges-de-bowser', ['d', 'd']],
+        ['flammes/11-melanges-de-dark-bowser', ['d', 'd']],
+    ])('%s : la gueule reste grande ouverte tout le long du souffle', (nom, directions) => {
+        const gif = lireGif(readFileSync(join(DOSSIER, '..', `${nom}.gif`)));
+        // Pillow réunit les images pareilles qui se suivent : une pose se lit à son heure, pas à son rang
+        const poses = [];
+        let fin = 0;
+        for (const { pixels, duree } of gif.images) {
+            fin += duree;
+            while (poses.length * 80 + 40 < fin) poses.push(pixels);
+        }
+        const bowsers = corpsDebout(poses[0], gif.largeur);
+        expect(bowsers).toHaveLength(directions.length);
+        directions.forEach((direction, rang) => {
+            const { x0, y0, x1, y1 } = bowsers[rang];
+            const [mx, my] = [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)];
+            const [gauche, droite] = [direction.endsWith('g') ? mx : x0, direction.endsWith('d') ? mx : x1];
+            const [haut, bas] = [direction === 'h' ? my : y0, direction === 'b' ? my : y1];
+            const vues = poses.map((pixels) => {
+                const lignes = [];
+                for (let y = haut; y <= bas; y++) lignes.push(pixels.subarray(y * gif.largeur + gauche, y * gif.largeur + droite + 1).join());
+                return lignes.join();
+            });
+            let [tenu, plusLong] = [0, 0];
+            for (let n = 0; n + 4 < vues.length; n++) {
+                tenu = vues[n] === vues[n + 4] && vues[n] !== vues[n + 1] ? tenu + 1 : 0;
+                plusLong = Math.max(plusLong, tenu);
+            }
+            // 24 poses, 1,9 s ; de profil, la crête de Dark Bowser n'a son rythme qu'à la troisième
+            expect(plusLong + 4, `vers ${direction}`).toBeGreaterThanOrEqual(22);
+        });
+    }, 30_000);
 });
 
 describe('le Bowser classique (planche 11, L-0033)', () => {

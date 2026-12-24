@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0175-flammes-garder-la-vitesse-la-direction-et-les-imag.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-24"
+canal = "conversation"
+citation = "Page des flames :\n7 vitesse : on garde A\n8 densité : pas encore décidé, vire tout sauf A et C\n9 direction : on garde A\n10 pas encore decidé, laisse comme ça pour me moment\n11 idem\n12 on garde A\n13 enleve tout sauf le 1 et le 5 mais sans les flames au sol apres\n14 : comme 13\n\n---\n\nY'a un problème avec l'animation ou il crache du feu, il ouvre puis ferme puis ouvre la bouche au lieu de la garder ouverte tout le long du crachat de feu, est ce que c'est une erreur dans la manière de boucler l'animation ?\n\n\n\nLance la suite dans une session neuve"
+empreinte = "sha256:449abc3d16583c5aa9b34a3ea3577afd2b9bdd95ac6a9a22b35d3e848646eb8d"

@@ -1,68 +1,53 @@
-# Les flammes des deux Bowser : les variantes à choisir, et le vrai jeu
+# Les flammes des deux Bowser : ce qu'il reste à choisir, et le vrai jeu
 
-Les aperçus 07 à 14, faits par `variantes.py`, sont des variantes (D-0174) ; 01 à 06, plus bas, refont le vrai jeu.
+Les aperçus 07 à 11, faits par `variantes.py`, sont les variantes encore ouvertes (D-0174, D-0175) ; 01 à 06, plus bas, refont le vrai jeu.
+Partout, sa gueule reste maintenant grande ouverte tout le long du souffle, puis se referme une seule fois.
 
-**À dire** : un mélange (13 et 14) par son numéro, ou une lettre par réglage (07 à 12), pour chacun des deux Bowser ; une lettre peut
-aussi corriger un mélange, « le 4, mais avec les teintes D ». **A est partout le vrai jeu.**
+**Déjà choisi, pour le souffle du vrai jeu : sa vitesse, sa direction et ses images.** Les mélanges ont les leurs.
 
-## Les réglages, un à la fois : 07 à 12
+**À dire, pour chacun des deux Bowser**, une de ces deux réponses :
 
-Montrés vers la droite, sur Bowser, sauf 11. Tout le reste est celui du vrai jeu, sauf où la légende le dit ; il souffle seulement un
-peu moins longtemps que dans 01 à 06, A compris.
+- **le souffle du vrai jeu** : sa densité, A ou C (07), et la lettre de ses teintes (08 pour Bowser, 09 pour Dark Bowser) ;
+- **un mélange**, 1 ou 5 (10 pour Bowser, 11 pour Dark Bowser) : il a déjà sa vitesse, sa direction, sa densité et ses teintes. Une lettre peut le corriger :
+  « le 5, mais avec les teintes D ».
 
-### 07 — La vitesse
+Les variantes gardées ont toujours la même lettre ou le même numéro ; seuls les aperçus sont renumérotés. **A est partout le vrai jeu.**
 
-![La vitesse : cinq variantes](07-variantes-vitesse.gif)
+## Un réglage à la fois : 07 à 09
 
-De A à D, l'écart entre deux boules reste le même : seule la vitesse change. E part vite et ralentit, comme un vrai souffle.
+Montrés vers la droite. Tout le reste est celui du vrai jeu, sauf la fumée de D (08) et de E (09), qui s'efface plus tôt ; il souffle
+seulement un peu moins longtemps que dans 01 à 06, A compris.
 
-### 08 — La densité
+### 07 — La densité
 
-![La densité : six variantes](08-variantes-densite.gif)
+![La densité : deux variantes](07-variantes-densite.gif)
 
-### 09 — La direction que prennent les flammes
+Montrée sur Bowser ; elle vaut aussi pour Dark Bowser.
 
-![La direction : sept variantes](09-variantes-direction.gif)
+### 08 — Les teintes de Bowser
 
-Dans G, les boules s'écartent aussi moins les unes des autres que dans A.
+![Les teintes de Bowser : cinq variantes](08-variantes-teintes-de-bowser.gif)
 
-### 10 — Les teintes de Bowser
+### 09 — Les teintes de Dark Bowser
 
-![Les teintes de Bowser : cinq variantes](10-variantes-teintes-de-bowser.gif)
+![Les teintes de Dark Bowser : cinq variantes](09-variantes-teintes-de-dark-bowser.gif)
 
-### 11 — Les teintes de Dark Bowser
+## Des mélanges : 10 et 11
 
-![Les teintes de Dark Bowser : cinq variantes](11-variantes-teintes-de-dark-bowser.gif)
-
-### 12 — Les images de flammes utilisées
-
-![Les images de flammes : sept variantes](12-variantes-images.gif)
-
-L'éclat de C est la quatrième image de la boule, dans 01, plus bas. Le feu couché de D à G est celui de 06, aux couleurs de Bowser : sa tête
-en avant, c'est une comète ; sa tête vers la gueule, une langue de feu.
-
-## Des mélanges : 13 et 14
-
-Plusieurs réglages à la fois, les mêmes sept pour les deux Bowser. **Conseillés : 1 pour le souffle ordinaire, le plus proche d'un
-vrai feu ; 2 si les flammes doivent s'esquiver, chaque boule se voyant venir.**
+Plusieurs réglages à la fois, les mêmes deux pour les deux Bowser. **Conseillé : 1, le plus proche d'un vrai feu.**
 
 | | Ce qu'il réunit |
 | --- | --- |
 | 1 · Lance-flammes | 36 boules par seconde, petites à la gueule, qui grossissent, freinent et finissent en fumée |
-| 2 · Boules une à une | une grosse boule toutes les 0,36 seconde, tout droit, avec une traîne, qui finit en éclat |
-| 3 · Souffle tenu | le feu couché en langues, accroché à la gueule, qui s'allonge puis s'envole |
-| 4 · Il balaie | un jet serré qui passe d'un côté à l'autre ; celui de Dark Bowser finit presque noir |
-| 5 · Tapis de feu | un souffle court, et des flammes au sol qui brûlent encore un peu plus d'une seconde après lui |
-| 6 · Vrille | deux jets qui se croisent |
-| 7 · Trois comètes | le feu couché, trois à la fois en éventail ; pour Dark Bowser, aux couleurs de la planche |
+| 5 · Jet nourri | 20 boules par seconde, petites à la gueule, qui grossissent et foncent : du jaune à la braise pour Bowser, du violet clair au pourpre pour Dark Bowser. C'est l'ancien « Tapis de feu », sans ses flammes au sol |
 
-### 13 — Pour Bowser
+### 10 — Pour Bowser
 
-![Sept mélanges pour Bowser](13-melanges-de-bowser.gif)
+![Deux mélanges pour Bowser](10-melanges-de-bowser.gif)
 
-### 14 — Pour Dark Bowser
+### 11 — Pour Dark Bowser
 
-![Sept mélanges pour Dark Bowser](14-melanges-de-dark-bowser.gif)
+![Deux mélanges pour Dark Bowser](11-melanges-de-dark-bowser.gif)
 
 Ce qui est choisi se montrera ensuite dans les huit directions, comme 02 et 03, avant d'être extrait.
 
