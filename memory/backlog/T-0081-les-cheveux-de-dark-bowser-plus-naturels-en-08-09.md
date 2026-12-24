@@ -9,10 +9,11 @@ sais pas si la solution c'est de les faire bouger autrement ou pas les faire bou
 Mesuré en 09 et 16, de profil : la pointe de la crête est 7 px derrière l'œil à la 4e image, 11 à la 5e, 16 de la 6e à la 27e, 11 à la 28e, puis elle est debout. Elle se couche donc en deux images, au départ du geste, et reste figée pendant que
 le corps se cabre et se jette en avant (`TETES`, `cri.py`). En 08, la planche la couche d'elle-même d'une image à l'autre (`g15a`, 6 et 7), et deux images créées la relèvent à la fin (`relever`, `souffle.py`).
 
-Deux voies : la crête fixe sur la tête, qui ne fait que la suivre ; ou l'inertie, en retard sur la vitesse de la tête, un peu à chaque image. Un test de D-0165 et D-0167 exige la crête couchée des images 6 à 27 : s'il est dans `main` d'ici là, une
-demande le nomme avant de le changer.
+Fait (J-2026-12-24-M, `crete.py`) : la crête est d'une pièce avec la tête, comme la crinière du classique, et sa pointe a un court retard quand la tête avance, recule ou tourne. Quatre tests exigent les anciens cheveux : D-0170 les nomme, et les
+nouveaux GIF attendent dans `a-valider/`, avec le changement des tests (`tests-cheveux.patch`).
 
 ## Fait quand
 
-- [ ] en 08, 09 et 16, la crête ne bouge que si la tête ou le corps bouge, sans saut d'une image à l'autre ; un test le montre
+- [x] en 08, 09 et 16, la crête ne bouge que si la tête ou le corps bouge, sans saut d'une image à l'autre ; un test le montre
+- [ ] D-0170 répondue, 08, 09 et 16 ont les cheveux qu'elle dit, à leur place, et les quatre tests avec eux
 - [ ] l'humain l'a vu et dit s'il le garde

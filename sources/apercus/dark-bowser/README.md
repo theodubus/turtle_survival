@@ -65,21 +65,33 @@ la planche n'a pas ce qui l'y relie.
 
 ## 08 — Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant
 
+<img src="a-valider/08-aspire-et-souffle-cheveux.gif" alt="Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant">
+
+<details><summary>La même, avec les cheveux d'avant, qui bougent d'un coup</summary>
+
 ![Museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant](08-aspire-et-souffle.gif)
 
-- il manque : les autres directions que de profil. Quand il retient son souffle et souffle, la planche n'a que des images au ventre et aux pics gris : l'aperçu les recolorie, avec les couleurs qu'elle donne elle-même à la tête qui se lève, dessinée dans les deux versions. À la fin, elle redresse la crête d'un coup : deux images, créées par l'aperçu, la relèvent peu à peu
+</details>
+
+- il manque : les autres directions que de profil. Quand il retient son souffle et souffle, la planche n'a que des images au ventre et aux pics gris : l'aperçu les recolorie, avec les couleurs qu'elle donne elle-même à la tête qui se lève, dessinée dans les deux versions. Sa crête y bougeait d'un coup, seule : elle tourne maintenant avec sa tête, comme la crinière du classique, avec un peu de retard quand il se jette en avant ou recule
 - la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)
 - pose neutre : 🟢
 
 ## 09 — Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)
 
+<img src="a-valider/09-rugit-en-flottant-cheveux.gif" alt="Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)">
+
+<details><summary>La même, avec les cheveux d'avant, qui bougent d'un coup</summary>
+
 ![Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)](09-rugit-en-flottant.gif)
+
+</details>
 
 Pour comparer, le Bowser classique, le même geste aux mêmes instants :
 
 <img src="reference/souffle-de-feu-du-classique.gif" alt="Le Bowser classique : souffle du feu, dans les huit directions, aux mêmes instants que 09 et 16">
 
-- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, de profil ceux de la pose debout pendant tout le geste, et sa crête, de profil celle de 08 quand il lève la tête, à demi penchée sur l'image d'avant et d'après ; sans les jambes, sur la brume de 01
+- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, de profil ceux de la pose debout pendant tout le geste, et sa crête, d'une pièce avec la tête, comme la crinière du classique, avec de profil un peu de retard quand il recule ou se jette en avant ; sans les jambes, sur la brume de 01
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)
 - pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; b : au début 🟢, à la fin 🟢 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢
 
@@ -133,7 +145,13 @@ Pour comparer, le Bowser classique, le même geste aux mêmes instants :
 
 ## 16 — Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)
 
+<img src="a-valider/16-rugit-sur-ses-jambes-cheveux.gif" alt="Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)">
+
+<details><summary>La même, avec les cheveux d'avant, qui bougent d'un coup</summary>
+
 ![Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)](16-rugit-sur-ses-jambes.gif)
+
+</details>
 
 Pour comparer, le Bowser classique, le même geste aux mêmes instants :
 

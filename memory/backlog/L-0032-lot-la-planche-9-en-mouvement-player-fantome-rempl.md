@@ -27,7 +27,7 @@ Quatorzième tour (D-0165) : le lot reprend, avec 09 et 16, le museau et le vent
 
 Quinzième tour (D-0167) : 09 et 16, les yeux de profil, 16, le ventre de face, le classique en référence (T-0080) ; 08 bis retirée (T-0077) (J-2026-12-24-I).
 
-Seizième tour (D-0169, J-2026-12-24-K) : D-0166 et D-0168 validées ; 09 à mettre à sa place (T-0080), les cheveux de 08, 09 et 16 (T-0081).
+Seizième tour (D-0169, J-2026-12-24-K) : D-0166 et D-0168 validées ; 09 à sa place (T-0080, J-2026-12-24-L), les cheveux de 08, 09 et 16 (T-0081, J-2026-12-24-M), qui attendent D-0170.
 
 ## Revues
 

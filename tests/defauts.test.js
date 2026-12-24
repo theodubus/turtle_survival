@@ -1345,6 +1345,41 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    it('en 08, 09 et 16, de profil, la crête tourne avec la tête et ne bouge jamais seule ; il se jette en avant ou recule, elle a un peu de retard, et le rattrape (D-0169)', () => {
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a]);
+        // de combien de px la pointe de la crête, le milieu de sa première rangée, est derrière le bout du museau
+        const derriere = ({ l, pixels }, sens) => {
+            const museau = Math.max(...[...pixels].flatMap((p, i) => (beiges.has(p) ? [sens * (i % l)] : [])));
+            const debut = pixels.findIndex((p) => p >= 0);
+            const pointe = [...pixels.slice(debut, (Math.floor(debut / l) + 1) * l)].flatMap((p, i) => (p >= 0 ? [(debut % l) + i] : []));
+            return museau - (sens * (pointe[0] + pointe.at(-1))) / 2;
+        };
+        const pas = (suite) => Math.max(...suite.slice(1).map((x, i) => Math.abs(x - suite[i])));
+        // l'aperçu aux cheveux refaits : dans a-valider/ tant que ses tests attendent l'accord de l'humain, puis à sa place
+        const neuf = (nom) => (recent(nom.replace('.gif', '-cheveux.gif')) ? nom.replace('.gif', '-cheveux.gif') : nom);
+        // en 09 et 16, la tête ne tourne pas : la crête, couchée de 10 px en deux images avant qu'il se cabre, ne quitte plus sa place que de 2 px
+        for (const nom of VARIANTES) {
+            for (const [d, sens] of [['d', 1], ['g', -1]]) {
+                const suite = instants(neuf(nom), d).slice(3, 28).map((im) => derriere(im, sens));
+                const [place, quoi] = [suite.at(-1), `${nom}, ${d} : ${suite}`];
+                expect(Math.max(...suite.map((x) => Math.abs(x - place))), quoi).toBeLessThanOrEqual(2);
+                expect(pas(suite), quoi).toBeLessThanOrEqual(2);
+                expect(suite.slice(3, 7).every((x) => x < place), `il recule, elle reste devant : ${quoi}`).toBe(true);
+                expect(suite.slice(11, 15).every((x) => x > place), `il se jette en avant, elle reste derrière : ${quoi}`).toBe(true);
+                expect(new Set(suite.slice(15)).size, `il rugit et revient, elle ne bouge plus : ${quoi}`).toBe(1);
+            }
+        }
+        // en 08, il lève la tête, et elle tourne avec elle ; la même tête a toujours la même crête, qu'il aspire ou qu'il souffle : quand il souffle, elle ne bouge pas
+        for (const [k, sens] of [[1, -1], [2, 1]]) {
+            const suite = caseDe(recent(neuf('aspire-et-souffle.gif')), k).flatMap((im) => Array(im.duree / 80).fill(derriere(im, sens)));
+            const quoi = `08, case ${k} : ${suite}`;
+            expect(suite.length, quoi).toBe(85);
+            expect(pas([...suite, suite[0]]), quoi).toBeLessThanOrEqual(5.5);   // elle allait jusqu'à 9
+            const [aspire, souffle] = [suite.slice(24, 35), suite.slice(68, 82)];
+            expect(new Set([...aspire, ...souffle]).size, quoi).toBe(1);
+        }
+    }, 30_000);   // il lit trois aperçus le premier
+
     it('le Bowser classique qui crache du feu est en référence sous 09 et 16 : ses images du jeu, aux mêmes instants qu’eux (D-0167)', () => {
         const reference = join('reference', 'souffle-de-feu-du-classique.gif');
         for (const [d, sens] of [['h', 1], ['hd', 1], ['d', 1], ['bd', 1], ['b', 1], ['bg', -1], ['g', -1], ['hg', -1]]) {

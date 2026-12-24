@@ -8,7 +8,7 @@
 import functools, json, os
 import numpy as np
 from PIL import Image
-import buste, culbute, dos, poing, profil, recolorer
+import buste, crete, culbute, dos, poing, profil, recolorer
 from cases import HUIT
 from pixels import cotes, decaler, des_couleurs, elargir, taches
 from recolorer import NOIR, ROUGES
@@ -41,23 +41,17 @@ CRETE = [(32, 32, 32), (41, 41, 41), (49, 49, 49), (74, 74, 74), (49, 32, 24)]
 CONTOURS = {"h": (("g23", 1), [(35, 3), (33, 12), (32, 17), (32, 21), (39, 21), (39, 17), (37, 12)], (99, 99)),
             "hd": (("g23", 2), [(34, 5), (38, 0), (44, 0), (47, 9), (48, 16), (42, 18), (40, 20), (36, 19), (34, 15)], (14, 99)),
             "d": (("g23", 3), [(39, 9), (45, 4), (50, 2), (54, 8), (58, 19), (62, 28), (61, 31), (55, 30), (54, 27), (55, 22), (52, 18), (48, 18), (47, 27), (44, 34), (40, 22)], (99, 48)),
-            "bd": (("g23", 4), [(x + 6, y + 2) for x, y in poing.HAUTS["g23", 4]], (12, 40)),
-            # de profil, la tête levée : la crête part en arrière, comme quand il aspire (08)
-            "leve": (("g15a", 7), [(32, 3), (34, 3), (54, 23), (52, 28), (44, 28), (44, 21), (38, 19), (36, 28), (28, 27), (25, 17)], (21, 40))}
+            "bd": (("g23", 4), [(x + 6, y + 2) for x, y in poing.HAUTS["g23", 4]], (12, 40))}
 VISAGE = ("d", "bd")
-# De profil, le haut de la tête image par image (INSTANTS) : levée, sauf aux bouts. La planche couche la crête d'une image à la suivante (g15a, 6 et 7), et « ses cheveux
-# bougent d'un coup » (D-0161) : entre les deux, la crête debout, à demi penchée, comme à la fin de 08 (souffle.relever)
-TETES = {0: "d", 1: "mi", 24: "mi", 25: "d", 26: "d"}
 # De profil, son œil est celui de la pose debout (g23, 3), le même à toutes les images. Quand il lève la tête, la planche l'écrase en un trait rouge sombre, sur une gueule
 # qui monte jusqu'à lui ; sur le museau du classique, plus bas, il flottait dans du noir (« ses yeux sont bizarres », D-0167). Où : là où
 # le classique a le sien, à un pixel près : de combien de px il finit avant le nez ; et AIR rangées au-dessus du museau, comme debout. Du noir l'entoure
 AVANT_LE_NEZ, AIR, SOUS = 4, 1, 4
-PIED, PENCHER = 20, 0.2   # la crête, de combien de rangées sous sa pointe elle part ; de combien de px elle recule, par rangée
 AUTOUR = 9         # px : où chercher la place de la crête, autour du milieu de la crinière
 CORNE = 6          # px autour de la crinière
 TROU = 8           # pixels
 NEZ = 12           # px : la largeur du nez
-FENTE = 4          # px
+FENTE = 5          # px
 
 
 @functools.cache
@@ -98,9 +92,10 @@ class Peintre(poing.Peintre):
         super().__init__()
         self.peintes = {}
 
-    def crete(self, quoi):
-        """Le haut de la tête (CONTOURS) ; la rangée et la colonne de la nuque ; et l'image entière. De dos, sur la toile de sa paire."""
-        (rangee, frame), contour, nuque = CONTOURS["d" if quoi == "mi" else quoi]
+    def crete(self, quoi, retard):
+        """Le haut de la tête (CONTOURS), sa crête en retard de retard px (crete.py) ; la rangée et la colonne de la nuque ; et l'image entière. De dos, sur la
+        toile de sa paire."""
+        (rangee, frame), contour, nuque = CONTOURS[quoi]
         a, dx, dy = poing.lire(recolorer.NEUF, rangee, frame), BORD, BORD
         if quoi[0] == "h":
             (u, v), a = poing.coin(a), self.paires[frame - 1][0]
@@ -109,14 +104,7 @@ class Peintre(poing.Peintre):
         m = profil.dedans([(i + dx, j + dy) for i, j in contour], a.shape[1::-1]) & (a[..., 3] > 0)
         if quoi[0] == "h":
             m &= des_couleurs(a, CRETE)
-        haut = np.where(m[..., None], a, 0)
-        if quoi == "mi":
-            pointe = poing.coin(haut)[1]
-            for y in range(pointe, pointe + PIED):
-                haut[y] = np.roll(haut[y], -round(PENCHER * (pointe + PIED - y)), 0)
-            for bout in taches(haut[..., 3] > 0)[1:]:   # un point que ce décalage détache
-                haut[tuple(np.array(bout).T)] = 0
-        return haut, (nuque[0] + dy, nuque[1] + dx), a
+        return crete.pencher(np.where(m[..., None], a, 0), retard), (nuque[0] + dy, nuque[1] + dx), a
 
     def regarder(self, sortie, museau):
         """L'œil de la pose debout, de profil, posé sur cette image, au-dessus du museau, à la place de celui qu'elle a."""
@@ -141,13 +129,13 @@ class Peintre(poing.Peintre):
         reste = (im[..., 3] > 0) & ~contour & ~crin
         return crin | (contour & elargir(crin, 2) & ~elargir(reste, 1))
 
-    def coiffer(self, im, sortie, direction, tete):
+    def coiffer(self, im, sortie, direction, retard):
         """La crête noire à la place de la crinière rouge : de dos, où la crinière du classique debout tombe le mieux sur la sienne ; ailleurs, avec le front et
         l'œil, où son nez tombe sur celui du classique. Calés par la crinière, qui recule quand il lève la tête, ils mordaient le dessus du museau (D-0165) :
         il reste celui du classique, entier, et ses cornes de profil."""
         crin, contour = poing.criniere(im), des_couleurs(im, recolorer.CONTOUR)
         b, ancienne, garde = self.paires[HUIT.index(direction)][1], self.ancienne(im, crin, contour), np.zeros_like(crin)
-        crete, (rangee, colonne), entiere = self.crete(tete)
+        haut, (rangee, colonne), entiere = self.crete(direction, retard)
         if direction == "h":   # de dos, on voit trop peu de crinière pour s'y fier : la crête sautait. Au milieu, et aussi haut au-dessus des cornes que debout
             (x, y), (u, v) = sommet(im, ancienne), sommet(b, self.ancienne(b, poing.criniere(b), des_couleurs(b, recolorer.CONTOUR)))
             dx, dy = x - u, y - v
@@ -156,10 +144,10 @@ class Peintre(poing.Peintre):
             beiges = des_couleurs(entiere, poing.BEIGES)
             (x, y), (u, v) = nez(garde), nez(poing.masque(taches(beiges, coins=False)[0], beiges))
             dx, dy = x - u, y - v
-            while (des_couleurs(poing.poser(crete, dx, dy, im.shape), poing.OEIL) & garde).any():   # l'œil entier au-dessus du museau
+            while (des_couleurs(poing.poser(haut, dx, dy, im.shape), poing.OEIL) & garde).any():   # l'œil entier au-dessus du museau
                 dy -= 1
             if direction == "d":
-                crete[des_couleurs(crete, poing.BEIGES + [(49, 32, 24)])] = (*CRETE[0], 255)   # un bord de sa corne à lui
+                haut[des_couleurs(haut, poing.BEIGES + [(49, 32, 24)])] = (*CRETE[0], 255)   # un bord de sa corne à lui
                 corne = des_couleurs(im, list(poing.VISAGE)[:4] + TOURS) & ~garde
                 pres, front = elargir(crin, 2), elargir(des_couleurs(im, recolorer.FRONT), 2)
                 for tache in taches(corne, coins=False):
@@ -173,8 +161,8 @@ class Peintre(poing.Peintre):
             oy, ox = np.rint(np.argwhere(crin).mean(0) - np.argwhere(poing.criniere(b)).mean(0)).astype(int).tolist()
             dx, dy = max(((x, y) for x in range(ox - AUTOUR, ox + AUTOUR + 1) for y in range(oy - AUTOUR, oy + AUTOUR + 1)),
                          key=lambda d: (note(d), -abs(d[0] - ox) - abs(d[1] - oy)))
-        crete = poing.poser(crete, dx, dy, im.shape)
-        posee = (crete[..., 3] > 0) & ~garde
+        haut = poing.poser(haut, dx, dy, im.shape)
+        posee = (haut[..., 3] > 0) & ~garde
         sortie = sortie.copy()
         sortie[ancienne] = 0
         # sous la crête, et dans la nuque, ce que la crinière couvrait reste noir
@@ -184,7 +172,7 @@ class Peintre(poing.Peintre):
         if direction in VISAGE:   # l'œil du classique, où celui de Dark Bowser ne le couvre pas
             oeil = des_couleurs(sortie, poing.OEIL) & ~ici
             sortie[oeil] = np.where((sum(cotes(sortie[..., 3] == 0)) > 0)[oeil][:, None], (0, 0, 0, 0), (*NOIR, 255))
-        sortie[ici] = crete[ici]
+        sortie[ici] = haut[ici]
         sortie[contour & elargir(crin, 2) & ~ancienne & ~ici] = (*NOIR, 255)
         if direction == "d":
             self.regarder(sortie, poing.visage(im))
@@ -199,8 +187,8 @@ class Peintre(poing.Peintre):
                     sortie[y, a + 1:b] = (*NOIR, 255)
         return sortie
 
-    def peindre(self, im, direction, tete):
-        """Une image du classique, dans cette direction, aux couleurs de Dark Bowser, avec ce haut de tête (CONTOURS, ou « mi »)."""
+    def peindre(self, im, direction, retard):
+        """Une image du classique, dans cette direction, aux couleurs de Dark Bowser, sa crête en retard de retard px."""
         t = poing.demasquer(im, self.recolorer(im), direction == "bd")
         crin, yeux = poing.criniere(im), des_couleurs(t, poing.OEIL)
         for c, q in SEULES.items():
@@ -244,7 +232,7 @@ class Peintre(poing.Peintre):
         if direction[0] == "h":   # un bout d'œil, de dos
             t[(yeux | des_couleurs(im, poing.BLANCS)) & elargir(des_couleurs(im, recolorer.FRONT), 1), :3] = dos.NUIT[:3]
         if direction in CONTOURS:   # de face, il n'en sert que les jambes
-            t = self.coiffer(im, t, direction, tete)
+            t = self.coiffer(im, t, direction, retard)
             if direction == "d":   # un point de bleu que le beige entoure : de la carapace, dans un pic que la crête couchée coupe ; du front, entre la corne et le museau
                 front = int(np.nonzero(des_couleurs(im, recolorer.FRONT).any(0))[0].min())
                 for tache in taches(des_couleurs(t, [*poing.BLEUS, (65, 98, 189), (98, 123, 197)]) & elargir(crin, PRES)):
@@ -254,18 +242,23 @@ class Peintre(poing.Peintre):
         # les jambes, comme dans le coup de poing ; mais la mâchoire descend jusqu'à elles, et un point beige y reste beige
         return np.where(pic[..., None], t, poing.eclaircir(im, t))
 
-    def pose(self, direction, k, tete=None):
-        """La pose k du souffle, peinte, avec ce haut de tête, sinon celui de la direction ; l'image du classique ; et sa place."""
+    def pose(self, direction, k, retard=0):
+        """La pose k du souffle, peinte, sa crête en retard de retard px ; l'image du classique ; et sa place."""
         im, place = classique(direction, k)
-        cle = SERIES[direction]["poses"][k][0], tete or direction
+        cle = SERIES[direction]["poses"][k][0], direction, retard
         if cle not in self.peintes:
-            self.peintes[cle] = self.peindre(im, direction, cle[1])
+            self.peintes[cle] = self.peindre(im, direction, retard)
         return self.peintes[cle], im, place
 
 
-def tete(direction, n):
-    """Le haut de la tête de l'image n (INSTANTS)."""
-    return TETES.get(n, "leve") if direction == "d" else direction
+@functools.cache
+def retards(direction):
+    """De combien de px la crête est en retard, image par image (INSTANTS) : de profil, d'après son nez ; ailleurs, elle est toute d'une pièce avec la tête."""
+    if direction != "d":
+        return [0] * len(INSTANTS[direction])
+    poses = [classique(direction, k) for k in [0, *INSTANTS[direction]]]
+    ou = [nez(poing.visage(im))[0] + x for im, (x, _) in poses]
+    return crete.retards([b - a for a, b in zip(ou, ou[1:])])
 
 
 peintre = functools.cache(Peintre)
@@ -296,7 +289,7 @@ def debout(direction):
     if direction in MIROIR:
         return retourner(debout(MIROIR[direction]))
     au_repos = neutre(direction)
-    return [au_repos] * AVANT + [(Image.fromarray(t), place) for t, _, place in (peintre().pose(direction, k, tete(direction, n)) for n, k in enumerate(INSTANTS[direction]))] + [au_repos]
+    return [au_repos] * AVANT + [(Image.fromarray(t), place) for t, _, place in (peintre().pose(direction, k, retards(direction)[n]) for n, k in enumerate(INSTANTS[direction]))] + [au_repos]
 
 
 # De face, sur ses jambes. Ses images de 09, (rangée, frame), aux mêmes instants ; la place de la tête et des bras vient de 09 : debout, la tête est à la même
@@ -394,9 +387,9 @@ def tracer(m, ligne):
             m[round(b + (d - b) * i / n) + BORD, round(a + (c - a) * i / n) + BORD] = True
 
 
-def sans_jambes(direction, k, tete=None):
-    """La pose k, peinte, avec ce haut de tête, sans ses jambes ni sa queue, son trait refermé ; et sa place."""
-    t, im, place = peintre().pose(direction, k, tete)
+def sans_jambes(direction, k, retard):
+    """La pose k, peinte, sa crête en retard de retard px, sans ses jambes ni sa queue, son trait refermé ; et sa place."""
+    t, im, place = peintre().pose(direction, k, retard)
     t, plein, dos_tourne = t.copy(), im[..., 3] > 0, direction[0] == "h"
     trait = des_couleurs(im, SEPARE + [ENTRE] * (direction == "bd"))
     for ligne in FERME.get((direction, k), []):
@@ -443,9 +436,9 @@ def sans_jambes(direction, k, tete=None):
     return t, place
 
 
-def en_vol(direction, k, fantome, penche, tete=None):
-    """La pose k, avec ce haut de tête, en flottant, sur la pointe de brume de fantome, une frame de g01 vue de dos ; et sa place."""
-    t, place = sans_jambes(direction, k, tete)
+def en_vol(direction, k, fantome, penche, retard):
+    """La pose k, sa crête en retard de retard px, en flottant, sur la pointe de brume de fantome, une frame de g01 vue de dos ; et sa place."""
+    t, place = sans_jambes(direction, k, retard)
     if direction[0] == "h":
         etire = 1 + (ETIRE - 1) * min(1, max(0, -penche) / 6)
         brume = dos.brume(np.pad(dos.lire(fantome), ((0, BORD), (BORD, BORD), (0, 0))), 0 if direction == "h" else penche, etire)
@@ -474,4 +467,4 @@ def flottant(direction, fantomes):
     """09 en flottant, hors la face et la pose neutre ; fantomes, les quatre frames de g01 vues de dos dans cette direction, ou de dos."""
     if direction in MIROIR:
         return retourner(flottant(MIROIR[direction], fantomes))
-    return [en_vol(direction, SAUTE.get((direction, k), k), fantomes[n % 4], PENCHE[n], tete(direction, n)) for n, k in enumerate(INSTANTS[direction])]
+    return [en_vol(direction, SAUTE.get((direction, k), k), fantomes[n % 4], PENCHE[n], retards(direction)[n]) for n, k in enumerate(INSTANTS[direction])]
