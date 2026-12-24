@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0043 — L'installeur pose une fenêtre de compactage dans les réglages de Claude Code sans le dire
 
-> statut : ouvert · origine : J-2026-12-08-A · pour : socle · lu : backlog@5ad804fb
+> statut : fait · origine : J-2026-12-08-A · pour : socle · lu : backlog@5ad804fb · ref : ce commit
 
 À une mise à jour du socle, l'installeur a ajouté au fichier `.claude/settings.json` du projet un bloc `modelSettings`, avec une fenêtre de compactage (`autoCompactWindow`) pour chaque modèle. Sa sortie n'en disait rien, seulement : « hooks de Claude Code déclarés dans .claude/settings.json ». Le bloc ne se voyait que dans le diff.
 
@@ -15,4 +15,4 @@ Vu avec le socle 0.2.0, le 8 décembre 2026 ; le code relu en 0.5.0 est le même
 
 ## Satisfait quand
 
-- [ ] l'humain a envoyé l'issue
+- [x] l'humain a envoyé l'issue

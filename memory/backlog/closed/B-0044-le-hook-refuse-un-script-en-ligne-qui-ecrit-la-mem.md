@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0044 — Le hook refuse un script en ligne qui écrit la mémoire dès que son texte cite une commande du socle
 
-> statut : ouvert · origine : J-2026-12-08-A · pour : socle · lu : backlog@5ad804fb
+> statut : fait · origine : J-2026-12-08-A · pour : socle · lu : backlog@5ad804fb · ref : ce commit
 
 L'agent remplissait une entrée du backlog par un script en ligne. Le texte de l'entrée citait une commande du socle, comme presque toute entrée de la mémoire. Le hook avant outil a pris ce texte pour l'écriture d'un fichier protégé.
 
@@ -27,4 +27,4 @@ Vu avec le socle 0.5.0, et déjà le 8 décembre 2026 avec la 0.2.0.
 
 ## Satisfait quand
 
-- [ ] l'humain a envoyé l'issue
+- [x] l'humain a envoyé l'issue
