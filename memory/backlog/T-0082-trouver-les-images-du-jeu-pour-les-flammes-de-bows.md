@@ -16,6 +16,8 @@ L'humain a donné les deux planches (D-0171, J-2026-12-24-Q), et veut plus : « 
 leur taille : un rocher en feu, les flammes bleu nuit et gris, six images debout (vers x 1455, y 2880) et six couchées (y 3100) ; une boule de feu violette, quatre images (x 2025, y 3060 à 3310) ; des ronds de lumière bleus (y 2745). Celles de Bowser, des boules de feu
 orange, sont sur `sources/planches/bowser-geant-reduite.webp`, trop petite pour s'extraire (T-0083). Les deux planches sont des combats, où les personnages sont plus grands que sur la carte.
 
+Montré (J-2026-12-24-X) : `sources/apercus/dark-bowser-combat/README.md`. La boule violette de la planche est celle du vrai jeu, et celle de Bowser est le même dessin en orange, ses couleurs lues sur une capture ; le rythme, lui, est choisi, faute d'avoir vu le jeu bouger.
+
 ## Fait quand
 
 - [x] un relevé dit, pour chacun des deux Bowser, où sont ses flammes, avec l'adresse de la planche, ou ce qui a été cherché sans succès

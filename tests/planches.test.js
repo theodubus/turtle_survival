@@ -1530,6 +1530,33 @@ describe('Dark Bowser (planche 9, L-0031)', () => {
     });
 });
 
+describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
+    const DOSSIER = join(PLANCHES, '..', 'apercus', 'dark-bowser-combat');
+    const recette = JSON.parse(readFileSync(join(DOSSIER, 'possibilites.json'), 'utf8'));
+    const animations = extraireRecette(recette, () => lirePng(planche('dark-bowser-combat.png')));
+
+    it('la recette découpe la boule de feu, le rocher en feu, les flammes couchées, le rocher et la lumière, chacun entier et seul dans ses cases', () => {
+        expect(animations.map((a) => [a.animation.nom, a.frames.length])).toEqual([['boule', 4], ['rocher_en_feu', 6], ['feu_couche', 6], ['rocher', 2], ['lumiere', 12]]);
+        // la taille de chaque effet, mesurée sur la planche hors de la recette : une case mal posée en couperait un bout, ou prendrait du voisin
+        const tailles = Object.fromEntries(animations.map((a) => [a.animation.nom, a.frames.map(({ image }) => {
+            const { largeur, hauteur } = boite(image);
+            return [largeur, hauteur];
+        })]));
+        expect(tailles.boule).toEqual([[48, 51], [48, 51], [48, 51], [56, 56]]);
+        expect(tailles.rocher_en_feu).toEqual([[36, 56], [34, 56], [32, 56], [31, 56], [34, 56], [36, 56]]);
+        expect(tailles.feu_couche).toEqual([[56, 34], [56, 34], [56, 35], [56, 36], [56, 37], [56, 37]]);
+        expect(tailles.rocher).toEqual([[90, 90], [28, 29]]);
+        expect(tailles.lumiere).toEqual([...Array(8).fill([61, 61]), [30, 30], [30, 30], [14, 14], [14, 14]]);
+    });
+
+    it('la page montre tous les aperçus du dossier, et aucun qui n’y soit pas (C-0025)', () => {
+        const gifs = readdirSync(DOSSIER).filter((f) => f.endsWith('.gif')).sort();
+        const montres = [...readFileSync(join(DOSSIER, 'README.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
+        expect(gifs).toHaveLength(6);
+        expect(montres).toEqual(gifs);
+    });
+});
+
 describe('le Bowser classique (planche 11, L-0033)', () => {
     // La recette d'aperçu (T-0066) : une animation par rangée de chaque bloc de la planche,
     // `b<bloc>_<rangée>`, hors de assets/, pour la regarder en entier et en montrer les actions

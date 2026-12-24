@@ -1,0 +1,22 @@
+{
+    "planche": "../../planches/dark-bowser-combat.png",
+    "animations": [
+        {"nom": "boule", "grilles": [
+                {"x": 2017, "y": 3058, "largeur": 64, "hauteur": 64, "colonnes": 1, "lignes": 4}
+        ]},
+        {"nom": "rocher_en_feu", "grilles": [
+                {"x": 1427, "y": 2870, "largeur": 92, "hauteur": 80, "colonnes": 6, "lignes": 1}
+        ]},
+        {"nom": "feu_couche", "grilles": [
+                {"x": 1429, "y": 3090, "largeur": 92, "hauteur": 60, "colonnes": 6, "lignes": 1}
+        ]},
+        {"nom": "rocher", "grilles": [
+                {"x": 1424, "y": 2741, "largeur": 100, "hauteur": 100, "colonnes": 1, "lignes": 1},
+                {"x": 1424, "y": 2972, "largeur": 100, "hauteur": 100, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "lumiere", "grilles": [
+                {"x": 2016, "y": 2745, "largeur": 64, "hauteur": 64, "colonnes": 8, "lignes": 1},
+                {"x": 2016, "y": 2808, "largeur": 64, "hauteur": 64, "colonnes": 1, "lignes": 4}
+        ]}
+    ]
+}
