@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0083 — L'humain télécharge les deux planches où chercher les flammes des deux Bowser : Bowser géant et Dark Bowser au combat
 
-> statut : ouvert · origine : J-2026-12-24-N · besoin : B-0028 · pour : humain · lu : backlog@1371b9dd
+> statut : fait · origine : J-2026-12-24-N · besoin : B-0028 · pour : humain · lu : backlog@1371b9dd · ref : D-0174
 
 Les flammes ne sont sur aucune planche du projet, et The Spriters Resource bloque les robots : l'agent ne peut pas les télécharger. Un navigateur le peut. L'humain ouvre chaque page, télécharge l'image, et la donne à l'agent dans la conversation, comme les
 planches d'avant (J-2026-12-02-AR).
@@ -19,4 +19,4 @@ Vers 22 h 02 (J-2026-12-24-X), il la redonne : le même fichier, octet pour octe
 ## Fait quand
 
 - [x] l'humain a donné la planche de Dark Bowser au combat, à sa taille
-- [ ] l'humain a donné celle de Bowser géant à sa taille, ou dit de s'en passer
+- [x] l'humain a donné celle de Bowser géant à sa taille, ou dit de s'en passer (D-0174)

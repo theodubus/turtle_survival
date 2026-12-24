@@ -18,6 +18,8 @@ orange, sont sur `sources/planches/bowser-geant-reduite.webp`, trop petite pour 
 
 Montré (J-2026-12-24-X) : `sources/apercus/dark-bowser-combat/README.md`. La boule violette de la planche est celle du vrai jeu, et celle de Bowser est le même dessin en orange, ses couleurs lues sur une capture ; leur vitesse, leur cadence et leur angle viennent d'une vidéo du combat final, image par image.
 
+L'humain veut des variantes (D-0174) : vitesse, densité, direction, teintes, images de flammes. Montrées (J-2026-12-24-Y) dans `sources/apercus/flammes/README.md`, 07 à 14, avec les six aperçus du vrai jeu ; il choisit un mélange, ou une lettre par réglage, pour chaque Bowser. Son choix se montre ensuite dans les huit directions, puis s'extrait.
+
 ## Fait quand
 
 - [x] un relevé dit, pour chacun des deux Bowser, où sont ses flammes, avec l'adresse de la planche, ou ce qui a été cherché sans succès

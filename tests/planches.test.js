@@ -1555,6 +1555,14 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         expect(gifs).toHaveLength(6);
         expect(montres).toEqual(gifs);
     });
+
+    it('la page des flammes montre toutes ses variantes, puis tous les aperçus du vrai jeu (C-0025)', () => {
+        const FLAMMES = join(DOSSIER, '..', 'flammes');
+        const gifs = (dossier) => readdirSync(dossier).filter((f) => f.endsWith('.gif')).sort();
+        const montres = [...readFileSync(join(FLAMMES, 'README.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
+        expect(gifs(FLAMMES)).not.toEqual([]);
+        expect(montres).toEqual([...gifs(FLAMMES), ...gifs(DOSSIER).map((f) => `../dark-bowser-combat/${f}`)]);
+    });
 });
 
 describe('le Bowser classique (planche 11, L-0033)', () => {
