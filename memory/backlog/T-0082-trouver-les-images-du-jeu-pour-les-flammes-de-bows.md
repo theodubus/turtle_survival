@@ -20,6 +20,16 @@ Montré (J-2026-12-24-X) : `sources/apercus/dark-bowser-combat/README.md`. La bo
 
 L'humain veut des variantes (D-0174) : vitesse, densité, direction, teintes, images de flammes. Montrées (J-2026-12-24-Y) dans `sources/apercus/flammes/README.md`, 07 à 14, avec les six aperçus du vrai jeu ; il choisit un mélange, ou une lettre par réglage, pour chaque Bowser. Son choix se montre ensuite dans les huit directions, puis s'extrait.
 
+Ses choix (D-0175, J-2026-12-24-AA), à porter sur la page `sources/apercus/flammes/README.md` :
+- vitesse (07), direction (09) et images (12) : A, le vrai jeu, partout ; ces trois aperçus n'ont plus rien à faire choisir, ils partent ;
+- densité (08) : pas décidée ; n'y laisser que A et C ;
+- teintes de Bowser (10) et de Dark Bowser (11) : pas décidées ; les laisser telles quelles ;
+- mélanges (13 et 14) : n'y laisser que 1 et 5, le 5 sans flammes au sol après le souffle (`sol`), et donc sous un autre nom que « tapis de feu ».
+
+Les aperçus qui restent se renumérotent (C-0021@ef0ae50d), et la page les montre tous (C-0025@2df96e2e). Il n'a choisi ni entre la densité A et C, ni les teintes, ni entre le vrai jeu et les mélanges 1 et 5 : la page le lui redemande.
+
+La gueule qui se referme pendant le souffle : `SOUFFLE` de `flammes.py` répète un bloc dont la première image, 15, a la gueule à moitié ouverte. Ne répéter que 16 à 23, jouer 15 une seule fois avant, et refaire 02, 03, 05 et les variantes. Vérifier les huit directions des deux Bowser, image par image : seules d et b ont été regardées.
+
 ## Fait quand
 
 - [x] un relevé dit, pour chacun des deux Bowser, où sont ses flammes, avec l'adresse de la planche, ou ce qui a été cherché sans succès
