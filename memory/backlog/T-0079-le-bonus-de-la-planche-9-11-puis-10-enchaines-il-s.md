@@ -9,7 +9,11 @@ la planche 9.
 
 Fait (J-2026-12-23-AD, `rugir.py`) : sur la page, en 15 ; les autres numéros ne bougent pas.
 
+L'humain, sur 15 (D-0162) : « fait un truc bizarre avec ses mains a la toute fin avant la position neutre ». Fait (J-2026-12-24-A) : le bras du classique, éclairé, griffes en bas, passait entre la paume et le poing. Les deux images de
+liaison prennent maintenant les bras de Dark Bowser quand il se pose (`g20b`, 7 et 9) : il ferme les poings où ses mains sont, puis les baisse ; à l'aller, les mêmes, à l'envers.
+
 ## Fait quand
 
 - [x] l'aperçu joue toutes les images de 11 puis celles de 10, reliées par deux images créées, sans une couleur du classique, les pieds posés au même endroit ; un test le montre
+- [x] à la fin, ses mains se ferment, puis descendent, sans griffe ni détour (D-0162) ; un test le montre
 - [ ] l'humain l'a vu et dit s'il le garde

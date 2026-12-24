@@ -12,7 +12,11 @@ Fait (J-2026-12-23-AB) : sur la page, en 14.
 L'humain (D-0161) : « 14 serait dur a faire dans toutes les directions ? » Non : la grosse boule (12) a les mêmes dessins dans les huit directions, et la petite en est la réduction. Essayé, sans le garder : la grosse,
 réduite d'un calcul, est déjà reconnaissable, pics en place ; ses lignes et le tour des pics se perdent, et seraient à redessiner, ceux de la petite servant de modèle. Six directions de trois images. À lui de dire s'il la veut.
 
+L'humain (D-0162) : « 14 ok fais dans toutes les directions ». Fait (J-2026-12-24-A, `petite.py`) : six images redessinées, trois vers le haut et trois de trois quarts, avec les pics de la petite, là où la grosse a les siens ;
+les autres directions sont les mêmes, à l'envers ou en miroir. La gauche et la droite, celles de la planche, sont inchangées. Attend D-0163, pour un test.
+
 ## Fait quand
 
 - [x] l'aperçu montre la petite boule qui roule en trois images, à gauche et à droite, les mêmes en miroir ; un test le montre
+- [x] elle roule dans les huit directions, trois images chacune (D-0162) ; un test le montre
 - [ ] l'humain l'a vu et dit s'il le garde

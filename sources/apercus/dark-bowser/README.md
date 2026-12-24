@@ -71,13 +71,19 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)
 - pose neutre : 🟢
 
-## 09 — Museau beige : rugit de face en flottant, se gonfle, puis se tasse
+## 09 — Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)
 
-![Museau beige : rugit de face en flottant, se gonfle, puis se tasse](09-rugit-en-flottant.gif)
+<img src="a-valider/09-rugit-en-flottant.gif" alt="Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)">
 
-- il manque : les autres directions que de face
-- la planche 11 a : rien en flottant ; accroupi, de dos et de profil (`b035_01`, `b044`, `b072`, un aperçu retiré, D-0120)
-- pose neutre : au début 🟡, à la fin 🟡
+<details><summary>L'ancienne version</summary>
+
+![Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)](09-rugit-en-flottant.gif)
+
+</details>
+
+- il manque : rien. La planche ne l'a que de face ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, avec la crête, le front et les yeux de Dark Bowser, sans les jambes, sur la brume de 01
+- la planche 11 a : le même geste : le souffle de feu, huit directions (06)
+- pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; b : au début 🟢, à la fin 🟢 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢
 
 ## 10 — Museau beige : rugit de face, debout sur ses jambes
 
@@ -111,11 +117,17 @@ la planche n'a pas ce qui l'y relie.
 - la planche 11 a : les mêmes images, dans les huit directions : la culbute (15)
 - pose neutre : 🟡
 
-## 14 — La petite boule à pics, qui roule, à gauche et à droite
+## 14 — La petite boule à pics, qui roule, dans les huit directions
 
-![La petite boule à pics, qui roule, à gauche et à droite](14-petite-boule-a-pics.gif)
+<img src="a-valider/14-petite-boule-a-pics.gif" alt="La petite boule à pics, qui roule, dans les huit directions">
 
-- il manque : les six autres directions : vers le haut et vers le bas, la planche n'a que l'image droite
+<details><summary>L'ancienne version</summary>
+
+![La petite boule à pics, qui roule, dans les huit directions](14-petite-boule-a-pics.gif)
+
+</details>
+
+- il manque : rien. La planche ne roule qu'à gauche et à droite ; ailleurs, redessinée par l'aperçu, avec ses pics, là où la grosse (12) a les siens
 - la planche 11 a : —
 - pose neutre : aucune : la boule seule, sans lui
 
@@ -123,8 +135,16 @@ la planche n'a pas ce qui l'y relie.
 
 ![Museau beige : se fait pousser les jambes, se pose, puis rugit, debout, de face (bonus : 11 puis 10)](15-se-pose-puis-rugit.gif)
 
-- il manque : les autres directions que de face. La planche ne relie pas 11 à 10 : deux images, créées par l'aperçu, ouvrent ses mains avant qu'il rugisse, et les referment après, avec les bras du classique, recolorés
+- il manque : les autres directions que de face. La planche ne relie pas 11 à 10 : deux images, créées par l'aperçu, lèvent ses poings avant qu'il rugisse, et les referment puis les baissent après, avec ses propres bras, ceux de 11
 - la planche 11 a : ouvrir les bras et crier, de face (`b048_01`)
+- pose neutre : au début 🟢, à la fin 🟢
+
+## 16 — Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se gonfle, se jette en avant, rugit, revient)
+
+<img src="a-valider/16-rugit-sur-ses-jambes.gif" alt="Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se gonfle, se jette en avant, rugit, revient)">
+
+- il manque : rien. Créé par l'aperçu : de face, les images de 09 sur les jambes de 11, et quand il se jette en avant, sur celles du classique ; ailleurs, le souffle de feu du classique, recoloré, avec la crête, le front et les yeux de Dark Bowser
+- la planche 11 a : le même geste : le souffle de feu, huit directions (06)
 - pose neutre : au début 🟢, à la fin 🟢
 
 ## Ce que Dark Bowser n'a pas du tout
