@@ -167,3 +167,8 @@ Commits : 49f1d64..762be7b
 Commits : 40a612c..3e7387b
 - Bloquant : en 16, de face, le test du ventre s'arrêtait une rangée dessous et ne jugeait que les jambes ; un ventre qui rétrécit ou disparaît passait
 - Ouvre : rien
+
+### Passe 21 — 2026-12-24
+
+Commits : f5daec9..f9eac18
+- Ouvre : rien ; relue par l'agent, le lot est petit
