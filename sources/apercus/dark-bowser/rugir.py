@@ -6,7 +6,8 @@
 import numpy as np
 from PIL import Image
 import profil
-from pixels import decaler
+from pixels import cotes, decaler, des_couleurs
+from recolorer import NOIR
 
 TAILLE = (100, 90)
 MILIEU, SOL = 50, 80    # px : où chaque frame se pose, son milieu et ses pieds ; il est de face, un côté est le miroir de l'autre
@@ -48,6 +49,7 @@ def fermer(corps, jambes, pose_ses_jambes, pose):
     for cote, sens in ((gauche, 1), (~gauche, -1)):
         bras = decaler(np.where(cote, neufs, 0), sens * dx, dy)
         t[bras[..., 3] > 0] = bras[bras[..., 3] > 0]
+    t[(t[..., 3] == 0) & (sum(cotes(des_couleurs(t, profil.BLEUES))) > 0)] = (*NOIR, 255)   # un bras ou une cuisse que ce qu'on ôte a mis à nu
     return Image.fromarray(t)
 
 

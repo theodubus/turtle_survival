@@ -30,6 +30,8 @@ SEULES = {c: q for c, q in culbute.PALETTE.items() if c not in ROUGES}
 # Sa langue, comme sur la planche 9 quand il rugit de face (g14b) : grise, et le fond de la gueule noir
 LANGUE = {(246, 49, 0): (74, 74, 74), (197, 41, 0): (74, 74, 74), (131, 24, 0): (49, 49, 49)}
 TOURS = [(230, 115, 24), (197, 82, 32), (172, 57, 16)]   # le tour rouge d'un pic, chez le classique
+PIC = (164, 131, 106)   # l'ombre d'un pic
+POINT = 2          # pixels
 CRETE = [(32, 32, 32), (41, 41, 41), (49, 49, 49), (74, 74, 74), (49, 32, 24)]
 # La crête de Dark Bowser debout : la même à toutes les images d'une direction, quand celle de la paire la plus pareille (poing.Peintre) changeait d'une image à
 # l'autre. Son contour en px de g23 ; en d et bd, le front et les yeux avec elle : le sourcil du classique y faisait une bosse noire devant la crête. Et la nuque,
@@ -59,6 +61,12 @@ def classique(direction, k):
     return np.pad(im, ((BORD, BORD), (BORD, BORD), (0, 0))), (x - BORD, y - BORD)
 
 
+def sommet(im, crin):
+    """Le milieu de l'image, et la rangée la plus haute, hors de la crinière : de dos, le bout des cornes."""
+    ys, xs = np.nonzero((im[..., 3] > 0) & ~crin)
+    return (int(xs.min()) + int(xs.max())) // 2, int(ys.min())
+
+
 class Peintre(poing.Peintre):
     """Le souffle du classique aux couleurs de Dark Bowser : celles du coup de poing pour le visage et les bruns, qui ombrent la peau comme le beige ;
     partout ailleurs, une pour une."""
@@ -79,21 +87,29 @@ class Peintre(poing.Peintre):
             m &= des_couleurs(a, CRETE)
         return np.where(m[..., None], a, 0), (nuque[0] + dy, nuque[1] + dx)
 
+    @staticmethod
+    def ancienne(im, crin, contour):
+        """La crinière du classique, avec le trait qui ne borde qu'elle."""
+        reste = (im[..., 3] > 0) & ~contour & ~crin
+        return crin | (contour & elargir(crin, 2) & ~elargir(reste, 1))
+
     def coiffer(self, im, sortie, direction):
         """La crête noire, debout, à la place de la crinière rouge : où la crinière du classique debout tombe le mieux sur la sienne."""
         crin, contour = poing.criniere(im), des_couleurs(im, recolorer.CONTOUR)
-        b = self.paires[HUIT.index(direction)][1]
-        ys, xs = np.nonzero(elargir(crin, 2))
-        c, t = poing.chiffrer(im)[ys, xs], np.pad(poing.chiffrer(b), BORD)
-        note = lambda d: int((t[(ys - d[1] + BORD).clip(0, t.shape[0] - 1), (xs - d[0] + BORD).clip(0, t.shape[1] - 1)] == c).sum())
-        oy, ox = np.rint(np.argwhere(crin).mean(0) - np.argwhere(poing.criniere(b)).mean(0)).astype(int).tolist()
-        dx, dy = max(((x, y) for x in range(ox - AUTOUR, ox + AUTOUR + 1) for y in range(oy - AUTOUR, oy + AUTOUR + 1)),
-                     key=lambda d: (note(d), -abs(d[0] - ox) - abs(d[1] - oy)))
+        b, ancienne = self.paires[HUIT.index(direction)][1], self.ancienne(im, crin, contour)
+        if direction == "h":   # de dos, on voit trop peu de crinière pour s'y fier : la crête sautait. Au milieu, et aussi haut au-dessus des cornes que debout
+            (x, y), (u, v) = sommet(im, ancienne), sommet(b, self.ancienne(b, poing.criniere(b), des_couleurs(b, recolorer.CONTOUR)))
+            dx, dy = x - u, y - v
+        else:
+            ys, xs = np.nonzero(elargir(crin, 2))
+            c, t = poing.chiffrer(im)[ys, xs], np.pad(poing.chiffrer(b), BORD)
+            note = lambda d: int((t[(ys - d[1] + BORD).clip(0, t.shape[0] - 1), (xs - d[0] + BORD).clip(0, t.shape[1] - 1)] == c).sum())
+            oy, ox = np.rint(np.argwhere(crin).mean(0) - np.argwhere(poing.criniere(b)).mean(0)).astype(int).tolist()
+            dx, dy = max(((x, y) for x in range(ox - AUTOUR, ox + AUTOUR + 1) for y in range(oy - AUTOUR, oy + AUTOUR + 1)),
+                         key=lambda d: (note(d), -abs(d[0] - ox) - abs(d[1] - oy)))
         crete, (rangee, colonne) = self.crete(direction)
         crete = poing.poser(crete, dx, dy, im.shape)
         posee = crete[..., 3] > 0
-        reste = (im[..., 3] > 0) & ~contour & ~crin
-        ancienne = crin | (contour & elargir(crin, 2) & ~elargir(reste, 1))
         sortie = sortie.copy()
         sortie[ancienne] = 0
         # sous la crête, et dans la nuque, ce que la crinière couvrait reste noir
@@ -124,18 +140,41 @@ class Peintre(poing.Peintre):
             t[des_couleurs(im, [c]) & ~yeux, :3] = q
         for c, q in LANGUE.items():
             t[des_couleurs(im, [c]) & ~elargir(crin, 1), :3] = q
-        # un brun est beige dans un pic, que du rouge entoure, et sur une corne
+        # un brun est beige dans un pic, que du rouge entoure, sur une corne, sur le visage et entre ses dents, où rien n'est de la peau ; et bleu dans un membre, où rien n'est beige
         tour, pic = elargir(des_couleurs(im, TOURS), 1), np.zeros_like(crin)
-        for tache in taches(des_couleurs(im, culbute.BEIGES + list(culbute.BRUNS)), coins=False):
+        beiges, bruns, peau = des_couleurs(im, culbute.BEIGES), des_couleurs(im, list(culbute.BRUNS)), des_couleurs(im, recolorer.BRAS)
+        for tache in taches(peau, coins=False):   # un point du jaune de la peau, dans un pic
             m = poing.masque(tache, crin)
-            if (m & tour).any():
+            if len(tache) <= POINT and (elargir(m, 1) & beiges).any() and (elargir(m, 3) & tour).any():
                 pic |= m
-        corne = elargir(crin, CORNE) & ~elargir(des_couleurs(im, recolorer.BRAS), 2) & (t[..., 2] > t[..., 0])
-        for c, (_, beige) in culbute.BRUNS.items():
-            t[des_couleurs(im, [c]) & (pic | corne), :3] = beige
+        t[pic, :3] = PIC
+        peau &= ~pic
+        for tache in taches(beiges, coins=False):   # un point du beige, dans un poing
+            m = poing.masque(tache, crin)
+            if len(tache) <= POINT and (elargir(m, 1) & peau).sum() >= 4:
+                beiges &= ~m
+                t[m, :3] = poing.BLEUS[2]
+        membre = np.zeros_like(crin)
+        for tache in taches((beiges | bruns | pic) & ~(elargir(peau, 1) & bruns & ~tour), coins=False):
+            m = poing.masque(tache, crin)
+            if (m & tour).any() or (m & beiges).any() or not (elargir(m, 2) & peau).any():
+                pic |= m
+        for tache in taches(beiges | bruns | peau, coins=False):
+            m = poing.masque(tache, crin)
+            if (m & peau).any() and not (m & beiges).any():
+                membre |= m
+        corne = elargir(crin, CORNE) & ~elargir(peau, 2)
+        bleu = t[..., 2] > t[..., 0]
+        for c, (nuit, beige) in culbute.BRUNS.items():
+            ici = des_couleurs(im, [c])
+            t[ici & (pic | corne) & (bleu | tour), :3] = beige
+            t[ici & membre & ~bleu & ~des_couleurs(t, CRETE), :3] = nuit
         if direction[0] == "h":   # un bout d'œil, de dos
             t[(yeux | des_couleurs(im, poing.BLANCS)) & elargir(des_couleurs(im, recolorer.FRONT), 1), :3] = dos.NUIT[:3]
-        return poing.eclaircir(im, self.coiffer(im, t, direction) if direction in CONTOURS else t)   # de face, il n'en sert que les jambes
+        if direction in CONTOURS:   # de face, il n'en sert que les jambes
+            t = self.coiffer(im, t, direction)
+        # les jambes, comme dans le coup de poing ; mais la mâchoire descend jusqu'à elles, et un point beige y reste beige
+        return np.where(pic[..., None], t, poing.eclaircir(im, t))
 
     def pose(self, direction, k):
         """La pose k du souffle, peinte ; l'image du classique ; et sa place."""
@@ -199,6 +238,9 @@ def sans_brume(im):
     milieu = int(round(np.nonzero(des_couleurs(im, poing.OEIL))[1].mean()))
     pres = np.abs(np.arange(im.shape[1]) - milieu) <= LARGE
     bas = int(np.nonzero((des_couleurs(im, VENTRE) & pres).any(1))[0].max())
+    gouttes = des_couleurs(im, PEAU[:2]) & pres   # les plus claires, qui touchent encore la brume
+    gouttes[:bas - 1] = False
+    im[gouttes] = 0
     large = pres
     for y in range(bas + 1, len(im)):
         plein = im[y, :, 3] > 0
@@ -251,6 +293,9 @@ def de_face(rangee, origine):
         toile.alpha_composite(Image.fromarray(corps), (x - x0, y - y0))
         t = np.pad(np.array(toile), ((1, 1), (1, 1), (0, 0)))
         t[(t[..., 3] == 0) & (sum(cotes(des_couleurs(t, PEAU))) > 0)] = (*NOIR, 255)   # le haut d'une cuisse, entre le bras et la gueule
+        for tache in taches(t[..., 3] == 0, coins=False)[1:]:
+            if len(tache) <= POINT:
+                t[tuple(np.array(tache).T)] = (*NOIR, 255)
         images.append((Image.fromarray(t), (x0 - 1, y0 - 1)))
     return [n] * AVANT + images + [n] * (len(INSTANTS["bd"]) + 1 - len(images))
 
@@ -272,6 +317,8 @@ QUEUE_BD = 10      # de trois quarts face, les colonnes de gauche où sa queue d
 MIETTE = 12        # pixels
 # De combien de px la brume penche à sa douzième rangée, vers la droite, image par image : il se cabre, elle va devant ; il se jette en avant, elle reste derrière
 PENCHE = [0, 0, 1, 1, 2, 2, 2, 2, 1, 0, -2, -4, -6, *[-7, -6] * 4, -5, -3, -1, 0, 0, 0]
+# De profil, penché en avant, sa main couvrirait la brume, qui disparaissait au retour : à partir de cette pose, de combien de px elle recule, sous la carapace
+PENCHEE, RECULE = 14, 8
 ETIRE = 1.3        # de dos, il se jette vers le haut : combien de fois elle est plus longue
 
 
@@ -306,6 +353,12 @@ def sans_jambes(direction, k):
         if (jambe or points(QUEUES) & set(tache)) and not points(MAINS) & set(tache):
             ote[ys, xs] = True
     reste = plein & ~trait & ~ote | coque
+    if dos_tourne:   # un clou de bracelet, entre le bras et la jambe ôtée
+        for tache in taches(reste & ~coque, coins=False):
+            m = poing.masque(tache, reste)
+            if len(tache) <= dos.CLOU and (elargir(m, 3) & ote).any() and not (elargir(m, 2) & reste & ~m & ~coque).any():
+                ote |= m
+                reste &= ~m
     ote |= trait & ~coque & elargir(ote, 2) & ~elargir(reste, 1)
     t[ote] = 0
     if dos_tourne:   # la pique de la queue, qui passe devant le rebord de la carapace, laisse sa place au blanc d'à côté
@@ -346,7 +399,8 @@ def en_vol(direction, k, fantome, penche):
         ici = (xs >= BORD + 34) & (xs <= BORD + 45) & (ys > v - 12)
         bas = int(ys[ici].max())
         x = int(round(xs[ici & (ys >= bas - 1)].mean()))
-        gauche, droite, pointe = (u + 1, v - 4), (x - 1, bas - 4), ((u + x) // 2, max(v, bas) + 3)
+        recule = RECULE if k >= PENCHEE else 0
+        gauche, droite, pointe = (u + 1 - recule, v - 4), (x - 1, bas - 4), ((u + x) // 2 - recule, max(v, bas) + 3)
     dedans = lambda p: (p[0] - BORD, p[1] - BORD)
     coupe = [(0, 999), (99, 999)], dedans(gauche), dedans(droite), dedans(pointe)
     return Image.fromarray(profil.flotter(t, None, k, BORD, fantome, penche, coupe=coupe)), place

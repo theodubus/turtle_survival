@@ -43,7 +43,7 @@ nouvelles versions, les anciennes repliées dessous.
 
 ## Options
 
-- **Accepter** (la recommandation). Effort : quelques minutes de l'agent. Risque faible : trois tests nouveaux vérifient ces aperçus, image par image. Réversible : l'historique du dépôt garde l'ancien état.
+- **Accepter** (la recommandation). Effort : quelques minutes de l'agent. Risque faible : six tests nouveaux vérifient ces aperçus, image par image. Réversible : l'historique du dépôt garde l'ancien état.
 - **Refuser.** Effort : aucun. Risque : 09 reste de face seulement, 14 à gauche et à droite, et 16 n'existe pas. Réversible aussi.
 
 ## Conséquences

@@ -156,3 +156,12 @@ Commits : 95e9452..a2454ed
 
 - Bloquant : en 06, bd, aucun test ne voyait revenir le ressaut près du bracelet ; il s'arrêtait deux colonnes avant
 - Ouvre : rien
+
+### Passe 18 — 2026-12-24
+
+Commits : 5495c8c..95eb1bc
+- Bloquant : en 15 et 16, de face, le trait manquait au bord d'un poing et d'une cuisse mis à nu, et des gouttes de brume et des trous d'un pixel clignotaient autour des jambes
+- Bloquant : en 09 et 16, de dos, la crête sautait de 4 px, posée sur trop peu de crinière
+- Bloquant : en 09 et 16, des points bleus dans les pics, entre les dents et dans la gueule, un point beige dans un poing, un clou de bracelet dans le vide
+- Bloquant : en 09, de profil, la brume disparaissait au retour, derrière la main
+- Ouvre : rien

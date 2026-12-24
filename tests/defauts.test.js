@@ -1161,6 +1161,41 @@ describe('le chercheur de défauts des aperçus', () => {
         expect(instants(VARIANTES[0], 'b').slice(3, 28).map((im) => dessin(im))).toEqual([...a, ...b, ...b, ...b, ...b, ...c]);
     });
 
+    it('en 15 et 16, de face, aucun bleu ne touche le vide, à chaque image : un bras ou une cuisse mis à nu a son trait (D-0162)', () => {
+        const bleus = new Set([0x101831, 0x183152, 0x294173, 0x31529c, 0x4162bd, 0x627bc5]);
+        const nus = ({ l, pixels }) => [...pixels].filter((p, i) => bleus.has(p) && [i - 1, i + 1, i - l, i + l].some((v) => pixels[v] === -1)).length;
+        const fin = caseDe(nomme('se-pose-puis-rugit.gif'), 1).slice(-30);
+        for (const [nom, suite] of [['15', fin], ['16', instants(VARIANTES[1], 'b')]]) expect(suite.map(nus), nom).toEqual(suite.map(() => 0));
+    });
+
+    it('en 09 et 16, de dos, la crête monte et descend avec la tête, sans saut ; de profil, la brume de 09 ne disparaît jamais (D-0162)', () => {
+        for (const nom of VARIANTES) {
+            const hauts = instants(nom, 'h').map((im) => etendue(im).haut);
+            // d'une image à la suivante, 2 px au plus, comme ses cornes ; choisie image par image, elle descendait de 4 pendant qu'elles montaient
+            expect(Math.max(...hauts.slice(1).map((y, i) => Math.abs(y - hauts[i]))), nom).toBeLessThanOrEqual(2);
+        }
+        for (const im of instants(VARIANTES[0], 'd')) {
+            const { bas } = etendue(im);
+            expect([...im.pixels].filter((p, i) => p === 0x183152 && Math.floor(i / im.l) > bas - 22).length).toBeGreaterThanOrEqual(15);
+        }
+    });
+
+    it('en 09 et 16, ni point bleu dans un pic, entre les dents ou dans la gueule, ni point beige dans un poing (D-0162)', () => {
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
+        const bleus = new Set([0x294173, 0x31529c, 0x4162bd, 0x627bc5]);
+        const autour = (i, l) => [-l - 1, -l, -l + 1, -1, 1, l - 1, l, l + 1].map((d) => i + d);
+        for (const nom of VARIANTES) {
+            for (const d of ['h', 'd', 'bd']) {
+                instants(nom, d).forEach(({ l, pixels }, t) => {
+                    if (t < 3 || t > 29) return;   // la pose neutre, celle de la planche
+                    const points = (de, dans, n) => taches(l, [...pixels].flatMap((p, i) => (de.has(p) ? [i] : [])))
+                        .filter((q) => q.length <= 2 && new Set(q.flatMap((i) => autour(i, l)).filter((v) => dans.has(pixels[v]))).size >= n);
+                    expect([...points(bleus, beiges, 5), ...points(beiges, bleus, 7)].map((q) => [q[0] % l, Math.floor(q[0] / l)]), `${nom}, ${d}, image ${t + 1}`).toEqual([]);
+                });
+            }
+        }
+    });
+
     it('la petite boule à pics roule dans les huit directions : trois images chacune, de ses seules couleurs, sans bouger de sa place (D-0162)', () => {
         const suites = Object.fromEntries(HUIT.map((d) => [d, instants('petite-boule-a-pics.gif', d)]));
         const [droites, penchees] = dePlanche('g19b', 'g19c');
