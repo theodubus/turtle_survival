@@ -136,8 +136,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Ce qui le corrigerait** : une ligne qui dit la fenêtre posée, et pour
   quels modèles, comme il dit celle qu'il garde.
 - **Reporté** : non.
-- **Toujours là en 0.3.3** : `_settings` (`.socle/engine/socle/installer.py`) ne
-  nomme que la fenêtre qu'il garde, pas celle qu'il pose.
+- **Toujours là en 0.5.0** : `_settings` (`.socle/engine/socle/installer.py`) ne
+  nomme que la fenêtre qu'il garde, pas celle qu'il pose. Noté en B-0043, pour
+  l'envoi au dépôt du socle.
 
 ## 2026-12-08 — Un script en ligne qui écrit la mémoire est refusé dès que son texte cite la commande du socle
 
@@ -152,9 +153,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   cité comme commande (`python3 .socle/socle …`) parmi les chemins
   écrits ; sinon, rien : l'outil d'écriture suffit.
 - **Reporté** : non.
-- **Toujours là en 0.3.3** : le même script, joué sur le hook dans un clone
+- **Toujours là en 0.5.0** : le même script, joué sur le hook dans un clone
   jetable, est refusé s'il cite `python3 .socle/socle prune-branches`, et passe
-  sans.
+  sans. Noté en B-0044, pour l'envoi au dépôt du socle.
 
 ## 2026-12-08 — Le prompt de mise à jour supposait une version plus ancienne
 
@@ -316,7 +317,10 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   défaut, ou annuler le doublon (`concurrency`), si rien ne lit le
   résultat du `push` d'une branche de travail.
 - **Reporté** : non.
-- **Toujours là en 0.3.3** : la note 2026-12-22-s annule les exécutions d'un push
+- **Corrigé** : par la note 2026-12-24-g (au push, la CI ne se lance plus que
+  sur la branche par défaut et pour une étiquette), à la mise à jour
+  du 24 décembre en 0.5.0 (J-2026-12-24-R).
+- **Encore là en 0.3.3** : la note 2026-12-22-s annule les exécutions d'un push
   plus ancien, pas le doublon : son groupe se nomme de la référence, qui
   diffère entre la branche et la pull request. Vu sous le nouveau
   workflow, le 24 décembre : c2d78b8 et 254f4ac ont eu deux exécutions
@@ -345,7 +349,10 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   jour faite hors de la branche d'une passation en attente fera refuser sa
   reprise, ou la fasse sur cette branche.
 - **Reporté** : non.
-- **Toujours là en 0.3.3** : la note 2026-12-23-o ne traite que les commits de la
+- **Corrigé** : par la note 2026-12-24-b (la garde ne refuse plus que si le lot
+  de la passation a bougé), à la mise à jour du
+  24 décembre en 0.5.0 (J-2026-12-24-R).
+- **Encore là en 0.3.3** : la note 2026-12-23-o ne traite que les commits de la
   session qui part. Rejoué dans un clone jetable, un commit de mémoire fusionné
   dans `origin/main` après la passation la fait encore refuser.
 
@@ -423,8 +430,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   dise de commiter les gestes que demandent les notes avec les fichiers
   protégés, et non avec la demande.
 - **Reporté** : non.
-- **Toujours là en 0.3.3** : ni l'installeur ni le skill `socle-update` ne
-  disent avec quel commit pousser les gestes que demandent les notes.
+- **Corrigé** : par la note 2026-12-24-d (ces gestes se commitent avec les
+  fichiers protégés), à la mise à jour du
+  24 décembre en 0.5.0 (J-2026-12-24-R).
 
 ## 2026-12-24 — Une session qui dessine enfle de 85 000 à 700 000 jetons en un seul lot, et rien ne le dit avant
 
@@ -443,4 +451,8 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   tour, à un seuil bien plus bas, et non à sa fin. Une image regardée compte
   autant qu'un long fichier : la règle ne parle que de lignes.
 - **Reporté** : non.
-- **Toujours là en 0.3.3** : `socle-batch` et `socle start` n'ont pas changé.
+- **Corrigé** : par la note 2026-12-24-c (chaque commit dit quand la
+  conversation est devenue chère ; une tâche qui regarde beaucoup d'images se
+  confie à un sous-agent), à la mise à jour du
+  24 décembre en 0.5.0 (J-2026-12-24-R). `socle start` ne
+  demande toujours pas qui implémente chaque tâche.
