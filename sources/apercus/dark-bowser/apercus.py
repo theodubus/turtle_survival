@@ -141,10 +141,8 @@ ACTIONS = [
 ]
 
 # Ce qui attend la réponse de l'humain sur un test : par aperçu, le suffixe de sa version, qui se fait dans a-valider/, et ce que la page dit de celle qui est à sa
-# place, repliée dessous, et que ce script ne refait plus : le commit d'avant la fait. Les cheveux de 08, 09 et 16 (D-0169) : une fois ses tests validés, chaque GIF
-# prend sa place, tests-cheveux.patch, à côté, s'applique (git apply), et cette table se vide
-AVANT = "La même, avec les cheveux d'avant, qui bougent d'un coup"
-A_VALIDER = {"08-aspire-et-souffle": ("cheveux", AVANT), "09-rugit-en-flottant": ("cheveux", AVANT), "16-rugit-sur-ses-jambes": ("cheveux", AVANT)}
+# place, repliée dessous. La réponse donnée, chaque GIF prend sa place, et cette table se vide. Les derniers : les cheveux de 08, 09 et 16 (D-0170)
+A_VALIDER = {}
 # Le Bowser classique qui crache du feu, à côté des aperçus qui viennent de lui, 09 et 16 : « j'aimerais aussi avoir le bowser classique qui crache du feu comme
 # référentiel pour comparer » (D-0167). Les poses du jeu, validées (D-0140), aux instants de 09 et 16 : à la même image, le même geste
 REFERENCE = ("reference/souffle-de-feu-du-classique", "Le Bowser classique : souffle du feu, dans les huit directions, aux mêmes instants que 09 et 16",
