@@ -11,6 +11,10 @@ planches d'avant (J-2026-12-02-AR).
 
 L'agent n'a vu ni l'une ni l'autre : qu'elles aient les flammes vient du site, pas d'une image regardée.
 
+Le 24 décembre (D-0171), il donne les deux. Dark Bowser au combat est à sa taille, 3480 × 4238. Bowser géant est arrivé en WebP de 865 × 4249, le quart des 3458 × 16996 du site, et compressé : ses boules de feu se voient, mais ses pixels sont perdus. Il manque donc ce fichier-là, le PNG
+que la page du site donne au téléchargement, et non l'image qu'elle affiche.
+
 ## Fait quand
 
-- [ ] l'humain a donné les deux planches, ou dit ce qu'il y a vu ; l'agent lui montre alors les flammes en mouvement, et il dit quoi en extraire
+- [x] l'humain a donné la planche de Dark Bowser au combat, à sa taille
+- [ ] l'humain a donné celle de Bowser géant à sa taille, ou dit de s'en passer

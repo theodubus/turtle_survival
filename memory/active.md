@@ -18,7 +18,8 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. D-0170, les cheveux de 08, 09 et 16 (T-0081) : validée, les GIF d'`a-valider/` et leur correctif prennent leur place, puis la pull request 54 se fusionne.
-2. Les flammes des deux Bowser (T-0082) : l'humain télécharge deux planches (T-0083), l'agent les montre.
+1. La mise à jour du socle, seule, dans une session neuve (D-0171) ; les travaux reprennent après.
+2. D-0170, validée : les cheveux de 08, 09 et 16 (T-0081), les GIF d'`a-valider/` et leur correctif à leur place, puis la pull request 54 se fusionne.
+   Puis les flammes (T-0082) : celles de Dark Bowser sont là ; la planche de Bowser géant est à redonner à sa taille (T-0083).
 3. L'humain juge toute la page d'un coup (D-0149), et dit quoi en extraire (T-0065) ; L-0032 se clôt alors.
 4. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.
