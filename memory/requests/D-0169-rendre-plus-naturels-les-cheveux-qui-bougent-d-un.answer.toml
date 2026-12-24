@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0169-rendre-plus-naturels-les-cheveux-qui-bougent-d-un.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-24"
+canal = "conversation"
+citation = "Je trouve ça bizarre pour les deux versions de crache feu + 8 la manière dont les cheveux bougent d'un coup avant/arrière genre c'est pas naturel y'a pas toujours d'inertie du personnage au moment ou les cheveux bougent, je sais pas si la solution c'est de les faire bouger autrement ou pas les faire bouger du tout mais j'aimerais rentre ça plus naturel\n\nAussi, j'ai pas directement retrouvé les assets du jeu pour faire les flammes de bowser et dark bowser, tu saurais chercher ? Tu peux me demander des accès proxy \n\nEnregistre ma réponse et lance la session suivante"
+empreinte = "sha256:9c7873aada3ddfe1e3aeae321789e15b05ebfb2cf0af5d644c61d4167167363d"

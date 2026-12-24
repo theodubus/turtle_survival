@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080 · utilisation-début : 57 % @ 2026-12-24T03:30:00Z, 8 % @ 2026-12-28T14:00:00Z
+> statut : ouvert · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080, T-0081 · utilisation-début : 19 % @ 2026-12-25T00:10:00Z, 76 % @ 2026-12-27T20:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -18,27 +18,12 @@ les défauts, sur ces mêmes aperçus.
 Le 23 décembre, cinquième tour (D-0148) : T-0064 et T-0070 reprennent, avec T-0072 et T-0073, les images à créer pour 06 et 07. L'humain demande que ce soit dans une
 session neuve, programmée.
 
-Le même jour, D-0150 validée, tous les aperçus corrigés sont sur la page : le lot attend que l'humain la juge (T-0065).
+Du 23 décembre au soir : les tours suivants, tous traités, chacun au journal. Sixième (D-0151) ; septième (D-0154) ; huitième (D-0155, T-0074) ; neuvième (D-0157, J-2026-12-23-W : T-0072, T-0075) ; dixième (D-0159, J-2026-12-23-Z : T-0072, T-0076) ;
+onzième (D-0160, J-2026-12-23-AB : T-0064, T-0072, T-0077, T-0078) ; douzième (D-0161, J-2026-12-23-AD : T-0072, T-0077, T-0079).
 
-Le même jour, sixième tour (D-0151) traité et D-0152 validée : la page est complète, le lot attend le retour de l'humain (T-0065).
+Les tours suivants, tous traités, chacun au journal : treizième (D-0162, J-2026-12-24-A, J-2026-12-24-C) ; quatorzième (D-0165, J-2026-12-24-G), le coup de poing du classique validé, T-0074 close ; quinzième (D-0167, J-2026-12-24-I).
 
-Le même jour, septième tour (D-0154) traité : le lot attend de nouveau le retour de l'humain (T-0065).
-
-Le même jour, huitième tour (D-0155) traité, avec T-0074, le même coup de poing chez le classique ; T-0070 close. D-0156 attend l'humain, pour un test, et le lot son retour (T-0065).
-
-Le même jour, neuvième tour (D-0157), D-0156 validée : le lot reprend, avec 06 (T-0072) et la boule dans les huit directions (T-0075).
-
-Neuvième tour traité (J-2026-12-23-W) : le lot attend D-0158, pour un test, et le retour de l'humain (T-0065).
-
-Dixième tour (D-0159), D-0158 validée et T-0075 close : 06 (T-0072) et la culbute dans les huit directions (T-0076), traités (J-2026-12-23-Z) ; le lot attend le retour de l'humain (T-0065), et ce qu'il fait de 08 et 09.
-
-Onzième tour (D-0160) : le lot reprend, avec 03 (T-0064), 06 (T-0072), 08 et 09 réunis aux couleurs beiges (T-0077) et 15, une seule animation (T-0078).
-
-Onzième tour traité (J-2026-12-23-AB) : le lot attend le retour de l'humain sur la page (T-0065).
-
-Douzième tour (D-0161) traité (J-2026-12-23-AD) : 06 (T-0072), 08 (T-0077), un bonus, 15 (T-0079) ; le lot attend le retour de l'humain sur la page (T-0065), et s'il veut 14 dans toutes les directions (T-0078).
-
-Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions, et 16, la même sur ses jambes (T-0080) ; 14 partout (T-0078) ; 15, ses mains (T-0079). D-0163 validée : le lot attend le retour de l'humain sur la page, après la mise à jour du socle (J-2026-12-24-C).
+Seizième tour (D-0169, J-2026-12-24-K) : D-0166 et D-0168 validées ; 09 à sa place (T-0080, J-2026-12-24-L), les cheveux de 08, 09 et 16 (T-0081, J-2026-12-24-M), D-0170 validée, à leur place (J-2026-12-24-V).
 
 ## Revues
 
@@ -165,3 +150,33 @@ Commits : 5495c8c..95eb1bc
 - Bloquant : en 09 et 16, des points bleus dans les pics, entre les dents et dans la gueule, un point beige dans un poing, un clou de bracelet dans le vide
 - Bloquant : en 09, de profil, la brume disparaissait au retour, derrière la main
 - Ouvre : rien
+
+### Passe 19 — 2026-12-24
+
+Commits : 49f1d64..762be7b
+- Bloquant : la page de la planche 11 montrait encore le coup de poing, seul à retravailler, que l'humain vient de valider
+- Bloquant : en 09 et 16, de profil, la crête se couchait et se relevait de 8 px d'une image à l'autre, le défaut de 08 (D-0161)
+- Ouvre : rien
+
+### Passe 20 — 2026-12-24
+
+Commits : 40a612c..3e7387b
+- Bloquant : en 16, de face, le test du ventre s'arrêtait une rangée dessous et ne jugeait que les jambes ; un ventre qui rétrécit ou disparaît passait
+- Ouvre : rien
+
+### Passe 21 — 2026-12-24
+
+Commits : f5daec9..f9eac18
+- Ouvre : rien ; relue par l'agent, le lot est petit
+
+### Passe 22 — 2026-12-24
+
+Commits : fddf54f..c0b8be9
+- Bloquant : en 09 et 16, de profil, une fente d'une rangée derrière la crête, et un filet brun devant la corne, clignotaient pendant le rugissement
+- Bloquant : en 09, de profil, la crête sautait encore de 7 px en entrant dans le geste et en en sortant, images que le test nouveau écartait
+- Ouvre : rien
+
+### Passe 23 — 2026-12-24
+
+Commits : ef2b3ca..86eea18
+- Ouvre : rien ; relue par l'agent, le lot est petit

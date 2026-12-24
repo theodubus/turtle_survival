@@ -1741,7 +1741,8 @@ VALIDES = {"00-calage": "D-0110", "07-saute": "D-0114", "11-tombe-a-plat-ventre"
            "22-avale-une-carapace": "D-0135", "19-poings-serres": "D-0136", "23-bouffees-de-profil": "D-0136",
            "30-poing-au-ciel-et-rage": "D-0137", "04-nage": "D-0138", "08-carapace": "D-0138",
            "36-rugit-bras-ecartes": "D-0138", "38-etale-se-redresse-et-boude": "D-0138",
-           "04bis-entre-et-sort-de-la-nage": "D-0140", "06-souffle-de-feu": "D-0140"}
+           "04bis-entre-et-sort-de-la-nage": "D-0140", "06-souffle-de-feu": "D-0140",
+           "05-coup-de-poing": "D-0165"}
 
 
 def numero(fichier):

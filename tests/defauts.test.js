@@ -981,24 +981,30 @@ describe('le chercheur de défauts des aperçus', () => {
             const grises = taches(l, [...pixels].flatMap((p, i) => (clairs.has(p) ? [i] : []))).filter((q) => q.length > 6 && !q.some((i) => [i - 1, i + 1, i - l, i + l].some((v) => pixels[v] === 0xffffff)));
             expect(grises.filter((q) => q.length < 20 || q.every((i) => pixels[i] === 0x94a4ac || pixels[i] === 0x627b83)).map((q) => [q.length, q[0] % l, Math.floor(q[0] / l)]), `case ${k + 1}, image ${n + 1}`).toEqual([]);
         }));
-        const pleins = ({ l, pixels }) => {
-            const vus = [...pixels].flatMap((p, i) => (p >= 0 ? [[i % l, Math.floor(i / l), p]] : []));
-            const [x0, y0] = [0, 1].map((c) => Math.min(...vus.map((q) => q[c])));
-            return vus.map(([x, y, p]) => [x - x0, y - y0, p]);
+        // ses pixels pleins, comptés depuis son œil, qui ne change pas ; sa crête, noire, n'est plus celle de la planche (D-0169) : elle est au-dessus de BAS
+        const BAS = 16;
+        const pleins = (im) => {
+            const rouges = [...im.pixels].flatMap((p, i) => ([0xff0000, 0xc50000, 0x940000].includes(p) ? [[i % im.l, Math.floor(i / im.l)]] : []));
+            const [x0, y0] = [0, 1].map((c) => Math.min(...rouges.map((q) => q[c])));
+            return [...im.pixels].flatMap((p, i) => (p >= 0 ? [[(i % im.l) - x0, Math.floor(i / im.l) - y0, p]] : []));
         };
-        const forme = (vus) => vus.map(([x, y]) => `${x},${y}`).join(' ');
-        const jouees = new Map(suites[0].map((im) => pleins(im)).map((vus) => [forme(vus), vus]));
-        for (const grise of dePlanche('g22a', 'g22b', 'g22c').flat().map(pleins)) {
-            const jouee = jouees.get(forme(grise));
+        const forme = (vus) => vus.filter(([, y]) => y >= BAS).map(([x, y]) => `${x},${y}`).join(' ');
+        const jouees = new Map(suites[0].map((im) => pleins(im)).map((vus) => [forme(vus), new Map(vus.map(([x, y, p]) => [`${x},${y}`, p]))]));
+        for (const entiere of dePlanche('g22a', 'g22b', 'g22c').flat().map(pleins)) {
+            const jouee = jouees.get(forme(entiere));
             expect(jouee, 'chaque image de la planche est jouée').toBeDefined();
-            const change = grise.flatMap(([x, y, p], i) => (p === jouee[i][2] ? [] : [[x, y, p, jouee[i][2]]]));
+            const vers = ([x, y]) => jouee.get(`${x},${y}`);
+            // hors la crête : ni la sienne sur la planche, ni ce que celle de l'aperçu couvre
+            const grise = entiere.filter(([x, y, p]) => y >= BAS || !(TRAITS.has(p) || TRAITS.has(vers([x, y]))));
+            expect(grise.filter((q) => vers(q) === undefined)).toEqual([]);
+            const change = grise.flatMap(([x, y, p]) => (p === vers([x, y]) ? [] : [[x, y, p, vers([x, y])]]));
             // un gris devient beige ; le tour d'un pic et la raie du ventre, ce que la planche leur donne à côté du beige
-            const permis = ([, , de, vers]) => (clairs.has(de) ? beiges.has(vers) : [0x292929, 0x313131, 0x4a4a4a, 0x294173, 0x101831].includes(de) && (TRAITS.has(vers) || vers === 0x6a5241 || vers === 0x5a4139));
+            const permis = ([, , de, a]) => (clairs.has(de) ? beiges.has(a) : [0x292929, 0x313131, 0x4a4a4a, 0x294173, 0x101831].includes(de) && (TRAITS.has(a) || a === 0x6a5241 || a === 0x5a4139));
             expect(change.length).toBeGreaterThan(60);
             expect(change.filter((q) => !permis(q))).toEqual([]);
             // une griffe ou un clou, six gris au plus dont un clair, reste gris : une griffe passait au beige une image sur deux, mains levées ; la pointe
             // d'un pic, que la crête coupe, est à deux pixels de lui au plus
-            const ou = new Map(grise.map(([x, y, p], i) => [y * 200 + x, [p, jouee[i][2]]]));
+            const ou = new Map(grise.map(([x, y, p]) => [(y + 50) * 200 + x + 50, [p, vers([x, y])]]));
             const claires = taches(200, [...ou].flatMap(([i, [p]]) => (clairs.has(p) ? [i] : []))).filter((q) => q.some((i) => [0xe6e6e6, 0xbdc5cd].includes(ou.get(i)[0])));
             const pics = claires.filter((q) => q.length > 6 && q.every((i) => beiges.has(ou.get(i)[1]))).flat();
             expect(pics.length).toBeGreaterThan(40);
@@ -1056,15 +1062,19 @@ describe('le chercheur de défauts des aperçus', () => {
                 const i = im.pixels.findIndex((p) => TRAITS.has(p));
                 return sens * ((i % im.l) - oeil(im)[0]);
             });
-            // l'ancien 09 et 08 d'avant passaient de 19 px à 8 d'une image à la suivante, à la fin
-            const fin = penche.slice(-6);
-            for (const [i, p] of fin.slice(1).entries()) expect(fin[i] - p, `case ${k} : ${fin}`).toBeLessThanOrEqual(7);
-            expect(fin[0] - fin.at(-1)).toBeGreaterThan(14);
+            // l'ancien 09 et 08 d'avant passaient de 19 px à 8 d'une image à la suivante, à la fin ; elle finit de se redresser au début de la boucle
+            const fin = [...penche.slice(-6), ...penche.slice(0, 2)];
+            for (const [i, p] of fin.slice(1).entries()) expect(fin[i] - p, `case ${k} : ${fin}`).toBeLessThanOrEqual(5);
+            expect(fin[0] - fin.at(-1)).toBeGreaterThan(10);
             // il ne se fige pas : aucune image ne se tient plus de deux temps
             expect(Math.max(...suite.map((im) => im.duree))).toBeLessThanOrEqual(160);
-            // il part de lui qui flotte, et y revient : la première et la dernière image sont deux des siennes, l'une après l'autre
-            const flotte = dePlanche('g08b')[0].map((im) => dessin(im));
-            const [premiere, derniere] = [suite[0], suite.at(-1)].map((im) => flotte.indexOf(dessin(im, sens)));
+            // il part de lui qui flotte, et y revient : sous l'œil, la première et la dernière image sont deux des siennes, l'une après l'autre
+            const sousOeil = (im, s) => {
+                const y = oeil(im)[1] + 4;
+                return dessin({ l: im.l, pixels: im.pixels.map((p, i) => (Math.floor(i / im.l) > y ? p : -1)) }, s);
+            };
+            const flotte = dePlanche('g08b')[0].map((im) => sousOeil(im));
+            const [premiere, derniere] = [suite[0], suite.at(-1)].map((im) => flotte.indexOf(sousOeil(im, sens)));
             expect([derniere, premiere]).toEqual([3, 4]);
             // et de la dernière à la première, son œil ne bouge que comme en 03
             const [a, b] = [oeil(suite.at(-1)), oeil(suite[0])];
@@ -1134,14 +1144,15 @@ describe('le chercheur de défauts des aperçus', () => {
                 expect(vues.length, `${nom}, ${d}`).toBe(31);
                 // la gueule grande ouverte, deux images à tour de rôle, de la 17e à la 24e, et pas avant ; en flottant, la brume bouge en plus
                 const tetes = suites[d].map((im) => haut(im, 30));
-                for (let t = 16; t < 22; t++) expect(tetes[t + 2], `${nom}, ${d}, image ${t + 1}`).toBe(tetes[t]);
+                // de profil, sa crête, en retard, finit de se redresser pendant les deux premières (D-0169)
+                for (let t = 'gd'.includes(d) ? 18 : 16; t < 22; t++) expect(tetes[t + 2], `${nom}, ${d}, image ${t + 1}`).toBe(tetes[t]);
                 expect(tetes[15]).not.toBe(tetes[17]);
                 expect(tetes[24]).not.toBe(tetes[22]);
                 expect([...new Set(suites[d].flatMap((im) => [...new Set(im.pixels)]))].filter((c) => c >= 0 && !siennes.has(c))).toEqual([]);
             }
             for (const [g, d] of [['hg', 'hd'], ['g', 'd'], ['bg', 'bd']]) expect(suites[g].map((im) => dessin(im)), `${nom}, ${g}`).toEqual(suites[d].map((im) => dessin(im, -1)));
         }
-    });
+    }, 30_000);   // il lit 09 et 16 le premier, seize cases : 4 s seul, et plus de 5 quand toute la suite tourne
 
     it('09 et 16 sont le même geste : de la crête aux épaules, la même image ; 16 a des pieds, qui ne bougent pas, 09 n’en a pas (D-0162)', () => {
         const clairs = new Set([0xffffff, 0xe6e6e6, 0xbdc5cd]);   // les griffes de ses pieds
@@ -1157,9 +1168,27 @@ describe('le chercheur de défauts des aperçus', () => {
             expect(Math.min(...debout.map(dessous)), d).toBeGreaterThan(5);
             if (d !== 'b') expect(Math.max(...vol.map(dessous)), d).toBeLessThanOrEqual(5);   // une dent ou une griffe de la main ; de face, ses images sont comparées plus bas à celles de la planche
         }
-        // de face, 09 joue toujours les images de la planche, dans l'ordre
-        const [a, b, c] = dePlanche('g14a', 'g14b', 'g14c').map((frames) => frames.map((im) => dessin(im)));
-        expect(instants(VARIANTES[0], 'b').slice(3, 28).map((im) => dessin(im))).toEqual([...a, ...b, ...b, ...b, ...b, ...c]);
+        // de face, 09 joue toujours les images de la planche, dans l'ordre : au pixel près, sauf les sept où son ventre gonflait (D-0166), qui en gardent tout ce
+        // qui est au-dessus de la mâchoire, hors les flancs, qui s'arrondissaient avec lui, à côté d'elle
+        const [a, b, c] = dePlanche('g14a', 'g14b', 'g14c');
+        const gonflees = [3, 4, 5, 6, 7, 8, 9];
+        const tete = (im) => {
+            const x = Math.round(oeil(im)[0]);
+            const colonne = Array.from({ length: im.pixels.length / im.l }, (_, y) => im.pixels[y * im.l + x]);
+            const ventre = (p) => [0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139].includes(p);
+            const trait = colonne.findLastIndex((p, y) => TRAITS.has(p) && colonne.slice(y + 1, y + 6).filter(ventre).length >= 3);   // sous sa mâchoire
+            const haut = etendue(im).haut;
+            return [...im.pixels].flatMap((p, i) => {
+                const [u, v] = [(i % im.l) - x, Math.floor(i / im.l)];
+                return p >= 0 && v < trait - (Math.abs(u) > 12 ? 7 : 1) ? [`${u},${v - haut},${p}`] : [];
+            });
+        };
+        const jouees = instants(VARIANTES[0], 'b').slice(3, 28);
+        for (const [t, im] of [...a, ...b, ...b, ...b, ...b, ...c].entries()) {
+            const vue = gonflees.includes(t + 1) ? tete : dessin;
+            expect(vue(jouees[t]), `de face, image ${t + 4}`).toEqual(vue(im));
+            if (vue === tete) expect(tete(im).length).toBeGreaterThan(900);
+        }
     });
 
     it('en 15 et 16, de face, aucun bleu ne touche le vide, à chaque image : un bras ou une cuisse mis à nu a son trait (D-0162)', () => {
@@ -1212,6 +1241,186 @@ describe('le chercheur de défauts des aperçus', () => {
         }
         // comme la grosse (12) : vers l'opposé, les mêmes images dans l'autre sens
         for (const [d, oppose] of [['h', 'b'], ['hd', 'bg'], ['bd', 'hg']]) expect(vues[oppose]).toEqual([vues[d][0], vues[d][2], vues[d][1]]);
+    });
+
+    // Une image de Bowser classique qui crache du feu, validée (D-0140), de la table du jeu
+    const souffleClassique = (direction) => {
+        const table = JSON.parse(readFileSync(join(APERCUS, '..', '..', 'assets', 'bowser', 'animations.json'), 'utf8'));
+        const { largeur, pixels: p } = lirePng(readFileSync(join(APERCUS, '..', '..', 'assets', 'bowser', 'images.png')));
+        return table.animations.souffle_de_feu.series[direction].poses.map(([n]) => {
+            const [x, y, l, h] = table.images[n];
+            const pixels = Array.from({ length: l * h }, (_, i) => 4 * ((y + Math.floor(i / l)) * largeur + x + (i % l))).map((k) => (p[k + 3] ? (p[k] << 16) | (p[k + 1] << 8) | p[k + 2] : -1));
+            return { l, h, pixels };
+        });
+    };
+
+    it('en 09 et 16, de profil et de trois quarts face, le museau est celui du classique, entier, et l’œil aussi, au-dessus de lui (D-0165)', () => {
+        const clair = 0xf6e6ac;   // le clair du museau du classique
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52]);
+        const tons = new Set([clair, 0xe6bd6a, 0xcd9439]);
+        const plusGrande = ({ l, pixels }, tons) => taches(l, [...pixels].flatMap((p, i) => (tons.has(p) ? [i] : []))).sort((a, b) => b.length - a.length)[0];
+        const coin = (l, tache) => [Math.max(...tache.map((i) => i % l)), Math.min(...tache.map((i) => Math.floor(i / l)))];
+        for (const d of ['d', 'bd']) {
+            // les museaux du classique, chacun une fois : ses pixels clairs, comptés depuis son bout
+            const museaux = [...new Map(souffleClassique(d).map((im) => {
+                const m = plusGrande(im, tons);
+                const [x, y] = coin(im.l, m);
+                return m.filter((i) => im.pixels[i] === clair).map((i) => [(i % im.l) - x, Math.floor(i / im.l) - y]);
+            }).map((m) => [JSON.stringify(m), m])).values()];
+            for (const nom of VARIANTES) {
+                instants(nom, d).slice(3, 28).forEach((im, t) => {
+                    const [x, y] = coin(im.l, plusGrande(im, beiges));
+                    const part = (m, dx, dy) => m.filter(([u, v]) => beiges.has(im.pixels[(y + dy + v) * im.l + x + dx + u])).length / m.length;
+                    // l'œil et la crête de la pose debout en couvraient jusqu'au quart
+                    const mieux = Math.max(...museaux.flatMap((m) => [-2, -1, 0, 1, 2].flatMap((dx) => [-3, -2, -1, 0, 1, 2, 3].map((dy) => part(m, dx, dy)))));
+                    expect(mieux, `${nom}, ${d}, image ${t + 4}`).toBe(1);
+                    expect([...im.pixels].filter((p) => p === 0xff0000 || p === 0xc50000 || p === 0x940000).length, `${nom}, ${d}, image ${t + 4}, l’œil`).toBeGreaterThanOrEqual(7);
+                });
+            }
+        }
+    });
+
+    it('en 09 et 16, de profil, l’œil est celui de la pose debout à toutes les images, dans le creux entre la joue et le nez (D-0165, D-0167)', () => {
+        const rouges = new Set([0xff0000, 0xc50000, 0x940000]);
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52]);
+        const rouge = ({ l, pixels }) => [...pixels].flatMap((p, i) => (rouges.has(p) ? [[i % l, Math.floor(i / l), p]] : []));
+        const forme = (im) => {
+            const ou = rouge(im);
+            const [x, y] = [Math.min(...ou.map((q) => q[0])), Math.min(...ou.map((q) => q[1]))];
+            return ou.map(([u, v, p]) => [u - x, v - y, p].join()).join(' ');
+        };
+        // de combien de pixels sombres son coin bas droit est séparé du museau, dessous, puis du nez, devant
+        const jour = (im) => {
+            const [x, y] = rouge(im).at(-1);
+            const loin = (dx, dy) => {
+                let n = 1;
+                while (TRAITS.has(im.pixels[(y + n * dy) * im.l + x + n * dx])) n++;
+                return beiges.has(im.pixels[(y + n * dy) * im.l + x + n * dx]) ? n - 1 : Infinity;
+            };
+            return [loin(0, 1), loin(1, 1)];
+        };
+        const trouver = (rangee, k) => dePlanche(rangee)[0][k - 1];
+        const debout = trouver('g23', 3);
+        for (const nom of VARIANTES) {
+            const suite = instants(nom, 'd');
+            for (const [t, im] of suite.slice(3, 28).entries()) {
+                const quoi = `${nom}, image ${t + 4}`;
+                // la planche l'écrase en un trait rouge sombre quand il lève la tête : sur ce museau, il flottait dans du noir (« ses yeux sont bizarres »)
+                expect(forme(im), quoi).toBe(forme(debout));
+                expect(Math.max(...jour(im)), quoi).toBeLessThanOrEqual(2);
+            }
+        }
+    });
+
+    it('en 09 et 16, de face, son ventre ne gonfle plus avant le cri : sa largeur reste celle de la pose neutre, comme chez le classique (D-0165)', () => {
+        const ventre = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
+        // la plus grande largeur du ventre, d'un seul tenant autour du milieu, sur ses huit dernières rangées, toutes sous la mâchoire
+        const large = ({ l, pixels }) => {
+            const x = Math.round(oeil({ l, pixels })[0]);
+            const rangees = Array.from({ length: pixels.length / l }, (_, y) => y).filter((y) => ventre.has(pixels[y * l + x])).slice(-8);
+            return Math.max(...rangees.map((y) => {
+                let [g, d] = [x, x];
+                while (ventre.has(pixels[y * l + g - 1])) g--;
+                while (ventre.has(pixels[y * l + d + 1])) d++;
+                return d - g + 1;
+            }));
+        };
+        for (const [nom, suite] of [['09', instants(VARIANTES[0], 'b')], ['16', instants(VARIANTES[1], 'b')]]) {
+            // elle allait de 17 px à 23, tant qu'il se cabre ; ensuite la mâchoire descend devant lui
+            expect(Math.max(...suite.slice(3, 12).map(large)), nom).toBeLessThanOrEqual(19);
+        }
+    });
+
+    it('en 16, de face, son ventre et ses jambes sont ceux de 10, à la même place à chaque image, tant qu’il se cabre et quand il revient : rien n’apparaît ni ne repart (D-0167)', () => {
+        // les rangées depuis le sol, sur dix-neuf colonnes autour de son milieu : ses pieds, ses cuisses et l'entrejambe, puis, à partir de la 14e, son ventre
+        const rangees = (im) => {
+            const x = Math.round(oeil(im)[0]);
+            const sol = etendue(im).bas;
+            return Array.from({ length: 26 }, (_, j) => Array.from({ length: 19 }, (_, i) => im.pixels[(sol - j) * im.l + x - 9 + i]));
+        };
+        const [dix] = dePlanche('g25').map((frames) => rangees(frames[4]));
+        const ventre = new Set([0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241]);
+        expect(dix.findIndex((r) => ventre.has(r[9]))).toBe(13);
+        const suite = instants(VARIANTES[1], 'b');
+        // le buste de lui qui flotte, une goutte de brume, pendait devant ses jambes, et s'en allait d'un coup quand il se jette en avant
+        for (const t of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 24, 25, 26, 27]) {
+            const vues = rangees(suite[t]);
+            // tout ce qui est sous le trait de la mâchoire, qui monte et descend devant son ventre ; à la 25e image, elle le cache en entier
+            const trait = vues.findIndex((r, j) => j > 10 && r.filter((p) => TRAITS.has(p)).length >= 12);
+            expect(trait, `image ${t + 1}, la mâchoire`).toBeGreaterThanOrEqual(t === 24 ? 11 : 14);
+            expect(vues.slice(0, trait), `image ${t + 1}`).toEqual(dix.slice(0, trait));
+        }
+    });
+
+    it('en 08, 09 et 16, de profil, la crête tourne avec la tête et ne bouge jamais seule ; il se jette en avant ou recule, elle a un peu de retard, et le rattrape (D-0169)', () => {
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a]);
+        // de combien de px la pointe de la crête, le milieu de sa première rangée, est derrière le bout du museau
+        const derriere = ({ l, pixels }, sens) => {
+            const museau = Math.max(...[...pixels].flatMap((p, i) => (beiges.has(p) ? [sens * (i % l)] : [])));
+            const debut = pixels.findIndex((p) => p >= 0);
+            const pointe = [...pixels.slice(debut, (Math.floor(debut / l) + 1) * l)].flatMap((p, i) => (p >= 0 ? [(debut % l) + i] : []));
+            return museau - (sens * (pointe[0] + pointe.at(-1))) / 2;
+        };
+        const pas = (suite) => Math.max(...suite.slice(1).map((x, i) => Math.abs(x - suite[i])));
+        // l'aperçu aux cheveux refaits : dans a-valider/ tant que ses tests attendent l'accord de l'humain, puis à sa place
+        const neuf = (nom) => (recent(nom.replace('.gif', '-cheveux.gif')) ? nom.replace('.gif', '-cheveux.gif') : nom);
+        // en 09 et 16, la tête ne tourne pas : la crête, couchée de 10 px en deux images avant qu'il se cabre, ne quitte plus sa place que de 2 px
+        for (const nom of VARIANTES) {
+            for (const [d, sens] of [['d', 1], ['g', -1]]) {
+                const images = instants(neuf(nom), d);
+                const toute = images.map((im) => derriere(im, sens));
+                const suite = toute.slice(3, 28);
+                const [place, quoi] = [suite.at(-1), `${nom}, ${d} : ${toute}`];
+                // 09 flotte la tête penchée, sa crête 7 px plus en avant : elle entre dans le geste, et en sort, en deux images, et non d'un coup
+                expect(pas(toute), quoi).toBeLessThanOrEqual(4);
+                expect(Math.max(...suite.map((x) => Math.abs(x - place))), quoi).toBeLessThanOrEqual(2);
+                expect(pas(suite), quoi).toBeLessThanOrEqual(2);
+                expect(suite.slice(3, 7).every((x) => x < place), `il recule, elle reste devant : ${quoi}`).toBe(true);
+                expect(suite.slice(11, 15).every((x) => x > place), `il se jette en avant, elle reste derrière : ${quoi}`).toBe(true);
+                expect(new Set(suite.slice(15)).size, `il rugit et revient, elle ne bouge plus : ${quoi}`).toBe(1);
+                // pendant qu'il rugit, aucun jour ne clignote entre elle et la carapace, une image sur deux
+                const jours = images.slice(16, 24).map(({ l, pixels }) => taches(l, [...pixels].flatMap((p, i) => (p < 0 ? [i] : []))).slice(1).filter((q) => q.length <= 8).length);
+                expect(jours, `${nom}, ${d}, les jours`).toEqual(jours.map(() => 0));
+            }
+        }
+        // en 08, il lève la tête, et elle tourne avec elle ; la même tête a toujours la même crête, qu'il aspire ou qu'il souffle : quand il souffle, elle ne bouge pas
+        for (const [k, sens] of [[1, -1], [2, 1]]) {
+            const suite = caseDe(recent(neuf('aspire-et-souffle.gif')), k).flatMap((im) => Array(im.duree / 80).fill(derriere(im, sens)));
+            const quoi = `08, case ${k} : ${suite}`;
+            expect(suite.length, quoi).toBe(85);
+            expect(pas([...suite, suite[0]]), quoi).toBeLessThanOrEqual(5.5);   // elle allait jusqu'à 9
+            const [aspire, souffle] = [suite.slice(24, 35), suite.slice(68, 82)];
+            expect(new Set([...aspire, ...souffle]).size, quoi).toBe(1);
+        }
+    }, 30_000);   // il lit trois aperçus le premier
+
+    it('le Bowser classique qui crache du feu est en référence sous 09 et 16 : ses images du jeu, aux mêmes instants qu’eux (D-0167)', () => {
+        const reference = join('reference', 'souffle-de-feu-du-classique.gif');
+        for (const [d, sens] of [['h', 1], ['hd', 1], ['d', 1], ['bd', 1], ['b', 1], ['bg', -1], ['g', -1], ['hg', -1]]) {
+            const siennes = new Set(souffleClassique(sens < 0 ? d.replace('g', 'd') : d).map((im) => dessin(im)));
+            const images = caseDe(reference, 1 + HUIT.indexOf(d)).flatMap((im) => Array(im.duree >= 600 ? 1 + (im.duree - 600) / 80 : im.duree / 80).fill(im));
+            const suite = images.map((im) => dessin(im, sens));
+            expect(suite.length, d).toBe(31);
+            expect(suite.filter((im) => !siennes.has(im)), d).toEqual([]);
+            // la gueule grande ouverte, deux images à tour de rôle, de la 17e à la 24e, comme en 09 et 16 ; puis il la referme
+            for (let t = 16; t < 22; t++) expect(suite[t + 2] === suite[t], `${d}, image ${t + 1}`).toBe(true);
+            expect(suite[24] === suite[22], d).toBe(false);
+            // et il se cabre avec 16 : au plus haut aux mêmes images
+            const hauts = [images, instants(VARIANTES[1], d)].map((ims) => ims.slice(5, 14).map((im) => etendue(im).haut));
+            expect(hauts[0].flatMap((y, t) => (y === Math.min(...hauts[0]) ? [t + 6] : [])), d).toEqual(hauts[1].flatMap((y, t) => (y === Math.min(...hauts[1]) ? [t + 6] : [])));
+        }
+        const page = readFileSync(join(APERCUS, 'dark-bowser', 'README.md'), 'utf8').split('\n## ');
+        const montree = page.filter((section) => section.includes('<img src="reference/souffle-de-feu-du-classique.gif"')).map((section) => section.slice(0, 2));
+        expect(montree).toEqual(['09', '16']);
+    });
+
+    it('la petite boule, de trois quarts, roule autour d’un pic qui ne bouge pas : le même, au même endroit, aux trois images (D-0165)', () => {
+        const clairs = new Set([0xe6e6e6, 0xbdc5cd, 0x94a4ac]);
+        for (const d of ['hd', 'hg', 'bd', 'bg']) {
+            const pics = instants('petite-boule-a-pics.gif', d).map(({ l, pixels }) => new Set(taches(l, [...pixels].flatMap((p, i) => (clairs.has(p) ? [i] : []))).filter((q) => q.length >= 10)
+                .map((q) => q.map((i) => `${i % l},${Math.floor(i / l)},${pixels[i]}`).sort().join(' '))));
+            expect([...pics[0]].filter((q) => pics[1].has(q) && pics[2].has(q)).length, d).toBe(1);
+        }
     });
 
     it('aucun aperçu de la planche 9 n’est plus large que la colonne de la page, qui le réduirait (D-0114, D-0154)', () => {
