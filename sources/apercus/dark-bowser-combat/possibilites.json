@@ -12,7 +12,8 @@
         ]},
         {"nom": "rocher", "grilles": [
                 {"x": 1424, "y": 2741, "largeur": 100, "hauteur": 100, "colonnes": 1, "lignes": 1},
-                {"x": 1424, "y": 2972, "largeur": 100, "hauteur": 100, "colonnes": 1, "lignes": 1}
+                {"x": 1424, "y": 2972, "largeur": 100, "hauteur": 100, "colonnes": 1, "lignes": 1},
+                {"x": 1424, "y": 3187, "largeur": 100, "hauteur": 100, "colonnes": 1, "lignes": 10}
         ]},
         {"nom": "lumiere", "grilles": [
                 {"x": 2016, "y": 2745, "largeur": 64, "hauteur": 64, "colonnes": 8, "lignes": 1},

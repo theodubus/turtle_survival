@@ -4,11 +4,11 @@
 > statut : en cours · origine : J-2026-12-24-X · lu : backlog@20ca3f39 · après : T-0082 · utilisation-début : 1 % @ 2026-12-25T00:10:00Z, 43 % @ 2026-12-28T02:00:00Z
 
 T-0082 seule : les flammes de Dark Bowser sont là, à leur taille, et L-0032 attend l'humain. Une page à part, `sources/apercus/dark-bowser-combat/`,
-son script et sa recette : la planche est une autre que la 9. Les flammes de Bowser s'y ajoutent si sa planche arrive à sa taille (T-0083) ; sinon,
-elles vont au lot suivant. Rien n'entre dans `assets/` avant que l'humain ait choisi (C-0014@ff8d2779).
+son script et sa recette : la planche est une autre que la 9. Les flammes de Bowser y sont, tirées de celles de Dark Bowser : le même dessin (J-2026-12-24-X). Rien n'entre dans `assets/` avant que l'humain ait choisi (C-0014@ff8d2779).
 
 ## Revues
 
 ### Passe 1 — 2026-12-24
 
 Commits : 50af451..a0de959
+- Ouvre : rien

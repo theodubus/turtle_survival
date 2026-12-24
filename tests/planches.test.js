@@ -1536,7 +1536,7 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     const animations = extraireRecette(recette, () => lirePng(planche('dark-bowser-combat.png')));
 
     it('la recette découpe la boule de feu, le rocher en feu, les flammes couchées, le rocher et la lumière, chacun entier et seul dans ses cases', () => {
-        expect(animations.map((a) => [a.animation.nom, a.frames.length])).toEqual([['boule', 4], ['rocher_en_feu', 6], ['feu_couche', 6], ['rocher', 2], ['lumiere', 12]]);
+        expect(animations.map((a) => [a.animation.nom, a.frames.length])).toEqual([['boule', 4], ['rocher_en_feu', 6], ['feu_couche', 6], ['rocher', 12], ['lumiere', 12]]);
         // la taille de chaque effet, mesurée sur la planche hors de la recette : une case mal posée en couperait un bout, ou prendrait du voisin
         const tailles = Object.fromEntries(animations.map((a) => [a.animation.nom, a.frames.map(({ image }) => {
             const { largeur, hauteur } = boite(image);
@@ -1545,7 +1545,7 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         expect(tailles.boule).toEqual([[48, 51], [48, 51], [48, 51], [56, 56]]);
         expect(tailles.rocher_en_feu).toEqual([[36, 56], [34, 56], [32, 56], [31, 56], [34, 56], [36, 56]]);
         expect(tailles.feu_couche).toEqual([[56, 34], [56, 34], [56, 35], [56, 36], [56, 37], [56, 37]]);
-        expect(tailles.rocher).toEqual([[90, 90], [28, 29]]);
+        expect(tailles.rocher).toEqual([[90, 90], [28, 29], [14, 14], [10, 11], [6, 6], [6, 6], [6, 6], [5, 5], [5, 5], [4, 4], [4, 4], [3, 3]]);
         expect(tailles.lumiere).toEqual([...Array(8).fill([61, 61]), [30, 30], [30, 30], [14, 14], [14, 14]]);
     });
 

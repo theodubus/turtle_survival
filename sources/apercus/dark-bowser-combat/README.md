@@ -3,8 +3,8 @@
 Faits par `flammes.py`. À dire (T-0082) : si elles font vrai, et quoi en extraire.
 
 **La boule violette de la planche est celle du vrai jeu, et Bowser a la même en orange.** Tournée et réduite, elle
-retombe sur les deux captures ci-dessous ; ses couleurs orange y sont lues pixel à pixel. La planche de Bowser géant
-n'est donc pas indispensable (T-0083).
+retombe sur les captures ci-dessous ; ses couleurs orange y sont lues pixel à pixel. La planche de Bowser géant n'est
+donc pas indispensable (T-0083) ; elle a 28 images de cette boule, trop réduites pour voir si elles diffèrent.
 
 ## 01 — Les boules de feu : celles de la planche, et les mêmes aux couleurs de Bowser
 
@@ -35,24 +35,30 @@ L'aperçu 08 de la planche 9 ; vers la droite, ce serait son miroir.
 
 ![Les deux Bowser se crachent dessus](05-le-duel.gif)
 
-À comparer à [la capture du jeu](https://www.mariowiki.com/File:Dark_Bowser_Fire.png) : même écart entre eux. Elle a en
-plus un grand halo flou, violet et orange, autour des boules : aucune planche du projet ne l'a.
+À comparer à [la capture du jeu](https://www.mariowiki.com/File:Dark_Bowser_Fire.png) : même écart entre eux, et Dark
+Bowser souffle un quart de seconde après, comme dans la vidéo. Le jeu a en plus un grand halo flou autour des boules, ou
+des éclats en étoile là où elles se heurtent : aucune planche du projet ne les a.
 
 ## 06 — Les autres effets de la planche
 
-![Le rocher en feu, les flammes couchées, la lumière bleue](06-les-autres-effets.gif)
+![Le rocher en feu, les flammes couchées, la lumière bleue, le rocher](06-les-autres-effets.gif)
 
-Le rocher que Dark Bowser fait éclater, et dont les morceaux retombent en feu
+Le rocher que Dark Bowser fait éclater, dans ses douze tailles, et ses morceaux qui retombent en feu
 ([son combat](https://www.mariowiki.com/Dark_Bowser)) ; des flammes couchées ; une lumière bleue. L'usage des deux
 dernières n'est pas vérifié.
 
 ## Ce qui vient du vrai jeu, et ce qui est choisi
 
-Deux captures à la taille de l'écran, sur Super Mario Wiki :
+Deux captures à la taille de l'écran, sur Super Mario Wiki,
 [Bowser brûle un arbre](https://www.mariowiki.com/File:MLBIS_Fire_Breath_screenshot.png) et
-[le duel](https://www.mariowiki.com/File:Dark_Bowser_Fire.png).
+[le duel](https://www.mariowiki.com/File:Dark_Bowser_Fire.png) ; et
+[une vidéo du combat final](https://archive.org/details/mario-luigi-bowsers-inside-story-boss-1-stone-blooper), où les
+deux Bowser se crachent dessus à 2 min 25 s, suivie image par image.
 
-- **Mesuré** : le dessin, les couleurs, d'où part la boule (à droite, de face, de dos), sa taille qui grandit en
-  s'éloignant (de la moitié à presque toute celle de la planche), sa transparence à la gueule, 28 px d'une boule à la suivante.
-- **Choisi**, faute de voir le jeu bouger : la vitesse, la vrille, la portée et la façon de s'effacer. Le wiki dit que le
-  joueur tient le souffle environ cinq secondes avant que Bowser se fatigue ([Fire Breath](https://www.mariowiki.com/Fire_Breath)).
+- **Mesuré** : le dessin, les couleurs, d'où part la boule (à droite, de face, de dos), sa taille, de la moitié à quatre
+  cinquièmes de celle de la planche ; sa vitesse, 360 px par seconde ; une boule tous les douzièmes de seconde, à 30 px l'une
+  de l'autre ; chacune penchée à sa façon, sans tourner sur elle-même ; de combien elles s'écartent de l'axe. La vitesse
+  suppose la vidéo prise à celle du jeu.
+- **Choisi** : jusqu'où elles vont (105 px) et comment elles s'effacent ; où elles changent de teinte ; d'où elles partent de
+  trois quarts. Ici, il souffle deux secondes, comme au duel ; sur la carte, le joueur peut tenir environ cinq secondes avant
+  que Bowser se fatigue ([Fire Breath](https://www.mariowiki.com/Fire_Breath)).

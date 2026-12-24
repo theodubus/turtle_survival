@@ -18,7 +18,7 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. Les flammes (T-0082, L-0035) : la page `sources/apercus/dark-bowser-combat/README.md` attend l'humain, quoi en extraire ;
-   leur mouvement dans le vrai jeu reste à voir. La planche de Bowser géant n'est plus indispensable (T-0083).
+1. Les flammes (T-0082, L-0035) : la page `sources/apercus/dark-bowser-combat/README.md` attend l'humain : si elles font vrai,
+   et quoi en extraire. La planche de Bowser géant n'est plus indispensable (T-0083).
 2. L'humain juge toute la page d'un coup (D-0149), et dit quoi en extraire (T-0065) ; L-0032 se clôt alors.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.

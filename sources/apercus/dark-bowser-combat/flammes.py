@@ -4,10 +4,11 @@
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames9>
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames11>
 #   python3 sources/apercus/dark-bowser-combat/flammes.py <effets> <frames9> <frames11> <sortie> [début de nom de GIF…]
-# Ce que dit le vrai jeu vient de deux captures à la taille de l'écran de la DS (256 × 192), sur Super Mario Wiki :
+# Ce que dit le vrai jeu vient de deux captures à la taille de l'écran de la DS (256 × 192), sur Super Mario Wiki, et d'une vidéo :
 #   CARTE  https://www.mariowiki.com/File:MLBIS_Fire_Breath_screenshot.png   Bowser brûle un arbre
 #   DUEL   https://www.mariowiki.com/File:Dark_Bowser_Fire.png               les deux Bowser se crachent dessus
-# Une image fixe ne dit ni la vitesse ni le rythme : ceux d'ici sont choisis (CHOISIS), le reste est mesuré.
+#   VIDEO  https://archive.org/details/mario-luigi-bowsers-inside-story-boss-1-stone-blooper   le combat final, de 2 min 24,4 s à 2 min 27,6 s :
+#          les deux Bowser se crachent dessus, 30 images par seconde. Chaque boule y est suivie d'une image à l'autre, calée sur celle de la planche
 import functools, math, multiprocessing, os, random, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -28,25 +29,27 @@ ORANGE = [(50, (255, 60, 0)), (80, (248, 128, 0)), (90, (248, 152, 0)), (96, (24
           (149, (248, 224, 0)), (177, (248, 248, 0)), (224, (248, 248, 184)), (255, (255, 255, 255))]
 # Le liseré blanc de la planche n'est sur aucune des deux captures : il s'enlève
 LISERE = 170       # la clarté d'un pixel du bord, au moins, pour en être
-# Une boule naît à la gueule, petite, claire et translucide ; elle grossit, fonce et devient pleine en s'éloignant, chacune tournée à sa façon.
-# Sur la CARTE, à 37, 66 et 94 px du milieu de Bowser : 0,53, 0,78 et 0,8 fois sa taille ; au DUEL, 0,6 (la violette) et 0,82
-ECHELLES = [(0, 0.5), (28, 0.78), (60, 0.85), (105, 1.0)]
-PLEINE = [(0, 0.8), (20, 1.0), (75, 1.0), (105, 0.0)]     # ce qu'on en voit, de 0 à 1 ; la fin, effacée, est choisie
-ESPACE = 28        # px d'une boule à la suivante, sur la CARTE
-ECART = 0.2        # radian : de combien une boule s'écarte au plus de l'axe (13 px à 66, sur la CARTE)
+# Une boule naît à la gueule, petite, claire et translucide ; elle grossit, fonce et devient pleine en s'éloignant. Chacune a son angle, et le garde.
+# Son échelle, à tant de px de la gueule : 0,5 à 0, 0,58 à 12 et 0,62 à 30 sur la VIDEO ; 0,53 à 0, 0,78 à 30 et 0,8 à 57 sur la CARTE ; 0,82 au DUEL
+ECHELLES = [(0, 0.5), (12, 0.58), (30, 0.7), (60, 0.82)]
+VITESSE = 360      # px par seconde : 12 par image de la VIDEO (149, 161, 173 pour l'une ; 142, 155 pour une autre)
+CADENCE = 1 / 12   # seconde d'une boule à la suivante : 2,5 images de la VIDEO. Elles sont donc à 30 px l'une de l'autre, comme sur la CARTE (de 28 à 31)
+ECART = 0.4        # radian : de combien une boule s'écarte au plus de l'axe, vu de la gueule (12 px à 29, sur la CARTE)
+RETARD = 0.23      # seconde : au duel, Dark Bowser souffle 7 images de la VIDEO après Bowser
 # Où naît une boule, en px depuis le point au sol de Bowser, debout. À droite, mesuré : ses frames du dépôt recouvrent celles de la CARTE à
 # 97 % ; de face et de dos, celles du DUEL. De trois quarts, au milieu de sa gueule, avancé d'autant
 GUEULE = {"d": (37, -19), "bd": (31, -11), "b": (0, -9), "h": (0, -58), "hd": (31, -52)}
 DUEL = 115         # px du haut de Dark Bowser au haut de Bowser, quand ils soufflent, au DUEL
 DERRIERE = {"h", "hd", "hg"}   # Bowser cache sa gueule : les flammes passent derrière lui, comme au DUEL
 # --- Choisi ----------------------------------------------------------------------------------------------------------
-IMAGE = 40         # ms par image du GIF ; les frames des Bowser en tiennent deux, comme dans les autres aperçus
-VITESSE = 4.5      # px par image, 112 par seconde
-VRILLE = 7         # degrés par image, au plus, dans un sens ou dans l'autre
+IMAGE = 30         # ms par image du GIF : 11 px de l'une à l'autre pour une boule, comme sur la VIDEO
+POSE = 80          # ms par frame des Bowser, le rythme des autres aperçus
 SOUFFLE = (15, 24) # les frames où il souffle, la gueule grande ouverte
+TENU = 3           # fois : combien de temps il la tient, de plus que les aperçus 06 et 09 ; il souffle alors 2,2 s, et 2 au duel de la VIDEO
 ASPIRE = {"quand": (66, 82), "tenu": 1, "gueule": (-46, 43)}   # les mêmes, dans l'aperçu 08 de la planche 9, qui a son propre point de départ
-TENU = 3           # fois : combien de temps il la tient, de plus que les aperçus 06 et 09
-PORTEE = 105       # px : où une boule a fini de s'effacer
+TEINTES = (12, 45) # px : où la boule passe à sa deuxième teinte, puis à la plus foncée
+PORTEE = 105       # px : où une boule a fini de s'effacer. Sur la CARTE, la plus loin est à 92, déjà translucide ; sur la VIDEO, elles se heurtent avant
+PLEINE = [(0, 0.8), (20, 1.0), (75, 1.0), (105, 0.0)]   # ce qu'on en voit, de 0 à 1
 
 AXES = {"h": (0, -1), "hd": (0.707, -0.707), "d": (1, 0), "bd": (0.707, 0.707), "b": (0, 1), "bg": (-0.707, 0.707), "g": (-1, 0), "hg": (-0.707, -0.707)}
 MIROIR = {"g": "d", "bg": "bd", "hg": "hd"}
@@ -101,31 +104,23 @@ def tournee(qui, teinte, echelle, angle, voile):
 
 
 def jet(qui, depart, axe, debut, fin, total, graine, portee=PORTEE):
-    """Par image, les boules à poser, la plus loin d'abord : [(image, (x, y) de son milieu)]."""
+    """Par image, les boules à poser : [(image, (x, y) de son milieu)]. debut et fin, en secondes : quand il souffle."""
     hasard = random.Random(graine)
     nees = []
-    for n in range(int((fin - debut) * VITESSE // ESPACE) + 1):
+    for n in range(math.ceil((fin - debut) / CADENCE)):
         ecart = hasard.uniform(-ECART, ECART)
         c, s = math.cos(ecart), math.sin(ecart)
-        nees.append((debut + n * ESPACE / VITESSE, (axe[0] * c - axe[1] * s, axe[0] * s + axe[1] * c), hasard.randrange(360), hasard.uniform(-VRILLE, VRILLE)))
+        nees.append((debut + n * CADENCE, (axe[0] * c - axe[1] * s, axe[0] * s + axe[1] * c), hasard.randrange(0, 360, 15)))
     images = [[] for _ in range(total)]
     for i in range(total):
-        for ne, (ax, ay), angle, vrille in nees:
-            d = (i - ne) * VITESSE
+        for ne, (ax, ay), angle in nees:
+            d = (i * IMAGE / 1000 - ne) * VITESSE
             if not 0 <= d < portee:
                 continue
             loin = d * PORTEE / portee
-            teinte = 0 if loin < 22 else 1 if loin < 62 else 2
-            im = tournee(qui, teinte, round(selon(ECHELLES, loin) * 50) * 2, round((angle + vrille * (i - ne)) / 5) * 5 % 360, round(selon(PLEINE, loin) * 10) * 10)
+            im = tournee(qui, sum(loin >= t for t in TEINTES), round(selon(ECHELLES, loin) * 50) * 2, angle, round(selon(PLEINE, loin) * 10) * 10)
             images[i].append((im, (depart[0] + ax * d, depart[1] + ay * d)))
     return images
-
-
-def allongee(s, quand, tenu):
-    """Les frames d'un souffle, la gueule grande ouverte tenu fois plus longtemps, chacune sur deux images ; et quand il souffle, en images."""
-    a, b = quand
-    s = [f for f in s[:a] + s[a:b] * tenu + s[b:] for _ in (0, 1)]
-    return s, 2 * a, 2 * (a + (b - a) * tenu)
 
 
 def rogner(s):
@@ -158,17 +153,20 @@ def corps(facon):
     return recaler(rogner(apercus.creer(f"cri en flottant {d}")), rogner(apercus.creer(f"cri debout {d}")))
 
 
-def souffleur(qui, d, s, portee=PORTEE, quand=SOUFFLE, tenu=TENU, gueule=None):
-    """Un Bowser et ses flammes : par image, ce qui se pose, dans l'ordre, chaque image à sa place, (x, y) de son coin."""
-    s, debut, fin = allongee(s, quand, tenu)
-    total = max(len(s), fin + math.ceil(portee / VITESSE) + 4)
+def souffleur(qui, d, s, portee=PORTEE, quand=SOUFFLE, tenu=TENU, gueule=None, retard=0):
+    """Un Bowser et ses flammes : par image, ce qui se pose, dans l'ordre, chaque image à sa place, (x, y) de son coin. La gueule grande
+    ouverte tient tenu fois plus longtemps que dans s ; il commence retard secondes après le début."""
+    a, b = quand
+    s = s[:a] + s[a:b] * tenu + s[b:]
+    debut, fin = (retard + n * POSE / 1000 for n in (a, a + (b - a) * tenu))
+    total = math.ceil(max(retard + len(s) * POSE / 1000, fin + portee / VITESSE) * 1000 / IMAGE)
     m = MIROIR.get(d, d)
     x, y = GUEULE[m]
     feu = jet(qui, gueule or (-x if d in MIROIR else x, y), AXES[d], debut, fin, total, f"{qui} {d}", portee)
     images = []
     for i in range(total):
         flammes = [(im, (px - im.width / 2, py - im.height / 2)) for im, (px, py) in feu[i]]
-        lui = [s[min(i, len(s) - 1)]]
+        lui = [s[min(max(0, int((i * IMAGE - retard * 1000) // POSE)), len(s) - 1)]]
         images.append(flammes + lui if d in DERRIERE else lui + flammes)
     return images
 
@@ -246,16 +244,16 @@ TITRES = {
     "03-dark-bowser-crache-du-feu": "Dark Bowser crache du feu, en flottant, dans les huit directions",
     "04-dark-bowser-aspire-et-souffle": "Dark Bowser aspire, retient son souffle, puis crache du feu",
     "05-le-duel": "Le duel du vrai jeu, refait : les deux Bowser se crachent dessus",
-    "06-les-autres-effets": "Les autres effets de la planche : le rocher en feu, les flammes couchées, la lumière bleue",
+    "06-les-autres-effets": "Les autres effets de la planche : le rocher en feu, les flammes couchées, la lumière bleue, le rocher qui s'éloigne",
 }
 
 
 def dessiner(fichier, les_corps):
     if fichier.startswith("01"):
         ecrire(fichier, TITRES[fichier], cote_a_cote(
-            [("planche : ses quatre images", [grandir(lire("boule", k), 3) for k in (1, 2, 3, 4)], 10),
-             ("Dark Bowser : sans le liseré", [grandir(im, 3) for im in boules("dark")], 10),
-             ("Bowser : ses couleurs du vrai jeu", [grandir(im, 3) for im in boules("bowser")], 10)]))
+            [("planche : ses quatre images", [grandir(lire("boule", k), 3) for k in (1, 2, 3, 4)], 14),
+             ("Dark Bowser : sans le liseré", [grandir(im, 3) for im in boules("dark")], 14),
+             ("Bowser : ses couleurs du vrai jeu", [grandir(im, 3) for im in boules("bowser")], 14)]))
     elif fichier.startswith(("02", "03")):
         qui = "bowser" if fichier.startswith("02") else "dark"
         ou = {d: (c * 100, l * (115 if l > 0 else 95)) for d, (c, l) in ROSE.items()}
@@ -266,12 +264,13 @@ def dessiner(fichier, les_corps):
         haut, bas = (les_corps[q] for q in (("dark", "b"), ("bowser", "h")))
         milieu = SOUFFLE[0] + 2
         ecart = DUEL + haut[milieu][1][1] - bas[milieu][1][1]
-        ecrire(fichier, TITRES[fichier], scene([((0, 0), souffleur("dark", "b", haut, 45)), ((0, ecart), souffleur("bowser", "h", bas, 45))], 2), 500)
+        ecrire(fichier, TITRES[fichier], scene([((0, 0), souffleur("dark", "b", haut, 45, retard=RETARD)), ((0, ecart), souffleur("bowser", "h", bas, 45))], 2), 500)
     else:
         ecrire(fichier, TITRES[fichier], cote_a_cote(
-            [("le rocher en feu, qui tombe", [grandir(lire("rocher_en_feu", k), 3) for k in range(1, 7)], 2),
-             ("les flammes couchées", [grandir(lire("feu_couche", k), 3) for k in range(1, 7)], 2),
-             ("la lumière bleue : ses trois tailles", [grandir(lire("lumiere", k), 2) for k in (11, 9, 1, 9)], 3)]))
+            [("le rocher en feu", [grandir(lire("rocher_en_feu", k), 2) for k in range(1, 7)], 3),
+             ("les flammes couchées", [grandir(lire("feu_couche", k), 2) for k in range(1, 7)], 3),
+             ("la lumière bleue : ses trois tailles", [lire("lumiere", k) for k in (11, 9, 1, 9)], 3),
+             ("le rocher : ses douze tailles", [lire("rocher", k) for k in range(1, 13)], 3)]))
 
 
 if __name__ == "__main__":
