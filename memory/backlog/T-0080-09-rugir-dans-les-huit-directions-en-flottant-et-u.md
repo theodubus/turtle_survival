@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0080 — 09, rugir, dans les huit directions : en flottant, et une version sur ses jambes, depuis le souffle de feu du classique, recoloré
 
-> statut : bloqué · origine : D-0162 · besoin : B-0028 · lu : backlog@016332cf
+> statut : ouvert · origine : D-0162 · besoin : B-0028 · lu : backlog@016332cf
 
 L'humain, sur 09 (D-0162) : « tu peux le faire avec une version avec des pieds. Et aussi faire les deux variantes dans les 8 directions ? (Y'a in bowser classique qui crache du feu et qui fait déjà la meme tete je
 crois) ». Oui. Le souffle de feu du classique (`b017`, validé en D-0140) est le même geste : il se cabre, se jette en avant, rugit et revient, aux mêmes hauteurs que Dark Bowser de face (`g14a` à `g14c`), la seule direction de la planche 9.
@@ -24,8 +24,8 @@ du buste de lui qui flotte ; le classique sous 09 et 16, aux mêmes instants (`r
 - [x] en 09 et 16, de profil, l'œil est celui de la pose debout pendant tout le geste (D-0167) ; un test le montre
 - [x] en 16, de face, le ventre et les jambes ne bougent pas tant qu'il se cabre et quand il revient, sans apparaître ni repartir d'un coup (D-0167) ; un test le montre
 - [x] le Bowser classique qui crache du feu est sous 09 et 16, aux mêmes instants (D-0167) ; un test le montre
-- [ ] D-0166 répondue, 09 a de face la version qu'elle dit
-- [ ] D-0168 répondue, les trois tests sont comme elle le dit
+- [ ] D-0166 validée : 09 a de face la version qui ne gonfle plus, à sa place, et le test change comme elle le dit
+- [x] D-0168 validée, les trois tests sont comme elle le dit
 - [x] 09 et 16 montrent le même geste dans les huit directions, aux mêmes instants, sans une couleur que la planche 9 n'a pas ; un test le montre
 - [x] D-0163 répondue, 09, 14 et 16 sont à leur place, et les deux tests changés comme elle le dit
 - [ ] l'humain l'a vu et dit s'il le garde

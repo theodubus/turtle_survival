@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080 · utilisation-début : 55 % @ 2026-12-24T14:10:00Z, 59 % @ 2026-12-27T20:00:00Z
+> statut : ouvert · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080, T-0081 · utilisation-début : 55 % @ 2026-12-24T14:10:00Z, 59 % @ 2026-12-27T20:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -26,6 +26,8 @@ Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions,
 Quatorzième tour (D-0165) : le lot reprend, avec 09 et 16, le museau et le ventre (T-0080), 14, le pic de l'axe (T-0078), 08 bis, l'ancienne 08 grise (T-0077), et le coup de poing du classique validé, T-0074 close (J-2026-12-24-G).
 
 Quinzième tour (D-0167) : 09 et 16, les yeux de profil, 16, le ventre de face, le classique en référence (T-0080) ; 08 bis retirée (T-0077) (J-2026-12-24-I).
+
+Seizième tour (D-0169, J-2026-12-24-K) : D-0166 et D-0168 validées ; 09 à mettre à sa place (T-0080), les cheveux de 08, 09 et 16 (T-0081).
 
 ## Revues
 
