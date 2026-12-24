@@ -1,14 +1,14 @@
 # Les flammes des deux Bowser : ce qu'il reste à choisir, et le vrai jeu
 
 Les aperçus 07 à 11, faits par `variantes.py`, sont les variantes encore ouvertes (D-0174, D-0175) ; 01 à 06, plus bas, refont le vrai jeu.
-Partout, il garde maintenant la gueule grande ouverte tant que le feu sort.
+Partout, sa gueule reste maintenant grande ouverte tout le long du souffle, puis se referme une seule fois.
 
-**Déjà choisi : la vitesse, la direction et les images du vrai jeu.**
+**Déjà choisi, pour le souffle du vrai jeu : sa vitesse, sa direction et ses images.** Les mélanges ont les leurs.
 
 **À dire, pour chacun des deux Bowser**, une de ces deux réponses :
 
 - **le souffle du vrai jeu** : sa densité, A ou C (07), et la lettre de ses teintes (08 pour Bowser, 09 pour Dark Bowser) ;
-- **un mélange**, 1 ou 5 (10 pour Bowser, 11 pour Dark Bowser) : il a déjà sa vitesse, sa densité et ses teintes. Une lettre peut le corriger :
+- **un mélange**, 1 ou 5 (10 pour Bowser, 11 pour Dark Bowser) : il a déjà sa vitesse, sa direction, sa densité et ses teintes. Une lettre peut le corriger :
   « le 5, mais avec les teintes D ».
 
 Les variantes gardées ont toujours la même lettre ou le même numéro ; seuls les aperçus sont renumérotés. **A est partout le vrai jeu.**
