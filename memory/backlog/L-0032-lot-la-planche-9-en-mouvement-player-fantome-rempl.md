@@ -159,3 +159,9 @@ Commits : 49f1d64..762be7b
 - Bloquant : la page de la planche 11 montrait encore le coup de poing, seul à retravailler, que l'humain vient de valider
 - Bloquant : en 09 et 16, de profil, la crête se couchait et se relevait de 8 px d'une image à l'autre, le défaut de 08 (D-0161)
 - Ouvre : rien
+
+### Passe 20 — 2026-12-24
+
+Commits : 40a612c..3e7387b
+- Bloquant : en 16, de face, le test du ventre s'arrêtait une rangée dessous et ne jugeait que les jambes ; un ventre qui rétrécit ou disparaît passait
+- Ouvre : rien

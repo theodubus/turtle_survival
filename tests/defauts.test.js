@@ -1311,28 +1311,40 @@ describe('le chercheur de défauts des aperçus', () => {
     });
 
     it('en 16, de face, son ventre et ses jambes sont ceux de 10, à la même place à chaque image, tant qu’il se cabre et quand il revient : rien n’apparaît ni ne repart (D-0167)', () => {
-        // autour de son milieu, sous la mâchoire : le bas du ventre, l'entrejambe, le dedans des cuisses et des pieds
-        const bas = (im) => {
+        // les rangées depuis le sol, sur dix-neuf colonnes autour de son milieu : ses pieds, ses cuisses et l'entrejambe, puis, à partir de la 14e, son ventre
+        const rangees = (im) => {
             const x = Math.round(oeil(im)[0]);
             const sol = etendue(im).bas;
-            return Array.from({ length: 13 }, (_, j) => Array.from({ length: 19 }, (_, i) => im.pixels[(sol - j) * im.l + x - 9 + i]));
+            return Array.from({ length: 26 }, (_, j) => Array.from({ length: 19 }, (_, i) => im.pixels[(sol - j) * im.l + x - 9 + i]));
         };
-        const attendu = bas(dePlanche('g25')[0][4]);
+        const [dix] = dePlanche('g25').map((frames) => rangees(frames[4]));
+        const ventre = new Set([0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241]);
+        expect(dix.findIndex((r) => ventre.has(r[9]))).toBe(13);
         const suite = instants(VARIANTES[1], 'b');
         // le buste de lui qui flotte, une goutte de brume, pendait devant ses jambes, et s'en allait d'un coup quand il se jette en avant
-        for (const t of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 25, 26, 27]) expect(bas(suite[t]), `image ${t + 1}`).toEqual(attendu);
+        for (const t of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 24, 25, 26, 27]) {
+            const vues = rangees(suite[t]);
+            // tout ce qui est sous le trait de la mâchoire, qui monte et descend devant son ventre ; à la 25e image, elle le cache en entier
+            const trait = vues.findIndex((r, j) => j > 10 && r.filter((p) => TRAITS.has(p)).length >= 12);
+            expect(trait, `image ${t + 1}, la mâchoire`).toBeGreaterThanOrEqual(t === 24 ? 11 : 14);
+            expect(vues.slice(0, trait), `image ${t + 1}`).toEqual(dix.slice(0, trait));
+        }
     });
 
     it('le Bowser classique qui crache du feu est en référence sous 09 et 16 : ses images du jeu, aux mêmes instants qu’eux (D-0167)', () => {
         const reference = join('reference', 'souffle-de-feu-du-classique.gif');
         for (const [d, sens] of [['h', 1], ['hd', 1], ['d', 1], ['bd', 1], ['b', 1], ['bg', -1], ['g', -1], ['hg', -1]]) {
             const siennes = new Set(souffleClassique(sens < 0 ? d.replace('g', 'd') : d).map((im) => dessin(im)));
-            const suite = caseDe(reference, 1 + HUIT.indexOf(d)).flatMap((im) => Array(im.duree >= 600 ? 1 + (im.duree - 600) / 80 : im.duree / 80).fill(im)).map((im) => dessin(im, sens));
+            const images = caseDe(reference, 1 + HUIT.indexOf(d)).flatMap((im) => Array(im.duree >= 600 ? 1 + (im.duree - 600) / 80 : im.duree / 80).fill(im));
+            const suite = images.map((im) => dessin(im, sens));
             expect(suite.length, d).toBe(31);
             expect(suite.filter((im) => !siennes.has(im)), d).toEqual([]);
-            // la gueule grande ouverte, deux images à tour de rôle, de la 17e à la 24e, comme en 09 et 16 ; de face, sa série la referme à la 24e
-            for (let t = 16; t < (d === 'b' ? 21 : 22); t++) expect(suite[t + 2] === suite[t], `${d}, image ${t + 1}`).toBe(true);
-            expect(suite[15]).not.toBe(suite[17]);
+            // la gueule grande ouverte, deux images à tour de rôle, de la 17e à la 24e, comme en 09 et 16 ; puis il la referme
+            for (let t = 16; t < 22; t++) expect(suite[t + 2] === suite[t], `${d}, image ${t + 1}`).toBe(true);
+            expect(suite[24] === suite[22], d).toBe(false);
+            // et il se cabre avec 16 : au plus haut aux mêmes images
+            const hauts = [images, instants(VARIANTES[1], d)].map((ims) => ims.slice(5, 14).map((im) => etendue(im).haut));
+            expect(hauts[0].flatMap((y, t) => (y === Math.min(...hauts[0]) ? [t + 6] : [])), d).toEqual(hauts[1].flatMap((y, t) => (y === Math.min(...hauts[1]) ? [t + 6] : [])));
         }
         const page = readFileSync(join(APERCUS, 'dark-bowser', 'README.md'), 'utf8').split('\n## ');
         const montree = page.filter((section) => section.includes('<img src="reference/souffle-de-feu-du-classique.gif"')).map((section) => section.slice(0, 2));

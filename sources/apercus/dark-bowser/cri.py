@@ -24,6 +24,7 @@ INSTANTS = {"h": [4, 4, 5, 6, 7, 8, 8, 9, 10, 11, 12, 13, 14, *[15, 16] * 4, 21,
             "hd": [*range(4, 17), *[17, 18] * 4, *range(23, 29)],
             "d": [4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13, 14, 15, *[16, 17] * 4, 22, 22, 23, 23, 24, 25],
             "bd": [*range(4, 17), *[17, 18] * 4, *range(23, 29)]}
+MODELE = {**INSTANTS, "b": [*range(4, 17), *[17, 18] * 4, *range(24, 30)]}   # de face, il ne sert que de référence (modele) : Dark Bowser y a ses propres images
 AVANT = 3          # images de la pose neutre, avant
 
 # Du classique à Dark Bowser, les couleurs qui n'en ont qu'une (culbute.PALETTE) : la peau, la carapace, son rebord, le tour des pics
@@ -284,11 +285,10 @@ def neutre(direction):
 
 
 def modele(direction):
-    """Le classique qui crache du feu, tel quel, aux instants de 09 et 16 ; de face, sa série en a autant qu'eux."""
+    """Le classique qui crache du feu, tel quel, aux instants de 09 et 16."""
     if direction in MIROIR:
         return retourner(modele(MIROIR[direction]))
-    poses = range(len(SERIES["b"]["poses"])) if direction == "b" else [0] * AVANT + INSTANTS[direction] + [0]
-    return [(Image.fromarray(im), place) for im, place in (classique(direction, k) for k in poses)]
+    return [(Image.fromarray(im), place) for im, place in (classique(direction, k) for k in [0] * AVANT + MODELE[direction] + [0])]
 
 
 def debout(direction):

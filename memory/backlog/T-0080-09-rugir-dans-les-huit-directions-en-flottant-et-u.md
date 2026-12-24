@@ -21,7 +21,7 @@ du buste de lui qui flotte ; le classique sous 09 et 16, aux mêmes instants (`r
 
 - [x] en 09 et 16, de profil et de trois quarts face, le museau est entier, celui du classique, l'œil au-dessus (D-0165) ; deux tests le montrent
 - [x] en 16, et dans la version de 09 qui attend, de face, le ventre ne gonfle plus (D-0165) ; un test le montre
-- [x] en 09 et 16, de profil, l'œil est celui de la pose debout, à toutes les images (D-0167) ; un test le montre
+- [x] en 09 et 16, de profil, l'œil est celui de la pose debout pendant tout le geste (D-0167) ; un test le montre
 - [x] en 16, de face, le ventre et les jambes ne bougent pas tant qu'il se cabre et quand il revient, sans apparaître ni repartir d'un coup (D-0167) ; un test le montre
 - [x] le Bowser classique qui crache du feu est sous 09 et 16, aux mêmes instants (D-0167) ; un test le montre
 - [ ] D-0166 répondue, 09 a de face la version qu'elle dit
