@@ -109,9 +109,9 @@ ACTIONS = [
      "boucle", [("g", "g · 8b 16a 16b, puis 22c 22a 22b, recolorés, 8b", SOUFFLE, False),
                 ("d", "d · les mêmes, en miroir", SOUFFLE, True)]),
     # « faire les deux variantes dans les 8 directions » (D-0162) : la planche n'a que la face ; le souffle de feu du classique est le même geste (cri.py). La
-    # pose qui flotte l'encadre
+    # pose qui flotte l'encadre. De face, « je ne veux plus que le ventre gonfle, je veux comme bowser classique » (D-0166) : buste.py
     ("09-rugit-en-flottant", "Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)",
-     "action", [(d, "b · 9 14a 14b 14c 9" if d == "b" else f"{d} · créé : {CRIS[d]}, sur la brume de 1", f"cri en flottant {d}", False) for d in HUIT]),
+     "action", [(d, "b · 9 14a (buste retouché) 14b 14c 9" if d == "b" else f"{d} · créé : {CRIS[d]}, sur la brume de 1", f"cri en flottant {d}", False) for d in HUIT]),
     ("10-rugit-debout", "Museau beige : rugit de face, debout sur ses jambes",
      "boucle", [("b", "b · 25", [T("g25")], False)]),
     ("11-se-pose-sur-ses-jambes", "Museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face",
@@ -140,10 +140,9 @@ ACTIONS = [
      "action", [(d, "b · créé : 14a 14b 14c, sur le corps de 25 et de b017" if d == "b" else f"{d} · créé : {CRIS[d]}", f"cri debout {d}", False) for d in HUIT]),
 ]
 
-# Ce qui attend la réponse de l'humain sur un test (D-0166) : l'aperçu, le suffixe de sa version dans a-valider/, les cases qui y changent, et ce que la page dit de
-# celle qui est à sa place, repliée dessous
-A_VALIDER = {"09-rugit-en-flottant": ("buste", {"b": ("b · 9 14a (buste retouché) 14b 14c 9", "cri en flottant b, sans gonfler")},
-                                      "La même, avec, de face, le ventre qui gonfle, comme la planche le dessine")}
+# Ce qui attend la réponse de l'humain sur un test : par aperçu, le suffixe de sa version dans a-valider/, les cases qui y changent, et ce que la page dit de
+# celle qui est à sa place, repliée dessous. Rien pour l'instant
+A_VALIDER = {}
 # Le Bowser classique qui crache du feu, à côté des aperçus qui viennent de lui, 09 et 16 : « j'aimerais aussi avoir le bowser classique qui crache du feu comme
 # référentiel pour comparer » (D-0167). Les poses du jeu, validées (D-0140), aux instants de 09 et 16 : à la même image, le même geste
 REFERENCE = ("reference/souffle-de-feu-du-classique", "Le Bowser classique : souffle du feu, dans les huit directions, aux mêmes instants que 09 et 16",
@@ -510,18 +509,18 @@ def flotte(direction):
     return flotte_de_biais(direction)
 
 
-def crier_de_face(nom, k, gonfle=False):
+def crier_de_face(nom, k):
     """L'image k d'une rangée de 09, de face, à la place que la planche lui donne ; où il se cabre, son buste ne gonfle plus (buste.py, D-0165)."""
     im = rangee(nom)[k - 1]
-    retouche = nom == buste.RANGEE and k in buste.GONFLEES and not gonfle
+    retouche = nom == buste.RANGEE and k in buste.GONFLEES
     return buste.mincir(im, rangee(nom)[buste.MINCE - 1]) if retouche else im, origine(nom, k, im)
 
 
-def crier_en_flottant(direction, gonfle=True):
-    """09 (cri.py), entre deux poses qui flottent ; de face, les images de la planche, à la place qu'elle leur donne, ou celles où son buste ne gonfle pas."""
+def crier_en_flottant(direction):
+    """09 (cri.py), entre deux poses qui flottent ; de face, les images de la planche, à la place qu'elle leur donne, sans que son buste gonfle."""
     n = flotte(direction)
     if direction == "b":
-        frames = [crier_de_face(nom, k, gonfle) for nom, k in cri.FACE] + [n[5], n[6]]
+        frames = [crier_de_face(nom, k) for nom, k in cri.FACE] + [n[5], n[6]]
         return [n[k] for k in (5, 6, 0)] + frames + n[:1]
     frames = cri.flottant(direction, rangee("g01:h" if direction[0] != "h" else "g01:hd" if direction == "hg" else f"g01:{direction}"))
     (dx, dy), _ = superposition(n[0][0], frames[0][0])
@@ -536,7 +535,7 @@ def crier_debout(direction):
 
 CREES = {"flotte de dos": flotte_de_dos, "se pose et rugit": se_poser_et_rugir, **{f"flotte {d}": functools.partial(flotte_de_biais, d) for d in ("hd", "bd", "bg", "hg")}, "poing de dos": poing_de_dos, "poing de gauche": poing_de_gauche, "poing de droite": poing_de_droite, **{f"poing {d}": functools.partial(poing_de_biais, d) for d in diagonale.COUPS},
          **{f"poing debout {d}": functools.partial(poing_debout, d) for d in HUIT}, **{f"boule {d}": functools.partial(rouler, d) for d in boule.DIAGONALES},
-         **{f"culbute {d}": functools.partial(culbute.culbuter, d) for d in HUIT}, **{f"cri en flottant {d}": functools.partial(crier_en_flottant, d) for d in HUIT}, "cri en flottant b, sans gonfler": functools.partial(crier_en_flottant, "b", False), **{f"cri debout {d}": functools.partial(crier_debout, d) for d in HUIT},
+         **{f"culbute {d}": functools.partial(culbute.culbuter, d) for d in HUIT}, **{f"cri en flottant {d}": functools.partial(crier_en_flottant, d) for d in HUIT}, **{f"cri debout {d}": functools.partial(crier_debout, d) for d in HUIT},
          **{f"souffle du classique {d}": functools.partial(cri.modele, d) for d in HUIT},
          **{f"petite boule {d}": functools.partial(rouler_la_petite, d) for d in HUIT}}
 

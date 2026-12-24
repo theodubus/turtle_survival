@@ -73,13 +73,7 @@ la planche n'a pas ce qui l'y relie.
 
 ## 09 — Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)
 
-<img src="a-valider/09-rugit-en-flottant-buste.gif" alt="Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)">
-
-<details><summary>La même, avec, de face, le ventre qui gonfle, comme la planche le dessine</summary>
-
 ![Museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)](09-rugit-en-flottant.gif)
-
-</details>
 
 Pour comparer, le Bowser classique, le même geste aux mêmes instants :
 

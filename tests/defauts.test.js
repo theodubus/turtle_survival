@@ -1141,7 +1141,7 @@ describe('le chercheur de défauts des aperçus', () => {
             }
             for (const [g, d] of [['hg', 'hd'], ['g', 'd'], ['bg', 'bd']]) expect(suites[g].map((im) => dessin(im)), `${nom}, ${g}`).toEqual(suites[d].map((im) => dessin(im, -1)));
         }
-    });
+    }, 30_000);   // il lit 09 et 16 le premier, seize cases : 4 s seul, et plus de 5 quand toute la suite tourne
 
     it('09 et 16 sont le même geste : de la crête aux épaules, la même image ; 16 a des pieds, qui ne bougent pas, 09 n’en a pas (D-0162)', () => {
         const clairs = new Set([0xffffff, 0xe6e6e6, 0xbdc5cd]);   // les griffes de ses pieds
@@ -1157,9 +1157,27 @@ describe('le chercheur de défauts des aperçus', () => {
             expect(Math.min(...debout.map(dessous)), d).toBeGreaterThan(5);
             if (d !== 'b') expect(Math.max(...vol.map(dessous)), d).toBeLessThanOrEqual(5);   // une dent ou une griffe de la main ; de face, ses images sont comparées plus bas à celles de la planche
         }
-        // de face, 09 joue toujours les images de la planche, dans l'ordre
-        const [a, b, c] = dePlanche('g14a', 'g14b', 'g14c').map((frames) => frames.map((im) => dessin(im)));
-        expect(instants(VARIANTES[0], 'b').slice(3, 28).map((im) => dessin(im))).toEqual([...a, ...b, ...b, ...b, ...b, ...c]);
+        // de face, 09 joue toujours les images de la planche, dans l'ordre : au pixel près, sauf les sept où son ventre gonflait (D-0166), qui en gardent tout ce
+        // qui est au-dessus de la mâchoire, hors les flancs, qui s'arrondissaient avec lui, à côté d'elle
+        const [a, b, c] = dePlanche('g14a', 'g14b', 'g14c');
+        const gonflees = [3, 4, 5, 6, 7, 8, 9];
+        const tete = (im) => {
+            const x = Math.round(oeil(im)[0]);
+            const colonne = Array.from({ length: im.pixels.length / im.l }, (_, y) => im.pixels[y * im.l + x]);
+            const ventre = (p) => [0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139].includes(p);
+            const trait = colonne.findLastIndex((p, y) => TRAITS.has(p) && colonne.slice(y + 1, y + 6).filter(ventre).length >= 3);   // sous sa mâchoire
+            const haut = etendue(im).haut;
+            return [...im.pixels].flatMap((p, i) => {
+                const [u, v] = [(i % im.l) - x, Math.floor(i / im.l)];
+                return p >= 0 && v < trait - (Math.abs(u) > 12 ? 7 : 1) ? [`${u},${v - haut},${p}`] : [];
+            });
+        };
+        const jouees = instants(VARIANTES[0], 'b').slice(3, 28);
+        for (const [t, im] of [...a, ...b, ...b, ...b, ...b, ...c].entries()) {
+            const vue = gonflees.includes(t + 1) ? tete : dessin;
+            expect(vue(jouees[t]), `de face, image ${t + 4}`).toEqual(vue(im));
+            if (vue === tete) expect(tete(im).length).toBeGreaterThan(900);
+        }
     });
 
     it('en 15 et 16, de face, aucun bleu ne touche le vide, à chaque image : un bras ou une cuisse mis à nu a son trait (D-0162)', () => {
@@ -1300,14 +1318,10 @@ describe('le chercheur de défauts des aperçus', () => {
                 return d - g + 1;
             }));
         };
-        const buste = join('a-valider', '09-rugit-en-flottant-buste.gif');   // tant que sa version attend D-0166 ; ensuite, 09 lui-même
-        const attend = existsSync(join(APERCUS, 'dark-bowser', buste));
-        for (const [nom, suite] of [['09', instants(attend ? 'rugit-en-flottant-buste.gif' : VARIANTES[0], 'b')], ['16', instants(VARIANTES[1], 'b')]]) {
+        for (const [nom, suite] of [['09', instants(VARIANTES[0], 'b')], ['16', instants(VARIANTES[1], 'b')]]) {
             // elle allait de 17 px à 23, tant qu'il se cabre ; ensuite la mâchoire descend devant lui
             expect(Math.max(...suite.slice(3, 12).map(large)), nom).toBeLessThanOrEqual(19);
         }
-        // les sept autres directions y sont les mêmes qu'à sa place
-        for (const d of attend ? HUIT.filter((c) => c !== 'b') : []) expect(caseDe(buste, 1 + HUIT.indexOf(d)).map((im) => dessin(im)), d).toEqual(caseDe(nomme(VARIANTES[0]), 1 + HUIT.indexOf(d)).map((im) => dessin(im)));
     });
 
     it('en 16, de face, son ventre et ses jambes sont ceux de 10, à la même place à chaque image, tant qu’il se cabre et quand il revient : rien n’apparaît ni ne repart (D-0167)', () => {
