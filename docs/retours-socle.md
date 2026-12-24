@@ -392,3 +392,21 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   dise de commiter les gestes que demandent les notes avec les fichiers
   protégés, et non avec la demande.
 - **Reporté** : non.
+
+## 2026-12-24 — Une session qui dessine enfle de 85 000 à 700 000 jetons en un seul lot, et rien ne le dit avant
+
+- **Vu** : J-2026-12-24-C. L'humain : « qu'est ce qui fait que la session
+  devient aussi longue si rapidement a chaque fois ? Le socle ne fait pas
+  déléguer a des sous agents ? »
+- **Ce qui se passe** : `socle-batch` dit de confier une tâche à un
+  sous-agent quand sa lecture saturerait la conversation (plus de 400 lignes
+  changées, des fichiers longs), mais c'est l'agent qui orchestre qui implémente
+  par défaut, et rien ne lui rappelle cette règle au départ du lot. La seule
+  mesure, celle de la fin de tour, est arrivée à 706 090 jetons, le lot fini.
+  Dans ce lot, trois tâches indépendantes (09 et 16, 14, 15) sont restées dans
+  la conversation, avec environ 90 images regardées et trois longs scripts lus.
+- **Ce qui le corrigerait** : que `socle start` demande qui implémente chaque
+  tâche, avec la raison quand c'est la conversation ; et un rappel pendant le
+  tour, à un seuil bien plus bas, et non à sa fin. Une image regardée compte
+  autant qu'un long fichier : la règle ne parle que de lignes.
+- **Reporté** : non.

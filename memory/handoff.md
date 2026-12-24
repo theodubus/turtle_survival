@@ -1,6 +1,6 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-23T23:02:53Z · branche : claude/planche-9-douziemes-retours · chaîne : 0
+> écrite : 2026-12-24T00:49:29Z · branche : claude/keen-turing-5so2jf · chaîne : 0
 
-Ce qui attend : le retour de l'humain sur la page complète de la planche 9, sources/apercus/dark-bowser/README.md, quinze aperçus, et le coup de poing du classique (T-0065, T-0072, T-0074, T-0077, T-0079) ; et s'il veut la petite boule, 14, dans toutes les directions (T-0078) ; la pull request de cette branche est fusionnée par la session qui l'a ouverte, une fois sa CI verte.
+Ce qui attend : l'humain fait d'abord mettre à jour le socle par la prochaine session (skill socle-update ; docs/retours-socle.md a un retour neuf) ; ses retours sur la page de la planche 9, sources/apercus/dark-bowser/README.md, seize aperçus, et sur le coup de poing du classique viennent après (T-0065, T-0074, T-0078, T-0079, T-0080) ; la pull request 51 est fusionnée par la session qui l'a ouverte, une fois sa CI verte.

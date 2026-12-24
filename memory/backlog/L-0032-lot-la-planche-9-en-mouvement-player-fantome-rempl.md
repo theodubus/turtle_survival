@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079 · utilisation-début : 95 % @ 2026-12-23T23:30:00Z, 97 % @ 2026-12-28T14:00:00Z
+> statut : bloqué · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080 · utilisation-début : 57 % @ 2026-12-24T03:30:00Z, 8 % @ 2026-12-28T14:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -37,6 +37,8 @@ Onzième tour (D-0160) : le lot reprend, avec 03 (T-0064), 06 (T-0072), 08 et 09
 Onzième tour traité (J-2026-12-23-AB) : le lot attend le retour de l'humain sur la page (T-0065).
 
 Douzième tour (D-0161) traité (J-2026-12-23-AD) : 06 (T-0072), 08 (T-0077), un bonus, 15 (T-0079) ; le lot attend le retour de l'humain sur la page (T-0065), et s'il veut 14 dans toutes les directions (T-0078).
+
+Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions, et 16, la même sur ses jambes (T-0080) ; 14 partout (T-0078) ; 15, ses mains (T-0079). D-0163 validée : le lot attend le retour de l'humain sur la page, après la mise à jour du socle (J-2026-12-24-C).
 
 ## Revues
 
@@ -153,4 +155,13 @@ Commits : bcd9f3d..3195094
 Commits : 95e9452..a2454ed
 
 - Bloquant : en 06, bd, aucun test ne voyait revenir le ressaut près du bracelet ; il s'arrêtait deux colonnes avant
+- Ouvre : rien
+
+### Passe 18 — 2026-12-24
+
+Commits : 5495c8c..95eb1bc
+- Bloquant : en 15 et 16, de face, le trait manquait au bord d'un poing et d'une cuisse mis à nu, et des gouttes de brume et des trous d'un pixel clignotaient autour des jambes
+- Bloquant : en 09 et 16, de dos, la crête sautait de 4 px, posée sur trop peu de crinière
+- Bloquant : en 09 et 16, des points bleus dans les pics, entre les dents et dans la gueule, un point beige dans un poing, un clou de bracelet dans le vide
+- Bloquant : en 09, de profil, la brume disparaissait au retour, derrière la main
 - Ouvre : rien
