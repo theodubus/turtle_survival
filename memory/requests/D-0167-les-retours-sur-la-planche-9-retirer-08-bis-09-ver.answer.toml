@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0167-les-retours-sur-la-planche-9-retirer-08-bis-09-ver.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-24"
+canal = "conversation"
+citation = "Tu peux retirer 8 bis\n\n9 gauche et droite ses yeux sont bizarres \nJ'aimerais aussi avoir le bowser classique qui crache du feu comme référentiel pour comparer \n\n15 : meme chose que 9, mais en plus bas a des sacrés problèmes de ventre, qui se gonfle, a des artefacts, vient puis part d'un coup"
+empreinte = "sha256:fc897f88478cedbb9acd7516d4e18fc8fd15c70c0052f1f47b097fd8280df91a"
