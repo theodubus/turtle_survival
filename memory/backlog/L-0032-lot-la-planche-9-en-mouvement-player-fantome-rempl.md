@@ -38,7 +38,7 @@ Onzième tour traité (J-2026-12-23-AB) : le lot attend le retour de l'humain su
 
 Douzième tour (D-0161) traité (J-2026-12-23-AD) : 06 (T-0072), 08 (T-0077), un bonus, 15 (T-0079) ; le lot attend le retour de l'humain sur la page (T-0065), et s'il veut 14 dans toutes les directions (T-0078).
 
-Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions, et 16, la même sur ses jambes (T-0080) ; 14 partout (T-0078) ; 15, ses mains (T-0079). Le lot attend D-0163, pour deux tests, et le retour de l'humain sur la page.
+Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions, et 16, la même sur ses jambes (T-0080) ; 14 partout (T-0078) ; 15, ses mains (T-0079). D-0163 validée : le lot attend le retour de l'humain sur la page, après la mise à jour du socle (J-2026-12-24-C).
 
 ## Revues
 

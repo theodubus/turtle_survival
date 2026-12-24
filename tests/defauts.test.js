@@ -125,8 +125,9 @@ describe('le chercheur de défauts des aperçus', () => {
             .flatMap((f) => chercherDefauts(readFileSync(join(dossier, f))).map((d) => `${f.split('-')[0]} ${d.genre} ${d.case}`));
         // 02 commence par quelques particules, à côté du corps qu'elles font ; en 06 et 07, le corps pivote et les jambes ou la pointe
         // de brume avec lui, comme dans le coup de poing validé du classique, et la planche le fait reculer quand il arme, avancer
-        // quand il frappe ; la marche, comme celle du classique (D-0150, D-0152)
-        expect(trouves).toEqual(['02 décentré 1', '02 décentré 2', '06 glisse 5', '06 glisse 7', 'essai glisse 7', 'essai glisse 9']);
+        // quand il frappe ; la marche, comme celle du classique (D-0150, D-0152) ; en 09 et 16, de trois quarts dos, sa queue ou sa brume,
+        // comme dans le souffle de feu validé du classique (D-0163)
+        expect(trouves).toEqual(['02 décentré 1', '02 décentré 2', '06 glisse 5', '06 glisse 7', '09 glisse 1', '09 glisse 3', '16 glisse 1', '16 glisse 3', 'essai glisse 7', 'essai glisse 9']);
     }, 30_000);   // il lit tous les GIF : plus de 5 s dans la CI
 
     // Un aperçu de la planche 9 et ses cases, lu une fois : 06 et ses huit directions en prennent une seconde.
@@ -1012,8 +1013,8 @@ describe('le chercheur de défauts des aperçus', () => {
 
     it('la petite boule à pics est une seule animation : trois images de la planche, à gauche et à droite, en miroir, sans bouger de sa place (D-0160)', () => {
         const [droites, penchees] = dePlanche('g19b', 'g19c').map((frames) => frames.map((im) => dessin(im)));
-        const [gauche, droite] = [1, 2].map((k) => caseDe(nomme('petite-boule-a-pics.gif'), k));
-        expect(lire(nomme('petite-boule-a-pics.gif')).cases.length).toBe(2);
+        const [gauche, droite] = [4, 5].map((k) => caseDe(nomme('petite-boule-a-pics.gif'), k));   // deux des huit directions (D-0163)
+        expect(lire(nomme('petite-boule-a-pics.gif')).cases.length).toBe(8);
         expect(gauche.map((im) => dessin(im))).toEqual([droites[1], penchees[0], penchees[1]]);
         expect(droite.map((im) => dessin(im))).toEqual([droites[3], penchees[2], penchees[3]]);
         expect(droite.map((im) => dessin(im, -1))).toEqual(gauche.map((im) => dessin(im)));

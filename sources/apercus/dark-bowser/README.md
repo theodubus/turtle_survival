@@ -73,13 +73,7 @@ la planche n'a pas ce qui l'y relie.
 
 ## 09 — Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)
 
-<img src="a-valider/09-rugit-en-flottant.gif" alt="Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)">
-
-<details><summary>L'ancienne version</summary>
-
 ![Museau beige : rugit en flottant, dans les huit directions (se gonfle, se jette en avant, rugit, revient)](09-rugit-en-flottant.gif)
-
-</details>
 
 - il manque : rien. La planche ne l'a que de face ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, avec la crête, le front et les yeux de Dark Bowser, sans les jambes, sur la brume de 01
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)
@@ -119,13 +113,7 @@ la planche n'a pas ce qui l'y relie.
 
 ## 14 — La petite boule à pics, qui roule, dans les huit directions
 
-<img src="a-valider/14-petite-boule-a-pics.gif" alt="La petite boule à pics, qui roule, dans les huit directions">
-
-<details><summary>L'ancienne version</summary>
-
 ![La petite boule à pics, qui roule, dans les huit directions](14-petite-boule-a-pics.gif)
-
-</details>
 
 - il manque : rien. La planche ne roule qu'à gauche et à droite ; ailleurs, redessinée par l'aperçu, avec ses pics, là où la grosse (12) a les siens
 - la planche 11 a : —
@@ -141,7 +129,7 @@ la planche n'a pas ce qui l'y relie.
 
 ## 16 — Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se gonfle, se jette en avant, rugit, revient)
 
-<img src="a-valider/16-rugit-sur-ses-jambes.gif" alt="Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se gonfle, se jette en avant, rugit, revient)">
+![Museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se gonfle, se jette en avant, rugit, revient)](16-rugit-sur-ses-jambes.gif)
 
 - il manque : rien. Créé par l'aperçu : de face, les images de 09 sur les jambes de 11, et quand il se jette en avant, sur celles du classique ; ailleurs, le souffle de feu du classique, recoloré, avec la crête, le front et les yeux de Dark Bowser
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)

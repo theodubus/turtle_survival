@@ -13,7 +13,7 @@ L'humain (D-0161) : « 14 serait dur a faire dans toutes les directions ? » Non
 réduite d'un calcul, est déjà reconnaissable, pics en place ; ses lignes et le tour des pics se perdent, et seraient à redessiner, ceux de la petite servant de modèle. Six directions de trois images. À lui de dire s'il la veut.
 
 L'humain (D-0162) : « 14 ok fais dans toutes les directions ». Fait (J-2026-12-24-A, `petite.py`) : six images redessinées, trois vers le haut et trois de trois quarts, avec les pics de la petite, là où la grosse a les siens ;
-les autres directions sont les mêmes, à l'envers ou en miroir. La gauche et la droite, celles de la planche, sont inchangées. Attend D-0163, pour un test.
+les autres directions sont les mêmes, à l'envers ou en miroir. La gauche et la droite, celles de la planche, sont inchangées. D-0163 validée, il est à sa place (J-2026-12-24-C).
 
 ## Fait quand
 
