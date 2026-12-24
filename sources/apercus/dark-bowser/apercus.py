@@ -568,7 +568,7 @@ MANQUES = {
                   "lever la tête, gueule ouverte, de profil (`b043_02`, `b043_06`, un aperçu retiré, D-0119) ; le souffle de feu, huit directions (06)"),
     "08bis-aspire": ("les autres directions que de profil. Ce sont les images de la planche, sans retouche : le même GIF qu'avant que 08 le remplace ; à la fin, sa crête se redresse d'un coup", "—"),
     "09-rugit-en-flottant": ("rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : "
-                             "le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, et sa crête, de profil celle de 08 quand il lève la tête ; sans les jambes, "
+                             "le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, et sa crête, de profil celle de 08 quand il lève la tête, à demi penchée sur l'image d'avant et d'après ; sans les jambes, "
                              "sur la brume de 01", "le même geste : le souffle de feu, huit directions (06)"),
     "10-rugit-debout": ("les autres directions que de face, et le passage de la pose debout au cri, que 15 crée", "rugir de dos (36), crier ou rugir de profil (35, 37)"),
     "11-se-pose": ("les autres directions que de face", "rien de pareil"),

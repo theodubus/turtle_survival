@@ -1251,7 +1251,7 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
-    it('en 09 et 16, de profil, tête levée, l’œil est celui que la planche dessine quand il lève la tête en 08, et la crête aussi (D-0165)', () => {
+    it('en 09 et 16, de profil, tête levée, l’œil est celui que la planche dessine quand il lève la tête en 08, et la crête aussi, qui se couche et se relève sans saut (D-0165)', () => {
         const rouges = new Set([0xff0000, 0xc50000, 0x940000]);
         const forme = ({ l, pixels }, tons) => {
             const ou = [...pixels].flatMap((p, i) => (tons.has(p) ? [[i % l, Math.floor(i / l), p]] : []));
@@ -1266,10 +1266,14 @@ describe('le chercheur de défauts des aperçus', () => {
             return [Math.round(x - ([...im.pixels].findIndex((p) => p >= 0) % im.l)), Math.round(y - haut)];
         };
         for (const nom of VARIANTES) {
-            for (const [t, im] of instants(nom, 'd').slice(4, 28).entries()) {
-                expect(forme(im, rouges), `${nom}, image ${t + 5}`).toBe(forme(leve, rouges));
-                expect(pointe(im), `${nom}, image ${t + 5}`).toEqual(pointe(leve));
+            const suite = instants(nom, 'd');
+            for (const [t, im] of suite.slice(5, 27).entries()) {
+                expect(forme(im, rouges), `${nom}, image ${t + 6}`).toBe(forme(leve, rouges));
+                expect(pointe(im), `${nom}, image ${t + 6}`).toEqual(pointe(leve));
             }
+            // la planche la couche de 8 px d'une image à l'autre (« ses cheveux bougent d'un coup », D-0161) : ici, en deux fois, à l'aller et au retour
+            const recule = suite.slice(3).map((im) => pointe(im)[0]);
+            expect(Math.max(...recule.slice(1).map((x, i) => Math.abs(x - recule[i]))), `${nom} : ${recule}`).toBeLessThanOrEqual(5);
         }
     });
 

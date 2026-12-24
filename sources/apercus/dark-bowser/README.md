@@ -89,7 +89,7 @@ la planche n'a pas ce qui l'y relie.
 
 </details>
 
-- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, et sa crête, de profil celle de 08 quand il lève la tête ; sans les jambes, sur la brume de 01
+- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, et sa crête, de profil celle de 08 quand il lève la tête, à demi penchée sur l'image d'avant et d'après ; sans les jambes, sur la brume de 01
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)
 - pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; b : au début 🟢, à la fin 🟢 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢
 
