@@ -1,10 +1,10 @@
 # Aperçus des flammes des deux Bowser
 
-Faits par `flammes.py`. À dire (T-0082) : si elles font vrai, et quoi en extraire.
+Faits par `flammes.py`. Des variantes à choisir, avec ces six aperçus pour comparer : [la page des flammes](../flammes/README.md) (D-0174).
 
 **La boule violette de la planche est celle du vrai jeu, et Bowser a la même en orange.** Tournée et réduite, elle
-retombe sur les captures ci-dessous ; ses couleurs orange y sont lues pixel à pixel. La planche de Bowser géant n'est
-donc pas indispensable (T-0083) ; elle a 28 images de cette boule, trop réduites pour voir si elles diffèrent.
+retombe sur les captures ci-dessous ; ses couleurs orange y sont lues pixel à pixel. On se passe donc
+de la planche de Bowser géant (D-0174).
 
 ## 01 — Les boules de feu : celles de la planche, et les mêmes aux couleurs de Bowser
 

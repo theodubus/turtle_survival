@@ -12,3 +12,8 @@ son script et sa recette : la planche est une autre que la 9. Les flammes de Bow
 
 Commits : 50af451..a0de959
 - Ouvre : rien
+
+### Passe 2 — 2026-12-24
+
+Commits : cea141a..09c776b
+- Ouvre : rien
