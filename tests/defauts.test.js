@@ -1360,13 +1360,20 @@ describe('le chercheur de défauts des aperçus', () => {
         // en 09 et 16, la tête ne tourne pas : la crête, couchée de 10 px en deux images avant qu'il se cabre, ne quitte plus sa place que de 2 px
         for (const nom of VARIANTES) {
             for (const [d, sens] of [['d', 1], ['g', -1]]) {
-                const suite = instants(neuf(nom), d).slice(3, 28).map((im) => derriere(im, sens));
-                const [place, quoi] = [suite.at(-1), `${nom}, ${d} : ${suite}`];
+                const images = instants(neuf(nom), d);
+                const toute = images.map((im) => derriere(im, sens));
+                const suite = toute.slice(3, 28);
+                const [place, quoi] = [suite.at(-1), `${nom}, ${d} : ${toute}`];
+                // 09 flotte la tête penchée, sa crête 7 px plus en avant : elle entre dans le geste, et en sort, en deux images, et non d'un coup
+                expect(pas(toute), quoi).toBeLessThanOrEqual(4);
                 expect(Math.max(...suite.map((x) => Math.abs(x - place))), quoi).toBeLessThanOrEqual(2);
                 expect(pas(suite), quoi).toBeLessThanOrEqual(2);
                 expect(suite.slice(3, 7).every((x) => x < place), `il recule, elle reste devant : ${quoi}`).toBe(true);
                 expect(suite.slice(11, 15).every((x) => x > place), `il se jette en avant, elle reste derrière : ${quoi}`).toBe(true);
                 expect(new Set(suite.slice(15)).size, `il rugit et revient, elle ne bouge plus : ${quoi}`).toBe(1);
+                // pendant qu'il rugit, aucun jour ne clignote entre elle et la carapace, une image sur deux
+                const jours = images.slice(16, 24).map(({ l, pixels }) => taches(l, [...pixels].flatMap((p, i) => (p < 0 ? [i] : []))).slice(1).filter((q) => q.length <= 8).length);
+                expect(jours, `${nom}, ${d}, les jours`).toEqual(jours.map(() => 0));
             }
         }
         // en 08, il lève la tête, et elle tourne avec elle ; la même tête a toujours la même crête, qu'il aspire ou qu'il souffle : quand il souffle, elle ne bouge pas

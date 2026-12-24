@@ -150,23 +150,27 @@ def nez(im):
     return int(np.nonzero(des_couleurs(im, poing.BEIGES[:3]).any(0))[0].min())
 
 
+def recoiffer(nom, k, retard):
+    """L'image k d'une rangée de 08, sa crête en retard de retard px, poing.BORD px autour."""
+    sans, seule = morceaux(nom, k)
+    soudee, penchee = seule.copy(), crete.pencher(seule, retard, -1)
+    soudee[:pointe(seule)[1] + SOUDEE] = 0
+    im = np.where(penchee[..., 3:] > 0, penchee, np.where(soudee[..., 3:] > 0, soudee, sans))
+    if retard or (nom, k) in REMPLACEES:   # une image que rien ne change garde les jours de la planche
+        for tache in taches(im[..., 3] == 0, coins=False)[1:]:
+            if len(tache) <= JOUR and min(y for y, _ in tache) < pointe(seule)[1] + 30:
+                im[tuple(np.array(tache).T)] = (*recolorer.NOIR, 255)
+    return np.ascontiguousarray(im)
+
+
 def coiffer(images):
     """Les images de 08 vers la gauche, [((rangée, frame), place)], leur crête en retard sur la tête (crete.py) : [(image, place)]. Une boucle : la première
     suit la dernière, et le retard passe de l'une à l'autre ; un tour d'avance le donne."""
     ou = [nez(morceaux(*cle)[0]) + x for cle, (x, _) in images]
     derriere = [DERRIERE[dessin(*cle)] for cle, _ in images]
     avance, tourne = [a - c for a, c in zip([ou[-1], *ou], ou)], [c - a for a, c in zip([derriere[-1], *derriere], derriere)]
-    b, sortie = poing.BORD, []
-    for ((nom, k), place), retard in zip(images, crete.retards(2 * avance, 2 * tourne, RESTE)[len(images):]):
-        sans, seule = morceaux(nom, k)
-        soudee, penchee = seule.copy(), crete.pencher(seule, retard, -1)
-        soudee[:pointe(seule)[1] + SOUDEE] = 0
-        im = np.where(penchee[..., 3:] > 0, penchee, np.where(soudee[..., 3:] > 0, soudee, sans))
-        for tache in taches(im[..., 3] == 0, coins=False)[1:]:   # une image que rien ne change garde les jours de la planche
-            if (retard or (nom, k) in REMPLACEES) and len(tache) <= JOUR and min(y for y, _ in tache) < pointe(seule)[1] + 30:
-                im[tuple(np.array(tache).T)] = (*recolorer.NOIR, 255)
-        sortie.append((Image.fromarray(np.ascontiguousarray(im)), (place[0] - b, place[1] - b)))
-    return sortie
+    b, suite = poing.BORD, crete.retards(2 * avance, 2 * tourne, RESTE)[len(images):]
+    return [(Image.fromarray(recoiffer(*cle, retard)), (x - b, y - b)) for (cle, (x, y)), retard in zip(images, suite)]
 
 
 @functools.cache

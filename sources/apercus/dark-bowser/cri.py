@@ -51,7 +51,8 @@ AUTOUR = 9         # px : où chercher la place de la crête, autour du milieu d
 CORNE = 6          # px autour de la crinière
 TROU = 8           # pixels
 NEZ = 12           # px : la largeur du nez
-FENTE = 5          # px
+FENTE = {"d": 6}   # px ; 4 ailleurs
+BRUN = (90, 65, 57)   # le brun le plus sombre du visage
 
 
 @functools.cache
@@ -183,7 +184,7 @@ class Peintre(poing.Peintre):
         for y in np.nonzero((ancienne & vide).any(1))[0]:   # une fente entre la carapace et la crête, que la crinière couvrait
             bords = np.nonzero(~vide[y])[0]
             for a, b in zip(bords, bords[1:]):
-                if 1 < b - a <= FENTE + 1 and b <= colonne + dx and ancienne[y, a + 1:b].all() and direction != "h":
+                if 1 < b - a <= FENTE.get(direction, 4) + 1 and b <= colonne + dx and ancienne[y, a + 1:b].all() and direction != "h":
                     sortie[y, a + 1:b] = (*NOIR, 255)
         return sortie
 
@@ -239,6 +240,10 @@ class Peintre(poing.Peintre):
                     m = poing.masque(tache, crin)
                     if len(tache) <= POINT and (elargir(m, 1) & des_couleurs(t, poing.BEIGES)).sum() >= 5:
                         t[m, :3] = PIC if tache[0][1] < front else NOIR
+                for tache in taches(des_couleurs(t, poing.BEIGES) & elargir(crin, PRES), coins=False):   # un filet de ce brun, sans beige, entre la corne et le sourcil, une image sur deux
+                    m = poing.masque(tache, crin)
+                    if des_couleurs(t, [BRUN])[m].all():
+                        t[m, :3] = NOIR
         # les jambes, comme dans le coup de poing ; mais la mâchoire descend jusqu'à elles, et un point beige y reste beige
         return np.where(pic[..., None], t, poing.eclaircir(im, t))
 
@@ -461,6 +466,19 @@ def en_vol(direction, k, fantome, penche, retard):
     dedans = lambda p: (p[0] - BORD, p[1] - BORD)
     coupe = [(0, 999), (99, 999)], dedans(gauche), dedans(droite), dedans(pointe)
     return Image.fromarray(profil.flotter(t, None, k, BORD, fantome, penche, coupe=coupe)), place
+
+
+# De profil, quand il flotte (g08a), il penche la tête vers le bas, et sa crête avec : de combien de px sa pointe est alors plus en avant. Il entre dans le geste et en
+# sort en une image de plus, où elle est en retard (D-0169) : à l'aller, cette pose, la dernière du retour ; au retour, il flotte déjà (apercus.py)
+TOURNE, DEPART = 7, 25
+A_L_ALLER, AU_RETOUR = (crete.retards([0], [t])[0] for t in (TOURNE, -TOURNE))
+
+
+def depart(direction, fantome):
+    """De profil, l'image d'avant celles de flottant."""
+    if direction in MIROIR:
+        return retourner([depart(MIROIR[direction], fantome)])[0]
+    return en_vol(direction, DEPART, fantome, 0, A_L_ALLER)
 
 
 def flottant(direction, fantomes):

@@ -520,10 +520,17 @@ def crier_en_flottant(direction):
     if direction == "b":
         frames = [crier_de_face(nom, k) for nom, k in cri.FACE] + [n[5], n[6]]
         return [n[k] for k in (5, 6, 0)] + frames + n[:1]
-    frames = cri.flottant(direction, rangee("g01:h" if direction[0] != "h" else "g01:hd" if direction == "hg" else f"g01:{direction}"))
+    fantomes = rangee("g01:h" if direction[0] != "h" else "g01:hd" if direction == "hg" else f"g01:{direction}")
+    frames = cri.flottant(direction, fantomes)
     (dx, dy), _ = superposition(n[0][0], frames[0][0])
     x, y = (d + p - q for d, p, q in zip((dx, dy), n[0][1], frames[0][1]))
-    return [n[k] for k in (5, 6, 0)] + [(im, (a + x, b + y)) for im, (a, b) in frames] + n[:1]
+    placer = lambda f: (f[0], (f[1][0] + x, f[1][1] + y))
+    images = [n[k] for k in (5, 6, 0)] + list(map(placer, frames)) + n[:1]
+    if direction in "gd":   # sa crête entre dans le geste, et en sort, en une image de plus
+        b = poing.BORD
+        im = Image.fromarray(np.ascontiguousarray(souffle.recoiffer("g08b", 7, cri.AU_RETOUR)[b:-b, b:-b]))
+        images[2], images[-2] = placer(cri.depart(direction, fantomes[2])), (im if direction == "g" else ImageOps.mirror(im), n[6][1])
+    return images
 
 
 def crier_debout(direction):

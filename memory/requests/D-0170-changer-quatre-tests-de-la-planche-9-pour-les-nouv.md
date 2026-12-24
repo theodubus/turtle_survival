@@ -21,7 +21,8 @@ deux versions. Une règle du projet interdit à l'agent de changer ce qu'un test
 **Ce qui change.** Chez le Bowser classique, la crinière est d'une pièce avec la tête : elle tourne quand la tête tourne, et ne bouge pas sinon. Les cheveux de Dark Bowser font maintenant pareil. En plus, leur bout
 prend un petit retard quand il se jette en avant ou recule, et le rattrape en quelques images.
 
-- En 09 et 16, à gauche et à droite, ils se couchaient de 10 pixels en deux images alors que la tête ne tournait pas. Ils restent maintenant dressés, à 2 pixels près. Les autres directions ne changent pas.
+- En 09 et 16, à gauche et à droite, ils se couchaient de 10 pixels en deux images alors que la tête ne tournait pas. Ils restent maintenant dressés pendant tout le geste, à 2 pixels près. En 09, où il flotte la
+  tête penchée, ils se redressent en deux images quand il commence, et reviennent en deux images. Les autres directions ne changent pas.
 - En 08, ils se couchent encore quand il lève la tête, parce qu'elle tourne. Mais ils ne se hérissent plus tout seuls quand il gonfle les joues, et ne bougent plus pendant qu'il souffle. À la fin, ils se redressent en quatre
   images.
 
@@ -52,8 +53,8 @@ Un cinquième test, nouveau, juge les cheveux à la place de ce que ceux-ci n'en
 
 ## Options
 
-- **Les nouveaux cheveux** (la recommandation). Effort : quelques minutes de l'agent. Risque faible : un test nouveau mesure les cheveux à chaque image. Réversible : l'historique garde les anciens.
-- **Garder les anciens.** Effort : quelques minutes. Risque : le défaut que tu as signalé reste. Réversible aussi.
+- **Les nouveaux cheveux** (la recommandation). Effort : quelques minutes de l'agent. Risque faible : un test nouveau mesure les cheveux à chaque image. Réversible.
+- **Garder les anciens.** Effort : quelques minutes. Risque : le défaut signalé reste. Réversible aussi.
 
 ## Conséquences
 
@@ -63,7 +64,7 @@ Un cinquième test, nouveau, juge les cheveux à la place de ce que ceux-ci n'en
 
 ## Recommandation
 
-Valider. Valider ces tests ne valide pas les images pour toujours : tu peux demander d'autres retouches avec ta réponse.
+Valider. Tu peux demander d'autres retouches avec ta réponse.
 
 Vérifié : les nouveaux GIF mis à la place des anciens, ces quatre tests sont les seuls des aperçus à échouer, et ils passent une fois changés ; le test nouveau échoue sur chacun des trois anciens GIF.
 

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : en cours · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080, T-0081 · utilisation-début : 36 % @ 2026-12-24T19:10:00Z, 68 % @ 2026-12-27T20:00:00Z
+> statut : ouvert · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080, T-0081 · utilisation-début : 36 % @ 2026-12-24T19:10:00Z, 68 % @ 2026-12-27T20:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -21,11 +21,7 @@ session neuve, programmée.
 Du 23 décembre au soir : les tours suivants, tous traités, chacun au journal. Sixième (D-0151) ; septième (D-0154) ; huitième (D-0155, T-0074) ; neuvième (D-0157, J-2026-12-23-W : T-0072, T-0075) ; dixième (D-0159, J-2026-12-23-Z : T-0072, T-0076) ;
 onzième (D-0160, J-2026-12-23-AB : T-0064, T-0072, T-0077, T-0078) ; douzième (D-0161, J-2026-12-23-AD : T-0072, T-0077, T-0079).
 
-Treizième tour (D-0162) traité (J-2026-12-24-A) : 09 dans les huit directions, et 16, la même sur ses jambes (T-0080) ; 14 partout (T-0078) ; 15, ses mains (T-0079). D-0163 validée : le lot attend le retour de l'humain sur la page, après la mise à jour du socle (J-2026-12-24-C).
-
-Quatorzième tour (D-0165) : le lot reprend, avec 09 et 16, le museau et le ventre (T-0080), 14, le pic de l'axe (T-0078), 08 bis, l'ancienne 08 grise (T-0077), et le coup de poing du classique validé, T-0074 close (J-2026-12-24-G).
-
-Quinzième tour (D-0167) : 09 et 16, les yeux de profil, 16, le ventre de face, le classique en référence (T-0080) ; 08 bis retirée (T-0077) (J-2026-12-24-I).
+Les tours suivants, tous traités, chacun au journal : treizième (D-0162, J-2026-12-24-A, J-2026-12-24-C) ; quatorzième (D-0165, J-2026-12-24-G), le coup de poing du classique validé, T-0074 close ; quinzième (D-0167, J-2026-12-24-I).
 
 Seizième tour (D-0169, J-2026-12-24-K) : D-0166 et D-0168 validées ; 09 à sa place (T-0080, J-2026-12-24-L), les cheveux de 08, 09 et 16 (T-0081, J-2026-12-24-M), qui attendent D-0170.
 
@@ -176,3 +172,6 @@ Commits : f5daec9..f9eac18
 ### Passe 22 — 2026-12-24
 
 Commits : fddf54f..c0b8be9
+- Bloquant : en 09 et 16, de profil, une fente d'une rangée derrière la crête, et un filet brun devant la corne, clignotaient pendant le rugissement
+- Bloquant : en 09, de profil, la crête sautait encore de 7 px en entrant dans le geste et en en sortant, images que le test nouveau écartait
+- Ouvre : rien
