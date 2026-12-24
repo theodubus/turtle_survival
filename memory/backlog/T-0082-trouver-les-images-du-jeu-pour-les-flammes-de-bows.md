@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0082 — Trouver les images du jeu pour les flammes de Bowser et de Dark Bowser, en demandant l'accès aux sites qu'il faut
 
-> statut : ouvert · origine : D-0169 · besoin : B-0028 · lu : backlog@8c0a89e7
+> statut : ouvert · origine : D-0169 · besoin : B-0028 · après : T-0084 · lu : backlog@8c0a89e7
 
 L'humain (D-0169) : « j'ai pas directement retrouvé les assets du jeu pour faire les flammes de bowser et dark bowser, tu saurais chercher ? Tu peux me demander des accès proxy ». Le souffle de feu du classique
 (06 de la planche 11) n'a pas ses flammes, et 08, 09 et 16 n'en ont pas non plus.
@@ -20,15 +20,8 @@ Montré (J-2026-12-24-X) : `sources/apercus/dark-bowser-combat/README.md`. La bo
 
 L'humain veut des variantes (D-0174) : vitesse, densité, direction, teintes, images de flammes. Montrées (J-2026-12-24-Y) dans `sources/apercus/flammes/README.md`, 07 à 14, avec les six aperçus du vrai jeu ; il choisit un mélange, ou une lettre par réglage, pour chaque Bowser. Son choix se montre ensuite dans les huit directions, puis s'extrait.
 
-Ses choix (D-0175, J-2026-12-24-AA), à porter sur la page `sources/apercus/flammes/README.md` :
-- vitesse (07), direction (09) et images (12) : A, le vrai jeu, partout ; ces trois aperçus n'ont plus rien à faire choisir, ils partent ;
-- densité (08) : pas décidée ; n'y laisser que A et C ;
-- teintes de Bowser (10) et de Dark Bowser (11) : pas décidées ; les laisser telles quelles ;
-- mélanges (13 et 14) : n'y laisser que 1 et 5, le 5 sans flammes au sol après le souffle (`sol`), et donc sous un autre nom que « tapis de feu ».
-
-Les aperçus qui restent se renumérotent (C-0021@ef0ae50d), et la page les montre tous (C-0025@2df96e2e). Il n'a choisi ni entre la densité A et C, ni les teintes, ni entre le vrai jeu et les mélanges 1 et 5 : la page le lui redemande.
-
-La gueule qui se referme pendant le souffle : `SOUFFLE` de `flammes.py` répète un bloc dont la première image, 15, a la gueule à moitié ouverte. Ne répéter que 16 à 23, jouer 15 une seule fois avant, et refaire 02, 03, 05 et les variantes. Vérifier les huit directions des deux Bowser, image par image : seules d et b ont été regardées.
+Ses choix (D-0175, J-2026-12-24-AA) : la vitesse, la direction et les images du vrai jeu, partout ; pas encore décidés, la densité (A ou C), les teintes de chacun, et le vrai jeu ou un mélange, 1 ou 5, le 5 sans flammes au sol. La page `sources/apercus/flammes/README.md` ne montre plus que cela, 07 à 11,
+et la gueule reste grande ouverte tout le long du souffle, dans les huit directions des deux Bowser (J-2026-12-24-AB). Elle attend sa réponse (T-0084). Ensuite : son choix montré dans les huit directions, puis extrait.
 
 ## Fait quand
 

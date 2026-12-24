@@ -44,8 +44,9 @@ DERRIERE = {"h", "hd", "hg"}   # Bowser cache sa gueule : les flammes passent de
 # --- Choisi ----------------------------------------------------------------------------------------------------------
 IMAGE = 30         # ms par image du GIF : 11 px de l'une à l'autre pour une boule, comme sur la VIDEO
 POSE = 80          # ms par frame des Bowser, le rythme des autres aperçus
-SOUFFLE = (15, 24) # les frames où il souffle, la gueule grande ouverte
-TENU = 3           # fois : combien de temps il la tient, de plus que les aperçus 06 et 09 ; il souffle alors 2,2 s, et 2 au duel de la VIDEO
+SOUFFLE = (16, 24) # les frames où il souffle, la gueule grande ouverte de la première à la dernière, dans les huit directions ; à 15, elle s'ouvre encore
+TOUR = 4           # frames : à partir de 18, elles reviennent toutes les quatre, crête et fumée de Dark Bowser comprises ; ce sont elles qui se répètent
+TENU = 3           # fois : combien de temps il la tient, de plus que les aperçus 06 et 09 ; il souffle alors 1,9 s, et 2 au duel de la VIDEO
 ASPIRE = {"quand": (66, 82), "tenu": 1, "gueule": (-46, 43)}   # les mêmes, dans l'aperçu 08 de la planche 9, qui a son propre point de départ
 TEINTES = (12, 45) # px : où la boule passe à sa deuxième teinte, puis à la plus foncée
 PORTEE = 105       # px : où une boule a fini de s'effacer. Sur la CARTE, la plus loin est à 92, déjà translucide ; sur la VIDEO, elles se heurtent avant
@@ -129,7 +130,7 @@ def rogner(s):
 
 def recaler(s, modele):
     """La place de s qui la met au mieux sur modele, la même pose, d'après leur frame du milieu du souffle : 09 flotte, elle n'a pas de point au sol."""
-    (a, pa), (b, pb) = s[SOUFFLE[0] + 3], modele[SOUFFLE[0] + 3]
+    (a, pa), (b, pb) = s[SOUFFLE[0] + 2], modele[SOUFFLE[0] + 2]
     ta, tb = np.array(a).astype(int), np.array(b).astype(int)
     meilleur = (-1, 0, 0)
     for dy in range(-30, 31):
@@ -153,11 +154,17 @@ def corps(facon):
     return recaler(rogner(apercus.creer(f"cri en flottant {d}")), rogner(apercus.creer(f"cri debout {d}")))
 
 
+def tenir(s, quand, tenu):
+    """Les frames de s, la gueule grande ouverte tenue tenu fois plus longtemps, sans qu'elle se referme : ses dernières se répètent, un tour après l'autre."""
+    a, b = quand
+    return s[:b] + s[b - TOUR:b] * ((tenu - 1) * (b - a) // TOUR) + s[b:]
+
+
 def souffleur(qui, d, s, portee=PORTEE, quand=SOUFFLE, tenu=TENU, gueule=None, retard=0):
     """Un Bowser et ses flammes : par image, ce qui se pose, dans l'ordre, chaque image à sa place, (x, y) de son coin. La gueule grande
     ouverte tient tenu fois plus longtemps que dans s ; il commence retard secondes après le début."""
     a, b = quand
-    s = s[:a] + s[a:b] * tenu + s[b:]
+    s = tenir(s, quand, tenu)
     debut, fin = (retard + n * POSE / 1000 for n in (a, a + (b - a) * tenu))
     total = math.ceil(max(retard + len(s) * POSE / 1000, fin + portee / VITESSE) * 1000 / IMAGE)
     m = MIROIR.get(d, d)
@@ -262,7 +269,7 @@ def dessiner(fichier, les_corps):
         ecrire(fichier, TITRES[fichier], scene([((0, 0), souffleur("dark", "g", les_corps["dark", "aspire"], **ASPIRE))], 2), 500)
     elif fichier.startswith("05"):
         haut, bas = (les_corps[q] for q in (("dark", "b"), ("bowser", "h")))
-        milieu = SOUFFLE[0] + 2
+        milieu = SOUFFLE[0] + 1
         ecart = DUEL + haut[milieu][1][1] - bas[milieu][1][1]
         ecrire(fichier, TITRES[fichier], scene([((0, 0), souffleur("dark", "b", haut, 45, retard=RETARD)), ((0, ecart), souffleur("bowser", "h", bas, 45))], 2), 500)
     else:

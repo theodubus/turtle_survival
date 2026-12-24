@@ -18,8 +18,7 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. Les flammes (T-0082, L-0035) : l'humain a choisi en partie (D-0175) : la page `sources/apercus/flammes/README.md` se réduit à ce qui
-   reste à choisir, et la gueule reste ouverte pendant tout le souffle ; le détail est dans T-0082. Puis son choix se montre
-   dans les huit directions, et s'extrait.
+1. Les flammes (T-0082, L-0035) : la page `sources/apercus/flammes/README.md` ne montre plus que ce que l'humain a laissé ouvert
+   (D-0175), la gueule corrigée ; il choisit pour chaque Bowser (T-0084). Puis son choix se montre dans les huit directions, et s'extrait.
 2. L'humain juge toute la page d'un coup (D-0149), et dit quoi en extraire (T-0065) ; L-0032 se clôt alors.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.
