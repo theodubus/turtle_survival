@@ -3,11 +3,12 @@
 Les aperçus 07 à 14, faits par `variantes.py`, sont des variantes (D-0174) ; 01 à 06, plus bas, refont le vrai jeu.
 
 **À dire** : un mélange (13 et 14) par son numéro, ou une lettre par réglage (07 à 12), pour chacun des deux Bowser ; une lettre peut
-aussi corriger un mélange, « le 1, mais avec la vitesse C ». **A est partout le vrai jeu.**
+aussi corriger un mélange, « le 4, mais avec les teintes D ». **A est partout le vrai jeu.**
 
 ## Les réglages, un à la fois : 07 à 12
 
-Montrés vers la droite, sur Bowser, sauf 11. Tout le reste est celui du vrai jeu, sauf où la légende le dit.
+Montrés vers la droite, sur Bowser, sauf 11. Tout le reste est celui du vrai jeu, sauf où la légende le dit ; il souffle seulement un
+peu moins longtemps que dans 01 à 06, A compris.
 
 ### 07 — La vitesse
 
@@ -22,6 +23,8 @@ De A à D, l'écart entre deux boules reste le même : seule la vitesse change. 
 ### 09 — La direction que prennent les flammes
 
 ![La direction : sept variantes](09-variantes-direction.gif)
+
+Dans G, les boules s'écartent aussi moins les unes des autres que dans A.
 
 ### 10 — Les teintes de Bowser
 
@@ -49,7 +52,7 @@ vrai feu ; 2 si les flammes doivent s'esquiver, chaque boule se voyant venir.**
 | 2 · Boules une à une | une grosse boule toutes les 0,36 seconde, tout droit, avec une traîne, qui finit en éclat |
 | 3 · Souffle tenu | le feu couché en langues, accroché à la gueule, qui s'allonge puis s'envole |
 | 4 · Il balaie | un jet serré qui passe d'un côté à l'autre ; celui de Dark Bowser finit presque noir |
-| 5 · Tapis de feu | un souffle court, et des flammes au sol qui brûlent jusqu'à 1,4 seconde après lui |
+| 5 · Tapis de feu | un souffle court, et des flammes au sol qui brûlent encore un peu plus d'une seconde après lui |
 | 6 · Vrille | deux jets qui se croisent |
 | 7 · Trois comètes | le feu couché, trois à la fois en éventail ; pour Dark Bowser, aux couleurs de la planche |
 
