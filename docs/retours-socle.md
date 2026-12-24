@@ -136,6 +136,8 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Ce qui le corrigerait** : une ligne qui dit la fenêtre posée, et pour
   quels modèles, comme il dit celle qu'il garde.
 - **Reporté** : non.
+- **Toujours là en 0.3.3** : `_settings` (`.socle/engine/socle/installer.py`) ne
+  nomme que la fenêtre qu'il garde, pas celle qu'il pose.
 
 ## 2026-12-08 — Un script en ligne qui écrit la mémoire est refusé dès que son texte cite la commande du socle
 
@@ -150,6 +152,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   cité comme commande (`python3 .socle/socle …`) parmi les chemins
   écrits ; sinon, rien : l'outil d'écriture suffit.
 - **Reporté** : non.
+- **Toujours là en 0.3.3** : le même script, joué sur le hook dans un clone
+  jetable, est refusé s'il cite `python3 .socle/socle prune-branches`, et passe
+  sans.
 
 ## 2026-12-08 — Le prompt de mise à jour supposait une version plus ancienne
 
@@ -249,6 +254,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   request de la seule mise à jour depuis la branche par défaut), et dise
   que l'humain choisit.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-16-a (devant la pull request d'une
+  autre session, le skill fait poser la question à l'humain), à la mise à jour du
+  22 décembre (J-2026-12-22-A).
 
 ## 2026-12-16 — `memoire.references` échoue dans un clone de session cloud, et l'installeur propose `--adoption`
 
@@ -266,6 +274,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   les étiquettes `cite/*` avec l'historique, ou que le contrôle, avant de
   conclure, cherche l'étiquette sur l'origine et donne cette commande.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-16-f (les étiquettes `cite/*` de
+  l'origine sont récupérées avant de conclure), à la mise à jour du
+  22 décembre (J-2026-12-22-A).
 
 ## 2026-12-16 — Une demande ne se remplit pas section par section
 
@@ -279,6 +290,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   elle laisse le contrat plus loin qu'avant, ou que le skill
   `socle-request` dise de l'écrire d'un bloc.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-16-c (le skill `socle-request` dit de
+  l'écrire d'un bloc), à la mise à jour du
+  22 décembre (J-2026-12-22-A).
 
 ## 2026-12-16 — `socle session-title` met le lot en cours dans le nom d'une session qui n'y touche pas
 
@@ -289,6 +303,8 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Ce qui le corrigerait** : ne prendre le lot que s'il a bougé depuis
   le départ de la session, ou une option pour l'omettre.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-16-b (`--batch none`), à la mise à jour du
+  22 décembre (J-2026-12-22-A).
 
 ## 2026-12-16 — Chaque push d'une branche qui a sa pull request lance deux fois la CI
 
@@ -300,6 +316,10 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   défaut, ou annuler le doublon (`concurrency`), si rien ne lit le
   résultat du `push` d'une branche de travail.
 - **Reporté** : non.
+- **Toujours là en 0.3.3** : la note 2026-12-22-s annule les exécutions d'un push
+  plus ancien, pas le doublon : son groupe se nomme de la référence, qui
+  diffère entre la branche et la pull request. Les commits bee94fa et 14d171d
+  ont encore eu deux exécutions chacun, sous l'ancien workflow.
 
 ## 2026-12-21 — La garde refuse la reprise après une mise à jour du socle fusionnée pendant que la passation attendait
 
@@ -323,6 +343,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   jour faite hors de la branche d'une passation en attente fera refuser sa
   reprise, ou la fasse sur cette branche.
 - **Reporté** : non.
+- **Toujours là en 0.3.3** : la note 2026-12-23-o ne traite que les commits de la
+  session qui part. Rejoué dans un clone jetable, un commit de mémoire fusionné
+  dans `origin/main` après la passation la fait encore refuser.
 
 ## 2026-12-22 — `prune-branches` propose de supprimer la branche d'une pull request ouverte
 
@@ -363,6 +386,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Ce qui le corrigerait** : que la règle ne garde que les fichiers cités
   par une demande déjà poussée, donc lisible par l'humain.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-22-m (une demande jamais poussée ne
+  garde plus les fichiers qu'elle cite), à la mise à jour du
+  24 décembre (J-2026-12-24-D).
 
 ## 2026-12-22 — La fin de tour refuse une mise à jour que l'humain a dit de laisser en attente
 
@@ -377,6 +403,9 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
 - **Ce qui le corrigerait** : qu'un échec déjà dit à l'humain, sur le même
   arbre, ne bloque plus d'un tour à l'autre, tant que rien n'a changé.
 - **Reporté** : non.
+- **Corrigé** : par la note 2026-12-22-n (un échec déjà dit ne bloque plus
+  les tours suivants), à la mise à jour du
+  24 décembre (J-2026-12-24-D).
 
 ## 2026-12-22 — Une correction que seul le moteur nouveau permet rougit la CI, poussée avant lui
 
@@ -392,6 +421,8 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   dise de commiter les gestes que demandent les notes avec les fichiers
   protégés, et non avec la demande.
 - **Reporté** : non.
+- **Toujours là en 0.3.3** : ni l'installeur ni le skill `socle-update` ne
+  disent avec quel commit pousser les gestes que demandent les notes.
 
 ## 2026-12-24 — Une session qui dessine enfle de 85 000 à 700 000 jetons en un seul lot, et rien ne le dit avant
 
@@ -410,3 +441,4 @@ passe, la cause quand elle est mesurée, et ce qui le corrigerait.
   tour, à un seuil bien plus bas, et non à sa fin. Une image regardée compte
   autant qu'un long fichier : la règle ne parle que de lignes.
 - **Reporté** : non.
+- **Toujours là en 0.3.3** : `socle-batch` et `socle start` n'ont pas changé.

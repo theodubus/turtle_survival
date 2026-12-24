@@ -17,6 +17,6 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. D'abord, la mise à jour du socle, que l'humain fait faire à la prochaine session (J-2026-12-24-C).
+1. La mise à jour du socle en 0.3.3 est en pull request ; elle attend la réponse de l'humain à D-0164, puis l'agent la fusionne.
 2. Ensuite, l'humain juge toute la page de la planche 9 d'un coup (D-0149), et dit quoi en extraire (T-0065) ; L-0032 se clôt alors, ou reprend ses retours.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.
