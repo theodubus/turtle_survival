@@ -339,7 +339,9 @@ class Peintre(poing.Peintre):
                 autre, avant, _ = self.pose(direction, premiere, retard)
                 autre, avant = decaler(autre, 0, bas), decaler(avant, 0, bas)
                 h, l = (min(a, b) for a, b in zip(im.shape[:2], avant.shape))
-                ici = elargir(poing.criniere(im)[:h, :l] | poing.criniere(avant)[:h, :l], 2)
+                # et la crête entière, qui dépasse du classique : de dos, sa pointe gardait sa place et son pied suivait la carapace, elle se déchirait
+                depasse = lambda peinte, sienne: ((peinte[..., 3] > 0) & (sienne[..., 3] == 0))[:h, :l]
+                ici = elargir(poing.criniere(im)[:h, :l] | poing.criniere(avant)[:h, :l], 4) | elargir(depasse(t, im) | depasse(autre, avant), 1)
                 t[:h, :l][ici] = autre[:h, :l][ici]
             self.peintes[cle] = t
         return self.peintes[cle], im, place

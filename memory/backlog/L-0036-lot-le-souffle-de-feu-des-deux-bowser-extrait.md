@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0036 — Lot — le souffle de feu des deux Bowser extrait
 
-> statut : en cours · origine : J-2026-12-25-E · lu : backlog@886fbe64 · après : T-0086, T-0087, T-0088, T-0089, T-0090, T-0091, T-0092, T-0093, T-0094, T-0095 · utilisation-début : 9 % @ 2026-12-25T22:10:00Z, 84 % @ 2026-12-27T20:00:00Z
+> statut : bloqué · origine : J-2026-12-25-E · lu : backlog@886fbe64 · après : T-0086, T-0087, T-0088, T-0089, T-0090, T-0091, T-0092, T-0093, T-0094, T-0095 · utilisation-début : 9 % @ 2026-12-25T22:10:00Z, 84 % @ 2026-12-27T20:00:00Z
 
 Les flammes choisies (D-0177) entrent dans `assets/`, avec leur code et leurs tests (T-0086) ; les quatre usages proposés pour le mélange 1 se montrent en mouvement (T-0087, D-0178). Les deux touchent les mêmes flammes et la même page. Fichiers : `sources/apercus/flammes/`, une recette dans `sources/planches/`, `assets/`, `outils/` ou `animations.js`, `tests/planches.test.js`.
 
@@ -25,4 +25,11 @@ Commits : c6ee6f4..3291ae6
 Commits : af6b9ae..7ec0f72
 - Bloquant : la narine de Dark Bowser, de profil, noire tant qu'il crache, et le test du nez, qui l'écartait
 - Bloquant : le test des cheveux n'exigeait pas de trait, et ne lisait pas les vues de dos
+- Ouvre : rien
+
+### Passe 3 — 2026-12-25
+
+Commits : b6e3833..124472f + arbre de travail 039a3492f414
+- Bloquant : de trois quarts dos, la crête déchirée une image sur deux, son pied pris à l'autre pose et non sa pointe ; le test ne lisait pas ces deux directions
+- Bloquant : les yeux de Dark Bowser bruns dans 14, leur rouge perdu par la palette du GIF ; aucun test ne le regardait
 - Ouvre : rien

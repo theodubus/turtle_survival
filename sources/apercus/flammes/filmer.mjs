@@ -1,7 +1,6 @@
-// Filme le feu tel que le jeu le dessinera (T-0086, T-0091) : flammes.js et animations.js, sur le canvas de Chromium, depuis assets/. Lancé par
-// extraites.py :
+// Filme le feu tel que le jeu le dessinera (T-0086, T-0091) : flammes.js et animations.js, sur le canvas de Chromium. Lancé par extraites.py :
 //   node sources/apercus/flammes/filmer.mjs <scène.json> <sortie>
-// La scène : { largeur, hauteur, echelle, images, pas, bowsers }, chaque Bowser { dossier, souffle, serie, x, y, duree, graine }, dont `dossier`
+// La scène : { flammes, largeur, hauteur, echelle, images, pas, bowsers }, `flammes` étant le dossier de leur feuille et de leur table ; chaque Bowser { dossier, souffle, serie, x, y, duree, graine }, dont `dossier`
 // est celui de sa feuille et de sa table (chargerPersonnage), avec l'animation `souffle_de_feu`. Celle du geyser a aussi `sol`, l'échelle du sol
 // du jeu, qu'elle a pour fond ; `geysers`, [{ nom, x, y, premier, graine }], `premier` étant l'instant où il crache ; et `marcheurs`, [{ dossier,
 // animation, serie, x, y, vitesse }], en px par seconde. La sortie reçoit <n>.png, sur fond transparent s'il n'y a pas de sol, une image toutes
@@ -23,6 +22,7 @@ await page.route('**/*', (route) => {
     const chemin = decodeURIComponent(new URL(route.request().url()).pathname);
     if (chemin === '/') return route.fulfill({ contentType: 'text/html', body: '<!DOCTYPE html><canvas></canvas>' });
     const [, personnage] = chemin.match(/^\/personnage(\d+)\//) ?? [];
+    if (chemin.startsWith('/flammes/')) return route.fulfill({ contentType: TYPES[extname(chemin)], body: readFileSync(join(scene.flammes, chemin.split('/').pop())) });
     const ou = personnage === undefined ? join(RACINE, chemin) : join(dossiers[personnage], chemin.split('/').pop());
     return route.fulfill({ contentType: TYPES[extname(ou)], body: readFileSync(ou) });
 });
@@ -31,7 +31,7 @@ await page.goto('http://film.test/');
 const images = await page.evaluate(async ({ largeur, hauteur, echelle, images: total, pas, sol, bowsers, geysers, marcheurs, rangs }) => {
     const { chargerPersonnage, dessinerAnimation } = await import('/animations.js');
     const { dessinerGeyser, dessinerSouffles, dessinerTrou, gueuleDe, momentDuSouffle } = await import('/flammes.js');
-    const flammes = await chargerPersonnage('/assets/flammes');
+    const flammes = await chargerPersonnage('/flammes');
     const personnages = await Promise.all(rangs.map((k) => chargerPersonnage(`/personnage${k}`)));
     // le temps de la gueule ouverte d'un Bowser qui n'est pas encore dans assets/ vient avec lui
     for (const { gueules = {} } of personnages) for (const [nom, g] of Object.entries(gueules)) Object.assign(flammes.gueules[nom], g);

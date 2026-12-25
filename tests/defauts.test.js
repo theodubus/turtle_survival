@@ -1428,6 +1428,16 @@ describe('le chercheur de défauts des aperçus', () => {
                 // la crête finit de rattraper la tête aux deux premières (D-0169)
                 expect(changent.slice(2), `${nom}, ${d} : ${changent}`).toEqual([0, 0, 0, 0, 0]);
             }
+            // de trois quarts dos, on ne voit pas ses yeux : depuis la pointe de sa crête, elle et le haut de la carapace, d'un bloc, à quatre pixels du trait d'un pic près, que le classique
+            // change aussi. Une image sur deux, elle se déchirait
+            for (const [d, sens] of [['hd', 1], ['hg', -1]]) {
+                const blocs = instants(nom, d).slice(16, 24).map(({ l, pixels }) => {
+                    const pointe = pixels.findIndex((p) => p >= 0);
+                    return Array.from({ length: 36 * 34 }, (_, i) => pixels[pointe + Math.floor(i / 34) * l + sens * ((i % 34) - 26)]);
+                });
+                const changent = blocs.slice(1).map((n, t) => n.filter((p, i) => p !== blocs[t][i]).length);
+                expect(Math.max(...changent), `${nom}, ${d} : ${changent}`).toBeLessThanOrEqual(4);
+            }
         }
     });
 

@@ -216,8 +216,8 @@ def cote_a_cote(series, ecart=18):
     return images
 
 
-def ecrire(fichier, titre, images, fin=0):
-    """Le GIF, sous son titre, une seule palette pour toutes ses images ; fin : ms, la dernière tenue."""
+def ecrire(fichier, titre, images):
+    """Le GIF, sous son titre, une seule palette pour toutes ses images. La dernière ne se tient pas : tout s'y figeait (D-0182)."""
     larg = max(images[0].width + 2 * MARGE, min(TITRE, LARGEUR))
     titre = plier(titre, larg - 2 * MARGE, FB)
     entete = 34 + 19 * titre.count("\n")
@@ -234,9 +234,7 @@ def ecrire(fichier, titre, images, fin=0):
         planche.paste(p, (0, k * p.height))
     palette = planche.quantize(256, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     pages = [p.quantize(palette=palette, dither=Image.Dither.NONE) for p in pages]
-    durees = [IMAGE] * len(pages)
-    durees[-1] += fin
-    pages[0].save(os.path.join(OUT, f"{fichier}.gif"), save_all=True, append_images=pages[1:], duration=durees, loop=0, optimize=False)
+    pages[0].save(os.path.join(OUT, f"{fichier}.gif"), save_all=True, append_images=pages[1:], duration=IMAGE, loop=0, optimize=False)
     print(fichier, pages[0].size, len(pages), "images", os.path.getsize(os.path.join(OUT, f"{fichier}.gif")) // 1024, "Ko")
 
 
@@ -264,14 +262,14 @@ def dessiner(fichier, les_corps):
     elif fichier.startswith(("02", "03")):
         qui = "bowser" if fichier.startswith("02") else "dark"
         ou = {d: (c * 100, l * (115 if l > 0 else 95)) for d, (c, l) in ROSE.items()}
-        ecrire(fichier, TITRES[fichier], scene([(ou[d], souffleur(qui, d, les_corps[qui, d])) for d in HUIT], 1, [((x, y - 78 if y > 0 else y + 9), d) for d, (x, y) in ou.items()]), 500)
+        ecrire(fichier, TITRES[fichier], scene([(ou[d], souffleur(qui, d, les_corps[qui, d])) for d in HUIT], 1, [((x, y - 78 if y > 0 else y + 9), d) for d, (x, y) in ou.items()]))
     elif fichier.startswith("04"):
-        ecrire(fichier, TITRES[fichier], scene([((0, 0), souffleur("dark", "g", les_corps["dark", "aspire"], **ASPIRE))], 2), 500)
+        ecrire(fichier, TITRES[fichier], scene([((0, 0), souffleur("dark", "g", les_corps["dark", "aspire"], **ASPIRE))], 2))
     elif fichier.startswith("05"):
         haut, bas = (les_corps[q] for q in (("dark", "b"), ("bowser", "h")))
         milieu = SOUFFLE[0] + 1
         ecart = DUEL + haut[milieu][1][1] - bas[milieu][1][1]
-        ecrire(fichier, TITRES[fichier], scene([((0, 0), souffleur("dark", "b", haut, 45, retard=RETARD)), ((0, ecart), souffleur("bowser", "h", bas, 45))], 2), 500)
+        ecrire(fichier, TITRES[fichier], scene([((0, 0), souffleur("dark", "b", haut, 45, retard=RETARD)), ((0, ecart), souffleur("bowser", "h", bas, 45))], 2))
     else:
         ecrire(fichier, TITRES[fichier], cote_a_cote(
             [("le rocher en feu", [grandir(lire("rocher_en_feu", k), 2) for k in range(1, 7)], 3),
