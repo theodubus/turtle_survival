@@ -1,0 +1,53 @@
+// Filme le souffle de feu d'un Bowser tel que le jeu le dessinera (T-0086) : flammes.js et animations.js, sur le canvas de Chromium, depuis
+// assets/. Lancé par extraites.py :
+//   node sources/apercus/flammes/filmer.mjs <scène.json> <sortie>
+// La scène : { largeur, hauteur, echelle, images, pas, bowsers }, chaque Bowser { dossier, souffle, serie, x, y, duree, graine }, dont `dossier`
+// est celui de sa feuille et de sa table (chargerPersonnage), avec l'animation `souffle_de_feu`. La sortie reçoit <n>.png, sur fond transparent,
+// une image toutes les `pas` ms.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { extname, join, resolve } from 'node:path';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const RACINE = resolve(import.meta.dirname, '..', '..', '..');
+const TYPES = { '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
+const [, , fichier, sortie] = process.argv;
+const scene = JSON.parse(readFileSync(fichier, 'utf8'));
+const dossiers = [...new Set(scene.bowsers.map((b) => b.dossier))];
+
+const navigateur = await chromium.launch();
+const page = await navigateur.newPage();
+await page.route('**/*', (route) => {
+    const chemin = decodeURIComponent(new URL(route.request().url()).pathname);
+    if (chemin === '/') return route.fulfill({ contentType: 'text/html', body: '<!DOCTYPE html><canvas></canvas>' });
+    const [, personnage] = chemin.match(/^\/personnage(\d+)\//) ?? [];
+    const ou = personnage === undefined ? join(RACINE, chemin) : join(dossiers[personnage], chemin.split('/').pop());
+    return route.fulfill({ contentType: TYPES[extname(ou)], body: readFileSync(ou) });
+});
+page.on('pageerror', (erreur) => { throw erreur; });
+await page.goto('http://film.test/');
+const images = await page.evaluate(async ({ largeur, hauteur, echelle, images: total, pas, bowsers, rangs }) => {
+    const { chargerPersonnage, dessinerAnimation } = await import('/animations.js');
+    const { dessinerSouffles, gueuleDe, momentDuSouffle } = await import('/flammes.js');
+    const flammes = await chargerPersonnage('/assets/flammes');
+    const personnages = await Promise.all(rangs.map((k) => chargerPersonnage(`/personnage${k}`)));
+    // le temps de la gueule ouverte d'un Bowser qui n'est pas encore dans assets/ vient avec lui
+    for (const { gueules = {} } of personnages) for (const [nom, g] of Object.entries(gueules)) Object.assign(flammes.gueules[nom], g);
+    const canvas = Object.assign(document.querySelector('canvas'), { width: largeur * echelle, height: hauteur * echelle });
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    return Array.from({ length: total }, (_, i) => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const { personnage, souffle: nom, serie, x, y, duree, graine } of bowsers) {
+            const { corps, feu } = momentDuSouffle(flammes, nom, { serie, temps: i * pas, duree });
+            const ou = { x: x * echelle, y: y * echelle, echelle };
+            const lui = () => dessinerAnimation(ctx, personnages[personnage], 'souffle_de_feu', { serie, temps: corps, ...ou });
+            const flamme = () => dessinerSouffles(ctx, flammes, [{ nom, serie, temps: feu, duree, graine, ...ou }]);
+            for (const dessiner of gueuleDe(flammes, nom, serie).derriere ? [flamme, lui] : [lui, flamme]) dessiner();
+        }
+        return canvas.toDataURL('image/png').split(',')[1];
+    });
+}, { ...scene, bowsers: scene.bowsers.map((b) => ({ ...b, personnage: dossiers.indexOf(b.dossier) })), rangs: dossiers.map((_, k) => k) });
+await navigateur.close();
+mkdirSync(sortie, { recursive: true });
+images.forEach((image, i) => writeFileSync(join(sortie, `${i}.png`), Buffer.from(image, 'base64')));

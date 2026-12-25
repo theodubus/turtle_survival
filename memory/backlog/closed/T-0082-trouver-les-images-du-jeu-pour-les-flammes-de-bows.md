@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0082 — Trouver les images du jeu pour les flammes de Bowser et de Dark Bowser, en demandant l'accès aux sites qu'il faut
 
-> statut : ouvert · origine : D-0169 · besoin : B-0028 · après : T-0084 · lu : backlog@8c0a89e7
+> statut : fait · origine : D-0169 · besoin : B-0028 · après : T-0084 · lu : backlog@8c0a89e7 · ref : D-0177
 
 L'humain (D-0169) : « j'ai pas directement retrouvé les assets du jeu pour faire les flammes de bowser et dark bowser, tu saurais chercher ? Tu peux me demander des accès proxy ». Le souffle de feu du classique
 (06 de la planche 11) n'a pas ses flammes, et 08, 09 et 16 n'en ont pas non plus.
@@ -23,8 +23,10 @@ L'humain veut des variantes (D-0174) : vitesse, densité, direction, teintes, im
 Ses choix (D-0175, J-2026-12-24-AA) : la vitesse, la direction et les images du vrai jeu, partout ; pas encore décidés, la densité (A ou C), les teintes de chacun, et le vrai jeu ou un mélange, 1 ou 5, le 5 sans flammes au sol. La page `sources/apercus/flammes/README.md` ne montre plus que cela, 07 à 11,
 et la gueule reste grande ouverte tout le long du souffle, dans les huit directions des deux Bowser (J-2026-12-24-AB). Elle attend sa réponse (T-0084). Ensuite : son choix montré dans les huit directions, puis extrait.
 
+Son choix (D-0177) : le mélange 5 ; le 1 ne se jette pas. L'extraction est une tâche à part.
+
 ## Fait quand
 
 - [x] un relevé dit, pour chacun des deux Bowser, où sont ses flammes, avec l'adresse de la planche, ou ce qui a été cherché sans succès
-- [ ] ce qui se télécharge est montré à l'humain, qui dit quoi en extraire (C-0014@ff8d2779)
+- [x] ce qui se télécharge est montré à l'humain, qui dit quoi en extraire (C-0014@ff8d2779)
 - [x] ce que les flammes font dans le vrai jeu est relevé (leur mouvement, leur rythme, d'où elles partent), avec la source, et sert à l'aperçu montré à l'humain (D-0171)

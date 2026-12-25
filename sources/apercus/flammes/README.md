@@ -1,20 +1,16 @@
-# Les flammes des deux Bowser : le mélange 1 ou le 5, dans toutes les situations
+# Les flammes des deux Bowser
 
-**À dire : 1 ou 5.** Le même pour les deux Bowser, ou un chacun (D-0176) ; le duel, 14, montre aussi les deux cas mêlés.
+Choisi (D-0177) : le **jet nourri**, l'ancien mélange 5, pour les deux Bowser. Le **lance-flammes**, l'ancien 1, est gardé à côté.
 
-| | Ce qu'il fait |
-| --- | --- |
-| **1 · Lance-flammes** | 36 boules par seconde, petites à la gueule, qui grossissent, freinent et finissent en fumée, à 125 px |
-| **5 · Jet nourri** | 20 boules par seconde, petites à la gueule, qui grossissent et foncent, jusqu'à 105 px : du jaune à la braise pour Bowser, du violet clair au bleu nuit pour Dark Bowser |
+**À dire** :
 
-**Ce qui change depuis la dernière page** : le 5 de Dark Bowser ne passe plus au rose ni au pourpre. Il change toujours de couleur, du violet
-clair au violet, puis à l'indigo et au bleu nuit. Le reste des deux mélanges est le même.
+1. **15 à 17** : les flammes extraites vont-elles ?
+2. **18 à 21** : quels usages du lance-flammes garder ? Un, plusieurs, ou aucun.
 
-**Conseillé : 1**, le plus proche d'un vrai feu, et le plus dense dans les huit directions. Le 5 a pour lui d'être plus court et sans fumée : il
-cache moins ce qu'il y a derrière.
+<details>
+<summary><b>07 à 14 — les deux mélanges, avant le choix (déplier)</b></summary>
 
-Les aperçus 07 à 14 sont faits par `variantes.py`. Partout, la gueule reste grande ouverte tout le long du souffle, puis se referme une seule fois.
-Plus bas, 01 à 06 refont le vrai jeu, pour comparer.
+Le jet nourri y est « mélange 5 », le lance-flammes « mélange 1 ».
 
 ## De près : 07 et 08
 
@@ -60,6 +56,60 @@ De gauche à droite : 1 contre 1, 5 contre 5, puis un de chaque. Les deux souffl
 mélange, fumée du 1 ou bout foncé du 5 compris, y tient donc sur 45 px. Les boules les plus vieilles passent derrière, pour que la fumée de
 l'un ne cache pas le feu de l'autre.
 
+</details>
+
+## Extraites, comme le jeu les dessinera : 15 à 17
+
+Filmées dans un navigateur, avec le code du jeu (`flammes.js`) : les boules et les réglages des aperçus choisis, un autre hasard, comme d'un souffle à l'autre en jeu.
+Bowser vient d'`assets/bowser`, à son rythme à lui : selon la direction, le feu part un peu plus tôt ou un peu plus tard que dans 10. Dark Bowser, pas encore extrait, vient des frames de
+la planche 9. Une flamme coupée au bord l'est par le cadre de l'aperçu, pas dans le jeu.
+
+### 15 — Bowser, le jet nourri
+
+![Extrait : Bowser, le jet nourri, dans les huit directions](15-extrait-bowser-jet-nourri.gif)
+
+### 16 — Dark Bowser, le jet nourri
+
+![Extrait : Dark Bowser, le jet nourri, dans les huit directions](16-extrait-dark-bowser-jet-nourri.gif)
+
+### 17 — Le lance-flammes des deux Bowser, gardé à côté
+
+![Extrait : le lance-flammes des deux Bowser](17-extrait-lance-flammes.gif)
+
+## À quoi servirait le lance-flammes : 18 à 21
+
+Quatre propositions (D-0178) ; rien n'en est dans le jeu, ni décidé.
+
+### 18 — La fin du souffle
+
+![La fin du souffle : le jet nourri finit en lance-flammes et en fumée](18-usage-fin-du-souffle.gif)
+
+Le jet nourri, puis le lance-flammes sur la dernière demi-seconde, la gueule toujours grande ouverte. **Pour le joueur** : la fumée annonce que le souffle s'arrête.
+
+### 19 — La carapace-fusée
+
+![La carapace-fusée : le feu pousse Bowser, la fumée reste derrière](19-usage-carapace-fusee.gif)
+
+Bowser rentre dans sa carapace, le feu le pousse, et il finit sur son élan ; Dark Bowser roule en boule à pics. Le jet est ici plus court et plus lent que
+dans une gueule, pour ne pas se détacher de la carapace. **Pour le joueur** : une charge rapide, dont la traînée montre d'où il vient.
+
+### 20 — Le geyser de feu
+
+![Le geyser de feu : la fumée dit que le jet finit, et qu'on peut passer](20-usage-geyser.gif)
+
+Un piège au sol, qui crache par à-coups. Aucune planche n'a de trou : ceux-ci sont dessinés pour l'aperçu, très simples. **Pour le joueur** : la fumée dit
+quand passer, comme Bowser le fait ici.
+
+### 21 — Le grand souffle de Dark Bowser
+
+![Le grand souffle de Dark Bowser, à côté du jet nourri](21-usage-grand-souffle.gif)
+
+Après l'aspiration, le lance-flammes, sa fumée remplacée par le bleu nuit du jet nourri ; dessous, le jet nourri seul, pour comparer. **Pour le joueur** : un
+souffle plus dense et plus long après l'aspiration, sans l'air de s'éteindre.
+
+<details>
+<summary><b>01 à 06 — le vrai jeu, pour comparer (déplier)</b></summary>
+
 ## Le vrai jeu : 01 à 06
 
 Les mêmes que sur [leur page](../dark-bowser-combat/README.md), qui dit ce qui est mesuré sur le jeu et ce qui est choisi.
@@ -87,3 +137,5 @@ Les mêmes que sur [leur page](../dark-bowser-combat/README.md), qui dit ce qui 
 ### 06 — Les autres effets de la planche
 
 ![Les autres effets de la planche](../dark-bowser-combat/06-les-autres-effets.gif)
+
+</details>

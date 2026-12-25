@@ -9,6 +9,7 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, comme le jeu les jouera.
 
 - [Bowser, la planche 11](#bowser-la-planche-11)
+- [Les flammes des deux Bowser](#les-flammes-des-deux-bowser)
 - [La tortue](#la-tortue)
 - [Les ennemis d'origine](#les-ennemis-dorigine)
 - [La nourriture et le fantôme](#la-nourriture-et-le-fantôme)
@@ -67,6 +68,19 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 - [`rugit_bras_ecartes`](../sources/apercus/bowser-overworld/36-rugit-bras-ecartes.gif) · `version_1_h`, `version_1_b`, `version_2_h`, `version_2_b`, `gueule_ouverte_b` : accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
 - [`se_gonfle_et_se_tourne`](../sources/apercus/bowser-overworld/37-se-gonfle-et-se-tourne.gif) : de face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil
 - [`etale_se_redresse_et_boude`](../sources/apercus/bowser-overworld/38-etale-se-redresse-et-boude.gif) : étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
+
+## Les flammes des deux Bowser
+
+### `flammes`
+
+4 souffles de feu, 12 images de boule, chacune une seule fois. Joués par leur nom dans les huit directions par `flammes.js`.
+
+![flammes](flammes.gif)
+
+- [`bowser_jet_nourri`](../sources/apercus/flammes/10-bowser-huit-directions-melange-5.gif) : Bowser : le jet nourri, du jaune à la braise
+- [`dark_bowser_jet_nourri`](../sources/apercus/flammes/12-dark-bowser-huit-directions-melange-5.gif) : Dark Bowser : le jet nourri, du violet clair au bleu nuit
+- [`bowser_lance_flammes`](../sources/apercus/flammes/09-bowser-huit-directions-melange-1.gif) : Bowser : le lance-flammes, qui finit en fumée
+- [`dark_bowser_lance_flammes`](../sources/apercus/flammes/11-dark-bowser-huit-directions-melange-1.gif) : Dark Bowser : le lance-flammes, qui finit en fumée
 
 ## La tortue
 

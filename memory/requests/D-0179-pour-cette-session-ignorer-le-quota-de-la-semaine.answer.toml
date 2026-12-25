@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0179-pour-cette-session-ignorer-le-quota-de-la-semaine.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-25"
+canal = "conversation"
+citation = "Ignore le quota hebdo pour cette session"
+empreinte = "sha256:2a0d37ca469763d31e3eca2f6cb0c6a4284c4d98c16efd679b280b8c556e8511"

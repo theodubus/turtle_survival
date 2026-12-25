@@ -68,18 +68,19 @@ def tourner(axe, a):
 
 def jet(r, depart, axe, debut, fin, total, graine):
     """Par image, les boules à poser, la plus vieille d'abord : [(son âge, de 0 à 1, (image, son coin))]. debut et fin, en secondes : quand il
-    souffle. Une boule se voit d'abord à l'image du GIF qui suit sa naissance : si la gueule s'y referme déjà, elle ne naît pas."""
+    souffle. Une boule se voit d'abord à l'image du GIF qui suit sa naissance : si la gueule s'y referme déjà, elle ne naît pas. depart peut bouger : une
+    fonction du temps, qui dit où chaque boule naît ; elle n'y suit pas celui qui la crache."""
     hasard = random.Random(graine)
     vie = r["portee"] / r["vitesse"]
     nees = []
     t = debut
     while math.ceil(t / PAS - 1e-9) * PAS < fin - 1e-9:
         ecart, angle, taille = hasard.uniform(-r["ecart"], r["ecart"]), hasard.randrange(0, 360, 15), hasard.uniform(*r["tailles"])
-        nees.append((t, tourner(axe, ecart), angle, taille))
+        nees.append((t, depart(t) if callable(depart) else depart, tourner(axe, ecart), angle, taille))
         t += r["cadence"]
     images = [[] for _ in range(total)]
     for i in range(total):
-        for ne, (ax, ay), angle, taille in nees:
+        for ne, (x, y), (ax, ay), angle, taille in nees:
             u = (i * PAS - ne) / vie
             if not 0 <= u < 1:
                 continue
@@ -89,7 +90,7 @@ def jet(r, depart, axe, debut, fin, total, graine):
             voile = round(jeu.selon(r["voile"], loin) * 10) * 10
             if voile > 0:
                 im = boule(teinte, couleurs, round(jeu.selon(r["echelles"], loin) * taille * 50) * 2, angle, voile)
-                images[i].append((u, (im, (depart[0] + ax * d - im.width / 2, depart[1] + ay * d - r["monte"] * u * u - im.height / 2))))
+                images[i].append((u, (im, (x + ax * d - im.width / 2, y + ay * d - r["monte"] * u * u - im.height / 2))))
     return images
 
 
@@ -169,11 +170,11 @@ PORTEE_DUEL = 45   # px : où chaque souffle finit, comme dans 05 ; ils se renco
 DUELS = [(1, 1), (5, 5), (1, 5), (5, 1)]
 
 
-def empiler(rangees):
-    """Les rangées l'une sous l'autre, Bowser à la même place dans chacune, chacune sous sa légende : [(légende, images)]."""
+def empiler(rangees, marge=5):
+    """Les rangées l'une sous l'autre, Bowser à la même place dans chacune, chacune sous sa légende : [(légende, images)]. marge : px, à gauche et à droite."""
     boites = [[(x, y, x + im.width, y + im.height) for f in s for im, (x, y) in f] for _, s in rangees]
-    x0 = math.floor(min(b[0] for bs in boites for b in bs)) - 5
-    x1 = math.ceil(max(b[2] for bs in boites for b in bs)) + 5
+    x0 = math.floor(min(b[0] for bs in boites for b in bs)) - marge
+    x1 = math.ceil(max(b[2] for bs in boites for b in bs)) + marge
     total = max(len(s) for _, s in rangees)
     colonnes = []
     for (legende, s), bs in zip(rangees, boites):
@@ -201,7 +202,8 @@ def empiler(rangees):
 
 
 def ecrire(fichier, titre, images, fin=500):
-    """Le GIF, sous son titre : une seule palette, dont une place reste libre, que Pillow donne aux pixels qui ne changent pas."""
+    """Le GIF, sous son titre : une seule palette, dont une place reste libre, que Pillow donne aux pixels qui ne changent pas. Elle se choisit sur des
+    images entières : réduites de moitié, comme pour 07 à 14, elles perdaient le rouge des yeux de Dark Bowser."""
     larg = images[0].width + 2 * MARGE
     titre = plier(titre, larg - 2 * MARGE, FB)
     entete = 34 + 19 * titre.count("\n")
@@ -211,7 +213,7 @@ def ecrire(fichier, titre, images, fin=500):
         ImageDraw.Draw(t).multiline_text((MARGE, 8), titre, font=FB, fill=ENCRE, spacing=3)
         t.paste(im.convert("RGB"), (MARGE, entete))
         pages.append(t)
-    temoins = [pages[k * (len(pages) - 1) // 9].reduce(2) for k in range(10)]
+    temoins = [pages[k * (len(pages) - 1) // 9] for k in range(10)]
     planche = Image.new("RGB", (temoins[0].width, temoins[0].height * 10))
     for k, p in enumerate(temoins):
         planche.paste(p, (0, k * p.height))
