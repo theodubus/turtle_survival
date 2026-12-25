@@ -1,9 +1,11 @@
 # Les flammes des deux Bowser
 
-Choisi (D-0177) : le **jet nourri**, l'ancien mélange 5, pour les deux Bowser. Le **lance-flammes**, l'ancien 1, est gardé à côté, en attente d'un usage.
+Choisi (D-0177) : le **jet nourri**, l'ancien mélange 5, pour les deux Bowser. Le **lance-flammes**, l'ancien 1, est gardé à côté.
 
-**À dire : les flammes extraites, 15 à 17, vont-elles ?** Elles sont maintenant dans `assets/flammes`, et ces aperçus montrent ce que le jeu dessinera. Il ne
-s'en sert pas encore.
+**À dire** :
+
+1. **15 à 17** : les flammes extraites vont-elles ?
+2. **18 à 21** : quels usages du lance-flammes garder ? Un, plusieurs, ou aucun.
 
 <details>
 <summary><b>07 à 14 — les deux mélanges, avant le choix (déplier)</b></summary>
@@ -72,6 +74,37 @@ souffle à l'autre en jeu. Bowser vient d'`assets/bowser` ; Dark Bowser, pas enc
 ### 17 — Le lance-flammes des deux Bowser, gardé à côté
 
 ![Extrait : le lance-flammes des deux Bowser](17-extrait-lance-flammes.gif)
+
+## À quoi servirait le lance-flammes : 18 à 21
+
+Quatre propositions (D-0178) ; rien n'en est dans le jeu, ni décidé.
+
+### 18 — La fin du souffle
+
+![La fin du souffle : le jet nourri finit en lance-flammes et en fumée](18-usage-fin-du-souffle.gif)
+
+Le jet nourri, puis le lance-flammes sur la dernière demi-seconde, la gueule toujours grande ouverte. **Pour le joueur** : la fumée annonce que le souffle s'arrête.
+
+### 19 — La carapace-fusée
+
+![La carapace-fusée : le feu pousse Bowser, la fumée reste derrière](19-usage-carapace-fusee.gif)
+
+Bowser rentre dans sa carapace, le feu le pousse, et il finit sur son élan ; Dark Bowser roule en boule à pics. Le jet est ici plus court et plus lent que
+dans une gueule, pour ne pas se détacher de la carapace. **Pour le joueur** : une charge rapide, dont la traînée montre d'où il vient.
+
+### 20 — Le geyser de feu
+
+![Le geyser de feu : la fumée dit que le jet finit, et qu'on peut passer](20-usage-geyser.gif)
+
+Un piège au sol, qui crache par à-coups. Aucune planche n'a de trou : ceux-ci sont dessinés pour l'aperçu, très simples. **Pour le joueur** : la fumée dit
+quand passer, comme Bowser le fait ici.
+
+### 21 — Le grand souffle de Dark Bowser
+
+![Le grand souffle de Dark Bowser, à côté du jet nourri](21-usage-grand-souffle.gif)
+
+Après l'aspiration, le lance-flammes, sa fumée remplacée par le bleu nuit du jet nourri ; dessous, le jet nourri seul, pour comparer. **Pour le joueur** : un
+souffle plus dense et plus long après l'aspiration, sans l'air de s'éteindre.
 
 <details>
 <summary><b>01 à 06 — le vrai jeu, pour comparer (déplier)</b></summary>

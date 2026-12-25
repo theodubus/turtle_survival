@@ -14,6 +14,6 @@ Chaque titre dit ce qu'on voit (C-0019@7975822a). La page dit que ce sont des pr
 
 ## Fait quand
 
-- [ ] les quatre usages ont chacun leur aperçu animé sur la page des flammes, et un test vérifie qu'elle montre tous les aperçus
-- [ ] dans la fin du souffle et le grand souffle, la gueule reste grande ouverte tant que le feu sort, et un test le vérifie
+- [x] les quatre usages ont chacun leur aperçu animé sur la page des flammes, et un test vérifie qu'elle montre tous les aperçus
+- [x] dans la fin du souffle et le grand souffle, la gueule reste grande ouverte tant que le feu sort, et un test le vérifie
 - [ ] le lien de la page est donné à l'humain, avec la question : lesquels garder
