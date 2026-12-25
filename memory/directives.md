@@ -238,9 +238,3 @@ pour cause de doublon. Vaut pour toutes les planches, à l'extraction dans
 
 Il l'avait dit dans D-0149 (« je les validerai tous d'un coup ») et D-0152 (« quand le readme complet des appercus sera a jour »). Un seul lien, le README de la planche, où chaque aperçu est là dans sa dernière version, même quand un test attend
 encore sa réponse : la nouvelle version s'y montre, l'ancienne repliée dessous. C-0022@803b3c10 reste : seul ce qu'il a validé sort de la page ; la planche 9 se valide d'un coup, tout y reste donc jusque-là.
-
-## C-0026 — Session du 25/12 reprise vers 10 h 35 : le quota de la semaine ne limite pas le travail
-
-> statut : levée · levée-par : D-0179 · source : D-0179 · date : 2026-12-25
-
-> « Ignore le quota hebdo pour cette session »
