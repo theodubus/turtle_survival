@@ -5,7 +5,7 @@
 
 L'humain retient le 5 pour le souffle des deux Bowser, mais ne veut pas jeter le 1, qui lui plaît (D-0177). Il l'a écarté parce que sa fumée « donne une impression de feu qui s'éteint ». Il demande d'autres situations, du crachat ou non.
 
-Proposé par l'agent, là où un feu qui s'éteint a un sens (J-2026-12-25-E) ; rien n'est choisi :
+Proposé par l'agent, là où un feu qui s'éteint a un sens (J-2026-12-25-E) ; rien n'est choisi, l'humain veut les voir d'abord (D-0178, T-0087) :
 
 - **la fin du souffle** : le 5 tant qu'il crache, le 1 pour la dernière demi-seconde, quand il est à bout ; la fumée dit que le feu s'arrête ;
 - **la carapace-fusée** : le jet sort derrière Bowser quand il glisse dans sa carapace, ou derrière Dark Bowser qui fonce ; la fumée reste derrière lui, comme une traînée ;

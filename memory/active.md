@@ -20,5 +20,6 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 1. L'humain revient à la planche 9 (D-0177) : il juge toute sa page d'un coup (D-0149), et dit quoi en extraire (T-0065) ; L-0032 se
    clôt alors. Ses retours passent avant le reste.
-2. Les flammes : le mélange 5 retenu pour les deux Bowser, à extraire, le 1 à côté (T-0086, L-0036) ; à quoi servira le 1 : B-0046.
+2. Les flammes (L-0036) : le mélange 5 retenu pour les deux Bowser, à extraire, le 1 à côté (T-0086) ; quatre usages du 1 à montrer en
+   aperçus (T-0087, D-0178), que l'humain choisira (B-0046).
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.
