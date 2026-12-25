@@ -1,0 +1,118 @@
+// Joue le souffle de feu d'un Bowser par son nom (ADR-0010). Une flamme n'est
+// pas une suite d'images : ce sont des boules, crachées l'une après l'autre,
+// qui grossissent, changent de couleur et s'effacent en s'éloignant de la
+// gueule. assets/flammes a leurs images, et une table : `souffles`, le réglage
+// de chacun, et `gueules`, d'où il sort.
+//   const flammes = await chargerPersonnage('assets/flammes');
+//   const souffle = { nom: 'bowser_jet_nourri', serie: 'bd', duree: 1900, graine: 7 };
+//   dessinerSouffles(ctx, flammes, [{ ...souffle, temps: now() - debut, x, y }]);
+// serie est sa direction, ou `aspire_g` et `aspire_d` quand Dark Bowser crache
+// ce qu'il a aspiré. (x, y) est le point au sol de Bowser, celui
+// d'animations.js. Quand `gueuleDe` dit `derriere`, il cache sa gueule : les
+// flammes se dessinent avant lui.
+
+const AXES = { d: 0, bd: 45, b: 90, bg: 135, g: 180, hg: 225, h: 270, hd: 315 }; // degrés, l'axe y vers le bas
+const IMAGE = 1000 / 60; // ms : une image du jeu
+const TOURS = 24; // une boule est tournée d'un multiple de 360 / 24 degrés
+
+// Le n-ième nombre au hasard d'une graine, de 0 à 1, toujours le même : une
+// boule garde son angle d'une image à l'autre sans que rien ne la retienne
+// (mulberry32, dont l'état n'est qu'un compteur).
+function hasard(graine, n) {
+    const a = (graine + Math.imul(n + 1, 0x6d2b79f5)) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+}
+
+// La valeur d'une table [[px, valeur], …] en px, entre ses deux points voisins.
+function selon(table, px) {
+    const i = table.findIndex(([p]) => p >= px);
+    if (i < 0) return table[table.length - 1][1];
+    if (i === 0) return table[0][1];
+    const [[p0, v0], [p1, v1]] = [table[i - 1], table[i]];
+    return v0 + ((v1 - v0) * (px - p0)) / (p1 - p0);
+}
+
+function souffleDe(flammes, nom) {
+    const souffle = flammes.souffles[nom];
+    if (!souffle) throw new Error(`pas de souffle ${nom} : ${Object.keys(flammes.souffles).join(', ')}`);
+    return souffle;
+}
+
+// D'où sort un souffle : (x, y), compté depuis le point au sol de Bowser, et
+// s'il passe derrière lui.
+export function gueuleDe(flammes, nom, serie) {
+    const { departs, derriere } = flammes.gueules[souffleDe(flammes, nom).gueule];
+    if (!departs[serie]) throw new Error(`${nom} n'a pas de série ${serie} : ${Object.keys(departs).join(', ')}`);
+    const [x, y] = departs[serie];
+    return { x, y, derriere: derriere.includes(serie) };
+}
+
+// Le temps de l'animation du corps, `souffle_de_feu`, et celui du feu, à temps
+// ms du début, quand il souffle duree ms : la gueule grande ouverte se tient
+// aussi longtemps que le feu sort, ses dernières poses en boucle, puis se
+// referme. Le feu est négatif tant qu'elle s'ouvre.
+export function momentDuSouffle(flammes, nom, { serie, temps, duree }) {
+    const { gueule } = souffleDe(flammes, nom);
+    const ouverte = flammes.gueules[gueule].ouverte?.[serie];
+    if (!ouverte) throw new Error(`${nom}, ${serie} : l'animation de ${gueule} n'est pas dans assets/`);
+    const [debut, fin, tour] = ouverte;
+    const feu = temps - debut;
+    if (feu >= duree) return { corps: fin + feu - duree, feu };
+    return { corps: temps < fin ? temps : fin - tour + ((temps - fin) % tour), feu };
+}
+
+// Les boules d'un souffle à un instant, en ms depuis la première, la plus
+// vieille d'abord : { image, dx, dy }, l'image et son coin compté du milieu de
+// la boule ; (x, y), ce milieu, compté depuis le point au sol ; age, de 0 à 1 ;
+// echelle, angle en radians, et opacite. fini : plus rien ne vole. Il souffle
+// duree ms ; portee, plus courte, l'arrête où il rencontre quelque chose, tout
+// le souffle s'y resserrant. graine change le hasard d'un souffle à l'autre.
+// Une boule qui ne se verrait que sur une gueule qui se referme ne naît pas.
+export function souffleA(flammes, nom, { serie, temps, duree = Infinity, portee, graine = 0, tirage = hasard }) {
+    const s = souffleDe(flammes, nom);
+    const depart = gueuleDe(flammes, nom, serie);
+    const axe = (AXES[serie.split('_').pop()] * Math.PI) / 180;
+    const loin = portee ?? s.portee;
+    const [vie, pas] = [(1000 * loin) / s.vitesse, 1000 / s.cadence];
+    const derniere = Math.floor(Math.min(temps, duree - IMAGE) / pas + 1e-9);
+    const boules = [];
+    for (let n = Math.max(0, Math.floor((temps - vie) / pas + 1e-9) + 1); n <= derniere; n++) {
+        const age = Math.max(0, temps - n * pas) / vie;
+        const [ecart, tour, taille] = [0, 1, 2].map((k) => tirage(graine, 3 * n + k));
+        const vers = axe + s.ecart * (2 * ecart - 1);
+        const vole = loin * (s.frein ? (1 - Math.exp(-s.frein * age)) / (1 - Math.exp(-s.frein)) : age);
+        const px = age * s.etendue;
+        const [, image, dx, dy] = s.etapes.filter(([p]) => px >= p).pop();
+        boules.push({
+            image, dx, dy, age,
+            x: depart.x + Math.cos(vers) * vole,
+            y: depart.y + Math.sin(vers) * vole - s.monte * age * age,
+            echelle: selon(s.echelles, px) * (s.tailles[0] + (s.tailles[1] - s.tailles[0]) * taille),
+            angle: (-2 * Math.PI * Math.floor(tour * TOURS)) / TOURS,
+            opacite: selon(s.opacites, px),
+        });
+    }
+    return { boules, fini: temps >= Math.floor((duree - IMAGE) / pas + 1e-9) * pas + vie };
+}
+
+// Dessine des souffles, chacun { nom, serie, temps, x, y, echelle } et ce que
+// prend souffleA ; rend vrai quand tous sont finis. Ensemble, comme au duel,
+// leurs boules les plus vieilles passent derrière : la fumée de l'un ne cache
+// pas le feu de l'autre.
+export function dessinerSouffles(ctx, flammes, souffles) {
+    const vus = souffles.map(({ nom, x, y, echelle = 1, ...quand }) => ({ x, y, echelle, ...souffleA(flammes, nom, quand) }));
+    const boules = vus.flatMap(({ boules: siennes, ...ou }) => siennes.map((boule) => ({ boule, ...ou })));
+    for (const { boule: b, x, y, echelle } of boules.sort((u, v) => v.boule.age - u.boule.age)) {
+        const [sx, sy, largeur, hauteur] = flammes.images[b.image];
+        ctx.save();
+        ctx.globalAlpha *= b.opacite;
+        ctx.translate(x + b.x * echelle, y + b.y * echelle);
+        ctx.rotate(b.angle);
+        ctx.scale(b.echelle * echelle, b.echelle * echelle);
+        ctx.drawImage(flammes.feuille, sx, sy, largeur, hauteur, b.dx, b.dy, largeur, hauteur);
+        ctx.restore();
+    }
+    return vus.every(({ fini }) => fini);
+}

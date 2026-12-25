@@ -201,7 +201,8 @@ def empiler(rangees):
 
 
 def ecrire(fichier, titre, images, fin=500):
-    """Le GIF, sous son titre : une seule palette, dont une place reste libre, que Pillow donne aux pixels qui ne changent pas."""
+    """Le GIF, sous son titre : une seule palette, dont une place reste libre, que Pillow donne aux pixels qui ne changent pas. Elle se choisit sur des
+    images entières : réduites de moitié, comme pour 07 à 14, elles perdaient le rouge des yeux de Dark Bowser."""
     larg = images[0].width + 2 * MARGE
     titre = plier(titre, larg - 2 * MARGE, FB)
     entete = 34 + 19 * titre.count("\n")
@@ -211,7 +212,7 @@ def ecrire(fichier, titre, images, fin=500):
         ImageDraw.Draw(t).multiline_text((MARGE, 8), titre, font=FB, fill=ENCRE, spacing=3)
         t.paste(im.convert("RGB"), (MARGE, entete))
         pages.append(t)
-    temoins = [pages[k * (len(pages) - 1) // 9].reduce(2) for k in range(10)]
+    temoins = [pages[k * (len(pages) - 1) // 9] for k in range(10)]
     planche = Image.new("RGB", (temoins[0].width, temoins[0].height * 10))
     for k, p in enumerate(temoins):
         planche.paste(p, (0, k * p.height))

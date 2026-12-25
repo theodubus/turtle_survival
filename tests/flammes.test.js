@@ -1,0 +1,273 @@
+// Le souffle de feu des deux Bowser (T-0086, ADR-0010) : assets/flammes, la
+// recette qui le refait, et flammes.js, qui le joue par son nom.
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { serieDe } from '../animations.js';
+import { dessinerSouffles, gueuleDe, momentDuSouffle, souffleA } from '../flammes.js';
+import { lireGif } from '../outils/defauts.js';
+import { feuilleDeLaRecette } from '../outils/feuille.js';
+import { ecrirePng, lirePng } from '../outils/planches.js';
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
+const PLANCHES = join(RACINE, 'sources', 'planches');
+const APERCUS = join(RACINE, 'sources', 'apercus', 'flammes');
+const ASSET = join(RACINE, 'assets', 'flammes');
+const recette = JSON.parse(readFileSync(join(PLANCHES, 'flammes.json'), 'utf8'));
+const table = JSON.parse(readFileSync(join(ASSET, 'animations.json'), 'utf8'));
+const feuille = lirePng(readFileSync(join(ASSET, 'images.png')));
+const HUIT = ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg'];
+
+// Le hasard de Python (random.Random d'un texte, le Mersenne Twister), pour rejouer les tirages de l'aperçu : trois par boule, de 0 à 1.
+function tiragesDePython(texte) {
+    const octets = Buffer.from(texte);
+    const graine = Buffer.concat([octets, createHash('sha512').update(octets).digest()]);
+    const cle = [];
+    for (let fin = graine.length; fin > 0; fin -= 4) cle.push(graine.subarray(Math.max(0, fin - 4), fin).reduce((v, o) => v * 256 + o, 0));
+    const mt = [19650218];
+    for (let i = 1; i < 624; i++) mt.push((Math.imul(1812433253, mt[i - 1] ^ (mt[i - 1] >>> 30)) + i) >>> 0);
+    let [i, j] = [1, 0];
+    const suivant = () => { if (++i >= 624) [mt[0], i] = [mt[623], 1]; };
+    for (let k = Math.max(624, cle.length); k > 0; k--, suivant()) {
+        mt[i] = ((mt[i] ^ Math.imul(mt[i - 1] ^ (mt[i - 1] >>> 30), 1664525)) + cle[j] + j) >>> 0;
+        j = (j + 1) % cle.length;
+    }
+    for (let k = 623; k > 0; k--, suivant()) mt[i] = ((mt[i] ^ Math.imul(mt[i - 1] ^ (mt[i - 1] >>> 30), 1566083941)) - i) >>> 0;
+    mt[0] = 0x80000000;
+    let rang = 624;
+    const entier = () => {
+        if (rang === 624) {
+            for (let k = 0; k < 624; k++) {
+                const y = ((mt[k] & 0x80000000) | (mt[(k + 1) % 624] & 0x7fffffff)) >>> 0;
+                mt[k] = (mt[(k + 397) % 624] ^ (y >>> 1) ^ (y & 1 ? 0x9908b0df : 0)) >>> 0;
+            }
+            rang = 0;
+        }
+        let y = mt[rang++];
+        y ^= y >>> 11;
+        y ^= (y << 7) & 0x9d2c5680;
+        y ^= (y << 15) & 0xefc60000;
+        return (y ^ (y >>> 18)) >>> 0;
+    };
+    const reel = () => ((entier() >>> 5) * 67108864 + (entier() >>> 6)) / 2 ** 53;
+    const tour = () => {
+        let v = entier() >>> 27;
+        while (v >= 24) v = entier() >>> 27;
+        return (v + 0.5) / 24;
+    };
+    const tires = [];
+    return (_, n) => {
+        while (tires.length <= n) tires.push(reel(), tour(), reel());
+        return tires[n];
+    };
+}
+
+// Les pixels d'un souffle, posés au plus proche comme dans l'aperçu : Map de « x,y », depuis le point au sol, à [r, v, b, opacité].
+function peindre(boules) {
+    const pixels = new Map();
+    for (const b of boules) {
+        const [sx, sy, l, h] = table.images[b.image];
+        const demi = Math.ceil(Math.hypot(l, h) * b.echelle * 0.75);
+        const [cos, sin] = [Math.cos(b.angle) / b.echelle, Math.sin(b.angle) / b.echelle];
+        for (let y = Math.round(b.y) - demi; y <= b.y + demi; y++) {
+            for (let x = Math.round(b.x) - demi; x <= b.x + demi; x++) {
+                const [u, v] = [x + 0.5 - b.x, y + 0.5 - b.y];
+                const [i, j] = [Math.floor(u * cos + v * sin - b.dx), Math.floor(v * cos - u * sin - b.dy)];
+                if (i < 0 || j < 0 || i >= l || j >= h) continue;
+                const o = ((sy + j) * feuille.largeur + sx + i) * 4;
+                if (!feuille.pixels[o + 3]) continue;
+                const [r, w, c, a] = pixels.get(`${x},${y}`) ?? [0, 0, 0, 0];
+                const [p, q] = [b.opacite, 1 - b.opacite];
+                pixels.set(`${x},${y}`, [feuille.pixels[o] * p + r * q, feuille.pixels[o + 1] * p + w * q, feuille.pixels[o + 2] * p + c * q, p + a * q]);
+            }
+        }
+    }
+    return pixels;
+}
+
+// L'écart d'un pixel d'aperçu, 0xrrvvbb, à une couleur [r, v, b, opacité] posée sur le fond d'une case.
+const CASE = [226, 221, 209];
+const ecartDe = (p, c) => [p >> 16, (p >> 8) & 255, p & 255].reduce((t, v, k) => t + Math.abs(v - c[k] - (1 - c[3]) * CASE[k]), 0);
+
+describe('assets/flammes, le souffle de feu en boules et en réglages (ADR-0010)', () => {
+    it('la recette redonne, à l’octet, la feuille et la table versées dans assets', () => {
+        const refaite = feuilleDeLaRecette(recette, (fichier) => lirePng(readFileSync(join(PLANCHES, fichier))));
+        expect(refaite.table).toBe(readFileSync(join(ASSET, 'animations.json'), 'utf8'));
+        expect(ecrirePng(refaite.feuille).equals(readFileSync(join(ASSET, 'images.png')))).toBe(true);
+        expect(readdirSync(ASSET).sort()).toEqual(['animations.json', 'images.png']);
+    });
+
+    it('a le jet nourri des deux Bowser, que l’humain a choisi, et leur lance-flammes, gardé à côté (D-0177), dans les huit directions', () => {
+        expect(Object.keys(table.souffles)).toEqual(['bowser_jet_nourri', 'dark_bowser_jet_nourri', 'bowser_lance_flammes', 'dark_bowser_lance_flammes']);
+        for (const nom of Object.keys(table.souffles)) {
+            for (const serie of HUIT) expect(souffleA(table, nom, { serie, temps: 500 }).boules.length, `${nom} ${serie}`).toBeGreaterThan(5);
+        }
+    });
+
+    // Chaque souffle, rejoué avec les tirages de l'aperçu que l'humain a vu, contre son GIF, à l'échelle 1 : les huit Bowser y sont en rose des
+    // vents, et soufflent de 1 280 à 3 200 ms. On regarde devant sa gueule, à 20 px d'elle au moins, où son corps n'est plus.
+    it.each(Object.keys(table.souffles))('%s : ses boules ont les places, les tailles et les couleurs de l’aperçu choisi', (nom) => {
+        const { apercu, gueule } = table.souffles[nom];
+        const { images, largeur, hauteur } = lireGif(readFileSync(join(APERCUS, `${apercu}.gif`)));
+        const vues = [];
+        for (const { pixels, duree } of images) for (let k = 0; k < duree; k += 30) vues.push(pixels);
+        const tirages = Object.fromEntries(HUIT.map((d) => [d, tiragesDePython(`${gueule.split('_')[0]} ${d}`)]));
+        const feu = (serie, i) => [...peindre(souffleA(table, nom, { serie, temps: i * 30 - 1280, duree: 1920, tirage: tirages[serie] }).boules)]
+            .map(([ou, couleur]) => [...ou.split(',').map(Number), couleur]);
+        // où l'aperçu a posé Bowser vers la droite : là où ses flammes tombent le mieux
+        const temoin = feu('d', 80).filter(([, , c], k) => c[3] > 0.95 && k % 23 === 0);
+        let [mieux, sol] = [0, null];
+        for (let y = 60; y < hauteur - 60; y++) {
+            for (let x = 160; x < largeur - 160; x++) {
+                const n = temoin.reduce((t, [u, v, c]) => t + (ecartDe(vues[80][(y + v) * largeur + x + u], c) < 60), 0);
+                if (n > mieux) [mieux, sol] = [n, [x, y]];
+            }
+        }
+        for (const d of HUIT) {
+            const [dx, dy] = [d.endsWith('d') ? 0 : d.endsWith('g') ? -200 : -100, d.startsWith('h') ? -95 : d.startsWith('b') ? 115 : 0];
+            const [cx, cy] = [sol[0] + dx, sol[1] + dy];
+            const { x: gx, y: gy } = gueuleDe(table, nom, d);
+            const axe = [d.endsWith('d') - d.endsWith('g'), d.startsWith('b') - d.startsWith('h')];
+            const devant = (x, y) => ((x - gx) * axe[0] + (y - gy) * axe[1]) / Math.hypot(...axe) >= 20;
+            let [vus, justes, oublies] = [0, 0, 0];
+            for (let i = 50; i < 110; i += 12) {
+                const joues = feu(d, i).filter(([x, y]) => devant(x, y));
+                justes += joues.reduce((t, [x, y, c]) => t + (ecartDe(vues[i][(cy + y) * largeur + cx + x], c) < 90), 0);
+                vus += joues.length;
+                // et l'aperçu n'a pas de feu là où il n'en joue pas, à un pixel du bord près
+                const pleins = new Set(joues.flatMap(([x, y]) => [-1, 0, 1].flatMap((u) => [-1, 0, 1].map((v) => `${x + u},${y + v}`))));
+                for (let y = gy - 45; y <= gy + 45; y++) {
+                    for (let x = gx - 45; x <= gx + 45; x++) {
+                        if (devant(x, y) && !pleins.has(`${x},${y}`) && ecartDe(vues[i][(cy + y) * largeur + cx + x], [0, 0, 0, 0]) > 60) oublies++;
+                    }
+                }
+            }
+            expect(vus, d).toBeGreaterThan(5000);
+            expect([justes / vus > 0.9, oublies / vus < 0.01], `${nom} ${d} : ${justes} justes et ${oublies} oubliés sur ${vus}`).toEqual([true, true]);
+        }
+    }, 30_000);
+});
+
+// Un feu d'une boule toutes les 100 ms, qui vole 500 ms, sans hasard : au milieu de tout ce qui se tire.
+const petit = {
+    images: [[0, 0, 4, 6], [5, 0, 8, 8]],
+    gueules: { lui: { departs: { d: [10, -20], h: [0, -50], g: [-10, -20], aspire_g: [-12, -25] }, derriere: ['h'], ouverte: { d: [1000, 1500, 200] } } },
+    souffles: {
+        feu: {
+            gueule: 'lui', vitesse: 200, cadence: 10, portee: 100, ecart: 0.5, frein: 0, monte: 0, tailles: [0.5, 1.5], etendue: 50,
+            echelles: [[0, 1], [50, 2]], opacites: [[0, 1], [25, 1], [50, 0]], etapes: [[0, 0, -2, -3], [25, 1, -4, -4]],
+        },
+    },
+};
+const milieu = () => 0.5;
+const boulesA = (temps, reste = {}) => souffleA(petit, 'feu', { serie: 'd', temps, tirage: milieu, ...reste }).boules;
+
+describe('flammes.js : jouer un souffle par son nom', () => {
+    it('une boule part de la gueule, avance, grossit, change d’image et s’efface ; la plus vieille vient d’abord', () => {
+        expect(boulesA(-1)).toEqual([]);
+        expect(boulesA(0)).toEqual([{ image: 0, dx: -2, dy: -3, age: 0, x: 10, y: -20, echelle: 1, angle: -Math.PI, opacite: 1 }]);
+        const boules = boulesA(450);
+        expect(boules.map((b) => Math.round(b.age * 10))).toEqual([9, 7, 5, 3, 1]);
+        expect(boules.map((b) => Math.round(b.x))).toEqual([100, 80, 60, 40, 20]);
+        expect(boules.map((b) => b.image)).toEqual([1, 1, 1, 0, 0]);
+        expect([boules[0].echelle, boules[0].opacite].map((v) => Number(v.toFixed(3)))).toEqual([1.9, 0.2]);
+        // au bout de sa vie, elle n'est plus là
+        expect(boulesA(500)).toHaveLength(5);
+        expect(boulesA(500)[0].age).toBeCloseTo(0.8);
+    });
+
+    it('part dans sa direction, et de sa propre gueule quand il a aspiré', () => {
+        const [vers, aspire] = ['h', 'aspire_g'].map((serie) => boulesA(250, { serie })[0]);
+        expect([vers.x, vers.y].map((v) => Math.round(v) + 0)).toEqual([0, -100]);
+        expect([aspire.x, aspire.y].map(Math.round)).toEqual([-62, -25]);
+        expect(gueuleDe(petit, 'feu', 'h')).toEqual({ x: 0, y: -50, derriere: true });
+        expect(gueuleDe(petit, 'feu', 'd')).toEqual({ x: 10, y: -20, derriere: false });
+        for (const { departs } of Object.values(table.gueules)) {
+            for (const d of Object.keys(departs).filter((n) => n.endsWith('d'))) expect(departs[d.replace(/d$/, 'g')], d).toEqual([-departs[d][0], departs[d][1]]);
+        }
+        expect(table.gueules.dark_bowser.departs.aspire_g).toEqual([-42, -25]);
+    });
+
+    it('freine et monte quand le réglage le dit, et s’arrête où on l’arrête', () => {
+        const change = (r) => ({ ...petit, souffles: { feu: { ...petit.souffles.feu, ...r } } });
+        const a = (quoi, reste) => souffleA(quoi, 'feu', { serie: 'd', temps: 250, tirage: milieu, ...reste }).boules[0];
+        expect(a(change({ frein: 1.6 })).x).toBeCloseTo(10 + (100 * (1 - Math.exp(-0.8))) / (1 - Math.exp(-1.6)));
+        expect(a(change({ monte: 12 })).y).toBeCloseTo(-23);
+        // arrêté à 40 px : il va aussi vite, et tout ce qu'il devient y tient
+        const arrete = a(petit, { portee: 40, temps: 150 });
+        expect([arrete.age, arrete.x, arrete.image]).toEqual([0.75, 40, 1]);
+    });
+
+    it('aucune boule ne naît quand la gueule se referme, et le souffle finit avec la dernière', () => {
+        const vu = (temps, duree) => souffleA(petit, 'feu', { serie: 'd', temps, duree, tirage: milieu });
+        expect(vu(320, 310).boules).toHaveLength(3);   // née à 300, elle ne se verrait qu'à la fin
+        expect(vu(320, 330).boules).toHaveLength(4);
+        expect([699, 700].map((t) => vu(t, 310).fini)).toEqual([false, true]);
+        expect(vu(700, 310).boules).toEqual([]);
+        expect(vu(1e6).fini).toBe(false);
+    });
+
+    it('tire au hasard, le même pour une même graine, un autre pour une autre, dans les bornes du réglage', () => {
+        const de = (graine) => souffleA(petit, 'feu', { serie: 'd', temps: 60_000, duree: 60_000, graine }).boules;
+        expect(de(1)).toEqual(de(1));
+        expect(de(1)).not.toEqual(de(2));
+        const toutes = Array.from({ length: 200 }, (_, n) => souffleA(petit, 'feu', { serie: 'd', temps: n * 100, graine: 5 }).boules.at(-1));
+        const tailles = toutes.map((b) => b.echelle);
+        expect([Math.min(...tailles) >= 0.5, Math.min(...tailles) < 0.55, Math.max(...tailles) > 1.45, Math.max(...tailles) <= 1.5]).toEqual([true, true, true, true]);
+        expect(new Set(toutes.map((b) => Math.round((b.angle * 180) / Math.PI))).size).toBeGreaterThan(20);
+        const vers = Array.from({ length: 200 }, (_, n) => souffleA(petit, 'feu', { serie: 'd', temps: n * 100 + 99, graine: 5 }).boules.at(-1)).map((b) => Math.atan2(b.y + 20, b.x - 10));
+        expect([Math.min(...vers) >= -0.5, Math.min(...vers) < -0.4, Math.max(...vers) > 0.4, Math.max(...vers) <= 0.5]).toEqual([true, true, true, true]);
+    });
+
+    it('la gueule de Bowser reste grande ouverte tant que le feu sort, puis se referme une fois', () => {
+        const a = (temps, duree) => momentDuSouffle(petit, 'feu', { serie: 'd', temps, duree });
+        expect(a(400, 900)).toEqual({ corps: 400, feu: -600 });
+        expect(a(1450, 900)).toEqual({ corps: 1450, feu: 450 });
+        expect([1500, 1699, 1700, 1899].map((t) => a(t, 900).corps)).toEqual([1300, 1499, 1300, 1499]);
+        expect(a(1900, 900)).toEqual({ corps: 1500, feu: 900 });
+        expect(a(1200, 200)).toEqual({ corps: 1500, feu: 200 });
+        expect(() => momentDuSouffle(petit, 'feu', { serie: 'h', temps: 0, duree: 1 })).toThrow("l'animation de lui n'est pas dans assets/");
+        // dans assets/ : ses deux poses qui alternent, et pas une autre, d'un bout à l'autre de la fenêtre
+        const bowser = JSON.parse(readFileSync(join(RACINE, 'assets', 'bowser', 'animations.json'), 'utf8'));
+        for (const serie of HUIT) {
+            const { poses } = serieDe(bowser, 'souffle_de_feu', serie);
+            const [debut, fin, tour] = table.gueules.bowser.ouverte[serie];
+            const tenues = poses.map(([image, , , ms], k) => ({ image, ms, t: poses.slice(0, k).reduce((s, p) => s + p[3], 0) })).filter(({ t }) => t >= debut && t < fin);
+            expect(tenues.reduce((s, { ms }) => s + ms, 0), serie).toBe(fin - debut);
+            expect(new Set(tenues.map(({ image }) => image)).size, serie).toBe(2);
+            expect(tenues.slice(-2).reduce((s, { ms }) => s + ms, 0), serie).toBe(tour);
+            tenues.forEach(({ image }, k) => expect(image, `${serie}, pose ${k}`).toBe(tenues[k % 2].image));
+        }
+    });
+
+    it('dessine chaque boule à sa place, tournée, agrandie, effacée ; au duel, les plus vieilles des deux derrière', () => {
+        const appels = [];
+        const ctx = new Proxy({ globalAlpha: 0.5 }, {
+            get: (cible, nom) => (nom === 'globalAlpha' ? cible.globalAlpha : (...args) => appels.push([nom, ...args])),
+            set: (cible, nom, v) => { appels.push([nom, v]); return true; },
+        });
+        const feux = { ...petit, feuille: 'feuille' };
+        const un = { nom: 'feu', serie: 'd', temps: 0, x: 100, y: 200, echelle: 2, tirage: milieu };
+        expect(dessinerSouffles(ctx, feux, [un])).toBe(false);
+        expect(appels).toEqual([['save'], ['globalAlpha', 0.5], ['translate', 120, 160], ['rotate', -Math.PI], ['scale', 2, 2], ['drawImage', 'feuille', 0, 0, 4, 6, -2, -3, 4, 6], ['restore']]);
+        appels.length = 0;
+        dessinerSouffles(ctx, feux, [{ ...un, temps: 150 }, { ...un, temps: 200, x: 0, y: 0 }]);
+        const ages = appels.filter(([nom]) => nom === 'translate').map(([, x, y]) => (y === 160 ? (x - 120) / 200 : (x - 20) / 200));
+        expect(ages.map((a) => Number(a.toFixed(2)))).toEqual([0.4, 0.3, 0.2, 0.1, 0]);
+        expect(dessinerSouffles(ctx, feux, [{ ...un, temps: 5000, duree: 300 }])).toBe(true);
+    });
+
+    it('refuse un souffle ou une série inconnus, en disant ceux qu’il a', () => {
+        expect(() => souffleA(petit, 'glace', { serie: 'd', temps: 0 })).toThrow('pas de souffle glace : feu');
+        expect(() => souffleA(petit, 'feu', { serie: 'bd', temps: 0 })).toThrow('feu n\'a pas de série bd : d, h, g, aspire_g');
+    });
+
+    it('l’outil refuse une recette dont un souffle n’a pas de gueule, ou dont une étape n’a pas d’image', () => {
+        const refaire = (change) => () => feuilleDeLaRecette({ ...recette, souffles: { feu: { ...recette.souffles.bowser_jet_nourri, ...change } } }, () => lirePng(readFileSync(join(PLANCHES, 'flammes-atelier.png'))));
+        expect(refaire({ gueule: 'peach' })).toThrow('la gueule peach n\'est pas dans la recette');
+        expect(refaire({ etapes: [[0, 40, 0, 0]] })).toThrow('l\'image 40 n\'est pas dans la recette');
+        expect(refaire({})).toThrow('aucune animation ne joue l\'image 5');
+    });
+});

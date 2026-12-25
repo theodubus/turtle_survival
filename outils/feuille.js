@@ -11,7 +11,11 @@
 //   série est `{ boucle, poses }`, chaque pose [image, x, y, ms], suivie de 1
 //   si l'image se retourne : x et y, le coin de l'image compté depuis le point
 //   posé au sol, au milieu du personnage ; ou `{ miroir }`, le nom de la série
-//   dont elle est le retournement.
+//   dont elle est le retournement ;
+// - `gueules` et `souffles`, s'il crache du feu (ADR-0010, flammes.js) : d'où
+//   le feu sort, et le réglage de chaque souffle, par son nom. Ses `etapes`
+//   sont [px depuis la gueule, image, x, y], le coin de la boule compté depuis
+//   son milieu.
 import { boite, couleurDeFond, creerImage, decouper, detourer } from './planches.js';
 
 export const LARGEUR = 2048; // px : la feuille, au plus ; 4096 est la limite des canvas de vieux téléphones
@@ -74,7 +78,8 @@ export function ranger(images) {
 }
 
 // Refuse une série qui désigne une image ou une série absentes, ou dont une
-// pose ne dure pas ; et une image qu'aucune animation ne joue.
+// pose ne dure pas ; un souffle sans gueule, ou dont une étape n'a pas
+// d'image ; et une image qu'aucune animation ni aucun souffle ne joue.
 function verifier(recette) {
     const jouees = new Set();
     for (const [nom, { series }] of Object.entries(recette.animations)) {
@@ -91,19 +96,31 @@ function verifier(recette) {
             }
         }
     }
+    for (const [nom, { gueule, etapes }] of Object.entries(recette.souffles ?? {})) {
+        if (!recette.gueules?.[gueule]) throw new Error(`${nom} : la gueule ${gueule} n'est pas dans la recette`);
+        for (const [, image] of etapes) {
+            if (!recette.images[image]) throw new Error(`${nom} : l'image ${image} n'est pas dans la recette`);
+            jouees.add(image);
+        }
+    }
     const seule = recette.images.findIndex((_, i) => !jouees.has(i));
     if (seule >= 0) throw new Error(`aucune animation ne joue l'image ${seule}`);
 }
 
-// Les animations en JSON, une série par ligne : un changement se lit.
-function ecrireTable(images, animations) {
+// Les animations en JSON, une série par ligne, puis les gueules et les
+// souffles, un par ligne : un changement se lit.
+function ecrireTable(images, { animations, ...recette }) {
     const lignes = [];
     for (let i = 0; i < images.length; i += 12) lignes.push(`        ${images.slice(i, i + 12).map((r) => JSON.stringify(r)).join(',')}`);
     const blocs = Object.entries(animations).map(([nom, { apercu, titre, series }]) => {
         const corps = Object.entries(series).map(([serie, s]) => `            ${JSON.stringify(serie)}: ${JSON.stringify(s)}`);
         return `        ${JSON.stringify(nom)}: {"apercu": ${JSON.stringify(apercu)}, "titre": ${JSON.stringify(titre)}, "series": {\n${corps.join(',\n')}\n        }}`;
     });
-    return `{\n    "images": [\n${lignes.join(',\n')}\n    ],\n    "animations": {\n${blocs.join(',\n')}\n    }\n}\n`;
+    const feu = ['gueules', 'souffles'].filter((cle) => recette[cle]).map((cle) => {
+        const corps = Object.entries(recette[cle]).map(([nom, v]) => `        ${JSON.stringify(nom)}: ${JSON.stringify(v)}`);
+        return `,\n    "${cle}": {\n${corps.join(',\n')}\n    }`;
+    });
+    return `{\n    "images": [\n${lignes.join(',\n')}\n    ],\n    "animations": {${blocs.length ? `\n${blocs.join(',\n')}\n    ` : ''}}${feu.join('')}\n}\n`;
 }
 
 // Ce que l'outil écrit pour un personnage : la feuille, et la table de ses
@@ -111,5 +128,5 @@ function ecrireTable(images, animations) {
 export function feuilleDeLaRecette(recette, lire) {
     verifier(recette);
     const { feuille, places } = ranger(imagesDeLaRecette(recette, lire));
-    return { feuille, table: ecrireTable(places, recette.animations) };
+    return { feuille, table: ecrireTable(places, recette) };
 }

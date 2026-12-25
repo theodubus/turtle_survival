@@ -15,6 +15,6 @@ Pour s'y prendre :
 
 ## Fait quand
 
-- [ ] le mélange 5 de Bowser et celui de Dark Bowser se jouent par leur nom, dans les huit directions, et un test vérifie que leurs boules ont les places, les tailles et les couleurs de l'aperçu choisi
-- [ ] le mélange 1 est extrait à côté, sous son propre nom, et un test le vérifie de même
+- [x] le mélange 5 de Bowser et celui de Dark Bowser se jouent par leur nom, dans les huit directions, et un test vérifie que leurs boules ont les places, les tailles et les couleurs de l'aperçu choisi
+- [x] le mélange 1 est extrait à côté, sous son propre nom, et un test le vérifie de même
 - [ ] un aperçu fait depuis `assets/` est montré à l'humain, qui l'a validé (C-0014@ff8d2779)

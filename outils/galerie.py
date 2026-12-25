@@ -8,8 +8,9 @@
 # retournée, comme il le fera ; ailleurs, seules les directions stockées. Le rythme est celui de
 # la galerie : 100 ms par frame, sauf celui des aperçus validés ou du jeu (RYTHMES).
 # Un personnage dont les images tiennent sur une feuille (animations.json, ADR-0009) a un seul GIF, une case par animation,
-# et la liste de leurs noms, avec le lien de l'aperçu validé de chacune.
-import hashlib, json, os, re, sys
+# et la liste de leurs noms, avec le lien de l'aperçu validé de chacune. Le feu, des boules et des réglages (ADR-0010), a une case par
+# souffle, vers la droite, en boucle.
+import hashlib, json, math, os, random, re, sys
 from PIL import Image, ImageDraw, ImageFont
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +29,7 @@ FRAME = re.compile(r"^(?:(.+)_)?(\d+)\.(png|jpe?g)$")
 # personnage qui la nomme en toutes lettres, sinon au premier dont un préfixe la commence.
 PERSONNAGES = [
     ("Bowser, la planche 11", ["bowser"], []),
+    ("Les flammes des deux Bowser", ["flammes"], []),
     ("La tortue", ["player", "player_up", "player_death", "player_fantome", "eat_food", "boule"], []),
     ("Les ennemis d'origine", [], ["enemy"]),
     ("La nourriture et le fantôme", ["food", "fantome"], []),
@@ -37,7 +39,7 @@ PERSONNAGES = [
     ("Le wiggler", [], ["wiggler"]),
     ("Les blocs", [], ["bloc_"]),
 ]
-SOURCES = {"bowser": "bowser-overworld"}   # le dossier des aperçus d'un personnage en feuille
+SOURCES = {"bowser": "bowser-overworld", "flammes": "flammes"}   # le dossier des aperçus d'un personnage en feuille
 # Les animations dont le jeu retourne des directions, et la décision qui le dit : le koopa ne
 # stocke pas bg, g, hg, retournements de bd, d, hd (ADR-0008, D-0078) ; la montée sur le balai du
 # magikoopa ne stocke pas d, hg, bg (ADR-0008). Le wiggler stocke ses huit directions (ADR-0007) :
@@ -230,6 +232,57 @@ def mosaique(nom):
             "[toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html)."], ["", *lignes]
 
 
+def feu(nom):
+    """Le GIF des souffles de feu : chacun vers la droite, une seconde en boucle, agrandi deux fois, tel que flammes.js le joue ; et les lignes de la page."""
+    with open(os.path.join(ASSETS, nom, "animations.json")) as f:
+        table = json.load(f)
+    feuille = Image.open(os.path.join(ASSETS, nom, "images.png")).convert("RGBA")
+    images = [feuille.crop((x, y, x + l, y + h)) for x, y, l, h in table["images"]]
+    larg, haut, pas = 160, 90, 40   # px d'une case, avant d'agrandir ; ms par image
+
+    def selon(points, px):
+        for (p0, v0), (p1, v1) in zip(points, points[1:]):
+            if px <= p1:
+                return v0 + (v1 - v0) * (px - p0) / (p1 - p0)
+        return points[-1][1]
+
+    def boules(s, tirages, t):
+        """Les boules du souffle s à t secondes, la plus vieille d'abord : (image, son milieu depuis la gueule)."""
+        vie, vues = s["portee"] / s["vitesse"], []
+        for n, (ecart, angle, taille) in enumerate(tirages):
+            u = (t - n / s["cadence"]) % 1 / vie
+            if u >= 1:
+                continue
+            px, vers = u * s["etendue"], s["ecart"] * (2 * ecart - 1)
+            d = s["portee"] * ((1 - math.exp(-s["frein"] * u)) / (1 - math.exp(-s["frein"])) if s["frein"] else u)
+            _, image, dx, dy = [e for e in s["etapes"] if px >= e[0]][-1]
+            im, k = images[image], selon(s["echelles"], px) * (s["tailles"][0] + (s["tailles"][1] - s["tailles"][0]) * taille)
+            boule = Image.new("RGBA", (-2 * dx + 4, -2 * dy + 4))
+            boule.paste(im, (dx + boule.width // 2, dy + boule.height // 2))
+            boule = boule.resize([max(2, round(c * k)) for c in boule.size], Image.NEAREST).rotate(int(angle * 24) * 15, Image.NEAREST, expand=True)
+            boule.putalpha(boule.getchannel("A").point(lambda a, o=selon(s["opacites"], px): round(a * o)))
+            vues.append((u, boule, d * math.cos(vers), d * math.sin(vers) - s["monte"] * u * u))
+        return [v[1:] for v in sorted(vues, key=lambda v: -v[0])]
+
+    souffles = [(s, [[random.Random(f"{cle} {n} {k}").random() for k in range(3)] for n in range(s["cadence"])]) for cle, s in table["souffles"].items()]
+    pages = []
+    for i in range(1000 // pas):
+        toile = Image.new("RGBA", (2 * larg + 8, (2 * haut + 24) * len(souffles) + 4), FOND)
+        for k, ((s, tirages), cle) in enumerate(zip(souffles, table["souffles"])):
+            case = Image.new("RGBA", (larg, haut), CASE)
+            for boule, x, y in boules(s, tirages, i * pas / 1000):
+                case.alpha_composite(boule, (max(0, round(12 + x - boule.width / 2)), max(0, round(haut / 2 + y - boule.height / 2))))
+            toile.paste(case.resize((2 * larg, 2 * haut), Image.NEAREST), (4, 4 + k * (2 * haut + 24)))
+            ImageDraw.Draw(toile).text((6, 6 + 2 * haut + k * (2 * haut + 24)), cle, font=F, fill=ENCRE)
+        pages.append(toile.convert("RGB"))
+    q = pages[0].quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
+    q = [im.quantize(palette=q, dither=Image.NONE) for im in pages]
+    q[0].save(os.path.join(GALERIE, f"{nom}.gif"), save_all=True, append_images=q[1:], duration=pas, loop=0)
+    lignes = [f"- [`{cle}`](../sources/apercus/{SOURCES[nom]}/{s['apercu']}.gif) : {s['titre']}" for cle, s in table["souffles"].items()]
+    return [f"{len(souffles)} souffles de feu, {len(images)} images de boule, chacune une seule fois. Joués par leur nom dans les huit directions "
+            "par `flammes.js`."], ["", *lignes]
+
+
 def personnage(nom):
     for titre, noms, _ in PERSONNAGES:
         if nom in noms:
@@ -278,7 +331,7 @@ def main():
         en_feuille = os.path.exists(os.path.join(ASSETS, nom, "animations.json"))
         if en_feuille:
             genre, retournes = "feuille", []
-            tete, listes[nom] = mosaique(nom)
+            tete, listes[nom] = (feu if nom == "flammes" else mosaique)(nom)
         else:
             genre, nb, retournes = gif(nom)
         manifeste[nom] = empreinte(os.path.join(ASSETS, nom))

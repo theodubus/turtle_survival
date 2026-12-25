@@ -1612,6 +1612,7 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         ['flammes/13-dark-bowser-aspire-et-souffle', ['g', 'g']],
         // quatre duels côte à côte : les quatre Dark Bowser, de face, puis les quatre Bowser, de dos
         ['flammes/14-le-duel', ['b', 'b', 'b', 'b', 'h', 'h', 'h', 'h']],
+        ['flammes/16-extrait-dark-bowser-jet-nourri', ROSE],
     ])('%s : la gueule reste grande ouverte tout le long du souffle', (nom, directions) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', `${nom}.gif`)));
         // Pillow réunit les images pareilles qui se suivent : une pose se lit à son heure, pas à son rang

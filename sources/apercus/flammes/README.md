@@ -1,20 +1,14 @@
-# Les flammes des deux Bowser : le mélange 1 ou le 5, dans toutes les situations
+# Les flammes des deux Bowser
 
-**À dire : 1 ou 5.** Le même pour les deux Bowser, ou un chacun (D-0176) ; le duel, 14, montre aussi les deux cas mêlés.
+Choisi (D-0177) : le **jet nourri**, l'ancien mélange 5, pour les deux Bowser. Le **lance-flammes**, l'ancien 1, est gardé à côté, en attente d'un usage.
 
-| | Ce qu'il fait |
-| --- | --- |
-| **1 · Lance-flammes** | 36 boules par seconde, petites à la gueule, qui grossissent, freinent et finissent en fumée, à 125 px |
-| **5 · Jet nourri** | 20 boules par seconde, petites à la gueule, qui grossissent et foncent, jusqu'à 105 px : du jaune à la braise pour Bowser, du violet clair au bleu nuit pour Dark Bowser |
+**À dire : les flammes extraites, 15 à 17, vont-elles ?** Elles sont maintenant dans `assets/flammes`, et ces aperçus montrent ce que le jeu dessinera. Il ne
+s'en sert pas encore.
 
-**Ce qui change depuis la dernière page** : le 5 de Dark Bowser ne passe plus au rose ni au pourpre. Il change toujours de couleur, du violet
-clair au violet, puis à l'indigo et au bleu nuit. Le reste des deux mélanges est le même.
+<details>
+<summary><b>07 à 14 — les deux mélanges, avant le choix (déplier)</b></summary>
 
-**Conseillé : 1**, le plus proche d'un vrai feu, et le plus dense dans les huit directions. Le 5 a pour lui d'être plus court et sans fumée : il
-cache moins ce qu'il y a derrière.
-
-Les aperçus 07 à 14 sont faits par `variantes.py`. Partout, la gueule reste grande ouverte tout le long du souffle, puis se referme une seule fois.
-Plus bas, 01 à 06 refont le vrai jeu, pour comparer.
+Le jet nourri y est « mélange 5 », le lance-flammes « mélange 1 ».
 
 ## De près : 07 et 08
 
@@ -60,6 +54,28 @@ De gauche à droite : 1 contre 1, 5 contre 5, puis un de chaque. Les deux souffl
 mélange, fumée du 1 ou bout foncé du 5 compris, y tient donc sur 45 px. Les boules les plus vieilles passent derrière, pour que la fumée de
 l'un ne cache pas le feu de l'autre.
 
+</details>
+
+## Extraites, comme le jeu les dessinera : 15 à 17
+
+Filmées dans un navigateur, avec le code du jeu (`flammes.js`). Les mêmes boules et les mêmes réglages que les aperçus choisis ; seul le hasard change, comme il changera d'un
+souffle à l'autre en jeu. Bowser vient d'`assets/bowser` ; Dark Bowser, pas encore extrait, des frames de la planche 9.
+
+### 15 — Bowser, le jet nourri
+
+![Extrait : Bowser, le jet nourri, dans les huit directions](15-extrait-bowser-jet-nourri.gif)
+
+### 16 — Dark Bowser, le jet nourri
+
+![Extrait : Dark Bowser, le jet nourri, dans les huit directions](16-extrait-dark-bowser-jet-nourri.gif)
+
+### 17 — Le lance-flammes des deux Bowser, gardé à côté
+
+![Extrait : le lance-flammes des deux Bowser](17-extrait-lance-flammes.gif)
+
+<details>
+<summary><b>01 à 06 — le vrai jeu, pour comparer (déplier)</b></summary>
+
 ## Le vrai jeu : 01 à 06
 
 Les mêmes que sur [leur page](../dark-bowser-combat/README.md), qui dit ce qui est mesuré sur le jeu et ce qui est choisi.
@@ -87,3 +103,5 @@ Les mêmes que sur [leur page](../dark-bowser-combat/README.md), qui dit ce qui 
 ### 06 — Les autres effets de la planche
 
 ![Les autres effets de la planche](../dark-bowser-combat/06-les-autres-effets.gif)
+
+</details>
