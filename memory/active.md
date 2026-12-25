@@ -18,7 +18,7 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. Les flammes (L-0036) : tout est sur `sources/apercus/flammes/README.md`. L'humain dit quelle flamme pour chacun des deux Bowser, si Dark Bowser qui crache, corrigé, va, et si le
-   trou du geyser va (T-0092), ce qu'attendent T-0086 et T-0091.
+1. Les flammes (L-0036), les retours de l'humain (D-0182) : trois défauts de Dark Bowser de côté (T-0093), l'entre-deux extrait pour les deux Bowser et la page refaite avec lui
+   seul (T-0094), une variante du geyser au dégradé plus doux (T-0095). Il jugera le tout (T-0086).
 2. La planche 9 : il répondra ensuite sur toute sa page (D-0149), et dira quoi en extraire (T-0065) ; L-0032 se clôt alors.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.

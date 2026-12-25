@@ -22,6 +22,8 @@ Il n'a rien repris des flammes elles-mêmes, sans dire qu'elles vont : le lui de
 
 Le rythme est corrigé (J-2026-12-25-O) : sur 18 et 19, Dark Bowser a celui de Bowser dans `assets/bowser`, direction par direction. Il attend que l'humain juge 17 à 19 (T-0092).
 
+Le 25 décembre, l'humain a gardé l'entre-deux à la place du jet nourri (D-0182) : T-0094 l'extrait, T-0093 corrige Dark Bowser. Sa dernière case attend qu'il juge le tout.
+
 ## Fait quand
 
 - [x] le mélange 5 de Bowser et celui de Dark Bowser se jouent par leur nom, dans les huit directions, et un test vérifie que leurs boules ont les places, les tailles et les couleurs de l'aperçu choisi

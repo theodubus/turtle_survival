@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0091 — Le geyser de feu, gardé par l'humain, entre dans assets/ ; 18 et 19 quittent la page des flammes
 
-> statut : bloqué · origine : J-2026-12-25-L · besoin : B-0046 · lu : backlog@d7eb1446
+> statut : fait · origine : J-2026-12-25-L · besoin : B-0046 · lu : backlog@d7eb1446 · ref : D-0182
 
 L'humain (D-0180) : « 18 19 on peut oublier » ; « 20 geyser : j'aime beaucoup, on garde ça ».
 
@@ -13,5 +13,5 @@ Fait le 25 décembre (J-2026-12-25-O, ADR-0011@ebbf7895) ; il attend que l'humai
 ## Fait quand
 
 - [x] le geyser se joue par son nom depuis `assets/`, par à-coups, et un test le vérifie
-- [ ] son trou a été montré à l'humain, qui l'a validé
+- [x] son trou a été montré à l'humain, qui l'a validé
 - [x] la page des flammes ne montre plus 18 ni 19, et ses numéros se suivent
