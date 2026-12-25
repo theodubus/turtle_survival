@@ -17,3 +17,10 @@ Commits : c6ee6f4..3291ae6
 - Bloquant : le test de la gueule ne regardait que le corps ; un feu qui sort encore après qu'elle s'est refermée passait, en 18 et 21
 - Bloquant : le test des boules cherchait le sol là où le feu tombe le mieux ; une gueule trop basse partout passait
 - Ouvre : rien
+
+### Passe 2 — 2026-12-25
+
+Commits : af6b9ae..7ec0f72
+- Bloquant : la narine de Dark Bowser, de profil, noire tant qu'il crache, et le test du nez, qui l'écartait
+- Bloquant : le test des cheveux n'exigeait pas de trait, et ne lisait pas les vues de dos
+- Ouvre : rien

@@ -3,8 +3,9 @@
 **À dire** (D-0180) :
 
 1. **Laquelle pour Bowser, laquelle pour Dark Bowser ?** Le jet nourri, le choix retenu ; le lance-flammes ; ou l'entre-deux, le lance-flammes sans sa fumée. Les trois
-   sont côte à côte de 07 à 16.
-2. **Dark Bowser qui crache**, corrigé : ses cheveux, son nez, et le moment où il commence (18 et 19). Est-ce bon ?
+   sont côte à côte en 07, 08, 15 et 16, et l'une après l'autre dans les huit directions, de 09 à 14.
+2. **Dark Bowser qui crache**, corrigé (18 et 19). Ses cheveux ne mordent plus sa carapace. Son nez était bien déformé, de profil : sa narine était noire, et des pixels de son bord
+   noirs, gris ou trop clairs. Et il commence en même temps que Bowser. Est-ce bon ?
 3. **Le geyser** (20) : le trou dans le sol te va-t-il ?
 
 ## Les trois flammes, de près : 07 et 08

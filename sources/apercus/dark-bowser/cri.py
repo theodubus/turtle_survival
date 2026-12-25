@@ -51,6 +51,7 @@ AUTOUR = 9         # px : où chercher la place de la crête, autour du milieu d
 CORNE = 6          # px autour de la crinière
 TROU = 8           # pixels
 NEZ = 12           # px : la largeur du nez
+NARINE = (115, 65, 0)   # chez le classique
 FENTE = {"d": 6}   # px ; 4 ailleurs
 BRUN = (90, 65, 57)   # le brun le plus sombre du visage
 # Ce que la mèche du fond du classique cachait de sa carapace (T-0090) : repeinte en noir, elle y laissait un pavé que rien ne séparait de la crête. Sur la planche (g08a, 4),
@@ -255,6 +256,10 @@ class Peintre(poing.Peintre):
         """L'image du classique de la pose k, dans cette direction, aux couleurs de Dark Bowser, sa crête en retard de retard px."""
         # de profil aussi, le visage n'a que ses couleurs : sans cela, la narine et le bord du nez avaient de deux à neuf pixels noirs, gris ou trop clairs, jamais les mêmes (T-0090)
         t = poing.demasquer(im, self.recolorer(im), direction in VISAGE)
+        if direction in VISAGE:   # et le plus sombre de ses bruns, la narine et l'ombre du bout du nez, y est brun, comme debout ; ailleurs, il borde la gueule, et peut être noir
+            museau = poing.visage(im)
+            bout = museau & des_couleurs(im, [NARINE]) & (np.arange(im.shape[1]) >= nez(museau)[0])
+            t[bout & des_couleurs(t, poing.SOMBRES)] = (*poing.VISAGE[NARINE][0], 255)
         crin, yeux = poing.criniere(im), des_couleurs(t, poing.OEIL)
         for c, q in SEULES.items():
             t[des_couleurs(im, [c]) & ~yeux, :3] = q
@@ -314,7 +319,7 @@ class Peintre(poing.Peintre):
     def pose(self, direction, k, retard=0):
         """La pose k du souffle, peinte, sa crête en retard de retard px ; l'image du classique ; et sa place."""
         im, place = classique(direction, k)
-        cle = SERIES[direction]["poses"][k][0], direction, retard
+        cle = k, direction, retard
         if cle not in self.peintes:
             self.peintes[cle] = self.peindre(im, direction, retard, k)
         return self.peintes[cle], im, place

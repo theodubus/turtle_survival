@@ -1689,7 +1689,7 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     it.each([
         // la fumée est grise chez l'un, d'un gris violet chez l'autre, un peu plus rouge que verte, quand le bleu nuit est plus vert que rouge
         ['07-bowser-trois-flammes', 'de la braise', ([r, v, b]) => r > 130 && r < 235 && v < 50 && b < 30, ([r, v, b]) => r < 130 && r - b < 40],
-        ['08-dark-bowser-trois-flammes', 'du bleu nuit', ([r, v, b]) => b > 60 && b < 130 && r < 0.45 * b && v < 0.6 * b, ([r, v, b]) => b < 110 && r - v >= 4 && b < 1.7 * r],
+        ['08-dark-bowser-trois-flammes', 'du bleu nuit', ([r, v, b]) => b > 60 && b < 130 && r < 0.45 * b && v < 0.6 * b, ([r, v, b]) => b < 110 && r - v >= 6 && b < 1.55 * r],
     ])('%s : l’entre-deux finit comme le jet nourri, avec %s, et sans la fumée du lance-flammes (D-0180)', (nom, _, bout, fumee) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
         const bowsers = corpsDebout(gif.images[0].pixels, gif.largeur);

@@ -1314,7 +1314,7 @@ describe('le chercheur de défauts des aperçus', () => {
 
     // « un problème au niveau du chevauchement des cheveux avec carapace en crachant du feu et ça je suis sûr » (D-0180) : la mèche du fond du classique,
     // repeinte en noir, mordait la carapace
-    it('en 09 et 16, la crête et la carapace ne se mordent plus : de profil, aucun pavé noir entre elles ; de trois quarts face, un trait et pas plus entre la corne et la carapace (D-0180)', () => {
+    it('en 09 et 16, la crête et la carapace ne se mordent plus : de profil, aucun pavé noir entre elles ; de trois quarts face, un trait et pas plus entre la corne et la carapace ; de dos, un trait aussi (D-0180)', () => {
         const rouges = new Set([0xff0000, 0xc50000, 0x940000]);
         const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52]);
         const bruns = new Set([0x312018, 0x5a4139, 0x6a5241, 0x8b6a52]);
@@ -1335,6 +1335,11 @@ describe('le chercheur de défauts des aperçus', () => {
                     for (let x = x0 - 26; x < x0 - 2; x++) paves += [-1, 0, 1].every((j) => [-1, 0, 1].every((i) => TRAITS.has(pixels[(y + j) * l + x + i])));
                 }
                 expect(paves, `${nom}, d, image ${t + 4}`).toBeLessThanOrEqual(4);
+                // quand il rugit, le rebord gris de la carapace remonte contre le trait de la crête, sur au moins huit rangées ; il n'y en avait qu'une
+                if (t < 13 || t > 20) return;
+                const rangees = Array.from({ length: y1 - y0 + 11 }, (_, j) => y0 - 8 + j)
+                    .filter((y) => Array.from({ length: 24 }, (_, i) => y * l + x0 - 26 + i).some((i) => pixels[i] === 0x627b83 && TRAITS.has(pixels[i + 1])));
+                expect(rangees.length, `${nom}, d, image ${t + 4}, le rebord`).toBeGreaterThanOrEqual(8);
             });
             // quand il rugit, la gueule grande ouverte
             instants(nom, 'bd').slice(15, 24).forEach((im, t) => {
@@ -1346,13 +1351,35 @@ describe('le chercheur de défauts des aperçus', () => {
                 const haut = Math.min(...corne.map((i) => Math.floor(i / l)));
                 const noirs = [4, 5, 6].map((v) => {
                     let i = Math.min(...corne.filter((q) => Math.floor(q / l) === haut + v)) - 1;
-                    while (bruns.has(pixels[i])) i--;
+                    let ombre = 0;
+                    while (bruns.has(pixels[i])) ombre += pixels[i--] === 0x312018;
                     let n = 0;
                     while (TRAITS.has(pixels[i - n])) n++;
-                    return n;
+                    return [n, n + ombre];
                 });
-                expect(Math.max(...noirs), `${nom}, bd, image ${t + 16} : ${noirs}`).toBeLessThanOrEqual(1);   // de 3 à 5 pixels de noir
+                expect(Math.max(...noirs.map(([n]) => n)), `${nom}, bd, image ${t + 16} : ${noirs}`).toBeLessThanOrEqual(1);   // de 3 à 5 pixels de noir
+                expect(Math.min(...noirs.map(([, trait]) => trait)), `${nom}, bd, image ${t + 16}, le trait, noir ou du brun le plus sombre de la corne`).toBeGreaterThanOrEqual(1);
             });
+            // de dos et de trois quarts dos, un trait entre le noir de la crête et ce que la carapace a de clair, ses pics et son rebord ; et rien de gris au pied de la
+            // crête, où il restait jusqu'à cinq points quand il se cabre
+            const clairs = new Set([0x627b83, 0x94a4ac, 0xbdc5cd, 0xe6e6e6, 0xffffff, ...beiges]);
+            for (const d of ['h', 'hd']) {
+                instants(nom, d).slice(3, 28).forEach(({ l, pixels }, t) => {
+                    const pointe = pixels.findIndex((p) => p >= 0);
+                    const [px, py] = [pointe % l, Math.floor(pointe / l)];
+                    let [colles, gris] = [0, 0];
+                    for (let y = py + 1; y < py + 26; y++) {
+                        for (let x = Math.max(1, px - 18); x < Math.min(l - 1, px + 18); x++) {
+                            const i = y * l + x;
+                            colles += pixels[i] === 0x202020 && [i - 1, i + 1, i + l].some((v) => clairs.has(pixels[v]));
+                            gris += pixels[i] === 0x4a4a4a && [-1, 0, 1].every((j) => [-1, 0, 1].every((k) => TRAITS.has(pixels[i + j * l + k])));
+                        }
+                    }
+                    // de dos, la crête de la planche touche une fois la pique du milieu, à trois pixels
+                    expect(colles, `${nom}, ${d}, image ${t + 4}`).toBeLessThanOrEqual(d === 'h' ? 3 : 0);
+                    if (d === 'hd') expect(gris, `${nom}, ${d}, image ${t + 4}, des points gris`).toBeLessThanOrEqual(1);
+                });
+            }
         }
     });
 
@@ -1368,7 +1395,11 @@ describe('le chercheur de défauts des aperçus', () => {
         for (const d of ['d', 'bd']) {
             const nez = souffleClassique(d).map((im) => {
                 const [tache, x, y] = bout(im, new Set(tons.keys()));
-                return tache.map((i) => [(i % im.l) - x, Math.floor(i / im.l) - y, tons.get(im.pixels[i])]).filter(([u, v]) => u > -12 && v < 12);
+                // et la narine, le plus sombre de ses bruns, au milieu des autres : noire tant qu'il crachait
+                const brun = (i) => im.pixels[i] === 0x734100;
+                const narine = [...im.pixels.keys()].filter((i) => brun(i) && [i - 1, i + 1, i - im.l, i + im.l].every((v) => tons.has(im.pixels[v]) || brun(v)));
+                return [...tache.map((i) => [i, tons.get(im.pixels[i])]), ...narine.map((i) => [i, [0x6a5241, 0x5a4139]])]
+                    .map(([i, permises]) => [(i % im.l) - x, Math.floor(i / im.l) - y, permises]).filter(([u, v]) => u > -12 && v < 12);
             });
             for (const nom of VARIANTES) {
                 instants(nom, d).slice(3, 28).forEach((im, t) => {
