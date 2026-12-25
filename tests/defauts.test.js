@@ -1312,6 +1312,74 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    // « un problème au niveau du chevauchement des cheveux avec carapace en crachant du feu et ça je suis sûr » (D-0180) : la mèche du fond du classique,
+    // repeinte en noir, mordait la carapace
+    it('en 09 et 16, la crête et la carapace ne se mordent plus : de profil, aucun pavé noir entre elles ; de trois quarts face, un trait et pas plus entre la corne et la carapace (D-0180)', () => {
+        const rouges = new Set([0xff0000, 0xc50000, 0x940000]);
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52]);
+        const bruns = new Set([0x312018, 0x5a4139, 0x6a5241, 0x8b6a52]);
+        // le coin de son œil, le plus en arrière, et sa dernière rangée
+        const regard = ({ l, pixels }) => {
+            const ou = [...pixels].flatMap((p, i) => (rouges.has(p) ? [[i % l, Math.floor(i / l)]] : []));
+            const x = Math.min(...ou.map((q) => q[0]));
+            const rangees = ou.filter((q) => q[0] < x + 6).map((q) => q[1]);
+            return [x, Math.min(...rangees), Math.max(...rangees)];
+        };
+        for (const nom of VARIANTES) {
+            instants(nom, 'd').slice(3, 28).forEach((im, t) => {
+                const { l, pixels } = im;
+                const [x0, y0, y1] = regard(im);
+                // les pixels du pavé : ceux que huit autres traits entourent, derrière la corne, à la hauteur de l'œil. Il y en avait de 8 à 19
+                let paves = 0;
+                for (let y = y0; y <= y1 + 2; y++) {
+                    for (let x = x0 - 26; x < x0 - 2; x++) paves += [-1, 0, 1].every((j) => [-1, 0, 1].every((i) => TRAITS.has(pixels[(y + j) * l + x + i])));
+                }
+                expect(paves, `${nom}, d, image ${t + 4}`).toBeLessThanOrEqual(4);
+            });
+            // quand il rugit, la gueule grande ouverte
+            instants(nom, 'bd').slice(15, 24).forEach((im, t) => {
+                const { l, pixels } = im;
+                const [x0, y0] = regard(im);
+                const milieuDe = (tache) => [tache.reduce((n, i) => n + (i % l), 0) / tache.length - x0, tache.reduce((n, i) => n + Math.floor(i / l), 0) / tache.length - y0];
+                const corne = taches(l, [...pixels].flatMap((p, i) => (beiges.has(p) ? [i] : []))).filter((q) => q.length >= 12)
+                    .find((q) => { const [u, v] = milieuDe(q); return u > -14 && u < -3 && v > -9 && v < 3; });
+                const haut = Math.min(...corne.map((i) => Math.floor(i / l)));
+                const noirs = [4, 5, 6].map((v) => {
+                    let i = Math.min(...corne.filter((q) => Math.floor(q / l) === haut + v)) - 1;
+                    while (bruns.has(pixels[i])) i--;
+                    let n = 0;
+                    while (TRAITS.has(pixels[i - n])) n++;
+                    return n;
+                });
+                expect(Math.max(...noirs), `${nom}, bd, image ${t + 16} : ${noirs}`).toBeLessThanOrEqual(1);   // de 3 à 5 pixels de noir
+            });
+        }
+    });
+
+    // « une petite déformation au niveau du nez en crachant du feu » (D-0180) : de profil, la narine et le bord du nez avaient de 2 à 9 pixels noirs, gris ou trop clairs,
+    // pas aux mêmes places d'une image à l'autre
+    it('en 09 et 16, de profil et de trois quarts face, chaque pixel du nez du classique a sa couleur chez Dark Bowser, narine et bord compris (D-0180)', () => {
+        const tons = new Map([[0xf6e6ac, [0xcdbdac]], [0xe6bd6a, [0xb49c8b]], [0xcd9439, [0xa4836a]], [0x9c6210, [0x8b6a52, 0x6a5241]]]);
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52]);
+        const bout = ({ l, pixels }, couleurs) => {
+            const tache = taches(l, [...pixels].flatMap((p, i) => (couleurs.has(p) ? [i] : []))).sort((a, b) => b.length - a.length)[0];
+            return [tache, Math.max(...tache.map((i) => i % l)), Math.min(...tache.map((i) => Math.floor(i / l)))];
+        };
+        for (const d of ['d', 'bd']) {
+            const nez = souffleClassique(d).map((im) => {
+                const [tache, x, y] = bout(im, new Set(tons.keys()));
+                return tache.map((i) => [(i % im.l) - x, Math.floor(i / im.l) - y, tons.get(im.pixels[i])]).filter(([u, v]) => u > -12 && v < 12);
+            });
+            for (const nom of VARIANTES) {
+                instants(nom, d).slice(3, 28).forEach((im, t) => {
+                    const [, x, y] = bout(im, beiges);
+                    const faux = (n, dx, dy) => n.filter(([u, v, permises]) => !permises.includes(im.pixels[(y + dy + v) * im.l + x + dx + u])).length;
+                    expect(Math.min(...nez.flatMap((n) => [-1, 0, 1].flatMap((dx) => [-2, -1, 0, 1, 2].map((dy) => faux(n, dx, dy))))), `${nom}, ${d}, image ${t + 4}`).toBe(0);
+                });
+            }
+        }
+    });
+
     it('en 09 et 16, de face, son ventre ne gonfle plus avant le cri : sa largeur reste celle de la pose neutre, comme chez le classique (D-0165)', () => {
         const ventre = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
         // la plus grande largeur du ventre, d'un seul tenant autour du milieu, sur ses huit dernières rangées, toutes sous la mâchoire

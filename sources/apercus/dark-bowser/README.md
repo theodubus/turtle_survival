@@ -79,7 +79,7 @@ Pour comparer, le Bowser classique, le même geste aux mêmes instants :
 
 <img src="reference/souffle-de-feu-du-classique.gif" alt="Le Bowser classique : souffle du feu, dans les huit directions, aux mêmes instants que 09 et 16">
 
-- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, de profil ceux de la pose debout pendant tout le geste, et sa crête, d'une pièce avec la tête, comme la crinière du classique, avec de profil un peu de retard quand il recule ou se jette en avant ; sans les jambes, sur la brume de 01
+- il manque : rien. La planche ne l'a que de face, où son buste gonfle avant le cri : l'aperçu le garde comme il est juste avant, comme chez le classique ; ailleurs, créé par l'aperçu : le souffle de feu du classique, recoloré, son museau entier, avec le front et les yeux de Dark Bowser, de profil ceux de la pose debout pendant tout le geste, et sa crête, d'une pièce avec la tête, comme la crinière du classique, avec de profil un peu de retard quand il recule ou se jette en avant ; la carapace, que la crinière du classique cachait, refaite jusqu'à la crête ; sans les jambes, sur la brume de 01
 - la planche 11 a : le même geste : le souffle de feu, huit directions (06)
 - pose neutre : h : au début 🟢, à la fin 🟢 ; hd : au début 🟢, à la fin 🟢 ; d : au début 🟢, à la fin 🟢 ; bd : au début 🟡, à la fin 🟡 ; b : au début 🟢, à la fin 🟢 ; bg : au début 🟡, à la fin 🟡 ; g : au début 🟢, à la fin 🟢 ; hg : au début 🟢, à la fin 🟢
 

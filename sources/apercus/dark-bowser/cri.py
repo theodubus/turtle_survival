@@ -53,6 +53,20 @@ TROU = 8           # pixels
 NEZ = 12           # px : la largeur du nez
 FENTE = {"d": 6}   # px ; 4 ailleurs
 BRUN = (90, 65, 57)   # le brun le plus sombre du visage
+# Ce que la mèche du fond du classique cachait de sa carapace (T-0090) : repeinte en noir, elle y laissait un pavé que rien ne séparait de la crête. Sur la planche (g08a, 4),
+# le rebord gris y remonte jusqu'au dessus de la carapace, contre la crête, sous un trait. De profil, par pose : la rangée de ce trait, en px de l'image du classique ;
+# et de combien de px, en montant, le rebord part vers l'arrière, plus quand il se jette en avant. De trois quarts face, le rebord finit plus bas, et ne remonte pas
+DESSUS = {**dict.fromkeys((4, 5, 25), 10), **dict.fromkeys((6, 7, 13), 11), **dict.fromkeys((8, 12), 12), **dict.fromkeys((9, 11), 13), 10: 14,
+          **dict.fromkeys((14, 16, 23, 24), 8), **dict.fromkeys((15, 17, 22), 9)}
+RECUL = {**dict.fromkeys(range(4, 14), 1), 25: 1, **dict.fromkeys((*range(14, 18), *range(22, 25)), 2)}
+COIN = (98, 123, 131)   # le gris du rebord, à son bout
+OMBRES = [COIN, COIN, COIN, (24, 49, 82), (41, 65, 115)]   # du bout du rebord vers l'arrière, comme sur la planche ; puis PLAQUE
+PLAQUE = (49, 82, 156)
+GRIS = (74, 74, 74)
+# De trois quarts face, elle cachait aussi la moitié d'une pique, dont il restait des éclats derrière la corne, une image sur deux : par pose, celle qui la montre le mieux
+PIQUES = {**{k: k for k in (4, 5, 16, 17, *range(23, 29))}, 18: 17}
+OMBRE = (139, 106, 82)   # son côté caché, dans l'ombre
+PIQUE = 4   # px, au plus, dont elle passe le bout du rebord
 
 
 @functools.cache
@@ -130,7 +144,52 @@ class Peintre(poing.Peintre):
         reste = (im[..., 3] > 0) & ~contour & ~crin
         return crin | (contour & elargir(crin, 2) & ~elargir(reste, 1))
 
-    def coiffer(self, im, sortie, direction, retard):
+    @staticmethod
+    def epauler(im, sortie, ancienne, haut, direction, k):
+        """La carapace là où la mèche du fond du classique la cachait, dans la pose k : ses plaques, puis son rebord, sous un trait.
+        haut : la crête et la corne qui la couvriront. Rend ce qu'elle remplit."""
+        neuve = np.zeros_like(ancienne)
+        ancienne = ancienne | des_couleurs(im, recolorer.CONTOUR) & elargir(poing.criniere(im), 2 if direction == "d" else 1)   # avec le trait entre elles
+        if direction == "d":
+            gris, pres = des_couleurs(im, [COIN]), elargir(ancienne, 2)
+            bout = max((t for t in taches(gris, coins=False) if (poing.masque(t, gris) & pres).any()), key=len)
+            bas = min(y for y, _ in bout)
+            x, haut = max(u for y, u in bout if y <= bas + 2), DESSUS[k] + BORD
+            for y in range(haut, bas + 2):
+                bord = x - round(RECUL[k] * (bas - y) / (bas - haut)) if y < bas else x
+                for u in np.nonzero(ancienne[y, :bord + 2])[0]:
+                    loin = bord - u
+                    sortie[y, u, :3] = NOIR if y == haut or loin < 0 else GRIS if y == haut + 1 and loin < 3 else OMBRES[loin] if loin < len(OMBRES) else PLAQUE
+                    sortie[y, u, 3], neuve[y, u] = 255, True
+        elif direction == "bd":
+            blanc = max(taches(des_couleurs(im, dos.REBORD), coins=False), key=len)
+            bas = min(y for y, _ in blanc)
+            x = max(u for y, u in blanc if y == bas)
+            bleues = des_couleurs(sortie, [PLAQUE, *OMBRES[3:], (65, 98, 189)])
+            montre = poing.poser(classique(direction, PIQUES.get(k, k))[0], 0, 0, im.shape)   # sa pique est au même endroit de l'image
+            pique = des_couleurs(montre, list(poing.VISAGE)[:4]) & elargir(ancienne, 1) & ~poing.visage(im) & (k in PIQUES)
+            for y in range(BORD, bas + 1):
+                corne = np.nonzero(haut[y, :x + 2 * PIQUE, 3])[0]
+                devant = int(corne[0]) if len(corne) else x + PIQUE
+                rangee, beiges = np.nonzero(ancienne[y, :x + 1])[0], np.nonzero(pique[y, :devant])[0]
+                if not len(rangee) and neuve[y - 1].any():   # le trait du dessous de la mèche
+                    gauche = int(np.nonzero(neuve[y - 1])[0][0])
+                    rangee = gauche + np.nonzero(des_couleurs(sortie[y:y + 1, gauche:x + 1], dos.TRAITS)[0])[0]
+                if len(beiges):
+                    u = int(beiges[0])
+                    while u <= x + PIQUE and (pique[y, u] or ancienne[y, u]):
+                        sortie[y, u] = (*(poing.VISAGE[tuple(montre[y, u, :3].tolist())][0] if pique[y, u] else OMBRE), 255)
+                        neuve[y, u], u = True, u + 1
+                elif len(rangee) and bleues[y, rangee[0] - PIQUE:rangee[0]].any():
+                    # la carapace va jusqu'à la corne, comme debout, à un trait près, le sien si elle en a un ; dessous, jusqu'au bout du rebord
+                    bord = devant - int(haut[y, devant, :3].max() > GRIS[0]) if len(corne) else x
+                    for u in range(int(rangee[0]) - 2, bord + 1):
+                        if ancienne[y, u] or des_couleurs(sortie[y:y + 1, u:u + 1], dos.TRAITS)[0, 0]:
+                            sortie[y, u] = (*(NOIR if u == bord else OMBRES[4] if u == bord - 1 else PLAQUE), 255)
+                            neuve[y, u] = True
+        return neuve
+
+    def coiffer(self, im, sortie, direction, retard, k):
         """La crête noire à la place de la crinière rouge : de dos, où la crinière du classique debout tombe le mieux sur la sienne ; ailleurs, avec le front et
         l'œil, où son nez tombe sur celui du classique. Calés par la crinière, qui recule quand il lève la tête, ils mordaient le dessus du museau (D-0165) :
         il reste celui du classique, entier, et ses cornes de profil."""
@@ -169,12 +228,16 @@ class Peintre(poing.Peintre):
         # sous la crête, et dans la nuque, ce que la crinière couvrait reste noir
         yy, xx = np.indices(crin.shape)
         sortie[ancienne & ((np.cumsum(posee, 0) > 0) | (yy >= rangee + dy) & (xx <= colonne + dx))] = (*CRETE[0], 255)
+        neuve = self.epauler(im, sortie, ancienne, np.where(posee[..., None], haut, 0), direction, k)
         ici = posee & (ancienne | (im[..., 3] == 0) | (direction in VISAGE))
         if direction in VISAGE:   # l'œil du classique, où celui de Dark Bowser ne le couvre pas
             oeil = des_couleurs(sortie, poing.OEIL) & ~ici
             sortie[oeil] = np.where((sum(cotes(sortie[..., 3] == 0)) > 0)[oeil][:, None], (0, 0, 0, 0), (*NOIR, 255))
         sortie[ici] = haut[ici]
-        sortie[contour & elargir(crin, 2) & ~ancienne & ~ici] = (*NOIR, 255)
+        sortie[neuve & ~des_couleurs(sortie, dos.TRAITS) & (sum(cotes(sortie[..., 3] == 0)) > 0)] = (*NOIR, 255)   # le trait du dessus, qui descend vers la crête
+        if direction == "hd":   # le bord gris de son pied, que la carapace cache debout, et non quand il se cabre
+            sortie[ici & des_couleurs(sortie, [GRIS]) & ~elargir(sortie[..., 3] == 0, 1)] = (*CRETE[0], 255)
+        sortie[contour & elargir(crin, 2) & ~ancienne & ~neuve & ~ici] = (*NOIR, 255)
         if direction == "d":
             self.regarder(sortie, poing.visage(im))
         vide = sortie[..., 3] == 0
@@ -188,9 +251,10 @@ class Peintre(poing.Peintre):
                     sortie[y, a + 1:b] = (*NOIR, 255)
         return sortie
 
-    def peindre(self, im, direction, retard):
-        """Une image du classique, dans cette direction, aux couleurs de Dark Bowser, sa crête en retard de retard px."""
-        t = poing.demasquer(im, self.recolorer(im), direction == "bd")
+    def peindre(self, im, direction, retard, k):
+        """L'image du classique de la pose k, dans cette direction, aux couleurs de Dark Bowser, sa crête en retard de retard px."""
+        # de profil aussi, le visage n'a que ses couleurs : sans cela, la narine et le bord du nez avaient de deux à neuf pixels noirs, gris ou trop clairs, jamais les mêmes (T-0090)
+        t = poing.demasquer(im, self.recolorer(im), direction in VISAGE)
         crin, yeux = poing.criniere(im), des_couleurs(t, poing.OEIL)
         for c, q in SEULES.items():
             t[des_couleurs(im, [c]) & ~yeux, :3] = q
@@ -233,7 +297,7 @@ class Peintre(poing.Peintre):
         if direction[0] == "h":   # un bout d'œil, de dos
             t[(yeux | des_couleurs(im, poing.BLANCS)) & elargir(des_couleurs(im, recolorer.FRONT), 1), :3] = dos.NUIT[:3]
         if direction in CONTOURS:   # de face, il n'en sert que les jambes
-            t = self.coiffer(im, t, direction, retard)
+            t = self.coiffer(im, t, direction, retard, k)
             if direction == "d":   # un point de bleu que le beige entoure : de la carapace, dans un pic que la crête couchée coupe ; du front, entre la corne et le museau
                 front = int(np.nonzero(des_couleurs(im, recolorer.FRONT).any(0))[0].min())
                 for tache in taches(des_couleurs(t, [*poing.BLEUS, (65, 98, 189), (98, 123, 197)]) & elargir(crin, PRES)):
@@ -252,7 +316,7 @@ class Peintre(poing.Peintre):
         im, place = classique(direction, k)
         cle = SERIES[direction]["poses"][k][0], direction, retard
         if cle not in self.peintes:
-            self.peintes[cle] = self.peindre(im, direction, retard)
+            self.peintes[cle] = self.peindre(im, direction, retard, k)
         return self.peintes[cle], im, place
 
 
