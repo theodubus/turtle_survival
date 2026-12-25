@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0047 — Une parole de l'humain qui ne vaut que pour la session n'a pas de rangement : la règle en fait une consigne permanente
 
-> statut : ouvert · origine : J-2026-12-25-L · pour : socle · lu : backlog@d7eb1446
+> statut : fait · origine : J-2026-12-25-L · pour : socle · lu : backlog@d7eb1446 · ref : ce commit
 
 **Ce que le projet faisait** : au début d'une session, l'humain écrit « Ignore le quota hebdo pour cette session ».
 
@@ -17,4 +17,4 @@ Vu avec le socle 0.5.0.
 
 ## Satisfait quand
 
-- [ ] l'humain a envoyé l'issue
+- [x] l'humain a envoyé l'issue
