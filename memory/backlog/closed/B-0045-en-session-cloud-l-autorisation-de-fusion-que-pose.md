@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0045 — En session cloud, l'autorisation de fusion que pose l'installeur ne sert pas : le mode automatique refuse encore la fusion que la politique permet
 
-> statut : ouvert · origine : J-2026-12-25-D · pour : socle · lu : backlog@0352e2ef
+> statut : fait · origine : J-2026-12-25-D · pour : socle · lu : backlog@0352e2ef · ref : ce commit
 
 **Ce que le projet faisait** : l'agent fusionne sa pull request, que la politique permet (la ligne `tools` décommentée), en session cloud de Claude Code 2.1.358, mode automatique, session programmée. CI verte, revue faite, tête poussée. L'installeur a bien posé son autorisation dans les réglages du projet : `Bash(gh api -X PUT repos/<propriétaire>/<dépôt>/pulls/*/merge -f sha=*)`.
 
@@ -23,4 +23,4 @@ Vu avec le socle 0.5.0.
 
 ## Satisfait quand
 
-- [ ] l'humain a envoyé l'issue
+- [x] l'humain a envoyé l'issue

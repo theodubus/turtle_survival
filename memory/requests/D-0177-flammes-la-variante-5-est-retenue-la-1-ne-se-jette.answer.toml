@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0177-flammes-la-variante-5-est-retenue-la-1-ne-se-jette.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-25"
+canal = "conversation"
+citation = "Pour bowser on garde la 5, on va pouvoir repasser aux jugements de la planche 9\n\nMais la variante 1 j'aimais bien aussi (pour bowser et dark bowser), je retiens la 5 mais j'ai pas envie de jeter la 1, est ce que tu as en tête des situations alternatives dans lesquelles utiliser la variante 1 ? (Que ce soit du crachat de bowser ou pas, juste utiliser le jet de flamme)\n\nLa raison pour laquelle j'ai pas retenu 1 c'est que ça donne une impression de feu qui s'éteint avec la fumée \n\nTu peux preparer une passation manuelle pour la suite"
+empreinte = "sha256:7bb61b7d86c269ab6424350d0ba1de597ebd679a12e1fdabcee6b7a9e86166be"

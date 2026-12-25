@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0065 — L'humain dit quoi faire de la planche 9, le Bowser classique vu : les onze aperçus validés ou repris, et quoi extraire (D-0102)
 
-> statut : ouvert · origine : J-2026-12-05-E · besoin : B-0028 · pour : humain · après : T-0064, T-0066 · lu : backlog@15dac5c6
+> statut : ouvert · origine : J-2026-12-05-E · besoin : B-0028 · pour : humain · après : T-0066 · lu : backlog@15dac5c6
 
 L'humain met la planche 9 de côté sans rien trancher (D-0102) : il
 décidera après avoir vu ce que permet le Bowser classique, la planche 11
@@ -35,6 +35,8 @@ Le même jour, dixième tour (D-0159) : la boule est « bien ». Il demande si 0
 Le même jour, onzième tour (D-0160) : 08 et 09 n'en font qu'un, 08, et les suivants se renumérotent jusqu'à 14, la petite boule. Il ne dit rien de 01, 02, 04, 05, 07, 10 à 12, ni de la boule et de la culbute refaites ; à lui demander une fois, avec quoi extraire.
 
 Le même jour, douzième tour (D-0161) : 06 et 08 repris, un bonus, 15 ; il demande si 14 serait dur dans toutes les directions. Il ne dit rien des autres : pas validés pour autant.
+
+Le 25 décembre (D-0177), les flammes choisies, il revient aux jugements de la planche 9. Ses retours sont tous traités (J-2026-12-24-V) : les seize aperçus de la page se jugent d'un coup, et ce qu'il ne reprend pas est validé s'il le dit. T-0064 n'attend plus que cela.
 
 ## Fait quand
 
