@@ -1,6 +1,6 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-25T10:06:25Z · branche : claude/zen-ritchie-4eo9o4 · chaîne : 0
+> écrite : 2026-12-25T10:23:22Z · branche : claude/zen-ritchie-4eo9o4 · chaîne : 0
 
-Ce qui attend : la réponse de l'humain, qui passe avant tout : sur la page des flammes, sources/apercus/flammes/README.md, si l'extraction (15 à 17) va et quels usages du lance-flammes garder (18 à 21) (T-0088) ; sur la page de la planche 9, ce qui va, ce qui est à reprendre et quoi en extraire (T-0065). Rien d'autre n'est prêt sans elle. La pull request 59 est à fusionner, sa revue faite, si elle ne l'est pas déjà.
+Ce qui attend : rien : L-0036 est prêt, les retours de l'humain sur les flammes (D-0180), dans l'ordre T-0090, T-0086, T-0089, T-0091. L'humain répondra aussi, quand il veut, sur le reste de la planche 9 (T-0065) : sa réponse passe avant tout.

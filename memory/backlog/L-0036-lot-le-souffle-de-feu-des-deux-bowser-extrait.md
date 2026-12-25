@@ -1,11 +1,13 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0036 — Lot — le souffle de feu des deux Bowser extrait
 
-> statut : bloqué · origine : J-2026-12-25-E · lu : backlog@886fbe64 · après : T-0086, T-0087, T-0088 · utilisation-début : 0 % @ 2026-12-25T14:30:00Z, 77 % @ 2026-12-27T20:00:00Z
+> statut : ouvert · origine : J-2026-12-25-E · lu : backlog@886fbe64 · après : T-0086, T-0087, T-0088, T-0089, T-0090, T-0091 · utilisation-début : 0 % @ 2026-12-25T14:30:00Z, 77 % @ 2026-12-27T20:00:00Z
 
 Les flammes choisies (D-0177) entrent dans `assets/`, avec leur code et leurs tests (T-0086) ; les quatre usages proposés pour le mélange 1 se montrent en mouvement (T-0087, D-0178). Les deux touchent les mêmes flammes et la même page. Fichiers : `sources/apercus/flammes/`, une recette dans `sources/planches/`, `assets/`, `outils/` ou `animations.js`, `tests/planches.test.js`.
 
 Il n'attend pas la planche 9, que l'humain juge de son côté (T-0065, L-0032) ; un retour de lui sur cette page passe avant.
+
+Le 25 décembre, l'humain a répondu (D-0180, J-2026-12-25-L) : le lot reprend. Dans l'ordre : T-0090, les frames de Dark Bowser, dont les autres se servent ; T-0086, le départ du feu de 17 ; T-0089, les trois flammes à comparer ; T-0091, le geyser, et 18 et 19 retirés.
 
 ## Revues
 

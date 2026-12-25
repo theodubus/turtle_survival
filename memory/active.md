@@ -18,8 +18,7 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. L'humain revient à la planche 9 (D-0177) : il juge toute sa page d'un coup (D-0149), et dit quoi en extraire (T-0065) ; L-0032 se
-   clôt alors. Ses retours passent avant le reste.
-2. Les flammes (L-0036) : extraites dans `assets/flammes`, jouées par `flammes.js` (ADR-0010) ; quatre usages du lance-flammes montrés. L'humain juge les
-   deux sur `sources/apercus/flammes/README.md` (T-0088), ce qu'attend T-0086.
+1. Les flammes (L-0036), les retours de l'humain (D-0180) : les cheveux et le nez de Dark Bowser qui crache (T-0090), 17 (T-0086), trois flammes à
+   comparer pour les deux Bowser (T-0089), le geyser gardé, 18 et 19 retirés (T-0091).
+2. La planche 9 : il répondra ensuite sur toute sa page (D-0149), et dira quoi en extraire (T-0065) ; L-0032 se clôt alors.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.

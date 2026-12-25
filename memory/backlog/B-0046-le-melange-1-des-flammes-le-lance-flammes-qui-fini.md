@@ -14,6 +14,8 @@ Proposé par l'agent, là où un feu qui s'éteint a un sens (J-2026-12-25-E) ; 
 
 Les réglages du 1 sont dans `sources/apercus/flammes/variantes.py` (`melange`), ses aperçus sur la page des flammes ; T-0086 l'extrait à côté du 5.
 
+Le 25 décembre, il les a vus (D-0180) : la fin du souffle et la carapace-fusée sont oubliées ; le geyser est gardé (T-0091) ; le grand souffle le convainc assez pour qu'il veuille comparer cette flamme aux deux autres, pour les deux Bowser (T-0089).
+
 ## Satisfait quand
 
 - [ ] l'humain a choisi à quoi sert le mélange 1, ou dit de le laisser de côté
