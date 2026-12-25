@@ -1562,6 +1562,36 @@ function corpsDebout(pixels, largeur) {
     return corps.sort((a, b) => rangee(a) - rangee(b) || a.x0 - b.x0);
 }
 
+// L'image d'un GIF à chaque pose, 80 ms. Pillow réunit les images pareilles qui se suivent : une pose se lit à son heure, pas à son rang.
+function posesDuGif({ images }) {
+    const poses = [];
+    let fin = 0;
+    for (const { pixels, duree } of images) {
+        fin += duree;
+        while (poses.length * 80 + 40 < fin) poses.push(pixels);
+    }
+    return poses;
+}
+
+// Combien de poses de suite reviennent à l'identique quatre poses plus tard, sur la moitié du corps que les flammes ne touchent pas : tant qu'il
+// tient la gueule grande ouverte. Les quatre dernières n'en ont pas de suivante : il la tient quatre poses de plus.
+function tenue(poses, largeur, { x0, y0, x1, y1 }, direction) {
+    const [mx, my] = [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)];
+    const [gauche, droite] = [direction.endsWith('g') ? mx : x0, direction.endsWith('d') ? mx : x1];
+    const [haut, bas] = [direction === 'h' ? my : y0, direction === 'b' ? my : y1];
+    const vues = poses.map((pixels) => {
+        const lignes = [];
+        for (let y = haut; y <= bas; y++) lignes.push(pixels.subarray(y * largeur + gauche, y * largeur + droite + 1).join());
+        return lignes.join();
+    });
+    let [tenu, plusLong] = [0, 0];
+    for (let n = 0; n + 4 < vues.length; n++) {
+        tenu = vues[n] === vues[n + 4] && vues[n] !== vues[n + 1] ? tenu + 1 : 0;
+        plusLong = Math.max(plusLong, tenu);
+    }
+    return plusLong;
+}
+
 describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     const DOSSIER = join(PLANCHES, '..', 'apercus', 'dark-bowser-combat');
     const recette = JSON.parse(readFileSync(join(DOSSIER, 'possibilites.json'), 'utf8'));
@@ -1617,34 +1647,40 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         ['flammes/21-usage-grand-souffle', ['g', 'g']],
     ])('%s : la gueule reste grande ouverte tout le long du souffle', (nom, directions) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', `${nom}.gif`)));
-        // Pillow réunit les images pareilles qui se suivent : une pose se lit à son heure, pas à son rang
-        const poses = [];
-        let fin = 0;
-        for (const { pixels, duree } of gif.images) {
-            fin += duree;
-            while (poses.length * 80 + 40 < fin) poses.push(pixels);
-        }
+        const poses = posesDuGif(gif);
         const bowsers = corpsDebout(poses[0], gif.largeur);
         expect(bowsers).toHaveLength(directions.length);
         directions.forEach((direction, rang) => {
-            const { x0, y0, x1, y1 } = bowsers[rang];
-            const [mx, my] = [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)];
-            const [gauche, droite] = [direction.endsWith('g') ? mx : x0, direction.endsWith('d') ? mx : x1];
-            const [haut, bas] = [direction === 'h' ? my : y0, direction === 'b' ? my : y1];
-            const vues = poses.map((pixels) => {
-                const lignes = [];
-                for (let y = haut; y <= bas; y++) lignes.push(pixels.subarray(y * gif.largeur + gauche, y * gif.largeur + droite + 1).join());
-                return lignes.join();
-            });
-            let [tenu, plusLong] = [0, 0];
-            for (let n = 0; n + 4 < vues.length; n++) {
-                tenu = vues[n] === vues[n + 4] && vues[n] !== vues[n + 1] ? tenu + 1 : 0;
-                plusLong = Math.max(plusLong, tenu);
-            }
+            const plusLong = tenue(poses, gif.largeur, bowsers[rang], direction);
             // 24 poses, 1,9 s ; de profil, la crête de Dark Bowser n'a son rythme qu'à la troisième
             expect(plusLong + 4, `vers ${direction}`).toBeGreaterThanOrEqual(22);
         });
     }, 30_000);
+
+    // Le test d'avant regarde le corps ; celui-ci, le feu (T-0087) : à chaque pose où il en sort, du feu neuf juste devant la gueule, elle est
+    // grande ouverte, et elle le reste aussi longtemps. gueules : où elles sont, en px de la planche, depuis le coin de chaque corps à la première image.
+    it.each([
+        ['18-usage-fin-du-souffle', [[67, 43], [67, 49]], 'd', [16, 40]],
+        ['21-usage-grand-souffle', [[-3, 43], [-3, 43]], 'g', [66, 98]],
+    ])('%s : le feu ne sort que de la gueule grande ouverte, du début à la fin', (nom, gueules, direction, [ouvre, ferme]) => {
+        const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
+        const poses = posesDuGif(gif);
+        const fond = poses[0][Math.floor(gif.hauteur / 4) * gif.largeur + 20];
+        const sens = direction === 'd' ? 1 : -1;
+        corpsDebout(poses[0], gif.largeur).forEach((corps, rang) => {
+            const { x0, y0 } = corps;
+            // à deux poses près, comme plus haut : la crête de Dark Bowser n'a son rythme qu'à la troisième
+            expect(tenue(poses, gif.largeur, corps, direction) + 4, `${rang}`).toBeGreaterThanOrEqual(ferme - ouvre - 2);
+            const [gx, gy] = [x0 + 2 * gueules[rang][0], y0 + 2 * gueules[rang][1]];
+            const feu = poses.flatMap((pixels, n) => {
+                let pleins = 0;
+                for (let y = gy - 8; y <= gy + 8; y++) for (let k = 8; k < 28; k++) pleins += pixels[y * gif.largeur + gx + sens * k] !== fond;
+                return pleins > 20 ? [n] : [];
+            });
+            // une boule crachée à la dernière image de la pose se voit encore à la suivante
+            expect([feu[0], feu.at(-1) - ferme <= 0, feu.at(-1) >= ferme - 1, feu.length >= ferme - ouvre], `${rang} : ${feu}`).toEqual([ouvre, true, true, true]);
+        });
+    });
 
     // « le fait qu'au bout ça passe rose/violet pétant, pas tres fou comme effet […] mais on garde l'idee du changement de couleur » (D-0176)
     it('le mélange 5 de Dark Bowser change de couleur, du violet au bleu nuit, sans rose ni pourpre', () => {

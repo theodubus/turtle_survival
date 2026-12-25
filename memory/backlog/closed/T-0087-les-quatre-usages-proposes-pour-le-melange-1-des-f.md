@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0087 — Les quatre usages proposés pour le mélange 1 des flammes montrés en mouvement, un aperçu chacun, sur la page des flammes
 
-> statut : ouvert · origine : J-2026-12-25-F · besoin : B-0046 · lu : backlog@ba8f5c8d
+> statut : fait · origine : J-2026-12-25-F · besoin : B-0046 · lu : backlog@ba8f5c8d · ref : J-2026-12-25-I
 
 L'humain veut voir les usages que l'agent propose pour le mélange 1 (D-0178, B-0046). Un GIF par usage, sur la page `sources/apercus/flammes/README.md`, faits par un script du dépôt (C-0018@a033b804) ; rien n'entre dans le jeu :
 
@@ -16,4 +16,4 @@ Chaque titre dit ce qu'on voit (C-0019@7975822a). La page dit que ce sont des pr
 
 - [x] les quatre usages ont chacun leur aperçu animé sur la page des flammes, et un test vérifie qu'elle montre tous les aperçus
 - [x] dans la fin du souffle et le grand souffle, la gueule reste grande ouverte tant que le feu sort, et un test le vérifie
-- [ ] le lien de la page est donné à l'humain, avec la question : lesquels garder
+- [x] le lien de la page est donné à l'humain, avec la question : lesquels garder

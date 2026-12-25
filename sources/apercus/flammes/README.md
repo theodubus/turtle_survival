@@ -60,8 +60,9 @@ l'un ne cache pas le feu de l'autre.
 
 ## Extraites, comme le jeu les dessinera : 15 à 17
 
-Filmées dans un navigateur, avec le code du jeu (`flammes.js`). Les mêmes boules et les mêmes réglages que les aperçus choisis ; seul le hasard change, comme il changera d'un
-souffle à l'autre en jeu. Bowser vient d'`assets/bowser` ; Dark Bowser, pas encore extrait, des frames de la planche 9.
+Filmées dans un navigateur, avec le code du jeu (`flammes.js`) : les boules et les réglages des aperçus choisis, un autre hasard, comme d'un souffle à l'autre en jeu.
+Bowser vient d'`assets/bowser`, à son rythme à lui : selon la direction, le feu part un peu plus tôt ou un peu plus tard que dans 10. Dark Bowser, pas encore extrait, vient des frames de
+la planche 9. Une flamme coupée au bord l'est par le cadre de l'aperçu, pas dans le jeu.
 
 ### 15 — Bowser, le jet nourri
 

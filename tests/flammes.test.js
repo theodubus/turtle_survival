@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { serieDe } from '../animations.js';
+import { poseA, serieDe } from '../animations.js';
 import { dessinerSouffles, gueuleDe, momentDuSouffle, souffleA } from '../flammes.js';
 import { lireGif } from '../outils/defauts.js';
 import { feuilleDeLaRecette } from '../outils/feuille.js';
@@ -18,6 +18,8 @@ const ASSET = join(RACINE, 'assets', 'flammes');
 const recette = JSON.parse(readFileSync(join(PLANCHES, 'flammes.json'), 'utf8'));
 const table = JSON.parse(readFileSync(join(ASSET, 'animations.json'), 'utf8'));
 const feuille = lirePng(readFileSync(join(ASSET, 'images.png')));
+const bowser = JSON.parse(readFileSync(join(RACINE, 'assets', 'bowser', 'animations.json'), 'utf8'));
+const corps = lirePng(readFileSync(join(RACINE, 'assets', 'bowser', 'images.png')));
 const HUIT = ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg'];
 
 // Le hasard de Python (random.Random d'un texte, le Mersenne Twister), pour rejouer les tirages de l'aperçu : trois par boule, de 0 à 1.
@@ -116,6 +118,8 @@ describe('assets/flammes, le souffle de feu en boules et en réglages (ADR-0010)
         const tirages = Object.fromEntries(HUIT.map((d) => [d, tiragesDePython(`${gueule.split('_')[0]} ${d}`)]));
         const feu = (serie, i) => [...peindre(souffleA(table, nom, { serie, temps: i * 30 - 1280, duree: 1920, tirage: tirages[serie] }).boules)]
             .map(([ou, couleur]) => [...ou.split(',').map(Number), couleur]);
+        // la place de chaque Bowser dans la rose, depuis celui de droite
+        const ou = (d) => [d.endsWith('d') ? 0 : d.endsWith('g') ? -200 : -100, d.startsWith('h') ? -95 : d.startsWith('b') ? 115 : 0];
         // où l'aperçu a posé Bowser vers la droite : là où ses flammes tombent le mieux
         const temoin = feu('d', 80).filter(([, , c], k) => c[3] > 0.95 && k % 23 === 0);
         let [mieux, sol] = [0, null];
@@ -125,9 +129,23 @@ describe('assets/flammes, le souffle de feu en boules et en réglages (ADR-0010)
                 if (n > mieux) [mieux, sol] = [n, [x, y]];
             }
         }
+        // là, Bowser est bien debout, à la place que dit assets/bowser : le feu ne tombe pas juste à côté de lui
+        if (gueule === 'bowser') {
+            for (const d of HUIT) {
+                const p = poseA(bowser, 'debout', d, 0);
+                let [pleins, justes] = [0, 0];
+                for (let k = 0; k < p.largeur * p.hauteur; k++) {
+                    const [u, v] = [k % p.largeur, Math.floor(k / p.largeur)];
+                    const o = ((p.sy + v) * corps.largeur + p.sx + (p.retourne ? p.largeur - 1 - u : u)) * 4;
+                    if (!corps.pixels[o + 3]) continue;
+                    pleins++;
+                    justes += ecartDe(vues[0][(sol[1] + ou(d)[1] + p.y + v) * largeur + sol[0] + ou(d)[0] + p.x + u], [...corps.pixels.subarray(o, o + 3), 1]) < 60;
+                }
+                expect(justes / pleins, `Bowser, vers ${d}`).toBeGreaterThan(0.95);
+            }
+        }
         for (const d of HUIT) {
-            const [dx, dy] = [d.endsWith('d') ? 0 : d.endsWith('g') ? -200 : -100, d.startsWith('h') ? -95 : d.startsWith('b') ? 115 : 0];
-            const [cx, cy] = [sol[0] + dx, sol[1] + dy];
+            const [cx, cy] = [sol[0] + ou(d)[0], sol[1] + ou(d)[1]];
             const { x: gx, y: gy } = gueuleDe(table, nom, d);
             const axe = [d.endsWith('d') - d.endsWith('g'), d.startsWith('b') - d.startsWith('h')];
             const devant = (x, y) => ((x - gx) * axe[0] + (y - gy) * axe[1]) / Math.hypot(...axe) >= 20;
@@ -187,7 +205,10 @@ describe('flammes.js : jouer un souffle par son nom', () => {
         for (const { departs } of Object.values(table.gueules)) {
             for (const d of Object.keys(departs).filter((n) => n.endsWith('d'))) expect(departs[d.replace(/d$/, 'g')], d).toEqual([-departs[d][0], departs[d][1]]);
         }
-        expect(table.gueules.dark_bowser.departs.aspire_g).toEqual([-42, -25]);
+        // Dark Bowser flotte à la même place que Bowser debout, dont un autre test vérifie la gueule
+        const { aspire_g: aspireG, aspire_d: aspireD, ...debout } = table.gueules.dark_bowser.departs;
+        expect(debout).toEqual(table.gueules.bowser.departs);
+        expect([aspireG, aspireD]).toEqual([[-42, -25], [42, -25]]);
     });
 
     it('freine et monte quand le réglage le dit, et s’arrête où on l’arrête', () => {
@@ -230,7 +251,6 @@ describe('flammes.js : jouer un souffle par son nom', () => {
         expect(a(1200, 200)).toEqual({ corps: 1500, feu: 200 });
         expect(() => momentDuSouffle(petit, 'feu', { serie: 'h', temps: 0, duree: 1 })).toThrow("l'animation de lui n'est pas dans assets/");
         // dans assets/ : ses deux poses qui alternent, et pas une autre, d'un bout à l'autre de la fenêtre
-        const bowser = JSON.parse(readFileSync(join(RACINE, 'assets', 'bowser', 'animations.json'), 'utf8'));
         for (const serie of HUIT) {
             const { poses } = serieDe(bowser, 'souffle_de_feu', serie);
             const [debut, fin, tour] = table.gueules.bowser.ouverte[serie];

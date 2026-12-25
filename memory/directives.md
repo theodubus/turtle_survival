@@ -241,6 +241,6 @@ encore sa réponse : la nouvelle version s'y montre, l'ancienne repliée dessous
 
 ## C-0026 — Session du 25/12 reprise vers 10 h 35 : le quota de la semaine ne limite pas le travail
 
-> statut : en vigueur · source : D-0179 · date : 2026-12-25
+> statut : levée · levée-par : D-0179 · source : D-0179 · date : 2026-12-25
 
 > « Ignore le quota hebdo pour cette session »
