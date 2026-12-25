@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0176-flammes-ne-garder-que-les-melanges-1-et-5-le-choix.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-25"
+canal = "conversation"
+citation = "Vire tout sauf 1 et 5 des 10 et 11, mon choix sera un des deux\n\nGarde le duel, les 8 directions et tout avec ces variantes, je veux voir ce qu'elles donnent dans ces situations\n\nEt modifie la variante 5 de dark bowser, les couleurs ne vont pas trop (le fait qu'au bout ça passe rose/violet pétant, pas tres fou comme effet) mais on garde l'idee du changement de couleur\n\nLance une nouvelle session"
+empreinte = "sha256:31ec7f1499da9af62f0f03993e5389b5bd4df545c1715c81622d3abecb3bc1e2"

@@ -1,18 +1,17 @@
-# Les variantes des flammes des deux Bowser entre lesquelles l'humain n'a pas encore choisi (L-0035, T-0082, D-0174, D-0175) : les aperçus 07 à 11.
-# ../dark-bowser-combat/flammes.py dit d'où viennent les dessins et ce que fait le vrai jeu ; ici, un réglage à la fois change, puis des mélanges. Se
-# lance comme lui, avec les mêmes frames :
+# Les deux mélanges de flammes entre lesquels l'humain choisira, 1 et 5 (L-0035, T-0085, D-0174 à D-0176), dans chaque situation du vrai jeu :
+# les aperçus 07 à 14. ../dark-bowser-combat/flammes.py dit d'où viennent les dessins et ce que fait le vrai jeu ; ici, un mélange y change
+# plusieurs réglages à la fois. Se lance comme lui, avec les mêmes frames :
 #   python3 sources/apercus/flammes/variantes.py <effets> <frames9> <frames11> <sortie> [début de nom de GIF…]
-# Celles qu'il a écartées (d'autres vitesses, densités, directions, images et mélanges, le feu au sol) sont dans ce fichier au commit 09c776b.
+# Ce qu'il a écarté est dans ce fichier au commit 09c776b (vitesses, densités, directions, images, mélanges, feu au sol), puis b0ef3ec (teintes).
 import functools, math, multiprocessing, os, random, sys
 import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dark-bowser-combat"))
 import flammes as jeu
-from cases import CASE, ENCRE, F, FB, FOND, MARGE, plier
+from cases import CASE, ENCRE, F, FB, FOND, HUIT, MARGE, plier
 
 K = 2              # agrandissement
 PAS = jeu.IMAGE / 1000   # seconde par image du GIF
-TENU = 2           # fois : combien de temps il tient la gueule grande ouverte, d'un réglage à l'autre ; jeu.TENU dans les mélanges
 
 # --- Les couleurs : pour chaque clarté du dessin, sa couleur ----------------------------------------------------------
 ORANGE = tuple(jeu.ORANGE)
@@ -29,25 +28,15 @@ JAUNE = rampe((255, 190, 0), (255, 220, 20), (255, 240, 90), (255, 250, 180), (2
 ROUGE = rampe((176, 0, 0), (224, 24, 0), (248, 72, 0), (255, 136, 0), (255, 224, 96))
 BRAISE = rampe((88, 0, 0), (144, 8, 0), (200, 24, 0), (240, 80, 0), (255, 184, 48))
 SUIE = rampe((44, 36, 36), (68, 56, 54), (92, 78, 74), (124, 108, 100), (172, 156, 144))
-BLEU = rampe((0, 72, 216), (0, 120, 248), (48, 168, 255), (144, 216, 255), (255, 255, 255))
-BLEU_VIF = rampe((0, 24, 152), (0, 64, 208), (24, 112, 248), (96, 184, 255), (232, 248, 255))
-# Celles du rocher en feu et du feu couché de la planche
-NUIT = rampe((24, 41, 74), (41, 74, 123), (74, 98, 98), (148, 164, 172), (225, 232, 238))
-ROSE = rampe((176, 32, 176), (216, 56, 200), (240, 104, 216), (255, 168, 236), (255, 255, 255))
-POURPRE = rampe((96, 0, 112), (144, 8, 144), (192, 32, 168), (232, 88, 200), (255, 208, 244))
 CLAIR = rampe((150, 104, 246), (176, 140, 248), (200, 172, 250), (226, 208, 255), (255, 255, 255))
-OMBRE = rampe((14, 6, 30), (30, 12, 62), (62, 24, 122), (124, 72, 230), (214, 190, 255))
+INDIGO = rampe((28, 16, 92), (44, 32, 140), (64, 56, 184), (104, 104, 224), (200, 208, 255))
+NUIT = rampe((8, 10, 44), (16, 22, 76), (28, 40, 112), (56, 76, 160), (150, 172, 232))
 SUIE_VIOLETTE = rampe((30, 24, 44), (48, 40, 68), (72, 62, 96), (104, 94, 130), (150, 142, 172))
 
-# --- Un réglage : ce que fait le vrai jeu, et ce qu'une variante y change ----------------------------------------------
+# --- Un réglage : ce que fait le vrai jeu, et ce qu'un mélange y change ------------------------------------------------
 # etapes : (à tant de px de la gueule, la teinte de la boule, de 0 à 2, sa rampe). Les tables se lisent sur 105 px, étirées à la portée du réglage.
 REGLAGE = dict(vitesse=jeu.VITESSE, cadence=jeu.CADENCE, portee=jeu.PORTEE, ecart=jeu.ECART, frein=0, monte=0, echelles=jeu.ECHELLES, tailles=(1, 1),
-               voile=jeu.PLEINE, etapes=None)
-
-
-def etapes(qui):
-    """Les trois teintes de la boule, aux couleurs de qui, là où elles changent dans le vrai jeu."""
-    return [(d, teinte, ORANGE if qui == "bowser" else VIOLET) for teinte, d in enumerate((0, *jeu.TEINTES))]
+               voile=jeu.PLEINE)
 
 
 @functools.cache
@@ -78,12 +67,13 @@ def tourner(axe, a):
 
 
 def jet(r, depart, axe, debut, fin, total, graine):
-    """Par image, les boules à poser : [(image, son coin)]. debut et fin, en secondes : quand il souffle."""
+    """Par image, les boules à poser, la plus vieille d'abord : [(son âge, de 0 à 1, (image, son coin))]. debut et fin, en secondes : quand il
+    souffle. Une boule se voit d'abord à l'image du GIF qui suit sa naissance : si la gueule s'y referme déjà, elle ne naît pas."""
     hasard = random.Random(graine)
     vie = r["portee"] / r["vitesse"]
     nees = []
     t = debut
-    while t < fin - 1e-9:
+    while math.ceil(t / PAS - 1e-9) * PAS < fin - 1e-9:
         ecart, angle, taille = hasard.uniform(-r["ecart"], r["ecart"]), hasard.randrange(0, 360, 15), hasard.uniform(*r["tailles"])
         nees.append((t, tourner(axe, ecart), angle, taille))
         t += r["cadence"]
@@ -99,25 +89,42 @@ def jet(r, depart, axe, debut, fin, total, graine):
             voile = round(jeu.selon(r["voile"], loin) * 10) * 10
             if voile > 0:
                 im = boule(teinte, couleurs, round(jeu.selon(r["echelles"], loin) * taille * 50) * 2, angle, voile)
-                images[i].append((im, (depart[0] + ax * d - im.width / 2, depart[1] + ay * d - r["monte"] * u * u - im.height / 2)))
+                images[i].append((u, (im, (depart[0] + ax * d - im.width / 2, depart[1] + ay * d - r["monte"] * u * u - im.height / 2))))
     return images
 
 
-def souffleur(qui, d, s, change, tenu):
-    """Un Bowser et ses flammes, au réglage du jeu changé par change : par image, ce qui se pose, dans l'ordre."""
+def souffler(qui, d, s, change, tenu=jeu.TENU, quand=jeu.SOUFFLE, gueule=None, retard=0):
+    """Un Bowser et ses flammes, au réglage du jeu changé par change : son image à chaque image du GIF, et les boules de jet. Le reste, comme jeu.souffleur."""
     r = {**REGLAGE, **change}
-    r["etapes"] = r["etapes"] or etapes(qui)
-    a, b = jeu.SOUFFLE
-    s = jeu.tenir(s, jeu.SOUFFLE, tenu)
-    debut, fin = (n * jeu.POSE / 1000 for n in (a, a + (b - a) * tenu))
-    total = math.ceil(max(len(s) * jeu.POSE / 1000, fin + r["portee"] / r["vitesse"]) / PAS)
-    m = jeu.MIROIR.get(d, d)
-    x, y = jeu.GUEULE[m]
-    feu = jet(r, (-x if d in jeu.MIROIR else x, y), jeu.AXES[d], debut, fin, total, f"{qui} {d}")
+    a, b = quand
+    s = jeu.tenir(s, quand, tenu)
+    debut, fin = (retard + n * jeu.POSE / 1000 for n in (a, a + (b - a) * tenu))
+    total = math.ceil(max(retard + len(s) * jeu.POSE / 1000, fin + r["portee"] / r["vitesse"]) / PAS)
+    x, y = jeu.GUEULE[jeu.MIROIR.get(d, d)]
+    feu = jet(r, gueule or (-x if d in jeu.MIROIR else x, y), jeu.AXES[d], debut, fin, total, f"{qui} {d}")
+    return [s[min(max(0, int((i * jeu.IMAGE - retard * 1000) // jeu.POSE)), len(s) - 1)] for i in range(total)], feu
+
+
+def souffleur(qui, d, s, change, **autres):
+    """Le même : par image, ce qui se pose, dans l'ordre."""
+    lui, feu = souffler(qui, d, s, change, **autres)
+    boules = [[b for _, b in f] for f in feu]
+    return [f + [im] if d in jeu.DERRIERE else [im] + f for im, f in zip(lui, boules)]
+
+
+def duel(haut, bas, dark, bowser):
+    """Dark Bowser en haut, Bowser en bas, chacun son mélange : par image, ce qui se pose, dans l'ordre. Leurs deux souffles se mêlent, les boules
+    les plus vieilles derrière : la fumée ou la braise de l'un ne cache pas le feu de l'autre."""
+    milieu = jeu.SOUFFLE[0] + 1
+    ecart = jeu.DUEL + haut[milieu][1][1] - bas[milieu][1][1]
+    bas = [(im, (x, y + ecart)) for im, (x, y) in bas]
+    eux, feux = zip(souffler("dark", "b", haut, {**melange(dark, "dark"), "portee": PORTEE_DUEL}, retard=jeu.RETARD),
+                    souffler("bowser", "h", bas, {**melange(bowser, "bowser"), "portee": PORTEE_DUEL}, gueule=(jeu.GUEULE["h"][0], jeu.GUEULE["h"][1] + ecart)))
     images = []
-    for i in range(total):
-        lui = [s[min(int(i * jeu.IMAGE // jeu.POSE), len(s) - 1)]]
-        images.append(feu[i] + lui if d in jeu.DERRIERE else lui + feu[i])
+    for i in range(max(map(len, eux))):
+        boules = sorted((b for f in feux if i < len(f) for b in f[i]), key=lambda b: -b[0])
+        dessus, dessous = (e[min(i, len(e) - 1)] for e in eux)
+        images.append([dessus] + [b for _, b in boules] + [dessous])
     return images
 
 
@@ -131,45 +138,35 @@ def degrade(*rampes):
 EN_FUMEE = [(0, 0.8), (20, 1.0), (65, 0.9), (105, 0.0)]
 GROSSIT = [(0, 0.35), (20, 0.55), (60, 0.85), (105, 1.05)]
 
-DENSITES = [
-    ("A · le vrai jeu : 12 boules par seconde", {}),
-    ("C · serrées : 24 par seconde", dict(cadence=1 / 24)),
-]
-TEINTES_BOWSER = [
-    ("A · le vrai jeu : du jaune à l'orange", {}),
-    ("B · cœur blanc, bout rouge", dict(etapes=degrade(JAUNE, ORANGE, ORANGE, ROUGE, BRAISE))),
-    ("C · rouge braise", dict(etapes=degrade(ORANGE, ROUGE, BRAISE))),
-    ("D · finit en fumée", dict(etapes=degrade(JAUNE, ORANGE, ROUGE, SUIE, SUIE), voile=EN_FUMEE)),
-    ("E · bleu", dict(etapes=degrade(BLEU, BLEU, BLEU_VIF))),
-]
-TEINTES_DARK = [
-    ("A · le vrai jeu : violet", {}),
-    ("B · bleu nuit, comme son rocher en feu", dict(etapes=degrade(NUIT, NUIT, NUIT))),
-    ("C · cœur blanc, bout magenta", dict(etapes=degrade(CLAIR, VIOLET, ROSE, POURPRE))),
-    ("D · flammes d'ombre, presque noires", dict(etapes=degrade(VIOLET, OMBRE, OMBRE))),
-    ("E · finit en fumée", dict(etapes=degrade(CLAIR, VIOLET, VIOLET, SUIE_VIOLETTE, SUIE_VIOLETTE), voile=EN_FUMEE)),
-]
+# L'aspiration : comme dans 04, mais il souffle deux fois plus longtemps, qu'on ait le temps de voir les flammes
+ASPIRE = {**jeu.ASPIRE, "tenu": 2}
+NOMS = {1: "1\u00a0·\u00a0Lance-flammes", 5: "5\u00a0·\u00a0Jet\u00a0nourri"}
+EN_BREF = {1: "serré, freine, finit en fumée", 5: "il grossit et fonce"}
 
 
-def melanges(qui):
+def melange(n, qui):
+    """Ce que le mélange n, 1 ou 5, change au vrai jeu, aux couleurs de qui."""
     b = qui == "bowser"
-    chaud = (JAUNE, ORANGE, ORANGE, ROUGE, BRAISE) if b else (CLAIR, VIOLET, VIOLET, ROSE, POURPRE)
-    fume = (JAUNE, ORANGE, ROUGE, SUIE) if b else (CLAIR, VIOLET, VIOLET, SUIE_VIOLETTE)
-    return [
-        ("1 · Lance-flammes : serré, freine, finit en fumée",
-         dict(vitesse=230, frein=1.6, cadence=1 / 36, ecart=0.2, portee=125, echelles=GROSSIT, tailles=(0.7, 1.15), etapes=degrade(*fume), voile=EN_FUMEE, monte=12)),
-        ("5 · Jet nourri : il grossit et fonce",
-         dict(vitesse=260, cadence=1 / 20, ecart=0.3, echelles=GROSSIT, tailles=(0.6, 1), etapes=degrade(*chaud))),
-    ]
+    if n == 1:
+        fume = (JAUNE, ORANGE, ROUGE, SUIE) if b else (CLAIR, VIOLET, VIOLET, SUIE_VIOLETTE)
+        return dict(vitesse=230, frein=1.6, cadence=1 / 36, ecart=0.2, portee=125, echelles=GROSSIT, tailles=(0.7, 1.15), etapes=degrade(*fume), voile=EN_FUMEE, monte=12)
+    fonce = (JAUNE, ORANGE, ORANGE, ROUGE, BRAISE) if b else (CLAIR, VIOLET, VIOLET, INDIGO, NUIT)
+    return dict(vitesse=260, cadence=1 / 20, ecart=0.3, echelles=GROSSIT, tailles=(0.6, 1), etapes=degrade(*fonce))
 
 
 APERCUS = {
-    "07-variantes-densite": ("La densité", "bowser", "d", DENSITES),
-    "08-variantes-teintes-de-bowser": ("Les teintes de Bowser", "bowser", "d", TEINTES_BOWSER),
-    "09-variantes-teintes-de-dark-bowser": ("Les teintes de Dark Bowser", "dark", "d", TEINTES_DARK),
-    "10-melanges-de-bowser": ("Des mélanges, pour Bowser", "bowser", "d", melanges("bowser")),
-    "11-melanges-de-dark-bowser": ("Des mélanges, pour Dark Bowser", "dark", "d", melanges("dark")),
+    "07-bowser-les-deux-melanges": "Bowser : les deux mélanges, de près",
+    "08-dark-bowser-les-deux-melanges": "Dark Bowser : les deux mélanges, de près",
+    "09-bowser-huit-directions-melange-1": f"Bowser, dans les huit directions, mélange {NOMS[1]}",
+    "10-bowser-huit-directions-melange-5": f"Bowser, dans les huit directions, mélange {NOMS[5]}",
+    "11-dark-bowser-huit-directions-melange-1": f"Dark Bowser, en flottant, dans les huit directions, mélange {NOMS[1]}",
+    "12-dark-bowser-huit-directions-melange-5": f"Dark Bowser, en flottant, dans les huit directions, mélange {NOMS[5]}",
+    "13-dark-bowser-aspire-et-souffle": "Dark Bowser aspire, retient son souffle, puis crache du feu\u00a0: les deux mélanges",
+    "14-le-duel": "Le duel : Dark Bowser en haut, Bowser en bas",
 }
+PORTEE_DUEL = 45   # px : où chaque souffle finit, comme dans 05 ; ils se rencontrent au milieu
+# Le duel, colonne par colonne : le mélange de Dark Bowser, celui de Bowser
+DUELS = [(1, 1), (5, 5), (1, 5), (5, 1)]
 
 
 def empiler(rangees):
@@ -227,15 +224,41 @@ def ecrire(fichier, titre, images, fin=500):
     print(fichier, pages[0].size, len(pages), "images", os.path.getsize(chemin) // 1024, "Ko")
 
 
+def les_facons(fichier):
+    """Les Bowser d'un aperçu, chacun et sa direction, comme les lit jeu.corps."""
+    if fichier[:2] == "13":
+        return [("dark", "aspire")]
+    if fichier[:2] == "14":
+        return [("dark", "b"), ("bowser", "h")]
+    return [("dark" if "dark" in fichier else "bowser", d) for d in (HUIT if "huit" in fichier else ["d"])]
+
+
 def dessiner(fichier, les_corps):
-    titre, qui, d, variantes = APERCUS[fichier]
-    ecrire(fichier, titre, empiler([(legende, souffleur(qui, d, les_corps[qui, d], change, jeu.TENU if "melanges" in fichier else TENU)) for legende, change in variantes]))
+    facons = les_facons(fichier)
+    qui = facons[0][0]
+    if fichier[:2] in ("07", "08"):
+        images = empiler([(f"{NOMS[n]} : {EN_BREF[n]}", souffleur(qui, "d", les_corps[qui, "d"], melange(n, qui))) for n in NOMS])
+    elif fichier[:2] == "13":
+        images = empiler([(NOMS[n], souffleur(qui, "g", les_corps[qui, "aspire"], melange(n, qui), **ASPIRE)) for n in NOMS])
+    elif fichier[:2] == "14":
+        haut, bas = (les_corps[f] for f in facons)
+        places = [((k * 105, 0), duel(haut, bas, *melanges)) for k, melanges in enumerate(DUELS)]
+        pied = max(y + im.height for im, (_, y) in places[0][1][0])
+        # un point invisible sous Bowser : la scène s'agrandit jusqu'à lui, et laisse la place des légendes
+        places.append(((0, pied + 16), [[(Image.new("RGBA", (1, 1)), (0, 0))]]))
+        images = jeu.scene(places, K, [((k * 105, pied + 10), f"Dark Bowser {dark}, Bowser {bowser}") for k, (dark, bowser) in enumerate(DUELS)])
+    else:
+        n = int(fichier[-1])
+        ou = {d: (c * 100, l * (115 if l > 0 else 95)) for d, (c, l) in jeu.ROSE.items()}
+        images = jeu.scene([(ou[d], souffleur(qui, d, les_corps[qui, d], melange(n, qui))) for d in HUIT], 1,
+                           [((x, y - 78 if y > 0 else y + 9), d) for d, (x, y) in ou.items()])
+    ecrire(fichier, APERCUS[fichier], images)
 
 
 if __name__ == "__main__":
     os.makedirs(jeu.OUT, exist_ok=True)
     voulus = [f for f in APERCUS if not jeu.QUELS or f.startswith(tuple(jeu.QUELS))]
-    facons = sorted({APERCUS[f][1:3] for f in voulus})
+    facons = sorted({facon for f in voulus for facon in les_facons(f)})
     with multiprocessing.get_context("fork").Pool() as ouvriers:
         les_corps = dict(zip(facons, ouvriers.map(jeu.corps, facons, 1)))
         ouvriers.starmap(dessiner, [(f, les_corps) for f in voulus], 1)
