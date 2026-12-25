@@ -1,8 +1,9 @@
-# Les deux mélanges de flammes entre lesquels l'humain choisira, 1 et 5 (L-0035, T-0085, D-0174 à D-0176), dans chaque situation du vrai jeu :
-# les aperçus 07 à 14. ../dark-bowser-combat/flammes.py dit d'où viennent les dessins et ce que fait le vrai jeu ; ici, un mélange y change
+# Les trois flammes que l'humain compare pour chacun des deux Bowser (T-0089, D-0180), dans chaque situation du vrai jeu : les aperçus 07 à 16. Le jet nourri, l'ancien
+# mélange 5, et le lance-flammes, l'ancien 1, qu'il avait gardés (D-0174 à D-0177) ; et, entre les deux, le lance-flammes aux teintes du jet nourri. ../dark-bowser-combat/flammes.py dit d'où viennent les dessins et ce que fait le vrai jeu ; ici, un mélange y change
 # plusieurs réglages à la fois. Se lance comme lui, avec les mêmes frames :
 #   python3 sources/apercus/flammes/variantes.py <effets> <frames9> <frames11> <sortie> [début de nom de GIF…]
-# Ce qu'il a écarté est dans ce fichier au commit 09c776b (vitesses, densités, directions, images, mélanges, feu au sol), puis b0ef3ec (teintes).
+# Ce qu'il a écarté est dans ce fichier au commit 09c776b (vitesses, densités, directions, images, mélanges, feu au sol), puis b0ef3ec (teintes) ; et dans usages.py au commit
+# 4f5c518 (la fin du souffle, la carapace-fusée).
 import functools, math, multiprocessing, os, random, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -141,14 +142,17 @@ GROSSIT = [(0, 0.35), (20, 0.55), (60, 0.85), (105, 1.05)]
 
 # L'aspiration : comme dans 04, mais il souffle deux fois plus longtemps, qu'on ait le temps de voir les flammes
 ASPIRE = {**jeu.ASPIRE, "tenu": 2}
-NOMS = {1: "1\u00a0·\u00a0Lance-flammes", 5: "5\u00a0·\u00a0Jet\u00a0nourri"}
-EN_BREF = {1: "serré, freine, finit en fumée", 5: "il grossit et fonce"}
+JET, ENTRE, LANCE = 5, 3, 1   # les numéros des mélanges, dans l'ordre où ils se montrent
+NOMS = {JET: "Jet nourri", ENTRE: "Entre-deux", LANCE: "Lance-flammes"}
+EN_BREF = {JET: "le choix retenu", ENTRE: "le lance-flammes, sans fumée", LANCE: "il finit en fumée"}
 
 
 def melange(n, qui):
-    """Ce que le mélange n, 1 ou 5, change au vrai jeu, aux couleurs de qui."""
+    """Ce que le mélange n, JET, ENTRE ou LANCE, change au vrai jeu, aux couleurs de qui."""
     b = qui == "bowser"
-    if n == 1:
+    if n == ENTRE:   # le bout du jet, braise ou bleu nuit, à la place de la fumée
+        return {**melange(LANCE, qui), "etapes": melange(JET, qui)["etapes"]}
+    if n == LANCE:
         fume = (JAUNE, ORANGE, ROUGE, SUIE) if b else (CLAIR, VIOLET, VIOLET, SUIE_VIOLETTE)
         return dict(vitesse=230, frein=1.6, cadence=1 / 36, ecart=0.2, portee=125, echelles=GROSSIT, tailles=(0.7, 1.15), etapes=degrade(*fume), voile=EN_FUMEE, monte=12)
     fonce = (JAUNE, ORANGE, ORANGE, ROUGE, BRAISE) if b else (CLAIR, VIOLET, VIOLET, INDIGO, NUIT)
@@ -156,18 +160,14 @@ def melange(n, qui):
 
 
 APERCUS = {
-    "07-bowser-les-deux-melanges": "Bowser : les deux mélanges, de près",
-    "08-dark-bowser-les-deux-melanges": "Dark Bowser : les deux mélanges, de près",
-    "09-bowser-huit-directions-melange-1": f"Bowser, dans les huit directions, mélange {NOMS[1]}",
-    "10-bowser-huit-directions-melange-5": f"Bowser, dans les huit directions, mélange {NOMS[5]}",
-    "11-dark-bowser-huit-directions-melange-1": f"Dark Bowser, en flottant, dans les huit directions, mélange {NOMS[1]}",
-    "12-dark-bowser-huit-directions-melange-5": f"Dark Bowser, en flottant, dans les huit directions, mélange {NOMS[5]}",
-    "13-dark-bowser-aspire-et-souffle": "Dark Bowser aspire, retient son souffle, puis crache du feu\u00a0: les deux mélanges",
-    "14-le-duel": "Le duel : Dark Bowser en haut, Bowser en bas",
+    "07-bowser-trois-flammes": "Bowser : les trois flammes, de près",
+    "08-dark-bowser-trois-flammes": "Dark Bowser : les trois flammes, de près",
+    **{f"{9 + 3 * k + i:02}-{qui}-huit-directions-{NOMS[n].lower().replace(' ', '-')}": f"{NOMS[n]} : {nom}, dans les huit directions"
+       for k, (qui, nom) in enumerate((("bowser", "Bowser"), ("dark-bowser", "Dark Bowser, en flottant"))) for i, n in enumerate(NOMS)},
+    "15-dark-bowser-aspire-trois-flammes": "Dark Bowser aspire, retient son souffle, puis crache du feu\u00a0: les trois flammes",
+    "16-le-duel": "Le duel : Dark Bowser en haut, Bowser en bas",
 }
 PORTEE_DUEL = 45   # px : où chaque souffle finit, comme dans 05 ; ils se rencontrent au milieu
-# Le duel, colonne par colonne : le mélange de Dark Bowser, celui de Bowser
-DUELS = [(1, 1), (5, 5), (1, 5), (5, 1)]
 
 
 def empiler(rangees, marge=5):
@@ -201,9 +201,10 @@ def empiler(rangees, marge=5):
     return pages
 
 
-def ecrire(fichier, titre, images, fin=500):
+def ecrire(fichier, titre, images, fin=500, palette=None):
     """Le GIF, sous son titre : une seule palette, dont une place reste libre, que Pillow donne aux pixels qui ne changent pas. Elle se choisit sur des
-    images entières : réduites de moitié, comme pour 07 à 14, elles perdaient le rouge des yeux de Dark Bowser."""
+    images entières : réduites de moitié, comme pour 07 à 14, elles perdaient le rouge des yeux de Dark Bowser. palette : une autre,
+    déjà choisie."""
     larg = images[0].width + 2 * MARGE
     titre = plier(titre, larg - 2 * MARGE, FB)
     entete = 34 + 19 * titre.count("\n")
@@ -217,7 +218,7 @@ def ecrire(fichier, titre, images, fin=500):
     planche = Image.new("RGB", (temoins[0].width, temoins[0].height * 10))
     for k, p in enumerate(temoins):
         planche.paste(p, (0, k * p.height))
-    palette = planche.quantize(255, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    palette = palette or planche.quantize(255, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     pages = [p.quantize(palette=palette, dither=Image.Dither.NONE) for p in pages]
     durees = [jeu.IMAGE] * len(pages)
     durees[-1] += fin
@@ -228,9 +229,9 @@ def ecrire(fichier, titre, images, fin=500):
 
 def les_facons(fichier):
     """Les Bowser d'un aperçu, chacun et sa direction, comme les lit jeu.corps."""
-    if fichier[:2] == "13":
+    if fichier[:2] == "15":
         return [("dark", "aspire")]
-    if fichier[:2] == "14":
+    if fichier[:2] == "16":
         return [("dark", "b"), ("bowser", "h")]
     return [("dark" if "dark" in fichier else "bowser", d) for d in (HUIT if "huit" in fichier else ["d"])]
 
@@ -240,17 +241,17 @@ def dessiner(fichier, les_corps):
     qui = facons[0][0]
     if fichier[:2] in ("07", "08"):
         images = empiler([(f"{NOMS[n]} : {EN_BREF[n]}", souffleur(qui, "d", les_corps[qui, "d"], melange(n, qui))) for n in NOMS])
-    elif fichier[:2] == "13":
+    elif fichier[:2] == "15":
         images = empiler([(NOMS[n], souffleur(qui, "g", les_corps[qui, "aspire"], melange(n, qui), **ASPIRE)) for n in NOMS])
-    elif fichier[:2] == "14":
+    elif fichier[:2] == "16":
         haut, bas = (les_corps[f] for f in facons)
-        places = [((k * 105, 0), duel(haut, bas, *melanges)) for k, melanges in enumerate(DUELS)]
+        places = [((k * 105, 0), duel(haut, bas, n, n)) for k, n in enumerate(NOMS)]
         pied = max(y + im.height for im, (_, y) in places[0][1][0])
         # un point invisible sous Bowser : la scène s'agrandit jusqu'à lui, et laisse la place des légendes
         places.append(((0, pied + 16), [[(Image.new("RGBA", (1, 1)), (0, 0))]]))
-        images = jeu.scene(places, K, [((k * 105, pied + 10), f"Dark Bowser {dark}, Bowser {bowser}") for k, (dark, bowser) in enumerate(DUELS)])
+        images = jeu.scene(places, K, [((k * 105, pied + 10), nom) for k, nom in enumerate(NOMS.values())])
     else:
-        n = int(fichier[-1])
+        n = next(n for n, nom in NOMS.items() if fichier.endswith(nom.lower().replace(" ", "-")))
         ou = {d: (c * 100, l * (115 if l > 0 else 95)) for d, (c, l) in jeu.ROSE.items()}
         images = jeu.scene([(ou[d], souffleur(qui, d, les_corps[qui, d], melange(n, qui))) for d in HUIT], 1,
                            [((x, y - 78 if y > 0 else y + 9), d) for d, (x, y) in ou.items()])

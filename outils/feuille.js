@@ -15,7 +15,10 @@
 // - `gueules` et `souffles`, s'il crache du feu (ADR-0010, flammes.js) : d'où
 //   le feu sort, et le réglage de chaque souffle, par son nom. Ses `etapes`
 //   sont [px depuis la gueule, image, x, y], le coin de la boule compté depuis
-//   son milieu.
+//   son milieu ;
+// - `geysers`, ceux qui sortent du sol (ADR-0011) : le souffle et la série que
+//   chacun joue, `feu` et `repos`, ms, et `trou`, [image, x, y], son coin
+//   compté depuis son milieu.
 import { boite, couleurDeFond, creerImage, decouper, detourer } from './planches.js';
 
 export const LARGEUR = 2048; // px : la feuille, au plus ; 4096 est la limite des canvas de vieux téléphones
@@ -79,7 +82,8 @@ export function ranger(images) {
 
 // Refuse une série qui désigne une image ou une série absentes, ou dont une
 // pose ne dure pas ; un souffle sans gueule, ou dont une étape n'a pas
-// d'image ; et une image qu'aucune animation ni aucun souffle ne joue.
+// d'image ; une image que rien ne joue ; et un geyser sans trou, sans souffle ou
+// sans repos.
 function verifier(recette) {
     const jouees = new Set();
     for (const [nom, { series }] of Object.entries(recette.animations)) {
@@ -103,12 +107,22 @@ function verifier(recette) {
             jouees.add(image);
         }
     }
+    const geysers = Object.entries(recette.geysers ?? {});
+    for (const [nom, { trou: [image] }] of geysers) {
+        if (!recette.images[image]) throw new Error(`${nom} : l'image ${image} n'est pas dans la recette`);
+        jouees.add(image);
+    }
     const seule = recette.images.findIndex((_, i) => !jouees.has(i));
     if (seule >= 0) throw new Error(`aucune animation ne joue l'image ${seule}`);
+    for (const [nom, { souffle, serie, feu, repos }] of geysers) {
+        const { gueule } = recette.souffles?.[souffle] ?? {};
+        if (!recette.gueules?.[gueule]?.departs[serie]) throw new Error(`${nom} : pas de souffle ${souffle} vers ${serie}`);
+        if (!(feu > 0 && repos > 0)) throw new Error(`${nom} : ${feu} ms de feu et ${repos} ms de repos`);
+    }
 }
 
-// Les animations en JSON, une série par ligne, puis les gueules et les
-// souffles, un par ligne : un changement se lit.
+// Les animations en JSON, une série par ligne, puis les gueules, les souffles
+// et les geysers, un par ligne : un changement se lit.
 function ecrireTable(images, { animations, ...recette }) {
     const lignes = [];
     for (let i = 0; i < images.length; i += 12) lignes.push(`        ${images.slice(i, i + 12).map((r) => JSON.stringify(r)).join(',')}`);
@@ -116,7 +130,7 @@ function ecrireTable(images, { animations, ...recette }) {
         const corps = Object.entries(series).map(([serie, s]) => `            ${JSON.stringify(serie)}: ${JSON.stringify(s)}`);
         return `        ${JSON.stringify(nom)}: {"apercu": ${JSON.stringify(apercu)}, "titre": ${JSON.stringify(titre)}, "series": {\n${corps.join(',\n')}\n        }}`;
     });
-    const feu = ['gueules', 'souffles'].filter((cle) => recette[cle]).map((cle) => {
+    const feu = ['gueules', 'souffles', 'geysers'].filter((cle) => recette[cle]).map((cle) => {
         const corps = Object.entries(recette[cle]).map(([nom, v]) => `        ${JSON.stringify(nom)}: ${JSON.stringify(v)}`);
         return `,\n    "${cle}": {\n${corps.join(',\n')}\n    }`;
     });

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0086 — Le souffle de feu des deux Bowser extrait : le mélange 5, joué par son nom dans les huit directions, le 1 gardé à côté
 
-> statut : ouvert · origine : J-2026-12-25-E · besoin : B-0028 · lu : backlog@886fbe64
+> statut : bloqué · origine : J-2026-12-25-E · besoin : B-0028 · lu : backlog@886fbe64
 
 L'humain retient le mélange 5 pour les deux Bowser, et ne veut pas jeter le 1 (D-0177). À extraire dans `assets/`, comme du matériel prêt : le jeu ne s'en sert pas encore (C-0023@cd2e5885).
 
@@ -19,6 +19,8 @@ Extrait le 25 décembre (J-2026-12-25-H) ; l'humain a jugé 15 à 17 (D-0180) :
 - les cheveux et le nez de Dark Bowser : T-0090, à faire d'abord, ses frames servant ici.
 
 Il n'a rien repris des flammes elles-mêmes, sans dire qu'elles vont : le lui demander sur la page refaite, avec les trois flammes à comparer (T-0089).
+
+Le rythme est corrigé (J-2026-12-25-O) : sur 18 et 19, Dark Bowser a celui de Bowser dans `assets/bowser`, direction par direction. Il attend que l'humain juge 17 à 19 (T-0092).
 
 ## Fait quand
 

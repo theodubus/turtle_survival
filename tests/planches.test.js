@@ -1562,13 +1562,14 @@ function corpsDebout(pixels, largeur) {
     return corps.sort((a, b) => rangee(a) - rangee(b) || a.x0 - b.x0);
 }
 
-// L'image d'un GIF à chaque pose, 80 ms. Pillow réunit les images pareilles qui se suivent : une pose se lit à son heure, pas à son rang.
+// L'image d'un GIF à chaque pose, 80 ms. Pillow réunit les images pareilles qui se suivent : une pose se lit à son heure, pas à son rang. À 30 ms de chaque
+// tranche de 80 : au rythme de Bowser, selon la direction, une pose y change à 0, 40 ou 60 ms (18), et l'image du GIF suit de 20 ms au plus.
 function posesDuGif({ images }) {
     const poses = [];
     let fin = 0;
     for (const { pixels, duree } of images) {
         fin += duree;
-        while (poses.length * 80 + 40 < fin) poses.push(pixels);
+        while (poses.length * 80 + 30 < fin) poses.push(pixels);
     }
     return poses;
 }
@@ -1633,18 +1634,18 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     it.each([
         ['dark-bowser-combat/02-bowser-crache-du-feu', ROSE],
         ['dark-bowser-combat/03-dark-bowser-crache-du-feu', ROSE],
-        ['flammes/07-bowser-les-deux-melanges', ['d', 'd']],
-        ['flammes/08-dark-bowser-les-deux-melanges', ['d', 'd']],
-        ['flammes/09-bowser-huit-directions-melange-1', ROSE],
-        ['flammes/10-bowser-huit-directions-melange-5', ROSE],
-        ['flammes/11-dark-bowser-huit-directions-melange-1', ROSE],
-        ['flammes/12-dark-bowser-huit-directions-melange-5', ROSE],
-        ['flammes/13-dark-bowser-aspire-et-souffle', ['g', 'g']],
-        // quatre duels côte à côte : les quatre Dark Bowser, de face, puis les quatre Bowser, de dos
-        ['flammes/14-le-duel', ['b', 'b', 'b', 'b', 'h', 'h', 'h', 'h']],
-        ['flammes/16-extrait-dark-bowser-jet-nourri', ROSE],
-        ['flammes/18-usage-fin-du-souffle', ['d', 'd']],
-        ['flammes/21-usage-grand-souffle', ['g', 'g']],
+        ['flammes/07-bowser-trois-flammes', ['d', 'd', 'd']],
+        ['flammes/08-dark-bowser-trois-flammes', ['d', 'd', 'd']],
+        ['flammes/09-bowser-huit-directions-jet-nourri', ROSE],
+        ['flammes/10-bowser-huit-directions-entre-deux', ROSE],
+        ['flammes/11-bowser-huit-directions-lance-flammes', ROSE],
+        ['flammes/12-dark-bowser-huit-directions-jet-nourri', ROSE],
+        ['flammes/13-dark-bowser-huit-directions-entre-deux', ROSE],
+        ['flammes/14-dark-bowser-huit-directions-lance-flammes', ROSE],
+        ['flammes/15-dark-bowser-aspire-trois-flammes', ['g', 'g', 'g']],
+        // trois duels côte à côte : les trois Dark Bowser, de face, puis les trois Bowser, de dos
+        ['flammes/16-le-duel', ['b', 'b', 'b', 'h', 'h', 'h']],
+        ['flammes/18-extrait-dark-bowser-jet-nourri', ROSE],
     ])('%s : la gueule reste grande ouverte tout le long du souffle', (nom, directions) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', `${nom}.gif`)));
         const poses = posesDuGif(gif);
@@ -1660,8 +1661,9 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     // Le test d'avant regarde le corps ; celui-ci, le feu (T-0087) : à chaque pose où il en sort, du feu neuf juste devant la gueule, elle est
     // grande ouverte, et elle le reste aussi longtemps. gueules : où elles sont, en px de la planche, depuis le coin de chaque corps à la première image.
     it.each([
-        ['18-usage-fin-du-souffle', [[67, 43], [67, 49]], 'd', [16, 40]],
-        ['21-usage-grand-souffle', [[-3, 43], [-3, 43]], 'g', [66, 98]],
+        ['07-bowser-trois-flammes', [[67, 43], [67, 43], [67, 43]], 'd', [16, 40]],
+        ['08-dark-bowser-trois-flammes', [[67, 49], [67, 49], [67, 49]], 'd', [16, 40]],
+        ['15-dark-bowser-aspire-trois-flammes', [[-3, 43], [-3, 43], [-3, 43]], 'g', [66, 98]],
     ])('%s : le feu ne sort que de la gueule grande ouverte, du début à la fin', (nom, gueules, direction, [ouvre, ferme]) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
         const poses = posesDuGif(gif);
@@ -1682,9 +1684,72 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         });
     });
 
+    // « l'entre deux (aussi bien pour bowser que dark bowser) » (D-0180) : le lance-flammes, « fumée remplacée par du bleu nuit », ou par de la braise. On regarde
+    // loin devant la gueule, à 90 px d'elle au moins, où rien n'est plus de Bowser.
+    it.each([
+        // la fumée est grise chez l'un, d'un gris violet chez l'autre, un peu plus rouge que verte, quand le bleu nuit est plus vert que rouge
+        ['07-bowser-trois-flammes', 'de la braise', ([r, v, b]) => r > 130 && r < 235 && v < 50 && b < 30, ([r, v, b]) => r < 130 && r - b < 40],
+        ['08-dark-bowser-trois-flammes', 'du bleu nuit', ([r, v, b]) => b > 60 && b < 130 && r < 0.45 * b && v < 0.6 * b, ([r, v, b]) => b < 110 && r - v >= 4 && b < 1.7 * r],
+    ])('%s : l’entre-deux finit comme le jet nourri, avec %s, et sans la fumée du lance-flammes (D-0180)', (nom, _, bout, fumee) => {
+        const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
+        const bowsers = corpsDebout(gif.images[0].pixels, gif.largeur);
+        const vus = bowsers.map(({ x0, y1 }) => {
+            const compte = [0, 0];
+            for (const { pixels } of gif.images) {
+                for (let y = y1 - 110; y < y1; y++) {
+                    for (let x = x0 + 2 * (67 + 90); x < gif.largeur - 20; x++) {
+                        const p = pixels[y * gif.largeur + x];
+                        const couleur = [p >> 16, (p >> 8) & 255, p & 255];
+                        compte[0] += bout(couleur);
+                        compte[1] += fumee(couleur);
+                    }
+                }
+            }
+            return compte;
+        });
+        const [jet, entre, lance] = vus;
+        expect(vus).toHaveLength(3);
+        expect(lance[1], `${vus}`).toBeGreaterThan(20_000);
+        // à la palette du GIF près
+        for (const [teinte, reste] of [jet, entre]) expect([teinte > 1000, reste < lance[1] / 20], `${vus}`).toEqual([true, true]);
+    });
+
+    // « Sur la 17 dark bowser commence a cracher avant » (D-0180) : il ouvrait la gueule à 1 280 ms, et Bowser de 1 240 à 1 420 ms, selon la direction
+    it('extraits, les deux Bowser commencent et finissent de cracher aux mêmes images, dans chaque direction (D-0180)', () => {
+        // la première et la dernière image où il y a du feu juste devant un Bowser, à 12 px de lui au moins, 40 au plus ; k : l'agrandissement
+        const souffle = ({ images, largeur }, { x0, y0, x1, y1 }, direction, k) => {
+            const [h, b, g, d] = ['h', 'b', 'g', 'd'].map((c) => direction.includes(c));
+            const [gauche, droite] = d ? [x1 + 12 * k, x1 + 40 * k] : g ? [x0 - 40 * k, x0 - 12 * k] : [x0, x1];
+            const [haut, bas] = h ? [y0 - 40 * k, y0 - (d || g ? 0 : 12 * k)] : b ? [y1 + (d || g ? 0 : 12 * k), y1 + 40 * k] : [y0, y1];
+            const avec = [];
+            let t = 0;
+            for (const { pixels, duree } of images) {
+                let pleins = 0;
+                for (let y = haut; y < bas; y++) for (let x = gauche; x < droite; x++) pleins += pixels[y * largeur + x] !== images[0].pixels[y * largeur + x];
+                if (pleins > 20 * k * k) avec.push(t);
+                t += duree;
+            }
+            return [avec[0], avec.at(-1)];
+        };
+        const lus = Object.fromEntries(['17-extrait-bowser-jet-nourri', '18-extrait-dark-bowser-jet-nourri', '19-extrait-lance-flammes'].map((nom) => {
+            const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
+            // en rose des vents, trois rangées et trois colonnes
+            const corps = corpsDebout(gif.images[0].pixels, gif.largeur).map((c) => ({ ...c, x: c.x0 + c.x1, y: c.y0 + c.y1 }));
+            const rang = (cle) => (c) => Math.round((2 * (c[cle] - Math.min(...corps.map((q) => q[cle])))) / Math.max(1, ...corps.map((q) => q[cle] - Math.min(...corps.map((r) => r[cle])))));
+            return [nom.slice(0, 2), { gif, corps: corps.sort((a, b) => rang('y')(a) - rang('y')(b) || a.x - b.x) }];
+        }));
+        const paires = ROSE.map((d, n) => [d, ...['17', '18'].map((nom) => souffle(lus[nom].gif, lus[nom].corps[n], d, 1))]);
+        paires.push(['19', ...lus['19'].corps.map((c) => souffle(lus['19'].gif, c, 'd', 2))]);
+        for (const [d, bowser, dark] of paires) {
+            expect(bowser[1] - bowser[0], d).toBeGreaterThan(1500);
+            // à une image du GIF près, 30 ms, au début ; deux à la fin, que le hasard des boules change
+            expect([Math.abs(dark[0] - bowser[0]) <= 30, Math.abs(dark[1] - bowser[1]) <= 60], `${d} : ${bowser} et ${dark} ms`).toEqual([true, true]);
+        }
+    });
+
     // « le fait qu'au bout ça passe rose/violet pétant, pas tres fou comme effet […] mais on garde l'idee du changement de couleur » (D-0176)
     it('le mélange 5 de Dark Bowser change de couleur, du violet au bleu nuit, sans rose ni pourpre', () => {
-        const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', '12-dark-bowser-huit-directions-melange-5.gif')));
+        const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', '12-dark-bowser-huit-directions-jet-nourri.gif')));
         const couleurs = new Set(gif.images.flatMap(({ pixels }) => [...new Set(pixels)]));
         const teintes = [...couleurs].map((c) => [c >> 16, (c >> 8) & 255, c & 255]);
         expect(teintes.filter(([r, v, b]) => r > 0.75 * b && r - v > 60 && b - v > 60)).toEqual([]);

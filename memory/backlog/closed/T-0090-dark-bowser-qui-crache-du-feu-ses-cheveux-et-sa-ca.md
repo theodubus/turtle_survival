@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0090 — Dark Bowser qui crache du feu : ses cheveux et sa carapace se chevauchent mal, et son nez semble déformé
 
-> statut : ouvert · origine : J-2026-12-25-L · besoin : B-0028 · lu : backlog@d7eb1446
+> statut : fait · origine : J-2026-12-25-L · besoin : B-0028 · lu : backlog@d7eb1446 · ref : J-2026-12-25-N
 
 L'humain, sur la page des flammes (D-0180) : « j'ai l'impression qu'il a une petite déformation au niveau du nez en crachant du feu mais je suis pas sur » ; « Il a aussi un problème au niveau du chevauchement des cheveux avec carapace en crachant du feu et ça je suis sûr, à corriger ».
 
@@ -12,6 +12,6 @@ Les frames viennent de `sources/apercus/dark-bowser/cri.py`, qui repeint le souf
 
 ## Fait quand
 
-- [ ] dans les huit directions, tant qu'il crache, la crête et la carapace ne se coupent plus l'une l'autre, un trait les sépare, et un test le vérifie
-- [ ] le nez est comparé à celui du classique et à ceux de la planche 9, corrigé s'il est déformé, et l'humain sait ce qui a été trouvé
-- [ ] les aperçus qui se servent de ces frames, sur la page de la planche 9 et sur celle des flammes, sont refaits
+- [x] dans les huit directions, tant qu'il crache, la crête et la carapace ne se coupent plus l'une l'autre, un trait les sépare, et un test le vérifie
+- [x] le nez est comparé à celui du classique et à ceux de la planche 9, corrigé s'il est déformé, et l'humain sait ce qui a été trouvé
+- [x] les aperçus qui se servent de ces frames, sur la page de la planche 9 et sur celle des flammes, sont refaits

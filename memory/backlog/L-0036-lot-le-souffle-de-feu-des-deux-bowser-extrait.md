@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0036 — Lot — le souffle de feu des deux Bowser extrait
 
-> statut : en cours · origine : J-2026-12-25-E · lu : backlog@886fbe64 · après : T-0086, T-0087, T-0088, T-0089, T-0090, T-0091 · utilisation-début : 18 % @ 2026-12-25T14:30:00Z, 79 % @ 2026-12-27T20:00:00Z
+> statut : en cours · origine : J-2026-12-25-E · lu : backlog@886fbe64 · après : T-0086, T-0087, T-0088, T-0089, T-0090, T-0091, T-0092 · utilisation-début : 18 % @ 2026-12-25T14:30:00Z, 79 % @ 2026-12-27T20:00:00Z
 
 Les flammes choisies (D-0177) entrent dans `assets/`, avec leur code et leurs tests (T-0086) ; les quatre usages proposés pour le mélange 1 se montrent en mouvement (T-0087, D-0178). Les deux touchent les mêmes flammes et la même page. Fichiers : `sources/apercus/flammes/`, une recette dans `sources/planches/`, `assets/`, `outils/` ou `animations.js`, `tests/planches.test.js`.
 

@@ -1,6 +1,7 @@
 {
     "images": [
-        [0,0,44,47],[45,0,44,47],[90,0,46,47],[137,0,46,47],[184,0,46,48],[231,0,44,47],[276,0,44,47],[321,0,46,47],[368,0,46,47],[415,0,46,48],[462,0,46,48],[509,0,46,48]
+        [0,0,44,47],[45,0,44,47],[90,0,46,47],[137,0,46,47],[184,0,46,48],[231,0,44,47],[276,0,44,47],[321,0,46,47],[368,0,46,47],[415,0,46,48],[462,0,46,48],[509,0,46,48],
+        [556,0,41,23]
     ],
     "animations": {},
     "gueules": {
@@ -8,9 +9,12 @@
         "dark_bowser": {"departs":{"d":[37,-19],"bd":[31,-11],"b":[0,-9],"h":[0,-58],"hd":[31,-52],"g":[-37,-19],"bg":[-31,-11],"hg":[-31,-52],"aspire_g":[-42,-25],"aspire_d":[42,-25]},"derriere":["h","hd","hg"]}
     },
     "souffles": {
-        "bowser_jet_nourri": {"apercu":"10-bowser-huit-directions-melange-5","titre":"Bowser : le jet nourri, du jaune à la braise","gueule":"bowser","vitesse":260,"cadence":20,"portee":105,"ecart":0.3,"frein":0,"monte":0,"tailles":[0.6,1],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[75,1],[105,0]],"etapes":[[0,0,-21,-23],[17.85,1,-21,-23],[35.7,2,-22,-23],[53.55,3,-22,-23],[71.4,4,-22,-24]]},
-        "dark_bowser_jet_nourri": {"apercu":"12-dark-bowser-huit-directions-melange-5","titre":"Dark Bowser : le jet nourri, du violet clair au bleu nuit","gueule":"dark_bowser","vitesse":260,"cadence":20,"portee":105,"ecart":0.3,"frein":0,"monte":0,"tailles":[0.6,1],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[75,1],[105,0]],"etapes":[[0,5,-21,-23],[17.85,6,-21,-23],[35.7,7,-22,-23],[53.55,8,-22,-23],[71.4,9,-22,-24]]},
-        "bowser_lance_flammes": {"apercu":"09-bowser-huit-directions-melange-1","titre":"Bowser : le lance-flammes, qui finit en fumée","gueule":"bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,0,-21,-23],[22.3125,1,-21,-23],[44.625,3,-22,-23],[66.9375,10,-22,-24]]},
-        "dark_bowser_lance_flammes": {"apercu":"11-dark-bowser-huit-directions-melange-1","titre":"Dark Bowser : le lance-flammes, qui finit en fumée","gueule":"dark_bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,5,-21,-23],[22.3125,6,-21,-23],[44.625,7,-22,-23],[66.9375,11,-22,-24]]}
+        "bowser_jet_nourri": {"apercu":"09-bowser-huit-directions-jet-nourri","titre":"Bowser : le jet nourri, du jaune à la braise","gueule":"bowser","vitesse":260,"cadence":20,"portee":105,"ecart":0.3,"frein":0,"monte":0,"tailles":[0.6,1],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[75,1],[105,0]],"etapes":[[0,0,-21,-23],[17.85,1,-21,-23],[35.7,2,-22,-23],[53.55,3,-22,-23],[71.4,4,-22,-24]]},
+        "dark_bowser_jet_nourri": {"apercu":"12-dark-bowser-huit-directions-jet-nourri","titre":"Dark Bowser : le jet nourri, du violet clair au bleu nuit","gueule":"dark_bowser","vitesse":260,"cadence":20,"portee":105,"ecart":0.3,"frein":0,"monte":0,"tailles":[0.6,1],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[75,1],[105,0]],"etapes":[[0,5,-21,-23],[17.85,6,-21,-23],[35.7,7,-22,-23],[53.55,8,-22,-23],[71.4,9,-22,-24]]},
+        "bowser_lance_flammes": {"apercu":"11-bowser-huit-directions-lance-flammes","titre":"Bowser : le lance-flammes, qui finit en fumée","gueule":"bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,0,-21,-23],[22.3125,1,-21,-23],[44.625,3,-22,-23],[66.9375,10,-22,-24]]},
+        "dark_bowser_lance_flammes": {"apercu":"14-dark-bowser-huit-directions-lance-flammes","titre":"Dark Bowser : le lance-flammes, qui finit en fumée","gueule":"dark_bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,5,-21,-23],[22.3125,6,-21,-23],[44.625,7,-22,-23],[66.9375,11,-22,-24]]}
+    },
+    "geysers": {
+        "geyser_de_feu": {"apercu":"20-geyser","titre":"Le geyser de feu : il crache vers le haut, puis se tait","souffle":"bowser_lance_flammes","serie":"h","feu":750,"repos":1500,"trou":[12,-20,-9]}
     }
 }
