@@ -1411,6 +1411,79 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    // « un petit truc gigote a l'arrière de la tete quand il crache du feu » (D-0182) : deux images alternent, d'un bloc, un pixel plus haut l'une que l'autre ; dix-huit
+    // pixels y changeaient de dessin, là où la crinière du classique, qui bouge, cachait la carapace
+    it('en 09 et 16, tant qu’il crache, rien ne change de dessin derrière sa tête, d’une image à l’autre (D-0182)', () => {
+        const rouges = new Set([0xff0000, 0xc50000, 0x940000]);
+        for (const nom of VARIANTES) {
+            for (const [d, sens] of [['d', 1], ['g', -1], ['bd', 1], ['bg', -1]]) {
+                const suite = instants(nom, d).slice(16, 24);
+                // de trente pixels derrière le coin de son œil jusqu'à deux, sur trente rangées
+                const nuques = suite.map(({ l, pixels }) => {
+                    const ou = [...pixels].flatMap((p, i) => (rouges.has(p) ? [[sens * (i % l), Math.floor(i / l)]] : []));
+                    const [x, y] = [Math.min(...ou.map((q) => q[0])), Math.min(...ou.map((q) => q[1]))];
+                    return Array.from({ length: 30 * 28 }, (_, i) => pixels[(y - 18 + Math.floor(i / 28)) * l + sens * (x - 30 + (i % 28))]);
+                });
+                const changent = nuques.slice(1).map((n, t) => n.filter((p, i) => p !== nuques[t][i]).length);
+                // la crête finit de rattraper la tête aux deux premières (D-0169)
+                expect(changent.slice(2), `${nom}, ${d} : ${changent}`).toEqual([0, 0, 0, 0, 0]);
+            }
+        }
+    });
+
+    // « derrière sa corne/oreille y'a des pixels bizarre a certains moments de l'animation en levant la tête » (D-0182)
+    it('en 09 et 16, de profil, rien ne traîne derrière sa corne : ni beige, ni bleu plus clair que le cou, à aucune image (D-0182)', () => {
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
+        const clairs = new Set([...beiges, 0x4162bd, 0x31529c, 0x627bc5]);
+        const rouges = new Set([0xff0000, 0xc50000, 0x940000]);
+        for (const nom of VARIANTES) {
+            for (const [d, sens] of [['d', 1], ['g', -1]]) {
+                instants(nom, d).slice(3, 28).forEach(({ l, pixels }, t) => {
+                    const ou = [...pixels].flatMap((p, i) => (rouges.has(p) ? [[sens * (i % l), Math.floor(i / l)]] : []));
+                    const [ox, oy] = [Math.min(...ou.map((q) => q[0])), Math.min(...ou.map((q) => q[1]))];
+                    const couleur = (x, y) => pixels[y * l + sens * x];
+                    // la corne : la tache beige juste derrière l'œil, à sa hauteur
+                    const corne = taches(l, [...pixels].flatMap((p, i) => (beiges.has(p) ? [i] : []))).filter((q) => q.length >= 20 && q.length < 60).find((q) => {
+                        const [x, y] = [0, 1].map((c) => q.reduce((n, i) => n + (c ? Math.floor(i / l) : sens * (i % l)), 0) / q.length - (c ? oy : ox));
+                        return x > -12 && x < -3 && Math.abs(y) < 6;
+                    });
+                    const traine = [];
+                    for (const y of new Set(corne.map((i) => Math.floor(i / l)))) {
+                        const bord = Math.min(...corne.filter((i) => Math.floor(i / l) === y).map((i) => sens * (i % l)));
+                        for (let x = bord - 1; x > bord - 7; x--) if (clairs.has(couleur(x, y)) && x > ox - 18) traine.push([x - ox, y - oy, couleur(x, y).toString(16)].join());
+                    }
+                    expect(traine, `${nom}, ${d}, image ${t + 4}`).toEqual([]);
+                });
+            }
+        }
+    });
+
+    // « le bas de son corps glitch et bouge très vite au debut de l'animation » (D-0182) : la pointe de brume partait de onze pixels en arrière, une seule image, puis revenait,
+    // et son ventre disparaissait derrière le poing
+    it('en 09, de profil, le bas de son corps va de lui qui flotte au geste sans saut : la même goutte sombre, à trois pixels près d’une image à l’autre (D-0182)', () => {
+        const sombres = new Set([0x294173, 0x183152]);
+        for (const [d, sens] of [['d', 1], ['g', -1]]) {
+            const suite = instants(VARIANTES[0], d);
+            // le bout de la goutte : le milieu de la dernière rangée qui a six pixels sombres de suite ; et combien elle en a
+            const bouts = suite.slice(0, 14).map(({ l, h, pixels }) => {
+                for (let y = h - 1; ; y--) {
+                    for (let x = 0; x + 6 <= l; x++) {
+                        let n = 0;
+                        while (sombres.has(pixels[y * l + x + n])) n++;
+                        if (n >= 6) {
+                            const goutte = taches(l, [...pixels].flatMap((p, i) => (sombres.has(p) ? [i] : []))).find((q) => q.includes(y * l + x));
+                            return [sens * (x + (n - 1) / 2), y, goutte.length];
+                        }
+                        x += n;
+                    }
+                }
+            });
+            const quoi = `${d} : ${bouts.map((b) => b.join('/')).join(' ')}`;
+            for (const c of [0, 1]) expect(Math.max(...bouts.slice(1).map((b, t) => Math.abs(b[c] - bouts[t][c]))), quoi).toBeLessThanOrEqual(3);
+            expect(Math.min(...bouts.map((b) => b[2])), quoi).toBeGreaterThanOrEqual(60);
+        }
+    });
+
     it('en 09 et 16, de face, son ventre ne gonfle plus avant le cri : sa largeur reste celle de la pose neutre, comme chez le classique (D-0165)', () => {
         const ventre = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
         // la plus grande largeur du ventre, d'un seul tenant autour du milieu, sur ses huit dernières rangées, toutes sous la mâchoire

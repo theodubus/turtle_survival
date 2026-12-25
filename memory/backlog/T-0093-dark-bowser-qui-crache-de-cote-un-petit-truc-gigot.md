@@ -15,7 +15,7 @@ Une image agrandie avant et après, dans la direction `d`, puis le GIF à sa vit
 
 ## Fait quand
 
-- [ ] tant qu'il crache, rien ne bouge derrière sa tête que ce qui bouge chez le Bowser classique au même endroit, et un test le vérifie
-- [ ] de profil, aucun pixel d'une autre couleur ne traîne derrière sa corne, à aucune image, et un test le vérifie
+- [x] tant qu'il crache, rien ne bouge derrière sa tête que ce qui bouge chez le Bowser classique au même endroit, et un test le vérifie
+- [x] de profil, aucun pixel d'une autre couleur ne traîne derrière sa corne, à aucune image, et un test le vérifie
 - [ ] au début du geste, le bas de son corps change au même rythme que quand il flotte (03), sans saut, et un test le vérifie
 - [ ] les aperçus qui se servent de ces images, sur la page de la planche 9 et sur celle des flammes, sont refaits

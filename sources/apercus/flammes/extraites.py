@@ -32,20 +32,21 @@ COULEURS = {"sol": 48, "feu": 190}   # le sol est presque une photo : il prenait
 SOL = 0.8                   # l'échelle du sol dans le jeu, dont l'image fait 1 080 px, sur une fenêtre de 860 px de haut
 
 
+FLOTTE = 4         # images où il flotte, avant le geste : une de plus que dans jeu.corps, pour que chacune dure de 75 à 90 ms, et non 120, 80 en 03
+
+
 def partager(ms, premier, poses):
-    """Les durées de poses, des numéros croissants de poses de Bowser à partir de premier : chacune a la sienne, partagée quand elle se répète ; celle d'une pose qu'il
-    n'a pas va à la suivante."""
+    """Les durées de poses, des numéros croissants de poses de Bowser à partir de premier : chacune a la sienne ; répétée, elle la garde à sa première image, et la suivante n'en
+    a plus : partagée, sa brume changeait deux fois en 80 ms (« le bas de son corps [...] bouge très vite », D-0182). Celle d'une pose qu'il n'a pas va à la suivante."""
     sortie = [0] * len(poses)
     for k in range(premier, len(ms)):
-        ici = [n for n, p in enumerate(poses) if p == min((q for q in poses if q >= k), default=poses[-1])]
-        for rang, n in enumerate(ici):
-            sortie[n] += ms[k] * (rang + 1) // len(ici) - ms[k] * rang // len(ici)
+        sortie[poses.index(min((q for q in poses if q >= k), default=poses[-1]))] += ms[k]
     return sortie
 
 
 def rythme(d):
     """Dark Bowser au rythme de Bowser dans assets/bowser, qui n'ouvre pas la gueule au même moment dans toutes les directions : à 80 ms par pose, il crachait avant lui
-    (D-0180). Combien de temps dure chacune de ses poses (jeu.corps), en ms, et quand il a la gueule grande ouverte : du début à la fin, et le tour qui se répète."""
+    (D-0180). Combien de temps dure chacune de ses poses (celles de flotter), en ms, 0 pour une qui ne se voit pas, et quand il a la gueule grande ouverte : du début à la fin, et le tour qui se répète."""
     m = jeu.MIROIR.get(d, d)
     with open(os.path.join(BOWSER, "animations.json")) as f:
         ms = [p[3] for p in json.load(f)["animations"]["souffle_de_feu"]["series"][m]["poses"]]
@@ -53,11 +54,19 @@ def rythme(d):
         debut, fin, _ = json.load(f)["gueules"]["bowser"]["ouverte"][m]
     ouvre, ferme = (next(n for n in range(len(ms)) if sum(ms[:n]) == t) for t in (debut, fin))
     a, b = jeu.SOUFFLE
-    cri = jeu.apercus.cri
-    poses = [0] * cri.AVANT + [min(k, ouvre - 1) for k in cri.MODELE[m][:a - cri.AVANT]]
-    avant = partager(ms[:ouvre], 0, [max(k, cri.MODELE[m][0] - 1) for k in poses])
-    apres = partager(ms, ferme, cri.MODELE[m][b - cri.AVANT:] + [len(ms) - 1])
+    poses, trois = jeu.apercus.cri.MODELE[m], jeu.apercus.cri.AVANT
+    flotte = sum(ms[:poses[0]])
+    avant = [flotte * (n + 1) // FLOTTE - flotte * n // FLOTTE for n in range(FLOTTE)] + partager(ms[:ouvre], poses[0], [min(k, ouvre - 1) for k in poses[:a - trois]])
+    apres = partager(ms, ferme, poses[b - trois:] + [len(ms) - 1])
     return avant + [jeu.POSE] * (b - a) + apres, [debut, debut + (b - a) * jeu.POSE, jeu.TOUR * jeu.POSE]
+
+
+def flotter(d, s):
+    """s, les poses de jeu.corps vers d, et devant elles une image de plus où il flotte, celle d'avant sur la planche (03)."""
+    (avant, (x, y)), (premiere, (u, v)) = jeu.rogner(jeu.apercus.flotte(d)[4:6])
+    if premiere.size != s[0][0].size:
+        raise SystemExit(f"la première pose vers {d} n'est plus la sixième de 03")
+    return [(avant, (x + s[0][1][0] - u, y + s[0][1][1] - v)), *s]
 
 
 def dossier_de(qui, les_corps, temporaire):
@@ -68,7 +77,9 @@ def dossier_de(qui, les_corps, temporaire):
     for d, s in les_corps.items():
         series[d] = {"boucle": False, "poses": []}
         durees, ouverte[d] = rythme(d)
-        for (im, (px, py)), ms in zip(s, durees, strict=True):
+        for (im, (px, py)), ms in zip(flotter(d, s), durees, strict=True):
+            if not ms:
+                continue
             series[d]["poses"].append([len(images), px, py, ms])
             images.append(im)
             places.append([0, y, *im.size])

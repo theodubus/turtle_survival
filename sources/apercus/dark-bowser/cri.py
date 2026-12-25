@@ -68,6 +68,13 @@ GRIS = (74, 74, 74)
 PIQUES = {**{k: k for k in (4, 5, 16, 17, *range(23, 29))}, 18: 17}
 OMBRE = (139, 106, 82)   # son côté caché, dans l'ombre
 PIQUE = 4   # px, au plus, dont elle passe le bout du rebord
+# Tant qu'il crache, deux poses alternent, la seconde un pixel plus haut, d'un bloc ; seule la crinière du classique y change de dessin. Ce qu'elle cachait se devinait
+# donc deux fois, un peu autrement : dix-huit pixels tremblaient derrière sa tête (« un petit truc gigote a l'arrière de la tete », D-0182). La seconde le prend à la première,
+# dont voici la pose, et de combien de px le dessin y est plus haut dans son image
+ALTERNE = {("d", 17): (16, 0), ("hd", 18): (17, 1), ("bd", 18): (17, 0)}
+# Le trait brun d'une corne du classique, qui sort de la crinière : en beige, il traînait derrière elle, sur la tempe (« des pixels bizarre », D-0182). Celui de la planche (g23, 3)
+LISERE, TRAIT = [(115, 65, 0), (65, 32, 0)], (49, 32, 24)
+TEMPE = [(49, 82, 156), (65, 98, 189)]   # derrière la corne, debout ; quand il flotte (g08a), elle n'a que le bleu d'OMBRES[4], celui du cou d'ici à une ombre près
 
 
 @functools.cache
@@ -195,7 +202,7 @@ class Peintre(poing.Peintre):
         l'œil, où son nez tombe sur celui du classique. Calés par la crinière, qui recule quand il lève la tête, ils mordaient le dessus du museau (D-0165) :
         il reste celui du classique, entier, et ses cornes de profil."""
         crin, contour = poing.criniere(im), des_couleurs(im, recolorer.CONTOUR)
-        b, ancienne, garde = self.paires[HUIT.index(direction)][1], self.ancienne(im, crin, contour), np.zeros_like(crin)
+        b, ancienne, garde, cornes = self.paires[HUIT.index(direction)][1], self.ancienne(im, crin, contour), np.zeros_like(crin), np.zeros_like(crin)
         haut, (rangee, colonne), entiere = self.crete(direction, retard)
         if direction == "h":   # de dos, on voit trop peu de crinière pour s'y fier : la crête sautait. Au milieu, et aussi haut au-dessus des cornes que debout
             (x, y), (u, v) = sommet(im, ancienne), sommet(b, self.ancienne(b, poing.criniere(b), des_couleurs(b, recolorer.CONTOUR)))
@@ -215,6 +222,8 @@ class Peintre(poing.Peintre):
                     m = poing.masque(tache, crin)
                     if (m & pres).any() and (m & front).any():
                         garde |= m
+                        if np.nonzero(m)[1].min() > np.nonzero(cornes)[1].max(initial=0):   # la plus en avant : les autres sont des pics de la carapace
+                            cornes = m
         else:
             ys, xs = np.nonzero(elargir(crin, 2))
             c, t = poing.chiffrer(im)[ys, xs], np.pad(poing.chiffrer(b), BORD)
@@ -235,6 +244,9 @@ class Peintre(poing.Peintre):
             oeil = des_couleurs(sortie, poing.OEIL) & ~ici
             sortie[oeil] = np.where((sum(cotes(sortie[..., 3] == 0)) > 0)[oeil][:, None], (0, 0, 0, 0), (*NOIR, 255))
         sortie[ici] = haut[ici]
+        if cornes.any():
+            sortie[elargir(cornes, 1) & des_couleurs(im, LISERE) & des_couleurs(sortie, poing.BEIGES) & ~garde & ~ici] = (*TRAIT, 255)
+            sortie[ici & des_couleurs(sortie, TEMPE) & (np.arange(crin.shape[1]) < np.nonzero(cornes.any(0))[0].min() + 2)] = (*OMBRES[4], 255)
         sortie[neuve & ~des_couleurs(sortie, dos.TRAITS) & (sum(cotes(sortie[..., 3] == 0)) > 0)] = (*NOIR, 255)   # le trait du dessus, qui descend vers la crête
         if direction == "hd":   # le bord gris de son pied, que la carapace cache debout, et non quand il se cabre
             sortie[ici & des_couleurs(sortie, [GRIS]) & ~elargir(sortie[..., 3] == 0, 1)] = (*CRETE[0], 255)
@@ -321,7 +333,15 @@ class Peintre(poing.Peintre):
         im, place = classique(direction, k)
         cle = k, direction, retard
         if cle not in self.peintes:
-            self.peintes[cle] = self.peindre(im, direction, retard, k)
+            t = self.peindre(im, direction, retard, k)
+            if (direction, k) in ALTERNE:
+                premiere, bas = ALTERNE[direction, k]
+                autre, avant, _ = self.pose(direction, premiere, retard)
+                autre, avant = decaler(autre, 0, bas), decaler(avant, 0, bas)
+                h, l = (min(a, b) for a, b in zip(im.shape[:2], avant.shape))
+                ici = elargir(poing.criniere(im)[:h, :l] | poing.criniere(avant)[:h, :l], 2)
+                t[:h, :l][ici] = autre[:h, :l][ici]
+            self.peintes[cle] = t
         return self.peintes[cle], im, place
 
 
@@ -448,8 +468,14 @@ QUEUE_BD = 10      # de trois quarts face, les colonnes de gauche où sa queue d
 MIETTE = 12        # pixels
 # De combien de px la brume penche à sa douzième rangée, vers la droite, image par image : il se cabre, elle va devant ; il se jette en avant, elle reste derrière
 PENCHE = [0, 0, 1, 1, 2, 2, 2, 2, 1, 0, -2, -4, -6, *[-7, -6] * 4, -5, -3, -1, 0, 0, 0]
-# De profil, penché en avant, sa main couvrirait la brume, qui disparaissait au retour : à partir de cette pose, de combien de px elle recule, sous la carapace
-PENCHEE, RECULE = 14, 8
+# De profil, où est le haut de sa brume, depuis le point au sol du classique : à l'image d'avant (depart), puis image par image. Elle part de là où elle est quand il
+# flotte (03), glisse d'un ou deux pixels quand il se cabre, et passe derrière la main quand il se jette en avant, qui la couvrirait. Cherchée dans chaque image entre le rebord de
+# la carapace et le ventre, qu'un bras cache ou non, elle sautait de onze pixels en arrière, puis en avant, et disparaissait derrière le poing : « le bas de son corps glitch
+# et bouge très vite au debut de l'animation » (D-0182)
+BRUMES = [(-4, -10)] * 3 + [(-5, -11)] * 2 + [(-6, -12)] * 4 + [(-6, -11)] * 3 + [(-8, -11), (-11, -12), *[(-13, -12), (-13, -13)] * 4, (-13, -13), (-12, -13), (-10, -12), (-8, -11), (-6, -10), (-4, -10)]
+# Au-dessus d'elle, le ventre de lui qui flotte (g08a) : une goutte aussi large, qui part de ce point-là sous la carapace, sans en dépasser quand elle recule, d'un seul bleu,
+# puis sombre dès que la brume commence
+VENTRE_EN_VOL, SOUS_LA_CARAPACE, SOMBRE = (-19, -12), -23, 1
 ETIRE = 1.3        # de dos, il se jette vers le haut : combien de fois elle est plus longue
 
 
@@ -510,8 +536,9 @@ def sans_jambes(direction, k, retard):
     return t, place
 
 
-def en_vol(direction, k, fantome, penche, retard):
-    """La pose k, sa crête en retard de retard px, en flottant, sur la pointe de brume de fantome, une frame de g01 vue de dos ; et sa place."""
+def en_vol(direction, k, fantome, penche, retard, ou=None):
+    """La pose k, sa crête en retard de retard px, en flottant, sur la pointe de brume de fantome, une frame de g01 vue de dos ; et sa place. ou : de profil, celle de
+    la brume (BRUMES)."""
     t, place = sans_jambes(direction, k, retard)
     if direction[0] == "h":
         etire = 1 + (ETIRE - 1) * min(1, max(0, -penche) / 6)
@@ -522,19 +549,17 @@ def en_vol(direction, k, fantome, penche, retard):
         ici = (xs >= BORD + 24) & (xs <= BORD + 36)
         bas = int(ys[ici].max())
         x = int(round(xs[ici & (ys >= bas - 2)].mean()))
-        gauche, droite, pointe = (x - 14, bas - 2), (x + 7, bas - 3), (x - 3, bas + 4)
+        gauche, droite, pointe, sombre = (x - 14, bas - 2), (x + 7, bas - 3), (x - 3, bas + 4), None
     else:
-        rebord = des_couleurs(t, dos.REBORD)
-        rebord[:, BORD + 24:] = False
-        v, u = (int(q) for q in max(np.argwhere(rebord).tolist(), key=lambda p: (p[0], p[1])))
-        ici = (xs >= BORD + 34) & (xs <= BORD + 45) & (ys > v - 12)
+        pointe = ou[0] - place[0], ou[1] - place[1]
+        gauche = max(ou[0] + VENTRE_EN_VOL[0], SOUS_LA_CARAPACE) - place[0], pointe[1] + VENTRE_EN_VOL[1]
+        sombre = pointe[1] - SOMBRE - BORD
+        ici = (xs >= BORD + 34) & (xs <= BORD + 45) & (ys > gauche[1] - 12)   # le bas de son ventre, devant
         bas = int(ys[ici].max())
-        x = int(round(xs[ici & (ys >= bas - 1)].mean()))
-        recule = RECULE if k >= PENCHEE else 0
-        gauche, droite, pointe = (u + 1 - recule, v - 4), (x - 1, bas - 4), ((u + x) // 2 - recule, max(v, bas) + 3)
+        droite = int(round(xs[ici & (ys >= bas - 1)].mean())) - 1, bas - 4
     dedans = lambda p: (p[0] - BORD, p[1] - BORD)
     coupe = [(0, 999), (99, 999)], dedans(gauche), dedans(droite), dedans(pointe)
-    return Image.fromarray(profil.flotter(t, None, k, BORD, fantome, penche, coupe=coupe)), place
+    return Image.fromarray(profil.flotter(t, None, k, BORD, fantome, penche, coupe=coupe, sombre=sombre)), place
 
 
 # De profil, quand il flotte (g08a), il penche la tête vers le bas, et sa crête avec : de combien de px sa pointe est alors plus en avant. Il entre dans le geste et en
@@ -547,11 +572,11 @@ def depart(direction, fantome):
     """De profil, l'image d'avant celles de flottant."""
     if direction in MIROIR:
         return retourner([depart(MIROIR[direction], fantome)])[0]
-    return en_vol(direction, DEPART, fantome, 0, A_L_ALLER)
+    return en_vol(direction, DEPART, fantome, 0, A_L_ALLER, BRUMES[0])
 
 
 def flottant(direction, fantomes):
     """09 en flottant, hors la face et la pose neutre ; fantomes, les quatre frames de g01 vues de dos dans cette direction, ou de dos."""
     if direction in MIROIR:
         return retourner(flottant(MIROIR[direction], fantomes))
-    return [en_vol(direction, SAUTE.get((direction, k), k), fantomes[n % 4], PENCHE[n], retards(direction)[n]) for n, k in enumerate(INSTANTS[direction])]
+    return [en_vol(direction, SAUTE.get((direction, k), k), fantomes[n % 4], PENCHE[n], retards(direction)[n], BRUMES[n + 1]) for n, k in enumerate(INSTANTS[direction])]
