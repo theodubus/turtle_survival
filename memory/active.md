@@ -18,7 +18,7 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. Les flammes (L-0035) : l'humain choisira le mélange 1 ou le 5 (D-0176) ; T-0085 les montre dans toutes les situations, le 5 de
-   Dark Bowser recoloré, sur `sources/apercus/flammes/README.md`. Il dit lequel (T-0084), puis on l'extrait (T-0082).
+1. Les flammes (L-0035) : la page `sources/apercus/flammes/README.md` montre les mélanges 1 et 5 dans toutes les situations, le 5 de
+   Dark Bowser recoloré (J-2026-12-25-B). L'humain dit 1 ou 5 pour chaque Bowser (T-0084), puis on l'extrait (T-0082).
 2. L'humain juge toute la page d'un coup (D-0149), et dit quoi en extraire (T-0065) ; L-0032 se clôt alors.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.

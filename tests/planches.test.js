@@ -1603,8 +1603,15 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     it.each([
         ['dark-bowser-combat/02-bowser-crache-du-feu', ROSE],
         ['dark-bowser-combat/03-dark-bowser-crache-du-feu', ROSE],
-        ['flammes/10-melanges-de-bowser', ['d', 'd']],
-        ['flammes/11-melanges-de-dark-bowser', ['d', 'd']],
+        ['flammes/07-bowser-les-deux-melanges', ['d', 'd']],
+        ['flammes/08-dark-bowser-les-deux-melanges', ['d', 'd']],
+        ['flammes/09-bowser-huit-directions-melange-1', ROSE],
+        ['flammes/10-bowser-huit-directions-melange-5', ROSE],
+        ['flammes/11-dark-bowser-huit-directions-melange-1', ROSE],
+        ['flammes/12-dark-bowser-huit-directions-melange-5', ROSE],
+        ['flammes/13-dark-bowser-aspire-et-souffle', ['g', 'g']],
+        // quatre duels côte à côte : les quatre Dark Bowser, de face, puis les quatre Bowser, de dos
+        ['flammes/14-le-duel', ['b', 'b', 'b', 'b', 'h', 'h', 'h', 'h']],
     ])('%s : la gueule reste grande ouverte tout le long du souffle', (nom, directions) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', `${nom}.gif`)));
         // Pillow réunit les images pareilles qui se suivent : une pose se lit à son heure, pas à son rang
@@ -1635,6 +1642,16 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
             expect(plusLong + 4, `vers ${direction}`).toBeGreaterThanOrEqual(22);
         });
     }, 30_000);
+
+    // « le fait qu'au bout ça passe rose/violet pétant, pas tres fou comme effet […] mais on garde l'idee du changement de couleur » (D-0176)
+    it('le mélange 5 de Dark Bowser change de couleur, du violet au bleu nuit, sans rose ni pourpre', () => {
+        const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', '12-dark-bowser-huit-directions-melange-5.gif')));
+        const couleurs = new Set(gif.images.flatMap(({ pixels }) => [...new Set(pixels)]));
+        const teintes = [...couleurs].map((c) => [c >> 16, (c >> 8) & 255, c & 255]);
+        expect(teintes.filter(([r, v, b]) => r > 0.75 * b && r - v > 60 && b - v > 60)).toEqual([]);
+        expect(teintes.some(([r, v, b]) => b > 200 && r > 100 && r < 0.7 * b && v < 0.5 * b), 'du violet').toBe(true);
+        expect(teintes.some(([r, v, b]) => b > 60 && b < 130 && r < 0.4 * b && v < 0.5 * b), 'du bleu nuit').toBe(true);
+    });
 });
 
 describe('le Bowser classique (planche 11, L-0033)', () => {

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0085 — Les mélanges 1 et 5 montrés dans toutes les situations, les huit directions, le duel et l'aspiration ; le 5 de Dark Bowser sans son bout rose
 
-> statut : ouvert · origine : J-2026-12-25-A · besoin : B-0028 · lu : backlog@0352e2ef
+> statut : fait · origine : J-2026-12-25-A · besoin : B-0028 · lu : backlog@0352e2ef · ref : J-2026-12-25-B
 
 L'humain a choisi (D-0176) : ce sera le mélange 1 ou le 5, et il veut les voir dans toutes les situations avant de dire lequel. À porter sur la page `sources/apercus/flammes/README.md` :
 
@@ -16,6 +16,6 @@ Deux tests de `tests/planches.test.js` lisent cette page et les GIF 10 et 11. Ce
 
 ## Fait quand
 
-- [ ] la page ne propose plus que les mélanges 1 et 5, chacun vu dans les huit directions des deux Bowser, dans l'aspiration et dans le duel, et un test vérifie qu'elle montre tous les aperçus
-- [ ] la gueule reste grande ouverte tout le long du souffle dans ces aperçus, et un test le vérifie
-- [ ] le 5 de Dark Bowser change toujours de couleur, sans finir en rose ni en violet pétants
+- [x] la page ne propose plus que les mélanges 1 et 5, chacun vu dans les huit directions des deux Bowser, dans l'aspiration et dans le duel, et un test vérifie qu'elle montre tous les aperçus
+- [x] la gueule reste grande ouverte tout le long du souffle dans ces aperçus, et un test le vérifie
+- [x] le 5 de Dark Bowser change toujours de couleur, sans finir en rose ni en violet pétants
