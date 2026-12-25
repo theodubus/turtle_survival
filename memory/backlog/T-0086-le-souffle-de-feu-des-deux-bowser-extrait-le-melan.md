@@ -13,7 +13,14 @@ Pour s'y prendre :
 - aucune boule ne naît quand la gueule se referme ; au duel, les boules des deux jets se posent par âge, les plus vieilles derrière (J-2026-12-25-B) ;
 - la page des flammes suit (C-0022@803b3c10, C-0021@ef0ae50d) : le 5, choisi, n'y est plus à choisir ; le 1 y reste, en attente d'un usage (B-0046). Si ses GIF sont refaits, choisir la palette sur les images entières : 11 et 12 y ont perdu le rouge des yeux de Dark Bowser (J-2026-12-25-C).
 
-Extrait le 25 décembre (J-2026-12-25-H) ; il attend que l'humain juge 15 à 17 (T-0088).
+Extrait le 25 décembre (J-2026-12-25-H) ; l'humain a jugé 15 à 17 (D-0180) :
+
+- « Sur la 17 dark bowser commence a cracher avant » : `extraites.py` le joue à 80 ms par pose, la gueule ouverte à 1 280 ms, et Bowser au rythme d'`assets/bowser`, à 1 420 ms vers la droite. Lui donner les durées du classique, direction par direction ; 16 aussi ;
+- les cheveux et le nez de Dark Bowser : T-0090, à faire d'abord, ses frames servant ici.
+
+Il n'a rien repris des flammes elles-mêmes, sans dire qu'elles vont : le lui demander sur la page refaite, avec les trois flammes à comparer (T-0089).
+
+Le rythme est corrigé (J-2026-12-25-O) : sur 18 et 19, Dark Bowser a celui de Bowser dans `assets/bowser`, direction par direction. Il attend que l'humain juge 17 à 19 (T-0092).
 
 ## Fait quand
 

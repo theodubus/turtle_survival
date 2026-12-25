@@ -2,7 +2,8 @@
 // pas une suite d'images : ce sont des boules, crachées l'une après l'autre,
 // qui grossissent, changent de couleur et s'effacent en s'éloignant de la
 // gueule. assets/flammes a leurs images, et une table : `souffles`, le réglage
-// de chacun, et `gueules`, d'où il sort.
+// de chacun, `gueules`, d'où il sort, et `geysers`, ceux qui sortent du sol par
+// à-coups.
 //   const flammes = await chargerPersonnage('assets/flammes');
 //   const souffle = { nom: 'bowser_jet_nourri', serie: 'bd', duree: 1900, graine: 7 };
 //   dessinerSouffles(ctx, flammes, [{ ...souffle, temps: now() - debut, x, y }]);
@@ -97,14 +98,10 @@ export function souffleA(flammes, nom, { serie, temps, duree = Infinity, portee,
     return { boules, fini: temps >= Math.floor((duree - IMAGE) / pas + 1e-9) * pas + vie };
 }
 
-// Dessine des souffles, chacun { nom, serie, temps, x, y, echelle } et ce que
-// prend souffleA ; rend vrai quand tous sont finis. Ensemble, comme au duel,
-// leurs boules les plus vieilles passent derrière : la fumée de l'un ne cache
-// pas le feu de l'autre.
-export function dessinerSouffles(ctx, flammes, souffles) {
-    const vus = souffles.map(({ nom, x, y, echelle = 1, ...quand }) => ({ x, y, echelle, ...souffleA(flammes, nom, quand) }));
-    const boules = vus.flatMap(({ boules: siennes, ...ou }) => siennes.map((boule) => ({ boule, ...ou })));
-    for (const { boule: b, x, y, echelle } of boules.sort((u, v) => v.boule.age - u.boule.age)) {
+// Dessine des boules, [{ boule, x, y, echelle }], dans l'ordre : boule, une de
+// souffleA ou de geyserA, et (x, y), le point d'où elles se comptent.
+function dessinerBoules(ctx, flammes, boules) {
+    for (const { boule: b, x, y, echelle } of boules) {
         const [sx, sy, largeur, hauteur] = flammes.images[b.image];
         ctx.save();
         ctx.globalAlpha *= b.opacite;
@@ -114,5 +111,50 @@ export function dessinerSouffles(ctx, flammes, souffles) {
         ctx.drawImage(flammes.feuille, sx, sy, largeur, hauteur, b.dx, b.dy, largeur, hauteur);
         ctx.restore();
     }
+}
+
+// Dessine des souffles, chacun { nom, serie, temps, x, y, echelle } et ce que
+// prend souffleA ; rend vrai quand tous sont finis. Ensemble, comme au duel,
+// leurs boules les plus vieilles passent derrière : la fumée de l'un ne cache
+// pas le feu de l'autre.
+export function dessinerSouffles(ctx, flammes, souffles) {
+    const vus = souffles.map(({ nom, x, y, echelle = 1, ...quand }) => ({ x, y, echelle, ...souffleA(flammes, nom, quand) }));
+    const boules = vus.flatMap(({ boules: siennes, ...ou }) => siennes.map((boule) => ({ boule, ...ou })));
+    dessinerBoules(ctx, flammes, boules.sort((u, v) => v.boule.age - u.boule.age));
     return vus.every(({ fini }) => fini);
+}
+
+function geyserDe(flammes, nom) {
+    const geyser = flammes.geysers?.[nom];
+    if (!geyser) throw new Error(`pas de geyser ${nom} : ${Object.keys(flammes.geysers ?? {}).join(', ')}`);
+    return geyser;
+}
+
+// Un geyser à un instant, en ms depuis qu'il a craché une première fois : son
+// feu, un souffle vers le haut, sort `feu` ms, puis il se tait `repos` ms, et
+// recommence, d'un autre hasard chaque fois. Avant, il crachait déjà. Rend ses
+// boules, comptées depuis le milieu du trou, la plus vieille d'abord, et
+// crache : le feu sort, on ne passe pas.
+export function geyserA(flammes, nom, { temps, graine = 0 }) {
+    const { souffle, serie, feu, repos } = geyserDe(flammes, nom);
+    const fois = Math.floor(temps / (feu + repos));
+    const reste = temps - fois * (feu + repos);
+    const gueule = gueuleDe(flammes, souffle, serie);
+    const { boules } = souffleA(flammes, souffle, { serie, temps: reste, duree: feu, graine: graine + fois });
+    return { boules: boules.map((b) => ({ ...b, x: b.x - gueule.x, y: b.y - gueule.y })), crache: reste < feu };
+}
+
+// Dessine le trou d'un geyser, son milieu en (x, y) : au sol, sous tout ce qui
+// passe dessus.
+export function dessinerTrou(ctx, flammes, nom, { x, y, echelle = 1 }) {
+    const [image, dx, dy] = geyserDe(flammes, nom).trou;
+    const [sx, sy, largeur, hauteur] = flammes.images[image];
+    ctx.drawImage(flammes.feuille, sx, sy, largeur, hauteur, x + dx * echelle, y + dy * echelle, largeur * echelle, hauteur * echelle);
+}
+
+// Dessine le feu d'un geyser, son trou en (x, y) ; rend vrai tant qu'il crache.
+export function dessinerGeyser(ctx, flammes, nom, { temps, x, y, echelle = 1, graine }) {
+    const { boules, crache } = geyserA(flammes, nom, { temps, graine });
+    dessinerBoules(ctx, flammes, boules.map((boule) => ({ boule, x, y, echelle })));
+    return crache;
 }

@@ -24,7 +24,7 @@ le jeu par `game.js`.
 - `input.js`, `joystick.js` : le clavier, le joystick et la souris ;
 - `menu.js`, `pause.js` : le menu, la pause, leurs boutons ;
 - `utils.js` : le temps de jeu, les tirages, la géométrie ;
-- `animations.js` : jouer une animation par son nom (`assets/bowser`) ; `flammes.js` : un souffle de feu (`assets/flammes`).
+- `animations.js` : jouer une animation par son nom (`assets/bowser`) ; `flammes.js` : un souffle ou un geyser de feu (`assets/flammes`).
 
 **Conventions** :
 

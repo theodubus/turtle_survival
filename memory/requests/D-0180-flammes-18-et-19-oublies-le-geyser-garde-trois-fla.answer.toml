@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0180-flammes-18-et-19-oublies-le-geyser-garde-trois-fla.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-25"
+canal = "conversation"
+citation = "Les flammes \n18 19 on peut oublier \n20 geyser : j'aime beaucoup, on garde ça \n21 : je suis assez convaincu par le lance flamme fumée remplacée par du bleu nuit, j'aimerais des animations pour comparer le choix retenu, le lance flamme et celui là qui est l'entre deux (aussi bien pour bowser que dark bowser)\n\n---\n\nAussi, concernant le crachat de flammes sur la partie bowser, toujours sur la page des appercus des flammes : \n\nSur la 17 dark bowser commence a cracher avant\n\nAussi, sur la posture de dark bowser : j'ai l'impression qu'il a une petite déformation au niveau du nez en crachant du feu mais je suis pas sur \nIl a aussi un problème au niveau du chevauchement des cheveux avec carapace en crachant du feu et ça je suis sûr, à corriger \n\nJe répondrais ensuite sur le reste de la planche 9 \n\nTu peux preparer la passation manuelle pour que je continue dans une autre session"
+empreinte = "sha256:25ef194a7e329bf0a12abf48f1ae0d4a634ee0f2968eca062385e8a2482c6b66"

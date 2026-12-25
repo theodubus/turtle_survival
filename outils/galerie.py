@@ -279,8 +279,10 @@ def feu(nom):
     q = [im.quantize(palette=q, dither=Image.NONE) for im in pages]
     q[0].save(os.path.join(GALERIE, f"{nom}.gif"), save_all=True, append_images=q[1:], duration=pas, loop=0)
     lignes = [f"- [`{cle}`](../sources/apercus/{SOURCES[nom]}/{s['apercu']}.gif) : {s['titre']}" for cle, s in table["souffles"].items()]
-    return [f"{len(souffles)} souffles de feu, {len(images)} images de boule, chacune une seule fois. Joués par leur nom dans les huit directions "
-            "par `flammes.js`."], ["", *lignes]
+    geysers = table["geysers"]
+    lignes += [f"- [`{cle}`](../sources/apercus/{SOURCES[nom]}/{g['apercu']}.gif) : {g['titre']}" for cle, g in geysers.items()]
+    return [f"{len(souffles)} souffles de feu, {len(images) - len(geysers)} images de boule, chacune une seule fois. Joués par leur nom dans les huit directions "
+            f"par `flammes.js` ; et {len(geysers)} geyser, qui sort du sol, avec son trou."], ["", *lignes]
 
 
 def personnage(nom):

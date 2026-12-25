@@ -1,111 +1,94 @@
 # Les flammes des deux Bowser
 
-Choisi (D-0177) : le **jet nourri**, l'ancien mélange 5, pour les deux Bowser. Le **lance-flammes**, l'ancien 1, est gardé à côté.
+**À dire** (D-0180) :
 
-**À dire** :
+1. **Laquelle pour Bowser, laquelle pour Dark Bowser ?** Le jet nourri, le choix retenu ; le lance-flammes ; ou l'entre-deux, le lance-flammes sans sa fumée. Les trois
+   sont côte à côte en 07, 08, 15 et 16, et l'une après l'autre dans les huit directions, de 09 à 14.
+2. **Dark Bowser qui crache**, corrigé (18 et 19). Ses cheveux ne mordent plus sa carapace. Son nez était bien déformé, de profil : sa narine était noire, et des pixels de son bord
+   noirs, gris ou trop clairs. Et il commence en même temps que Bowser. Est-ce bon ?
+3. **Le geyser** (20) : le trou dans le sol te va-t-il ?
 
-1. **15 à 17** : les flammes extraites vont-elles ?
-2. **18 à 21** : quels usages du lance-flammes garder ? Un, plusieurs, ou aucun.
+## Les trois flammes, de près : 07 et 08
 
-<details>
-<summary><b>07 à 14 — les deux mélanges, avant le choix (déplier)</b></summary>
+### 07 — Bowser
 
-Le jet nourri y est « mélange 5 », le lance-flammes « mélange 1 ».
+![Bowser : les trois flammes, de près](07-bowser-trois-flammes.gif)
 
-## De près : 07 et 08
+### 08 — Dark Bowser
 
-### 07 — Bowser, les deux mélanges
+![Dark Bowser : les trois flammes, de près](08-dark-bowser-trois-flammes.gif)
 
-![Bowser : les deux mélanges, de près](07-bowser-les-deux-melanges.gif)
+L'entre-deux est aussi serré que le lance-flammes, et va aussi loin. Mais son bout passe à la braise chez Bowser, au bleu nuit chez Dark Bowser, comme le jet nourri.
 
-### 08 — Dark Bowser, les deux mélanges
+## Bowser, dans les huit directions : 09 à 11
 
-![Dark Bowser : les deux mélanges, de près](08-dark-bowser-les-deux-melanges.gif)
+### 09 — Le jet nourri
 
-## Dans les huit directions : 09 à 12
+![Bowser, dans les huit directions : le jet nourri](09-bowser-huit-directions-jet-nourri.gif)
 
-### 09 — Bowser, mélange 1
+### 10 — L'entre-deux
 
-![Bowser crache du feu dans les huit directions, mélange 1](09-bowser-huit-directions-melange-1.gif)
+![Bowser, dans les huit directions : l'entre-deux](10-bowser-huit-directions-entre-deux.gif)
 
-### 10 — Bowser, mélange 5
+### 11 — Le lance-flammes
 
-![Bowser crache du feu dans les huit directions, mélange 5](10-bowser-huit-directions-melange-5.gif)
+![Bowser, dans les huit directions : le lance-flammes](11-bowser-huit-directions-lance-flammes.gif)
 
-### 11 — Dark Bowser en flottant, mélange 1
+## Dark Bowser, dans les huit directions : 12 à 14
 
-![Dark Bowser crache du feu en flottant, dans les huit directions, mélange 1](11-dark-bowser-huit-directions-melange-1.gif)
+### 12 — Le jet nourri
 
-### 12 — Dark Bowser en flottant, mélange 5
+![Dark Bowser, en flottant, dans les huit directions : le jet nourri](12-dark-bowser-huit-directions-jet-nourri.gif)
 
-![Dark Bowser crache du feu en flottant, dans les huit directions, mélange 5](12-dark-bowser-huit-directions-melange-5.gif)
+### 13 — L'entre-deux
 
-## L'aspiration et le duel : 13 et 14
+![Dark Bowser, en flottant, dans les huit directions : l'entre-deux](13-dark-bowser-huit-directions-entre-deux.gif)
 
-### 13 — Dark Bowser aspire, retient son souffle, puis crache du feu
+### 14 — Le lance-flammes
 
-![Dark Bowser aspire, retient son souffle, puis crache du feu, avec les deux mélanges](13-dark-bowser-aspire-et-souffle.gif)
+![Dark Bowser, en flottant, dans les huit directions : le lance-flammes](14-dark-bowser-huit-directions-lance-flammes.gif)
+
+## Après l'aspiration, et au duel : 15 et 16
+
+### 15 — Dark Bowser aspire, retient son souffle, puis crache du feu
+
+![Dark Bowser aspire, retient son souffle, puis crache du feu, avec les trois flammes](15-dark-bowser-aspire-trois-flammes.gif)
 
 Il souffle ici deux fois plus longtemps que dans 04, pour laisser le temps de voir les flammes.
 
-### 14 — Le duel
+### 16 — Le duel
 
-![Le duel, avec les deux mélanges : 1 contre 1, 5 contre 5, puis un de chaque](14-le-duel.gif)
+![Le duel, avec les trois flammes, une par colonne](16-le-duel.gif)
 
-De gauche à droite : 1 contre 1, 5 contre 5, puis un de chaque. Les deux souffles s'arrêtent où ils se rencontrent, comme dans 05 : tout le
-mélange, fumée du 1 ou bout foncé du 5 compris, y tient donc sur 45 px. Les boules les plus vieilles passent derrière, pour que la fumée de
-l'un ne cache pas le feu de l'autre.
+Les deux souffles s'arrêtent où ils se rencontrent, comme dans 05 : toute la flamme, bout compris, y tient sur 45 px. Les boules les plus vieilles
+passent derrière, pour que le bout de l'un ne cache pas le feu de l'autre.
 
-</details>
+## Extraites, comme le jeu les dessinera : 17 à 20
 
-## Extraites, comme le jeu les dessinera : 15 à 17
+Filmées dans un navigateur, avec le code du jeu (`flammes.js`) : les boules et les réglages des aperçus, un autre hasard, comme d'un souffle à l'autre en jeu.
+Bowser vient d'`assets/bowser`, et ouvre la gueule un peu plus tôt ou un peu plus tard selon la direction. Dark Bowser, pas encore extrait, vient des frames de
+la planche 9, au même rythme que lui. Une flamme coupée au bord l'est par le cadre de l'aperçu, pas dans le jeu.
 
-Filmées dans un navigateur, avec le code du jeu (`flammes.js`) : les boules et les réglages des aperçus choisis, un autre hasard, comme d'un souffle à l'autre en jeu.
-Bowser vient d'`assets/bowser`, à son rythme à lui : selon la direction, le feu part un peu plus tôt ou un peu plus tard que dans 10. Dark Bowser, pas encore extrait, vient des frames de
-la planche 9. Une flamme coupée au bord l'est par le cadre de l'aperçu, pas dans le jeu.
+### 17 — Bowser, le jet nourri
 
-### 15 — Bowser, le jet nourri
+![Extrait : Bowser, le jet nourri, dans les huit directions](17-extrait-bowser-jet-nourri.gif)
 
-![Extrait : Bowser, le jet nourri, dans les huit directions](15-extrait-bowser-jet-nourri.gif)
+### 18 — Dark Bowser, le jet nourri
 
-### 16 — Dark Bowser, le jet nourri
+![Extrait : Dark Bowser, le jet nourri, dans les huit directions](18-extrait-dark-bowser-jet-nourri.gif)
 
-![Extrait : Dark Bowser, le jet nourri, dans les huit directions](16-extrait-dark-bowser-jet-nourri.gif)
+### 19 — Le lance-flammes des deux Bowser
 
-### 17 — Le lance-flammes des deux Bowser, gardé à côté
+![Extrait : le lance-flammes des deux Bowser](19-extrait-lance-flammes.gif)
 
-![Extrait : le lance-flammes des deux Bowser](17-extrait-lance-flammes.gif)
-
-## À quoi servirait le lance-flammes : 18 à 21
-
-Quatre propositions (D-0178) ; rien n'en est dans le jeu, ni décidé.
-
-### 18 — La fin du souffle
-
-![La fin du souffle : le jet nourri finit en lance-flammes et en fumée](18-usage-fin-du-souffle.gif)
-
-Le jet nourri, puis le lance-flammes sur la dernière demi-seconde, la gueule toujours grande ouverte. **Pour le joueur** : la fumée annonce que le souffle s'arrête.
-
-### 19 — La carapace-fusée
-
-![La carapace-fusée : le feu pousse Bowser, la fumée reste derrière](19-usage-carapace-fusee.gif)
-
-Bowser rentre dans sa carapace, le feu le pousse, et il finit sur son élan ; Dark Bowser roule en boule à pics. Le jet est ici plus court et plus lent que
-dans une gueule, pour ne pas se détacher de la carapace. **Pour le joueur** : une charge rapide, dont la traînée montre d'où il vient.
+Les deux commencent et finissent maintenant ensemble.
 
 ### 20 — Le geyser de feu
 
-![Le geyser de feu : la fumée dit que le jet finit, et qu'on peut passer](20-usage-geyser.gif)
+![Extrait : le geyser de feu, sur le sol du jeu, et Bowser qui passe quand il se tait](20-geyser.gif)
 
-Un piège au sol, qui crache par à-coups. Aucune planche n'a de trou : ceux-ci sont dessinés pour l'aperçu, très simples. **Pour le joueur** : la fumée dit
-quand passer, comme Bowser le fait ici.
-
-### 21 — Le grand souffle de Dark Bowser
-
-![Le grand souffle de Dark Bowser, à côté du jet nourri](21-usage-grand-souffle.gif)
-
-Après l'aspiration, le lance-flammes, sa fumée remplacée par le bleu nuit du jet nourri ; dessous, le jet nourri seul, pour comparer. **Pour le joueur** : un
-souffle plus dense et plus long après l'aspiration, sans l'air de s'éteindre.
+Un piège au sol : le lance-flammes de Bowser, vers le haut, 0,75 s de feu puis 1,5 s de repos. La fumée dit quand passer. Aucune planche n'a de trou : celui-ci est dessiné,
+une margelle des mêmes pierres que le sol du jeu, qui est ici le fond, et la braise au fond. Il n'entre pas encore dans le jeu.
 
 <details>
 <summary><b>01 à 06 — le vrai jeu, pour comparer (déplier)</b></summary>

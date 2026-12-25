@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { poseA, serieDe } from '../animations.js';
-import { dessinerSouffles, gueuleDe, momentDuSouffle, souffleA } from '../flammes.js';
+import { dessinerGeyser, dessinerSouffles, dessinerTrou, geyserA, gueuleDe, momentDuSouffle, souffleA } from '../flammes.js';
 import { lireGif } from '../outils/defauts.js';
 import { feuilleDeLaRecette } from '../outils/feuille.js';
 import { ecrirePng, lirePng } from '../outils/planches.js';
@@ -121,7 +121,7 @@ describe('assets/flammes, le souffle de feu en boules et en réglages (ADR-0010)
         // la place de chaque Bowser dans la rose, depuis celui de droite
         const ou = (d) => [d.endsWith('d') ? 0 : d.endsWith('g') ? -200 : -100, d.startsWith('h') ? -95 : d.startsWith('b') ? 115 : 0];
         // où l'aperçu a posé Bowser vers la droite : là où ses flammes tombent le mieux
-        const temoin = feu('d', 80).filter(([, , c], k) => c[3] > 0.95 && k % 23 === 0);
+        const temoin = feu('d', 80).filter(([, , c], k) => c[3] > 0.95 && k % 7 === 0);
         let [mieux, sol] = [0, null];
         for (let y = 60; y < hauteur - 60; y++) {
             for (let x = 160; x < largeur - 160; x++) {
@@ -289,5 +289,63 @@ describe('flammes.js : jouer un souffle par son nom', () => {
         expect(refaire({ gueule: 'peach' })).toThrow('la gueule peach n\'est pas dans la recette');
         expect(refaire({ etapes: [[0, 40, 0, 0]] })).toThrow('l\'image 40 n\'est pas dans la recette');
         expect(refaire({})).toThrow('aucune animation ne joue l\'image 5');
+    });
+
+    // « 20 geyser : j'aime beaucoup, on garde ça » (D-0180)
+    it('un geyser crache vers le haut depuis son trou, puis se tait le temps qu’on passe, et recommence, d’un autre hasard', () => {
+        const { geyser_de_feu: geyser } = table.geysers;
+        expect([geyser.souffle, geyser.feu, geyser.repos]).toEqual(['bowser_lance_flammes', 750, 1500]);
+        const a = (temps, graine) => geyserA(table, 'geyser_de_feu', { temps, graine });
+        expect([0, 400, 749, 750, 1500, 2249, 2250, 2999, 3000].map((t) => a(t).crache)).toEqual([true, true, true, false, false, false, true, true, false]);
+        // le feu sort du milieu du trou, et monte tout droit ; sa fumée finit bien avant qu'il recommence
+        expect(a(0).boules.map(({ x, y }) => [Math.round(x), Math.round(y)])).toEqual([[0, 0]]);
+        const boules = a(700).boules;
+        expect(boules.length).toBeGreaterThan(10);
+        expect(Math.min(...boules.map((b) => b.y))).toBeLessThan(-90);
+        expect(boules.every((b) => b.y <= 0 && Math.abs(b.x) <= 0.25 * -b.y + 1)).toBe(true);
+        expect([1300, 1800, 2249].map((t) => a(t).boules)).toEqual([[], [], []]);
+        // d'une fois à l'autre, les mêmes instants, un autre feu ; et il crachait déjà avant
+        expect(a(2950).boules.map((b) => b.age)).toEqual(boules.map((b) => expect.closeTo(b.age, 9)));
+        expect(a(2950).boules).not.toEqual(boules);
+        expect(a(2950, 3).boules).toEqual(a(700, 4).boules);
+        expect([-100, -1600].map((t) => a(t).crache)).toEqual([false, true]);
+        expect(() => geyserA(table, 'glacier', { temps: 0 })).toThrow('pas de geyser glacier : geyser_de_feu');
+    });
+
+    it('dessine le trou d’un geyser sous lui, son milieu où on le pose, puis son feu, et dit s’il crache', () => {
+        const appels = [];
+        const ctx = new Proxy({ globalAlpha: 1 }, {
+            get: (cible, nom) => (nom === 'globalAlpha' ? cible.globalAlpha : (...args) => appels.push([nom, ...args])),
+            set: () => true,
+        });
+        const flammes = { ...table, feuille: 'feuille' };
+        dessinerTrou(ctx, flammes, 'geyser_de_feu', { x: 100, y: 200, echelle: 2 });
+        const [sx, sy, l, h] = table.images[table.geysers.geyser_de_feu.trou[0]];
+        const [[quoi, image, ...reste]] = appels;
+        expect([quoi, image, ...reste.slice(0, 4)]).toEqual(['drawImage', 'feuille', sx, sy, l, h]);
+        // le milieu de l'ouverture, là où la braise est la plus claire, tombe en (100, 200)
+        const [dx, dy, dl, dh] = reste.slice(4);
+        expect([dl, dh]).toEqual([2 * l, 2 * h]);
+        const clairs = [];
+        for (let i = 0; i < l * h; i++) {
+            const o = ((sy + Math.floor(i / l)) * feuille.largeur + sx + (i % l)) * 4;
+            if (feuille.pixels[o] > 230 && feuille.pixels[o + 2] < 60) clairs.push([i % l, Math.floor(i / l)]);
+        }
+        const [mx, my] = [0, 1].map((c) => clairs.reduce((t, q) => t + q[c] + 0.5, 0) / clairs.length);
+        expect(Math.hypot(dx + 2 * mx - 100, dy + 2 * my - 200)).toBeLessThan(6);
+        appels.length = 0;
+        expect(dessinerGeyser(ctx, flammes, 'geyser_de_feu', { temps: 0, x: 100, y: 200, echelle: 2 })).toBe(true);
+        expect(appels.find(([nom]) => nom === 'translate').slice(1).map(Math.round)).toEqual([100, 200]);
+        expect(appels.filter(([nom]) => nom === 'drawImage')).toHaveLength(1);
+        expect(dessinerGeyser(ctx, flammes, 'geyser_de_feu', { temps: 1400, x: 0, y: 0 })).toBe(false);
+    });
+
+    it('l’outil refuse un geyser sans son trou, sans son souffle ou sans repos', () => {
+        const refaire = (change) => () => feuilleDeLaRecette({ ...recette, geysers: { g: { ...recette.geysers.geyser_de_feu, ...change } } }, () => lirePng(readFileSync(join(PLANCHES, 'flammes-atelier.png'))));
+        expect(refaire({ trou: [40, 0, 0] })).toThrow('g : l\'image 40 n\'est pas dans la recette');
+        expect(refaire({ souffle: 'glace' })).toThrow('g : pas de souffle glace vers h');
+        expect(refaire({ serie: 'haut' })).toThrow('g : pas de souffle bowser_lance_flammes vers haut');
+        expect(refaire({ repos: 0 })).toThrow('g : 750 ms de feu et 0 ms de repos');
+        expect(refaire({})).not.toThrow();
     });
 });
