@@ -82,7 +82,8 @@ export function souffleA(flammes, nom, { serie, temps, duree = Infinity, portee,
     for (let n = Math.max(0, Math.floor((temps - vie) / pas + 1e-9) + 1); n <= derniere; n++) {
         const age = Math.max(0, temps - n * pas) / vie;
         const [ecart, tour, taille] = [0, 1, 2].map((k) => tirage(graine, 3 * n + k));
-        const vers = axe + s.ecart * (2 * ecart - 1);
+        // les premières s'écartent peu : tirée à l'opposé des suivantes, la première partait toute seule de son côté
+        const vers = axe + s.ecart * Math.min(1, s.ouvre ? n / s.ouvre : 1) * (2 * ecart - 1);
         const vole = loin * (s.frein ? (1 - Math.exp(-s.frein * age)) / (1 - Math.exp(-s.frein)) : age);
         const px = age * s.etendue;
         const [, image, dx, dy] = s.etapes.filter(([p]) => px >= p).pop();
