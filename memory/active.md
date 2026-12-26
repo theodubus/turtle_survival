@@ -18,7 +18,7 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. Les flammes (L-0036), les retours de l'humain (D-0182) : Dark Bowser de côté corrigé (T-0093), la page refaite avec le seul jet retenu (T-0094), le geyser adouci à côté de l'actuel
-   (T-0095). La page attend dans `sources/apercus/flammes/a-valider/` l'accord de l'humain sur deux tests (D-0183) ; T-0094 dit quoi faire de sa réponse. Il jugera le tout (T-0086).
+1. Les flammes (L-0036), les réponses de l'humain (D-0183, D-0184) : poser la page refaite et ses tests (T-0094 dit comment), corriger un noir sous la corne et un ergot à la queue de
+   Dark Bowser de profil (T-0096), puis mettre le geyser adouci dans `assets/` (T-0095). Il jugera le tout (T-0086).
 2. La planche 9 : il répondra ensuite sur toute sa page (D-0149), et dira quoi en extraire (T-0065) ; L-0032 se clôt alors.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.

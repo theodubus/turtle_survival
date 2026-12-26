@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0093 — Dark Bowser qui crache de côté : un petit truc gigote derrière sa tête, des pixels bizarres derrière sa corne quand il la lève, et le bas de son corps qui bouge trop vite au début
 
-> statut : bloqué · origine : J-2026-12-25-R · besoin : B-0028 · après : D-0183 · lu : backlog@37766dd8
+> statut : ouvert · origine : J-2026-12-25-R · besoin : B-0028 · après : D-0183 · lu : backlog@37766dd8
 
 L'humain, sur Dark Bowser qui crache du feu de côté (D-0182) : « un petit truc gigote a l'arrière de la tete quand il crache du feu » ; « derrière sa corne/oreille y'a des pixels bizarre a certains moments de l'animation en levant la tête » ; « le bas de son corps glitch et bouge très vite au debut de l'animation ».
 
