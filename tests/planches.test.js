@@ -1634,18 +1634,13 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     it.each([
         ['dark-bowser-combat/02-bowser-crache-du-feu', ROSE],
         ['dark-bowser-combat/03-dark-bowser-crache-du-feu', ROSE],
-        ['flammes/07-bowser-trois-flammes', ['d', 'd', 'd']],
-        ['flammes/08-dark-bowser-trois-flammes', ['d', 'd', 'd']],
-        ['flammes/09-bowser-huit-directions-jet-nourri', ROSE],
-        ['flammes/10-bowser-huit-directions-entre-deux', ROSE],
-        ['flammes/11-bowser-huit-directions-lance-flammes', ROSE],
-        ['flammes/12-dark-bowser-huit-directions-jet-nourri', ROSE],
-        ['flammes/13-dark-bowser-huit-directions-entre-deux', ROSE],
-        ['flammes/14-dark-bowser-huit-directions-lance-flammes', ROSE],
-        ['flammes/15-dark-bowser-aspire-trois-flammes', ['g', 'g', 'g']],
-        // trois duels côte à côte : les trois Dark Bowser, de face, puis les trois Bowser, de dos
-        ['flammes/16-le-duel', ['b', 'b', 'b', 'h', 'h', 'h']],
-        ['flammes/18-extrait-dark-bowser-jet-nourri', ROSE],
+        ['flammes/07-bowser-de-pres', ['d']],
+        ['flammes/08-dark-bowser-de-pres', ['d']],
+        ['flammes/09-bowser-huit-directions', ROSE],
+        ['flammes/10-dark-bowser-huit-directions', ROSE],
+        ['flammes/11-dark-bowser-aspire-puis-crache', ['g']],
+        ['flammes/12-le-duel', ['b', 'h']],
+        ['flammes/14-extrait-dark-bowser', ROSE],
     ])('%s : la gueule reste grande ouverte tout le long du souffle', (nom, directions) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', `${nom}.gif`)));
         const poses = posesDuGif(gif);
@@ -1661,9 +1656,9 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     // Le test d'avant regarde le corps ; celui-ci, le feu (T-0087) : à chaque pose où il en sort, du feu neuf juste devant la gueule, elle est
     // grande ouverte, et elle le reste aussi longtemps. gueules : où elles sont, en px de la planche, depuis le coin de chaque corps à la première image.
     it.each([
-        ['07-bowser-trois-flammes', [[67, 43], [67, 43], [67, 43]], 'd', [16, 40]],
-        ['08-dark-bowser-trois-flammes', [[67, 49], [67, 49], [67, 49]], 'd', [16, 40]],
-        ['15-dark-bowser-aspire-trois-flammes', [[-3, 43], [-3, 43], [-3, 43]], 'g', [66, 98]],
+        ['07-bowser-de-pres', [[67, 43]], 'd', [16, 40]],
+        ['08-dark-bowser-de-pres', [[67, 49]], 'd', [16, 40]],
+        ['11-dark-bowser-aspire-puis-crache', [[-3, 43]], 'g', [66, 98]],
     ])('%s : le feu ne sort que de la gueule grande ouverte, du début à la fin', (nom, gueules, direction, [ouvre, ferme]) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
         const poses = posesDuGif(gif);
@@ -1688,9 +1683,9 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     // loin devant la gueule, à 90 px d'elle au moins, où rien n'est plus de Bowser.
     it.each([
         // la fumée est grise chez l'un, d'un gris violet chez l'autre, un peu plus rouge que verte, quand le bleu nuit est plus vert que rouge
-        ['07-bowser-trois-flammes', 'de la braise', ([r, v, b]) => r > 130 && r < 235 && v < 50 && b < 30, ([r, v, b]) => r < 130 && r - b < 40],
-        ['08-dark-bowser-trois-flammes', 'du bleu nuit', ([r, v, b]) => b > 60 && b < 130 && r < 0.45 * b && v < 0.6 * b, ([r, v, b]) => b < 110 && r - v >= 6 && b < 1.55 * r],
-    ])('%s : l’entre-deux finit comme le jet nourri, avec %s, et sans la fumée du lance-flammes (D-0180)', (nom, _, bout, fumee) => {
+        ['07-bowser-de-pres', 'de la braise', ([r, v, b]) => r > 130 && r < 235 && v < 50 && b < 30, ([r, v, b]) => r < 130 && r - b < 40],
+        ['08-dark-bowser-de-pres', 'du bleu nuit', ([r, v, b]) => b > 60 && b < 130 && r < 0.45 * b && v < 0.6 * b, ([r, v, b]) => b < 110 && r - v >= 6 && b < 1.55 * r],
+    ])('%s : la flamme finit avec %s, et sans la fumée du lance-flammes (D-0180, D-0182)', (nom, _, bout, fumee) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
         const bowsers = corpsDebout(gif.images[0].pixels, gif.largeur);
         const vus = bowsers.map(({ x0, y1 }) => {
@@ -1707,11 +1702,10 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
             }
             return compte;
         });
-        const [jet, entre, lance] = vus;
-        expect(vus).toHaveLength(3);
-        expect(lance[1], `${vus}`).toBeGreaterThan(20_000);
-        // à la palette du GIF près
-        for (const [teinte, reste] of [jet, entre]) expect([teinte > 1000, reste < lance[1] / 20], `${vus}`).toEqual([true, true]);
+        expect(vus).toHaveLength(1);
+        // à la palette du GIF près ; le lance-flammes, à la même place, avait plus de 20 000 pixels de fumée
+        const [[teinte, reste]] = vus;
+        expect([teinte > 1000, reste < 1000], `${vus}`).toEqual([true, true]);
     });
 
     // « Sur la 17 dark bowser commence a cracher avant » (D-0180) : il ouvrait la gueule à 1 280 ms, et Bowser de 1 240 à 1 420 ms, selon la direction
@@ -1731,15 +1725,14 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
             }
             return [avec[0], avec.at(-1)];
         };
-        const lus = Object.fromEntries(['17-extrait-bowser-jet-nourri', '18-extrait-dark-bowser-jet-nourri', '19-extrait-lance-flammes'].map((nom) => {
+        const lus = Object.fromEntries(['13-extrait-bowser', '14-extrait-dark-bowser'].map((nom) => {
             const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
             // en rose des vents, trois rangées et trois colonnes
             const corps = corpsDebout(gif.images[0].pixels, gif.largeur).map((c) => ({ ...c, x: c.x0 + c.x1, y: c.y0 + c.y1 }));
             const rang = (cle) => (c) => Math.round((2 * (c[cle] - Math.min(...corps.map((q) => q[cle])))) / Math.max(1, ...corps.map((q) => q[cle] - Math.min(...corps.map((r) => r[cle])))));
             return [nom.slice(0, 2), { gif, corps: corps.sort((a, b) => rang('y')(a) - rang('y')(b) || a.x - b.x) }];
         }));
-        const paires = ROSE.map((d, n) => [d, ...['17', '18'].map((nom) => souffle(lus[nom].gif, lus[nom].corps[n], d, 1))]);
-        paires.push(['19', ...lus['19'].corps.map((c) => souffle(lus['19'].gif, c, 'd', 2))]);
+        const paires = ROSE.map((d, n) => [d, ...['13', '14'].map((nom) => souffle(lus[nom].gif, lus[nom].corps[n], d, 1))]);
         for (const [d, bowser, dark] of paires) {
             expect(bowser[1] - bowser[0], d).toBeGreaterThan(1500);
             // à une image du GIF près, 30 ms, au début ; deux à la fin, que le hasard des boules change
@@ -1748,13 +1741,105 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     });
 
     // « le fait qu'au bout ça passe rose/violet pétant, pas tres fou comme effet […] mais on garde l'idee du changement de couleur » (D-0176)
+    // la flamme gardée (D-0182) a les teintes du mélange 5, et le lance-flammes pour le reste
     it('le mélange 5 de Dark Bowser change de couleur, du violet au bleu nuit, sans rose ni pourpre', () => {
-        const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', '12-dark-bowser-huit-directions-jet-nourri.gif')));
+        const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', '10-dark-bowser-huit-directions.gif')));
         const couleurs = new Set(gif.images.flatMap(({ pixels }) => [...new Set(pixels)]));
         const teintes = [...couleurs].map((c) => [c >> 16, (c >> 8) & 255, c & 255]);
         expect(teintes.filter(([r, v, b]) => r > 0.75 * b && r - v > 60 && b - v > 60)).toEqual([]);
         expect(teintes.some(([r, v, b]) => b > 200 && r > 100 && r < 0.7 * b && v < 0.5 * b), 'du violet').toBe(true);
         expect(teintes.some(([r, v, b]) => b > 60 && b < 130 && r < 0.4 * b && v < 0.5 * b), 'du bleu nuit').toBe(true);
+    });
+});
+
+describe('la page des flammes, refaite avec le seul jet retenu (D-0182)', () => {
+    const FLAMMES = join(PLANCHES, '..', 'apercus', 'flammes');
+    const lire = (nom) => lireGif(readFileSync(join(FLAMMES, `${nom}.gif`)));
+
+    // « bowser disparait a la fin de l'animation pour le jet nourri, et les flammes pour les deux autres (comme un bug, tout se fige 1s) »
+    it.each([
+        ['07-bowser-de-pres', 1], ['08-dark-bowser-de-pres', 1], ['09-bowser-huit-directions', 8], ['10-dark-bowser-huit-directions', 8],
+        ['11-dark-bowser-aspire-puis-crache', 1], ['12-le-duel', 2], ['13-extrait-bowser', 8], ['14-extrait-dark-bowser', 8],
+        ['../dark-bowser-combat/02-bowser-crache-du-feu', 8], ['../dark-bowser-combat/03-dark-bowser-crache-du-feu', 8],
+        ['../dark-bowser-combat/04-dark-bowser-aspire-et-souffle', 1],
+    ])('%s : à la fin, chaque Bowser est là, plus une flamme, et rien ne s’est figé', (nom, combien) => {
+        const { images, largeur } = lire(nom);
+        const fond = (pixels) => {
+            const compte = new Map();
+            for (const p of pixels) compte.set(p, (compte.get(p) ?? 0) + 1);
+            return [...compte].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+        };
+        const f = fond(images[0].pixels);
+        const corps = corpsDebout(images[0].pixels, largeur);
+        const canaux = (p) => [p >> 16, (p >> 8) & 255, p & 255];
+        // ce qu'il y a de feu loin des corps, à dix pixels d'eux au moins, les légendes à part, que la première image a aussi : en pixels pleins, un pixel presque effacé
+        // comptant peu
+        const hors = (pixels) => pixels.reduce((n, p, i) => {
+            if (p === f || images[0].pixels[i] !== f) return n;
+            const [x, y] = [i % largeur, Math.floor(i / largeur)];
+            if (corps.some((c) => x >= c.x0 - 10 && x <= c.x1 + 10 && y >= c.y0 - 10 && y <= c.y1 + 10)) return n;
+            return n + canaux(p).reduce((s, v, k) => s + Math.abs(v - canaux(f)[k]), 0) / 400;
+        }, 0);
+        const derniere = images.at(-1);
+        expect(corps).toHaveLength(combien);
+        expect(corpsDebout(derniere.pixels, largeur)).toHaveLength(combien);
+        expect(hors(images[Math.floor(images.length * 0.6)].pixels), 'du feu, au milieu').toBeGreaterThan(1000);
+        expect(hors(derniere.pixels), 'du feu, à la fin').toBeLessThan(60);
+        // les flammes s'éteignent peu à peu : aucune image n'en perd d'un coup la moitié, même au duel, où elles ne volent que 45 px
+        const feu = images.slice(Math.floor(images.length * 0.6)).map(({ pixels }) => Math.round(hors(pixels)));
+        expect(Math.max(...feu.slice(1).map((n, i) => feu[i] - n)), `${feu}`).toBeLessThan(Math.max(...feu) / 2);
+        // Bowser se tient debout, immobile, en attendant ; Dark Bowser flotte
+        expect(derniere.duree).toBeLessThanOrEqual(300);
+    }, 30_000);
+
+    // la palette d'un GIF les perdait, quand l'image est grande : ils devenaient bruns
+    it.each(['08-dark-bowser-de-pres', '10-dark-bowser-huit-directions', '11-dark-bowser-aspire-puis-crache', '12-le-duel', '14-extrait-dark-bowser'])('%s : les yeux de Dark Bowser restent rouges à toutes les images', (nom) => {
+        const rouges = lire(nom).images.map(({ pixels }) => pixels.reduce((n, p) => n + (p === 0xff0000 || p === 0xc50000 || p === 0x940000), 0));
+        expect(Math.min(...rouges), `${rouges}`).toBeGreaterThanOrEqual(8);
+    });
+
+    // « le bas de son corps [...] bouge très vite » : une pose répétée partageait ses 80 ms en deux, et la brume changeait toutes les 30 ou 60 ms
+    it('14 : jusqu’au souffle, vers la droite et la gauche, le bas du corps de Dark Bowser ne change jamais plus vite que quand il flotte, à une image du GIF près', () => {
+        const { images, largeur } = lire('14-extrait-dark-bowser');
+        const corps = corpsDebout(images[0].pixels, largeur);
+        for (const rang of [3, 4]) {
+            const { x0, x1, y1 } = corps[rang];
+            const changements = [];
+            let [t, avant] = [0, ''];
+            for (const { pixels, duree } of images) {
+                let bas = '';
+                for (let y = y1 - 16; y < y1 + 8; y++) bas += pixels.subarray(y * largeur + x0 - 4, y * largeur + x1 + 4).join();
+                if (bas !== avant) changements.push(t);
+                [avant, t] = [bas, t + duree];
+            }
+            const debut = changements.filter((c) => c < 1420);
+            expect(debut.length).toBeGreaterThan(12);
+            expect(Math.min(...debut.slice(1).map((c, i) => c - debut[i])), `${debut}`).toBeGreaterThanOrEqual(60);
+        }
+    });
+
+    // « poussible de proposer une variante ou on adoucit un peut plus le dégradé blanc/jaune/orange/rouge ? »
+    it('16 : les deux geysers crachent au même instant, des mêmes places, et seul l’adouci passe par l’orange', () => {
+        const { images, largeur, hauteur } = lire('16-geyser-adouci');
+        const [gauche, droite] = [[60, 360], [360, 660]];   // px : 100 px de scène entre les deux trous, trois fois plus grands
+        const repos = images.at(-1).pixels;
+        const feux = images.map(({ pixels }) => [gauche, droite].map(([a, b]) => {
+            const compte = { feu: 0, orange: 0 };
+            for (let y = 60; y < hauteur - 130; y++) {
+                for (let x = a; x < b; x++) {
+                    const p = pixels[y * largeur + x];
+                    if (p === repos[y * largeur + x]) continue;
+                    compte.feu++;
+                    const [r, v, c] = [p >> 16, (p >> 8) & 255, p & 255];
+                    compte.orange += r > 215 && v > 85 && v < 165 && c < 60;
+                }
+            }
+            return compte;
+        }));
+        const somme = (k, cle) => feux.reduce((n, f) => n + f[k][cle], 0);
+        for (const [actuel, adouci] of feux) expect(actuel.feu > 500).toBe(adouci.feu > 500);
+        expect(Math.abs(somme(0, 'feu') / somme(1, 'feu') - 1)).toBeLessThan(0.1);
+        expect(somme(1, 'orange'), `${somme(0, 'orange')} et ${somme(1, 'orange')}`).toBeGreaterThan(2 * somme(0, 'orange'));
     });
 });
 

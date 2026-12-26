@@ -10,17 +10,11 @@ L'humain (D-0182) : « On garde le lance flamme sans fumée pour les feux bowser
 - **La fin de 15** : « bowser disparait a la fin de l'animation pour le jet nourri, et les flammes pour les deux autres (comme un bug, tout se fige 1s) ». Vu dans `empiler` (`sources/apercus/flammes/variantes.py`) : une rangée finie avant les autres ne montre plus que le dernier dessin de sa dernière image, une flamme, et non Bowser ; et `ecrire` tient la dernière image 500 ms de plus. La boucle doit finir quand la dernière flamme s'est éteinte, Bowser toujours là. Regarder les autres aperçus de la page, faits de même ;
 - à faire après T-0093, qui refait les images de Dark Bowser.
 
-Fait le 25 décembre (J-2026-12-25-U), dans `sources/apercus/flammes/a-valider/`, en attendant l'accord de l'humain sur deux tests (D-0183). Il l'a validée le 26 décembre (D-0184). À faire, à la racine :
-
-- `git apply sources/apercus/flammes/a-valider/apres-validation.patch` ;
-- les GIF de `sources/apercus/flammes/` s'en vont, ceux de `a-valider/` et son dossier `reference/` prennent leur place, et `a-valider/` disparaît ;
-- `python3 outils/galerie.py`, puis la suite de tests.
-
-Les images de Dark Bowser se refont ensuite avec T-0096, et le geyser avec T-0095, avant de lui redonner la page.
+Fait le 25 décembre (J-2026-12-25-U), en attendant l'accord de l'humain sur deux tests (D-0183), qu'il a donné le 26 (D-0184). La page est à sa place depuis. Les images de Dark Bowser s'y refont avec T-0096, et le geyser avec T-0095, avant de la lui redonner.
 
 ## Fait quand
 
-- [ ] l'entre-deux de Bowser et celui de Dark Bowser se jouent par leur nom depuis `assets/`, dans les huit directions, et un test les compare à leur aperçu
+- [x] l'entre-deux de Bowser et celui de Dark Bowser se jouent par leur nom depuis `assets/`, dans les huit directions, et un test les compare à leur aperçu
 - [ ] la page des flammes ne montre que le jet retenu, et le geyser
-- [ ] dans aucun aperçu de la page Bowser ni ses flammes ne disparaissent d'un coup, ni l'image ne se fige à la fin, et un test le vérifie
+- [x] dans aucun aperçu de la page Bowser ni ses flammes ne disparaissent d'un coup, ni l'image ne se fige à la fin, et un test le vérifie
 - [ ] le lien est donné à l'humain, avec la question : le souffle extrait va-t-il

@@ -101,8 +101,8 @@ describe('assets/flammes, le souffle de feu en boules et en réglages (ADR-0010)
         expect(readdirSync(ASSET).sort()).toEqual(['animations.json', 'images.png']);
     });
 
-    it('a le jet nourri des deux Bowser, que l’humain a choisi, et leur lance-flammes, gardé à côté (D-0177), dans les huit directions', () => {
-        expect(Object.keys(table.souffles)).toEqual(['bowser_jet_nourri', 'dark_bowser_jet_nourri', 'bowser_lance_flammes', 'dark_bowser_lance_flammes']);
+    it('a le lance-flammes sans fumée des deux Bowser, que l’humain a choisi (D-0182), et leur lance-flammes, gardé à côté (D-0177), dans les huit directions', () => {
+        expect(Object.keys(table.souffles)).toEqual(['bowser_feu', 'dark_bowser_feu', 'bowser_lance_flammes', 'dark_bowser_lance_flammes']);
         for (const nom of Object.keys(table.souffles)) {
             for (const serie of HUIT) expect(souffleA(table, nom, { serie, temps: 500 }).boules.length, `${nom} ${serie}`).toBeGreaterThan(5);
         }
@@ -285,7 +285,7 @@ describe('flammes.js : jouer un souffle par son nom', () => {
     });
 
     it('l’outil refuse une recette dont un souffle n’a pas de gueule, ou dont une étape n’a pas d’image', () => {
-        const refaire = (change) => () => feuilleDeLaRecette({ ...recette, souffles: { feu: { ...recette.souffles.bowser_jet_nourri, ...change } } }, () => lirePng(readFileSync(join(PLANCHES, 'flammes-atelier.png'))));
+        const refaire = (change) => () => feuilleDeLaRecette({ ...recette, souffles: { feu: { ...recette.souffles.bowser_feu, ...change } } }, () => lirePng(readFileSync(join(PLANCHES, 'flammes-atelier.png'))));
         expect(refaire({ gueule: 'peach' })).toThrow('la gueule peach n\'est pas dans la recette');
         expect(refaire({ etapes: [[0, 40, 0, 0]] })).toThrow('l\'image 40 n\'est pas dans la recette');
         expect(refaire({})).toThrow('aucune animation ne joue l\'image 5');

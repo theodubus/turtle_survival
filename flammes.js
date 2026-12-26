@@ -5,7 +5,7 @@
 // de chacun, `gueules`, d'où il sort, et `geysers`, ceux qui sortent du sol par
 // à-coups.
 //   const flammes = await chargerPersonnage('assets/flammes');
-//   const souffle = { nom: 'bowser_jet_nourri', serie: 'bd', duree: 1900, graine: 7 };
+//   const souffle = { nom: 'bowser_feu', serie: 'bd', duree: 1900, graine: 7 };
 //   dessinerSouffles(ctx, flammes, [{ ...souffle, temps: now() - debut, x, y }]);
 // serie est sa direction, ou `aspire_g` et `aspire_d` quand Dark Bowser crache
 // ce qu'il a aspiré. (x, y) est le point au sol de Bowser, celui

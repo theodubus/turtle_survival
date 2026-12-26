@@ -77,11 +77,11 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 
 ![flammes](flammes.gif)
 
-- [`bowser_jet_nourri`](../sources/apercus/flammes/09-bowser-huit-directions-jet-nourri.gif) : Bowser : le jet nourri, du jaune à la braise
-- [`dark_bowser_jet_nourri`](../sources/apercus/flammes/12-dark-bowser-huit-directions-jet-nourri.gif) : Dark Bowser : le jet nourri, du violet clair au bleu nuit
-- [`bowser_lance_flammes`](../sources/apercus/flammes/11-bowser-huit-directions-lance-flammes.gif) : Bowser : le lance-flammes, qui finit en fumée
-- [`dark_bowser_lance_flammes`](../sources/apercus/flammes/14-dark-bowser-huit-directions-lance-flammes.gif) : Dark Bowser : le lance-flammes, qui finit en fumée
-- [`geyser_de_feu`](../sources/apercus/flammes/20-geyser.gif) : Le geyser de feu : il crache vers le haut, puis se tait
+- [`bowser_feu`](../sources/apercus/flammes/09-bowser-huit-directions.gif) : Bowser : le lance-flammes sans fumée, du jaune à la braise
+- [`dark_bowser_feu`](../sources/apercus/flammes/10-dark-bowser-huit-directions.gif) : Dark Bowser : le lance-flammes sans fumée, du violet clair au bleu nuit
+- [`bowser_lance_flammes`](../sources/apercus/flammes/reference/lance-flammes-de-bowser.gif) : Bowser : le lance-flammes, qui finit en fumée ; le geyser le joue
+- [`dark_bowser_lance_flammes`](../sources/apercus/flammes/reference/lance-flammes-de-dark-bowser.gif) : Dark Bowser : le lance-flammes, qui finit en fumée
+- [`geyser_de_feu`](../sources/apercus/flammes/15-geyser.gif) : Le geyser de feu : il crache vers le haut, puis se tait
 
 ## La tortue
 
