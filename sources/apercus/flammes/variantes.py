@@ -164,15 +164,15 @@ def degrade(*rampes):
 EN_FUMEE = [(0, 0.8), (20, 1.0), (65, 0.9), (105, 0.0)]
 GROSSIT = [(0, 0.35), (20, 0.55), (60, 0.85), (105, 1.05)]
 FEU, LANCE, DOUX = "sans fumée", "lance-flammes", "lance-flammes adouci"
-# Le lance-flammes passe « vite du jaune clair au rouge » (D-0182) : quatre couleurs, dont une fumée. Le même, où le feu en a neuf, du blanc au rouge ; (à quelle part des trois
-# quarts où il brûle, le dessin de la boule, sa rampe). La fumée commence au même endroit
+# Le lance-flammes passait « vite du jaune clair au rouge » (D-0182) : quatre couleurs, dont une fumée. Le même, où le feu en a neuf, du blanc au rouge, que l'humain garde pour le
+# geyser (D-0184) ; (à quelle part des trois quarts où il brûle, le dessin de la boule, sa rampe). La fumée commence au même endroit
 BLANC = rampe((255, 236, 110), (255, 244, 160), (255, 250, 205), (255, 253, 235), (255, 255, 255))
 FEUX = [(0, 0, BLANC), (0.12, 0, JAUNE), (0.24, 0, meler(JAUNE, ORANGE, 0.5)), (0.36, 0, ORANGE), (0.48, 1, meler(ORANGE, ROUGE, 0.25)), (0.6, 1, meler(ORANGE, ROUGE, 0.5)),
         (0.72, 1, meler(ORANGE, ROUGE, 0.75)), (0.84, 2, ROUGE), (0.93, 2, meler(ROUGE, BRAISE, 0.5))]
 
 
 def melange(n, qui):
-    """Ce que le mélange n, FEU, LANCE ou DOUX, change au vrai jeu, aux couleurs de qui ; le dernier, pour le geyser, n'a que celles de Bowser."""
+    """Ce que le mélange n, FEU, LANCE ou DOUX, change au vrai jeu, aux couleurs de qui. DOUX, celui du geyser, n'a que celles de Bowser."""
     if n == FEU:   # son bout passe à la braise, ou au bleu nuit, à la place de la fumée
         etapes = degrade(*((JAUNE, ORANGE, ORANGE, ROUGE, BRAISE) if qui == "bowser" else (CLAIR, VIOLET, VIOLET, INDIGO, NUIT)))
     else:
@@ -192,7 +192,7 @@ APERCUS = {
     "10-dark-bowser-huit-directions": "Dark Bowser, en flottant : le lance-flammes sans fumée, dans les huit directions",
     "11-dark-bowser-aspire-puis-crache": "Dark Bowser aspire, retient son souffle, puis crache du feu",
     "12-le-duel": "Le duel : Dark Bowser en haut, Bowser en bas",
-    "reference/lance-flammes-de-bowser": "Bowser : le lance-flammes, que joue le geyser, dans les huit directions",
+    "reference/lance-flammes-de-bowser": "Bowser : le lance-flammes, au dégradé adouci, que joue le geyser, dans les huit directions",
     "reference/lance-flammes-de-dark-bowser": "Dark Bowser, en flottant : le lance-flammes, dans les huit directions",
 }
 PORTEE_DUEL = 45   # px : où chaque souffle finit, comme dans 05 ; ils se rencontrent au milieu
@@ -239,7 +239,8 @@ def les_facons(fichier):
 
 def dessiner(fichier, les_corps):
     facons = les_facons(fichier)
-    qui, feu = facons[0][0], melange(LANCE if fichier.startswith("reference") else FEU, facons[0][0])
+    qui = facons[0][0]
+    feu = melange(FEU if not fichier.startswith("reference") else DOUX if qui == "bowser" else LANCE, qui)
     corps = {d: boucler(q, d, les_corps[q, d]) for q, d in facons}
     if fichier[:2] in ("07", "08"):
         images = jeu.scene([((0, 0), souffleur(qui, "d", corps["d"], feu))], K)

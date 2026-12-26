@@ -15,6 +15,6 @@ Fait le 25 décembre (J-2026-12-25-U), en attendant l'accord de l'humain sur deu
 ## Fait quand
 
 - [x] l'entre-deux de Bowser et celui de Dark Bowser se jouent par leur nom depuis `assets/`, dans les huit directions, et un test les compare à leur aperçu
-- [ ] la page des flammes ne montre que le jet retenu, et le geyser
+- [x] la page des flammes ne montre que le jet retenu, et le geyser
 - [x] dans aucun aperçu de la page Bowser ni ses flammes ne disparaissent d'un coup, ni l'image ne se fige à la fin, et un test le vérifie
-- [ ] le lien est donné à l'humain, avec la question : le souffle extrait va-t-il
+- [x] le lien est donné à l'humain, avec la question : le souffle extrait va-t-il

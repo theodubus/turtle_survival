@@ -1,11 +1,11 @@
 # Les flammes des deux Bowser
 
-**À dire** (D-0182) :
+**À dire** :
 
 1. **Le souffle extrait** (13 et 14) : le lance-flammes sans fumée, pour Bowser et pour Dark Bowser. Va-t-il ?
-2. **Dark Bowser qui crache de côté** (08, 10 et 14) : plus rien ne doit bouger derrière sa tête ni traîner derrière sa corne, et le bas de son corps entre dans le geste sans saut.
-   Est-ce bon ?
-3. **Le geyser** (16) : garder l'actuel, ou l'adouci ?
+2. **Dark Bowser qui crache de côté** (08, 10 et 14) : le petit truc noir sous sa corne et l'artefact à sa queue (D-0184) sont corrigés. Est-ce bon ?
+
+Le geyser (15) a pris le dégradé adouci que tu gardes.
 
 ## De près : 07 et 08
 
@@ -42,7 +42,7 @@ Il souffle ici deux fois plus longtemps que dans 04, pour laisser le temps de vo
 Comme dans 05, chaque souffle s'arrête où il rencontre l'autre : la flamme entière tient alors sur 45 px, jusqu'à la braise ou au bleu nuit.
 Ses boules les plus vieilles passent derrière celles de l'autre.
 
-## Extraites, comme le jeu les dessinera : 13 à 16
+## Extraites, comme le jeu les dessinera : 13 à 15
 
 Filmées dans un navigateur, avec le code du jeu (`flammes.js`) : les boules et les réglages des aperçus, un autre hasard, comme d'un souffle à l'autre en jeu.
 Bowser vient d'`assets/bowser`, et ouvre la gueule un peu plus tôt ou un peu plus tard selon la direction. Dark Bowser, pas encore extrait, vient des frames de
@@ -60,14 +60,8 @@ la planche 9, au même rythme que lui.
 
 ![Extrait : le geyser de feu, sur le sol du jeu, et Bowser qui passe quand il se tait](15-geyser.gif)
 
-Un piège au sol : le lance-flammes de Bowser, vers le haut, 0,75 s de feu puis 1,5 s de repos. La fumée dit quand passer. Il n'entre pas encore dans le jeu.
-
-### 16 — Le geyser au dégradé adouci, à côté de l'actuel
-
-![Le geyser : l'actuel, et un dégradé adouci, au même instant](16-geyser-adouci.gif)
-
-Les mêmes boules, aux mêmes places. L'actuel a trois couleurs de feu, et passe du jaune au rouge d'un coup ; l'adouci en a neuf, du blanc au jaune, à l'orange, puis au rouge. La
-fumée ne change pas. Il n'est pas dans `assets/` tant que tu n'as pas choisi.
+Un piège au sol : le lance-flammes de Bowser, vers le haut, 0,75 s de feu puis 1,5 s de repos. Son feu a neuf couleurs au lieu de trois, du blanc au jaune, à l'orange, puis au
+rouge ; la fumée dit quand passer. Il n'entre pas encore dans le jeu.
 
 <details>
 <summary><b>01 à 06 — le vrai jeu, pour comparer (déplier)</b></summary>

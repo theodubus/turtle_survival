@@ -291,6 +291,23 @@ describe('flammes.js : jouer un souffle par son nom', () => {
         expect(refaire({})).toThrow('aucune animation ne joue l\'image 5');
     });
 
+    // « on passe vite du jaune clair au rouge » (D-0182), puis « Geyser on garde l'adouci » (D-0184)
+    it('le feu du geyser va du blanc au jaune, à l’orange, puis au rouge, sans saut de couleur jusqu’à la fumée (D-0184)', () => {
+        const { etapes } = table.souffles[table.geysers.geyser_de_feu.souffle];
+        // la couleur moyenne de chaque boule, dans l'ordre de son vol ; la dernière est la fumée
+        const teintes = etapes.slice(0, -1).map(([, image]) => {
+            const [sx, sy, l, h] = table.images[image];
+            const pleins = Array.from({ length: l * h }, (_, k) => ((sy + Math.floor(k / l)) * feuille.largeur + sx + (k % l)) * 4).filter((o) => feuille.pixels[o + 3]);
+            return [0, 1, 2].map((c) => pleins.reduce((t, o) => t + feuille.pixels[o + c], 0) / pleins.length);
+        });
+        const quoi = teintes.map((t) => t.map(Math.round).join('/')).join(' ');
+        expect(teintes.length, quoi).toBe(9);
+        const pas = teintes.slice(1).map((t, i) => Math.hypot(...t.map((v, c) => v - teintes[i][c])));
+        expect(Math.max(...pas), `${quoi} : ${pas.map(Math.round)}`).toBeLessThan(100);   // il sautait de 111, puis de 148
+        // de moins en moins de vert, du blanc au rouge
+        expect(teintes.slice(1).every((t, i) => t[1] < teintes[i][1]), quoi).toBe(true);
+    });
+
     // « 20 geyser : j'aime beaucoup, on garde ça » (D-0180)
     it('un geyser crache vers le haut depuis son trou, puis se tait le temps qu’on passe, et recommence, d’un autre hasard', () => {
         const { geyser_de_feu: geyser } = table.geysers;

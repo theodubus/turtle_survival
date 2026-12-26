@@ -73,13 +73,13 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 
 ### `flammes`
 
-4 souffles de feu, 12 images de boule, chacune une seule fois. Joués par leur nom dans les huit directions par `flammes.js` ; et 1 geyser, qui sort du sol, avec son trou.
+4 souffles de feu, 19 images de boule, chacune une seule fois. Joués par leur nom dans les huit directions par `flammes.js` ; et 1 geyser, qui sort du sol, avec son trou.
 
 ![flammes](flammes.gif)
 
 - [`bowser_feu`](../sources/apercus/flammes/09-bowser-huit-directions.gif) : Bowser : le lance-flammes sans fumée, du jaune à la braise
 - [`dark_bowser_feu`](../sources/apercus/flammes/10-dark-bowser-huit-directions.gif) : Dark Bowser : le lance-flammes sans fumée, du violet clair au bleu nuit
-- [`bowser_lance_flammes`](../sources/apercus/flammes/reference/lance-flammes-de-bowser.gif) : Bowser : le lance-flammes, qui finit en fumée ; le geyser le joue
+- [`bowser_lance_flammes`](../sources/apercus/flammes/reference/lance-flammes-de-bowser.gif) : Bowser : le lance-flammes, du blanc au rouge, qui finit en fumée ; le geyser le joue
 - [`dark_bowser_lance_flammes`](../sources/apercus/flammes/reference/lance-flammes-de-dark-bowser.gif) : Dark Bowser : le lance-flammes, qui finit en fumée
 - [`geyser_de_feu`](../sources/apercus/flammes/15-geyser.gif) : Le geyser de feu : il crache vers le haut, puis se tait
 

@@ -1,7 +1,7 @@
 {
     "images": [
-        [0,0,44,47],[45,0,44,47],[90,0,46,47],[137,0,46,47],[184,0,46,48],[231,0,44,47],[276,0,44,47],[321,0,46,47],[368,0,46,47],[415,0,46,48],[462,0,46,48],[509,0,46,48],
-        [556,0,41,23]
+        [0,0,44,47],[45,0,44,47],[90,0,46,47],[137,0,46,47],[184,0,46,48],[231,0,44,47],[276,0,44,47],[321,0,46,47],[368,0,46,47],[415,0,46,48],[462,0,44,47],[507,0,44,47],
+        [552,0,46,47],[599,0,46,47],[646,0,46,47],[693,0,46,48],[740,0,46,48],[787,0,46,48],[834,0,46,48],[881,0,41,23]
     ],
     "animations": {},
     "gueules": {
@@ -11,10 +11,10 @@
     "souffles": {
         "bowser_feu": {"apercu":"09-bowser-huit-directions","titre":"Bowser : le lance-flammes sans fumée, du jaune à la braise","gueule":"bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,0,-21,-23],[17.85,1,-21,-23],[35.7,2,-22,-23],[53.55,3,-22,-23],[71.4,4,-22,-24]]},
         "dark_bowser_feu": {"apercu":"10-dark-bowser-huit-directions","titre":"Dark Bowser : le lance-flammes sans fumée, du violet clair au bleu nuit","gueule":"dark_bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,5,-21,-23],[17.85,6,-21,-23],[35.7,7,-22,-23],[53.55,8,-22,-23],[71.4,9,-22,-24]]},
-        "bowser_lance_flammes": {"apercu":"reference/lance-flammes-de-bowser","titre":"Bowser : le lance-flammes, qui finit en fumée ; le geyser le joue","gueule":"bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,0,-21,-23],[22.3125,1,-21,-23],[44.625,3,-22,-23],[66.9375,10,-22,-24]]},
-        "dark_bowser_lance_flammes": {"apercu":"reference/lance-flammes-de-dark-bowser","titre":"Dark Bowser : le lance-flammes, qui finit en fumée","gueule":"dark_bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,5,-21,-23],[22.3125,6,-21,-23],[44.625,7,-22,-23],[66.9375,11,-22,-24]]}
+        "bowser_lance_flammes": {"apercu":"reference/lance-flammes-de-bowser","titre":"Bowser : le lance-flammes, du blanc au rouge, qui finit en fumée ; le geyser le joue","gueule":"bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,10,-21,-23],[8.0325,0,-21,-23],[16.065,11,-21,-23],[24.0975,1,-21,-23],[32.13,12,-22,-23],[40.1625,13,-22,-23],[48.195,14,-22,-23],[56.2275,15,-22,-24],[62.2519,16,-22,-24],[66.9375,17,-22,-24]]},
+        "dark_bowser_lance_flammes": {"apercu":"reference/lance-flammes-de-dark-bowser","titre":"Dark Bowser : le lance-flammes, qui finit en fumée","gueule":"dark_bowser","vitesse":230,"cadence":36,"portee":125,"ecart":0.2,"frein":1.6,"monte":12,"tailles":[0.7,1.15],"etendue":105,"echelles":[[0,0.35],[20,0.55],[60,0.85],[105,1.05]],"opacites":[[0,0.8],[20,1],[65,0.9],[105,0]],"etapes":[[0,5,-21,-23],[22.3125,6,-21,-23],[44.625,7,-22,-23],[66.9375,18,-22,-24]]}
     },
     "geysers": {
-        "geyser_de_feu": {"apercu":"15-geyser","titre":"Le geyser de feu : il crache vers le haut, puis se tait","souffle":"bowser_lance_flammes","serie":"h","feu":750,"repos":1500,"trou":[12,-20,-9]}
+        "geyser_de_feu": {"apercu":"15-geyser","titre":"Le geyser de feu : il crache vers le haut, puis se tait","souffle":"bowser_lance_flammes","serie":"h","feu":750,"repos":1500,"trou":[19,-20,-9]}
     }
 }

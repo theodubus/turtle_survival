@@ -1818,9 +1818,27 @@ describe('la page des flammes, refaite avec le seul jet retenu (D-0182)', () => 
         }
     });
 
+    // « Geyser on garde l'adouci » (D-0184)
+    it('15 : le geyser de la page joue le dégradé adouci, moins de rouge et plus d’orange que l’ancien (D-0184)', () => {
+        const { images, largeur } = lire('15-geyser');
+        const compte = { orange: 0, rouge: 0 };
+        // au-dessus de la tête de Bowser qui passe ; le sol n'a ni l'une ni l'autre de ces couleurs
+        for (const { pixels } of images) {
+            for (const p of pixels.subarray(40 * largeur, 200 * largeur)) {
+                const [r, v, b] = [p >> 16, (p >> 8) & 255, p & 255];
+                compte.orange += r > 215 && v > 85 && v < 165 && b < 60;
+                compte.rouge += r > 150 && v <= 85 && b < 60;
+            }
+        }
+        // l'ancien avait trois fois plus de rouge que d'orange
+        expect(compte.orange).toBeGreaterThan(10_000);
+        expect(compte.rouge / compte.orange, JSON.stringify(compte)).toBeLessThan(2.4);
+    });
+
     // « poussible de proposer une variante ou on adoucit un peut plus le dégradé blanc/jaune/orange/rouge ? »
     it('16 : les deux geysers crachent au même instant, des mêmes places, et seul l’adouci passe par l’orange', () => {
-        const { images, largeur, hauteur } = lire('16-geyser-adouci');
+        // 16 sur la page où l'humain a choisi l'adouci (D-0184) ; gardé tel qu'il l'a vu
+        const { images, largeur, hauteur } = lire('reference/geyser-avant-et-adouci');
         const [gauche, droite] = [[60, 360], [360, 660]];   // px : 100 px de scène entre les deux trous, trois fois plus grands
         const repos = images.at(-1).pixels;
         const feux = images.map(({ pixels }) => [gauche, droite].map(([a, b]) => {

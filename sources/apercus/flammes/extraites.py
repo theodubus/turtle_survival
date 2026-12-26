@@ -1,5 +1,5 @@
 # Ce qui est dans assets/flammes, tel que le jeu le dessinera (T-0086, T-0091) : les aperçus 13 à 15, filmés dans Chromium par filmer.mjs, avec flammes.js et animations.js. Les
-# flammes viennent de recette.py, passées par l'outil, comme assets/flammes ; avec elles, ce que l'humain n'a pas encore choisi : 16, le geyser au dégradé adouci (T-0095).
+# flammes viennent de recette.py, passées par l'outil, comme assets/flammes. Le geyser d'avant, à côté de l'adouci qu'il a gardé (D-0184), est dans reference/, fait au commit 71dc1fc.
 # Bowser vient d'assets/bowser ; Dark Bowser n'y est pas encore : ses frames sont celles de la planche 9, mises en une feuille le temps du film. Se lance comme variantes.py,
 # après `npm ci` :
 #   python3 sources/apercus/flammes/extraites.py <effets> <frames9> <frames11> <sortie> [début de nom de GIF…]
@@ -22,7 +22,7 @@ APERCUS = {
 
 
 # Le geyser : deux trous, sur le sol du jeu, et Bowser qui passe pendant que chacun se tait. La boucle a deux fois son tour : elle repart où elle finit, à un reste de fumée près
-GEYSER, ADOUCI = "15-geyser", "16-geyser-adouci"
+GEYSER = "15-geyser"
 TROUS = (90, 180)           # px
 SCENE = (260, 200, 172)    # px : sa largeur, sa hauteur, et la rangée des trous
 DEPART = 60                 # ms : le premier n'a pas encore craché
@@ -95,8 +95,8 @@ def dossier_de(qui, les_corps, temporaire):
 
 
 def tourner(scene, temporaire):
-    """Les images d'une scène, filmées par filmer.mjs, avec les flammes de la recette, et celles d'essai."""
-    recette.ecrire(temporaire, {**recette.SOUFFLES, **recette.ESSAIS}, {"geyser_de_feu": recette.GEYSER, **recette.GEYSERS_D_ESSAI})
+    """Les images d'une scène, filmées par filmer.mjs, avec les flammes de la recette."""
+    recette.ecrire(temporaire, recette.SOUFFLES, {"geyser_de_feu": recette.GEYSER})
     subprocess.run(["node", os.path.join(ICI, "..", "..", "..", "outils", "extraire-planche.js"), os.path.join(temporaire, "flammes.json"), temporaire], check=True, stdout=subprocess.DEVNULL)
     scene = {**scene, "flammes": os.path.join(temporaire, "flammes")}
     chemin, film = os.path.join(temporaire, "scene.json"), os.path.join(temporaire, "film")
@@ -124,33 +124,19 @@ def palette(sol, images):
 
 
 def geyser(fichier):
-    """15 : il crache deux fois sa durée avant que Bowser arrive, puis se tait : on voit la fumée finir, et lui passer. 16 : l'actuel et l'adouci, côte à côte, au même instant,
-    du même hasard, un tour entier."""
+    """Il crache deux fois sa durée avant que Bowser arrive, puis se tait : on voit la fumée finir, et lui passer."""
     feu, tour = recette.GEYSER["feu"], recette.GEYSER["feu"] + recette.GEYSER["repos"]
     larg, haut, y = SCENE
-    scene = {"pas": jeu.IMAGE, "sol": SOL, "bowsers": []}
-    if fichier == GEYSER:
-        scene |= {"largeur": larg, "hauteur": haut, "echelle": 2, "images": 2 * tour // jeu.IMAGE,
-                  "geysers": [{"nom": "geyser_de_feu", "x": x, "y": y, "premier": DEPART + (x + 40) / MARCHE * 1000 - 2 * feu, "graine": n} for n, x in enumerate(TROUS)],
-                  "marcheurs": [{"dossier": BOWSER, "animation": "marche", "serie": "d", "x": -40 - DEPART * MARCHE / 1000, "y": y + 5, "vitesse": MARCHE}]}
-        titre, legendes = "Extrait : le geyser de feu, sur le sol du jeu", []
-    else:
-        legendes = [(70, "L'actuel"), (170, "Adouci")]
-        larg = 240
-        scene |= {"largeur": larg, "hauteur": haut, "echelle": 3, "images": tour // jeu.IMAGE,
-                  "geysers": [{"nom": nom, "x": x, "y": y, "premier": DEPART, "graine": 3} for (x, _), nom in zip(legendes, ("geyser_de_feu", "geyser_de_feu_doux"))]}
-        titre = "Le geyser : l'actuel, et un dégradé adouci, au même instant"
+    scene = {"pas": jeu.IMAGE, "sol": SOL, "bowsers": [], "largeur": larg, "hauteur": haut, "echelle": 2, "images": 2 * tour // jeu.IMAGE,
+             "geysers": [{"nom": "geyser_de_feu", "x": x, "y": y, "premier": DEPART + (x + 40) / MARCHE * 1000 - 2 * feu, "graine": n} for n, x in enumerate(TROUS)],
+             "marcheurs": [{"dossier": BOWSER, "animation": "marche", "serie": "d", "x": -40 - DEPART * MARCHE / 1000, "y": y + 5, "vitesse": MARCHE}]}
     with tempfile.TemporaryDirectory() as temporaire:
-        images, k = tourner(scene, temporaire), scene["echelle"]
-    choisie = palette(images[0].crop((0, 0, larg * k, k * (y - 90))), images)
-    for im in images:
-        for x, texte in legendes:
-            ImageDraw.Draw(im).text((x * k, (haut - 9) * k), texte, font=V.FB, fill=V.ENCRE, anchor="mm", stroke_width=4, stroke_fill=V.FOND)
-    V.ecrire(fichier, titre, images, palette=choisie)
+        images = tourner(scene, temporaire)
+    V.ecrire(fichier, "Extrait : le geyser de feu, sur le sol du jeu", images, palette=palette(images[0].crop((0, 0, larg * 2, 2 * (y - 90))), images))
 
 
 def filmer(fichier, les_corps):
-    if fichier in (GEYSER, ADOUCI):
+    if fichier == GEYSER:
         return geyser(fichier)
     titre, bowsers = APERCUS[fichier]
     x0, x1 = (min(p[0] for *_, p, _, _ in bowsers), max(p[0] for *_, p, _, _ in bowsers))
@@ -178,7 +164,7 @@ def filmer(fichier, les_corps):
 
 if __name__ == "__main__":
     os.makedirs(jeu.OUT, exist_ok=True)
-    voulus = [f for f in (*APERCUS, GEYSER, ADOUCI) if not jeu.QUELS or f.startswith(tuple(jeu.QUELS))]
+    voulus = [f for f in (*APERCUS, GEYSER) if not jeu.QUELS or f.startswith(tuple(jeu.QUELS))]
     facons = sorted({b[:3:2] for f in voulus if f in APERCUS for b in APERCUS[f][1] if b[0] != "bowser"})
     with multiprocessing.get_context("fork").Pool() as ouvriers:
         les_corps = dict(zip(facons, ouvriers.map(jeu.corps, facons, 1)))

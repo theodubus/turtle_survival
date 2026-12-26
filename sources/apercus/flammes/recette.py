@@ -1,5 +1,6 @@
 # La recette du souffle de feu des deux Bowser (T-0086, ADR-0010), écrite depuis variantes.py, dont tout vient : le lance-flammes sans fumée que l'humain garde (D-0182), le
-# lance-flammes, qu'il n'a pas voulu jeter (D-0177), et le geyser qu'il a gardé (D-0180), le lance-flammes de Bowser qui sort du sol, avec son trou, dessiné ici (ADR-0011). À relancer si l'un d'eux change :
+# lance-flammes, qu'il n'a pas voulu jeter (D-0177), et le geyser qu'il a gardé (D-0180), le lance-flammes de Bowser, au dégradé adouci (D-0184), qui sort du sol, avec son trou,
+# dessiné ici (ADR-0011). À relancer si l'un d'eux change :
 #   python3 sources/apercus/flammes/recette.py <effets> <frames9> <frames11> <sortie>      (les frames : voir ../dark-bowser-combat/flammes.py)
 #   node outils/extraire-planche.js sources/planches/flammes.json assets --remplacer
 # <sortie> reçoit deux fichiers, dont la copie de référence est dans sources/planches/ :
@@ -18,13 +19,10 @@ SOL_ASPIRE = (4, -68)
 SOUFFLES = {
     "bowser_feu": ("bowser", V.FEU, "09-bowser-huit-directions", "Bowser : le lance-flammes sans fumée, du jaune à la braise"),
     "dark_bowser_feu": ("dark", V.FEU, "10-dark-bowser-huit-directions", "Dark Bowser : le lance-flammes sans fumée, du violet clair au bleu nuit"),
-    "bowser_lance_flammes": ("bowser", V.LANCE, "reference/lance-flammes-de-bowser", "Bowser : le lance-flammes, qui finit en fumée ; le geyser le joue"),
+    "bowser_lance_flammes": ("bowser", V.DOUX, "reference/lance-flammes-de-bowser", "Bowser : le lance-flammes, du blanc au rouge, qui finit en fumée ; le geyser le joue"),
     "dark_bowser_lance_flammes": ("dark", V.LANCE, "reference/lance-flammes-de-dark-bowser", "Dark Bowser : le lance-flammes, qui finit en fumée"),
 }
 GEYSER = {"apercu": "15-geyser", "titre": "Le geyser de feu : il crache vers le haut, puis se tait", "souffle": "bowser_lance_flammes", "serie": "h", "feu": 750, "repos": 1500}
-# Pas dans assets/ tant que l'humain n'a pas choisi : le geyser au dégradé adouci, que extraites.py montre à côté de l'actuel (T-0095)
-ESSAIS = {"bowser_lance_flammes_doux": ("bowser", V.DOUX, "16-geyser-adouci", "Le lance-flammes du geyser, au dégradé adouci")}
-GEYSERS_D_ESSAI = {"geyser_de_feu_doux": {**GEYSER, "souffle": "bowser_lance_flammes_doux"}}
 # Son trou, dans les pierres du sol du jeu (assets/ground.jpeg) : une margelle, son dessus et son épaisseur, fendue en pierres, et la braise au fond
 PIERRE = {"trait": (74, 80, 42), "clair": (186, 192, 130), "dessus": (165, 172, 108), "ombre": (122, 129, 74), "fente": (98, 105, 58)}
 FOND_DU_TROU = [(1.0, (38, 24, 18)), (0.78, (88, 22, 6)), (0.5, (176, 56, 8)), (0.24, (240, 128, 24))]   # la part du trou, et sa couleur

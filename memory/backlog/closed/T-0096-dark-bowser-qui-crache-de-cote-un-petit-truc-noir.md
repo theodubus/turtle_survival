@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0096 — Dark Bowser qui crache de côté : un petit truc noir sous la corne par moments, et un mini artefact à la queue
 
-> statut : ouvert · origine : J-2026-12-26-A · besoin : B-0028 · lu : backlog@4e3ef138
+> statut : fait · origine : J-2026-12-26-A · besoin : B-0028 · lu : backlog@4e3ef138 · ref : J-2026-12-26-C
 
 L'humain, sur l'aperçu 14 ou 10, vers la droite, une photo entourée à l'appui (D-0184) : « encore un petit truc noir qui apparaît sous la corne ponctuellement, et aussi un mini artefact au niveau de la queue ». La photo le montre quand il referme la gueule, les poses 22 à 24 du classique : un rond sur le cou, entre le rebord gris de la carapace et la joue, sous la corne ; l'autre sur le bord gauche de la goutte sombre, là où elle rejoint la brume.
 
@@ -14,6 +14,6 @@ La corne et la nuque ont déjà leurs tests (`tests/defauts.test.js`, D-0182) : 
 
 ## Fait quand
 
-- [ ] en 09 et 16, de profil, aucun pixel noir ni presque noir n'est isolé sous la corne, entre la tempe, le cou et la joue, à aucune image, et un test le vérifie
-- [ ] en 09, de profil, le bord gauche du bas de son corps descend sans ergot jusqu'à la brume, à toutes les images, et un test le vérifie
-- [ ] les aperçus qui se servent de ces images, 09 et 16 de la planche 9, 03 du combat, et ceux de la page des flammes, sont refaits
+- [x] en 09 et 16, de profil, aucun pixel noir ni presque noir n'est isolé sous la corne, entre la tempe, le cou et la joue, à aucune image, et un test le vérifie
+- [x] en 09, de profil, le bord gauche du bas de son corps descend sans ergot jusqu'à la brume, à toutes les images, et un test le vérifie
+- [x] les aperçus qui se servent de ces images, 09 et 16 de la planche 9, 03 du combat, et ceux de la page des flammes, sont refaits
