@@ -74,7 +74,10 @@ PIQUE = 4   # px, au plus, dont elle passe le bout du rebord
 ALTERNE = {("d", 17): (16, 0), ("hd", 18): (17, 1), ("bd", 18): (17, 0)}
 # Le trait brun d'une corne du classique, qui sort de la crinière : en beige, il traînait derrière elle, sur la tempe (« des pixels bizarre », D-0182). Celui de la planche (g23, 3)
 LISERE, TRAIT = [(115, 65, 0), (65, 32, 0)], (49, 32, 24)
-TEMPE = [(49, 82, 156), (65, 98, 189)]   # derrière la corne, debout ; quand il flotte (g08a), elle n'a que le bleu d'OMBRES[4], celui du cou d'ici à une ombre près
+TEMPE = [(49, 82, 156), (65, 98, 189)]   # derrière la corne, debout ; quand il flotte (g08a), elle n'a que le bleu d'OMBRES[4], celui du cou
+# Le cou du classique, sous la corne : son vert et l'ombre de la corne, qui saute d'une image à l'autre, y faisaient un bleu sombre et une tache presque noire (« un petit truc noir
+# qui apparaît sous la corne ponctuellement », D-0184). Sur la planche (g08a), il a le bleu de la tempe, OMBRES[4], et une ombre, OMBRES[3], à son bord de derrière seulement
+COU, OMBRE_DU_COU = [(24, 106, 0), (0, 65, 0)], (0, 65, 0)
 
 
 @functools.cache
@@ -145,6 +148,15 @@ class Peintre(poing.Peintre):
         autour &= (sortie[..., 3] > 0) & ~museau
         sortie[autour] = (*NOIR, 255)
         sortie[ici] = oeil[ici]
+
+    @staticmethod
+    def unir_le_cou(im, sortie):
+        """Le cou, de profil, du bleu de la tempe, ombré à son bord de derrière seulement."""
+        cou = poing.masque(taches(des_couleurs(im, COU))[0], sortie[..., 3] > 0) & des_couleurs(sortie, [culbute.PALETTE[c] for c in COU])
+        sortie[cou, :3] = OMBRES[4]
+        for y, x in np.argwhere(cou & des_couleurs(im, [OMBRE_DU_COU])):   # de gauche à droite
+            if (*sortie[y, x - 1, :3],) == OMBRES[3] and cou[y, x - 1] or des_couleurs(sortie[y:y + 1, x - 1:x], dos.TRAITS)[0, 0]:
+                sortie[y, x, :3] = OMBRES[3]
 
     @staticmethod
     def ancienne(im, crin, contour):
@@ -315,7 +327,9 @@ class Peintre(poing.Peintre):
             t[(yeux | des_couleurs(im, poing.BLANCS)) & elargir(des_couleurs(im, recolorer.FRONT), 1), :3] = dos.NUIT[:3]
         if direction in CONTOURS:   # de face, il n'en sert que les jambes
             t = self.coiffer(im, t, direction, retard, k)
-            if direction == "d":   # un point de bleu que le beige entoure : de la carapace, dans un pic que la crête couchée coupe ; du front, entre la corne et le museau
+            if direction == "d":
+                self.unir_le_cou(im, t)
+                # un point de bleu que le beige entoure : de la carapace, dans un pic que la crête couchée coupe ; du front, entre la corne et le museau
                 front = int(np.nonzero(des_couleurs(im, recolorer.FRONT).any(0))[0].min())
                 for tache in taches(des_couleurs(t, [*poing.BLEUS, (65, 98, 189), (98, 123, 197)]) & elargir(crin, PRES)):
                     m = poing.masque(tache, crin)
@@ -455,13 +469,14 @@ def de_face(image):
 
 # En flottant, ailleurs que de face : les mêmes images, sans jambes ni queue, sur la pointe de brume de 01. Chez le classique, un trait ferme chaque jambe, la
 # queue et chaque main : une tache de couleur qui descend jusqu'aux pieds, à PRES px près, est d'une jambe ou de la queue ; de dos, une tache sous la carapace.
-# Par direction et numéro de pose, en px de l'image du classique : des points d'une main qui descend aussi bas, et reste ; de la queue, qui n'y descend pas ; et où
+# Par direction et numéro de pose, en px de l'image du classique : des points d'une main qui descend aussi bas, et reste ; de la queue, qui n'y descend pas, et du ventre qu'on voit
+# entre elle et la cuisse, une encoche noire sous la carapace une fois seul ; et où
 # le trait qui les sépare du reste est ouvert, une ligne qui le ferme
 PRES = 8
 MAINS = {("bd", 5): [(15, 50)], ("bd", 6): [(15, 48)], **{("bd", k): [(20, 43)] for k in (15, 16)}, **{("bd", k): [(18, 43), (58, 37), (33, 43)] for k in (17, 18)},
          ("bd", 23): [(18, 43), (56, 37)], ("bd", 24): [(18, 43)], ("bd", 25): [(18, 50), (50, 47)], ("bd", 26): [(15, 50)], ("bd", 27): [(15, 47)],
          ("d", 4): [(31, 46)], ("d", 16): [(32, 42)], ("d", 17): [(32, 42)], ("d", 23): [(30, 45)]}
-QUEUES = {("d", 15): [(10, 45)], ("d", 16): [(8, 38)], ("d", 17): [(8, 38)], ("d", 22): [(8, 41)], ("d", 23): [(10, 46)]}
+QUEUES = {("d", 15): [(10, 45), (17, 34)], ("d", 16): [(8, 38)], ("d", 17): [(8, 38)], ("d", 22): [(8, 41), (18, 34), (18, 35)], ("d", 23): [(10, 46)]}
 FERME = {("bd", 5): [[(27, 51), (33, 50), (37, 47), (41, 42)]], ("bd", 27): [[(27, 49), (33, 49), (37, 46), (41, 41)]], ("bd", 17): [[(26, 48), (41, 48)]]}
 SAUTE = {("d", 24): 25}   # une image créée de la planche 11, où la main, la jambe et la queue n'ont plus de trait entre elles : la suivante à sa place
 SEPARE = [(0, 0, 0), (74, 74, 74), (65, 32, 0)]   # ce qui ferme une tache ; et de trois quarts, le brun entre le ventre et la cuisse

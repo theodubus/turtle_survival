@@ -33,6 +33,23 @@ COUPES = {
 MEMES = {("b016_07", 4): (3, 0), ("b016_07", 5): (3, 0), ("b016_07", 7): (6, -1), **{("b016_15", k): (1, 0) for k in range(2, 7)}}
 
 
+def rogner(toile, tronc):
+    """Le haut de la brume, là où un trait la borde encore, pas plus large que le bas du corps, tronc : penchée, elle dépassait de deux pixels, un ergot au-dessus de ses franges
+    (« un mini artefact au niveau de la queue », D-0184)."""
+    bas = int(np.nonzero(tronc.any(1))[0].max())
+    limites = np.nonzero(tronc[bas])[0][[0, -1]].tolist()
+    for cote, sens in ((0, 1), (-1, -1)):
+        for y in range(bas, len(toile)):
+            xs = np.nonzero(toile[y, :, 3])[0]
+            if not len(xs) or not des_couleurs(toile[y:y + 1, xs[cote]:xs[cote] + 1], dos.TRAITS)[0, 0]:
+                break
+            if (limites[cote] - xs[cote]) * sens > 0:
+                toile[y, xs[(limites[cote] - xs) * sens > 0]] = 0
+                toile[y, limites[cote]] = (*NOIR, 255)
+            else:
+                limites[cote] = int(xs[cote])
+
+
 def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose=None, main=None, sombre=None):
     """La frame i, peinte, bord px vides autour, sans ses jambes, sur la pointe de brume de fantome, penchée de penche px ; ou, avec
     trainee, sur cette traîne-là, que pose met derrière lui (coucher, si elle n'est pas dite). coupe : la sienne, quand elle n'est pas dans COUPES.
@@ -68,6 +85,8 @@ def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose
         if trainee is not None:   # contre le vide seulement : la traîne le prolonge
             bords = bords[(toile[y, bords + (-1, 1), 3] == 0) & (corps[y, bords + (-1, 1), 3] == 0)]
         toile[y, bords] = (*NOIR, 255)
+    if coupe is not None and trainee is None:
+        rogner(toile, tronc)
     plein = corps[..., 3] > 0
     toile[plein] = corps[plein]
     if coupe is not None:   # entre la coupe et le bas du corps, sa peau : ce creux se fermait en un trait noir en travers de lui

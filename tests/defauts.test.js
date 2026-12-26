@@ -1494,6 +1494,76 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    // les bouts sombres d'une rangée, de trois pixels au plus, qu'un des pixels de dedans borde de chaque côté, et que garde retient
+    const encoches = ({ l, pixels }, dedans, rangees, colonnes, garde) => {
+        const sombre = (p) => p >= 0 && Math.max(p >> 16, (p >> 8) & 255, p & 255) < 0x50;
+        const vues = [];
+        for (const y of rangees) {
+            for (let x = colonnes[0]; x < colonnes[1]; x++) {
+                let n = 0;
+                while (n < 4 && sombre(pixels[y * l + x + n]) && !dedans(y * l + x + n)) n++;
+                if (n > 0 && n < 4 && dedans(y * l + x - 1) && dedans(y * l + x + n) && garde(Array.from({ length: n }, (_, k) => y * l + x + k))) vues.push([x, y, n].join());
+                x += n;
+            }
+        }
+        return vues;
+    };
+
+    // « encore un petit truc noir qui apparaît sous la corne ponctuellement » (D-0184) : l'ombre du cou du classique y devenait un bleu presque noir, en tache ou en barre, selon l'image
+    it('en 09 et 16, de profil, rien de noir ni de presque noir entre la tempe, le cou et la joue, sous la corne, à aucune image (D-0184)', () => {
+        const [rouges, bleus] = [new Set([0xff0000, 0xc50000, 0x940000]), new Set([0x294173, 0x183152, 0x31529c, 0x4162bd])];
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
+        for (const nom of VARIANTES) {
+            for (const [d, sens] of [['d', 1], ['g', -1]]) {
+                instants(nom, d).forEach((im, t) => {
+                    const { l, pixels } = im;
+                    const ou = [...pixels].flatMap((p, i) => (rouges.has(p) ? [[sens * (i % l), Math.floor(i / l)]] : []));
+                    const [ox, oy] = [Math.min(...ou.map((q) => q[0])), Math.min(...ou.map((q) => q[1]))];
+                    // de la corne au bas du cou, entre la carapace et l'œil
+                    const rangees = Array.from({ length: 20 }, (_, y) => oy - 3 + y);
+                    const colonnes = sens > 0 ? [ox - 15, ox] : [1 - ox, 16 - ox];
+                    const vues = rangees.flatMap((y) => Array.from(pixels.subarray(y * l + colonnes[0], y * l + colonnes[1])));
+                    expect(vues.filter((p) => p === 0x101831).length, `${nom}, ${d}, image ${t + 1}`).toBe(0);
+                    const cou = new Set(taches(l, rangees.flatMap((y) => Array.from({ length: 15 }, (_, x) => y * l + colonnes[0] + x)).filter((i) => bleus.has(pixels[i])))[0]);
+                    expect(cou.size, `${nom}, ${d}, image ${t + 1}, le cou`).toBeGreaterThan(20);
+                    // le trait de la corne, lui, la touche
+                    const corne = (i) => [-l - 1, -l, -l + 1, -1, 1, l - 1, l, l + 1].some((v) => beiges.has(pixels[i + v]));
+                    expect(encoches(im, (i) => cou.has(i), rangees, colonnes, (bout) => !bout.some(corne)), `${nom}, ${d}, image ${t + 1}`).toEqual([]);
+                });
+            }
+        }
+    });
+
+    // « un mini artefact au niveau de la queue » (D-0184) : le haut de la brume, penchée, dépassait de deux pixels à gauche du corps ; et un bout du ventre du classique faisait une
+    // encoche noire sous la carapace
+    it('en 09, de profil, le bord arrière du bas de son corps descend sans ergot jusqu’à la brume, et rien de noir n’y mord sous la carapace, à aucune image (D-0184)', () => {
+        const goutte = new Set([0x294173, 0x183152]);
+        for (const [d, sens] of [['d', 1], ['g', -1]]) {
+            instants(VARIANTES[0], d).slice(3, 28).forEach((im, t) => {
+                const { l, h, pixels } = im;
+                const quoi = `${d}, image ${t + 4}`;
+                // la goutte sombre : la plus basse des taches qui ont six pixels de suite, et soixante en tout
+                const gouttes = taches(l, [...pixels].flatMap((p, i) => (goutte.has(p) ? [i] : []))).filter((q) => q.length >= 60);
+                const lui = new Set(gouttes.sort((a, b) => Math.max(...b) - Math.max(...a)).find((q) => q.some((i) => [1, 2, 3, 4, 5].every((k) => q.includes(i + k)))));
+                expect(lui.size, quoi).toBeGreaterThan(0);
+                const rangees = [...new Set([...lui].map((i) => Math.floor(i / l)))].sort((a, b) => a - b);
+                // de bas en haut, les rangées que son trait borde contre le vide, d'un seul tenant, jusqu'au rebord de la carapace : où est ce trait, compté vers l'avant
+                const bords = [];
+                for (const y of rangees.toReversed()) {
+                    const pleins = Array.from({ length: l }, (_, x) => x).filter((x) => pixels[y * l + x] >= 0);
+                    if (sens < 0) pleins.reverse();
+                    const n = pleins.findIndex((x) => !TRAITS.has(pixels[y * l + x]));
+                    if (n > 0 && n <= 3 && lui.has(y * l + pleins[n]) && Math.abs(pleins[n] - pleins[0]) === n) bords.unshift(sens * pleins[0]);
+                    else if (bords.length) break;
+                }
+                expect(bords.length, quoi).toBeGreaterThanOrEqual(4);
+                expect(bords, quoi).toEqual([...bords].sort((a, b) => a - b));
+                // une griffe, devant lui, n'a que son trait ; ce qui restait du ventre avait aussi un brun ou un bleu presque noirs
+                expect(encoches(im, (i) => lui.has(i), rangees, [1, l - 4], (bout) => bout.some((i) => pixels[i] === 0x101831 || pixels[i] === 0x312018)), quoi).toEqual([]);
+            });
+        }
+    });
+
     it('en 09 et 16, de face, son ventre ne gonfle plus avant le cri : sa largeur reste celle de la pose neutre, comme chez le classique (D-0165)', () => {
         const ventre = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
         // la plus grande largeur du ventre, d'un seul tenant autour du milieu, sur ses huit dernières rangées, toutes sous la mâchoire
