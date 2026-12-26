@@ -18,7 +18,7 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. Les flammes (L-0036) : la page refaite, `sources/apercus/flammes/README.md`, montre les réponses de l'humain (D-0183, D-0184, J-2026-12-26-C). Il dit si les flammes extraites, 13 et 14, vont,
-   et si Dark Bowser corrigé va (T-0086) ; L-0036 se clôt alors.
+1. Les flammes (L-0036) : la page, `sources/apercus/flammes/README.md`, montre ses derniers retours (D-0185, J-2026-12-26-E). Il dit si vont : Dark Bowser sur ses pieds, 16 et 17 ;
+   sa corne sans trait noir ; la première boule de 11 ; les flammes extraites, 13 et 14 (T-0086). L-0036 se clôt alors.
 2. La planche 9 : il répondra ensuite sur toute sa page (D-0149), et dira quoi en extraire (T-0065) ; L-0032 se clôt alors.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.

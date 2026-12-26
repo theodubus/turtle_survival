@@ -26,6 +26,8 @@ Le 25 décembre, l'humain a gardé l'entre-deux à la place du jet nourri (D-018
 
 Le 26 décembre, la page est refaite avec ses réponses (J-2026-12-26-C) : les flammes extraites sont 13 et 14. Il n'en a encore rien dit (D-0184) : le lui demander avec la page.
 
+Le même jour, il répond sur la page (D-0185) : le trait noir derrière la corne (T-0097), la première boule de 11 (T-0098), et Dark Bowser sur ses pieds, à montrer aussi (T-0099). Il n'a toujours rien dit de 13 et 14 : le lui redemander.
+
 ## Fait quand
 
 - [x] le mélange 5 de Bowser et celui de Dark Bowser se jouent par leur nom, dans les huit directions, et un test vérifie que leurs boules ont les places, les tailles et les couleurs de l'aperçu choisi
