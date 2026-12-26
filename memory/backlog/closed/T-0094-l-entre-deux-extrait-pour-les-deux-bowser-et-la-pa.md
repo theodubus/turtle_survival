@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0094 — L'entre-deux extrait pour les deux Bowser, et la page des flammes refaite avec lui seul, sans que rien ne disparaisse ni ne se fige à la fin
 
-> statut : ouvert · origine : J-2026-12-25-R · besoin : B-0028 · après : D-0183 · lu : backlog@37766dd8
+> statut : fait · origine : J-2026-12-25-R · besoin : B-0028 · après : D-0183 · lu : backlog@37766dd8 · ref : J-2026-12-26-D
 
 L'humain (D-0182) : « On garde le lance flamme sans fumée pour les feux bowser » ; « Refais moi la planche des flammes avec uniquement le jet retenu (sauf le geyser ou on garde le lance flammes) ». C'est l'entre-deux, pour Bowser comme pour Dark Bowser ; il remplace le jet nourri, retenu avant (D-0177).
 

@@ -157,6 +157,9 @@ class Peintre(poing.Peintre):
         for y, x in np.argwhere(cou & des_couleurs(im, [OMBRE_DU_COU])):   # de gauche à droite
             if (*sortie[y, x - 1, :3],) == OMBRES[3] and cou[y, x - 1] or des_couleurs(sortie[y:y + 1, x - 1:x], dos.TRAITS)[0, 0]:
                 sortie[y, x, :3] = OMBRES[3]
+        # un pixel du trait de la corne, seul sur la tempe, que l'ombre rejoignait
+        sombres = des_couleurs(sortie, [TRAIT, NOIR, *CRETE])
+        sortie[des_couleurs(sortie, [TRAIT]) & (sum(cotes(sombres)) == 0) & (sum(cotes(des_couleurs(sortie, OMBRES[3:]))) >= 3), :3] = OMBRES[4]
 
     @staticmethod
     def ancienne(im, crin, contour):

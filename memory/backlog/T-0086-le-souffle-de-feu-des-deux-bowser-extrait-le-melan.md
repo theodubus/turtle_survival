@@ -24,6 +24,8 @@ Le rythme est corrigé (J-2026-12-25-O) : sur 18 et 19, Dark Bowser a celui de B
 
 Le 25 décembre, l'humain a gardé l'entre-deux à la place du jet nourri (D-0182) : T-0094 l'extrait, T-0093 corrige Dark Bowser. Sa dernière case attend qu'il juge le tout.
 
+Le 26 décembre, la page est refaite avec ses réponses (J-2026-12-26-C) : les flammes extraites sont 13 et 14. Il n'en a encore rien dit (D-0184) : le lui demander avec la page.
+
 ## Fait quand
 
 - [x] le mélange 5 de Bowser et celui de Dark Bowser se jouent par leur nom, dans les huit directions, et un test vérifie que leurs boules ont les places, les tailles et les couleurs de l'aperçu choisi

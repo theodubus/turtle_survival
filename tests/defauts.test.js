@@ -1494,9 +1494,9 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    const sombre = (p) => p >= 0 && Math.max(p >> 16, (p >> 8) & 255, p & 255) < 0x50;
     // les bouts sombres d'une rangée, de trois pixels au plus, qu'un des pixels de dedans borde de chaque côté, et que garde retient
     const encoches = ({ l, pixels }, dedans, rangees, colonnes, garde) => {
-        const sombre = (p) => p >= 0 && Math.max(p >> 16, (p >> 8) & 255, p & 255) < 0x50;
         const vues = [];
         for (const y of rangees) {
             for (let x = colonnes[0]; x < colonnes[1]; x++) {
@@ -1526,6 +1526,9 @@ describe('le chercheur de défauts des aperçus', () => {
                     expect(vues.filter((p) => p === 0x101831).length, `${nom}, ${d}, image ${t + 1}`).toBe(0);
                     const cou = new Set(taches(l, rangees.flatMap((y) => Array.from({ length: 15 }, (_, x) => y * l + colonnes[0] + x)).filter((i) => bleus.has(pixels[i])))[0]);
                     expect(cou.size, `${nom}, ${d}, image ${t + 1}, le cou`).toBeGreaterThan(20);
+                    // ni un pixel presque noir seul, que le bleu entoure de trois côtés
+                    const seuls = rangees.flatMap((y) => Array.from({ length: 15 }, (_, x) => y * l + colonnes[0] + x)).filter((i) => sombre(pixels[i]) && [i - l, i - 1, i + 1, i + l].filter((v) => cou.has(v)).length >= 3);
+                    expect(seuls.map((i) => [i % l, Math.floor(i / l)].join()), `${nom}, ${d}, image ${t + 1}`).toEqual([]);
                     // le trait de la corne, lui, la touche
                     const corne = (i) => [-l - 1, -l, -l + 1, -1, 1, l - 1, l, l + 1].some((v) => beiges.has(pixels[i + v]));
                     expect(encoches(im, (i) => cou.has(i), rangees, colonnes, (bout) => !bout.some(corne)), `${nom}, ${d}, image ${t + 1}`).toEqual([]);
