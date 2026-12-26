@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0184-flammes-garder-le-geyser-adouci-deux-defauts-de-da.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-26"
+canal = "conversation"
+citation = "Geyser on garde l'adouci\n\nDark bowser : encore un petit truc noir qui apparaît sous la corne ponctuellement, et aussi un mini artefact au niveau de la queue (voir photo)\n\nJe valide D0183 \n\nLance une nouvelle session pour la suite, et dis lui d'ignorer le quota hebdo juste le temps de la session (ce n'esr pas une consigne permanente)"
+empreinte = "sha256:590a82af8debf2ec12e21ddf0b9bd627b1c0ab52d551e31f98682fe65745d0dc"

@@ -1,94 +1,67 @@
 # Les flammes des deux Bowser
 
-**À dire** (D-0180) :
+**À dire** :
 
-1. **Laquelle pour Bowser, laquelle pour Dark Bowser ?** Le jet nourri, le choix retenu ; le lance-flammes ; ou l'entre-deux, le lance-flammes sans sa fumée. Les trois
-   sont côte à côte en 07, 08, 15 et 16, et l'une après l'autre dans les huit directions, de 09 à 14.
-2. **Dark Bowser qui crache**, corrigé (18 et 19). Ses cheveux ne mordent plus sa carapace. Son nez était bien déformé, de profil : sa narine était noire, et des pixels de son bord
-   noirs, gris ou trop clairs. Et il commence en même temps que Bowser. Est-ce bon ?
-3. **Le geyser** (20) : le trou dans le sol te va-t-il ?
+1. **Le souffle extrait** (13 et 14) : le lance-flammes sans fumée, pour Bowser et pour Dark Bowser. Va-t-il ?
+2. **Dark Bowser qui crache de côté** (08, 10 et 14) : le petit truc noir sous sa corne et l'artefact à sa queue (D-0184) sont corrigés. Est-ce bon ?
 
-## Les trois flammes, de près : 07 et 08
+Le geyser (15) a pris le dégradé adouci que tu gardes.
+
+## De près : 07 et 08
 
 ### 07 — Bowser
 
-![Bowser : les trois flammes, de près](07-bowser-trois-flammes.gif)
+![Bowser : le lance-flammes sans fumée, de près](07-bowser-de-pres.gif)
 
 ### 08 — Dark Bowser
 
-![Dark Bowser : les trois flammes, de près](08-dark-bowser-trois-flammes.gif)
+![Dark Bowser : le lance-flammes sans fumée, de près](08-dark-bowser-de-pres.gif)
 
-L'entre-deux est aussi serré que le lance-flammes, et va aussi loin. Mais son bout passe à la braise chez Bowser, au bleu nuit chez Dark Bowser, comme le jet nourri.
+## Dans les huit directions : 09 et 10
 
-## Bowser, dans les huit directions : 09 à 11
+### 09 — Bowser
 
-### 09 — Le jet nourri
+![Bowser : le lance-flammes sans fumée, dans les huit directions](09-bowser-huit-directions.gif)
 
-![Bowser, dans les huit directions : le jet nourri](09-bowser-huit-directions-jet-nourri.gif)
+### 10 — Dark Bowser
 
-### 10 — L'entre-deux
+![Dark Bowser, en flottant : le lance-flammes sans fumée, dans les huit directions](10-dark-bowser-huit-directions.gif)
 
-![Bowser, dans les huit directions : l'entre-deux](10-bowser-huit-directions-entre-deux.gif)
+## Après l'aspiration, et au duel : 11 et 12
 
-### 11 — Le lance-flammes
+### 11 — Dark Bowser aspire, retient son souffle, puis crache du feu
 
-![Bowser, dans les huit directions : le lance-flammes](11-bowser-huit-directions-lance-flammes.gif)
+![Dark Bowser aspire, retient son souffle, puis crache du feu](11-dark-bowser-aspire-puis-crache.gif)
 
-## Dark Bowser, dans les huit directions : 12 à 14
+Il souffle ici deux fois plus longtemps que dans 04, pour laisser le temps de voir les flammes. À la fin, il flotte encore pendant qu'elles s'éteignent.
 
-### 12 — Le jet nourri
+### 12 — Le duel
 
-![Dark Bowser, en flottant, dans les huit directions : le jet nourri](12-dark-bowser-huit-directions-jet-nourri.gif)
+![Le duel : Dark Bowser en haut, Bowser en bas](12-le-duel.gif)
 
-### 13 — L'entre-deux
+Comme dans 05, chaque souffle s'arrête où il rencontre l'autre : la flamme entière tient alors sur 45 px, jusqu'à la braise ou au bleu nuit.
+Ses boules les plus vieilles passent derrière celles de l'autre.
 
-![Dark Bowser, en flottant, dans les huit directions : l'entre-deux](13-dark-bowser-huit-directions-entre-deux.gif)
-
-### 14 — Le lance-flammes
-
-![Dark Bowser, en flottant, dans les huit directions : le lance-flammes](14-dark-bowser-huit-directions-lance-flammes.gif)
-
-## Après l'aspiration, et au duel : 15 et 16
-
-### 15 — Dark Bowser aspire, retient son souffle, puis crache du feu
-
-![Dark Bowser aspire, retient son souffle, puis crache du feu, avec les trois flammes](15-dark-bowser-aspire-trois-flammes.gif)
-
-Il souffle ici deux fois plus longtemps que dans 04, pour laisser le temps de voir les flammes.
-
-### 16 — Le duel
-
-![Le duel, avec les trois flammes, une par colonne](16-le-duel.gif)
-
-Les deux souffles s'arrêtent où ils se rencontrent, comme dans 05 : toute la flamme, bout compris, y tient sur 45 px. Les boules les plus vieilles
-passent derrière, pour que le bout de l'un ne cache pas le feu de l'autre.
-
-## Extraites, comme le jeu les dessinera : 17 à 20
+## Extraites, comme le jeu les dessinera : 13 à 15
 
 Filmées dans un navigateur, avec le code du jeu (`flammes.js`) : les boules et les réglages des aperçus, un autre hasard, comme d'un souffle à l'autre en jeu.
 Bowser vient d'`assets/bowser`, et ouvre la gueule un peu plus tôt ou un peu plus tard selon la direction. Dark Bowser, pas encore extrait, vient des frames de
-la planche 9, au même rythme que lui. Une flamme coupée au bord l'est par le cadre de l'aperçu, pas dans le jeu.
+la planche 9, au même rythme que lui.
 
-### 17 — Bowser, le jet nourri
+### 13 — Bowser
 
-![Extrait : Bowser, le jet nourri, dans les huit directions](17-extrait-bowser-jet-nourri.gif)
+![Extrait : Bowser, dans les huit directions](13-extrait-bowser.gif)
 
-### 18 — Dark Bowser, le jet nourri
+### 14 — Dark Bowser
 
-![Extrait : Dark Bowser, le jet nourri, dans les huit directions](18-extrait-dark-bowser-jet-nourri.gif)
+![Extrait : Dark Bowser, dans les huit directions](14-extrait-dark-bowser.gif)
 
-### 19 — Le lance-flammes des deux Bowser
+### 15 — Le geyser de feu
 
-![Extrait : le lance-flammes des deux Bowser](19-extrait-lance-flammes.gif)
+![Extrait : le geyser de feu, sur le sol du jeu, et Bowser qui passe quand il se tait](15-geyser.gif)
 
-Les deux commencent et finissent maintenant ensemble.
-
-### 20 — Le geyser de feu
-
-![Extrait : le geyser de feu, sur le sol du jeu, et Bowser qui passe quand il se tait](20-geyser.gif)
-
-Un piège au sol : le lance-flammes de Bowser, vers le haut, 0,75 s de feu puis 1,5 s de repos. La fumée dit quand passer. Aucune planche n'a de trou : celui-ci est dessiné,
-une margelle des mêmes pierres que le sol du jeu, qui est ici le fond, et la braise au fond. Il n'entre pas encore dans le jeu.
+Un piège au sol : le lance-flammes de Bowser, vers le haut, 0,75 s de feu puis 1,5 s de repos. Son feu a neuf couleurs au lieu de trois, du blanc au jaune, à l'orange, puis au
+rouge ; la fumée dit quand passer. Il n'entre pas encore dans le jeu.
 
 <details>
 <summary><b>01 à 06 — le vrai jeu, pour comparer (déplier)</b></summary>

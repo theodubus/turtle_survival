@@ -1,5 +1,6 @@
-# La recette du souffle de feu des deux Bowser (T-0086, ADR-0010), écrite depuis variantes.py, dont tout vient : le jet nourri et le lance-flammes que l'humain
-# a vus (D-0177) ; et le geyser qu'il a gardé (D-0180), le lance-flammes de Bowser qui sort du sol, avec son trou, dessiné ici (ADR-0011). À relancer si l'un d'eux change :
+# La recette du souffle de feu des deux Bowser (T-0086, ADR-0010), écrite depuis variantes.py, dont tout vient : le lance-flammes sans fumée que l'humain garde (D-0182), le
+# lance-flammes, qu'il n'a pas voulu jeter (D-0177), et le geyser qu'il a gardé (D-0180), le lance-flammes de Bowser, au dégradé adouci (D-0184), qui sort du sol, avec son trou,
+# dessiné ici (ADR-0011). À relancer si l'un d'eux change :
 #   python3 sources/apercus/flammes/recette.py <effets> <frames9> <frames11> <sortie>      (les frames : voir ../dark-bowser-combat/flammes.py)
 #   node outils/extraire-planche.js sources/planches/flammes.json assets --remplacer
 # <sortie> reçoit deux fichiers, dont la copie de référence est dans sources/planches/ :
@@ -16,12 +17,12 @@ ECART = 2          # px entre deux boules de l'atelier
 # Le point au sol de Dark Bowser qui aspire, dans l'aperçu 08 de la planche 9 : sa pose qui flotte, la deuxième, y est à cette place de la même dans 09
 SOL_ASPIRE = (4, -68)
 SOUFFLES = {
-    "bowser_jet_nourri": ("bowser", V.JET, "09-bowser-huit-directions-jet-nourri", "Bowser : le jet nourri, du jaune à la braise"),
-    "dark_bowser_jet_nourri": ("dark", V.JET, "12-dark-bowser-huit-directions-jet-nourri", "Dark Bowser : le jet nourri, du violet clair au bleu nuit"),
-    "bowser_lance_flammes": ("bowser", V.LANCE, "11-bowser-huit-directions-lance-flammes", "Bowser : le lance-flammes, qui finit en fumée"),
-    "dark_bowser_lance_flammes": ("dark", V.LANCE, "14-dark-bowser-huit-directions-lance-flammes", "Dark Bowser : le lance-flammes, qui finit en fumée"),
+    "bowser_feu": ("bowser", V.FEU, "09-bowser-huit-directions", "Bowser : le lance-flammes sans fumée, du jaune à la braise"),
+    "dark_bowser_feu": ("dark", V.FEU, "10-dark-bowser-huit-directions", "Dark Bowser : le lance-flammes sans fumée, du violet clair au bleu nuit"),
+    "bowser_lance_flammes": ("bowser", V.DOUX, "reference/lance-flammes-de-bowser", "Bowser : le lance-flammes, du blanc au rouge, qui finit en fumée ; le geyser le joue"),
+    "dark_bowser_lance_flammes": ("dark", V.LANCE, "reference/lance-flammes-de-dark-bowser", "Dark Bowser : le lance-flammes, qui finit en fumée"),
 }
-GEYSER = {"apercu": "20-geyser", "titre": "Le geyser de feu : il crache vers le haut, puis se tait", "souffle": "bowser_lance_flammes", "serie": "h", "feu": 750, "repos": 1500}
+GEYSER = {"apercu": "15-geyser", "titre": "Le geyser de feu : il crache vers le haut, puis se tait", "souffle": "bowser_lance_flammes", "serie": "h", "feu": 750, "repos": 1500}
 # Son trou, dans les pierres du sol du jeu (assets/ground.jpeg) : une margelle, son dessus et son épaisseur, fendue en pierres, et la braise au fond
 PIERRE = {"trait": (74, 80, 42), "clair": (186, 192, 130), "dessus": (165, 172, 108), "ombre": (122, 129, 74), "fente": (98, 105, 58)}
 FOND_DU_TROU = [(1.0, (38, 24, 18)), (0.78, (88, 22, 6)), (0.5, (176, 56, 8)), (0.24, (240, 128, 24))]   # la part du trou, et sa couleur
@@ -61,9 +62,9 @@ def ouvertures():
     return {d: sortie[series[d].get("miroir", d)] for d in jeu.HUIT}
 
 
-def boules():
-    """Les boules des quatre souffles, chacune une fois : l'atelier, leurs rectangles, et, par (teinte, couleurs), le rang et le coin compté du milieu."""
-    toutes = dict.fromkeys(e[1:] for qui, n, *_ in SOUFFLES.values() for e in V.melange(n, qui)["etapes"])
+def boules(souffles):
+    """Les boules de ces souffles, chacune une fois : l'atelier, leurs rectangles, et, par (teinte, couleurs), le rang et le coin compté du milieu."""
+    toutes = dict.fromkeys(e[1:] for qui, n, *_ in souffles.values() for e in V.melange(n, qui)["etapes"])
     rognees = []
     for cle in toutes:
         im = V.dessin(*cle)
@@ -128,17 +129,17 @@ def reglage(qui, n, apercu, titre, rang):
     }
 
 
-if __name__ == "__main__":
-    os.makedirs(jeu.OUT, exist_ok=True)
-    atelier, rectangles, rang = boules()
+def ecrire(dossier, souffles, geysers):
+    """L'atelier et la recette de ces souffles et de ces geysers."""
+    os.makedirs(dossier, exist_ok=True)
+    atelier, rectangles, rang = boules(souffles)
     margelle, coin = trou()
     x = atelier.width
     large = Image.new("RGBA", (x + margelle.width + ECART, atelier.height))
     large.paste(atelier)
     large.paste(margelle, (x, ECART))
-    atelier = large
     rectangles.append([x, ECART, *margelle.size])
-    atelier.save(os.path.join(jeu.OUT, "flammes-atelier.png"))
+    large.save(os.path.join(dossier, "flammes-atelier.png"))
     departs = retourner({d: list(p) for d, p in jeu.GUEULE.items()})
     x, y = (g + s for g, s in zip(jeu.ASPIRE["gueule"], SOL_ASPIRE))
     derriere = [d for d in jeu.HUIT if d in jeu.DERRIERE]
@@ -148,11 +149,15 @@ if __name__ == "__main__":
             "bowser": {"departs": departs, "derriere": derriere, "ouverte": ouvertures()},
             "dark_bowser": {"departs": {**departs, "aspire_g": [x, y], "aspire_d": [-x, y]}, "derriere": derriere},
         },
-        "souffles": {nom: reglage(*s, rang) for nom, s in SOUFFLES.items()},
-        "geysers": {"geyser_de_feu": {**GEYSER, "trou": [len(rectangles) - 1, *coin]}},
+        "souffles": {nom: reglage(*s, rang) for nom, s in souffles.items()},
+        "geysers": {nom: {**g, "trou": [len(rectangles) - 1, *coin]} for nom, g in geysers.items()},
     }
-    with open(os.path.join(jeu.OUT, "flammes.json"), "w") as f:
+    with open(os.path.join(dossier, "flammes.json"), "w") as f:
         blocs = [f'"{cle}": {json.dumps(v, ensure_ascii=False)}' if cle not in ("gueules", "souffles", "geysers") else
                  f'"{cle}": {{\n' + ",\n".join(f'        "{nom}": {json.dumps(w, ensure_ascii=False)}' for nom, w in v.items()) + "\n    }" for cle, v in recette.items()]
         f.write("{\n    " + ",\n    ".join(blocs) + "\n}\n")
-    print(len(rectangles) - 1, "boules, un trou,", len(recette["souffles"]), "souffles, un geyser")
+    return len(rectangles) - 1
+
+
+if __name__ == "__main__":
+    print(ecrire(jeu.OUT, SOUFFLES, {"geyser_de_feu": GEYSER}), "boules, un trou,", len(SOUFFLES), "souffles, un geyser")

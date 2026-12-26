@@ -101,8 +101,8 @@ describe('assets/flammes, le souffle de feu en boules et en réglages (ADR-0010)
         expect(readdirSync(ASSET).sort()).toEqual(['animations.json', 'images.png']);
     });
 
-    it('a le jet nourri des deux Bowser, que l’humain a choisi, et leur lance-flammes, gardé à côté (D-0177), dans les huit directions', () => {
-        expect(Object.keys(table.souffles)).toEqual(['bowser_jet_nourri', 'dark_bowser_jet_nourri', 'bowser_lance_flammes', 'dark_bowser_lance_flammes']);
+    it('a le lance-flammes sans fumée des deux Bowser, que l’humain a choisi (D-0182), et leur lance-flammes, gardé à côté (D-0177), dans les huit directions', () => {
+        expect(Object.keys(table.souffles)).toEqual(['bowser_feu', 'dark_bowser_feu', 'bowser_lance_flammes', 'dark_bowser_lance_flammes']);
         for (const nom of Object.keys(table.souffles)) {
             for (const serie of HUIT) expect(souffleA(table, nom, { serie, temps: 500 }).boules.length, `${nom} ${serie}`).toBeGreaterThan(5);
         }
@@ -285,10 +285,27 @@ describe('flammes.js : jouer un souffle par son nom', () => {
     });
 
     it('l’outil refuse une recette dont un souffle n’a pas de gueule, ou dont une étape n’a pas d’image', () => {
-        const refaire = (change) => () => feuilleDeLaRecette({ ...recette, souffles: { feu: { ...recette.souffles.bowser_jet_nourri, ...change } } }, () => lirePng(readFileSync(join(PLANCHES, 'flammes-atelier.png'))));
+        const refaire = (change) => () => feuilleDeLaRecette({ ...recette, souffles: { feu: { ...recette.souffles.bowser_feu, ...change } } }, () => lirePng(readFileSync(join(PLANCHES, 'flammes-atelier.png'))));
         expect(refaire({ gueule: 'peach' })).toThrow('la gueule peach n\'est pas dans la recette');
         expect(refaire({ etapes: [[0, 40, 0, 0]] })).toThrow('l\'image 40 n\'est pas dans la recette');
         expect(refaire({})).toThrow('aucune animation ne joue l\'image 5');
+    });
+
+    // « on passe vite du jaune clair au rouge » (D-0182), puis « Geyser on garde l'adouci » (D-0184)
+    it('le feu du geyser va du blanc au jaune, à l’orange, puis au rouge, sans saut de couleur jusqu’à la fumée (D-0184)', () => {
+        const { etapes } = table.souffles[table.geysers.geyser_de_feu.souffle];
+        // la couleur moyenne de chaque boule, dans l'ordre de son vol ; la dernière est la fumée
+        const teintes = etapes.slice(0, -1).map(([, image]) => {
+            const [sx, sy, l, h] = table.images[image];
+            const pleins = Array.from({ length: l * h }, (_, k) => ((sy + Math.floor(k / l)) * feuille.largeur + sx + (k % l)) * 4).filter((o) => feuille.pixels[o + 3]);
+            return [0, 1, 2].map((c) => pleins.reduce((t, o) => t + feuille.pixels[o + c], 0) / pleins.length);
+        });
+        const quoi = teintes.map((t) => t.map(Math.round).join('/')).join(' ');
+        expect(teintes.length, quoi).toBe(9);
+        const pas = teintes.slice(1).map((t, i) => Math.hypot(...t.map((v, c) => v - teintes[i][c])));
+        expect(Math.max(...pas), `${quoi} : ${pas.map(Math.round)}`).toBeLessThan(100);   // il sautait de 111, puis de 148
+        // de moins en moins de vert, du blanc au rouge
+        expect(teintes.slice(1).every((t, i) => t[1] < teintes[i][1]), quoi).toBe(true);
     });
 
     // « 20 geyser : j'aime beaucoup, on garde ça » (D-0180)

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0092 — L'humain choisit une flamme pour chacun des deux Bowser, et dit si Dark Bowser corrigé et le trou du geyser vont
 
-> statut : ouvert · origine : J-2026-12-25-O · besoin : B-0046 · pour : humain · lu : backlog@c8cb2e41
+> statut : fait · origine : J-2026-12-25-O · besoin : B-0046 · pour : humain · lu : backlog@c8cb2e41 · ref : D-0182
 
 Sur la page `sources/apercus/flammes/README.md`, trois réponses, dans la conversation :
 
@@ -12,4 +12,4 @@ Sur la page `sources/apercus/flammes/README.md`, trois réponses, dans la conver
 
 ## Fait quand
 
-- [ ] l'humain a répondu aux trois dans la conversation, ses réponses consignées en séance
+- [x] l'humain a répondu aux trois dans la conversation, ses réponses consignées en séance

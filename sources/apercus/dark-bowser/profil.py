@@ -33,10 +33,28 @@ COUPES = {
 MEMES = {("b016_07", 4): (3, 0), ("b016_07", 5): (3, 0), ("b016_07", 7): (6, -1), **{("b016_15", k): (1, 0) for k in range(2, 7)}}
 
 
-def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose=None, main=None):
+def rogner(toile, tronc):
+    """Le haut de la brume, là où un trait la borde encore, pas plus large que le bas du corps, tronc : penchée, elle dépassait de deux pixels, un ergot au-dessus de ses franges
+    (« un mini artefact au niveau de la queue », D-0184)."""
+    bas = int(np.nonzero(tronc.any(1))[0].max())
+    limites = np.nonzero(tronc[bas])[0][[0, -1]].tolist()
+    for cote, sens in ((0, 1), (-1, -1)):
+        for y in range(bas, len(toile)):
+            xs = np.nonzero(toile[y, :, 3])[0]
+            if not len(xs) or not des_couleurs(toile[y:y + 1, xs[cote]:xs[cote] + 1], dos.TRAITS)[0, 0]:
+                break
+            if (limites[cote] - xs[cote]) * sens > 0:
+                toile[y, xs[(limites[cote] - xs) * sens > 0]] = 0
+                toile[y, limites[cote]] = (*NOIR, 255)
+            else:
+                limites[cote] = int(xs[cote])
+
+
+def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose=None, main=None, sombre=None):
     """La frame i, peinte, bord px vides autour, sans ses jambes, sur la pointe de brume de fantome, penchée de penche px ; ou, avec
     trainee, sur cette traîne-là, que pose met derrière lui (coucher, si elle n'est pas dite). coupe : la sienne, quand elle n'est pas dans COUPES.
-    main : le masque d'une main qui passe devant les jambes, et que la coupe ne touche pas."""
+    main : le masque d'une main qui passe devant les jambes, et que la coupe ne touche pas. sombre : la rangée de la frame où le corps devient sombre, d'un bleu à l'autre
+    comme dans g08a, au lieu de s'assombrir peu à peu."""
     comme, dx = MEMES.get((rangee, i), (i, 0))
     ligne, gauche, droite, pointe = coupe or COUPES[rangee, comme]
     yy, xx = np.indices(im.shape[:2]) - bord
@@ -61,12 +79,14 @@ def flotter(im, rangee, i, bord, fantome, penche, trainee=None, coupe=None, pose
     # le trait, d'un côté et de l'autre du corps, puis son ombre
     for y in np.nonzero(tronc.any(1))[0]:
         xs = np.nonzero(tronc[y])[0]
-        p = profond[y, xs]
+        p = profond[y, xs] if sombre is None else np.full(len(xs), RANGS[1] + (y - bord >= sombre))
         toile[y, xs] = np.where((p <= RANGS[0])[:, None], OMBRE[0], np.where((p <= RANGS[1])[:, None], OMBRE[1], OMBRE[2]))
         bords = xs[[0, -1]]
         if trainee is not None:   # contre le vide seulement : la traîne le prolonge
             bords = bords[(toile[y, bords + (-1, 1), 3] == 0) & (corps[y, bords + (-1, 1), 3] == 0)]
         toile[y, bords] = (*NOIR, 255)
+    if coupe is not None and trainee is None:
+        rogner(toile, tronc)
     plein = corps[..., 3] > 0
     toile[plein] = corps[plein]
     if coupe is not None:   # entre la coupe et le bas du corps, sa peau : ce creux se fermait en un trait noir en travers de lui

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0182-flammes-garder-le-lance-flammes-sans-fumee-pour-le.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-25"
+canal = "conversation"
+citation = "Page des flammes\n\nOn garde le lance flamme sans fumée pour les feux bowser \n\nProblème avec dark bowser en crachant du feu de côté :\n- un petit truc gigote a l'arrière de la tete quand il crache du feu\n- derrière sa corne/oreille y'a des pixels bizarre a certains moments de l'animation en levant la tête \n- le bas de son corps glitch et bouge très vite au debut de l'animation \n\n\n15 : bowser disparait a la fin de l'animation pour le jet nourri, et les flammes pour les deux autres (comme un bug, tout se fige 1s)\n\nGeyser c'est top\n\nRefais moi la planche des flammes avec uniquement le jet retenu (sauf le geyser ou on garde le lance flammes)\n\nAussi le lance flammes geyser on passe vite du jaune clair au rouge, poussible de proposer une variante ou on adoucit un peut plus le dégradé blanc/jaune/orange/rouge ?\n\nJe reponds sur la planche 9 après \n\nLance la suite dans une nouvelle session, et dis lui d'ignorer le quota hebdo, mais idem juste le temps de la session, pas de consigne permanente"
+empreinte = "sha256:4e4dd76a1c8d5ef1a4be563d825496e9fa0a5141dd802317fd609a3e061d89a8"
