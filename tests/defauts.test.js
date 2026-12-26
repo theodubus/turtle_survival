@@ -1537,6 +1537,39 @@ describe('le chercheur de défauts des aperçus', () => {
         }
     });
 
+    // « Il y a encore le trait noir derrière la corne sur certaines frames » (D-0185) : quand il lève la tête, une bande noire en biais, de la corne à la carapace, coupait la tempe
+    // du cou, et une ligne presque noire doublait l'arrière de la corne ; quand il crache, une ligne grise l'y remplaçait. Le test d'avant n'en voyait rien : elles touchaient la corne
+    it('en 09 et 16, de profil, rien de noir derrière la corne que le coin du bas, ni entre la tempe et le cou, à aucune image (D-0185)', () => {
+        const [rouges, bleus] = [new Set([0xff0000, 0xc50000, 0x940000]), new Set([0x294173, 0x183152])];
+        const beiges = new Set([0xcdbdac, 0xb49c8b, 0xa4836a, 0x8b6a52, 0x6a5241, 0x5a4139]);
+        for (const nom of VARIANTES) {
+            for (const [d, sens] of [['d', 1], ['g', -1]]) {
+                instants(nom, d).slice(3, 28).forEach(({ l, pixels }, t) => {
+                    const ou = [...pixels].flatMap((p, i) => (rouges.has(p) ? [[sens * (i % l), Math.floor(i / l)]] : []));
+                    const [ox, oy] = [Math.min(...ou.map((q) => q[0])), Math.min(...ou.map((q) => q[1]))];
+                    // la corne : la tache beige juste derrière l'œil, à sa hauteur
+                    const corne = taches(l, [...pixels].flatMap((p, i) => (beiges.has(p) ? [i] : []))).filter((q) => q.length >= 20 && q.length < 60).map((q) => q.map((i) => [sens * (i % l), Math.floor(i / l)]))
+                        .find((q) => Math.abs(q.reduce((n, [x]) => n + x, 0) / q.length - ox + 7.5) < 4.5 && Math.abs(q.reduce((n, [, y]) => n + y, 0) / q.length - oy) < 6);
+                    const bas = Math.max(...corne.map(([, y]) => y));
+                    const couleur = (x, y) => pixels[y * l + sens * x];
+                    // ses cinq dernières rangées, sa pointe étant dans la crête, et deux dessous : de son bord vers la carapace, ce qui n'est pas bleu, puis le bleu
+                    const gauche = (y) => Math.min(...corne.filter((q) => q[1] === y).map((q) => q[0]));
+                    const rangees = Array.from({ length: 7 }, (_, k) => {
+                        const y = bas - 4 + k;
+                        let [x, noir, bleu] = [gauche(Math.min(y, bas)) - 1, 0, 0];
+                        while (noir < 9 && !bleus.has(couleur(x, y))) [x, noir] = [x - 1, noir + 1];
+                        while (bleus.has(couleur(x, y))) [x, bleu] = [x - 1, bleu + 1];
+                        return { sous: y > bas, noir, bleu };
+                    });
+                    const quoi = `${nom}, ${d}, image ${t + 4} : ${JSON.stringify(rangees)}`;
+                    expect(Math.max(...rangees.map((r) => r.noir)), quoi).toBeLessThanOrEqual(1);
+                    expect(rangees.filter((r) => r.noir).length, quoi).toBeLessThanOrEqual(2);
+                    expect(Math.min(...rangees.filter((r) => r.sous).map((r) => r.bleu)), quoi).toBeGreaterThanOrEqual(3);
+                });
+            }
+        }
+    });
+
     // « un mini artefact au niveau de la queue » (D-0184) : le haut de la brume, penchée, dépassait de deux pixels à gauche du corps ; et un bout du ventre du classique faisait une
     // encoche noire sous la carapace
     it('en 09, de profil, le bord arrière du bas de son corps descend sans ergot jusqu’à la brume, et rien de noir n’y mord sous la carapace, à aucune image (D-0184)', () => {

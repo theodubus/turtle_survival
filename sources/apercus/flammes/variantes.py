@@ -1,4 +1,4 @@
-# La flamme que l'humain garde pour les deux Bowser (D-0182), le lance-flammes sans sa fumée, dans chaque situation du vrai jeu : les aperçus 07 à 12 ; et le lance-flammes
+# La flamme que l'humain garde pour les deux Bowser (D-0182), le lance-flammes sans sa fumée, dans chaque situation du vrai jeu : les aperçus 07 à 12, 16 et 17 ; et le lance-flammes
 # de chacun, qu'il n'a pas voulu jeter (D-0177), et dont celui de Bowser sert au geyser, dans reference/, où un test les compare à assets/. ../dark-bowser-combat/flammes.py dit d'où viennent les dessins et ce que fait le vrai jeu ;
 # ici, un mélange y change plusieurs réglages à la fois. Se lance comme lui, avec les mêmes frames :
 #   python3 sources/apercus/flammes/variantes.py <effets> <frames9> <frames11> <sortie> [début de nom de GIF…]
@@ -43,7 +43,8 @@ def meler(a, b, part):
 
 # --- Un réglage : ce que fait le vrai jeu, et ce qu'un mélange y change ------------------------------------------------
 # etapes : (à tant de px de la gueule, la teinte de la boule, de 0 à 2, sa rampe). Les tables se lisent sur 105 px, étirées à la portée du réglage.
-REGLAGE = dict(vitesse=jeu.VITESSE, cadence=jeu.CADENCE, portee=jeu.PORTEE, ecart=jeu.ECART, frein=0, monte=0, echelles=jeu.ECHELLES, tailles=(1, 1),
+# ouvre : au bout de combien de boules l'écart est entier ; 0, dès la première
+REGLAGE = dict(vitesse=jeu.VITESSE, cadence=jeu.CADENCE, portee=jeu.PORTEE, ecart=jeu.ECART, ouvre=0, frein=0, monte=0, echelles=jeu.ECHELLES, tailles=(1, 1),
                voile=jeu.PLEINE)
 
 
@@ -84,6 +85,7 @@ def jet(r, depart, axe, debut, fin, total, graine):
     t = debut
     while math.ceil(t / PAS - 1e-9) * PAS < fin - 1e-9:
         ecart, angle, taille = hasard.uniform(-r["ecart"], r["ecart"]), hasard.randrange(0, 360, 15), hasard.uniform(*r["tailles"])
+        ecart *= min(1, len(nees) / r["ouvre"]) if r["ouvre"] else 1
         nees.append((t, depart(t) if callable(depart) else depart, tourner(axe, ecart), angle, taille))
         t += r["cadence"]
     images = [[] for _ in range(total)]
@@ -116,7 +118,7 @@ def boucler(qui, d, s):
     premières de s ; la boucle commence donc sur les mêmes, une fois posée."""
     if d == "aspire":
         return s[7:10] + s[3:] + s[:7]
-    return s + flotter(d, s)[1:5] if qui == "dark" else s
+    return s + flotter(d, s)[1:5] if qui == "dark" else s   # sur ses jambes, comme Bowser, il se tient debout
 
 
 def souffler(qui, d, s, change, tenu=jeu.TENU, quand=jeu.SOUFFLE, gueule=None, retard=0):
@@ -171,6 +173,11 @@ FEUX = [(0, 0, BLANC), (0.12, 0, JAUNE), (0.24, 0, meler(JAUNE, ORANGE, 0.5)), (
         (0.72, 1, meler(ORANGE, ROUGE, 0.75)), (0.84, 2, ROUGE), (0.93, 2, meler(ROUGE, BRAISE, 0.5))]
 
 
+# Le souffle s'ouvre en éventail sur ses premières boules : tirée vers le bas quand les suivantes l'étaient toutes vers le haut, la première de 11 « part toute seule en bas ça fait
+# bizarre » (D-0185). Sur 5 000 tirages, à 0, elle passait jusqu'à 2,5 rayons à côté de la plus proche ; à 6, moins d'un, et plus ne change rien
+OUVRE = 6
+
+
 def melange(n, qui):
     """Ce que le mélange n, FEU, LANCE ou DOUX, change au vrai jeu, aux couleurs de qui. DOUX, celui du geyser, n'a que celles de Bowser."""
     if n == FEU:   # son bout passe à la braise, ou au bleu nuit, à la place de la fumée
@@ -179,7 +186,7 @@ def melange(n, qui):
         etapes = degrade(*((JAUNE, ORANGE, ROUGE, SUIE) if qui == "bowser" else (CLAIR, VIOLET, VIOLET, SUIE_VIOLETTE)))
         if n == DOUX:
             etapes = [(part * etapes[-1][0], teinte, c) for part, teinte, c in FEUX] + etapes[-1:]
-    return dict(vitesse=230, frein=1.6, cadence=1 / 36, ecart=0.2, portee=125, echelles=GROSSIT, tailles=(0.7, 1.15), etapes=etapes, voile=EN_FUMEE, monte=12)
+    return dict(vitesse=230, frein=1.6, cadence=1 / 36, ecart=0.2, ouvre=OUVRE, portee=125, echelles=GROSSIT, tailles=(0.7, 1.15), etapes=etapes, voile=EN_FUMEE, monte=12)
 
 
 # --- Les aperçus -----------------------------------------------------------------------------------------------------
@@ -192,6 +199,8 @@ APERCUS = {
     "10-dark-bowser-huit-directions": "Dark Bowser, en flottant : le lance-flammes sans fumée, dans les huit directions",
     "11-dark-bowser-aspire-puis-crache": "Dark Bowser aspire, retient son souffle, puis crache du feu",
     "12-le-duel": "Le duel : Dark Bowser en haut, Bowser en bas",
+    "16-dark-bowser-sur-ses-jambes-de-pres": "Dark Bowser, sur ses jambes : le lance-flammes sans fumée, de près",
+    "17-dark-bowser-sur-ses-jambes-huit-directions": "Dark Bowser, sur ses jambes : le lance-flammes sans fumée, dans les huit directions",
     "reference/lance-flammes-de-bowser": "Bowser : le lance-flammes, au dégradé adouci, que joue le geyser, dans les huit directions",
     "reference/lance-flammes-de-dark-bowser": "Dark Bowser, en flottant : le lance-flammes, dans les huit directions",
 }
@@ -234,7 +243,7 @@ def les_facons(fichier):
         return [("dark", "aspire")]
     if fichier[:2] == "12":
         return [("dark", "b"), ("bowser", "h")]
-    return [("dark" if "dark" in fichier else "bowser", d) for d in (["d"] if "pres" in fichier else HUIT)]
+    return [("dark_debout" if "jambes" in fichier else "dark" if "dark" in fichier else "bowser", d) for d in (["d"] if "pres" in fichier else HUIT)]
 
 
 def dessiner(fichier, les_corps):
@@ -242,7 +251,7 @@ def dessiner(fichier, les_corps):
     qui = facons[0][0]
     feu = melange(FEU if not fichier.startswith("reference") else DOUX if qui == "bowser" else LANCE, qui)
     corps = {d: boucler(q, d, les_corps[q, d]) for q, d in facons}
-    if fichier[:2] in ("07", "08"):
+    if "de-pres" in fichier:
         images = jeu.scene([((0, 0), souffleur(qui, "d", corps["d"], feu))], K)
     elif fichier[:2] == "11":
         images = jeu.scene([((0, 0), souffleur(qui, "g", corps["aspire"], feu, **ASPIRE))], K)

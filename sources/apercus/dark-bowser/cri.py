@@ -74,6 +74,7 @@ PIQUE = 4   # px, au plus, dont elle passe le bout du rebord
 ALTERNE = {("d", 17): (16, 0), ("hd", 18): (17, 1), ("bd", 18): (17, 0)}
 # Le trait brun d'une corne du classique, qui sort de la crinière : en beige, il traînait derrière elle, sur la tempe (« des pixels bizarre », D-0182). Celui de la planche (g23, 3)
 LISERE, TRAIT = [(115, 65, 0), (65, 32, 0)], (49, 32, 24)
+TOUR, BORD_DE_CORNE = (49, 49, 49), (106, 82, 65)   # le tour sombre d'une corne, et son bord, brun, comme sur la planche
 TEMPE = [(49, 82, 156), (65, 98, 189)]   # derrière la corne, debout ; quand il flotte (g08a), elle n'a que le bleu d'OMBRES[4], celui du cou
 # Le cou du classique, sous la corne : son vert et l'ombre de la corne, qui saute d'une image à l'autre, y faisaient un bleu sombre et une tache presque noire (« un petit truc noir
 # qui apparaît sous la corne ponctuellement », D-0184). Sur la planche (g08a), il a le bleu de la tempe, OMBRES[4], et une ombre, OMBRES[3], à son bord de derrière seulement
@@ -154,12 +155,26 @@ class Peintre(poing.Peintre):
         """Le cou, de profil, du bleu de la tempe, ombré à son bord de derrière seulement."""
         cou = poing.masque(taches(des_couleurs(im, COU))[0], sortie[..., 3] > 0) & des_couleurs(sortie, [culbute.PALETTE[c] for c in COU])
         sortie[cou, :3] = OMBRES[4]
+        # quand il lève la tête, la tempe monte avec la crête, et découvre jusqu'au cou une bande de la crinière du classique
+        bleu, bande = des_couleurs(sortie, OMBRES[3:]), des_couleurs(sortie, [NOIR, *CRETE]) & (poing.criniere(im) | des_couleurs(im, recolorer.CONTOUR))
+        ys, xs = np.nonzero(cou)
+        bande[:ys.min() - PRES] = bande[ys.max() + 1:] = bande[:, :xs.min() - 1] = bande[:, xs.max() + 1:] = False
+        for y, x in np.argwhere(bande):   # de haut en bas, puis de gauche à droite
+            if bleu[y - 1, x] and (bleu[y, x - 1] or bleu[y, x + 1] and bleu[y - 1, x - 1]):
+                sortie[y, x, :3], bleu[y, x] = OMBRES[4 if bleu[y, x - 1] else 3], True
         for y, x in np.argwhere(cou & des_couleurs(im, [OMBRE_DU_COU])):   # de gauche à droite
             if (*sortie[y, x - 1, :3],) == OMBRES[3] and cou[y, x - 1] or des_couleurs(sortie[y:y + 1, x - 1:x], dos.TRAITS)[0, 0]:
                 sortie[y, x, :3] = OMBRES[3]
         # un pixel du trait de la corne, seul sur la tempe, que l'ombre rejoignait
         sombres = des_couleurs(sortie, [TRAIT, NOIR, *CRETE])
         sortie[des_couleurs(sortie, [TRAIT]) & (sum(cotes(sombres)) == 0) & (sum(cotes(des_couleurs(sortie, OMBRES[3:]))) >= 3), :3] = OMBRES[4]
+        # sur la planche, l'arrière de la corne est brun, contre le bleu, et son coin du bas seul est sombre. Tête levée, le trait du classique doublait ce brun d'une ligne presque
+        # noire ; quand il crache, une autre en tenait lieu : « encore le trait noir derrière la corne » (D-0185)
+        bleu, beige = des_couleurs(sortie, OMBRES[3:]), des_couleurs(sortie, poing.BEIGES)
+        arriere = [(y, x) for y, x in np.argwhere(des_couleurs(sortie, [TRAIT, TOUR])) if bleu[y, x - 1] and beige[y, x + 1] and y >= ys.min() - PRES and xs.min() <= x <= xs.max()]
+        for y, x in arriere:
+            if y < max(v for v, _ in arriere) - 1:
+                sortie[y, x, :3] = OMBRES[4] if (*sortie[y, x + 1, :3],) == BORD_DE_CORNE else BORD_DE_CORNE
 
     @staticmethod
     def ancienne(im, crin, contour):

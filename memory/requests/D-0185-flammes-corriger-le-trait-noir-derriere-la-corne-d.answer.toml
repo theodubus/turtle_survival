@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0185-flammes-corriger-le-trait-noir-derriere-la-corne-d.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-26"
+canal = "conversation"
+citation = "Reprends\n\nIgnore le quota hebdo juste cette session (pas de consigne permanente)\n\nPlanche flammes\n\nIl y a encore le trait noir derrière la corne sur certaines frames pour dark bowser \n\nEt aussi sur la 11 la premiere boule de feu part toute seule en bas ça fait bizarre\n\nAussi, sur la planche flammes je veux aussi voir dark bowser avec des pieds cracher du feu"
+empreinte = "sha256:a5556a7ab01ab4cf17fff19ddaffe6aa763a3eec518a88078f9f7a6e10b19a43"

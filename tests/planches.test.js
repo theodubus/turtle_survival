@@ -1641,6 +1641,8 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         ['flammes/11-dark-bowser-aspire-puis-crache', ['g']],
         ['flammes/12-le-duel', ['b', 'h']],
         ['flammes/14-extrait-dark-bowser', ROSE],
+        ['flammes/16-dark-bowser-sur-ses-jambes-de-pres', ['d']],
+        ['flammes/17-dark-bowser-sur-ses-jambes-huit-directions', ROSE],
     ])('%s : la gueule reste grande ouverte tout le long du souffle', (nom, directions) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', `${nom}.gif`)));
         const poses = posesDuGif(gif);
@@ -1659,6 +1661,7 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         ['07-bowser-de-pres', [[67, 43]], 'd', [16, 40]],
         ['08-dark-bowser-de-pres', [[67, 49]], 'd', [16, 40]],
         ['11-dark-bowser-aspire-puis-crache', [[-3, 43]], 'g', [66, 98]],
+        ['16-dark-bowser-sur-ses-jambes-de-pres', [[67, 51]], 'd', [16, 40]],
     ])('%s : le feu ne sort que de la gueule grande ouverte, du début à la fin', (nom, gueules, direction, [ouvre, ferme]) => {
         const gif = lireGif(readFileSync(join(DOSSIER, '..', 'flammes', `${nom}.gif`)));
         const poses = posesDuGif(gif);
@@ -1760,6 +1763,7 @@ describe('la page des flammes, refaite avec le seul jet retenu (D-0182)', () => 
     it.each([
         ['07-bowser-de-pres', 1], ['08-dark-bowser-de-pres', 1], ['09-bowser-huit-directions', 8], ['10-dark-bowser-huit-directions', 8],
         ['11-dark-bowser-aspire-puis-crache', 1], ['12-le-duel', 2], ['13-extrait-bowser', 8], ['14-extrait-dark-bowser', 8],
+        ['16-dark-bowser-sur-ses-jambes-de-pres', 1], ['17-dark-bowser-sur-ses-jambes-huit-directions', 8],
         ['../dark-bowser-combat/02-bowser-crache-du-feu', 8], ['../dark-bowser-combat/03-dark-bowser-crache-du-feu', 8],
         ['../dark-bowser-combat/04-dark-bowser-aspire-et-souffle', 1],
     ])('%s : à la fin, chaque Bowser est là, plus une flamme, et rien ne s’est figé', (nom, combien) => {
@@ -1793,7 +1797,8 @@ describe('la page des flammes, refaite avec le seul jet retenu (D-0182)', () => 
     }, 30_000);
 
     // la palette d'un GIF les perdait, quand l'image est grande : ils devenaient bruns
-    it.each(['08-dark-bowser-de-pres', '10-dark-bowser-huit-directions', '11-dark-bowser-aspire-puis-crache', '12-le-duel', '14-extrait-dark-bowser'])('%s : les yeux de Dark Bowser restent rouges à toutes les images', (nom) => {
+    it.each(['08-dark-bowser-de-pres', '10-dark-bowser-huit-directions', '11-dark-bowser-aspire-puis-crache', '12-le-duel', '14-extrait-dark-bowser',
+        '16-dark-bowser-sur-ses-jambes-de-pres', '17-dark-bowser-sur-ses-jambes-huit-directions'])('%s : les yeux de Dark Bowser restent rouges à toutes les images', (nom) => {
         const rouges = lire(nom).images.map(({ pixels }) => pixels.reduce((n, p) => n + (p === 0xff0000 || p === 0xc50000 || p === 0x940000), 0));
         expect(Math.min(...rouges), `${rouges}`).toBeGreaterThanOrEqual(8);
     });

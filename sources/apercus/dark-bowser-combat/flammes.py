@@ -151,6 +151,8 @@ def corps(facon):
         return rogner(apercus.creer("souffle g"))
     if qui == "bowser":
         return rogner(apercus.creer(f"souffle du classique {d}"))
+    if qui == "dark_debout":
+        return rogner(apercus.creer(f"cri debout {d}"))
     return recaler(rogner(apercus.creer(f"cri en flottant {d}")), rogner(apercus.creer(f"cri debout {d}")))
 
 

@@ -123,7 +123,7 @@ def reglage(qui, n, apercu, titre, rang):
     table = lambda t: [[entier(v) for v in ligne] for ligne in t]
     return {
         "apercu": apercu, "titre": titre, "gueule": PERSONNAGES[qui],
-        "vitesse": r["vitesse"], "cadence": entier(1 / r["cadence"]), "portee": r["portee"], "ecart": r["ecart"], "frein": r["frein"], "monte": r["monte"],
+        "vitesse": r["vitesse"], "cadence": entier(1 / r["cadence"]), "portee": r["portee"], "ecart": r["ecart"], "ouvre": r["ouvre"], "frein": r["frein"], "monte": r["monte"],
         "tailles": list(r["tailles"]), "etendue": jeu.PORTEE, "echelles": table(r["echelles"]), "opacites": table(r["voile"]),
         "etapes": [[entier(px), *map(entier, rang[teinte, couleurs])] for px, teinte, couleurs in r["etapes"]],
     }

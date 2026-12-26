@@ -2,10 +2,10 @@
 
 **À dire** :
 
-1. **Le souffle extrait** (13 et 14) : le lance-flammes sans fumée, pour Bowser et pour Dark Bowser. Va-t-il ?
-2. **Dark Bowser qui crache de côté** (08, 10 et 14) : le petit truc noir sous sa corne et l'artefact à sa queue (D-0184) sont corrigés. Est-ce bon ?
-
-Le geyser (15) a pris le dégradé adouci que tu gardes.
+1. **Dark Bowser sur ses pieds** (16 et 17, nouveaux) : il crache le même feu, dans les huit directions. Va-t-il ?
+2. **Le trait noir derrière sa corne** (08, 10, 14, 16 et 17) : il coupait la tempe du cou quand il lève la tête, et une ligne sombre bordait la corne tant qu'il crache. Les deux sont partis. Est-ce bon ?
+3. **La première boule de feu** (11) : elle ne part plus toute seule en bas. Tous les souffles s'ouvrent maintenant en éventail, la première boule tout droit, le geyser (15) aussi. Est-ce bon ?
+4. **Le souffle extrait** (13 et 14) : le lance-flammes sans fumée, pour Bowser et pour Dark Bowser. Va-t-il ?
 
 ## De près : 07 et 08
 
@@ -62,6 +62,18 @@ la planche 9, au même rythme que lui.
 
 Un piège au sol : le lance-flammes de Bowser, vers le haut, 0,75 s de feu puis 1,5 s de repos. Son feu a neuf couleurs au lieu de trois, du blanc au jaune, à l'orange, puis au
 rouge ; la fumée dit quand passer. Il n'entre pas encore dans le jeu.
+
+## Dark Bowser sur ses pieds : 16 et 17
+
+Ses images sont celles de son rugissement sur ses jambes (16 de [la planche 9](../dark-bowser/README.md)) ; le feu est celui de 08 et 10.
+
+### 16 — De près
+
+![Dark Bowser, sur ses jambes : le lance-flammes sans fumée, de près](16-dark-bowser-sur-ses-jambes-de-pres.gif)
+
+### 17 — Dans les huit directions
+
+![Dark Bowser, sur ses jambes : le lance-flammes sans fumée, dans les huit directions](17-dark-bowser-sur-ses-jambes-huit-directions.gif)
 
 <details>
 <summary><b>01 à 06 — le vrai jeu, pour comparer (déplier)</b></summary>

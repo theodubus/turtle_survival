@@ -242,6 +242,30 @@ describe('flammes.js : jouer un souffle par son nom', () => {
         expect([Math.min(...vers) >= -0.5, Math.min(...vers) < -0.4, Math.max(...vers) > 0.4, Math.max(...vers) <= 0.5]).toEqual([true, true, true, true]);
     });
 
+    // « la premiere boule de feu part toute seule en bas ça fait bizarre » (D-0185) : tirée d'un côté, quand les suivantes l'étaient toutes de l'autre
+    it('s’ouvre en éventail : la première boule part tout droit, et l’écart est entier au bout de `ouvre` boules', () => {
+        const ouvert = { ...petit, souffles: { feu: { ...petit.souffles.feu, ouvre: 4 } } };
+        // au bout de l'écart, du même côté : l'angle de chaque boule, de la première à la dernière
+        const vers = (quoi) => souffleA(quoi, 'feu', { serie: 'd', temps: 499, tirage: () => 1, duree: 499 }).boules.map((b) => Math.atan2(b.y + 20, b.x - 10));
+        expect(vers(ouvert).map((v) => Number(v.toFixed(3)))).toEqual([0, 0.125, 0.25, 0.375, 0.5]);
+        expect(vers(petit).map((v) => Number(v.toFixed(3)))).toEqual([0.5, 0.5, 0.5, 0.5, 0.5]);
+    });
+
+    it('dans assets/, la première boule de chaque souffle ne s’éloigne jamais des autres, quel que soit le hasard (D-0185)', () => {
+        for (const nom of Object.keys(table.souffles)) {
+            let pire = 0;
+            for (let graine = 0; graine < 500; graine++) {
+                for (const temps of [150, 200, 250, 300]) {
+                    const [premiere, ...autres] = souffleA(table, nom, { serie: 'd', temps, graine }).boules;
+                    // en rayons de la boule, jusqu'à la plus proche ; sans l'éventail, plus de deux
+                    const rayon = (table.images[premiere.image][2] / 2) * premiere.echelle;
+                    pire = Math.max(pire, Math.min(...autres.map((b) => Math.hypot(b.x - premiere.x, b.y - premiere.y))) / rayon);
+                }
+            }
+            expect(pire, nom).toBeLessThan(1);
+        }
+    });
+
     it('la gueule de Bowser reste grande ouverte tant que le feu sort, puis se referme une fois', () => {
         const a = (temps, duree) => momentDuSouffle(petit, 'feu', { serie: 'd', temps, duree });
         expect(a(400, 900)).toEqual({ corps: 400, feu: -600 });
