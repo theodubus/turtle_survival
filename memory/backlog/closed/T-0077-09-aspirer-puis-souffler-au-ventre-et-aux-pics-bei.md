@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0077 — 09, aspirer puis souffler, au ventre et aux pics beiges : ses images grises recoloriées d'après 08, qui s'en va
 
-> statut : bloqué · origine : D-0160 · besoin : B-0028 · lu : backlog@5ece3ef3
+> statut : fait · origine : D-0160 · besoin : B-0028 · lu : backlog@5ece3ef3 · ref : D-0187
 
 L'humain, sur 08 et 09 (D-0160) : « oui c'est la meme chose, j'aimerais garder que la 9, mais en version ventre et pics beige, tu peux avoir ça en recoloriant les frames qui manquent qui sont qu'en version
 gris ? » Oui. La planche a la tête qui se lève deux fois, trait pour trait : au ventre et aux pics gris (`g21a`, `g21b`, dans 09) et beiges (`g15a`, `g15b`, et en miroir `g16a`, `g16b`, dans 08). Les beiges
@@ -19,10 +19,12 @@ l'ancienne, identique à l'octet près ; 08 ne change pas.
 
 L'humain, sur 08 bis (D-0167) : « Tu peux retirer 8 bis ». Fait (J-2026-12-24-I) : retirée, avec son test, que D-0168 nomme ; 08 ne change pas.
 
+Le 27 décembre, il valide la page (D-0187, J-2026-12-27-B).
+
 ## Fait quand
 
 - [x] 08 bis, montrée telle qu'elle était (D-0165), puis retirée (D-0167)
 - [x] l'aperçu qui aspire puis souffle n'a plus un pic ni un ventre gris, d'un bout à l'autre, le rebord de la carapace, les clous et les griffes inchangés ; un test le montre
 - [x] l'aperçu qui lève seulement la tête est retiré, les autres renumérotés, la page à jour
 - [x] à la fin, la crête se relève peu à peu, il ne se fige plus ni ne saute ; un test le montre
-- [ ] l'humain l'a vu et dit s'il le garde
+- [x] l'humain l'a vu et dit s'il le garde

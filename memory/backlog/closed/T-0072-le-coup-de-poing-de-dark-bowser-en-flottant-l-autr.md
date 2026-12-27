@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0072 — Le coup de poing de Dark Bowser en flottant, l'autre profil frappé du même bras : ses images créées
 
-> statut : bloqué · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e
+> statut : fait · origine : D-0148 · besoin : B-0028 · lu : backlog@dba7b43e · ref : D-0187
 
 L'humain, sur 06 de profil : « tu peux créer des image pour faire l'autre côté avec le bon bras ? » La planche 9 n'a qu'un profil, l'autre en est le miroir
 au pixel (`g12`, `g13`) : c'est donc le bras de devant qui frappe des deux côtés, le droit vers la droite, le gauche vers la gauche. À créer : un des deux profils, où le même
@@ -44,6 +44,8 @@ Fait (J-2026-12-23-AB) : ôter les jambes prenait aussi le dessous du poing, sur
 L'humain, sur 06 (D-0161) : « Bd : quelques pixels parasites sous le poing pendant le coup ». Fait (J-2026-12-23-AD) : le liseré de la jambe entre le poing et le vide, un ressaut près du bracelet une image sur deux, et
 des dents sous la traînée. g, d, h, hd, hg et b, identiques au pixel ; bg change de 12 pixels au plus par image, le dessous de sa traînée.
 
+Le 27 décembre, il valide la page (D-0187, J-2026-12-27-B).
+
 ## Fait quand
 
 - [x] dans 06, les deux profils frappent du même bras, aux mêmes instants que la face et le dos ; un test le montre
@@ -51,4 +53,4 @@ des dents sous la traînée. g, d, h, hd, hg et b, identiques au pixel ; bg chan
 - [x] les quatre retours de D-0159 sur 06 sont traités, un test pour chacun
 - [x] les deux retours de D-0160 sur 06 sont traités, un test pour chacun
 - [x] le retour de D-0161 sur 06 est traité, un test le montre
-- [ ] l'humain l'a vu et dit s'il le garde
+- [x] l'humain l'a vu et dit s'il le garde

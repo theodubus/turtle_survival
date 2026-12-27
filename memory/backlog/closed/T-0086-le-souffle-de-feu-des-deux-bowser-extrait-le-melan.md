@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0086 — Le souffle de feu des deux Bowser extrait : le mélange 5, joué par son nom dans les huit directions, le 1 gardé à côté
 
-> statut : bloqué · origine : J-2026-12-25-E · besoin : B-0028 · lu : backlog@886fbe64
+> statut : fait · origine : J-2026-12-25-E · besoin : B-0028 · lu : backlog@886fbe64 · ref : D-0187
 
 L'humain retient le mélange 5 pour les deux Bowser, et ne veut pas jeter le 1 (D-0177). À extraire dans `assets/`, comme du matériel prêt : le jeu ne s'en sert pas encore (C-0023@cd2e5885).
 
@@ -30,8 +30,10 @@ Le même jour, il répond sur la page (D-0185) : le trait noir derrière la corn
 
 Le 27 décembre (D-0186), il n'a « normalement […] plus rien à en dire », et veut un dernier check de la page. 13 et 14 y ont changé : le feu y part au même instant dans les huit directions (T-0100).
 
+Le 27 décembre, il valide la page (D-0187, J-2026-12-27-B).
+
 ## Fait quand
 
 - [x] le mélange 5 de Bowser et celui de Dark Bowser se jouent par leur nom, dans les huit directions, et un test vérifie que leurs boules ont les places, les tailles et les couleurs de l'aperçu choisi
 - [x] le mélange 1 est extrait à côté, sous son propre nom, et un test le vérifie de même
-- [ ] un aperçu fait depuis `assets/` est montré à l'humain, qui l'a validé (C-0014@ff8d2779)
+- [x] un aperçu fait depuis `assets/` est montré à l'humain, qui l'a validé (C-0014@ff8d2779)

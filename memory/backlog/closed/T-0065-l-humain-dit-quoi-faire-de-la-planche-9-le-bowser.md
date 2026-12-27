@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0065 — L'humain dit quoi faire de la planche 9, le Bowser classique vu : les onze aperçus validés ou repris, et quoi extraire (D-0102)
 
-> statut : ouvert · origine : J-2026-12-05-E · besoin : B-0028 · pour : humain · après : T-0066 · lu : backlog@15dac5c6
+> statut : fait · origine : J-2026-12-05-E · besoin : B-0028 · pour : humain · après : T-0066 · lu : backlog@15dac5c6 · ref : D-0187
 
 L'humain met la planche 9 de côté sans rien trancher (D-0102) : il
 décidera après avoir vu ce que permet le Bowser classique, la planche 11
@@ -38,6 +38,8 @@ Le même jour, douzième tour (D-0161) : 06 et 08 repris, un bonus, 15 ; il dema
 
 Le 25 décembre (D-0177), les flammes choisies, il revient aux jugements de la planche 9. Ses retours sont tous traités (J-2026-12-24-V) : les seize aperçus de la page se jugent d'un coup, et ce qu'il ne reprend pas est validé s'il le dit. T-0064 n'attend plus que cela.
 
+Le 27 décembre (D-0187) : « Je valide la page des flammes et la planche 9 », sans rien en écarter. Une animation validée entre dans la bibliothèque (C-0014@ff8d2779) : tout s'extrait, comme la planche 11 (T-0103).
+
 ## Fait quand
 
-- [ ] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance
+- [x] l'humain a dit, dans la conversation, si les onze aperçus de la planche 9 correspondent à leur titre et quoi en extraire, sa réponse consignée en séance

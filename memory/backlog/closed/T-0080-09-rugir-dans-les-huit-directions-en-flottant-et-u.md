@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0080 — 09, rugir, dans les huit directions : en flottant, et une version sur ses jambes, depuis le souffle de feu du classique, recoloré
 
-> statut : bloqué · origine : D-0162 · besoin : B-0028 · lu : backlog@016332cf
+> statut : fait · origine : D-0162 · besoin : B-0028 · lu : backlog@016332cf · ref : D-0187
 
 L'humain, sur 09 (D-0162) : « tu peux le faire avec une version avec des pieds. Et aussi faire les deux variantes dans les 8 directions ? (Y'a in bowser classique qui crache du feu et qui fait déjà la meme tete je
 crois) ». Oui. Le souffle de feu du classique (`b017`, validé en D-0140) est le même geste : il se cabre, se jette en avant, rugit et revient, aux mêmes hauteurs que Dark Bowser de face (`g14a` à `g14c`), la seule direction de la planche 9.
@@ -17,6 +17,8 @@ L'humain, sur 09, et sur 16, qu'il nomme 15 (D-0167) : « gauche et droite ses y
 classique qui crache du feu comme référentiel pour comparer ». Fait (J-2026-12-24-I) : de profil, l'œil de la pose debout à toutes les images ; 16, de face, sur son propre corps quand il rugit debout (`g25`), qui ne bouge pas, au lieu
 du buste de lui qui flotte ; le classique sous 09 et 16, aux mêmes instants (`reference/`). D-0168 nomme les tests qui changent, avec celui de 08 bis (T-0077).
 
+Le 27 décembre, il valide la page (D-0187, J-2026-12-27-B).
+
 ## Fait quand
 
 - [x] en 09 et 16, de profil et de trois quarts face, le museau est entier, celui du classique, l'œil au-dessus (D-0165) ; deux tests le montrent
@@ -28,4 +30,4 @@ du buste de lui qui flotte ; le classique sous 09 et 16, aux mêmes instants (`r
 - [x] D-0168 validée, les trois tests sont comme elle le dit
 - [x] 09 et 16 montrent le même geste dans les huit directions, aux mêmes instants, sans une couleur que la planche 9 n'a pas ; un test le montre
 - [x] D-0163 répondue, 09, 14 et 16 sont à leur place, et les deux tests changés comme elle le dit
-- [ ] l'humain l'a vu et dit s'il le garde
+- [x] l'humain l'a vu et dit s'il le garde

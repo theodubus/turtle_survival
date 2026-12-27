@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0032 — Lot — la planche 9 en mouvement : player_fantome remplacé, un aperçu animé par groupe
 
-> statut : ouvert · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080, T-0081 · utilisation-début : 19 % @ 2026-12-25T00:10:00Z, 76 % @ 2026-12-27T20:00:00Z
+> statut : fait · origine : J-2026-12-05-A · lu : backlog@5357e444 · après : L-0033, T-0061, T-0063, T-0064, T-0070, T-0071, T-0072, T-0073, T-0074, T-0075, T-0076, T-0077, T-0078, T-0079, T-0080, T-0081 · utilisation-début : 19 % @ 2026-12-25T00:10:00Z, 76 % @ 2026-12-27T20:00:00Z · ref : D-0187 · utilisation-fin : 9 % @ 2026-12-27T15:10:00Z, 92 % @ 2026-12-27T20:00:00Z
 
 La suite de la planche 9 que l'humain demande (D-0101) : T-0063 remplace
 l'ancien `player_fantome` par l'extraction de la recette
@@ -15,8 +15,7 @@ Le 22 décembre, l'humain a répondu sur les aperçus (D-0141) : le lot reprend,
 T-0064, ses retours ; T-0070, la marche recolorée ; T-0071, le script qui cherche
 les défauts, sur ces mêmes aperçus.
 
-Le 23 décembre, cinquième tour (D-0148) : T-0064 et T-0070 reprennent, avec T-0072 et T-0073, les images à créer pour 06 et 07. L'humain demande que ce soit dans une
-session neuve, programmée.
+Le 23 décembre, cinquième tour (D-0148) : T-0064 et T-0070 reprennent, avec T-0072 et T-0073, les images à créer pour 06 et 07.
 
 Du 23 décembre au soir : les tours suivants, tous traités, chacun au journal. Sixième (D-0151) ; septième (D-0154) ; huitième (D-0155, T-0074) ; neuvième (D-0157, J-2026-12-23-W : T-0072, T-0075) ; dixième (D-0159, J-2026-12-23-Z : T-0072, T-0076) ;
 onzième (D-0160, J-2026-12-23-AB : T-0064, T-0072, T-0077, T-0078) ; douzième (D-0161, J-2026-12-23-AD : T-0072, T-0077, T-0079).
