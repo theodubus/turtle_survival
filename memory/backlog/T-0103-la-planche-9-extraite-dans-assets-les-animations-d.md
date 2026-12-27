@@ -7,6 +7,8 @@ La planche 9 validée (D-0187), ses animations entrent dans `assets/`, à la fa�
 
 Les points au sol se calent avec ceux du classique, ses jumelles : le jeu passera d'un Bowser à l'autre. `assets/player_fantome` reste : le jeu le charge.
 
+La page de la planche 9 et celle des flammes, validées, devraient se vider (C-0022@803b3c10), mais trois tests exigent qu'elles montrent tous leurs aperçus (`tests/planches.test.js`, `tests/defauts.test.js`) : les changer demande l'accord de l'humain.
+
 ## Fait quand
 
 - [ ] chaque aperçu validé de la planche 9, et la marche, se jouent par leur nom depuis `assets/`, et un test les compare, image par image, place, couleur et durée, aux GIF validés
