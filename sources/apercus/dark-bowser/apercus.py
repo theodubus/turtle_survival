@@ -681,18 +681,21 @@ def ecrire_page(dossier):
                    "mêmes places, au pixel près. Chez Dark Bowser, la gueule reste fermée au lieu de descendre avec lui : on le voit un peu plus.\n")
 
 
+def images_de(cases, k):
+    """Les images de la case k d'un aperçu, une par pas de son rythme, et celle sur laquelle elle se centre : la première, et en 02, la première où il est
+    entier, et non ses premières particules. Ce que le GIF joue, et ce que l'extraction garde (recette.py)."""
+    _, _, morceaux, miroir = cases[k]
+    if isinstance(morceaux, str):
+        return (creer(morceaux), 0) if morceaux in CREES else assembler(miroir)
+    s = sequence(morceaux, miroir)
+    # un aperçu qui a un morceau vite joue ses autres frames deux fois, au rythme de moitié ; une case créée, une façon et
+    # non des morceaux, n'en dit rien : prise pour un morceau vite, elle ralentissait les autres de 03 (D-0148)
+    return ralentir(s, morceaux) if any(m[-1] for c in cases if not isinstance(c[2], str) for m in c[2]) else s, 0
+
+
 def dessiner(chemin, fichier, titre, mode, cases):
     """Le GIF d'un aperçu, sous OUT, réglé comme celui de fichier."""
-    seqs = []   # une action se centre sur sa première image ; en 02, sur la première où il est entier, et non sur ses premières particules
-    for case, legende, morceaux, miroir in cases:
-        if isinstance(morceaux, str):
-            images, repere = (creer(morceaux), 0) if morceaux in CREES else assembler(miroir)
-            seqs.append((case, legende, images, repere))
-        else:
-            s = sequence(morceaux, miroir)
-            # un aperçu qui a un morceau vite joue ses autres frames deux fois, au rythme de moitié ; une case créée, une façon et
-            # non des morceaux, n'en dit rien : prise pour un morceau vite, elle ralentissait les autres de 03 (D-0148)
-            seqs.append((case, legende, ralentir(s, morceaux) if any(m[-1] for c in cases if not isinstance(c[2], str) for m in c[2]) else s, 0))
+    seqs = [(case, legende, *images_de(cases, k)) for k, (case, legende, *_) in enumerate(cases)]
     os.makedirs(os.path.dirname(os.path.join(OUT, chemin)), exist_ok=True)
     gif(os.path.join(OUT, f"{chemin}.gif"), titre, mode, seqs, fichier in PAR_LA_MASSE, RYTHMES.get(fichier), BAISSE.get(fichier))
 

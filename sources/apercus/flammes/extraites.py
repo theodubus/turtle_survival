@@ -1,6 +1,7 @@
 # Ce qui est dans assets/flammes, tel que le jeu le dessinera (T-0086, T-0091) : les aperçus 13 à 15, filmés dans Chromium par filmer.mjs, avec flammes.js et animations.js. Les
 # flammes viennent de recette.py, passées par l'outil, comme assets/flammes. Le geyser d'avant, à côté de l'adouci qu'il a gardé (D-0184), est dans reference/, fait au commit 71dc1fc.
-# Bowser vient d'assets/bowser ; Dark Bowser n'y est pas encore : ses frames sont celles de la planche 9, mises en une feuille le temps du film. Se lance comme variantes.py,
+# Bowser vient d'assets/bowser ; Dark Bowser, dans assets/dark_bowser, n'y rugit qu'au rythme de ses aperçus : ses frames, au rythme de Bowser, sont mises en une feuille le temps
+# du film (T-0105). Se lance comme variantes.py,
 # après `npm ci` :
 #   python3 sources/apercus/flammes/extraites.py <effets> <frames9> <frames11> <sortie> [début de nom de GIF…]
 import json, math, multiprocessing, os, subprocess, tempfile

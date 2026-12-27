@@ -2,74 +2,24 @@
 // assets/bowser, la recette qui le refait, et animations.js, qui les joue par
 // leur nom.
 import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { chargerPersonnage, dessinerAnimation, poseA, serieDe } from '../animations.js';
 import { casesDuGif, imagesDeLaCase, lireGif } from '../outils/defauts.js';
 import { LARGEUR, feuilleDeLaRecette, imagesDeLaRecette, ranger, retourner } from '../outils/feuille.js';
 import { creerImage, ecrirePng, lirePng } from '../outils/planches.js';
+import { RACINE, comparer, jouer, ouvrir } from './personnage.js';
 
-const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLANCHES = join(RACINE, 'sources', 'planches');
 const APERCUS = join(RACINE, 'sources', 'apercus', 'bowser-overworld');
 const recette = JSON.parse(readFileSync(join(PLANCHES, 'bowser-overworld.json'), 'utf8'));
-const table = JSON.parse(readFileSync(join(RACINE, 'assets', 'bowser', 'animations.json'), 'utf8'));
+const bowser = ouvrir('bowser');
+const { table, feuille, series } = bowser;
 const lues = new Map();
 const lire = (fichier) => {
     if (!lues.has(fichier)) lues.set(fichier, lirePng(readFileSync(join(PLANCHES, fichier))));
     return lues.get(fichier);
 };
-const feuille = lirePng(readFileSync(join(RACINE, 'assets', 'bowser', 'images.png')));
-const series = Object.entries(table.animations).flatMap(([nom, { series: s }]) => Object.keys(s).map((serie) => [nom, serie]));
-
-// Ce que joue une série : à chaque changement, l'instant, et les pixels de l'image posée, en [x, y, couleur], depuis le sol.
-function jouer(nom, serie) {
-    const { poses } = serieDe(table, nom, serie);
-    let temps = 0;
-    return poses.map(([, , , ms]) => {
-        const p = poseA(table, nom, serie, temps);
-        const debut = temps;
-        temps += ms;
-        const pixels = [];
-        for (let y = 0; y < p.hauteur; y++) {
-            for (let x = 0; x < p.largeur; x++) {
-                const o = ((p.sy + y) * feuille.largeur + p.sx + (p.retourne ? p.largeur - 1 - x : x)) * 4;
-                if (feuille.pixels[o + 3]) pixels.push([p.x + x, p.y + y, (feuille.pixels[o] << 16) | (feuille.pixels[o + 1] << 8) | feuille.pixels[o + 2]]);
-            }
-        }
-        return { debut, fin: temps, pixels };
-    });
-}
-
-// L'écart entre une série jouée et une case d'un aperçu : la part des pixels, au pire sur une image, qui ne sont pas à leur
-// place, et l'écart moyen des couleurs. L'aperçu a sa place à lui, la même pour toutes ses images ; sa palette ternit un peu.
-function comparer(jouee, cas, boucle) {
-    const duree = jouee.at(-1).fin;
-    const pleins = (im) => im.pixels.reduce((t, p) => t + (p >= 0), 0);
-    let [t, pire, couleur, n, decalage] = [0, 0, 0, 0, null];
-    for (const im of cas) {
-        const instant = boucle ? t % duree : Math.min(t, duree - 1);
-        t += im.duree;
-        const { pixels } = jouee.find((p) => instant < p.fin);
-        if (!decalage) {
-            const bord = (v) => v.reduce((m, [x, y]) => [Math.min(m[0], x), Math.min(m[1], y)], [Infinity, Infinity]);
-            const [a, b] = [bord(pixels), bord([...im.pixels].flatMap((p, i) => (p >= 0 ? [[i % im.l, Math.floor(i / im.l)]] : [])))];
-            decalage = [b[0] - a[0], b[1] - a[1]];
-        }
-        let communs = 0;
-        for (const [x, y, c] of pixels) {
-            const [u, v] = [x + decalage[0], y + decalage[1]];
-            const p = u >= 0 && u < im.l && v >= 0 && v < im.h ? im.pixels[v * im.l + u] : -1;
-            if (p < 0) continue;
-            communs++;
-            couleur += Math.abs((p >> 16) - (c >> 16)) + Math.abs(((p >> 8) & 255) - ((c >> 8) & 255)) + Math.abs((p & 255) - (c & 255));
-            n++;
-        }
-        pire = Math.max(pire, 1 - communs / (pixels.length + pleins(im) - communs));
-    }
-    return { pire, couleur: couleur / Math.max(1, n) };
-}
 
 describe('Bowser, la planche 11 en une feuille et une table (ADR-0009)', () => {
     afterEach(() => vi.unstubAllGlobals());
@@ -191,7 +141,7 @@ describe('Bowser, la planche 11 en une feuille et une table (ADR-0009)', () => {
         const ordre = enRose ? [...noms].sort((a, b) => rang(a) - rang(b)) : noms;
         expect(cases.length).toBe(ordre.length);
         ordre.forEach((serie, i) => {
-            const { pire, couleur } = comparer(jouer(nom, serie), cases[i], serieDe(table, nom, serie).boucle);
+            const { pire, couleur } = comparer(jouer(bowser, nom, serie), cases[i], serieDe(table, nom, serie).boucle);
             expect([pire < 0.002, couleur < 20], `${nom} ${serie}, contre la case ${i + 1} de l'aperçu`).toEqual([true, true]);
         });
     }, 60_000);

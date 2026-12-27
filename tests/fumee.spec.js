@@ -99,5 +99,21 @@ test('la page des animations de Bowser les joue toutes, l’une après l’autre
     const dessin = () => page.locator('#series canvas').first().evaluate((c) => c.toDataURL());
     const avant = await dessin();
     await expect.poll(dessin).not.toBe(avant);
+    // Dark Bowser : la même animation s'ouvre, puis chacune des siennes
+    await page.locator('#personnage').selectOption('dark_bowser');
+    await expect(page.locator('#animation option')).toHaveCount(17);
+    await expect(page.locator('#animation')).toHaveValue('marche');
+    await expect.poll(dessin).not.toBe(avant);
+    for (const nom of [...await page.locator('#animation option').evaluateAll((options) => options.map((o) => o.value)), 'debout']) {
+        await page.locator('#animation').selectOption(nom);
+        await page.waitForTimeout(30);
+    }
+    await expect(page.locator('#series figcaption')).toHaveText(['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']);
+    // une adresse ouvre l'animation qu'elle nomme ; l'ancienne forme, celle de Bowser
+    await page.goto(`${ORIGINE}/outils/jouer.html#dark_bowser/petite_boule_a_pics`);
+    await expect(page.locator('#titre')).toContainText('La petite boule');
+    await page.goto(`${ORIGINE}/outils/jouer.html#nage`);
+    await expect(page.locator('#personnage')).toHaveValue('bowser');
+    await expect(page.locator('#animation')).toHaveValue('nage');
     expect(erreurs).toEqual([]);
 });

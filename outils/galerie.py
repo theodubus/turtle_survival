@@ -29,6 +29,7 @@ FRAME = re.compile(r"^(?:(.+)_)?(\d+)\.(png|jpe?g)$")
 # personnage qui la nomme en toutes lettres, sinon au premier dont un préfixe la commence.
 PERSONNAGES = [
     ("Bowser, la planche 11", ["bowser"], []),
+    ("Dark Bowser, la planche 9", ["dark_bowser"], []),
     ("Les flammes des deux Bowser", ["flammes"], []),
     ("La tortue", ["player", "player_up", "player_death", "player_fantome", "eat_food", "boule"], []),
     ("Les ennemis d'origine", [], ["enemy"]),
@@ -39,7 +40,7 @@ PERSONNAGES = [
     ("Le wiggler", [], ["wiggler"]),
     ("Les blocs", [], ["bloc_"]),
 ]
-SOURCES = {"bowser": "bowser-overworld", "flammes": "flammes"}   # le dossier des aperçus d'un personnage en feuille
+SOURCES = {"bowser": "bowser-overworld", "dark_bowser": "dark-bowser", "flammes": "flammes"}   # le dossier des aperçus d'un personnage en feuille
 # Les animations dont le jeu retourne des directions, et la décision qui le dit : le koopa ne
 # stocke pas bg, g, hg, retournements de bd, d, hd (ADR-0008, D-0078) ; la montée sur le balai du
 # magikoopa ne stocke pas d, hg, bg (ADR-0008). Le wiggler stocke ses huit directions (ADR-0007) :
@@ -177,7 +178,7 @@ def gif(nom):
 
 
 COLONNES, PAS = 6, 80   # la mosaïque d'une feuille : ses colonnes, et ms par image
-SOL = 6                 # px sous le point au sol, dans sa case
+SOL = {"bowser": 6, "dark_bowser": 12}   # px sous le point au sol, dans sa case : la brume de Dark Bowser descend plus bas
 
 
 def mosaique(nom):
@@ -199,8 +200,8 @@ def mosaique(nom):
         lignes.append(f"- [`{animation}`]({lien}){noms} : {d['titre'][0].lower() + d['titre'][1:]}")
     demi = max(max(-p[1], p[1] + images[p[0]].width) for _, ps, _ in cases for p in ps) + 2
     haut = max(-p[2] for _, ps, _ in cases for p in ps) + 2
-    petite = police(9)
-    cw, ch = 2 * demi + 4, haut + SOL + 26
+    petite, sol = police(9), SOL[nom]
+    cw, ch = 2 * demi + 4, haut + sol + 26
     mesure = ImageDraw.Draw(Image.new("RGB", (1, 1)))
 
     def plier(nom):
@@ -215,7 +216,7 @@ def mosaique(nom):
         d = ImageDraw.Draw(toile)
         for k, (animation, poses, duree) in enumerate(cases):
             x, y = 4 + k % COLONNES * cw, 4 + k // COLONNES * ch
-            d.rectangle((x, y, x + cw - 5, y + haut + SOL - 1), fill=CASE)
+            d.rectangle((x, y, x + cw - 5, y + haut + sol - 1), fill=CASE)
             t = i * PAS % duree
             for pose in poses:
                 t -= pose[3]
@@ -223,13 +224,13 @@ def mosaique(nom):
                     break
             im = images[pose[0]].transpose(Image.FLIP_LEFT_RIGHT) if len(pose) > 4 else images[pose[0]]
             toile.alpha_composite(im, (x + demi - 2 + pose[1], y + haut + pose[2]))
-            d.multiline_text((x, y + haut + SOL + 1), plier(animation), font=petite, fill=ENCRE, spacing=1)
+            d.multiline_text((x, y + haut + sol + 1), plier(animation), font=petite, fill=ENCRE, spacing=1)
         pages.append(toile.convert("RGB"))
     q = pages[0].quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
     q = [im.quantize(palette=q, dither=Image.NONE) for im in pages]
     q[0].save(os.path.join(GALERIE, f"{nom}.gif"), save_all=True, append_images=q[1:], duration=PAS, loop=0)
     return [f"{len(cases)} animations, {len(images)} images, chacune une seule fois. Jouées par leur nom par `animations.js` ; "
-            "[toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html)."], ["", *lignes]
+            f"[toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html#{nom})."], ["", *lignes]
 
 
 def feu(nom):

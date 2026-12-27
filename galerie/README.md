@@ -9,6 +9,7 @@ Refaite depuis `assets/` par `python3 outils/galerie.py` ; un test dit quand ell
 Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, comme le jeu les jouera.
 
 - [Bowser, la planche 11](#bowser-la-planche-11)
+- [Dark Bowser, la planche 9](#dark-bowser-la-planche-9)
 - [Les flammes des deux Bowser](#les-flammes-des-deux-bowser)
 - [La tortue](#la-tortue)
 - [Les ennemis d'origine](#les-ennemis-dorigine)
@@ -24,7 +25,7 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 
 ### `bowser`
 
-40 animations, 1063 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html).
+40 animations, 1063 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html#bowser).
 
 ![bowser](bowser.gif)
 
@@ -68,6 +69,32 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 - [`rugit_bras_ecartes`](../sources/apercus/bowser-overworld/36-rugit-bras-ecartes.gif) · `version_1_h`, `version_1_b`, `version_2_h`, `version_2_b`, `gueule_ouverte_b` : accroupi, bras écartés, rugit, la gueule qui s'ouvre grand : de dos et de face, deux versions ; puis de face, la gueule grande ouverte
 - [`se_gonfle_et_se_tourne`](../sources/apercus/bowser-overworld/37-se-gonfle-et-se-tourne.gif) : de face, bras écartés, serre les dents en se gonflant, puis se tourne vers sa gauche en rugissant, et reste penché en avant, de profil
 - [`etale_se_redresse_et_boude`](../sources/apercus/bowser-overworld/38-etale-se-redresse-et-boude.gif) : étalé par terre, de face, se soulève et se redresse assis, les poings au sol, détourne longuement la tête, puis revient de face
+
+## Dark Bowser, la planche 9
+
+### `dark_bowser`
+
+17 animations, 774 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html#dark_bowser).
+
+![dark_bowser](dark_bowser.gif)
+
+- [`flotte_visage_blanc`](../sources/apercus/dark-bowser/01-flotte-huit-directions.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : visage blanc : flotte sur place, dans les huit directions
+- [`se_forme_en_s_assemblant`](../sources/apercus/dark-bowser/02-se-forme-en-s-assemblant.gif) · `d`, `g` : visage blanc : se forme en s'assemblant, de tous les côtés vers le centre, flotte, puis se disperse de tous les côtés
+- [`flotte`](../sources/apercus/dark-bowser/03-flotte.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : flotte sur place, ouvre et ferme la gueule, dans les huit directions
+- [`marche_de_dos`](../sources/apercus/dark-bowser/04-marche-de-dos.gif) : museau beige : marche de dos, sur ses jambes
+- [`debout`](../sources/apercus/dark-bowser/05-debout.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : debout sur ses jambes, immobile, dans les huit directions (une image chacune)
+- [`coup_de_poing_en_flottant`](../sources/apercus/dark-bowser/06-coup-de-poing-en-flottant.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : coup de poing en flottant, dans les huit directions (arme, tient, frappe, revient)
+- [`coup_de_poing`](../sources/apercus/dark-bowser/07-coup-de-poing-debout.gif) · `sur_place_h`, `sur_place_hd`, `sur_place_d`, `sur_place_bd`, `sur_place_b`, `sur_place_bg`, `sur_place_g`, `sur_place_hg` : museau beige : coup de poing sur ses jambes, dans les huit directions (arme, frappe, tient, revient)
+- [`aspire_et_souffle`](../sources/apercus/dark-bowser/08-aspire-et-souffle.gif) · `d`, `g` : museau beige : aspire tête levée, retient son souffle face à nous, puis souffle, en flottant
+- [`rugit_en_flottant`](../sources/apercus/dark-bowser/09-rugit-en-flottant.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : rugit en flottant, dans les huit directions (se cabre, se jette en avant, rugit, revient)
+- [`rugit_debout`](../sources/apercus/dark-bowser/10-rugit-debout.gif) : museau beige : rugit de face, debout sur ses jambes
+- [`se_pose_sur_ses_jambes`](../sources/apercus/dark-bowser/11-se-pose-sur-ses-jambes.gif) : museau beige : ouvre la gueule, se fait pousser les jambes et se pose, de face
+- [`boule_a_pics`](../sources/apercus/dark-bowser/12-boule-a-pics.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : la boule à pics, qui roule, dans les huit directions
+- [`culbute`](../sources/apercus/dark-bowser/13-culbute.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : culbute, roulé sur lui-même, dans les huit directions
+- [`petite_boule_a_pics`](../sources/apercus/dark-bowser/14-petite-boule-a-pics.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : la petite boule à pics, qui roule, dans les huit directions
+- [`se_pose_puis_rugit`](../sources/apercus/dark-bowser/15-se-pose-puis-rugit.gif) : museau beige : se fait pousser les jambes, se pose, puis rugit, debout, de face (bonus : 11 puis 10)
+- [`rugit_sur_ses_jambes`](../sources/apercus/dark-bowser/16-rugit-sur-ses-jambes.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)
+- [`marche`](../sources/apercus/dark-bowser/essai-marche-recoloree.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : marche, dans les huit directions : celle du Bowser classique, recolorée en Dark Bowser
 
 ## Les flammes des deux Bowser
 
