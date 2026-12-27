@@ -45,8 +45,7 @@ def partager(ms, premier, poses):
 
 
 def rythme(d):
-    """Dark Bowser au rythme de Bowser dans assets/bowser, qui n'ouvre pas la gueule au même moment dans toutes les directions : à 80 ms par pose, il crachait avant lui
-    (D-0180). Combien de temps dure chacune de ses poses (celles de poses_de), en ms, 0 pour une qui ne se voit pas, et quand il a la gueule grande ouverte : du début à la fin, et le tour qui se répète."""
+    """Dark Bowser au rythme de Bowser dans assets/bowser : à 80 ms par pose, il crachait avant lui (D-0180). Combien de temps dure chacune de ses poses (celles de poses_de), en ms, 0 pour une qui ne se voit pas, et quand il a la gueule grande ouverte : du début à la fin, et le tour qui se répète."""
     m = jeu.MIROIR.get(d, d)
     with open(os.path.join(BOWSER, "animations.json")) as f:
         ms = [p[3] for p in json.load(f)["animations"]["souffle_de_feu"]["series"][m]["poses"]]

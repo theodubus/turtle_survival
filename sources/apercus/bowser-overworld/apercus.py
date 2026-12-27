@@ -14,6 +14,7 @@
 # tels quels.
 import functools, itertools, json, math, os, sys
 from collections import deque
+import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 A, OUT = sys.argv[1], sys.argv[2]
@@ -48,8 +49,14 @@ RYTHMES = {"00-calage": 400, "02-debout": 600, "13-leve-le-poing": 120}
 NAGE_EN_COUPS = "04-nage"
 # Une action dont les cases reviennent à la pose neutre ensemble, quel que soit leur nombre de frames : 06, de 27
 # frames (h, d, g) à 31 (b), où h finissait avant les autres (D-0119) ; chaque case y dure le temps de 30 frames à IMAGE
-# ms, ses frames de 80 à 100 ms, de 60 à 80 en b : ses frames de plus (D-0134) ne ralentissent pas les autres, validées
+# ms : ses frames de plus en b (D-0134) ne ralentissent pas les autres, validées
 ENSEMBLE = {"06-souffle-de-feu": 30}
+# Et ce qu'elles y font au même instant. Étalées d'un bout à l'autre, leurs frames ouvraient la gueule de 1 240 ms, en b, à 1 420, en d : le feu y
+# partait avant les autres (D-0186). Par direction, la frame où elle s'ouvre en grand, et celle où elle se referme ; PASSAGES, l'instant de chacune,
+# en frames d'IMAGE ms, celui de hd et bd, dont les 30 frames gardent leurs 80 ms. Entre deux, les frames sont à parts égales : de 60 à 100 ms, 120
+# en d et g quand elle se referme, qui n'ont que quatre frames pour revenir
+GUEULE = {"06-souffle-de-feu": {"h": (15, 21), "hd": (17, 23), "d": (16, 22), "bd": (17, 23), "b": (16, 23)}}
+PASSAGES = {"06-souffle-de-feu": (17, 23)}
 # ms : la plus courte image d'un GIF ; les navigateurs jouent à 100 ms une image de 10 ms ou moins (D-0116)
 GRILLE = 20
 # Le point où le jeu centrera Bowser, en pixels de la planche au-dessus de ses pieds : player.js
@@ -1507,8 +1514,10 @@ def rythme(fichier, noms, longueurs):
         durees = [durees_nage_et_saut(d, n) for d, n in zip(noms, longueurs)]
         return [([0, *itertools.accumulate(d[:-1])], sum(d)) for d in durees]
     if fichier in ENSEMBLE:
-        derniere = (ENSEMBLE[fichier] - 1) * IMAGE
-        return [([au_pas(j * derniere / max(1, n - 1)) for j in range(n)], derniere + IMAGE) for n in longueurs]
+        derniere = ENSEMBLE[fichier] - 1
+        instants = [IMAGE * t for t in (0, *PASSAGES[fichier], derniere)]
+        frames = [(0, *GUEULE[fichier][MIROIR.get(d, d)], n - 1) for d, n in zip(noms, longueurs)]
+        return [([au_pas(float(np.interp(j, f, instants))) for j in range(n)], (derniere + 1) * IMAGE) for f, n in zip(frames, longueurs)]
     pas = RYTHMES.get(fichier, IMAGE)
     return [([i * pas for i in range(n)], n * pas) for n in longueurs]
 
@@ -1567,9 +1576,9 @@ def gif(fichier, titre, mode, cases):
         plan = [([max(j for j, t in enumerate(d) if t <= debut) for d in debuts], fin - debut)
                 for debut, fin in zip(instants, instants[1:] + [instants[-1] + FIN])]
     elif fichier in ENSEMBLE:
-        # une action dont toutes les cases durent le temps d'ENSEMBLE frames à IMAGE ms, chacune ses
-        # frames à parts égales, sur la grille de GRILLE ms : elles partent ensemble, et leur dernière frame, la
-        # pose neutre, tombe au même instant
+        # une action dont toutes les cases durent le temps d'ENSEMBLE frames à IMAGE ms, sur la grille de GRILLE ms :
+        # elles partent ensemble, passent ensemble par PASSAGES, et leur dernière frame, la pose neutre, tombe au même
+        # instant
         instants = sorted({t for d in debuts for t in d})
         plan = [([max(j for j, t in enumerate(d) if t <= debut) for d in debuts], fin - debut)
                 for debut, fin in zip(instants, instants[1:] + [tours[0]])]

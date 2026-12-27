@@ -286,6 +286,16 @@ describe('flammes.js : jouer un souffle par son nom', () => {
         }
     });
 
+    // « le crachat flamme "bas" part avant les autres » (D-0186) : elle s'ouvrait de 1 240 ms, vers le bas, à 1 420, de profil
+    it('la gueule de Bowser s’ouvre, se referme, et il revient debout au même instant dans les huit directions (D-0186, D-0119)', () => {
+        const instants = HUIT.map((serie) => {
+            const { poses, duree } = serieDe(bowser, 'souffle_de_feu', serie);
+            for (const [, , , ms] of poses) expect([ms >= 60, ms <= 120], `${serie} : une pose de ${ms} ms`).toEqual([true, true]);
+            return [...table.gueules.bowser.ouverte[serie].slice(0, 2), duree - poses.at(-1)[3], duree];
+        });
+        for (const [k, serie] of HUIT.entries()) expect(instants[k], serie).toEqual(instants[0]);
+    });
+
     it('dessine chaque boule à sa place, tournée, agrandie, effacée ; au duel, les plus vieilles des deux derrière', () => {
         const appels = [];
         const ctx = new Proxy({ globalAlpha: 0.5 }, {

@@ -1711,8 +1711,8 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         expect([teinte > 1000, reste < 1000], `${vus}`).toEqual([true, true]);
     });
 
-    // « Sur la 17 dark bowser commence a cracher avant » (D-0180) : il ouvrait la gueule à 1 280 ms, et Bowser de 1 240 à 1 420 ms, selon la direction
-    it('extraits, les deux Bowser commencent et finissent de cracher aux mêmes images, dans chaque direction (D-0180)', () => {
+    // Quand chaque Bowser des aperçus extraits crache, par direction : [direction, Bowser, Dark Bowser], chacun [début, fin] en ms
+    const souffles = () => {
         // la première et la dernière image où il y a du feu juste devant un Bowser, à 12 px de lui au moins, 40 au plus ; k : l'agrandissement
         const souffle = ({ images, largeur }, { x0, y0, x1, y1 }, direction, k) => {
             const [h, b, g, d] = ['h', 'b', 'g', 'd'].map((c) => direction.includes(c));
@@ -1735,11 +1735,26 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
             const rang = (cle) => (c) => Math.round((2 * (c[cle] - Math.min(...corps.map((q) => q[cle])))) / Math.max(1, ...corps.map((q) => q[cle] - Math.min(...corps.map((r) => r[cle])))));
             return [nom.slice(0, 2), { gif, corps: corps.sort((a, b) => rang('y')(a) - rang('y')(b) || a.x - b.x) }];
         }));
-        const paires = ROSE.map((d, n) => [d, ...['13', '14'].map((nom) => souffle(lus[nom].gif, lus[nom].corps[n], d, 1))]);
+        return ROSE.map((d, n) => [d, ...['13', '14'].map((nom) => souffle(lus[nom].gif, lus[nom].corps[n], d, 1))]);
+    };
+
+    // « Sur la 17 dark bowser commence a cracher avant » (D-0180) : il ouvrait la gueule à 1 280 ms, et Bowser de 1 240 à 1 420 ms, selon la direction
+    it('extraits, les deux Bowser commencent et finissent de cracher aux mêmes images, dans chaque direction (D-0180)', () => {
+        const paires = souffles();
         for (const [d, bowser, dark] of paires) {
             expect(bowser[1] - bowser[0], d).toBeGreaterThan(1500);
             // à une image du GIF près, 30 ms, au début ; deux à la fin, que le hasard des boules change
             expect([Math.abs(dark[0] - bowser[0]) <= 30, Math.abs(dark[1] - bowser[1]) <= 60], `${d} : ${bowser} et ${dark} ms`).toEqual([true, true]);
+        }
+    });
+
+    // « le crachat flamme "bas" part avant les autres » (D-0186) : la gueule s'y ouvrait 100 à 180 ms avant les autres directions
+    it('extraits, chaque Bowser commence à cracher au même instant dans les huit directions (D-0186)', () => {
+        const paires = souffles();
+        for (const qui of [1, 2]) {
+            const debuts = paires.map((paire) => paire[qui][0]);
+            // à deux images du GIF près, 60 ms : le feu a plus ou moins de chemin à faire pour sortir du corps
+            expect(Math.max(...debuts) - Math.min(...debuts), `${debuts} ms`).toBeLessThanOrEqual(60);
         }
     });
 
@@ -1806,6 +1821,7 @@ describe('la page des flammes, refaite avec le seul jet retenu (D-0182)', () => 
     // « le bas de son corps [...] bouge très vite » : une pose répétée partageait ses 80 ms en deux, et la brume changeait toutes les 30 ou 60 ms
     it('14 : jusqu’au souffle, vers la droite et la gauche, le bas du corps de Dark Bowser ne change jamais plus vite que quand il flotte, à une image du GIF près', () => {
         const { images, largeur } = lire('14-extrait-dark-bowser');
+        const { ouverte } = JSON.parse(readFileSync(join(PLANCHES, '..', '..', 'assets', 'flammes', 'animations.json'), 'utf8')).gueules.bowser;
         const corps = corpsDebout(images[0].pixels, largeur);
         for (const rang of [3, 4]) {
             const { x0, x1, y1 } = corps[rang];
@@ -1817,7 +1833,8 @@ describe('la page des flammes, refaite avec le seul jet retenu (D-0182)', () => 
                 if (bas !== avant) changements.push(t);
                 [avant, t] = [bas, t + duree];
             }
-            const debut = changements.filter((c) => c < 1420);
+            // après, c'est le feu qui passe devant lui
+            const debut = changements.filter((c) => c < ouverte[['g', 'd'][rang - 3]][0]);
             expect(debut.length).toBeGreaterThan(12);
             expect(Math.min(...debut.slice(1).map((c, i) => c - debut[i])), `${debut}`).toBeGreaterThanOrEqual(60);
         }
