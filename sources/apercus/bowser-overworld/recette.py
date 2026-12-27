@@ -8,17 +8,16 @@
 # - bowser-overworld.json, la recette : chaque image, son rectangle sur la planche ou sur l'atelier, une fois chacune, son
 #   miroir compris ; et chaque animation, par son nom, ses séries, les images qu'elles jouent, où et combien de temps.
 # L'outil en fait assets/bowser (outils/feuille.js).
-import json, math, os, sys
+import os, sys
 from multiprocessing import Pool
 import numpy as np
-from PIL import Image
 import apercus as A
 
 ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(1, os.path.dirname(ICI))
+from personnage import Images, ecrire, ecrire_series, ou, sprites
+
 PLANCHE = os.path.join(ICI, "../../planches/bowser-overworld.png")
-ECART = 2        # px entre deux images de l'atelier
-LARGEUR = 640    # px : la largeur de l'atelier, au plus
-MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}
 # Ce qui commence couché et finit sur ses pieds : ce sont ceux de la dernière image qui sont au sol.
 SE_RELEVE = {("se_releve", "version_1"), ("se_releve", "version_2"), ("blesse", "se_redresse")}
 # Ce qui ne commence pas les pieds au sol, et garde la place de son aperçu : la carapace et lui qui culbutent, la boule qui
@@ -95,7 +94,6 @@ def caler(animations, debouts):
             bas = poses[-1]["y"] + poses[-1]["h"]
             for p in poses:
                 p["y"] -= bas
-        ou = lambda p: (p["image"], p["miroir"] and not p["symetrique"])
         commune = next((p for p in poses if ou(p) in places), None)
         if commune and nom not in EN_L_AIR:
             x, y = places[ou(commune)]
@@ -106,57 +104,6 @@ def caler(animations, debouts):
             places.setdefault(ou(p), (p["x"], p["y"]))
 
 
-def rogner(t):
-    """L'image rognée sur ses pixels pleins, rien sous les transparents, et le coin de ce qui reste."""
-    t = t.copy()
-    t[t[..., 3] == 0] = 0
-    ys, xs = np.nonzero(t[..., 3])
-    return t[ys.min():ys.max() + 1, xs.min():xs.max() + 1], int(xs.min()), int(ys.min())
-
-
-cle_de = lambda t: (t.shape[1], t.shape[0], t.tobytes())
-
-
-def sprites():
-    """Le rectangle de chaque sprite de la planche, par son image : ceux des cellules de possibilites.json."""
-    planche = np.array(Image.open(PLANCHE).convert("RGBA"))
-    planche[planche[..., 3] == 0] = 0
-    ou = {}
-    for animation in json.load(open(os.path.join(ICI, "possibilites.json")))["animations"]:
-        for g in animation["grilles"]:
-            for l in range(g["lignes"]):
-                for c in range(g["colonnes"]):
-                    x, y = g["x"] + c * g.get("pasX", g["largeur"]), g["y"] + l * g.get("pasY", g["hauteur"])
-                    t, dx, dy = rogner(planche[y:y + g["hauteur"], x:x + g["largeur"]])
-                    ou.setdefault(cle_de(t), [x + dx, y + dy, t.shape[1], t.shape[0]])
-    return ou
-
-
-def atelier(images):
-    """Les images que la planche n'a pas, rangées en lignes sur une seule, et le rectangle de chacune."""
-    places, x, y, haut = [], ECART, ECART, 0
-    for t in images:
-        h, l = t.shape[:2]
-        if x + l + ECART > LARGEUR:
-            x, y, haut = ECART, y + haut + ECART, 0
-        places.append([x, y, l, h])
-        x, haut = x + l + ECART, max(haut, h)
-    toile = np.zeros((y + haut + ECART, LARGEUR, 4), np.uint8)
-    for t, (x, y, l, h) in zip(images, places):
-        toile[y:y + h, x:x + l] = t
-    return Image.fromarray(toile), places
-
-
-def miroir_de(serie, autre):
-    """La série est-elle le miroir de l'autre, à un pixel près de côté, le même pour toutes ses images ? Le demi-pixel du
-    milieu de Bowser s'arrondit d'un côté ou de l'autre."""
-    if len(serie) != len(autre):
-        return False
-    ecarts = {a["x"] + b["x"] + b["l"] for a, b in zip(serie, autre)}
-    return len(ecarts) == 1 and abs(ecarts.pop()) <= 1 and all(
-        (a["image"], a["y"], a["ms"]) == (b["image"], b["y"], b["ms"]) and (a["miroir"] != b["miroir"] or a["symetrique"]) for a, b in zip(serie, autre))
-
-
 def main(sortie):
     cles = [(a, c) for a, (fichier, *_) in enumerate(A.ACTIONS) if fichier in NOMS for c in range(len(A.ACTIONS[a][3]))]
     oubliees = [f for f, *_ in A.ACTIONS if f not in NOMS and f != "00-calage"]   # 00 ne montre que le calage
@@ -164,62 +111,26 @@ def main(sortie):
         raise SystemExit(f"sans nom : {oubliees}")
     with Pool() as p:
         jouees = dict(p.map(jouer, sorted(cles, key=lambda k: -len(A.ACTIONS[k[0]][3][k[1]][2])), chunksize=1))
-    ou, rangs, images, faites, boucles, debouts = sprites(), {}, [], {}, {}, set()
+    images, faites, boucles, debouts = Images(sprites(PLANCHE, os.path.join(ICI, "possibilites.json"))), {}, {}, set()
     for a, (fichier, _, mode, cases) in enumerate(A.ACTIONS):
         if fichier not in NOMS:
             continue
         nom, noms = series(fichier, cases)
         longueurs = [len(jouees[a, c]) for c in range(len(cases))]
-        faites[nom] = {}
+        faites[nom], boucles[nom] = {}, {}
         for c, (serie, (debuts, tour)) in enumerate(zip(noms, A.rythme(fichier, [k for k, *_ in cases], longueurs))):
-            poses = []
-            for (t, x, y), debut, fin in zip(jouees[a, c], debuts, debuts[1:] + [tour]):
-                t, dx, dy = rogner(t)
-                cle, retournee = cle_de(t), cle_de(t[:, ::-1])
-                if cle not in rangs and retournee not in rangs:
-                    # rangée comme la planche la dessine, sinon comme l'aperçu la joue
-                    k = retournee if cle not in ou and retournee in ou else cle
-                    rangs[k] = len(images)
-                    images.append((ou.get(k), t if k == cle else t[:, ::-1]))
-                k = cle if cle in rangs else retournee
-                poses.append({"image": rangs[k], "x": math.floor(x + dx + 0.5), "y": math.floor(y + dy + 0.5), "l": t.shape[1], "h": t.shape[0],
-                              "ms": fin - debut, "miroir": k != cle, "symetrique": cle == retournee})
-            faites[nom][serie] = poses
+            faites[nom][serie] = [images.pose(t, x, y, fin - debut) for (t, x, y), debut, fin in zip(jouees[a, c], debuts, debuts[1:] + [tour])]
             morceaux = cases[c][2]
-            boucles[nom, serie] = mode == "boucle" or any(m[4] == A.REMPLIR for m in morceaux)
+            boucles[nom][serie] = mode == "boucle" or any(m[4] == A.REMPLIR for m in morceaux)
             if morceaux[0][0] == A.R(1, 9):
                 debouts.add((nom, serie))
     caler(faites, debouts)
     animations = {}
     for fichier, titre, *_ in A.ACTIONS:
-        if fichier not in NOMS:
-            continue
-        nom = NOMS[fichier] if isinstance(NOMS[fichier], str) else NOMS[fichier][0]
-        ecrites = {}
-        for serie, poses in faites[nom].items():
-            debut, _, d = serie.rpartition("_")
-            droite = f"{debut}_{MIROIR[d]}" if debut and d in MIROIR else MIROIR.get(d)
-            if droite in faites[nom] and miroir_de(poses, faites[nom][droite]):
-                ecrites[serie] = {"miroir": droite}
-            else:
-                ecrites[serie] = {"boucle": boucles[nom, serie], "poses": [[p["image"], p["x"], p["y"], p["ms"], *([1] if p["miroir"] else [])] for p in poses]}
-        animations[nom] = {"apercu": fichier, "titre": titre, "series": ecrites}
-    feuille, places = atelier([t for rect, t in images if rect is None])
-    restent = iter(places)
-    rects = [rect or [*next(restent), 1] for rect, _ in images]
-    feuille.save(os.path.join(sortie, "bowser-overworld-atelier.png"), optimize=True)
-    with open(os.path.join(sortie, "bowser-overworld.json"), "w") as f:
-        serre = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
-        f.write('{\n    "personnage": "bowser",\n    "planches": ["bowser-overworld.png", "bowser-overworld-atelier.png"],\n    "images": [\n')
-        f.write(",\n".join("        " + ",".join(serre(r) for r in rects[k:k + 8]) for k in range(0, len(rects), 8)))
-        f.write('\n    ],\n    "animations": {\n')
-        f.write(",\n".join(f'        "{nom}": {{"apercu": {serre(d["apercu"])}, "titre": {serre(d["titre"])}, "series": {{\n'
-                           + ",\n".join(f'            "{s}": {serre(v)}' for s, v in d["series"].items()) + "\n        }}"
-                           for nom, d in animations.items()))
-        f.write("\n    }\n}\n")
-    toutes = [v for d in animations.values() for v in d["series"].values()]
-    print(f"{len(animations)} animations, {len(toutes)} séries dont {sum('miroir' in v for v in toutes)} miroirs, "
-          f"{len(images)} images dont {len(places)} à l'atelier, pour {sum(len(s) for s in jouees.values())} jouées")
+        if fichier in NOMS:
+            nom = NOMS[fichier] if isinstance(NOMS[fichier], str) else NOMS[fichier][0]
+            animations[nom] = {"apercu": fichier, "titre": titre, "series": ecrire_series(faites[nom], boucles[nom])}
+    ecrire(sortie, "bowser", "bowser-overworld", "bowser-overworld", images, animations)
 
 
 if __name__ == "__main__":

@@ -453,6 +453,13 @@ def mesure(faite, vraie):
 MIROIR = {"g": "d", "hg": "hd", "bg": "bd"}   # les deux planches dessinent la gauche en miroir exact de la droite
 
 
+def apprendre():
+    """Les huit poses debout, Dark Bowser et le classique calés l'un sur l'autre, et les couleurs qu'elles et le coup de poing de dos apprennent."""
+    debout = [paire(lire(NEUF, "g23", k), lire(ONZE, "b001_09", k)) for k in range(1, 9)]
+    poing = [paire(lire(NEUF, a, i), lire(ONZE, b, i)) for a, b, n in POING for i in range(1, n + 1)]
+    return debout, table(debout + poing)
+
+
 def marcher(votes, debout):
     """La marche du classique dans les huit directions, seize frames chacune, aux couleurs de Dark Bowser."""
     marche = {}
@@ -498,9 +505,7 @@ def planche(chemin, images):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    debout = [paire(lire(NEUF, "g23", k), lire(ONZE, "b001_09", k)) for k in range(1, 9)]
-    poing = [paire(lire(NEUF, a, i), lire(ONZE, b, i)) for a, b, n in POING for i in range(1, n + 1)]
-    votes = table(debout + poing)
+    debout, votes = apprendre()
     marche = marcher(votes, debout)
     ordre = [*range(1, 12), 13, 12, 14, 15, 16]   # la planche 9 range les frames 12 et 13 dans l'ordre inverse
     notes = np.array([mesure(marche["h"][j - 1], lire(NEUF, "g24a", i + 1)) for i, j in enumerate(ordre)])
