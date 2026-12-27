@@ -5,7 +5,7 @@ Dark Bowser, et à [la planche 11](../bowser-overworld/explications.md) pour le 
 
 - **Une seule direction** : de trois quarts face, vers la gauche (bg) ; vers la droite (bd), c'est son miroir. Les six autres seraient à créer.
 - **Mêmes couleurs, même taille que la planche 9** ; seul le trait change, noir ici : l'aperçu prend celui de la planche 9.
-- **Pose neutre** : la garde (01). 🟢 l'action en part, ou y revient, directement ; 🔴 la planche n'a pas ce qui l'y relie. De la pose debout de
+- **Pose neutre** : la garde (01). 🟢 l'action en part, ou y revient, directement ; 🟡 d'un coup, en une image ; 🔴 la planche n'a pas ce qui l'y relie. De la pose debout de
   la planche 9 (05) à la garde, 🔴 : il s'y tient autrement, et aucune image ne passe de l'une à l'autre.
 
 ## Ce que Dark Bowser ne sait pas encore faire
@@ -44,7 +44,7 @@ Dark Bowser, et à [la planche 11](../bowser-overworld/explications.md) pour le 
 - il a déjà : rugir sur place (10, 16)
 - le classique a : la rage, de profil (30)
 - il manque : le passage de la garde aux poings serrés, en une image
-- pose neutre : au début 🟢, à la fin 🟢
+- pose neutre : au début 🟡, d'un coup, en une image ; à la fin 🟢
 
 ### 05 — Abat ses griffes des deux mains, armées derrière la tête
 

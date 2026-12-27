@@ -1852,6 +1852,22 @@ describe('Mario (planche 10, L-0037)', () => {
         expect(fautes).toEqual([]);
     });
 
+    it('aucune case ne coupe un sprite : rien ne passe d’une case à sa voisine, hors les gants de s_accroupit, qui se touchent sur la planche', () => {
+        const plein = (x, y) => ![VERT, MAUVE, JAUNE].includes(couleur(x, y));
+        const coupes = new Set();
+        for (const { nom, grilles } of recette.animations) {
+            grilles.flatMap(cellules).forEach((c, k) => {
+                // un sprite coupé a, de part et d'autre du bord, deux pixels pleins qui se touchent, même en diagonale
+                const passe = (dedans, dehors) => dedans.some(([x, y], i) => plein(x, y) && [i - 1, i, i + 1].some((j) => dehors[j] && plein(...dehors[j])));
+                const colonne = (x) => Array.from({ length: c.hauteur }, (_, i) => [x, c.y + i]);
+                const rang = (y) => Array.from({ length: c.largeur }, (_, i) => [c.x + i, y]);
+                const bords = [[colonne(c.x), colonne(c.x - 1)], [colonne(c.x + c.largeur - 1), colonne(c.x + c.largeur)], [rang(c.y), rang(c.y - 1)], [rang(c.y + c.hauteur - 1), rang(c.y + c.hauteur)]];
+                if (bords.some(([dedans, dehors]) => passe(dedans, dehors))) coupes.add(`${nom} ${k + 1}`);
+            });
+        }
+        expect([...coupes]).toEqual(['s_accroupit 3', 's_accroupit 4']);
+    });
+
     it('chaque pixel de la planche tombe dans une seule case, hors des lignes et des deux textes', () => {
         const couverture = new Uint8Array(sa.largeur * sa.hauteur);
         for (const c of recette.animations.flatMap((a) => a.grilles.flatMap(cellules))) {

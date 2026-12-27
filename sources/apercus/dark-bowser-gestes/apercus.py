@@ -24,10 +24,10 @@ PLANCHE[(PLANCHE == (0, 0, 0, 255)).all(-1)] = (*TRAIT, 255)
 
 # Par section de la planche, sa dernière rangée et l'abscisse du bord gauche de Bowser en garde dans une case : les images que deux
 # sections partagent le donnent, au pixel près ; dans la dernière, sans image commune, c'est sa masse qui se cale sur celle de la garde.
-AXES = [(10, 8), (24, 22), (46, 17), (49, 4)]
+AXES = [(10, 8), (24, 21), (46, 17), (49, 4)]
 # De combien de px le bas d'une rangée passe sous ses pieds : couché, le bras le plus proche de nous descend plus bas qu'eux ; la
 # boule à pics, seule dans sa rangée, flotte au-dessus.
-SOLS = {"p20": -4, "p43": 5, "p44": 5, "p45": 5, "p46": 2}
+SOLS = {"p20": -4, "p43": 5, "p44": 5, "p45": 4, "p46": 2}
 
 
 def rangee(nom):
@@ -108,7 +108,8 @@ PAGE = {
     "15": ("aspirer et souffler en flottant (08), rugir sur ses jambes (16)", "le souffle de feu, huit directions (06)", "le feu : celui d'`assets/flammes` s'y pose"),
     "16": ("rugir sur ses jambes, dans les huit directions (16)", "se tourner et crier (35)", "rien"),
 }
-SANS_NEUTRE = {"10": "🔴 ni au début ni à la fin", "12": "🔴 ni au début ni à la fin"}
+# La garde encadre les autres : leur première et leur dernière image à elles en changent la silhouette de 13 % au plus, 20 en 05, comme la marche de Mario en partant.
+NEUTRES = {"01": "c'est elle", "04": "au début 🟡, d'un coup, en une image ; à la fin 🟢", "10": "🔴 ni au début ni à la fin", "12": "🔴 ni au début ni à la fin"}
 
 
 def ecrire_page(dossier):
@@ -119,14 +120,14 @@ def ecrire_page(dossier):
                    "Dark Bowser, et à [la planche 11](../bowser-overworld/explications.md) pour le Bowser classique.\n\n"
                    "- **Une seule direction** : de trois quarts face, vers la gauche (bg) ; vers la droite (bd), c'est son miroir. Les six autres seraient à créer.\n"
                    "- **Mêmes couleurs, même taille que la planche 9** ; seul le trait change, noir ici : l'aperçu prend celui de la planche 9.\n"
-                   "- **Pose neutre** : la garde (01). 🟢 l'action en part, ou y revient, directement ; 🔴 la planche n'a pas ce qui l'y relie. De la pose debout de\n"
+                   "- **Pose neutre** : la garde (01). 🟢 l'action en part, ou y revient, directement ; 🟡 d'un coup, en une image ; 🔴 la planche n'a pas ce qui l'y relie. De la pose debout de\n"
                    "  la planche 9 (05) à la garde, 🔴 : il s'y tient autrement, et aucune image ne passe de l'une à l'autre.\n")
         for k, (fichier, titre, *_) in enumerate(ACTIONS):
             numero = fichier[:2]
             if numero in ("01", "13"):
                 page.write(f"\n## {NEUF if k == 0 else AUTREMENT}\n")
             deja, classique, manque = PAGE[numero]
-            neutre = "c'est elle" if numero == "01" else SANS_NEUTRE.get(numero, "au début 🟢, à la fin 🟢")
+            neutre = NEUTRES.get(numero, "au début 🟢, à la fin 🟢")
             page.write(f"\n### {numero} — {titre}\n\n![{titre}]({fichier}.gif)\n\n"
                        f"- il a déjà : {deja}\n- le classique a : {classique}\n- il manque : {manque}\n- pose neutre : {neutre}\n")
         page.write("\n## Ses effets, pas encore extraits non plus\n\n"
