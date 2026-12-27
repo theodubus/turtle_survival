@@ -1770,6 +1770,55 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
     });
 });
 
+describe('les gestes de combat de Dark Bowser (planche 12, L-0037)', () => {
+    const DOSSIER = join(PLANCHES, '..', 'apercus', 'dark-bowser-gestes');
+    const recette = JSON.parse(readFileSync(join(DOSSIER, 'possibilites.json'), 'utf8'));
+    const sa = lirePng(planche('dark-bowser-combat.png'));
+
+    it('la recette d’aperçu donne les 49 rangées de poses de la planche, 401 images', () => {
+        const animations = extraireRecette(recette, () => sa);
+        expect(animations.map((a) => a.animation.nom)).toEqual(Array.from({ length: 49 }, (_, k) => `p${String(k + 1).padStart(2, '0')}`));
+        expect(animations.reduce((n, a) => n + a.frames.length, 0)).toBe(401);
+    });
+
+    it('ses cases ne coupent aucun sprite, et chaque pixel des poses tombe dans une seule', () => {
+        const fond = couleurDeFond(sa);
+        const plein = (x, y) => pixel(sa, x, y).some((v, i) => v !== fond[i]);
+        const couverture = new Uint8Array(sa.largeur * sa.hauteur);
+        const touche = new Set();
+        for (const { nom, grilles } of recette.animations) {
+            for (const c of grilles.flatMap(cellules)) {
+                for (let x = c.x; x < c.x + c.largeur; x++) {
+                    if (plein(x, c.y) || plein(x, c.y + c.hauteur - 1)) touche.add(`${nom} (${c.x}, ${c.y})`);
+                    for (let y = c.y; y < c.y + c.hauteur; y++) couverture[y * sa.largeur + x] += 1;
+                }
+                for (let y = c.y; y < c.y + c.hauteur; y++) if (plein(c.x, y) || plein(c.x + c.largeur - 1, y)) touche.add(`${nom} (${c.x}, ${c.y})`);
+            }
+        }
+        expect([...touche]).toEqual([]);
+        // les effets, en bas à droite, sont sur la page des flammes
+        let hors = 0;
+        let deux = 0;
+        for (let y = 0; y < sa.hauteur; y++) {
+            for (let x = 0; x < sa.largeur; x++) {
+                if ((x >= 1400 && y >= 2700) || !plein(x, y)) continue;
+                const n = couverture[y * sa.largeur + x];
+                if (n === 0) hors += 1;
+                if (n > 1) deux += 1;
+            }
+        }
+        expect([hors, deux]).toEqual([0, 0]);
+    });
+
+    it('la page montre tous ses aperçus, une fois, dans l’ordre, puis les effets ; aucun plus large que sa colonne (C-0025, D-0114)', () => {
+        const gifs = readdirSync(DOSSIER).filter((f) => f.endsWith('.gif')).sort();
+        const montres = [...readFileSync(join(DOSSIER, 'README.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
+        expect(gifs).not.toEqual([]);
+        expect(montres).toEqual([...gifs, '../dark-bowser-combat/06-les-autres-effets.gif']);
+        expect(gifs.filter((f) => readFileSync(join(DOSSIER, f)).readUInt16LE(6) > 720)).toEqual([]);
+    });
+});
+
 describe('la page des flammes, refaite avec le seul jet retenu (D-0182)', () => {
     const FLAMMES = join(PLANCHES, '..', 'apercus', 'flammes');
     const lire = (nom) => lireGif(readFileSync(join(FLAMMES, `${nom}.gif`)));
