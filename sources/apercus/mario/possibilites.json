@@ -1,0 +1,293 @@
+{
+    "planche": "../../planches/mario-overworld.png",
+    "animations": [
+        {"nom": "debout", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 11, "largeur": 42, "hauteur": 40, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "saute_monte", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 63, "largeur": 42, "hauteur": 40, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "saute_retombe", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 115, "largeur": 42, "hauteur": 40, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "marche", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 167, "largeur": 42, "hauteur": 40, "colonnes": 8, "lignes": 8, "pasY": 41}
+        ]},
+        {"nom": "court", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 506, "largeur": 42, "hauteur": 40, "colonnes": 13, "lignes": 8, "pasY": 41}
+        ]},
+        {"nom": "marteau_frappe", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 845, "largeur": 76, "hauteur": 67, "colonnes": 4, "lignes": 8, "pasY": 68}
+        ]},
+        {"nom": "marteau_touche", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 315, "y": 845, "largeur": 76, "hauteur": 67, "colonnes": 1, "lignes": 8, "pasY": 68}
+        ]},
+        {"nom": "marteau_tenu", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "fond": [179, 125, 206, 255], "grilles": [
+                {"x": 391, "y": 845, "largeur": 76, "hauteur": 67, "colonnes": 2, "lignes": 8, "pasY": 68}
+        ]},
+        {"nom": "marteau_brandi", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "fond": [179, 125, 206, 255], "grilles": [
+                {"x": 544, "y": 845, "largeur": 76, "hauteur": 67, "colonnes": 2, "lignes": 8, "pasY": 68}
+        ]},
+        {"nom": "gonfle_1", "grilles": [
+                {"x": 10, "y": 1400, "largeur": 36, "hauteur": 40, "colonnes": 16, "lignes": 1}
+        ]},
+        {"nom": "gonfle_2", "grilles": [
+                {"x": 10, "y": 1441, "largeur": 36, "hauteur": 40, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "gros_debout", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 1493, "largeur": 40, "hauteur": 40, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "gros_marche", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 1545, "largeur": 40, "hauteur": 40, "colonnes": 14, "lignes": 8, "pasY": 41}
+        ]},
+        {"nom": "gros_crache", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 1884, "largeur": 66, "hauteur": 41, "colonnes": 3, "lignes": 8, "pasY": 42}
+        ]},
+        {"nom": "eau", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 330, "y": 1884, "largeur": 29, "hauteur": 24, "colonnes": 5, "lignes": 8, "pasY": 25}
+        ]},
+        {"nom": "eau_eclate", "grilles": [
+                {"x": 330, "y": 2095, "largeur": 29, "hauteur": 24, "colonnes": 5, "lignes": 1}
+        ]},
+        {"nom": "sursaut_bras_ecartes", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 2231, "largeur": 44, "hauteur": 43, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "sursaut_bascule", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 392, "y": 2230, "largeur": 45, "hauteur": 44, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "hoche_la_tete", "directions": ["h", "d", "b", "g"], "grilles": [
+                {"x": 10, "y": 2286, "largeur": 38, "hauteur": 40, "colonnes": 5, "lignes": 4, "pasY": 41}
+        ]},
+        {"nom": "secoue_la_tete", "directions": ["h", "d", "b", "g"], "grilles": [
+                {"x": 287, "y": 2286, "largeur": 32, "hauteur": 40, "colonnes": 8, "lignes": 4, "pasY": 41}
+        ]},
+        {"nom": "tourne", "grilles": [
+                {"x": 10, "y": 2461, "largeur": 48, "hauteur": 48, "colonnes": 11, "lignes": 1}
+        ]},
+        {"nom": "poing_leve", "grilles": [
+                {"x": 539, "y": 2461, "largeur": 48, "hauteur": 48, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "se_met_en_garde", "directions": ["h", "d", "b", "g"], "grilles": [
+                {"x": 10, "y": 2521, "largeur": 38, "hauteur": 43, "colonnes": 3, "lignes": 4, "pasY": 44}
+        ]},
+        {"nom": "parle", "directions": ["h", "d", "b", "g"], "grilles": [
+                {"x": 216, "y": 2521, "largeur": 40, "hauteur": 40, "colonnes": 12, "lignes": 4, "pasY": 41}
+        ]},
+        {"nom": "leve_les_yeux", "directions": ["d", "g"], "grilles": [
+                {"x": 10, "y": 2708, "largeur": 36, "hauteur": 40, "colonnes": 1, "lignes": 2, "pasY": 41}
+        ]},
+        {"nom": "parle_en_l_air", "directions": ["d", "g"], "grilles": [
+                {"x": 47, "y": 2708, "largeur": 36, "hauteur": 40, "colonnes": 12, "lignes": 2, "pasY": 41}
+        ]},
+        {"nom": "panique_h", "grilles": [
+                {"x": 10, "y": 2801, "largeur": 40, "hauteur": 43, "colonnes": 11, "lignes": 1}
+        ]},
+        {"nom": "panique_d", "grilles": [
+                {"x": 10, "y": 2845, "largeur": 40, "hauteur": 43, "colonnes": 12, "lignes": 1}
+        ]},
+        {"nom": "panique_b", "grilles": [
+                {"x": 10, "y": 2889, "largeur": 40, "hauteur": 43, "colonnes": 11, "lignes": 1}
+        ]},
+        {"nom": "panique_g", "grilles": [
+                {"x": 10, "y": 2933, "largeur": 40, "hauteur": 43, "colonnes": 12, "lignes": 1}
+        ]},
+        {"nom": "leve_la_tete", "directions": ["d", "g"], "grilles": [
+                {"x": 11, "y": 2988, "largeur": 40, "hauteur": 38, "colonnes": 3, "lignes": 2, "pasY": 39}
+        ]},
+        {"nom": "se_renverse", "directions": ["d", "g"], "grilles": [
+                {"x": 171, "y": 2988, "largeur": 40, "hauteur": 40, "colonnes": 4, "lignes": 2, "pasY": 41}
+        ]},
+        {"nom": "bascule_d", "grilles": [
+                {"x": 370, "y": 2988, "largeur": 36, "hauteur": 39, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "bascule_g", "grilles": [
+                {"x": 407, "y": 2988, "largeur": 36, "hauteur": 39, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "etale_d", "grilles": [
+                {"x": 481, "y": 2988, "largeur": 36, "hauteur": 24, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "etale_g", "grilles": [
+                {"x": 518, "y": 2988, "largeur": 36, "hauteur": 24, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "tombe", "directions": ["h", "d", "b", "g"], "grilles": [
+                {"x": 10, "y": 3081, "largeur": 38, "hauteur": 51, "colonnes": 4, "lignes": 4, "pasY": 52}
+        ]},
+        {"nom": "saute_de_joie", "directions": ["h", "d", "b", "g"], "grilles": [
+                {"x": 195, "y": 3081, "largeur": 40, "hauteur": 46, "colonnes": 14, "lignes": 4, "pasY": 47}
+        ]},
+        {"nom": "reflechit", "grilles": [
+                {"x": 10, "y": 3300, "largeur": 30, "hauteur": 40, "colonnes": 12, "lignes": 1}
+        ]},
+        {"nom": "s_accroupit", "grilles": [
+                {"x": 391, "y": 3300, "largeur": 34, "hauteur": 41, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "marteau_sur_l_epaule", "grilles": [
+                {"x": 555, "y": 3300, "largeur": 33, "hauteur": 40, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "fume_d", "grilles": [
+                {"x": 10, "y": 3353, "largeur": 60, "hauteur": 52, "colonnes": 10, "lignes": 2, "pasY": 53}
+        ]},
+        {"nom": "fume_g", "grilles": [
+                {"x": 10, "y": 3459, "largeur": 60, "hauteur": 52, "colonnes": 10, "lignes": 2, "pasY": 53}
+        ]},
+        {"nom": "tend_la_main", "grilles": [
+                {"x": 10, "y": 3576, "largeur": 29, "hauteur": 38, "colonnes": 5, "lignes": 1}
+        ]},
+        {"nom": "serre_la_main", "grilles": [
+                {"x": 10, "y": 3615, "largeur": 29, "hauteur": 38, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "rit", "grilles": [
+                {"x": 266, "y": 3576, "largeur": 34, "hauteur": 43, "colonnes": 16, "lignes": 1}
+        ]},
+        {"nom": "rit_fin", "grilles": [
+                {"x": 266, "y": 3620, "largeur": 34, "hauteur": 43, "colonnes": 3, "lignes": 1}
+        ]},
+        {"nom": "marche_penche", "grilles": [
+                {"x": 10, "y": 3675, "largeur": 32, "hauteur": 37, "colonnes": 10, "lignes": 1}
+        ]},
+        {"nom": "trebuche", "grilles": [
+                {"x": 362, "y": 3675, "largeur": 52, "hauteur": 35, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "glisse", "grilles": [
+                {"x": 571, "y": 3675, "largeur": 52, "hauteur": 35, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "reste_a_terre", "grilles": [
+                {"x": 624, "y": 3675, "largeur": 52, "hauteur": 35, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "emporte_d", "grilles": [
+                {"x": 10, "y": 3724, "largeur": 30, "hauteur": 39, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "emporte_g", "grilles": [
+                {"x": 41, "y": 3724, "largeur": 30, "hauteur": 39, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "assis_bras_en_l_air_d", "grilles": [
+                {"x": 110, "y": 3724, "largeur": 24, "hauteur": 40, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "assis_bras_en_l_air_g", "grilles": [
+                {"x": 135, "y": 3724, "largeur": 24, "hauteur": 40, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "electrocute", "grilles": [
+                {"x": 200, "y": 3724, "largeur": 40, "hauteur": 48, "colonnes": 3, "lignes": 1}
+        ]},
+        {"nom": "tend_l_oreille", "grilles": [
+                {"x": 362, "y": 3724, "largeur": 32, "hauteur": 43, "colonnes": 6, "lignes": 1}
+        ]},
+        {"nom": "ecoute", "fond": [179, 125, 206, 255], "grilles": [
+                {"x": 555, "y": 3724, "largeur": 32, "hauteur": 43, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "se_cambre_d", "grilles": [
+                {"x": 10, "y": 3784, "largeur": 42, "hauteur": 42, "colonnes": 13, "lignes": 2, "pasY": 43}
+        ]},
+        {"nom": "se_cambre_g", "grilles": [
+                {"x": 10, "y": 3870, "largeur": 42, "hauteur": 42, "colonnes": 13, "lignes": 2, "pasY": 43}
+        ]},
+        {"nom": "essouffle", "directions": ["d", "g"], "grilles": [
+                {"x": 10, "y": 3967, "largeur": 32, "hauteur": 38, "colonnes": 4, "lignes": 2, "pasY": 39}
+        ]},
+        {"nom": "couche", "grilles": [
+                {"x": 200, "y": 3967, "largeur": 40, "hauteur": 25, "colonnes": 3, "lignes": 3, "pasY": 26}
+        ]},
+        {"nom": "pousse_1", "grilles": [
+                {"x": 362, "y": 3967, "largeur": 31, "hauteur": 40, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "pousse_2", "grilles": [
+                {"x": 394, "y": 3967, "largeur": 31, "hauteur": 40, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "pousse_3", "grilles": [
+                {"x": 426, "y": 3967, "largeur": 31, "hauteur": 40, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "pousse_4", "grilles": [
+                {"x": 457, "y": 3967, "largeur": 31, "hauteur": 40, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "ramasse", "grilles": [
+                {"x": 526, "y": 3967, "largeur": 37, "hauteur": 43, "colonnes": 3, "lignes": 1}
+        ]},
+        {"nom": "ramasse_fin", "grilles": [
+                {"x": 638, "y": 3967, "largeur": 37, "hauteur": 43, "colonnes": 1, "lignes": 1}
+        ]},
+        {"nom": "boit_un_cafe", "grilles": [
+                {"x": 10, "y": 4056, "largeur": 32, "hauteur": 50, "colonnes": 7, "lignes": 1}
+        ]},
+        {"nom": "cafe_leve", "grilles": [
+                {"x": 235, "y": 4056, "largeur": 32, "hauteur": 50, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "boit_un_verre", "grilles": [
+                {"x": 331, "y": 4056, "largeur": 32, "hauteur": 51, "colonnes": 7, "lignes": 1}
+        ]},
+        {"nom": "verre_leve", "grilles": [
+                {"x": 556, "y": 4056, "largeur": 32, "hauteur": 51, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "tombe_la_tete_en_bas", "grilles": [
+                {"x": 10, "y": 4118, "largeur": 38, "hauteur": 46, "colonnes": 4, "lignes": 1}
+        ]},
+        {"nom": "minuscule", "grilles": [
+                {"x": 200, "y": 4118, "largeur": 17, "hauteur": 21, "colonnes": 16, "lignes": 1}
+        ]},
+        {"nom": "mini_debout", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 4176, "largeur": 32, "hauteur": 25, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "mini_saute_monte", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 4213, "largeur": 32, "hauteur": 25, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "mini_saute_retombe", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 4250, "largeur": 32, "hauteur": 25, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "mini_marche", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 4287, "largeur": 32, "hauteur": 25, "colonnes": 8, "lignes": 8, "pasY": 26}
+        ]},
+        {"nom": "mini_court", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 4506, "largeur": 38, "hauteur": 25, "colonnes": 13, "lignes": 8, "pasY": 26}
+        ]},
+        {"nom": "mini_marteau_frappe", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 4725, "largeur": 68, "hauteur": 57, "colonnes": 4, "lignes": 8, "pasY": 58}
+        ]},
+        {"nom": "mini_marteau_touche", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 283, "y": 4725, "largeur": 68, "hauteur": 57, "colonnes": 1, "lignes": 8, "pasY": 58}
+        ]},
+        {"nom": "mini_marteau_tenu", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "fond": [179, 125, 206, 255], "grilles": [
+                {"x": 351, "y": 4725, "largeur": 68, "hauteur": 57, "colonnes": 2, "lignes": 8, "pasY": 58}
+        ]},
+        {"nom": "mini_marteau_brandi", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "fond": [179, 125, 206, 255], "grilles": [
+                {"x": 488, "y": 4725, "largeur": 68, "hauteur": 57, "colonnes": 2, "lignes": 8, "pasY": 58}
+        ]},
+        {"nom": "mini_sursaut_bras_ecartes", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 5200, "largeur": 32, "hauteur": 25, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "mini_sursaut_bascule", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 315, "y": 5200, "largeur": 40, "hauteur": 25, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "mini_panique", "directions": ["h", "d", "b", "g"], "grilles": [
+                {"x": 10, "y": 5237, "largeur": 32, "hauteur": 25, "colonnes": 4, "lignes": 4, "pasY": 26}
+        ]},
+        {"nom": "mini_parle", "directions": ["d", "g"], "grilles": [
+                {"x": 183, "y": 5291, "largeur": 32, "hauteur": 24, "colonnes": 12, "lignes": 2, "pasY": 25}
+        ]},
+        {"nom": "mini_electrocute", "grilles": [
+                {"x": 607, "y": 5308, "largeur": 32, "hauteur": 32, "colonnes": 3, "lignes": 1}
+        ]},
+        {"nom": "mini_tourne", "grilles": [
+                {"x": 10, "y": 5352, "largeur": 40, "hauteur": 24, "colonnes": 11, "lignes": 1}
+        ]},
+        {"nom": "mini_poing_leve", "grilles": [
+                {"x": 451, "y": 5352, "largeur": 40, "hauteur": 24, "colonnes": 2, "lignes": 1}
+        ]},
+        {"nom": "carapace_debout", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 5388, "largeur": 36, "hauteur": 40, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "carapace_saute", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 5440, "largeur": 36, "hauteur": 40, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "carapace_rentre", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 5492, "largeur": 36, "hauteur": 40, "colonnes": 8, "lignes": 1}
+        ]},
+        {"nom": "carapace_marche", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+                {"x": 10, "y": 5544, "largeur": 36, "hauteur": 40, "colonnes": 8, "lignes": 8, "pasY": 41}
+        ]},
+        {"nom": "carapace_parle", "directions": ["d", "g"], "grilles": [
+                {"x": 10, "y": 5883, "largeur": 28, "hauteur": 40, "colonnes": 12, "lignes": 2, "pasY": 41}
+        ]},
+        {"nom": "carapace_poing_leve", "grilles": [
+                {"x": 398, "y": 5921, "largeur": 29, "hauteur": 43, "colonnes": 2, "lignes": 1}
+        ]}
+    ]
+}

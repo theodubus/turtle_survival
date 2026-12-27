@@ -7,8 +7,10 @@
 
 Une page à elle, dans `sources/apercus/`, faite par un script du dépôt (C-0018@a033b804) : une action par GIF, ses directions dedans.
 
+Faite le 27 décembre, dans `sources/apercus/mario/` (J-2026-12-27-D) : cinquante-quatre aperçus. Elle attend que l'humain dise quoi garder.
+
 ## Fait quand
 
-- [ ] les cases de la recette d'aperçu ne coupent aucun sprite, et chaque pixel de la planche tombe dans une seule ; un test le montre
-- [ ] chaque action complète de la planche a son aperçu, titré par ce qu'elle fait (C-0019@7975822a), et la page dit ce qui manque et les transitions vers la pose neutre (C-0020@a5d68929)
+- [x] les cases de la recette d'aperçu ne coupent aucun sprite, et chaque pixel de la planche tombe dans une seule ; un test le montre
+- [x] chaque action complète de la planche a son aperçu, titré par ce qu'elle fait (C-0019@7975822a), et la page dit ce qui manque et les transitions vers la pose neutre (C-0020@a5d68929)
 - [ ] l'humain a vu la page et dit quoi en garder

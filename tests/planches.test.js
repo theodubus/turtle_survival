@@ -1819,6 +1819,70 @@ describe('les gestes de combat de Dark Bowser (planche 12, L-0037)', () => {
     });
 });
 
+describe('Mario (planche 10, L-0037)', () => {
+    const DOSSIER = join(PLANCHES, '..', 'apercus', 'mario');
+    const recette = JSON.parse(readFileSync(join(DOSSIER, 'possibilites.json'), 'utf8'));
+    const sa = lirePng(planche('mario-overworld.png'));
+    // les deux fonds de la planche, le vert et le mauve des images à jouer en boucle, et ses lignes de séparation, jaunes
+    const de = (r, v, b) => (r << 16) | (v << 8) | b;
+    const [VERT, MAUVE, JAUNE] = [de(0, 174, 0), de(179, 125, 206), de(222, 214, 0)];
+    const couleur = (x, y) => { const o = (y * sa.largeur + x) * 4; return de(sa.pixels[o], sa.pixels[o + 1], sa.pixels[o + 2]); };
+
+    it('la recette d’aperçu donne ses 96 séries, 1 463 images, aucune vide', () => {
+        const animations = extraireRecette(recette, () => sa);
+        expect(animations).toHaveLength(96);
+        expect(animations.reduce((n, a) => n + a.frames.length, 0)).toBe(1463);
+        expect(animations.find((a) => a.animation.nom === 'marche').frames.map((f) => f.nom)).toEqual(nomsDesFrames(64, ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']));
+    });
+
+    it('chaque case n’a que son fond et Mario : aucune ligne de séparation, aucun autre fond', () => {
+        const fautes = [];
+        for (const { nom, fond, grilles } of recette.animations) {
+            const autre = fond ? VERT : MAUVE;
+            for (const c of grilles.flatMap(cellules)) {
+                // une ligne de séparation traverse toute la case ; le jaune des boutons de Mario, non
+                const ligne = (n, de1) => Array.from({ length: n }, (_, i) => de1(i)).every((v) => v === JAUNE);
+                for (let y = c.y; y < c.y + c.hauteur; y++) {
+                    if (ligne(c.largeur, (i) => couleur(c.x + i, y))) fautes.push(`${nom} (${c.x}, ${y}) : une ligne`);
+                    for (let x = c.x; x < c.x + c.largeur; x++) if (couleur(x, y) === autre) fautes.push(`${nom} (${x}, ${y}) : l’autre fond`);
+                }
+                for (let x = c.x; x < c.x + c.largeur; x++) if (ligne(c.hauteur, (i) => couleur(x, c.y + i))) fautes.push(`${nom} (${x}, ${c.y}) : une ligne`);
+            }
+        }
+        expect(fautes).toEqual([]);
+    });
+
+    it('chaque pixel de la planche tombe dans une seule case, hors des lignes et des deux textes', () => {
+        const couverture = new Uint8Array(sa.largeur * sa.hauteur);
+        for (const c of recette.animations.flatMap((a) => a.grilles.flatMap(cellules))) {
+            for (let y = c.y; y < c.y + c.hauteur; y++) for (let x = c.x; x < c.x + c.largeur; x++) couverture[y * sa.largeur + x] += 1;
+        }
+        // le mode d'emploi des couleurs, en haut, et les crédits, en bas à droite
+        const texte = (x, y) => (y < 60 && x >= 380) || (y >= 5890 && x >= 490);
+        let hors = 0;
+        let deux = 0;
+        for (let y = 0; y < sa.hauteur; y++) {
+            for (let x = 0; x < sa.largeur; x++) {
+                const v = couleur(x, y);
+                if (v === VERT || v === MAUVE || texte(x, y)) continue;
+                const n = couverture[y * sa.largeur + x];
+                if (n === 0 && v !== JAUNE) hors += 1;
+                if (n > 1) deux += 1;
+            }
+        }
+        expect([hors, deux]).toEqual([0, 0]);
+    });
+
+    it('la page montre tous ses aperçus, une fois, dans l’ordre ; aucun plus large que sa colonne (C-0025, D-0114)', () => {
+        const gifs = readdirSync(DOSSIER).filter((f) => f.endsWith('.gif')).sort();
+        const montres = [...readFileSync(join(DOSSIER, 'README.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
+        expect(gifs).not.toEqual([]);
+        expect(montres).toEqual(gifs);
+        expect(gifs.map((f) => Number(f.slice(0, 2)))).toEqual(gifs.map((_, i) => i + 1));
+        expect(gifs.filter((f) => readFileSync(join(DOSSIER, f)).readUInt16LE(6) > 720)).toEqual([]);
+    });
+});
+
 describe('la page des flammes, refaite avec le seul jet retenu (D-0182)', () => {
     const FLAMMES = join(PLANCHES, '..', 'apercus', 'flammes');
     const lire = (nom) => lireGif(readFileSync(join(FLAMMES, `${nom}.gif`)));
