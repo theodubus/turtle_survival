@@ -1782,8 +1782,13 @@ describe('les gestes de combat de Dark Bowser (planche 12, L-0037)', () => {
     });
 
     it('ses cases ne coupent aucun sprite, et chaque pixel des poses tombe dans une seule', () => {
+        const p = sa.pixels;
         const fond = couleurDeFond(sa);
-        const plein = (x, y) => pixel(sa, x, y).some((v, i) => v !== fond[i]);
+        // lu sans créer de tableau : quinze millions de pixels
+        const plein = (x, y) => {
+            const o = (y * sa.largeur + x) * 4;
+            return p[o] !== fond[0] || p[o + 1] !== fond[1] || p[o + 2] !== fond[2] || p[o + 3] !== fond[3];
+        };
         const couverture = new Uint8Array(sa.largeur * sa.hauteur);
         const touche = new Set();
         for (const { nom, grilles } of recette.animations) {
