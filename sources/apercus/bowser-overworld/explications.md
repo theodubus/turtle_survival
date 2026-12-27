@@ -46,8 +46,9 @@ frame, le rythme validé en D-0114 ; de profil, 100 ms. En bd et bg, la frame 6 
 bras de devant au plus loin derrière lui, est tenue deux frames, 80 ms : jouée une seule, 60 ms,
 elle passait comme un éclair, le glitch d'une frame que l'humain y voyait (D-0121, D-0122) ; en hd et
 hg, de même, la frame 2, le bras levé (D-0137). Dans
-06, les huit cases durent le même temps, et reviennent ensemble à la pose debout : leurs frames
-vont de 80 à 100 ms (D-0119), de 60 à 80 en b, qui en a plus (D-0134). Aucune image du GIF ne dure moins de 20 ms : les
+06, les huit cases durent le même temps, et reviennent ensemble à la pose debout (D-0119) ; elles ouvrent aussi
+la gueule ensemble, à 1 360 ms, et la referment ensemble, à 1 840 (D-0186). Leurs frames vont de 60 à 100 ms, de 120 en
+d et g quand la gueule se referme, où elles sont moins nombreuses. Aucune image du GIF ne dure moins de 20 ms : les
 navigateurs jouent à 100 ms une image de 10 ms (D-0116).
 
 En 05, chaque image est où la planche la met, sur la grille de 115 × 81 px où elle range tout le coup : un

@@ -1,6 +1,6 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-26T15:52:05Z · branche : claude/vibrant-goodall-ykceer · chaîne : 0
+> écrite : 2026-12-27T10:31:10Z · branche : claude/pensive-ptolemy-nqtzml · chaîne : 0
 
-Ce qui attend : la réponse de l'humain sur la page des flammes : Dark Bowser sur ses pieds (16 et 17), sa corne sans trait noir, la première boule de 11, et les flammes extraites, 13 et 14 (T-0086) ; puis la planche 9 (T-0065). La pull request de claude/vibrant-goodall-ykceer est à fusionner par la session qui écrit ceci, dès sa CI verte.
+Ce qui attend : la réponse de l'humain sur trois points (D-0186) : la page des flammes, où seuls 13 et 14 ont changé (T-0086) ; la page de la planche 9, et quoi en extraire (T-0065) ; la planche suivante, la 10, Mario, ou les poses de combat de Dark Bowser. La pull request de claude/pensive-ptolemy-nqtzml est à fusionner par la session qui écrit ceci, dès sa CI verte.

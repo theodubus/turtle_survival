@@ -1,11 +1,8 @@
 # Les flammes des deux Bowser
 
-**À dire** :
+**À dire** : si toute la page va, pour finir.
 
-1. **Dark Bowser sur ses pieds** (16 et 17, nouveaux) : il crache le même feu, dans les huit directions. Va-t-il ?
-2. **Le trait noir derrière sa corne** (08, 10, 14, 16 et 17) : il coupait la tempe du cou quand il lève la tête, et une ligne sombre bordait la corne tant qu'il crache. Les deux sont partis. Est-ce bon ?
-3. **La première boule de feu** (11) : elle ne part plus toute seule en bas. Tous les souffles s'ouvrent maintenant en éventail, la première boule tout droit, le geyser (15) aussi. Est-ce bon ?
-4. **Le souffle extrait** (13 et 14) : le lance-flammes sans fumée, pour Bowser et pour Dark Bowser. Va-t-il ?
+Un seul changement depuis le 26 décembre : dans 13 et 14, le feu part maintenant au même instant dans les huit directions. Vers le bas, il partait 120 à 180 ms avant les autres. Dans 09, 10 et 17, il partait déjà partout ensemble.
 
 ## De près : 07 et 08
 
@@ -45,7 +42,7 @@ Ses boules les plus vieilles passent derrière celles de l'autre.
 ## Extraites, comme le jeu les dessinera : 13 à 15
 
 Filmées dans un navigateur, avec le code du jeu (`flammes.js`) : les boules et les réglages des aperçus, un autre hasard, comme d'un souffle à l'autre en jeu.
-Bowser vient d'`assets/bowser`, et ouvre la gueule un peu plus tôt ou un peu plus tard selon la direction. Dark Bowser, pas encore extrait, vient des frames de
+Bowser vient d'`assets/bowser`, et ouvre la gueule au même instant dans les huit directions. Dark Bowser, pas encore extrait, vient des frames de
 la planche 9, au même rythme que lui.
 
 ### 13 — Bowser

@@ -18,7 +18,7 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. Les flammes (L-0036) : la page, `sources/apercus/flammes/README.md`, montre ses derniers retours (D-0185, J-2026-12-26-E). Il dit si vont : Dark Bowser sur ses pieds, 16 et 17 ;
-   sa corne sans trait noir ; la première boule de 11 ; les flammes extraites, 13 et 14 (T-0086). L-0036 se clôt alors.
+1. Les flammes (L-0036) : la page, `sources/apercus/flammes/README.md`, attend son dernier mot (D-0186, J-2026-12-27-A) ; seuls 13 et 14 ont changé (T-0100). S'il dit que tout va, L-0036 se clôt (T-0086).
 2. La planche 9 : il répondra ensuite sur toute sa page (D-0149), et dira quoi en extraire (T-0065) ; L-0032 se clôt alors.
 3. L'extraction de ce qu'il choisit de la planche 9 (L-0031), à la façon d'ADR-0009.
+4. La planche suivante : il choisit entre la 10, Mario, et les poses de combat de Dark Bowser (`dark-bowser-combat.png`) (J-2026-12-27-A).

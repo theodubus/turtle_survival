@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0186-flammes-le-crachat-vers-le-bas-de-bowser-classique.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-27"
+canal = "conversation"
+citation = "Reprends\nIgnore le quota hebdo pour cette session \n\nUn tout petit retour sur la page des flammes, j'ai l'impression que pour bowser classique (et peut etre les autres mais j'ai surtout l'impression pour bowser classique), version 8 directions que le crachat flamme \"bas\" part avant les autres, c'est une impression ou c'est avéré ?\n\nSinon remontre moi la page des flammes et planche 9, normalement j'ai plus rien à en dire mais je veux faire un dernier check \n\nPuis montre moi les planches suivantes qu'on a pas encore faites pour que je décide laquelle traiter ensuite"
+empreinte = "sha256:24e2d4807de317c27ab6d4ed442291b5db108cb823d47f7947844bce9bb5f600"
