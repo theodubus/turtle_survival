@@ -87,10 +87,11 @@ describe('Dark Bowser, la planche 9 en une feuille et une table (ADR-0009)', () 
             const { boucle, duree, poses } = serieDe(table, nom, serie);
             const { pire, couleur } = comparer(jouer(dark, nom, serie), vues, boucle);
             expect([pire, couleur], `${nom} ${serie}, contre la case ${i + 1} de l'aperçu`).toEqual([0, 0]);
-            // chaque image dure ce qu'elle dure dans l'aperçu : la dernière d'une action, que le GIF tient plus longtemps, à part
-            const durees = poses.map(([, , , ms]) => ms);
-            const jouees = boucle ? vues.map((_, k) => durees[k % durees.length]) : durees.slice(0, -1);
-            if (poses.length > 1) expect(vues.map((v) => v.duree).slice(0, jouees.length - (boucle ? 1 : 0)), `${nom} ${serie}`).toEqual(boucle ? jouees.slice(0, -1) : jouees);
+            // chaque image dure ce qu'elle dure dans l'aperçu ; la dernière d'une action s'y tient plus longtemps, celle d'une boucle non
+            const [durees, reelles] = [poses.map(([, , , ms]) => ms), vues.map((v) => v.duree)];
+            const tenue = boucle ? 0 : 1;
+            expect(reelles.slice(0, reelles.length - tenue), `${nom} ${serie}`).toEqual(durees.slice(0, durees.length - tenue));
+            if (tenue) expect(reelles.at(-1), `${nom} ${serie}, tenue à la fin`).toBeGreaterThan(durees.at(-1));
             expect(duree, `${nom} ${serie}`).toBe(durees.reduce((t, ms) => t + ms, 0));
         });
     }, 60_000);

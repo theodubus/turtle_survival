@@ -22,7 +22,8 @@ Les flammes supposent déjà une place. `assets/flammes` compte d'où sort le fe
   la fin, qui sont au sol, et il part 3 px plus haut que quand il flotte. Trois pixels se voient moins en l'air que sous ses pieds.
 - **La petite boule**, sans jumelle, touche le sol par sa pique la plus basse, comme la grosse.
 - **La gauche** est le miroir exact de la droite quand elle en a les images. Chez le classique, la marche et la culbute vers la gauche s'en écartent de 1 à 4 px, comme dans ses aperçus validés.
-- **Une même action porte le même nom** chez les deux, ses séries aussi : `marche`, `debout`, `culbute`, `boule_a_pics`, `coup_de_poing` et son `sur_place_<direction>`.
+- **Une même action porte le même nom** chez les deux, ses séries aussi : `marche`, `debout`, `culbute`, `coup_de_poing` et son `sur_place_<direction>`. `boule_a_pics` aussi, mais le
+  classique n'y a que quatre directions, et Dark Bowser les huit.
 
 `sources/apercus/dark-bowser/recette.py` le fait (`ORDRE`, `SUR`, `CLASSIQUE`) ; ce qu'il a en commun avec la recette du classique est dans `sources/apercus/personnage.py`.
 
