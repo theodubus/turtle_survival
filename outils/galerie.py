@@ -195,7 +195,7 @@ def mosaique(nom):
         montree = next((c for c in dessinees if c == "b" or c.endswith("_b")), dessinees[0])
         poses = s[montree]["poses"]
         cases.append((animation, poses, sum(p[3] for p in poses) + (0 if s[montree]["boucle"] else 600)))
-        lien = f"../sources/apercus/{SOURCES[nom]}/{d['apercu']}.gif"
+        lien = os.path.normpath(f"../sources/apercus/{SOURCES[nom]}/{d['apercu']}.gif")   # son aperçu peut être sur une autre page
         noms = "" if list(s) == ["seule"] else " · " + ", ".join(f"`{c}`" for c in s)
         lignes.append(f"- [`{animation}`]({lien}){noms} : {d['titre'][0].lower() + d['titre'][1:]}")
     demi = max(max(-p[1], p[1] + images[p[0]].width) for _, ps, _ in cases for p in ps) + 2

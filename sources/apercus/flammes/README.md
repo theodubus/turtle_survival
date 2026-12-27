@@ -42,8 +42,7 @@ Ses boules les plus vieilles passent derrière celles de l'autre.
 ## Extraites, comme le jeu les dessinera : 13 à 15
 
 Filmées dans un navigateur, avec le code du jeu (`flammes.js`) : les boules et les réglages des aperçus, un autre hasard, comme d'un souffle à l'autre en jeu.
-Bowser vient d'`assets/bowser`, et ouvre la gueule au même instant dans les huit directions. Dark Bowser, pas encore extrait, vient des frames de
-la planche 9, au même rythme que lui.
+Bowser vient d'`assets/bowser`, et ouvre la gueule au même instant dans les huit directions. Dark Bowser vient d'`assets/dark_bowser`, au même rythme que lui.
 
 ### 13 — Bowser
 
@@ -63,6 +62,7 @@ rouge ; la fumée dit quand passer. Il n'entre pas encore dans le jeu.
 ## Dark Bowser sur ses pieds : 16 et 17
 
 Ses images sont celles de son rugissement sur ses jambes (16 de [la planche 9](../dark-bowser/README.md)) ; le feu est celui de 08 et 10.
+Dans `assets/dark_bowser`, il reste debout 80 ms de plus avant de se cabrer : il crache alors en même temps que Bowser.
 
 ### 16 — De près
 

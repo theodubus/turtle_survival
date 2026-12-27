@@ -74,7 +74,7 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 
 ### `dark_bowser`
 
-17 animations, 774 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html#dark_bowser).
+19 animations, 774 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html#dark_bowser).
 
 ![dark_bowser](dark_bowser.gif)
 
@@ -95,6 +95,8 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 - [`se_pose_puis_rugit`](../sources/apercus/dark-bowser/15-se-pose-puis-rugit.gif) : museau beige : se fait pousser les jambes, se pose, puis rugit, debout, de face (bonus : 11 puis 10)
 - [`rugit_sur_ses_jambes`](../sources/apercus/dark-bowser/16-rugit-sur-ses-jambes.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : la 09 avec des pieds : rugit sur ses jambes, dans les huit directions (se cabre, se jette en avant, rugit, revient)
 - [`marche`](../sources/apercus/dark-bowser/essai-marche-recoloree.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : marche, dans les huit directions : celle du Bowser classique, recolorée en Dark Bowser
+- [`souffle_de_feu`](../sources/apercus/flammes/17-dark-bowser-sur-ses-jambes-huit-directions.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : souffle du feu, sur ses jambes, dans les huit directions ; les flammes sont dans assets/flammes
+- [`souffle_de_feu_en_flottant`](../sources/apercus/flammes/14-extrait-dark-bowser.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : museau beige : souffle du feu en flottant, dans les huit directions ; les flammes sont dans assets/flammes
 
 ## Les flammes des deux Bowser
 

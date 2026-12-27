@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0039 — Lot — Dark Bowser crache du feu depuis assets, au rythme validé
 
-> statut : ouvert · origine : J-2026-12-27-H · lu : backlog@ee4f3290 · après : T-0105
+> statut : en cours · origine : J-2026-12-27-H · lu : backlog@ee4f3290 · après : T-0105 · utilisation-début : 27 % @ 2026-12-28T01:00:00Z, 4 % @ 2027-01-03T20:00:00Z
 
 Une seule tâche, T-0105 : la feuille de Dark Bowser est là (L-0038), il lui manque son souffle, au rythme des aperçus 14 et 17 de la page des flammes. Il n'attend personne.
 

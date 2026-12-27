@@ -1,8 +1,6 @@
 # Ce qui est dans assets/flammes, tel que le jeu le dessinera (T-0086, T-0091) : les aperçus 13 à 15, filmés dans Chromium par filmer.mjs, avec flammes.js et animations.js. Les
-# flammes viennent de recette.py, passées par l'outil, comme assets/flammes. Le geyser d'avant, à côté de l'adouci qu'il a gardé (D-0184), est dans reference/, fait au commit 71dc1fc.
-# Bowser vient d'assets/bowser ; Dark Bowser, dans assets/dark_bowser, n'y rugit qu'au rythme de ses aperçus : ses frames, au rythme de Bowser, sont mises en une feuille le temps
-# du film (T-0105). Se lance comme variantes.py,
-# après `npm ci` :
+# flammes viennent de recette.py, passées par l'outil, comme assets/flammes ; les deux Bowser, d'assets/bowser et d'assets/dark_bowser (T-0105). Le geyser d'avant, à côté de
+# l'adouci qu'il a gardé (D-0184), est dans reference/, fait au commit 71dc1fc. Se lance comme variantes.py, après `npm ci` :
 #   python3 sources/apercus/flammes/extraites.py <effets> <frames9> <frames11> <sortie> [début de nom de GIF…]
 import json, math, multiprocessing, os, subprocess, tempfile
 import numpy as np
@@ -12,13 +10,17 @@ import variantes as V
 
 jeu = V.jeu
 ICI = os.path.dirname(os.path.abspath(__file__))
-BOWSER, FLAMMES = (os.path.join(ICI, "..", "..", "..", "assets", nom) for nom in ("bowser", "flammes"))
+ASSETS = os.path.abspath(os.path.join(ICI, "..", "..", "..", "assets"))
+BOWSER = os.path.join(ASSETS, "bowser")
 DUREE = 1920       # ms : combien de temps il souffle, comme dans les aperçus 07 à 14
+REPOS = 240        # ms : après son geste, jusqu'à la pose d'où la boucle repart : tout s'y figeait (D-0182)
+# Par Bowser, dans assets/ : son souffle, et ce qu'il fait après, dont la première pose est celle où le souffle finit
+GESTES = {"bowser": ("souffle_de_feu", None), "dark_bowser": ("souffle_de_feu_en_flottant", "flotte")}
 # Par aperçu : son titre, et ses Bowser : qui, son souffle, sa direction, son point au sol en px, sa légende et où elle est
 rose = lambda qui, nom: [(qui, nom, d, (c * 125, l * (130 if l > 0 else 115)), d, (0, 9 if l <= 0 else -78)) for d, (c, l) in jeu.ROSE.items()]
 APERCUS = {
     "13-extrait-bowser": ("Extrait, comme le jeu le dessinera : Bowser", rose("bowser", "bowser_feu")),
-    "14-extrait-dark-bowser": ("Extrait, comme le jeu le dessinera : Dark Bowser", rose("dark", "dark_bowser_feu")),
+    "14-extrait-dark-bowser": ("Extrait, comme le jeu le dessinera : Dark Bowser", rose("dark_bowser", "dark_bowser_feu")),
 }
 
 
@@ -30,68 +32,6 @@ DEPART = 60                 # ms : le premier n'a pas encore craché
 MARCHE = 90                 # px par seconde
 COULEURS = {"sol": 48, "feu": 190}   # le sol est presque une photo : il prenait toute la palette au feu et à Bowser, et le GIF pesait 6 Mo
 SOL = 0.8                   # l'échelle du sol dans le jeu, dont l'image fait 1 080 px, sur une fenêtre de 860 px de haut
-
-
-SUITE = 3          # et après lui, jusqu'à celle d'où la boucle repart : sa dernière pose se figeait (D-0182)
-FLOTTE = 4         # images où il flotte, avant le geste : une de plus que dans jeu.corps, pour que chacune dure de 75 à 90 ms, et non 120, 80 en 03
-
-
-def partager(ms, premier, poses):
-    """Les durées de poses, des numéros croissants de poses de Bowser à partir de premier : chacune a la sienne ; répétée, elle la garde à sa première image, et la suivante n'en
-    a plus : partagée, sa brume changeait deux fois en 80 ms (« le bas de son corps [...] bouge très vite », D-0182). Celle d'une pose qu'il n'a pas va à la suivante."""
-    sortie = [0] * len(poses)
-    for k in range(premier, len(ms)):
-        sortie[poses.index(min((q for q in poses if q >= k), default=poses[-1]))] += ms[k]
-    return sortie
-
-
-def rythme(d):
-    """Dark Bowser au rythme de Bowser dans assets/bowser : à 80 ms par pose, il crachait avant lui (D-0180). Combien de temps dure chacune de ses poses (celles de poses_de), en ms, 0 pour une qui ne se voit pas, et quand il a la gueule grande ouverte : du début à la fin, et le tour qui se répète."""
-    m = jeu.MIROIR.get(d, d)
-    with open(os.path.join(BOWSER, "animations.json")) as f:
-        ms = [p[3] for p in json.load(f)["animations"]["souffle_de_feu"]["series"][m]["poses"]]
-    with open(os.path.join(FLAMMES, "animations.json")) as f:
-        debut, fin, _ = json.load(f)["gueules"]["bowser"]["ouverte"][m]
-    ouvre, ferme = (next(n for n in range(len(ms)) if sum(ms[:n]) == t) for t in (debut, fin))
-    a, b = jeu.SOUFFLE
-    poses, trois = jeu.apercus.cri.MODELE[m], jeu.apercus.cri.AVANT
-    flotte = sum(ms[:poses[0]])
-    avant = [flotte * (n + 1) // FLOTTE - flotte * n // FLOTTE for n in range(FLOTTE)] + partager(ms[:ouvre], poses[0], [min(k, ouvre - 1) for k in poses[:a - trois]])
-    apres = partager(ms, ferme, poses[b - trois:] + [len(ms) - 1])
-    return avant + [jeu.POSE] * (b - a) + apres + [jeu.POSE] * SUITE, [debut, debut + (b - a) * jeu.POSE, jeu.TOUR * jeu.POSE]
-
-
-def poses_de(d, s):
-    """s, les poses de jeu.corps vers d ; devant elles, une image de plus où il flotte, et SUITE après."""
-    flotte = V.flotter(d, s)
-    return flotte[4:5] + s + flotte[1:1 + SUITE]
-
-
-def dossier_de(qui, les_corps, temporaire):
-    """Où sont la feuille et la table d'un Bowser : assets/bowser, ou les frames de la planche 9, écrites au même format."""
-    if qui == "bowser":
-        return BOWSER
-    images, places, series, ouverte, y = [], [], {}, {}, 0
-    for d, s in les_corps.items():
-        series[d] = {"boucle": False, "poses": []}
-        durees, ouverte[d] = rythme(d)
-        for (im, (px, py)), ms in zip(poses_de(d, s), durees, strict=True):
-            if not ms:
-                continue
-            series[d]["poses"].append([len(images), px, py, ms])
-            images.append(im)
-            places.append([0, y, *im.size])
-            y += im.height
-    feuille = Image.new("RGBA", (max(im.width for im in images), y))
-    for im, (x, y, *_) in zip(images, places):
-        feuille.paste(im, (x, y))
-    dossier = os.path.join(temporaire, qui)
-    os.makedirs(dossier)
-    feuille.save(os.path.join(dossier, "images.png"))
-    with open(os.path.join(dossier, "animations.json"), "w") as f:
-        json.dump({"images": places, "animations": {"souffle_de_feu": {"series": series}},
-                   "gueules": {"dark_bowser": {"ouverte": ouverte}}}, f)
-    return dossier
 
 
 def tourner(scene, temporaire):
@@ -135,7 +75,23 @@ def geyser(fichier):
     V.ecrire(fichier, "Extrait : le geyser de feu, sur le sol du jeu", images, palette=palette(images[0].crop((0, 0, larg * 2, 2 * (y - 90))), images))
 
 
-def filmer(fichier, les_corps):
+def lire(nom):
+    with open(os.path.join(ASSETS, nom, "animations.json")) as f:
+        return json.load(f)
+
+
+def duree_du_film(bowsers):
+    """En ms : jusqu'à ce que chacun ait fini son geste, puis REPOS, et que la dernière flamme soit éteinte : elles disparaissaient d'un coup (D-0182)."""
+    flammes, fins = lire("flammes"), []
+    for qui, nom, d, *_ in bowsers:
+        series, souffle = lire(qui)["animations"][GESTES[qui][0]]["series"], flammes["souffles"][nom]
+        geste = sum(p[3] for p in series[series[d].get("miroir", d)]["poses"])
+        debut, fin, _ = flammes["gueules"][qui]["ouverte"][d]
+        fins += [debut + DUREE + geste - fin + REPOS, debut + DUREE + souffle["portee"] / souffle["vitesse"] * 1000]
+    return max(fins)
+
+
+def filmer(fichier):
     if fichier == GEYSER:
         return geyser(fichier)
     titre, bowsers = APERCUS[fichier]
@@ -144,13 +100,9 @@ def filmer(fichier, les_corps):
     gauche, droite, haut, bas = 200, 200, 220, 150   # autour des points au sol : ce qu'un souffle prend de place
     larg, haute = x1 - x0 + gauche + droite, y1 - y0 + haut + bas
     with tempfile.TemporaryDirectory() as temporaire:
-        dossiers = {qui: dossier_de(qui, {b[2]: les_corps.get(b[:3:2]) for b in bowsers if b[0] == qui}, temporaire) for qui in dict.fromkeys(b[0] for b in bowsers)}
-        durees = [(sum(ms), ouverte) for ms, ouverte in map(rythme, {b[2] for b in bowsers})]
-        vol = V.melange(V.FEU, "bowser")
-        # jusqu'à ce que la dernière flamme s'éteigne : elles disparaissaient d'un coup (D-0182)
-        total = math.ceil(max(max(ms - (fin - debut), debut + vol["portee"] / vol["vitesse"] * 1000) + DUREE for ms, (debut, fin, _) in durees) / jeu.IMAGE)
-        scene = {"largeur": larg, "hauteur": haute, "echelle": 1, "images": total, "pas": jeu.IMAGE,
-                 "bowsers": [{"dossier": os.path.abspath(dossiers[qui]), "souffle": nom, "serie": d, "x": x - x0 + gauche, "y": y - y0 + haut, "duree": DUREE, "graine": n + 1}
+        scene = {"largeur": larg, "hauteur": haute, "echelle": 1, "images": math.ceil(duree_du_film(bowsers) / jeu.IMAGE), "pas": jeu.IMAGE,
+                 "bowsers": [{"dossier": os.path.join(ASSETS, qui), "animation": GESTES[qui][0], "suite": GESTES[qui][1], "souffle": nom, "serie": d,
+                              "x": x - x0 + gauche, "y": y - y0 + haut, "duree": DUREE, "graine": n + 1}
                              for n, (qui, nom, d, (x, y), _, _) in enumerate(bowsers)]}
         images = []
         for im in tourner(scene, temporaire):
@@ -165,7 +117,5 @@ def filmer(fichier, les_corps):
 if __name__ == "__main__":
     os.makedirs(jeu.OUT, exist_ok=True)
     voulus = [f for f in (*APERCUS, GEYSER) if not jeu.QUELS or f.startswith(tuple(jeu.QUELS))]
-    facons = sorted({b[:3:2] for f in voulus if f in APERCUS for b in APERCUS[f][1] if b[0] != "bowser"})
     with multiprocessing.get_context("fork").Pool() as ouvriers:
-        les_corps = dict(zip(facons, ouvriers.map(jeu.corps, facons, 1)))
-        ouvriers.starmap(filmer, [(f, les_corps) for f in voulus], 1)
+        ouvriers.map(filmer, voulus, 1)

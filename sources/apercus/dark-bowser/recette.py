@@ -1,5 +1,6 @@
 # La recette de l'extraction de la planche 9 (T-0103, ADR-0009, ADR-0012), écrite depuis les aperçus que l'humain a validés (D-0187) et la marche recolorée (D-0155) :
-# les mêmes images, aux mêmes places, au même rythme qu'apercus.py et recolorer.py, dont tout vient. À relancer si un aperçu change :
+# les mêmes images, aux mêmes places, au même rythme qu'apercus.py et recolorer.py, dont tout vient ; et son souffle de feu (T-0105, ADR-0013). À relancer si un aperçu
+# change, ou le souffle_de_feu d'assets/bowser :
 #   node outils/extraire-planche.js sources/apercus/dark-bowser/possibilites.json <frames>
 #   node outils/extraire-planche.js sources/apercus/bowser-overworld/possibilites.json <frames11>
 #   python3 sources/apercus/dark-bowser/recette.py <frames> <frames11> <sortie>
@@ -39,6 +40,17 @@ AU_SOL = ("petite_boule_a_pics",)
 ARRIVE = ("se_pose_puis_rugit",)
 ORDRE = [*SUR_PLACE, "debout", "rugit_en_flottant", "flotte", "coup_de_poing_en_flottant", "aspire_et_souffle", "flotte_visage_blanc", "se_forme_en_s_assemblant",
          "se_pose_puis_rugit", "se_pose_sur_ses_jambes", "rugit_debout", *CLASSIQUE, *AU_SOL]
+
+# Son souffle de feu (T-0105, ADR-0013) : les images de ses deux cris, au rythme des aperçus de la page des flammes que l'humain a validés (D-0187). Par nom, celui du classique :
+# le cri dont il vient, son aperçu et son titre
+SOUFFLES = {
+    "souffle_de_feu": ("rugit_sur_ses_jambes", "../flammes/17-dark-bowser-sur-ses-jambes-huit-directions",
+                       "Museau beige : souffle du feu, sur ses jambes, dans les huit directions ; les flammes sont dans assets/flammes"),
+    "souffle_de_feu_en_flottant": ("rugit_en_flottant", "../flammes/14-extrait-dark-bowser",
+                                   "Museau beige : souffle du feu en flottant, dans les huit directions ; les flammes sont dans assets/flammes"),
+}
+GUEULE = (16, 24)   # les poses du cri où sa gueule est grande ouverte, dans les huit directions (SOUFFLE, ../dark-bowser-combat/flammes.py)
+FLOTTE = 4          # poses où il flotte avant le geste : une de plus que dans le cri, pour que chacune dure de 80 à 90 ms, et non 120
 
 
 def jouer(cle):
@@ -117,6 +129,42 @@ def caler(animations, images):
                 posees.setdefault(ou(p), (p["x"], p["y"]))
 
 
+def partager(ms, premier, poses):
+    """Les durées de poses, des numéros croissants de poses du classique à partir de premier : chacune a la sienne ; répétée, elle la garde à sa première image, et la suivante n'en
+    a plus : partagée, sa brume changeait deux fois en 80 ms (« le bas de son corps [...] bouge très vite », D-0182). Celle d'une pose qu'il n'a pas va à la suivante."""
+    sortie = [0] * len(poses)
+    for k in range(premier, len(ms)):
+        sortie[poses.index(min((q for q in poses if q >= k), default=poses[-1]))] += ms[k]
+    return sortie
+
+
+def souffler(d, cri_debout, cri_en_flottant, flotte):
+    """Ses deux souffles vers d, depuis ses poses, déjà posées au sol : sur ses jambes, et en flottant. Sa gueule s'ouvre quand s'ouvre celle du classique : à 80 ms par pose, il
+    crachait avant lui (D-0180). En flottant, chaque pose dure ce que dure la sienne dans assets/bowser, 0 pour une qui ne se voit pas ; sur ses jambes, le geste garde les 80 ms de
+    son aperçu, et c'est debout, avant, qu'il attend le classique."""
+    (a, b), trois, poses = GUEULE, cri.AVANT, cri.MODELE[cri.MIROIR.get(d, d)]
+    durees_de = lambda m: [p[3] for p in cri.SERIES[m]["poses"]]
+    ms, profil = durees_de(cri.MIROIR.get(d, d)), durees_de("d")
+    # le classique ouvre et referme la gueule aux mêmes instants dans les huit directions (D-0186) ; de profil, MODELE dit à quelles poses
+    debut, fin = (sum(profil[:cri.MODELE["d"][n - trois]]) for n in GUEULE)
+    ouvre, ferme = (next(n for n in range(len(ms)) if sum(ms[:n]) == t) for t in (debut, fin))
+
+    avant = [A.IMAGE] * a
+    avant[0] += debut - sum(avant)
+    debout = avant + [A.IMAGE] * (len(cri_debout) - a)
+
+    leve = sum(ms[:poses[0]])
+    vole = [leve * (n + 1) // FLOTTE - leve * n // FLOTTE for n in range(FLOTTE)] + partager(ms[:ouvre], poses[0], [min(k, ouvre - 1) for k in poses[:a - trois]])
+    vole += [A.IMAGE] * (b - a) + partager(ms, ferme, poses[b - trois:] + [len(ms) - 1])
+    # la pose où il flotte juste avant les deux d'où le cri part ; une même image y revient, seule, plus tôt
+    k = next(k for k in range(1, len(flotte) - 1) if [ou(p) for p in flotte[k:k + 2]] == [ou(p) for p in cri_en_flottant[:2]])
+    sortie = [[{**p, "ms": t} for p, t in zip(s, durees, strict=True) if t] for s, durees in ((cri_debout, debout), ([flotte[k - 1], *cri_en_flottant], vole))]
+    for s in sortie:
+        if sum(p["ms"] for p in s) != sum(ms) - (fin - debut) + (b - a) * A.IMAGE or avant[0] < A.IMAGE:
+            raise SystemExit(f"souffle vers {d} : il ne revient pas en même temps que le classique")
+    return sortie
+
+
 def main(sortie):
     cles = [(a, k) for a, (*_, cases) in enumerate(A.ACTIONS) for k in range(len(cases))]
     with multiprocessing.get_context("fork").Pool() as ouvriers:
@@ -136,6 +184,10 @@ def main(sortie):
     faites[nom] = {d: [images.pose(*f, A.IMAGE) for f in s] for d, s in marche.items()}
     boucles[nom], dites[nom] = dict.fromkeys(marche, True), dite
     caler(faites, images)
+    faits = {d: souffler(d, *(faites[n][d] for n in ("rugit_sur_ses_jambes", "rugit_en_flottant", "flotte"))) for d in HUIT}
+    for n, (nom, (_, *dite)) in enumerate(SOUFFLES.items()):
+        faites[nom] = {d: s[n] for d, s in faits.items()}
+        boucles[nom], dites[nom] = dict.fromkeys(HUIT, False), dite
     ecrire(sortie, "dark_bowser", "dark-bowser", "dark-bowser-animations", images,
            {nom: {"apercu": fichier, "titre": titre, "series": ecrire_series({s: reunir(poses) for s, poses in faites[nom].items()}, boucles[nom])}
             for nom, (fichier, titre) in dites.items()})

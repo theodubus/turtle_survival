@@ -1,6 +1,6 @@
 # La recette du souffle de feu des deux Bowser (T-0086, ADR-0010), écrite depuis variantes.py, dont tout vient : le lance-flammes sans fumée que l'humain garde (D-0182), le
 # lance-flammes, qu'il n'a pas voulu jeter (D-0177), et le geyser qu'il a gardé (D-0180), le lance-flammes de Bowser, au dégradé adouci (D-0184), qui sort du sol, avec son trou,
-# dessiné ici (ADR-0011). À relancer si l'un d'eux change :
+# dessiné ici (ADR-0011). À relancer si l'un d'eux change, ou le souffle de l'un des deux Bowser dans assets/ :
 #   python3 sources/apercus/flammes/recette.py <effets> <frames9> <frames11> <sortie>      (les frames : voir ../dark-bowser-combat/flammes.py)
 #   node outils/extraire-planche.js sources/planches/flammes.json assets --remplacer
 # <sortie> reçoit deux fichiers, dont la copie de référence est dans sources/planches/ :
@@ -29,6 +29,12 @@ FOND_DU_TROU = [(1.0, (38, 24, 18)), (0.78, (88, 22, 6)), (0.5, (176, 56, 8)), (
 MARGELLE, OUVERTURE, EPAISSEUR = (20, 9), (13, 5), 4   # px : les demi-axes de l'une, de l'autre, et la hauteur de la pierre qu'on voit
 FENTES = (10, 62, 118, 170, 215, 262, 318)              # degrés
 PERSONNAGES = {"bowser": "bowser", "dark": "dark_bowser"}
+# Où est le souffle de chacun dans assets/ : son dossier, chaque animation et le nom de son corps (jeu.corps), et combien de ses dernières poses se répètent quand il souffle
+# plus longtemps : deux pour Bowser, quatre pour Dark Bowser, avec sa crête et sa brume. Debout ou en flottant, il crache aux mêmes instants (ADR-0013)
+CRACHE = {
+    "bowser": ({"souffle_de_feu": "bowser"}, 2),
+    "dark_bowser": ({"souffle_de_feu": "dark_debout", "souffle_de_feu_en_flottant": "dark"}, jeu.TOUR),
+}
 
 
 def retourner(departs):
@@ -36,30 +42,35 @@ def retourner(departs):
     return {**departs, **{d[:-1] + "g": [-x, y] for d, (x, y) in departs.items() if d.endswith("d")}}
 
 
-def ouvertures():
-    """Quand Bowser a la gueule grande ouverte dans son souffle d'assets/bowser, par direction, en ms : du début à la fin, et la durée du tour, ses deux
-    dernières poses, qui se répète quand il souffle plus longtemps. Ce sont les poses de jeu.SOUFFLE, que l'aperçu tient."""
-    dossier = os.path.join(RACINE, "assets", "bowser")
+def ouvertures(personnage):
+    """Quand il a la gueule grande ouverte dans son souffle d'assets/, par direction, en ms : du début à la fin, et la durée du tour, ses dernières poses, qui se
+    répète quand il souffle plus longtemps. Ce sont les poses de jeu.SOUFFLE, que l'aperçu tient."""
+    dossier = os.path.join(RACINE, "assets", personnage)
     table = json.load(open(os.path.join(dossier, "animations.json")))
     feuille = Image.open(os.path.join(dossier, "images.png")).convert("RGBA")
-    series = table["animations"]["souffle_de_feu"]["series"]
-    sortie = {}
-    for d, serie in series.items():
-        if "miroir" in serie:
-            continue
-        tenues = [np.array(im) for im, _ in jeu.corps(("bowser", d))[slice(*jeu.SOUFFLE)]]
-        ouverte, t = [], 0
-        for image, _, _, ms, *retournee in serie["poses"]:
-            x, y, l, h = table["images"][image]
-            im = np.array(feuille.crop((x, y, x + l, y + h)).transpose(Image.FLIP_LEFT_RIGHT) if retournee else feuille.crop((x, y, x + l, y + h)))
-            if any(im.shape == u.shape and np.array_equal(im[im[..., 3] > 0], u[u[..., 3] > 0]) for u in tenues):
-                ouverte.append((t, ms))
-            t += ms
-        debut, fin = ouverte[0][0], sum(ouverte[-1])
-        if sum(ms for _, ms in ouverte) != fin - debut:
-            raise SystemExit(f"souffle_de_feu {d} : la gueule se referme pendant le souffle")
-        sortie[d] = [debut, fin, sum(ms for _, ms in ouverte[-2:])]
-    return {d: sortie[series[d].get("miroir", d)] for d in jeu.HUIT}
+    animations, tour = CRACHE[personnage]
+    sorties = []
+    for nom, qui in animations.items():
+        series, sortie = table["animations"][nom]["series"], {}
+        for d, serie in series.items():
+            if "miroir" in serie:
+                continue
+            tenues = [np.array(im) for im, _ in jeu.corps((qui, d))[slice(*jeu.SOUFFLE)]]
+            ouverte, t = [], 0
+            for image, _, _, ms, *retournee in serie["poses"]:
+                x, y, l, h = table["images"][image]
+                im = np.array(feuille.crop((x, y, x + l, y + h)).transpose(Image.FLIP_LEFT_RIGHT) if retournee else feuille.crop((x, y, x + l, y + h)))
+                if any(im.shape == u.shape and np.array_equal(im[im[..., 3] > 0], u[u[..., 3] > 0]) for u in tenues):
+                    ouverte.append((t, ms))
+                t += ms
+            debut, fin = ouverte[0][0], sum(ouverte[-1])
+            if sum(ms for _, ms in ouverte) != fin - debut:
+                raise SystemExit(f"{personnage}, {nom} {d} : la gueule se referme pendant le souffle")
+            sortie[d] = [debut, fin, sum(ms for _, ms in ouverte[-tour:])]
+        sorties.append({d: sortie[series[d].get("miroir", d)] for d in jeu.HUIT})
+    if any(s != sorties[0] for s in sorties):
+        raise SystemExit(f"{personnage} n'ouvre pas la gueule aux mêmes instants dans {' et '.join(animations)}")
+    return sorties[0]
 
 
 def boules(souffles):
@@ -146,8 +157,8 @@ def ecrire(dossier, souffles, geysers):
     recette = {
         "personnage": "flammes", "planches": ["flammes-atelier.png"], "images": rectangles, "animations": {},
         "gueules": {
-            "bowser": {"departs": departs, "derriere": derriere, "ouverte": ouvertures()},
-            "dark_bowser": {"departs": {**departs, "aspire_g": [x, y], "aspire_d": [-x, y]}, "derriere": derriere},
+            "bowser": {"departs": departs, "derriere": derriere, "ouverte": ouvertures("bowser")},
+            "dark_bowser": {"departs": {**departs, "aspire_g": [x, y], "aspire_d": [-x, y]}, "derriere": derriere, "ouverte": ouvertures("dark_bowser")},
         },
         "souffles": {nom: reglage(*s, rang) for nom, s in souffles.items()},
         "geysers": {nom: {**g, "trou": [len(rectangles) - 1, *coin]} for nom, g in geysers.items()},

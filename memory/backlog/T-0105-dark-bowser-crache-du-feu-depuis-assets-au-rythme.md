@@ -12,6 +12,8 @@ que chez le classique, en flottant et sur ses jambes : les images y sont déjà,
 
 ## Fait quand
 
-- [ ] `assets/dark_bowser` joue par son nom le souffle de feu, en flottant et sur ses jambes, dans les huit directions, aux durées des aperçus 14 et 17, et un test les compare à ces GIF
-- [ ] `momentDuSouffle` tient sa gueule ouverte aussi longtemps que le feu sort, et les deux Bowser commencent et finissent de cracher aux mêmes instants
-- [ ] aucune image n'entre deux fois dans la feuille
+- [x] `assets/dark_bowser` joue par son nom le souffle de feu, en flottant et sur ses jambes, dans les huit directions, aux durées des aperçus 14 et 17, et un test les compare à ces GIF
+- [x] `momentDuSouffle` tient sa gueule ouverte aussi longtemps que le feu sort, et les deux Bowser commencent et finissent de cracher aux mêmes instants
+- [x] aucune image n'entre deux fois dans la feuille
+
+Sur ses jambes, l'aperçu 17 crache 80 ms avant le classique : les deux premiers critères n'y tiennent ensemble que si Dark Bowser reste debout ce temps-là de plus, avant un geste aux durées du 17 (ADR-0013@d1b7db33). Fait, et attend la réponse à D-0189@2b7f8967 : trois tests connaissent la liste exacte de ses animations.

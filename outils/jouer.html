@@ -36,6 +36,7 @@
         const personnages = [...$('personnage').options].map((o) => o.value);
         const charges = {}; // par nom, une fois choisi
         const charger = (nom) => (charges[nom] ??= chargerPersonnage(`../assets/${nom}`));
+        const numero = (apercu) => apercu.replace(/^\.\.\//, '').replace('/', ' ').split('-')[0]; // « 05 », ou « flammes 14 » sur une autre page que la sienne
         let personnage = null; // celui dont les animations sont dans la liste
         let debut = 0;
         let montree = ''; // l'animation dont les cases sont à l'écran : la liste change avant elles
@@ -89,7 +90,7 @@
             const choisi = await charger(qui);
             if (location.hash !== adresse) return; // un autre choix pendant qu'il se chargeait
             const noms = Object.keys(choisi.animations);
-            if (choisi !== personnage) $('animation').replaceChildren(...noms.map((nom) => new Option(`${choisi.animations[nom].apercu.split('-')[0]} · ${nom}`, nom)));
+            if (choisi !== personnage) $('animation').replaceChildren(...noms.map((nom) => new Option(`${numero(choisi.animations[nom].apercu)} · ${nom}`, nom)));
             personnage = choisi;
             $('personnage').value = qui;
             $('animation').value = noms.includes(demande[0]) ? demande[0] : noms[0];

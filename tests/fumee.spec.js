@@ -101,7 +101,7 @@ test('la page des animations de Bowser les joue toutes, l’une après l’autre
     await expect.poll(dessin).not.toBe(avant);
     // Dark Bowser : la même animation s'ouvre, puis chacune des siennes
     await page.locator('#personnage').selectOption('dark_bowser');
-    await expect(page.locator('#animation option')).toHaveCount(17);
+    await expect(page.locator('#animation option')).toHaveCount(19);
     await expect(page.locator('#animation')).toHaveValue('marche');
     await expect.poll(dessin).not.toBe(avant);
     for (const nom of [...await page.locator('#animation option').evaluateAll((options) => options.map((o) => o.value)), 'debout']) {
