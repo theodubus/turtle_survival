@@ -79,13 +79,15 @@ describe('Dark Bowser, la planche 9 en une feuille et une table (ADR-0009)', () 
         for (const i of [...de('se_pose_sur_ses_jambes'), ...de('rugit_debout')]) expect(tout.has(i)).toBe(true);
     }, 30_000);
 
-    it('ses deux souffles de feu rejouent les images de ses deux cris, sans en ajouter une à la feuille', () => {
+    it('ses deux souffles de feu rejouent une fois les images de ses deux cris, sans en ajouter une à la feuille', () => {
         const images = (nom, d) => new Set(serieDe(table, nom, d).poses.map(([image]) => image));
         expect(SOUFFLES).toEqual(['souffle_de_feu', 'souffle_de_feu_en_flottant']);
         for (const d of HUIT) {
             expect([...images('souffle_de_feu', d)].sort(), d).toEqual([...images('rugit_sur_ses_jambes', d)].sort());
             const connues = new Set([...images('rugit_en_flottant', d), ...images('flotte', d)]);
             expect([...images('souffle_de_feu_en_flottant', d)].filter((i) => !connues.has(i)), d).toEqual([]);
+            // un souffle finit : il ne recommence pas tout seul
+            expect(SOUFFLES.map((nom) => serieDe(table, nom, d).boucle), d).toEqual([false, false]);
         }
     });
 

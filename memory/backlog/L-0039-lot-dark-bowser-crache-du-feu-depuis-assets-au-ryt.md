@@ -8,3 +8,10 @@ Une seule tâche, T-0105 : la feuille de Dark Bowser est là (L-0038), il lui ma
 Fichiers : `sources/apercus/dark-bowser/recette.py`, `sources/apercus/flammes/recette.py` et `extraites.py`, à côté, les recettes de `sources/planches/`, `assets/dark_bowser`, `assets/flammes`,
 la galerie, `tests/dark-bowser.test.js` et `tests/flammes.test.js`. `extraites.py` pourra lire `assets/dark_bowser` au lieu de refaire sa feuille le temps du film. `sources/apercus/flammes/README.md`
 dit encore Dark Bowser « pas encore extrait » : à corriger là.
+
+## Revues
+
+### Passe 1 — 2026-12-27
+
+Commits : df59bc7..15db9c2
+- Ouvre : rien
