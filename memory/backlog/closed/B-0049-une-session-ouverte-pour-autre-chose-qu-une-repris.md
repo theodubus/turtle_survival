@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0049 — Une session ouverte pour autre chose qu'une reprise, pendant qu'une passation attend, n'archive pas la session d'avant, et rien ne le lui rappelle
 
-> statut : ouvert · origine : J-2026-12-28-E · pour : socle · lu : backlog@49202089
+> statut : fait · origine : J-2026-12-28-E · pour : socle · lu : backlog@49202089 · ref : ce commit
 
 En session cloud, une passation manuelle attend sur la branche de la session d'avant. L'humain ouvre une session neuve et y écrit « mets à jour le socle », sans « reprends ». L'agent part de cette branche, dont il porte les commits, réécrit la passation, ouvre sa pull request. La session d'avant, au repos et tout poussé, reste ouverte dans la liste de l'humain, qui s'en étonne : « tu as oublié d'archiver la session precedente ».
 
@@ -21,4 +21,4 @@ Vu avec le socle 0.6.0.
 
 ## Satisfait quand
 
-- [ ] l'humain a envoyé l'issue
+- [x] l'humain a envoyé l'issue
