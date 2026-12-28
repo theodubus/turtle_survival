@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0105 — Dark Bowser crache du feu depuis assets, au rythme que l'humain a validé, en flottant et sur ses jambes
 
-> statut : ouvert · origine : J-2026-12-27-G · besoin : B-0028 · lu : backlog@72055eed
+> statut : fait · origine : J-2026-12-27-G · besoin : B-0028 · lu : backlog@72055eed · ref : ce commit
 
 ADR-0010@520026e5 le prévoyait : les poses où Dark Bowser a la gueule grande ouverte « viendront avec l'extraction de la planche 9 ». Sa feuille est là (T-0103), mais `rugit_en_flottant` et
 `rugit_sur_ses_jambes` y ont le rythme de leurs aperçus, 80 ms par pose : avec les flammes, il cracherait avant Bowser (D-0180). Et `momentDuSouffle` (`flammes.js`) le refuse, `gueules.dark_bowser`
