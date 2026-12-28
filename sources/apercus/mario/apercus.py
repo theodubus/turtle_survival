@@ -137,7 +137,8 @@ GROUPES = [("Mario", "", [
     ("gonfle", "Gonfle peu à peu, jusqu'à devenir tout rond, de dos", "action", [("h", "h", S("gonfle_1") + S("gonfle_2"))], UNE),
     ("gros-marche", "Tout rond, marche, dans les huit directions", "boucle", par(HUIT, lambda d: S("gros_marche", d)), "rien"),
     ("gros-crache", "Tout rond, crache de l'eau, dans les huit directions", "action",
-     par(HUIT, lambda d: debout(d, "gros_", 3) + S("gros_crache", d, fois=2) + debout(d, "gros_")), "rien"),
+     par(HUIT, lambda d: debout(d, "gros_", 3) + S("gros_crache", d, fois=2) + debout(d, "gros_")),
+     "c'est l'ancienne version, il ne se vide pas ; la nouvelle, à valider, est sur [la branche proto/mario](https://github.com/theodubus/turtle_survival/blob/proto/mario/sources/apercus/mario/README.md)"),
     ("goutte-d-eau", "La goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate", "boucle",
      par(HUIT, lambda d: S("eau", d)) + [("centre", "éclate", S("eau_eclate"))], "rien"),
 ]), ("Mario carapace", "carapace_", [
