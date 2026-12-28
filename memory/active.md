@@ -13,6 +13,6 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. La réponse de l'humain sur Mario (T-0108).
+1. La réponse de l'humain sur Mario (T-0108), et la planche de Mario et Luigi à sa vraie taille (T-0113), pour qu'il crache plus longtemps en se vidant (T-0114).
 2. L-0041 : Mario extrait dans `assets/` (T-0109).
 3. La suite du jeu (JA-0003), quand il a tout validé.
