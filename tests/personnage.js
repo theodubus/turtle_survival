@@ -1,6 +1,6 @@
 // Un personnage en feuille (ADR-0009), rejoué par son nom et comparé à l'aperçu
-// que l'humain a validé : ce qu'ont en commun tests/bowser.test.js et
-// tests/dark-bowser.test.js.
+// que l'humain a validé : ce qu'ont en commun tests/bowser.test.js,
+// tests/dark-bowser.test.js et tests/mario.test.js.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

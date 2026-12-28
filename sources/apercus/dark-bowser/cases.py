@@ -98,9 +98,10 @@ def ecrire(chemin, images, durees):
     pages[0].save(chemin, save_all=True, append_images=pages[1:], duration=durees, loop=0)
 
 
-def gif(chemin, titre, mode, cases, vol=False, rythme=None, baisse=None):
+def gif(chemin, titre, mode, cases, vol=False, rythme=None, baisse=None, milieux=False):
     """Un aperçu : ses cases jouées ensemble. Le mode « action » les joue une fois et tient leur dernière image ;
-    « boucle » boucle chacune sur elle-même. baisse : par case, de combien de px elle descend, une fois centrée."""
+    « boucle » boucle chacune sur elle-même. baisse : par case, de combien de px elle descend, une fois centrée. milieux : les cases au
+    milieu du GIF, et non contre sa marge gauche, quand le titre est plus large qu'elles."""
     seqs = [(case, legende, [(im, (x, y + (baisse or {}).get(case, 0))) for im, (x, y) in recentrer(s, mode, vol, repere)]) for case, legende, s, repere in cases]
     toutes = [f for _, _, s in seqs for f in s]
     demi = max(max(-p[0], p[0] + im.width) for im, p in toutes)
@@ -120,6 +121,7 @@ def gif(chemin, titre, mode, cases, vol=False, rythme=None, baisse=None):
     larg = colonnes * (largeur_case + ECART) - ECART + 2 * MARGE
     titre = plier(titre, min(max(larg, TITRE), LARGEUR) - 2 * MARGE, FB)
     larg = max(larg, max(round(mesure.textlength(l, font=FB)) for l in titre.split("\n")) + 2 * MARGE)
+    bord = (larg - (colonnes * (largeur_case + ECART) - ECART)) // 2 if milieux else MARGE
     entete = 34 + 19 * titre.count("\n")
     haut = entete + lignes * bande + MARGE
     longueurs = [len(s) for _, _, s in seqs]
@@ -133,7 +135,7 @@ def gif(chemin, titre, mode, cases, vol=False, rythme=None, baisse=None):
         d.multiline_text((MARGE, 8), titre, font=FB, fill=ENCRE, spacing=3)
         for (case, legende, s), n in zip(seqs, longueurs):
             c, l = pos[case]
-            x = MARGE + c * (largeur_case + ECART) + (largeur_case - cw) // 2
+            x = bord + c * (largeur_case + ECART) + (largeur_case - cw) // 2
             y = entete + l * bande
             d.rectangle([x, y, x + cw - 1, y + ch - 1], fill=CASE)
             cx, cy = x + cw // 2, y + milieu
@@ -143,7 +145,7 @@ def gif(chemin, titre, mode, cases, vol=False, rythme=None, baisse=None):
             d.line([x + cw - 7, cy, x + cw - 1, cy], fill=CROIX)
             im, (px, py) = s[min(i, n - 1) if mode == "action" else i % n if i < total // n * n else n - 1]
             t.alpha_composite(im.resize((im.width * K, im.height * K), Image.NEAREST), (cx + round(px * K), cy + round(py * K)))
-            gauche = min(x, MARGE + c * (largeur_case + ECART) + largeur_case - long(legende))
+            gauche = min(x, bord + c * (largeur_case + ECART) + largeur_case - long(legende))
             d.multiline_text((gauche, y + ch + 4), legende, font=F, fill=ENCRE, spacing=1)
         images.append(np.asarray(t)[..., :3].astype(int) @ (1 << 16, 1 << 8, 1))
     durees = [rythme or IMAGE] * len(images)

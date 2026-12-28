@@ -11,6 +11,7 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 - [Bowser, la planche 11](#bowser-la-planche-11)
 - [Dark Bowser, la planche 9](#dark-bowser-la-planche-9)
 - [Les flammes des deux Bowser](#les-flammes-des-deux-bowser)
+- [Mario, la planche 10](#mario-la-planche-10)
 - [La tortue](#la-tortue)
 - [Les ennemis d'origine](#les-ennemis-dorigine)
 - [La nourriture et le fantôme](#la-nourriture-et-le-fantôme)
@@ -111,6 +112,51 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 - [`bowser_lance_flammes`](../sources/apercus/flammes/reference/lance-flammes-de-bowser.gif) : Bowser : le lance-flammes, du blanc au rouge, qui finit en fumée ; le geyser le joue
 - [`dark_bowser_lance_flammes`](../sources/apercus/flammes/reference/lance-flammes-de-dark-bowser.gif) : Dark Bowser : le lance-flammes, qui finit en fumée
 - [`geyser_de_feu`](../sources/apercus/flammes/15-geyser.gif) : Le geyser de feu : il crache vers le haut, puis se tait
+
+## Mario, la planche 10
+
+### `mario`
+
+36 animations, 450 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html#mario).
+
+![mario](mario.gif)
+
+- [`debout`](../sources/apercus/mario/01-debout.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : debout, dans les huit directions (une image chacune)
+- [`marche`](../sources/apercus/mario/02-marche.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : marche, dans les huit directions
+- [`court`](../sources/apercus/mario/03-court.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : court, dans les huit directions
+- [`saute`](../sources/apercus/mario/04-saute.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : saute, un poing en l'air, dans les huit directions
+- [`marteau_au_sol`](../sources/apercus/mario/05-marteau-au-sol.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : coup de marteau au sol, dans les huit directions
+- [`marteau_en_hauteur`](../sources/apercus/mario/06-marteau-en-hauteur.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : coup de marteau en hauteur, dans les huit directions
+- [`se_met_en_garde`](../sources/apercus/mario/07-se-met-en-garde.gif) · `h`, `d`, `b`, `g` : se met en garde, dans quatre directions
+- [`parle`](../sources/apercus/mario/08-parle.gif) · `h`, `d`, `b`, `g` : parle en agitant les mains, dans quatre directions
+- [`dit_oui`](../sources/apercus/mario/09-dit-oui.gif) · `h`, `d`, `b`, `g` : hoche la tête, dans quatre directions
+- [`dit_non`](../sources/apercus/mario/10-dit-non.gif) · `h`, `d`, `b`, `g` : secoue la tête, dans quatre directions
+- [`parle_en_l_air`](../sources/apercus/mario/11-parle-en-l-air.gif) · `g`, `d` : lève la tête et parle à plus grand que lui, à gauche et à droite
+- [`se_renverse`](../sources/apercus/mario/12-se-renverse.gif) · `g`, `d` : lève la tête, se penche en arrière et bat des bras pour ne pas tomber, à gauche et à droite
+- [`tombe_a_plat_ventre`](../sources/apercus/mario/13-tombe-a-plat-ventre.gif) · `g`, `d` : bascule en avant et s'étale à plat ventre, à gauche et à droite
+- [`panique`](../sources/apercus/mario/14-panique.gif) · `h`, `d`, `b`, `g` : sursaute, en l'air, et bat des bras, dans quatre directions
+- [`saute_de_joie`](../sources/apercus/mario/15-saute-de-joie.gif) · `h`, `d`, `b`, `g` : saute de joie, les bras au ciel, deux fois, dans quatre directions
+- [`victoire`](../sources/apercus/mario/16-victoire.gif) : tourne sur lui-même, s'accroupit, puis lève le poing
+- [`sursaute`](../sources/apercus/mario/17-sursaute.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : deux sursauts, dans les huit directions : les bras écartés, puis déséquilibré (une image chacun)
+- [`tombe`](../sources/apercus/mario/18-tombe.gif) · `h`, `d`, `b`, `g` : tombe et bat des bras, la casquette qui s'envole, dans quatre directions
+- [`fulmine`](../sources/apercus/mario/19-fulmine.gif) · `g`, `d` : fulmine : sa casquette saute et la vapeur lui sort de la tête, à gauche et à droite
+- [`essouffle`](../sources/apercus/mario/20-essouffle.gif) · `g`, `d` : essoufflé, penché en avant, à gauche et à droite
+- [`se_cambre`](../sources/apercus/mario/21-se-cambre.gif) · `g`, `d` : se cambre, la tête en arrière et les mains sur la poitrine, et se balance, à gauche et à droite
+- [`reflechit`](../sources/apercus/mario/22-reflechit.gif) : réfléchit, la tête penchée, la main au menton
+- [`tend_l_oreille`](../sources/apercus/mario/23-tend-l-oreille.gif) : met la main à l'oreille et écoute
+- [`pousse`](../sources/apercus/mario/24-pousse.gif) : pousse devant lui, de plus en plus fort, à droite
+- [`marche_courbe`](../sources/apercus/mario/25-marche-courbe.gif) : marche courbé, une main dans le dos, à droite
+- [`ramasse`](../sources/apercus/mario/26-ramasse.gif) : s'accroupit et tend la main vers le sol, à droite
+- [`boit`](../sources/apercus/mario/27-boit.gif) · `cafe`, `verre` : boit une tasse, ou un verre, puis le lève au ciel
+- [`electrocute`](../sources/apercus/mario/28-electrocute.gif) : électrocuté : on voit son squelette
+- [`gonfle`](../sources/apercus/mario/29-gonfle.gif) : gonfle peu à peu, jusqu'à devenir tout rond, de dos
+- [`gros_marche`](../sources/apercus/mario/30-gros-marche.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : tout rond, marche, dans les huit directions
+- [`goutte_d_eau`](../sources/apercus/mario/32-goutte-d-eau.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg`, `eclate` : la goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate
+- [`carapace_marche`](../sources/apercus/mario/33-carapace-marche.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : en carapace, marche, dans les huit directions
+- [`carapace_saute`](../sources/apercus/mario/34-carapace-saute.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : en carapace, saute, dans les huit directions
+- [`carapace_rentre`](../sources/apercus/mario/35-carapace-rentre.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : en carapace, rentre dedans, dans les huit directions (une image)
+- [`carapace_parle`](../sources/apercus/mario/36-carapace-parle.gif) · `g`, `d` : en carapace, parle, à gauche et à droite
+- [`carapace_poing_leve`](../sources/apercus/mario/37-carapace-poing-leve.gif) : en carapace, lève le poing
 
 ## La tortue
 
