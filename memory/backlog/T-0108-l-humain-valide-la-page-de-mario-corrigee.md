@@ -3,7 +3,7 @@
 
 > statut : ouvert · origine : J-2026-12-28-J · besoin : B-0028 · pour : humain · après : T-0112 · lu : backlog@49202089
 
-[La page à regarder](https://github.com/theodubus/turtle_survival/blob/a87353f6bc6c39d421000b5b658729f1b47047f7/sources/apercus/mario/README.md), trente-sept aperçus, est sur la branche `proto/mario`. Ont changé depuis la fois d'avant (J-2026-12-28-M) : 03, la course ; 04 et 34, les sauts ; 05 et 06, les deux coups de marteau ; et les aperçus dont le titre est plus large que les images, maintenant au milieu. La page clignotait dans l'application GitHub : son texte est raccourci (F-0009), à confirmer par lui. Il valide tout, ou dit par numéros ce qui est à reprendre ou à retirer. Rien n'entre dans `assets/` avant (C-0014@ff8d2779).
+[La page à regarder](https://github.com/theodubus/turtle_survival/blob/eb9a11922b85d4a246fe1a05baf325af2904a488/sources/apercus/mario/README.md), trente-sept aperçus, est sur la branche `proto/mario`. Ont changé depuis la fois d'avant (J-2026-12-28-Q) : 04 et 34, les sauts, qui retombent un peu moins vite ; 18, la chute, sans la tête en bas. 27 et 37 n'ont pas changé depuis leur première version : s'il les trouve trop rapides, il le dit, et l'agent les ralentit. 35 passe d'un coup de debout à rentré, faute d'image sur la planche. Il valide tout, ou dit par numéros ce qui est à reprendre ou à retirer. Rien n'entre dans `assets/` avant (C-0014@ff8d2779).
 
 ## Fait quand
 
