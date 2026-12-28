@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0198-la-tete-en-bas-sort-de-l-apercu-de-mario-qui-tombe.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-28"
+canal = "conversation"
+citation = "Reprends\n\nLa nouvelle page ne clignote plus\n\n4 redescente peut etre un poil trop rapide cette fois\n\n18 tu peux enlever le tete en bas\n\n27 j'ai l'impression que l'animation a été accélérée depuis les versions précédentes sans que j'aie rien demandé\n\n35 : y'a pas de transition ?\n\n37 j'ai aussi l'impression que ça a été accéléré"
+empreinte = "sha256:d86f7bae480c58825509e53aa546eeac3b086fb7635c8201635f9949f6d32614"
