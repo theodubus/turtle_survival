@@ -1,4 +1,4 @@
-// Joue la lance d'eau de Mario par son nom (ADR-0014). Comme une flamme, un
+// Joue la lance d'eau de Mario par son nom (ADR-0015). Comme une flamme, un
 // jet n'est pas une suite d'images : ses pixels se calculent à chaque instant.
 // L'eau file de la bouche, un trait qui s'évase, bosselé par des boules, et
 // finit en étoile ; puis la queue du jet quitte la bouche à son tour.

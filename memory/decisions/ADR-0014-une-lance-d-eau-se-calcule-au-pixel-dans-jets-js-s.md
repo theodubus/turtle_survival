@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0014 — Une lance d'eau se calcule au pixel, dans jets.js, sans image, et son Mario est une animation à part
 
-> statut : acceptée · date : 2026-12-28 · lu : decisions@769afa60
+> statut : remplacée · date : 2026-12-28 · lu : decisions@769afa60 · remplacée-par : ADR-0015@e795c050
 
 ## Contexte
 
@@ -19,7 +19,7 @@ ne donne pas, fait déjà 125 images d'environ 160 × 160 px, d'une seule porté
 - **`jets.js`** calcule les pixels du jet à chaque instant : `jetA` les rend, `dessinerJet` les pose par un canvas à part, agrandis sans lissage. Il ne dépend que du temps et d'une graine,
   comme `flammes.js`, dont il prend le hasard.
 - **Le réglage** de chaque jet, par son nom, est dans `JETS`, dans le module : sans image, il n'y a rien à ranger dans `assets/`.
-- **Mario** est l'animation `crache_lance` d'`assets/mario` : celui de `gros_crache`, sans l'eau de la planche ; de face et de trois quarts face (`b`, `bd`, `bg`), elle reste, car elle lui cache la bouche, et la lance en part. `JETS.lance` dit quand l'eau sort et combien de temps il
+- **Mario** est l'animation `crache_lance` d'`assets/mario` : celui de `gros_crache`, sans l'eau de la planche là où elle dépasserait de la lance. `JETS.lance` dit quand l'eau sort et combien de temps il
   met à se vider. `boucheDe` dit d'où elle part, et si elle passe derrière lui.
 
 ## Conséquences

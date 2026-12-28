@@ -1,4 +1,4 @@
-// La lance d'eau de Mario (T-0125, ADR-0014) : jets.js, qui la calcule, comparé
+// La lance d'eau de Mario (T-0125, ADR-0015) : jets.js, qui la calcule, comparé
 // à l'aperçu que l'humain a validé, fait par sources/apercus/mario/jets.py.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
