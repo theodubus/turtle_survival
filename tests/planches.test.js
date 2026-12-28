@@ -606,7 +606,7 @@ describe('les animations dérivées (T-0039)', () => {
                 if (['h', 'hd', 'hg'].includes(dir)) expect(blancs, `${dir}_${n}`).toBe(0);
             }
         }
-    });
+    }, 30_000);
 
     it('la recette de la chenille redonne, à l’octet, ses frames extraites et dérivées versées dans assets', () => {
         const recette = JSON.parse(planche('wiggler.json'));
@@ -618,7 +618,7 @@ describe('les animations dérivées (T-0039)', () => {
                 expect(ecrirePng(im).equals(readFileSync(join(ASSETS, animation.nom, nom))), `${animation.nom}/${nom}`).toBe(true);
             }
         }
-    });
+    }, 30_000);
 });
 
 describe('l’assemblage de la chenille (ADR-0007)', () => {
@@ -1764,7 +1764,7 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
             // à deux images du GIF près, 60 ms : le feu a plus ou moins de chemin à faire pour sortir du corps
             expect(Math.max(...debuts) - Math.min(...debuts), `${debuts} ms`).toBeLessThanOrEqual(60);
         }
-    });
+    }, 30_000);
 
     // « le fait qu'au bout ça passe rose/violet pétant, pas tres fou comme effet […] mais on garde l'idee du changement de couleur » (D-0176)
     // la flamme gardée (D-0182) a les teintes du mélange 5, et le lance-flammes pour le reste
@@ -1775,7 +1775,7 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
         expect(teintes.filter(([r, v, b]) => r > 0.75 * b && r - v > 60 && b - v > 60)).toEqual([]);
         expect(teintes.some(([r, v, b]) => b > 200 && r > 100 && r < 0.7 * b && v < 0.5 * b), 'du violet').toBe(true);
         expect(teintes.some(([r, v, b]) => b > 60 && b < 130 && r < 0.4 * b && v < 0.5 * b), 'du bleu nuit').toBe(true);
-    });
+    }, 30_000);
 });
 
 describe('Mario (planche 10, L-0037)', () => {

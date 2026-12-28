@@ -13,6 +13,6 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. La réponse de l'humain sur l'aperçu 31 (T-0116).
+1. La réponse de l'humain sur l'aperçu 31, corrigé une troisième fois (T-0116, J-2026-12-28-AB).
 2. 31 rangé dans `assets/mario`, et la page vidée (T-0115).
 3. La suite du jeu (JA-0003), quand il a tout validé.

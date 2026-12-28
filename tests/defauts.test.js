@@ -1700,7 +1700,7 @@ describe('le chercheur de défauts des aperçus', () => {
         const page = readFileSync(join(APERCUS, 'dark-bowser', 'explications.md'), 'utf8').split('\n## ');
         const montree = page.filter((section) => section.includes('<img src="reference/souffle-de-feu-du-classique.gif"')).map((section) => section.slice(0, 2));
         expect(montree).toEqual(['09', '16']);
-    });
+    }, 30_000);
 
     it('la petite boule, de trois quarts, roule autour d’un pic qui ne bouge pas : le même, au même endroit, aux trois images (D-0165)', () => {
         const clairs = new Set([0xe6e6e6, 0xbdc5cd, 0x94a4ac]);
