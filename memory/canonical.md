@@ -68,3 +68,10 @@ pose debout `b001_09` et la marche `b001_01` à `b001_08` de la planche 11,
 carapace qui glisse puis dont il ressort (`b097_01`, `b100_06`…),
 `assets/player_death` des frames de `b169_01` et `b166_01`. Mesuré par
 comparaison des frames rognées, J-2026-12-09-E.
+
+## F-0009 — Dans l'application GitHub, une page d'aperçus clignote quand un long texte précède ses animations ; une introduction courte y remédie
+
+> statut : validé · validation : D-0126 · source : J-2026-12-13-M · date : 2026-12-28
+
+L'humain ouvre les pages d'aperçus dans l'application GitHub. Celle de la planche 11, puis celle de Mario (J-2026-12-28-P), s'y coupaient d'un trou ou clignotaient en
+défilant. Remède : une introduction de 450 caractères au plus, et tout le texte commun dans un `explications.md` à côté. La cause exacte n'est pas connue ; ni le texte seul ni les animations seules ne clignotent.
