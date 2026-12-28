@@ -1,7 +1,8 @@
 // Filme le feu tel que le jeu le dessinera (T-0086, T-0091) : flammes.js et animations.js, sur le canvas de Chromium. Lancé par extraites.py :
 //   node sources/apercus/flammes/filmer.mjs <scène.json> <sortie>
-// La scène : { flammes, largeur, hauteur, echelle, images, pas, bowsers }, `flammes` étant le dossier de leur feuille et de leur table ; chaque Bowser { dossier, souffle, serie, x, y, duree, graine }, dont `dossier`
-// est celui de sa feuille et de sa table (chargerPersonnage), avec l'animation `souffle_de_feu`. Celle du geyser a aussi `sol`, l'échelle du sol
+// La scène : { flammes, largeur, hauteur, echelle, images, pas, bowsers }, `flammes` étant le dossier de leur feuille et de leur table ; chaque Bowser { dossier, animation,
+// suite, souffle, serie, x, y, duree, graine } : `dossier`, celui de sa feuille et de sa table (chargerPersonnage) ; `animation`, son corps qui souffle ; `suite`, s'il en a une,
+// la boucle qu'il joue après, dès sa deuxième pose, la première étant celle où il finit de souffler. Celle du geyser a aussi `sol`, l'échelle du sol
 // du jeu, qu'elle a pour fond ; `geysers`, [{ nom, x, y, premier, graine }], `premier` étant l'instant où il crache ; et `marcheurs`, [{ dossier,
 // animation, serie, x, y, vitesse }], en px par seconde. La sortie reçoit <n>.png, sur fond transparent s'il n'y a pas de sol, une image toutes
 // les `pas` ms.
@@ -29,12 +30,10 @@ await page.route('**/*', (route) => {
 page.on('pageerror', (erreur) => { throw erreur; });
 await page.goto('http://film.test/');
 const images = await page.evaluate(async ({ largeur, hauteur, echelle, images: total, pas, sol, bowsers, geysers, marcheurs, rangs }) => {
-    const { chargerPersonnage, dessinerAnimation } = await import('/animations.js');
+    const { chargerPersonnage, dessinerAnimation, serieDe } = await import('/animations.js');
     const { dessinerGeyser, dessinerSouffles, dessinerTrou, gueuleDe, momentDuSouffle } = await import('/flammes.js');
     const flammes = await chargerPersonnage('/flammes');
     const personnages = await Promise.all(rangs.map((k) => chargerPersonnage(`/personnage${k}`)));
-    // le temps de la gueule ouverte d'un Bowser qui n'est pas encore dans assets/ vient avec lui
-    for (const { gueules = {} } of personnages) for (const [nom, g] of Object.entries(gueules)) Object.assign(flammes.gueules[nom], g);
     const canvas = Object.assign(document.querySelector('canvas'), { width: largeur * echelle, height: hauteur * echelle });
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
@@ -53,10 +52,13 @@ const images = await page.evaluate(async ({ largeur, hauteur, echelle, images: t
         for (const { personnage, animation, serie, x, y, vitesse } of marcheurs) {
             dessinerAnimation(ctx, personnages[personnage], animation, { serie, temps: i * pas, ...place({ x: x + (vitesse * i * pas) / 1000, y }) });
         }
-        for (const { personnage, souffle: nom, serie, x, y, duree, graine } of bowsers) {
+        for (const { personnage, animation, suite, souffle: nom, serie, x, y, duree, graine } of bowsers) {
             const { corps, feu } = momentDuSouffle(flammes, nom, { serie, temps: i * pas, duree });
             const ou = { x: x * echelle, y: y * echelle, echelle };
-            const lui = () => dessinerAnimation(ctx, personnages[personnage], 'souffle_de_feu', { serie, temps: corps, ...ou });
+            const qui = personnages[personnage];
+            const apres = corps - serieDe(qui, animation, serie).duree;
+            const [geste, temps] = suite && apres >= 0 ? [suite, apres + serieDe(qui, suite, serie).poses[0][3]] : [animation, corps];
+            const lui = () => dessinerAnimation(ctx, qui, geste, { serie, temps, ...ou });
             const flamme = () => dessinerSouffles(ctx, flammes, [{ nom, serie, temps: feu, duree, graine, ...ou }]);
             for (const dessiner of gueuleDe(flammes, nom, serie).derriere ? [flamme, lui] : [lui, flamme]) dessiner();
         }

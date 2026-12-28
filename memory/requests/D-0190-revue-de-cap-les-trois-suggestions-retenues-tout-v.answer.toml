@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0190-revue-de-cap-les-trois-suggestions-retenues-tout-v.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-28"
+canal = "conversation"
+citation = "Je valide D0189 et D0188 et les trois points de la revue de cap\n\nEn revanche on fini d'abord de tout valider avant de passer a la suite du jeu\nEt on est pas a l'abri que dans le futur on ajoute ou corrige d'autres animations, juste plus maintenant\n\nConcernant les planches, tu as oublié de me donner les liens, j'ai rien pour inspecter là"
+empreinte = "sha256:c3dd92d7c4587580e2e72dca13a81543c8726355d587a3589563ee0e1f8b37c0"

@@ -238,3 +238,31 @@ pour cause de doublon. Vaut pour toutes les planches, à l'extraction dans
 
 Il l'avait dit dans D-0149 (« je les validerai tous d'un coup ») et D-0152 (« quand le readme complet des appercus sera a jour »). Un seul lien, le README de la planche, où chaque aperçu est là dans sa dernière version, même quand un test attend
 encore sa réponse : la nouvelle version s'y montre, l'ancienne repliée dessous. C-0022@803b3c10 reste : seul ce qu'il a validé sort de la page ; la planche 9 se valide d'un coup, tout y reste donc jusque-là.
+
+## C-0027 — Un aperçu n'entre dans les tests qu'une fois validé ; d'ici là, un script à côté de lui le vérifie
+
+> statut : en vigueur · source : D-0190 · date : 2026-12-28
+
+> « Je valide D0189 et D0188 et les trois points de la revue de cap »
+
+Première suggestion de la deuxième revue de cap (J-2026-12-27-I), retenue. Tant qu'un aperçu se corrige, ses vérifications vivent dans un script à côté de lui, que l'agent et le relecteur
+lancent ; elles entrent dans `tests/` à sa validation, ou à son extraction. Les tests déjà écrits restent sous la politique, point 2 : en changer ou en retirer un demande toujours l'accord de l'humain.
+
+## C-0028 — Seuls les GIF validés vont dans la branche principale ; les autres, sur une branche jetable
+
+> statut : en vigueur · source : D-0190 · date : 2026-12-28
+
+> « Je valide D0189 et D0188 et les trois points de la revue de cap »
+
+Deuxième suggestion de la même revue, retenue. Les scripts vont dans la branche principale ; un GIF pas encore validé reste sur une branche `proto/`, où la page que l'on donne à l'humain est complète et à jour (C-0025@2df96e2e). L'historique est
+passé de 265 à 604 Mo en cinq jours ; ce qui y est déjà y reste. Les aperçus des planches 12 et 10 sont déjà fusionnés, tels qu'il les juge.
+
+## C-0029 — Tout valider avant la suite du jeu ; d'autres animations viendront peut-être, pas maintenant
+
+> statut : en vigueur · source : D-0190 · date : 2026-12-28
+
+> « En revanche on fini d'abord de tout valider avant de passer a la suite du jeu
+> Et on est pas a l'abri que dans le futur on ajoute ou corrige d'autres animations, juste plus maintenant »
+
+Réponse à la troisième suggestion, retenue : l'étape des animations finit avec les planches 12 et 10, une fois qu'il a dit quoi en garder, que c'est extrait et qu'il l'a validé. Alors seulement vient la suite du jeu. La
+bibliothèque n'est pas fermée pour autant : une animation pourra s'ajouter ou se corriger plus tard, à sa demande. Dans le sens de C-0023@cd2e5885, qui reste.

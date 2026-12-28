@@ -1,6 +1,7 @@
 // Les animations de Dark Bowser, tirées de la planche 9 (T-0103, ADR-0009,
 // ADR-0012) : assets/dark_bowser, la recette qui le refait, et sa place au sol,
-// celle du Bowser classique.
+// celle du Bowser classique. Son souffle de feu (T-0105, ADR-0013) se compare à
+// ses aperçus dans tests/flammes.test.js.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -22,6 +23,8 @@ const lire = (fichier) => {
 const dark = ouvrir('dark_bowser');
 const bowser = ouvrir('bowser');
 const { table, series } = dark;
+// ses deux souffles de feu, dont les aperçus sont sur la page des flammes
+const SOUFFLES = Object.keys(table.animations).filter((nom) => table.animations[nom].apercu.startsWith('../flammes/'));
 
 // De combien de pixels, jusqu'à PORTEE de chaque côté, le dessin a doit bouger pour recouvrir le plus du dessin b : [0, 0] quand il y est déjà.
 const PORTEE = 4;
@@ -47,15 +50,18 @@ describe('Dark Bowser, la planche 9 en une feuille et une table (ADR-0009)', () 
     it('a les seize animations que l’humain a validées, une par aperçu, et la marche recolorée (D-0187, D-0155)', () => {
         const apercus = readdirSync(APERCUS).filter((f) => /^\d.*\.gif$/.test(f)).map((f) => f.slice(0, -4)).sort();
         expect(apercus.length).toBe(16);
-        expect(Object.values(table.animations).map((a) => a.apercu).sort()).toEqual([...apercus, 'essai-marche-recoloree']);
+        expect(Object.values(table.animations).map((a) => a.apercu).sort()).toEqual([
+            '../flammes/14-extrait-dark-bowser', '../flammes/17-dark-bowser-sur-ses-jambes-huit-directions', ...apercus, 'essai-marche-recoloree',
+        ]);
         const attendues = {
             flotte_visage_blanc: HUIT, se_forme_en_s_assemblant: ['d', 'g'], flotte: HUIT, marche_de_dos: ['seule'], debout: HUIT, coup_de_poing_en_flottant: HUIT,
             coup_de_poing: HUIT.map((d) => `sur_place_${d}`), aspire_et_souffle: ['d', 'g'], rugit_en_flottant: HUIT, rugit_debout: ['seule'], se_pose_sur_ses_jambes: ['seule'],
             boule_a_pics: HUIT, culbute: HUIT, petite_boule_a_pics: HUIT, se_pose_puis_rugit: ['seule'], rugit_sur_ses_jambes: HUIT, marche: HUIT,
+            souffle_de_feu: HUIT, souffle_de_feu_en_flottant: HUIT,
         };
         expect(Object.fromEntries(Object.entries(table.animations).map(([nom, a]) => [nom, Object.keys(a.series)]))).toEqual(attendues);
         // le jeu passe d'un Bowser à l'autre : ce que les deux font porte le même nom, et ses séries aussi
-        for (const nom of ['marche', 'debout', 'coup_de_poing', 'culbute']) {
+        for (const nom of ['marche', 'debout', 'coup_de_poing', 'culbute', 'souffle_de_feu']) {
             for (const serie of attendues[nom]) expect(Object.keys(bowser.table.animations[nom].series), nom).toContain(serie);
         }
     });
@@ -73,7 +79,19 @@ describe('Dark Bowser, la planche 9 en une feuille et une table (ADR-0009)', () 
         for (const i of [...de('se_pose_sur_ses_jambes'), ...de('rugit_debout')]) expect(tout.has(i)).toBe(true);
     }, 30_000);
 
-    it.each(Object.keys(table.animations))('%s, jouée par son nom, redonne image par image l’aperçu validé', (nom) => {
+    it('ses deux souffles de feu rejouent une fois les images de ses deux cris, sans en ajouter une à la feuille', () => {
+        const images = (nom, d) => new Set(serieDe(table, nom, d).poses.map(([image]) => image));
+        expect(SOUFFLES).toEqual(['souffle_de_feu', 'souffle_de_feu_en_flottant']);
+        for (const d of HUIT) {
+            expect([...images('souffle_de_feu', d)].sort(), d).toEqual([...images('rugit_sur_ses_jambes', d)].sort());
+            const connues = new Set([...images('rugit_en_flottant', d), ...images('flotte', d)]);
+            expect([...images('souffle_de_feu_en_flottant', d)].filter((i) => !connues.has(i)), d).toEqual([]);
+            // un souffle finit : il ne recommence pas tout seul
+            expect(SOUFFLES.map((nom) => serieDe(table, nom, d).boucle), d).toEqual([false, false]);
+        }
+    });
+
+    it.each(Object.keys(table.animations).filter((nom) => !SOUFFLES.includes(nom)))('%s, jouée par son nom, redonne image par image l’aperçu validé', (nom) => {
         const { apercu, series: s } = table.animations[nom];
         const gif = lireGif(readFileSync(join(APERCUS, `${apercu}.gif`)));
         let cases = casesDuGif(gif);

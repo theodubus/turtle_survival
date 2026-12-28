@@ -50,10 +50,11 @@ export function gueuleDe(flammes, nom, serie) {
     return { x, y, derriere: derriere.includes(serie) };
 }
 
-// Le temps de l'animation du corps, `souffle_de_feu`, et celui du feu, à temps
-// ms du début, quand il souffle duree ms : la gueule grande ouverte se tient
-// aussi longtemps que le feu sort, ses dernières poses en boucle, puis se
-// referme. Le feu est négatif tant qu'elle s'ouvre.
+// Le temps de l'animation du corps, `souffle_de_feu`, ou, quand Dark Bowser
+// flotte, `souffle_de_feu_en_flottant`, et celui du feu, à temps ms du début,
+// quand il souffle duree ms : la gueule grande ouverte se tient aussi longtemps
+// que le feu sort, ses dernières poses en boucle, puis se referme. Le feu est
+// négatif tant qu'elle s'ouvre.
 export function momentDuSouffle(flammes, nom, { serie, temps, duree }) {
     const { gueule } = souffleDe(flammes, nom);
     const ouverte = flammes.gueules[gueule].ouverte?.[serie];

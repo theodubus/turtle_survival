@@ -10,6 +10,7 @@ import { dessinerGeyser, dessinerSouffles, dessinerTrou, geyserA, gueuleDe, mome
 import { lireGif } from '../outils/defauts.js';
 import { feuilleDeLaRecette } from '../outils/feuille.js';
 import { ecrirePng, lirePng } from '../outils/planches.js';
+import { ouvrir, pixelsA } from './personnage.js';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLANCHES = join(RACINE, 'sources', 'planches');
@@ -20,6 +21,7 @@ const table = JSON.parse(readFileSync(join(ASSET, 'animations.json'), 'utf8'));
 const feuille = lirePng(readFileSync(join(ASSET, 'images.png')));
 const bowser = JSON.parse(readFileSync(join(RACINE, 'assets', 'bowser', 'animations.json'), 'utf8'));
 const corps = lirePng(readFileSync(join(RACINE, 'assets', 'bowser', 'images.png')));
+const dark = ouvrir('dark_bowser');
 const HUIT = ['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg'];
 
 // Le hasard de Python (random.Random d'un texte, le Mersenne Twister), pour rejouer les tirages de l'aperçu : trois par boule, de 0 à 1.
@@ -166,6 +168,112 @@ describe('assets/flammes, le souffle de feu en boules et en réglages (ADR-0010)
             expect([justes / vus > 0.9, oublies / vus < 0.01], `${nom} ${d} : ${justes} justes et ${oublies} oubliés sur ${vus}`).toEqual([true, true]);
         }
     }, 30_000);
+});
+
+// Dark Bowser crache depuis assets/ (T-0105, ADR-0013) : son corps, `souffle_de_feu` sur ses jambes, `souffle_de_feu_en_flottant` sinon, et le feu.
+describe('Dark Bowser souffle depuis assets/dark_bowser, au rythme des aperçus validés (D-0187)', () => {
+    const ROSE = ['hg', 'h', 'hd', 'g', 'd', 'bg', 'b', 'bd'];
+    // Ce que montre son corps quand il a soufflé 1 920 ms ; en flottant, il flotte ensuite, dès la deuxième image, la première étant celle où il finit
+    const corpsA = (nom, serie, temps, suite) => {
+        const { corps: t } = momentDuSouffle(table, 'dark_bowser_feu', { serie, temps, duree: 1920 });
+        const apres = t - serieDe(dark.table, nom, serie).duree;
+        if (!suite || apres < 0) return pixelsA(dark, nom, serie, t);
+        return pixelsA(dark, suite, serie, apres + serieDe(dark.table, suite, serie).poses[0][3]);
+    };
+
+    // Chaque image du GIF, une par 30 ms, dans les huit directions : le corps y est, à sa place, à ses couleurs, et autour, rien d'autre que le feu, là où ses boules sont. avance :
+    // de combien assets/ part avant l'aperçu. Sur ses jambes, il y reste debout 80 ms de plus, pour cracher en même temps que Bowser.
+    it.each([
+        ['souffle_de_feu_en_flottant', '14-extrait-dark-bowser', { avance: 0, suite: 'flotte', ecarts: [125, 115, 130], hasard: (d) => ({ graine: ROSE.indexOf(d) + 1 }) }],
+        ['souffle_de_feu', '17-dark-bowser-sur-ses-jambes-huit-directions', { avance: 80, ecarts: [100, 95, 115], hasard: (d) => ({ tirage: tiragesDePython(`dark_debout ${d}`) }) }],
+    ])('%s redonne, image par image, l’aperçu %s', (nom, apercu, { avance, suite, ecarts: [cote, dessus, dessous], hasard }) => {
+        const { images, largeur, hauteur } = lireGif(readFileSync(join(APERCUS, `${apercu}.gif`)));
+        const vues = images.flatMap(({ pixels, duree }) => Array(duree / 30).fill(pixels));
+        const hasards = Object.fromEntries(HUIT.map((d) => [d, hasard(d)]));
+        // où est chacun dans la rose, depuis celui du milieu, qui n'y est pas ; et ce milieu, cherché une fois pour les huit
+        const ou = (d) => [d.endsWith('d') ? cote : d.endsWith('g') ? -cote : 0, d.startsWith('h') ? -dessus : d.startsWith('b') ? dessous : 0];
+        const temoin = corpsA(nom, 'b', avance, suite).filter((_, k) => k % 23 === 0);
+        const pareil = (pixels, x, y, c) => ecartDe(pixels[y * largeur + x], [c >> 16, (c >> 8) & 255, c & 255, 1]) < 60;
+        let [mieux, milieu] = [0, null];
+        for (let y = 100; y < hauteur - dessous - 30; y++) {
+            for (let x = 100; x < largeur - 100; x++) {
+                const n = temoin.reduce((t, [u, v, c]) => t + pareil(vues[0], x + u, y + dessous + v, c), 0);
+                if (n > mieux) [mieux, milieu] = [n, [x, y]];
+            }
+        }
+        const place = (d) => [0, 1].map((k) => milieu[k] + ou(d)[k]);
+        const poser = (d, temps) => new Map(corpsA(nom, d, temps, suite).map(([x, y, c]) => [(place(d)[1] + y) * largeur + place(d)[0] + x, c]));
+        // le nom de chaque direction est écrit près de lui : ce que la première image a hors des corps
+        const debout = HUIT.map((d) => poser(d, avance));
+        const legende = vues[0].map((p, o) => ecartDe(p, [0, 0, 0, 0]) > 0 && !debout.some((pleins) => pleins.has(o)));
+        const faux = [];
+        vues.forEach((vue, i) => {
+            const temps = i * 30 + avance;
+            const feu = Uint8Array.from(legende);
+            for (const d of HUIT) {
+                const { feu: depuis } = momentDuSouffle(table, 'dark_bowser_feu', { serie: d, temps, duree: 1920 });
+                const [cx, cy] = place(d);
+                for (const b of souffleA(table, 'dark_bowser_feu', { serie: d, temps: depuis, duree: 1920, ...hasards[d] }).boules) {
+                    const [, , l, h] = table.images[b.image];
+                    const rayon = (Math.hypot(l, h) / 2) * b.echelle + 2;
+                    for (let y = Math.floor(cy + b.y - rayon); y <= cy + b.y + rayon; y++) {
+                        for (let x = Math.floor(cx + b.x - rayon); x <= cx + b.x + rayon; x++) if (Math.hypot(x + 0.5 - cx - b.x, y + 0.5 - cy - b.y) <= rayon) feu[y * largeur + x] = 1;
+                    }
+                }
+            }
+            for (const d of HUIT) {
+                const [cx, cy] = place(d);
+                const cache = gueuleDe(table, 'dark_bowser_feu', d).derriere;   // il passe devant son feu
+                const pleins = poser(d, temps);
+                let n = 0;
+                for (const [o, c] of pleins) if (cache ? !legende[o] : !feu[o]) n += !pareil(vue, o % largeur, Math.floor(o / largeur), c);
+                for (let y = cy - 84; y < cy + 5; y++) {
+                    for (let x = cx - 44; x < cx + 44; x++) n += !feu[y * largeur + x] && !pleins.has(y * largeur + x) && ecartDe(vue[y * largeur + x], [0, 0, 0, 0]) > 60;
+                }
+                if (n) faux.push(`${d}, à ${temps} ms : ${n} px`);
+            }
+        });
+        expect(vues.length * 30).toBeGreaterThan(3700);
+        expect(faux).toEqual([]);
+    }, 60_000);
+
+    // « Sur la 17 dark bowser commence a cracher avant » (D-0180)
+    it('les deux Bowser ouvrent la gueule et la referment aux mêmes instants, debout ou en flottant, dans les huit directions, quelle que soit la durée du feu', () => {
+        for (const serie of HUIT) {
+            const [lui, classique] = ['dark_bowser', 'bowser'].map((qui) => table.gueules[qui].ouverte[serie]);
+            expect(lui[0], serie).toBe(classique[0]);
+            for (const duree of [300, 640, 1000, 1920, 5000]) {
+                for (let temps = 0; temps <= 1360 + duree + 700; temps += 20) {
+                    const [a, b] = ['dark_bowser_feu', 'bowser_feu'].map((nom) => momentDuSouffle(table, nom, { serie, temps, duree }));
+                    expect(a.feu).toBe(b.feu);
+                    // ouverte tant que le feu sort, et jamais autrement
+                    const tenue = ({ corps: t }, [debut, fin]) => t >= debut && t < fin;
+                    expect([tenue(a, lui), tenue(b, classique)], `${serie}, ${duree} ms de feu, à ${temps} ms`).toEqual([a.feu >= 0 && a.feu < duree, a.feu >= 0 && a.feu < duree]);
+                }
+            }
+            // et leur geste finit ensemble
+            const reste = (qui, nom, [, fin]) => serieDe(qui, nom, serie).duree - fin;
+            const fini = reste(bowser, 'souffle_de_feu', classique);
+            for (const nom of ['souffle_de_feu', 'souffle_de_feu_en_flottant']) expect(reste(dark.table, nom, lui), `${nom} ${serie}`).toBe(fini);
+        }
+    });
+
+    it('sa gueule tenue, ses poses reviennent toutes les 320 ms, crête et brume comprises, sans saut d’un tour à l’autre', () => {
+        for (const nom of ['souffle_de_feu', 'souffle_de_feu_en_flottant']) {
+            for (const serie of HUIT) {
+                const [, fin, tour] = table.gueules.dark_bowser.ouverte[serie];
+                const image = (t) => {
+                    const { sx, sy } = poseA(dark.table, nom, serie, momentDuSouffle(table, 'dark_bowser_feu', { serie, temps: t, duree: 5000 }).corps);
+                    return `${sx} ${sy}`;
+                };
+                expect(tour, serie).toBe(320);
+                // celle qui suit le tour est celle qui suivait déjà la même image, un tour plus tôt
+                const suivantes = Array.from({ length: 24 }, (_, k) => image(fin - tour + k * 80));
+                for (let k = 4; k < 24; k++) expect(suivantes[k], `${nom} ${serie}, ${k}`).toBe(suivantes[k - 4]);
+                expect(image(fin - tour - 80), `${nom} ${serie}`).toBe(suivantes[3]);
+            }
+        }
+    });
 });
 
 // Un feu d'une boule toutes les 100 ms, qui vole 500 ms, sans hasard : au milieu de tout ce qui se tire.
