@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0045 — Lot de Mario : ses deux crachats entrent dans le jeu, et sa page se vide
 
-> statut : en cours · origine : J-2026-12-28-AK · lu : backlog@53128869 · après : T-0115, T-0125 · utilisation-début : 1 % @ 2026-12-29T02:10:00Z, 7 % @ 2027-01-03T20:00:00Z
+> statut : fait · origine : J-2026-12-28-AK · lu : backlog@53128869 · après : T-0115, T-0125 · utilisation-début : 1 % @ 2026-12-29T02:10:00Z, 7 % @ 2027-01-03T20:00:00Z · ref : J-2026-12-28-AP · utilisation-fin : 34 % @ 2026-12-29T02:10:00Z, 12 % @ 2027-01-03T20:00:00Z
 
 Ce que l'humain a validé de la planche 10 (D-0200@735d12c3, D-0201@941696f7) quitte `proto/mario` : T-0115@c2c30b0a puis T-0125@e22f8bc2, un commit chacune. Les deux touchent les scripts de `sources/apercus/mario`, `assets/mario` et ses tests. Un relecteur sans contexte avant le push. Une fois le lot fusionné, `proto/mario` peut se supprimer.
 

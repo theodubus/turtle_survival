@@ -5,14 +5,14 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-B-0028 : les planches une à une (C-0014@ff8d2779). Les 1 à 9 et la 11 sont faites, dans `assets/`, avec le feu des deux Bowser. De la 12, l'humain ne garde rien (D-0195). Reste la 10, Mario.
+L'ordre que l'humain a fixé (D-0204) : la fusion de Mario, la mise à jour du socle, puis seulement la suite.
 
-Mario : toute la page est validée (D-0201@941696f7). Trente-six animations sont dans `assets/mario`, jouées par leur nom (T-0109). Le crachat, 31, la lance d'eau, 38, et les duels contre Bowser, 39 et 40, sont encore sur la branche `proto/mario`, qui ne se supprime pas avant T-0115 et T-0125.
+B-0028 : les planches sont toutes extraites. Mario, la dernière, a ses trente-huit animations dans `assets/mario`, son crachat et sa lance compris ; l'eau de la lance se calcule, `jets.js` (ADR-0015). Les quarante aperçus sont validés (D-0201@941696f7), sa page est vidée. Reste à l'humain de dire si la bibliothèque lui suffit (T-0126).
 
-Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2e5885, C-0029@d41ba88e).
+B-0015, les tests par mutation, se prépare (T-0127) ; ses mesures sont faites, sa demande attend la mise à jour du socle.
 
 ## Prochaines étapes
 
-1. L-0045 : les deux crachats de Mario dans `assets/`, sa page vidée (T-0115), la lance d'eau jouée par son nom (T-0125). Sa consigne est dans son entrée ; les deux tests à changer sont acceptés (D-0202@6a1df86c).
-2. La réponse de l'humain aux trois suggestions de la revue de cap (J-2026-12-28-AK) : à consigner, puis au backlog ce qu'il retient.
-3. B-0028 finie, la suite du jeu (JA-0003) : par où commencer, l'humain le dit. Il a mis B-0015, les tests par mutation, juste après ses animations (D-0037@ad251f06).
+1. La mise à jour du socle (skill `socle-update`).
+2. La demande des tests par mutation (T-0127), puis leur pose (T-0128).
+3. T-0126 : la courte liste de ses idées, et par quoi commencer. Rien d'autre ne commence en JA-0003 avant sa réponse.
