@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0197-les-apercus-du-petit-mario-sont-supprimes.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-28"
+canal = "conversation"
+citation = "Reprends\n\nValider D0196\n\n1 pourquoi les appercus sont collés a gauche du rectangle \n\n2 les images sont les mêmes que dans le jeu (animations ennemy) ?\n\n3 j'ai l'impression que ça va un peu vite\n\n4 timing bizarre ici aussi, il atteri un poil lentement non ? Comme a gravité faible\n\n5 en fait je crois qu'il y a deux versions : une ou il frappe un truc en haut et une autre ou il frappe un truc au sol\n\n16 : y'a pas de transitions entre le neutre et les sursauts ?\n\n17 : tete en bas est il vraiment different du symétrique de bas ?\n\nSupprime les marios petits"
+empreinte = "sha256:2013ecd20982f6bcf2f3fd45fd6a61dbe659ad4c3d46900272d0e618dd0171ce"
