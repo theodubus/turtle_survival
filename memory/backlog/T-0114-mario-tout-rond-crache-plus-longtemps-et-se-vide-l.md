@@ -7,7 +7,7 @@ L'idée de l'humain : Mario tout rond crache de l'eau plus longtemps, et son ven
 
 Où prendre les ventres qui se vident (J-2026-12-28-S) : de dos, le gonflement de la planche 10 à l'envers (29) ; à gauche et à droite, celui de la nouvelle planche à l'envers ; de face et dans les diagonales, Mario porté par Luigi, son bas à refaire avec les pieds de la planche 10. Le jet reste celui de la planche 10. La page dit ce qui est recomposé (C-0020@a5d68929), sur `proto/mario` (C-0028@de354b41).
 
-Si l'humain valide le reste de la page avant, T-0109 extrait Mario sans attendre 31.
+Le reste de la page est validé (D-0199@3cdd3019) : T-0109 extrait Mario sans attendre 31, qui rejoint la feuille une fois validé.
 
 ## Fait quand
 

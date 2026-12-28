@@ -1,6 +1,6 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-28T12:41:09Z · branche : claude/eager-hawking-dsb77z · chaîne : 0
+> écrite : 2026-12-28T13:03:53Z · branche : claude/eager-hawking-dsb77z · chaîne : 0
 
-Ce qui attend : Deux choses de l'humain, à consigner d'abord. La planche de Mario et Luigi à sa vraie taille, dans un zip ou déposée sur GitHub (T-0113) : elle permet l'aperçu 31 complété, Mario qui crache plus longtemps en se vidant (T-0114), sur la branche proto/mario. Et sa réponse sur la page de Mario, trente-sept aperçus (T-0108, qui en donne le lien) : s'il la valide, L-0041, l'extraction de Mario (T-0109), qui fait entrer proto/mario dans la branche de travail et change le test de la page, comme D-0196 le permet, sans attendre 31 ; sinon, une tâche pour ses corrections. La branche proto/mario ne se supprime pas avant. Aucune pull request n'est ouverte : la branche de cette passation ne porte que de la mémoire, et part avec le lot suivant.
+Ce qui attend : L-0041 est prêt : extraire dans assets les trente-six animations de Mario validées (T-0109, D-0199), la page gardant ses aperçus ; il part après la remise à zéro de la semaine, le 28 décembre à 14 h UTC (C-0031@1e3c64a1). La planche de Mario et Luigi à sa vraie taille est attendue de l'humain (T-0113), dans sources/planches de la branche proto/mario ou dans un zip : si elle est là, clore T-0113, et T-0114 suit, Mario qui crache plus longtemps en se vidant, sur proto/mario. La branche proto/mario ne se supprime pas avant T-0115. Aucune pull request n'est ouverte : la branche de cette passation ne porte que de la mémoire, et part avec L-0041.
