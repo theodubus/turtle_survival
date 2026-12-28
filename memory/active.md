@@ -13,6 +13,6 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. La réponse de l'humain sur l'aperçu 31, son lever de bras de face repris (T-0116), et sur les neuf crachats, 38 à 46, et leurs duels contre Bowser, 47 à 64 (T-0119, J-2026-12-28-AE).
+1. Le trou aux aisselles de l'aperçu 31, de face (T-0122) ; les six derniers crachats retirés, d'autres refaits, plus classiques et plus clairs (T-0121, J-2026-12-28-AF). Puis la réponse de l'humain sur 31 (T-0116), les crachats et les duels (T-0119).
 2. 31, et ce qu'il garde du reste, rangés dans `assets/`, et la page vidée (T-0115).
 3. La suite du jeu (JA-0003), quand il a tout validé.
