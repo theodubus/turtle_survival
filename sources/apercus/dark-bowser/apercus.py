@@ -630,8 +630,9 @@ def transition(mode, cases):
 
 
 def ecrire_page(dossier):
-    """README.md dans dossier : une section par aperçu, ce qui lui manque et ce que la planche 11 a, puis l'essai de
-    recolorer.py, s'il est là aussi. Un texte court : long, la page clignotait dans l'application GitHub (J-2026-12-13-L). Toujours tous les
+    """explications.md dans dossier : une section par aperçu, ce qui lui manque et ce que la planche 11 a, puis l'essai de
+    recolorer.py, s'il est là aussi. L'humain les a tous validés (D-0187) : README.md, la page, ne montre que ce qui est à retravailler, donc
+    rien, et y renvoie (C-0022, D-0188). Un texte court : long, la page clignotait dans l'application GitHub (J-2026-12-13-L). Toujours tous les
     aperçus, dans leur dernière version (C-0025) : celle qui attend dans a-valider/ la réponse de l'humain sur un test se montre à sa place,
     l'ancienne repliée dessous, si le dossier en a une."""
     # les transitions, le long de la page, se calculent à plusieurs
@@ -640,8 +641,12 @@ def ecrire_page(dossier):
         neutres = dict(zip(a_juger, ouvriers.starmap(transition, a_juger.values(), 1)))
     with open(os.path.join(dossier, "README.md"), "w") as page:
         page.write("# Aperçus de la planche 9, Dark Bowser\n\n"
-                   "Une action par GIF, ses directions dedans, faits par `apercus.py`. À dire (T-0065) : si chacun\n"
-                   "correspond à son titre, et quoi extraire. Sous chacun, ce qui lui manque, et ce que le Bowser\n"
+                   "Une action par GIF, ses directions dedans ; plus rien à retravailler : les seize sont validés, et dans\n"
+                   "`assets/dark_bowser`. Chacun, avec ses notes, et la marche recolorée : [les explications](explications.md).\n")
+    with open(os.path.join(dossier, "explications.md"), "w") as page:
+        page.write("# Aperçus de la planche 9, Dark Bowser : les explications\n\n"
+                   "Une action par GIF, ses directions dedans, faits par `apercus.py`. Tous validés le 27 décembre (D-0187) : ils ne sont donc plus sur\n"
+                   "[la page des aperçus](README.md) (C-0022). Sous chacun, ce qui lui manque, et ce que le Bowser\n"
                    "classique, la planche 11, a pour le compléter ([ses aperçus](../bowser-overworld/explications.md)).\n\n"
                    "Les traits bleus se croisent au milieu de Dark Bowser, le milieu de sa masse ; en 04, 11 et 15, 32 px au-dessus de ses pieds. La pose neutre, flottant ou debout : 🟢 l'action en part, ou y revient, directement ; 🟡 en une image, un pas comme elle en fait elle-même ; 🔴\n"
                    "la planche n'a pas ce qui l'y relie.\n")
