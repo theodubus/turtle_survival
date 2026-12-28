@@ -14,5 +14,5 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 ## Prochaines étapes
 
 1. L-0041 : Mario extrait dans `assets/`, sans 31 (T-0109), après la remise à zéro de la semaine, le 28 décembre à 15 h.
-2. La planche de Mario et Luigi à sa vraie taille, que l'humain donne (T-0113), puis Mario qui crache plus longtemps en se vidant (T-0114), et la page vidée (T-0115).
+2. Mario qui crache plus longtemps en se vidant (T-0114), avec la planche de Mario et Luigi, arrivée (`sources/planches/mario-luigi-overworld.png`), puis la page vidée (T-0115).
 3. La suite du jeu (JA-0003), quand il a tout validé.
