@@ -1,12 +1,12 @@
 # Vérifie ce que les tests de la CI, sans numpy, ne peuvent pas faire sur les aperçus de Mario, validés (C-0018, D-0201) :
 #   python3 sources/apercus/mario/verifier.py
-# Trois choses : chaque script redonne ses GIF, à l'octet, et les deux pages (les duels veulent npm ci) ; à trois contre Bowser, chaque jet arrive sur la flamme ; la lance d'eau
-# n'a d'autre teinte que l'eau de la planche. Le reste, ce que montrent les images, est dans tests/mario.test.js et tests/mario-crachat.test.js (C-0027).
+# Deux choses : chaque script redonne ses GIF, à l'octet, et les deux pages (les duels veulent npm ci) ; à trois contre Bowser, chaque jet arrive sur la flamme.
+# Le reste, ce que montrent les images, est dans tests/mario.test.js, tests/mario-crachat.test.js et tests/jets.test.js (C-0027).
 import os, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
-import face_a_bowser, imposants, jets
-from apercus import APERCUS, EN_PLUS, ICI, crache, dessiner, ecrire_page
+import face_a_bowser, jets
+from apercus import APERCUS, EN_PLUS, ICI, dessiner, ecrire_page
 
 pareils = lambda dossier, fichier: open(os.path.join(dossier, fichier), "rb").read() == open(os.path.join(ICI, fichier), "rb").read()
 
@@ -36,10 +36,6 @@ def refaire(a):
 
 if __name__ == "__main__":
     fautes = duel()
-    lance = np.zeros((130, 180, 4), np.uint8)
-    jets.dessiner(lance, (15, 80), "d", 600, imposants.DUREE, 2)
-    if (~crache.est(lance, crache.EAU) & (lance[..., 3] > 0)).any():
-        fautes.append("la lance a des teintes que l'eau de la planche n'a pas")
     with tempfile.TemporaryDirectory() as d, ProcessPoolExecutor() as p:
         scripts = {script: subprocess.Popen([sys.executable, os.path.join(ICI, script), d]) for script in ("imposants.py", "face_a_bowser.py")}
         fautes += [f"{a[2]}.gif : le script ne le redonne pas" for a, pareil in zip(APERCUS, p.map(refaire, APERCUS)) if not pareil]

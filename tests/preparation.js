@@ -42,6 +42,11 @@ const RESULTATS_2D = {
         height: hauteur,
         data: new Uint8ClampedArray(largeur * hauteur * 4),
     }),
+    createImageData: (largeur, hauteur) => ({
+        width: largeur,
+        height: hauteur,
+        data: new Uint8ClampedArray(largeur * hauteur * 4),
+    }),
     getLineDash: () => [],
     isPointInPath: () => false,
     isPointInStroke: () => false,

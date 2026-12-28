@@ -269,7 +269,7 @@ def ecrire_page(dossier):
             page.write(f"\n### {fichier[:2]} — {titre}\n\n![{titre}]({fichier}.gif)\n\n- il manque : {manque}\n")
         page.write("\n## Ce qui vaut pour tous\n\n"
                    "Faits par `apercus.py`, la lance d'eau par `imposants.py`, les duels par `face_a_bowser.py`. Les animations de Mario sont dans `assets/mario`, où `recette.py` les range ;\n"
-                   f"celle de la lance ({LANCE[0][:2]}) y est Mario seul, sans l'eau, et les duels, des scènes, n'y sont pas.\n\n"
+                   f"celle de la lance ({LANCE[0][:2]}) y est Mario seul : l'eau, le jeu la calcule (`jets.js`). Les duels, des scènes, n'y sont pas.\n\n"
                    f"**Dans les huit directions** : {' ; '.join(huit)} ; {LANCE[0][:2]} crache une lance d'eau.\n\n"
                    "- **La pose debout** : 🟢 l'action en part, ou y revient, directement ; 🟡 d'un coup, en une image ; 🔴 rien sur la planche ne l'y relie. L'aperçu met la\n"
                    "  pose debout avant et après, quand l'action s'y prête.\n"

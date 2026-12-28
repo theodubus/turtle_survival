@@ -126,3 +126,22 @@ test('la page des animations de Bowser les joue toutes, l’une après l’autre
     await expect(page.locator('#animation')).toHaveValue('nage');
     expect(erreurs).toEqual([]);
 });
+
+test('la lance d’eau de Mario se dessine sur un vrai canvas, ses pixels agrandis sans être lissés, et laisse le canvas comme il était', async ({ page }) => {
+    await page.route('**/*', servir);
+    await page.goto(`${ORIGINE}/outils/jouer.html`);
+    const vus = await page.evaluate(async () => {
+        const { JETS, dessinerJet } = await import('/jets.js');
+        const ctx = Object.assign(document.createElement('canvas'), { width: 400, height: 200 }).getContext('2d');
+        const fini = dessinerJet(ctx, 'lance', { serie: 'd', temps: 800, duree: JETS.lance.duree, x: 40, y: 140, echelle: 2, graine: 1 });
+        const teintes = {};
+        const { data } = ctx.getImageData(0, 0, 400, 200);
+        for (let o = 0; o < data.length; o += 4) if (data[o + 3]) teintes[data.slice(o, o + 4).join()] = (teintes[data.slice(o, o + 4).join()] ?? 0) + 1;
+        return { fini, teintes, lisse: ctx.imageSmoothingEnabled, bout: [...ctx.getImageData(40 + 2 * (12 + JETS.lance.portee), 140 - 2 * 19, 1, 1).data] };
+    });
+    // les quatre teintes de l'eau, opaques, et aucune autre : lissée, elle en aurait d'entre-deux ; un pixel en fait quatre, à l'échelle 2
+    expect(Object.keys(vus.teintes).sort()).toEqual(['180,255,255,255', '255,255,255,255', '82,197,255,255', '98,246,255,255']);
+    expect(Object.values(vus.teintes).filter((n) => n < 200 || n % 4)).toEqual([]);
+    expect(vus.bout).toEqual([82, 197, 255, 255]);
+    expect([vus.fini, vus.lisse]).toEqual([false, true]);
+});

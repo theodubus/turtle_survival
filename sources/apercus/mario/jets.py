@@ -1,6 +1,7 @@
 # La lance d'eau de Mario (T-0117), à côté de l'aperçu 31, dont elle garde Mario, ses gestes et son ventre qui se vide : seule l'eau change. C'est le jet de la planche en long, un trait
 # qui s'évase et finit en étoile, sans la goutte de l'aperçu 32, aux seules teintes de l'eau de la planche. L'humain l'a gardée seule, sur neuf (D-0200).
 # Le jet se calcule à chaque instant, il n'est pas une suite d'images, comme le feu (ADR-0010) : l'eau file, sa pointe avance, puis sa queue quitte la bouche.
+# Le jeu la calcule par jets.js, à la racine, avec les mêmes nombres : tests/jets.test.js le compare à l'aperçu. Un nombre changé ici se change là-bas.
 import math
 import numpy as np
 
