@@ -4,9 +4,9 @@
 # La planche est une grille exacte : une image que deux séries partagent y est au même endroit de sa case. Chaque image garde donc sa
 # place, comptée depuis le milieu du bas de la case, sauf dans les séries de CALES.
 # Le mauve est un fond, lui aussi. La planche en donne le sens, en haut : « Where it may not be obvious which frames should be looped, those that should will have a
-# background of this colour ». Une série mauve est donc le temps d'une action qui dure, jamais une action à elle seule (D-0195) ; verifier.py le vérifie.
-# L'aperçu ajoute ce que la planche n'a pas : la hauteur d'un saut, un geste défait à l'envers, la pose debout qui encadre une action. La
-# page le dit, et comment chaque action part de la pose debout et y revient (C-0020), mesuré par transition.
+# background of this colour ». Une série mauve est donc le temps d'une action qui dure, jamais une action à elle seule (D-0195) ; tests/mario.test.js le vérifie.
+# L'aperçu ajoute ce que la planche n'a pas : la hauteur d'un saut, un geste défait à l'envers, la pose debout qui encadre une action.
+# explications.md le dit, et comment chaque action part de la pose debout et y revient (C-0020), mesuré par transition.
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -14,6 +14,7 @@ from PIL import Image
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, "../dark-bowser"))
 import cases
+import crache
 from cases import HUIT
 
 RECETTE = {a["nom"]: a for a in json.load(open(os.path.join(ICI, "possibilites.json")))["animations"]}
@@ -82,6 +83,25 @@ def sursauts(d):
     return debout(d, fois=3) + S("sursaut_bras_ecartes", d, fois=6) + debout(d, fois=3) + S("sursaut_bascule", d, fois=6) + debout(d)
 
 
+# Le jet : deux tours de ses trois images tout rond, quinze images où il se vide, puis un tour vidé. 1,9 s, au lieu de 0,5 avec la planche seule
+PLEINS = [1] * 6 + [1 - (i + 1) / 15 for i in range(15)] + [0] * 3
+poses_du_crachat = lambda d, pleins=PLEINS: (d, debout(d)[0], debout(d, "gros_")[0], S("gros_crache", d), pleins)
+
+
+# Les deux poses, bras à mi-hauteur puis levés, où le Mario de la planche a les bras qu'il faut pour les porter à sa bouche : (série, première, seconde) ; de face, ses gants seuls
+BRAS_LEVES = {"h": ("saute_de_joie", 14, 13), "b": ("saute_de_joie", 1), "hd": ("marche", 8, 7), "hg": ("marche", 8, 7), **{d: ("marche", 6, 7) for d in ("d", "bd", "bg", "g")}}
+
+
+def leve_les_bras(d):
+    serie, *poses = BRAS_LEVES[d]
+    return crache.lever_les_bras(*poses_du_crachat(d)[:4], [S(serie, d)[k - 1] for k in poses])
+
+
+def se_vide(d, pleins=PLEINS):
+    """Tout rond, il lève les bras, l'eau jaillit, il crache, crache en se vidant, baisse les bras, puis se tient debout, normal, un peu plus d'une seconde (crache.py)."""
+    return debout(d, "gros_", 3) + leve_les_bras(d) + crache.crachat(*poses_du_crachat(d, pleins)) + crache.baisser_les_bras(d, debout(d)[0]) + debout(d, fois=8)
+
+
 # Les actions, par groupe : (fichier, titre, mode, [(case, légende, images)], ce qui manque ou que l'aperçu ajoute, ms par image s'il n'en a pas 80).
 # « action » se joue une fois et tient sa dernière image, « boucle » recommence.
 UNE = "les autres directions"
@@ -136,9 +156,8 @@ GROUPES = [("Mario", "", [
 ]), ("Mario rempli d'eau", "gros_", [
     ("gonfle", "Gonfle peu à peu, jusqu'à devenir tout rond, de dos", "action", [("h", "h", S("gonfle_1") + S("gonfle_2"))], UNE),
     ("gros-marche", "Tout rond, marche, dans les huit directions", "boucle", par(HUIT, lambda d: S("gros_marche", d)), "rien"),
-    ("gros-crache", "Tout rond, crache de l'eau, dans les huit directions", "action",
-     par(HUIT, lambda d: debout(d, "gros_", 3) + S("gros_crache", d, fois=2) + debout(d, "gros_")),
-     "c'est l'ancienne version, il ne se vide pas ; la nouvelle, à valider, est sur [la branche proto/mario](https://github.com/theodubus/turtle_survival/blob/proto/mario/sources/apercus/mario/README.md)"),
+    ("gros-crache", "Tout rond, crache de l'eau jusqu'à se vider, dans les huit directions", "action", par(HUIT, se_vide),
+     "des images où il porte les mains à sa bouche et où il se vide : elles sont recomposées. Ses bras se lèvent comme dans d'autres de ses images ; la tête et l'eau sont celles du jet, les jambes celles de Mario debout, et le ventre celui de Mario tout rond, rétréci peu à peu ; à la fin, il baisse les bras comme sur la planche de Mario et Luigi"),
     ("goutte-d-eau", "La goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate", "boucle",
      par(HUIT, lambda d: S("eau", d)) + [("centre", "éclate", S("eau_eclate"))], "rien"),
 ]), ("Mario carapace", "carapace_", [
@@ -202,32 +221,40 @@ ECARTEES = ["marteau_sur_l_epaule", "s_accroupit", "tend_la_main", "serre_la_mai
 # Ce que la silhouette ne juge pas.
 MARTEAU = "🟡 : le marteau apparaît et disparaît d'une image à l'autre"
 NEUTRE_A_LA_MAIN = {"debout": "c'est elle", "marteau-au-sol": MARTEAU, "marteau-en-hauteur": MARTEAU,
+                    "gros-crache": "au début, celle de Mario tout rond, 🟢 ; à la fin, celle de Mario, 🟢",
                     "goutte-d-eau": "aucune : la goutte, sans lui",
                     "gonfle": "au début 🟢 ; à la fin, celle de Mario tout rond, 🟢"}
+# Ce que d'autres scripts dessinent, à la suite des autres : (fichier, groupe, titre, ce qui manque ou s'ajoute)
+PLUS_FORT, CONTRE = "Mario crache plus fort", "Mario contre Bowser"
+DU_JEU = "rien ; Bowser et son feu sont ceux du jeu, la vapeur est sa fumée en blanc"
+LANCE, UN, TROIS = EN_PLUS = [(f"{len(APERCUS) + n:02d}-{fichier}", *reste) for n, (fichier, *reste) in enumerate((
+    ("crache-lance", PLUS_FORT, "Crache une lance d'eau, sans la goutte de 32, dans les huit directions",
+     "ce jet : la planche n'a que celui de 31 ; il en reprend les teintes et l'étoile, en plus long et plus gros ; Mario est celui de 31, seule l'eau change"),
+    ("un-mario", CONTRE, "Un Mario contre Bowser, avec la lance", DU_JEU),
+    ("trois-mario", CONTRE, "Trois Mario contre Bowser, avec la lance", DU_JEU)), 1)]
+
+
 RESUMES = {"Mario": "Les gestes de tous les jours, et beaucoup de scènes de l'histoire, souvent dans une ou deux directions.",
            "Mario rempli d'eau": "Il a bu, il est tout rond, et il recrache.",
-           "Mario carapace": "Une carapace bleue sur le dos. Les seuls gestes de la planche."}
+           "Mario carapace": "Une carapace bleue sur le dos. Les seuls gestes de la planche.",
+           PLUS_FORT: "Le jet de 31, en plus grand.",
+           CONTRE: "Un seul Mario et Bowser se repoussent, et personne ne gagne. À trois, le premier recule, puis les deux autres visent la flamme avec lui, la repoussent jusqu'à la gueule "
+                   "et l'éteignent ; Bowser rentre dans sa carapace."}
 
 
 def ecrire_page(dossier):
-    """README.md dans dossier : une introduction de quelques lignes, puis tous les aperçus (C-0025), groupe par groupe ; explications.md, à côté, ce qui se dit de tous. Un long texte en
-    tête, suivi des animations, fait clignoter la page dans l'application GitHub (J-2026-12-13-M) : verifier.py en borne la longueur."""
+    """Dans dossier, README.md, vide d'aperçus depuis que l'humain les a tous validés (C-0022, D-0201), et explications.md, à côté : quelques lignes, tous les aperçus dans l'ordre, groupe
+    par groupe (C-0025), puis ce qui se dit de tous. Un long texte en tête, suivi des animations, fait clignoter la page dans l'application GitHub (F-0009) : verifier.py en borne la longueur."""
     huit = [f"{fichier[:2]} " + fichier[3:].replace("d-eau", "d'eau").replace("-", " ") for _, _, fichier, titre, *_ in APERCUS if "huit directions" in titre]
     numero = {fichier[3:]: fichier[:2] for _, _, fichier, *_ in APERCUS}
-    with open(os.path.join(dossier, "explications.md"), "w") as page:
-        page.write("# Aperçus de la planche 10, Mario : les explications\n\n"
-                   "Les aperçus sont dans [la page](README.md), faits par `apercus.py`. Les validés sont dans `assets/mario` (`recette.py`).\n\n"
-                   f"**Dans les huit directions** : {' ; '.join(huit)}.\n\n"
-                   "- **La pose debout** : 🟢 l'action en part, ou y revient, directement ; 🟡 d'un coup, en une image ; 🔴 rien sur la planche ne l'y relie. L'aperçu met la\n"
-                   "  pose debout avant et après, quand l'action s'y prête.\n"
-                   f"- **En boucle** : la planche met un fond mauve aux images à jouer en boucle : la fin des deux coups de marteau ({numero['marteau-au-sol']} et {numero['marteau-en-hauteur']}), et la main à\n"
-                   f"  l'oreille ({numero['tend-l-oreille']}). Elles durent autant qu'on veut. Les quatre premières images du coup de marteau sont les mêmes dans les deux.\n"
-                   "- **Ajouté par l'aperçu** : la hauteur des sauts, et des retours joués à l'envers. C'est dit sous chacun.\n"
-                   + "".join(f"- **{groupe}** : {resume[0].lower()}{resume[1:]}\n" for groupe, resume in RESUMES.items()))
     with open(os.path.join(dossier, "README.md"), "w") as page:
         page.write("# Aperçus de la planche 10, Mario\n\n"
-                   "Une action par GIF. Comment les lire : [les explications](explications.md).\n\n"
-                   "Vers la pose debout : 🟢 directement ; 🟡 d'un coup ; 🔴 rien ne l'y relie.\n")
+                   f"Une action par GIF, ses directions dedans ; plus rien à retravailler : les {len(APERCUS) + len(EN_PLUS)} sont validés, et les animations de Mario dans\n"
+                   "`assets/mario`. Chacun, avec ses notes : [les explications](explications.md).\n")
+    with open(os.path.join(dossier, "explications.md"), "w") as page:
+        page.write("# Aperçus de la planche 10, Mario : les explications\n\n"
+                   "Une action par GIF, ses directions dedans. Tous validés le 28 décembre (D-0199, D-0200, D-0201) : ils ne sont donc plus sur [la page des aperçus](README.md) (C-0022).\n"
+                   "Vers la pose debout : 🟢 directement ; 🟡 d'un coup ; 🔴 rien ne l'y relie. Le reste se lit [à la fin](#ce-qui-vaut-pour-tous).\n")
         avant = None
         for groupe, forme, fichier, titre, mode, seqs, manque, _ in APERCUS:
             if groupe != avant:
@@ -235,6 +262,26 @@ def ecrire_page(dossier):
                 avant = groupe
             neutre = NEUTRE_A_LA_MAIN.get(fichier[3:]) or transition(forme, mode, seqs)
             page.write(f"\n### {fichier[:2]} — {titre}\n\n![{titre}]({fichier}.gif)\n\n- il manque : {manque}\n- pose debout : {neutre}\n")
+        for fichier, groupe, titre, manque in EN_PLUS:
+            if groupe != avant:
+                page.write(f"\n## {groupe}\n")
+                avant = groupe
+            page.write(f"\n### {fichier[:2]} — {titre}\n\n![{titre}]({fichier}.gif)\n\n- il manque : {manque}\n")
+        page.write("\n## Ce qui vaut pour tous\n\n"
+                   "Faits par `apercus.py`, la lance d'eau par `imposants.py`, les duels par `face_a_bowser.py`. Les animations de Mario sont dans `assets/mario`, où `recette.py` les range ;\n"
+                   f"celle de la lance ({LANCE[0][:2]}) y est Mario sans sa lance, que le jeu calcule (`jets.js`) ; de face et de trois quarts face, il garde l'eau de 31, qui lui cache la bouche. Les duels, des scènes, n'y sont pas.\n\n"
+                   f"**Dans les huit directions** : {' ; '.join(huit)} ; {LANCE[0][:2]} crache une lance d'eau.\n\n"
+                   "- **La pose debout** : 🟢 l'action en part, ou y revient, directement ; 🟡 d'un coup, en une image ; 🔴 rien sur la planche ne l'y relie. L'aperçu met la\n"
+                   "  pose debout avant et après, quand l'action s'y prête.\n"
+                   f"- **En boucle** : la planche met un fond mauve aux images à jouer en boucle : la fin des deux coups de marteau ({numero['marteau-au-sol']} et {numero['marteau-en-hauteur']}), et la main à\n"
+                   f"  l'oreille ({numero['tend-l-oreille']}). Elles durent autant qu'on veut. Les quatre premières images du coup de marteau sont les mêmes dans les deux.\n"
+                   "- **Ajouté par l'aperçu** : la hauteur des sauts, et des retours joués à l'envers. C'est dit sous chacun.\n"
+                   f"- **Recomposé** : Mario qui se vide ({numero['gros-crache']}). La planche 10 ne le montre cracher que tout rond ; celle de Mario et Luigi montre comment son ventre rétrécit, mais\n"
+                   "  assis dans les mains de Luigi. Les images reprennent donc la tête, l'eau, le ventre et les jambes de la planche 10, et le ventre rétrécit comme sur l'autre.\n"
+                   "  Avant, il lève les bras, ceux d'autres images : de face, Mario tout rond sur l'autre planche, puis les manches du jet ; de dos, son saut de joie, et ailleurs sa marche, planche 10. Puis l'eau\n"
+                   "  jaillit, petite puis grande.\n"
+                   "  Vidé, il baisse les bras : deux images de Mario sur l'autre planche, posées sur ses jambes de la planche 10.\n"
+                   + "".join(f"- **{groupe}** : {resume[0].lower()}{resume[1:]}\n" for groupe, resume in RESUMES.items()))
 
 
 if __name__ == "__main__":

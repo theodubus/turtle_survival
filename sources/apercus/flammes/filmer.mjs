@@ -2,7 +2,8 @@
 //   node sources/apercus/flammes/filmer.mjs <scène.json> <sortie>
 // La scène : { flammes, largeur, hauteur, echelle, images, pas, bowsers }, `flammes` étant le dossier de leur feuille et de leur table ; chaque Bowser { dossier, animation,
 // suite, souffle, serie, x, y, duree, graine } : `dossier`, celui de sa feuille et de sa table (chargerPersonnage) ; `animation`, son corps qui souffle ; `suite`, s'il en a une,
-// la boucle qu'il joue après, dès sa deuxième pose, la première étant celle où il finit de souffler. Celle du geyser a aussi `sol`, l'échelle du sol
+// la boucle qu'il joue après, dès sa deuxième pose, la première étant celle où il finit de souffler. Face à Mario (T-0118), un Bowser a aussi `portees`, où son feu
+// s'arrête à chaque image, et `enfin`, { animation, serie, quand, depuis } : à `quand` ms, il quitte tout pour cette animation, prise à `depuis` ms. Celle du geyser a aussi `sol`, l'échelle du sol
 // du jeu, qu'elle a pour fond ; `geysers`, [{ nom, x, y, premier, graine }], `premier` étant l'instant où il crache ; et `marcheurs`, [{ dossier,
 // animation, serie, x, y, vitesse }], en px par seconde. La sortie reçoit <n>.png, sur fond transparent s'il n'y a pas de sol, une image toutes
 // les `pas` ms.
@@ -52,14 +53,16 @@ const images = await page.evaluate(async ({ largeur, hauteur, echelle, images: t
         for (const { personnage, animation, serie, x, y, vitesse } of marcheurs) {
             dessinerAnimation(ctx, personnages[personnage], animation, { serie, temps: i * pas, ...place({ x: x + (vitesse * i * pas) / 1000, y }) });
         }
-        for (const { personnage, animation, suite, souffle: nom, serie, x, y, duree, graine } of bowsers) {
+        for (const { personnage, animation, suite, souffle: nom, serie, x, y, duree, graine, portees, enfin } of bowsers) {
             const { corps, feu } = momentDuSouffle(flammes, nom, { serie, temps: i * pas, duree });
             const ou = { x: x * echelle, y: y * echelle, echelle };
             const qui = personnages[personnage];
             const apres = corps - serieDe(qui, animation, serie).duree;
             const [geste, temps] = suite && apres >= 0 ? [suite, apres + serieDe(qui, suite, serie).poses[0][3]] : [animation, corps];
-            const lui = () => dessinerAnimation(ctx, qui, geste, { serie, temps, ...ou });
-            const flamme = () => dessinerSouffles(ctx, flammes, [{ nom, serie, temps: feu, duree, graine, ...ou }]);
+            const lui = () => (enfin && i * pas >= enfin.quand
+                ? dessinerAnimation(ctx, qui, enfin.animation, { serie: enfin.serie, temps: i * pas - enfin.quand + enfin.depuis, ...ou })
+                : dessinerAnimation(ctx, qui, geste, { serie, temps, ...ou }));
+            const flamme = () => dessinerSouffles(ctx, flammes, [{ nom, serie, temps: feu, duree, graine, portee: portees?.[i], ...ou }]);
             for (const dessiner of gueuleDe(flammes, nom, serie).derriere ? [flamme, lui] : [lui, flamme]) dessiner();
         }
         return canvas.toDataURL('image/png').split(',')[1];

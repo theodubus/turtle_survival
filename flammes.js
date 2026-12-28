@@ -18,8 +18,8 @@ const TOURS = 24; // une boule est tournée d'un multiple de 360 / 24 degrés
 
 // Le n-ième nombre au hasard d'une graine, de 0 à 1, toujours le même : une
 // boule garde son angle d'une image à l'autre sans que rien ne la retienne
-// (mulberry32, dont l'état n'est qu'un compteur).
-function hasard(graine, n) {
+// (mulberry32, dont l'état n'est qu'un compteur). jets.js s'en sert aussi.
+export function hasard(graine, n) {
     const a = (graine + Math.imul(n + 1, 0x6d2b79f5)) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;

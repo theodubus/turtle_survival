@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0204-apres-la-fusion-de-mario-la-mise-a-jour-du-socle-l.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-28"
+canal = "conversation"
+citation = "Ok, apres la fusion de Mario, mise a jour du socle (et ensuite seulement la suite des travaux)"
+empreinte = "sha256:d1c02e3d0094e99c893e8fd486524e139cf38c5cdac7c46b1dc270a9d8db8a7f"
