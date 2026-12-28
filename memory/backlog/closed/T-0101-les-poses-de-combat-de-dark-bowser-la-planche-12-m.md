@@ -7,7 +7,7 @@
 
 Une page à elle, faite par un script du dépôt (C-0018@a033b804), dans son propre dossier : celui des flammes n'a que ses six aperçus, qu'un test compte. Elle dit de chaque action si on l'a déjà, dans la planche 9 ou la 11, et ce que la 12 apporte.
 
-Faite le 27 décembre, dans `sources/apercus/dark-bowser-gestes/` (J-2026-12-27-C) : seize aperçus. L'humain dit quoi en garder dans T-0104.
+Faite le 27 décembre, dans [le dossier de ses aperçus](https://github.com/theodubus/turtle_survival/tree/8c1b06e8eddbcb7fa7eb7690af830ee973f22cbd/sources/apercus/dark-bowser-gestes), retiré depuis (D-0196) (J-2026-12-27-C) : seize aperçus. L'humain dit quoi en garder dans T-0104.
 
 ## Fait quand
 
