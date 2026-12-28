@@ -11,8 +11,6 @@ Mario : trente-six animations validées (D-0199) sont dans `assets/mario`, joué
 
 Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2e5885, C-0029@d41ba88e).
 
-Pour la session du 28 décembre à 14 h 20 (session_01Mr1cCfdGWccPEFSE3Nd8uL), et elle seule : « Ignore le quota hebdo pour cette session » (J-2026-12-28-V).
-
 ## Prochaines étapes
 
 1. La réponse de l'humain sur l'aperçu 31 (T-0116).

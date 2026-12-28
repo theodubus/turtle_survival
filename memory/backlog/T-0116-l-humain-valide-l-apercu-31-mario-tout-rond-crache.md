@@ -3,7 +3,7 @@
 
 > statut : ouvert · origine : J-2026-12-28-W · besoin : B-0028 · pour : humain · après : T-0114 · lu : backlog@388bf78c
 
-[La page entière](https://github.com/theodubus/turtle_survival/blob/560a244b030d4f8cbec930e3f22e1813e97742c4/sources/apercus/mario/README.md), trente-sept aperçus, est sur la branche `proto/mario`. Seul 31 a changé depuis que l'humain a validé les autres (D-0199@3cdd3019) : Mario tout rond crache trois fois et demie plus longtemps, et son ventre se vide pendant ce temps, jusqu'à Mario normal, dans les huit directions. Les images où il se vide n'existent sur aucune planche : elles sont recomposées. Il le valide, ou dit ce qui est à reprendre. D'ici là, rien de 31 n'entre dans `assets/` (C-0014@ff8d2779).
+[La page entière](https://github.com/theodubus/turtle_survival/blob/47f0d33e4c5773d7070dfbed2abb35f344e00224/sources/apercus/mario/README.md), trente-sept aperçus, est sur la branche `proto/mario`. Seul 31 a changé depuis que l'humain a validé les autres (D-0199@3cdd3019) : Mario tout rond crache trois fois et demie plus longtemps, et son ventre, d'abord tout rond, se vide pendant ce temps, jusqu'à Mario normal, dans les huit directions. Les images où il se vide n'existent sur aucune planche : elles sont recomposées. Il le valide, ou dit ce qui est à reprendre. D'ici là, rien de 31 n'entre dans `assets/` (C-0014@ff8d2779).
 
 ## Fait quand
 
