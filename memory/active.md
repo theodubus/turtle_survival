@@ -11,8 +11,10 @@ Mario : 37 aperçus sur la branche `proto/mario`, corrigés trois fois selon ses
 
 Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2e5885, C-0029@d41ba88e).
 
+Pour la session du 28 décembre à 14 h 20 (session_01Mr1cCfdGWccPEFSE3Nd8uL), et elle seule : « Ignore le quota hebdo pour cette session » (J-2026-12-28-V).
+
 ## Prochaines étapes
 
-1. L-0041 : Mario extrait dans `assets/`, sans 31 (T-0109), après la remise à zéro de la semaine, le 28 décembre à 15 h.
+1. L-0041 : Mario extrait dans `assets/`, sans 31 (T-0109).
 2. Mario qui crache plus longtemps en se vidant (T-0114), avec la planche de Mario et Luigi, arrivée (`sources/planches/mario-luigi-overworld.png`), puis la page vidée (T-0115).
 3. La suite du jeu (JA-0003), quand il a tout validé.
