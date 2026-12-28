@@ -16,7 +16,7 @@ from cases import HUIT
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(1, os.path.dirname(ICI))
-from personnage import Images, droite_de, ecart_du_miroir, ecrire, ecrire_series, ou, sprites
+from personnage import Images, droite_de, ecart_du_miroir, ecrire, ecrire_series, ou, reunir, sprites
 
 # Le nom de chaque animation, celui du classique quand il fait la même ; ses séries sont ses directions, celle qui n'en a qu'une est « seule ». Le classique a deux coups de
 # poing, glissé et sur place : celui de Dark Bowser est le second, et le dit de même
@@ -63,17 +63,6 @@ def marcher(_):
     """La marche recolorée : par direction, ses images, toutes sur la même toile."""
     debout, votes = recolorer.apprendre()
     return {d: [(np.ascontiguousarray(im).astype(np.uint8), 0, 0) for im in s] for d, s in recolorer.marcher(votes, debout).items()}
-
-
-def reunir(poses):
-    """Les poses d'une série, une image tenue plusieurs pas n'en faisant qu'une, plus longue."""
-    sortie = []
-    for p in poses:
-        if sortie and all(sortie[-1][c] == p[c] for c in ("image", "x", "y", "miroir")):
-            sortie[-1]["ms"] += p["ms"]
-        else:
-            sortie.append(p)
-    return sortie
 
 
 def du_classique(nom, serie):

@@ -153,17 +153,17 @@ export function casesDuGif({ largeur, hauteur, images }) {
     return cases.sort((a, b) => (Math.abs(a.y - b.y) > 10 ? a.y - b.y : a.x - b.x));
 }
 
-// Les images d'une case, un pixel sur K, les suites d'images pareilles réunies en une seule : { l, h, duree, pixels }.
-export function imagesDeLaCase({ largeur, images }, c) {
+// Les images d'une case, un pixel sur k, l'agrandissement de l'aperçu, les suites d'images pareilles réunies en une seule : { l, h, duree, pixels }.
+export function imagesDeLaCase({ largeur, images }, c, k = K) {
     const fond = rvb(FOND_DE_CASE);
     const repere = rvb(REPERE);
-    const [l, h] = [Math.floor(c.largeur / K), Math.floor(c.hauteur / K)];
+    const [l, h] = [Math.floor(c.largeur / k), Math.floor(c.hauteur / k)];
     const suite = [];
     for (const { pixels, duree } of images) {
         const p = new Int32Array(l * h);
         for (let y = 0; y < h; y++) {
             for (let x = 0; x < l; x++) {
-                const q = pixels[(c.y + y * K) * largeur + c.x + x * K];
+                const q = pixels[(c.y + y * k) * largeur + c.x + x * k];
                 const bord = x < 4 || y < 4 || x >= l - 4 || y >= h - 4;
                 p[y * l + x] = ecart(q, fond) <= 6 || (bord && ecart(q, repere) < 60) ? VIDE : q;
             }

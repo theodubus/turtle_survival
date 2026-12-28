@@ -1,0 +1,10 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0116 — L'humain valide l'aperçu 31 : Mario tout rond crache et se vide
+
+> statut : ouvert · origine : J-2026-12-28-W · besoin : B-0028 · pour : humain · après : T-0114 · lu : backlog@388bf78c
+
+[La page entière](https://github.com/theodubus/turtle_survival/blob/560a244b030d4f8cbec930e3f22e1813e97742c4/sources/apercus/mario/README.md), trente-sept aperçus, est sur la branche `proto/mario`. Seul 31 a changé depuis que l'humain a validé les autres (D-0199@3cdd3019) : Mario tout rond crache trois fois et demie plus longtemps, et son ventre se vide pendant ce temps, jusqu'à Mario normal, dans les huit directions. Les images où il se vide n'existent sur aucune planche : elles sont recomposées. Il le valide, ou dit ce qui est à reprendre. D'ici là, rien de 31 n'entre dans `assets/` (C-0014@ff8d2779).
+
+## Fait quand
+
+- [ ] l'humain a dit, dans la conversation, l'aperçu 31 validé, sa réponse consignée en séance

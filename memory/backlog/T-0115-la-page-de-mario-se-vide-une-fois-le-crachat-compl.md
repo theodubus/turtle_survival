@@ -1,9 +1,11 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0115 — La page de Mario se vide une fois le crachat complété validé
 
-> statut : ouvert · origine : J-2026-12-28-T · besoin : B-0028 · après : T-0109, T-0114 · lu : backlog@18850e9a
+> statut : ouvert · origine : J-2026-12-28-T · besoin : B-0028 · après : T-0109, T-0116 · lu : backlog@18850e9a
 
 L'humain a validé la page de Mario hors 31, et garde ses aperçus dessus pour le moment (D-0199@3cdd3019). 31 validé à son tour, la page se vide : les aperçus passent dans `explications.md`, à côté (C-0022@803b3c10), et le test de la page change comme D-0196@7dc09e32 le permet. S'il le demande plus tôt, elle se vide plus tôt.
+
+La page complétée est sur `proto/mario`, qui entre alors, avec `crache.py` et la planche de Mario et Luigi ; `recette.py` cesse de l'écarter. Ce que `verifier.py` vérifie encore seul va dans les tests (C-0027@c16fd42a).
 
 ## Fait quand
 

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0114 — Mario tout rond crache plus longtemps et se vide : l'aperçu 31 complété avec la planche de Mario et Luigi
 
-> statut : ouvert · origine : J-2026-12-28-S · besoin : B-0028 · après : T-0113 · lu : backlog@c414b229
+> statut : fait · origine : J-2026-12-28-S · besoin : B-0028 · après : T-0113 · lu : backlog@c414b229 · ref : J-2026-12-28-W
 
 L'idée de l'humain : Mario tout rond crache de l'eau plus longtemps, et son ventre se vide pendant ce temps, jusqu'à Mario normal. L'aperçu 31 n'a que les trois images du jet de la planche 10, jouées deux fois, et il reste rond.
 
@@ -11,6 +11,6 @@ Le reste de la page est validé (D-0199@3cdd3019) : T-0109 extrait Mario sans at
 
 ## Fait quand
 
-- [ ] dans les huit directions, il crache plus longtemps qu'aujourd'hui, et son ventre passe de tout rond à normal pendant le jet, sans regrossir
-- [ ] ni Luigi ni ses mains ne se voient, et les pieds de Mario restent au sol
-- [ ] la page dit ce que l'aperçu recompose, et `verifier.py` passe
+- [x] dans les huit directions, il crache plus longtemps qu'aujourd'hui, et son ventre passe de tout rond à normal pendant le jet, sans regrossir
+- [x] ni Luigi ni ses mains ne se voient, et les pieds de Mario restent au sol
+- [x] la page dit ce que l'aperçu recompose, et `verifier.py` passe

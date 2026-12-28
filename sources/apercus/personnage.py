@@ -1,4 +1,4 @@
-# Ce qu'ont en commun les recettes des personnages en feuille (ADR-0009), que bowser-overworld/recette.py et dark-bowser/recette.py écrivent
+# Ce qu'ont en commun les recettes des personnages en feuille (ADR-0009), que bowser-overworld/recette.py, dark-bowser/recette.py et mario/recette.py écrivent
 # chacune depuis les aperçus que l'humain a validés : une image ne s'y range qu'une fois, son miroir compris (C-0024) ; celles que la planche n'a pas telles quelles,
 # créées, recolorées ou séparées d'une voisine, vont sur une planche à elles, l'atelier ; et une série qui en retourne une autre la nomme.
 # outils/feuille.js en fait assets/<personnage>.
@@ -62,6 +62,17 @@ class Images:
 def ou(pose):
     """L'image d'une pose, retournée ou non : deux poses pareilles ont la même."""
     return pose["image"], pose["miroir"] and not pose["symetrique"]
+
+
+def reunir(poses):
+    """Les poses d'une série, une image tenue plusieurs pas n'en faisant qu'une, plus longue."""
+    sortie = []
+    for p in poses:
+        if sortie and all(sortie[-1][c] == p[c] for c in ("image", "x", "y", "miroir")):
+            sortie[-1]["ms"] += p["ms"]
+        else:
+            sortie.append(p)
+    return sortie
 
 
 def droite_de(serie):

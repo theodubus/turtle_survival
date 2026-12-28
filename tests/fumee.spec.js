@@ -109,6 +109,15 @@ test('la page des animations de Bowser les joue toutes, l’une après l’autre
         await page.waitForTimeout(30);
     }
     await expect(page.locator('#series figcaption')).toHaveText(['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']);
+    // Mario : la même animation s'ouvre, puis chacune des siennes
+    await page.locator('#personnage').selectOption('mario');
+    await expect(page.locator('#animation option')).toHaveCount(36);
+    await expect(page.locator('#animation')).toHaveValue('debout');
+    for (const nom of [...await page.locator('#animation option').evaluateAll((options) => options.map((o) => o.value)), 'goutte_d_eau']) {
+        await page.locator('#animation').selectOption(nom);
+        await page.waitForTimeout(30);
+    }
+    await expect(page.locator('#series figcaption')).toHaveText(['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg', 'eclate']);
     // une adresse ouvre l'animation qu'elle nomme ; l'ancienne forme, celle de Bowser
     await page.goto(`${ORIGINE}/outils/jouer.html#dark_bowser/petite_boule_a_pics`);
     await expect(page.locator('#titre')).toContainText('La petite boule');

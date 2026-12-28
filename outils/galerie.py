@@ -31,6 +31,7 @@ PERSONNAGES = [
     ("Bowser, la planche 11", ["bowser"], []),
     ("Dark Bowser, la planche 9", ["dark_bowser"], []),
     ("Les flammes des deux Bowser", ["flammes"], []),
+    ("Mario, la planche 10", ["mario"], []),
     ("La tortue", ["player", "player_up", "player_death", "player_fantome", "eat_food", "boule"], []),
     ("Les ennemis d'origine", [], ["enemy"]),
     ("La nourriture et le fantôme", ["food", "fantome"], []),
@@ -40,7 +41,7 @@ PERSONNAGES = [
     ("Le wiggler", [], ["wiggler"]),
     ("Les blocs", [], ["bloc_"]),
 ]
-SOURCES = {"bowser": "bowser-overworld", "dark_bowser": "dark-bowser", "flammes": "flammes"}   # le dossier des aperçus d'un personnage en feuille
+SOURCES = {"bowser": "bowser-overworld", "dark_bowser": "dark-bowser", "flammes": "flammes", "mario": "mario"}   # le dossier des aperçus d'un personnage en feuille
 # Les animations dont le jeu retourne des directions, et la décision qui le dit : le koopa ne
 # stocke pas bg, g, hg, retournements de bd, d, hd (ADR-0008, D-0078) ; la montée sur le balai du
 # magikoopa ne stocke pas d, hg, bg (ADR-0008). Le wiggler stocke ses huit directions (ADR-0007) :
@@ -178,7 +179,7 @@ def gif(nom):
 
 
 COLONNES, PAS = 6, 80   # la mosaïque d'une feuille : ses colonnes, et ms par image
-SOL = {"bowser": 6, "dark_bowser": 12}   # px sous le point au sol, dans sa case : la brume de Dark Bowser descend plus bas
+SOL = {"bowser": 6, "dark_bowser": 12, "mario": 12}   # px sous le point au sol, dans sa case : la brume de Dark Bowser descend plus bas, et le marteau de Mario
 
 
 def mosaique(nom):

@@ -1,16 +1,10 @@
 # Aperçus de la planche 10, Mario
 
-Une action par GIF, ses directions dedans, faits par `apercus.py`. Rien n'est encore dans `assets/`.
+Une action par GIF. Comment les lire : [les explications](explications.md).
 
-**Dans les huit directions** : 01 debout ; 02 marche ; 03 court ; 04 saute ; 05 coup de marteau ; 06 marteau brandi ; 17 sursaute ; 37 gros marche ; 38 gros crache ; 39 goutte d'eau ; 40 mini marche ; 41 mini court ; 42 mini saute ; 43 mini coup de marteau ; 44 mini marteau brandi ; 45 mini sursaute ; 50 carapace marche ; 51 carapace saute ; 52 carapace rentre.
-
-- **La pose debout** : 🟢 l'action en part, ou y revient, directement ; 🟡 d'un coup, en une image ; 🔴 rien sur la planche ne l'y relie. L'aperçu met la
-  pose debout avant et après, quand l'action s'y prête.
-- **Ajouté par l'aperçu** : la hauteur des sauts, et des retours joués à l'envers. C'est dit sous chacun.
+Vers la pose debout : 🟢 directement ; 🟡 d'un coup ; 🔴 rien ne l'y relie.
 
 ## Mario
-
-Les gestes de tous les jours, et beaucoup de scènes de l'histoire, souvent dans une ou deux directions.
 
 ### 01 — Debout, dans les huit directions (une image chacune)
 
@@ -40,18 +34,18 @@ Les gestes de tous les jours, et beaucoup de scènes de l'histoire, souvent dans
 - il manque : deux images seulement, il monte puis il retombe ; la hauteur du saut est ajoutée
 - pose debout : au début 🟡, à la fin 🟡
 
-### 05 — Coup de marteau, dans les huit directions (arme, frappe, le tient au sol)
+### 05 — Coup de marteau au sol, dans les huit directions
 
-![Coup de marteau, dans les huit directions (arme, frappe, le tient au sol)](05-coup-de-marteau.gif)
+![Coup de marteau au sol, dans les huit directions](05-marteau-au-sol.gif)
 
-- il manque : rien
+- il manque : rien ; la fin, deux images en boucle, se tient aussi longtemps qu'on veut
 - pose debout : 🟡 : le marteau apparaît et disparaît d'une image à l'autre
 
-### 06 — Tient le marteau au-dessus de la tête, dans les huit directions
+### 06 — Coup de marteau en hauteur, dans les huit directions
 
-![Tient le marteau au-dessus de la tête, dans les huit directions](06-marteau-brandi.gif)
+![Coup de marteau en hauteur, dans les huit directions](06-marteau-en-hauteur.gif)
 
-- il manque : ce qui l'y amène
+- il manque : rien ; la fin, deux images en boucle, se tient aussi longtemps qu'on veut
 - pose debout : 🟡 : le marteau apparaît et disparaît d'une image à l'autre
 
 ### 07 — Se met en garde, dans quatre directions
@@ -128,12 +122,12 @@ Les gestes de tous les jours, et beaucoup de scènes de l'histoire, souvent dans
 
 ![Deux sursauts, dans les huit directions : les bras écartés, puis déséquilibré (une image chacun)](17-sursaute.gif)
 
-- il manque : une seule image par sursaut
+- il manque : une seule image par sursaut, et aucune entre elle et la pose debout : il y passe d'un coup
 - pose debout : au début 🟡, à la fin 🟡
 
-### 18 — Tombe et bat des bras, la casquette qui s'envole, dans quatre directions ; au centre, la tête en bas
+### 18 — Tombe et bat des bras, la casquette qui s'envole, dans quatre directions
 
-![Tombe et bat des bras, la casquette qui s'envole, dans quatre directions ; au centre, la tête en bas](18-tombe.gif)
+![Tombe et bat des bras, la casquette qui s'envole, dans quatre directions](18-tombe.gif)
 
 - il manque : les diagonales, et l'arrivée au sol
 - pose debout : 🔴
@@ -173,231 +167,104 @@ Les gestes de tous les jours, et beaucoup de scènes de l'histoire, souvent dans
 - il manque : les autres directions, et le retour
 - pose debout : au début 🟢, à la fin 🟡
 
-### 24 — Rit, la main sur le ventre
+### 24 — Pousse devant lui, de plus en plus fort, à droite
 
-![Rit, la main sur le ventre](24-rit.gif)
-
-- il manque : les autres directions
-- pose debout : au début 🟢, à la fin 🟢
-
-### 25 — Tend la main et la secoue, comme on serre une main, à gauche
-
-![Tend la main et la secoue, comme on serre une main, à gauche](25-serre-la-main.gif)
-
-- il manque : les autres directions, la droite en miroir, et le retour
-- pose debout : au début 🟢, à la fin 🟢
-
-### 26 — S'accroupit jusqu'au sol, les bras écartés
-
-![S'accroupit jusqu'au sol, les bras écartés](26-s-accroupit.gif)
-
-- il manque : les autres directions ; le retour est l'aller à l'envers
-- pose debout : au début 🟢, à la fin 🟢
-
-### 27 — Court, trébuche, plonge et s'étale, à droite
-
-![Court, trébuche, plonge et s'étale, à droite](27-trebuche.gif)
-
-- il manque : les autres directions, la gauche en miroir, et de quoi se relever
-- pose debout : au début 🟡, à la fin 🔴
-
-### 28 — Étalé, la main sur la tête, se redresse sur les coudes et ouvre les yeux, à gauche
-
-![Étalé, la main sur la tête, se redresse sur les coudes et ouvre les yeux, à gauche](28-se-redresse-a-terre.gif)
-
-- il manque : les autres directions, la droite en miroir, et la fin : se lever
-- pose debout : au début 🔴, à la fin 🔴
-
-### 29 — Pousse devant lui, de plus en plus fort, à droite
-
-![Pousse devant lui, de plus en plus fort, à droite](29-pousse.gif)
+![Pousse devant lui, de plus en plus fort, à droite](24-pousse.gif)
 
 - il manque : les autres directions, la gauche en miroir, et le retour
 - pose debout : au début 🟡, à la fin 🟡
 
-### 30 — Marche courbé, une main dans le dos, à droite
+### 25 — Marche courbé, une main dans le dos, à droite
 
-![Marche courbé, une main dans le dos, à droite](30-marche-courbe.gif)
+![Marche courbé, une main dans le dos, à droite](25-marche-courbe.gif)
 
 - il manque : les autres directions, la gauche en miroir
 - pose debout : 🟢
 
-### 31 — S'accroupit et tend la main vers le sol, à droite
+### 26 — S'accroupit et tend la main vers le sol, à droite
 
-![S'accroupit et tend la main vers le sol, à droite](31-ramasse.gif)
+![S'accroupit et tend la main vers le sol, à droite](26-ramasse.gif)
 
 - il manque : les autres directions, la gauche en miroir ; le retour est l'aller à l'envers
 - pose debout : au début 🟡, à la fin 🟡
 
-### 32 — Boit une tasse, ou un verre, puis le lève au ciel
+### 27 — Boit une tasse, ou un verre, puis le lève au ciel
 
-![Boit une tasse, ou un verre, puis le lève au ciel](32-boit.gif)
+![Boit une tasse, ou un verre, puis le lève au ciel](27-boit.gif)
 
 - il manque : les autres directions ; rien pour prendre la tasse ni la poser
 - pose debout : au début 🟢, à la fin 🟡
 
-### 33 — Électrocuté : on voit son squelette
+### 28 — Électrocuté : on voit son squelette
 
-![Électrocuté : on voit son squelette](33-electrocute.gif)
+![Électrocuté : on voit son squelette](28-electrocute.gif)
 
 - il manque : les autres directions
 - pose debout : au début 🟡, à la fin 🟡
 
-### 34 — Minuscule, gigote en l'air
-
-![Minuscule, gigote en l'air](34-minuscule.gif)
-
-- il manque : les autres directions, la gauche en miroir
-- pose debout : aucune : il n'est jamais debout à cette taille
-
-### 35 — Poses d'une seule image : le marteau sur l'épaule, emporté sur le côté, assis les bras en l'air
-
-![Poses d'une seule image : le marteau sur l'épaule, emporté sur le côté, assis les bras en l'air](35-poses-seules.gif)
-
-- il manque : tout le reste du geste
-- pose debout : 🔴
-
 ## Mario rempli d'eau
 
-Il a bu, il est tout rond, et il recrache.
+### 29 — Gonfle peu à peu, jusqu'à devenir tout rond, de dos
 
-### 36 — Gonfle peu à peu, jusqu'à devenir tout rond, de dos
-
-![Gonfle peu à peu, jusqu'à devenir tout rond, de dos](36-gonfle.gif)
+![Gonfle peu à peu, jusqu'à devenir tout rond, de dos](29-gonfle.gif)
 
 - il manque : les autres directions
 - pose debout : au début 🟢 ; à la fin, celle de Mario tout rond, 🟢
 
-### 37 — Tout rond, marche, dans les huit directions
+### 30 — Tout rond, marche, dans les huit directions
 
-![Tout rond, marche, dans les huit directions](37-gros-marche.gif)
+![Tout rond, marche, dans les huit directions](30-gros-marche.gif)
 
 - il manque : rien
 - pose debout : 🟢
 
-### 38 — Tout rond, crache de l'eau, dans les huit directions
+### 31 — Tout rond, crache de l'eau, dans les huit directions
 
-![Tout rond, crache de l'eau, dans les huit directions](38-gros-crache.gif)
+![Tout rond, crache de l'eau, dans les huit directions](31-gros-crache.gif)
 
 - il manque : rien
 - pose debout : au début 🟡, à la fin 🟡
 
-### 39 — La goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate
+### 32 — La goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate
 
-![La goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate](39-goutte-d-eau.gif)
+![La goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate](32-goutte-d-eau.gif)
 
 - il manque : rien
 - pose debout : aucune : la goutte, sans lui
 
-## Mini Mario
-
-Le même, écrasé : presque tous ses gestes utiles, dans les huit directions.
-
-### 40 — Mini, marche, dans les huit directions
-
-![Mini, marche, dans les huit directions](40-mini-marche.gif)
-
-- il manque : rien
-- pose debout : 🟢
-
-### 41 — Mini, court, dans les huit directions
-
-![Mini, court, dans les huit directions](41-mini-court.gif)
-
-- il manque : rien
-- pose debout : 🟢
-
-### 42 — Mini, saute, dans les huit directions
-
-![Mini, saute, dans les huit directions](42-mini-saute.gif)
-
-- il manque : deux images seulement ; la hauteur du saut est ajoutée
-- pose debout : au début 🟡, à la fin 🟢
-
-### 43 — Mini, coup de marteau, dans les huit directions
-
-![Mini, coup de marteau, dans les huit directions](43-mini-coup-de-marteau.gif)
-
-- il manque : rien
-- pose debout : 🟡 : le marteau apparaît et disparaît d'une image à l'autre
-
-### 44 — Mini, tient le marteau au-dessus de la tête, dans les huit directions
-
-![Mini, tient le marteau au-dessus de la tête, dans les huit directions](44-mini-marteau-brandi.gif)
-
-- il manque : ce qui l'y amène
-- pose debout : 🟡 : le marteau apparaît et disparaît d'une image à l'autre
-
-### 45 — Mini, deux sursauts, dans les huit directions (une image chacun)
-
-![Mini, deux sursauts, dans les huit directions (une image chacun)](45-mini-sursaute.gif)
-
-- il manque : une seule image par sursaut
-- pose debout : au début 🟡, à la fin 🟡
-
-### 46 — Mini, sursaute, les jambes écartées, dans quatre directions
-
-![Mini, sursaute, les jambes écartées, dans quatre directions](46-mini-panique.gif)
-
-- il manque : les diagonales
-- pose debout : au début 🟢, à la fin 🟢
-
-### 47 — Mini, parle, à gauche et à droite
-
-![Mini, parle, à gauche et à droite](47-mini-parle.gif)
-
-- il manque : les autres directions
-- pose debout : 🟢
-
-### 48 — Mini, tourne sur lui-même, s'accroupit, puis lève le poing
-
-![Mini, tourne sur lui-même, s'accroupit, puis lève le poing](48-mini-victoire.gif)
-
-- il manque : les autres directions ; rien pour rabaisser le poing
-- pose debout : au début 🟡, à la fin 🟡
-
-### 49 — Mini, électrocuté
-
-![Mini, électrocuté](49-mini-electrocute.gif)
-
-- il manque : les autres directions
-- pose debout : au début 🟢, à la fin 🟡
-
 ## Mario carapace
 
-Une carapace bleue sur le dos. Les seuls gestes de la planche.
+### 33 — En carapace, marche, dans les huit directions
 
-### 50 — En carapace, marche, dans les huit directions
-
-![En carapace, marche, dans les huit directions](50-carapace-marche.gif)
+![En carapace, marche, dans les huit directions](33-carapace-marche.gif)
 
 - il manque : rien
 - pose debout : 🟢
 
-### 51 — En carapace, saute, dans les huit directions
+### 34 — En carapace, saute, dans les huit directions
 
-![En carapace, saute, dans les huit directions](51-carapace-saute.gif)
+![En carapace, saute, dans les huit directions](34-carapace-saute.gif)
 
 - il manque : une seule image ; la hauteur du saut est ajoutée
 - pose debout : au début 🟡, à la fin 🟡
 
-### 52 — En carapace, rentre dedans, dans les huit directions (une image)
+### 35 — En carapace, rentre dedans, dans les huit directions (une image)
 
-![En carapace, rentre dedans, dans les huit directions (une image)](52-carapace-rentre.gif)
+![En carapace, rentre dedans, dans les huit directions (une image)](35-carapace-rentre.gif)
 
-- il manque : le passage de l'un à l'autre, et la carapace qui tourne
+- il manque : une image entre debout et rentré : la planche n'en a aucune ; et la carapace qui tourne
 - pose debout : au début 🔴, à la fin 🔴
 
-### 53 — En carapace, parle, à gauche et à droite
+### 36 — En carapace, parle, à gauche et à droite
 
-![En carapace, parle, à gauche et à droite](53-carapace-parle.gif)
+![En carapace, parle, à gauche et à droite](36-carapace-parle.gif)
 
 - il manque : les autres directions
 - pose debout : 🟢
 
-### 54 — En carapace, lève le poing
+### 37 — En carapace, lève le poing
 
-![En carapace, lève le poing](54-carapace-poing-leve.gif)
+![En carapace, lève le poing](37-carapace-poing-leve.gif)
 
 - il manque : les autres directions, et le retour
 - pose debout : au début 🟡, à la fin 🟡
