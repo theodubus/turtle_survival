@@ -222,7 +222,7 @@ Vers la pose debout : 🟢 directement ; 🟡 d'un coup ; 🔴 rien ne l'y relie
 
 ![Tout rond, crache de l'eau, dans les huit directions](31-gros-crache.gif)
 
-- il manque : rien
+- il manque : c'est l'ancienne version, il ne se vide pas ; la nouvelle, à valider, est sur [la branche proto/mario](https://github.com/theodubus/turtle_survival/blob/proto/mario/sources/apercus/mario/README.md)
 - pose debout : au début 🟡, à la fin 🟡
 
 ### 32 — La goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate
