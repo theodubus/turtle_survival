@@ -111,7 +111,7 @@ test('la page des animations de Bowser les joue toutes, l’une après l’autre
     await expect(page.locator('#series figcaption')).toHaveText(['h', 'hd', 'd', 'bd', 'b', 'bg', 'g', 'hg']);
     // Mario : la même animation s'ouvre, puis chacune des siennes
     await page.locator('#personnage').selectOption('mario');
-    await expect(page.locator('#animation option')).toHaveCount(36);
+    await expect(page.locator('#animation option')).toHaveCount(38);
     await expect(page.locator('#animation')).toHaveValue('debout');
     for (const nom of [...await page.locator('#animation option').evaluateAll((options) => options.map((o) => o.value)), 'goutte_d_eau']) {
         await page.locator('#animation').selectOption(nom);

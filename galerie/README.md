@@ -117,7 +117,7 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 
 ### `mario`
 
-36 animations, 450 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html#mario).
+38 animations, 732 images, chacune une seule fois. Jouées par leur nom par `animations.js` ; [toutes leurs directions](https://theodubus.github.io/turtle_survival/outils/jouer.html#mario).
 
 ![mario](mario.gif)
 
@@ -151,12 +151,14 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 - [`electrocute`](../sources/apercus/mario/28-electrocute.gif) : électrocuté : on voit son squelette
 - [`gonfle`](../sources/apercus/mario/29-gonfle.gif) : gonfle peu à peu, jusqu'à devenir tout rond, de dos
 - [`gros_marche`](../sources/apercus/mario/30-gros-marche.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : tout rond, marche, dans les huit directions
+- [`gros_crache`](../sources/apercus/mario/31-gros-crache.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : tout rond, crache de l'eau jusqu'à se vider, dans les huit directions
 - [`goutte_d_eau`](../sources/apercus/mario/32-goutte-d-eau.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg`, `eclate` : la goutte d'eau qu'il crache, dans les huit directions ; au centre, elle éclate
 - [`carapace_marche`](../sources/apercus/mario/33-carapace-marche.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : en carapace, marche, dans les huit directions
 - [`carapace_saute`](../sources/apercus/mario/34-carapace-saute.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : en carapace, saute, dans les huit directions
 - [`carapace_rentre`](../sources/apercus/mario/35-carapace-rentre.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : en carapace, rentre dedans, dans les huit directions (une image)
 - [`carapace_parle`](../sources/apercus/mario/36-carapace-parle.gif) · `g`, `d` : en carapace, parle, à gauche et à droite
 - [`carapace_poing_leve`](../sources/apercus/mario/37-carapace-poing-leve.gif) : en carapace, lève le poing
+- [`crache_lance`](../sources/apercus/mario/38-crache-lance.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : crache une lance d'eau, sans la goutte de 32, dans les huit directions
 
 ## La tortue
 

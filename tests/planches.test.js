@@ -1850,11 +1850,15 @@ describe('Mario (planche 10, L-0037)', () => {
 
     it('la page montre tous ses aperçus, une fois, dans l’ordre ; aucun plus large que sa colonne (C-0025, D-0114)', () => {
         const gifs = readdirSync(DOSSIER).filter((f) => f.endsWith('.gif')).sort();
-        const montres = [...readFileSync(join(DOSSIER, 'README.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
+        const montres = [...readFileSync(join(DOSSIER, 'explications.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
         expect(gifs).not.toEqual([]);
         expect(montres).toEqual(gifs);
         expect(gifs.map((f) => Number(f.slice(0, 2)))).toEqual(gifs.map((_, i) => i + 1));
         expect(gifs.filter((f) => readFileSync(join(DOSSIER, f)).readUInt16LE(6) > 720)).toEqual([]);
+        // validés, ils sont sortis de la page, qui renvoie à eux (C-0022, D-0196)
+        const page = readFileSync(join(DOSSIER, 'README.md'), 'utf8');
+        expect(page).not.toMatch(/\.gif/);
+        expect(page).toContain('](explications.md)');
     });
 });
 
