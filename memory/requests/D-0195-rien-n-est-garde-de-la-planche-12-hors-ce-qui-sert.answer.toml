@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0195-rien-n-est-garde-de-la-planche-12-hors-ce-qui-sert.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-28"
+canal = "conversation"
+citation = "Reprends\nLa planche 12 : on garde rien (rien d'autre que ce qu'on a utilisé pour la 9 s'il y en a, mais dans tous les truc nouveaux que tu m'as montré on garde rien)\n\nMario\n6 n'est pas une animation a part entière, elle fait surement partie de autre chose (je me demande si c'est pas les planches a fond rose, la planche donne des instructions sur comment s'en servir, lit mieux), idem pour 44\n\nSupprimer : 24 25 26 27 28 34 35"
+empreinte = "sha256:64e408d6885cb7dac9ea56834d9ff6d655cc839546d55d8a02109d10a6c09f01"

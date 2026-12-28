@@ -1,6 +1,6 @@
 # Aperçus de la planche 12, les gestes de combat de Dark Bowser
 
-Une action par GIF, faits par `apercus.py`. Les numéros entre parenthèses renvoient à [la planche 9](../dark-bowser/README.md) pour
+Une action par GIF, faits par `apercus.py`. Les numéros entre parenthèses renvoient à [la planche 9](../dark-bowser/explications.md) pour
 Dark Bowser, et à [la planche 11](../bowser-overworld/explications.md) pour le Bowser classique.
 
 - **Une seule direction** : de trois quarts face, vers la gauche (bg) ; vers la droite (bd), c'est son miroir. Les six autres seraient à créer.

@@ -1,6 +1,6 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-28T09:44:36Z · branche : claude/inspiring-davinci-5qy7ok · chaîne : 0
+> écrite : 2026-12-28T10:11:48Z · branche : claude/sharp-einstein-roaymi · chaîne : 0
 
-Ce qui attend : La pull request 67, le socle 0.6.0 et le plafond de la semaine à 85 % approuvés (D-0192, D-0194), à fusionner par la session qui écrit ceci, dès sa CI verte. L'humain donne ses retours sur les planches 12 et 10 (T-0104) avec « reprends » : les consigner d'abord. L-0040, vider les pages des aperçus validés (T-0106, D-0188 validée), n'attend rien d'autre.
+Ce qui attend : La pull request de L-0040, à fusionner par la session qui écrit ceci, dès sa CI verte. L'humain regarde la page de Mario corrigée, sur la branche proto/mario (T-0108, qui en donne le lien), et répond à D-0196, les tests de la planche 12 et de la page de Mario : consigner sa réponse d'abord. Ensuite L-0041 : l'extraction de Mario (T-0109), qui fait entrer proto/mario dans la branche de travail, et la planche 12 retirée (T-0110). La branche proto/mario ne se supprime pas avant.

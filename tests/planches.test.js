@@ -1614,17 +1614,25 @@ describe('les flammes de Dark Bowser (planche de combat, L-0035)', () => {
 
     it('la page montre tous les aperçus du dossier, et aucun qui n’y soit pas (C-0025)', () => {
         const gifs = readdirSync(DOSSIER).filter((f) => f.endsWith('.gif')).sort();
-        const montres = [...readFileSync(join(DOSSIER, 'README.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
+        const montres = [...readFileSync(join(DOSSIER, 'explications.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
         expect(gifs).toHaveLength(6);
         expect(montres).toEqual(gifs);
+        // validés, ils sont sortis de la page, qui renvoie à eux (C-0022, D-0188)
+        const page = readFileSync(join(DOSSIER, 'README.md'), 'utf8');
+        expect(page).not.toMatch(/\.gif/);
+        expect(page).toContain('](explications.md)');
     });
 
     it('la page des flammes montre toutes ses variantes, puis tous les aperçus du vrai jeu (C-0025)', () => {
         const FLAMMES = join(DOSSIER, '..', 'flammes');
         const gifs = (dossier) => readdirSync(dossier).filter((f) => f.endsWith('.gif')).sort();
-        const montres = [...readFileSync(join(FLAMMES, 'README.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
+        const montres = [...readFileSync(join(FLAMMES, 'explications.md'), 'utf8').matchAll(/\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
         expect(gifs(FLAMMES)).not.toEqual([]);
         expect(montres).toEqual([...gifs(FLAMMES), ...gifs(DOSSIER).map((f) => `../dark-bowser-combat/${f}`)]);
+        // validés, ils sont sortis de la page, qui renvoie à eux (C-0022, D-0188)
+        const page = readFileSync(join(FLAMMES, 'README.md'), 'utf8');
+        expect(page).not.toMatch(/\.gif/);
+        expect(page).toContain('](explications.md)');
     });
 
     // « il ouvre puis ferme puis ouvre la bouche au lieu de la garder ouverte tout le long du crachat de feu » (D-0175) : une image où elle s'ouvre

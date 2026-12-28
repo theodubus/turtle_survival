@@ -5,16 +5,16 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-B-0028 : les planches une à une (C-0014@ff8d2779) ; les 1 à 9 et la 11 faites, dans `assets/`, avec le feu des deux Bowser (L-0039). L'étape finit avec les planches 12 et 10, une fois tout validé (C-0029).
+B-0028 : les planches une à une (C-0014@ff8d2779). Les 1 à 9 et la 11 sont faites, dans `assets/`, avec le feu des deux Bowser. De la 12, l'humain ne garde rien (D-0195). Reste la 10, Mario.
 
-L-0040 : vider les pages de la planche 9 et des flammes de leurs aperçus validés (T-0106, D-0188). Il n'attend personne.
+Mario : 45 aperçus corrigés sur la branche `proto/mario` (T-0107) ; l'humain les valide (T-0108). Leurs GIF n'entrent dans la branche principale qu'ensuite (C-0028@de354b41).
 
-Les planches 12 et 10 sont montrées (J-2026-12-27-E) : `sources/apercus/dark-bowser-gestes/README.md`, seize gestes de combat de Dark Bowser ; `sources/apercus/mario/README.md`, cinquante-quatre aperçus de Mario. Elles attendent que l'humain dise quoi garder (T-0104) ; il en a les liens depuis le 28 décembre.
+D-0196 : supprimer les trois tests de la planche 12 avec ses aperçus, et changer celui de la page de Mario une fois validée.
 
-Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2e5885). Un aperçu ne s'écrit en test, et son GIF ne se fusionne, qu'une fois validé (C-0027, C-0028).
+Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2e5885, C-0029@d41ba88e).
 
 ## Prochaines étapes
 
-1. L-0040.
-2. L'extraction de ce que l'humain garde de la 12 et de la 10 (T-0104), puis sa validation. Les deux tests de leurs pages à changer se demandent en une fois.
+1. La réponse de l'humain sur Mario (T-0108) et D-0196.
+2. L-0041 : Mario extrait dans `assets/` (T-0109), la planche 12 retirée (T-0110).
 3. La suite du jeu (JA-0003), quand il a tout validé.

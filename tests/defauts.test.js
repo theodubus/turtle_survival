@@ -1697,7 +1697,7 @@ describe('le chercheur de défauts des aperçus', () => {
             const hauts = [images, instants(VARIANTES[1], d)].map((ims) => ims.slice(5, 14).map((im) => etendue(im).haut));
             expect(hauts[0].flatMap((y, t) => (y === Math.min(...hauts[0]) ? [t + 6] : [])), d).toEqual(hauts[1].flatMap((y, t) => (y === Math.min(...hauts[1]) ? [t + 6] : [])));
         }
-        const page = readFileSync(join(APERCUS, 'dark-bowser', 'README.md'), 'utf8').split('\n## ');
+        const page = readFileSync(join(APERCUS, 'dark-bowser', 'explications.md'), 'utf8').split('\n## ');
         const montree = page.filter((section) => section.includes('<img src="reference/souffle-de-feu-du-classique.gif"')).map((section) => section.slice(0, 2));
         expect(montree).toEqual(['09', '16']);
     });
@@ -1719,7 +1719,11 @@ describe('le chercheur de défauts des aperçus', () => {
 
     it('la page de la planche 9 montre chacun de ses aperçus, une fois, dans l’ordre', () => {
         const dossier = join(APERCUS, 'dark-bowser');
-        const montres = [...readFileSync(join(dossier, 'README.md'), 'utf8').matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
+        const montres = [...readFileSync(join(dossier, 'explications.md'), 'utf8').matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
         expect(montres).toEqual(readdirSync(dossier).filter((f) => f.endsWith('.gif')).sort((a, b) => a.split('-')[0].localeCompare(b.split('-')[0])));
+        // validés, ils sont sortis de la page, qui renvoie à eux (C-0022, D-0188)
+        const page = readFileSync(join(dossier, 'README.md'), 'utf8');
+        expect(page).not.toMatch(/\.gif/);
+        expect(page).toContain('](explications.md)');
     });
 });
