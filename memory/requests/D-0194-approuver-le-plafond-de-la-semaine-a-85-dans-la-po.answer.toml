@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0194-approuver-le-plafond-de-la-semaine-a-85-dans-la-po.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-28"
+canal = "conversation"
+citation = "Valider D-0194"
+empreinte = "sha256:d1e76d39517dcbcfc19c441a5c175691fb871100fcb99da08f8f9a202f0cf6d8"
