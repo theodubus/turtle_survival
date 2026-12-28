@@ -293,7 +293,7 @@ Vers la pose debout : 🟢 directement ; 🟡 d'un coup ; 🔴 rien ne l'y relie
 ## Ce qui vaut pour tous
 
 Faits par `apercus.py`, la lance d'eau par `imposants.py`, les duels par `face_a_bowser.py`. Les animations de Mario sont dans `assets/mario`, où `recette.py` les range ;
-celle de la lance (38) y est Mario seul : l'eau, le jeu la calcule (`jets.js`). Les duels, des scènes, n'y sont pas.
+celle de la lance (38) y est Mario sans sa lance, que le jeu calcule (`jets.js`) ; de face et de trois quarts face, il garde l'eau de 31, qui lui cache la bouche. Les duels, des scènes, n'y sont pas.
 
 **Dans les huit directions** : 01 debout ; 02 marche ; 03 court ; 04 saute ; 05 marteau au sol ; 06 marteau en hauteur ; 17 sursaute ; 30 gros marche ; 31 gros crache ; 32 goutte d'eau ; 33 carapace marche ; 34 carapace saute ; 35 carapace rentre ; 38 crache une lance d'eau.
 

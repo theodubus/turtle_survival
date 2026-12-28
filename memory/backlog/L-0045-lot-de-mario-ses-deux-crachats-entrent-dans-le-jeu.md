@@ -73,3 +73,5 @@ l'autre voie écartée (dérouler en images). Elle cite `ADR-0010@520026e5`, `T-
 ### Passe 1 — 2026-12-28
 
 Commits : a6454b1..a0f8293
+- Bloquant : ADR-0014 et les explications disaient `crache_lance` sans eau, qu'il garde de face et de trois quarts face
+- Ouvre : rien

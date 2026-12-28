@@ -1,5 +1,6 @@
 # La recette de l'extraction de la planche 10, Mario (T-0109, ADR-0009), écrite depuis les aperçus que l'humain a validés (D-0199, D-0200) : les mêmes images, aux
-# mêmes places, au même rythme qu'apercus.py, dont tout vient. L'aperçu 38, la lance d'eau, donne Mario seul (imposants.py) : son eau n'a pas d'images. À relancer si un aperçu change :
+# mêmes places, au même rythme qu'apercus.py, dont tout vient. L'aperçu 38 donne Mario sans sa lance (imposants.py), qui n'a pas d'images ; de face et de trois quarts
+# face, il garde l'eau de 31, qui lui cache la bouche. À relancer si un aperçu change :
 #   python3 sources/apercus/mario/recette.py <sortie>
 #   node outils/extraire-planche.js sources/planches/mario-overworld.json assets --remplacer
 # <sortie> reçoit deux fichiers, dont la copie de référence est dans sources/planches/ :
