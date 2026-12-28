@@ -266,3 +266,13 @@ passé de 265 à 604 Mo en cinq jours ; ce qui y est déjà y reste. Les aperçu
 
 Réponse à la troisième suggestion, retenue : l'étape des animations finit avec les planches 12 et 10, une fois qu'il a dit quoi en garder, que c'est extrait et qu'il l'a validé. Alors seulement vient la suite du jeu. La
 bibliothèque n'est pas fermée pour autant : une animation pourra s'ajouter ou se corriger plus tard, à sa demande. Dans le sens de C-0023@cd2e5885, qui reste.
+
+## C-0030 — Le mode de passation par défaut est le manuel : aucune session ne se programme sans que l'humain le demande
+
+> statut : en vigueur · source : D-0191 · date : 2026-12-28
+
+> « Par defaut : mais normalement avec le socle c'est deja le par defaut non ?? »
+
+Réponse à la question de l'agent, qui allait lancer une session de lui-même : « Je note le mode manuel comme mode par défaut, pour toutes les passations ? ». Le mode est le « prompt à copier » du skill
+`socle-handoff` : la passation s'écrit sans heure de départ, l'agent ne crée ni session ni réveil de passation, et le récap dit d'écrire « reprends » dans une session neuve. « Auto », dit pour une fois, programme la suivante, et rien de
+plus. Sans cette consigne, la version 0.5.0 du socle programme la session suivante.
