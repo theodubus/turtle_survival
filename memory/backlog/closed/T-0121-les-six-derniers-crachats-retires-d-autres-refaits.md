@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0121 — Les six derniers crachats retirés, d'autres refaits, plus classiques et aux teintes claires des trois premiers
 
-> statut : ouvert · origine : J-2026-12-28-AF · besoin : B-0028 · lu : backlog@96833391
+> statut : fait · origine : J-2026-12-28-AF · besoin : B-0028 · lu : backlog@96833391 · ref : J-2026-12-28-AG
 
 L'humain : « enlèves ces nouvelles variantes, j'en veux des plus classiques/moins foncé (comme les premières), refais en d'autres » (J-2026-12-28-AF). Les premières sont la lance, la rafale et la trombe : elles restent, avec leurs duels. Les six autres, éventail, vagues, vrille, boule géante, bulles et souffle, partent avec les leurs, et leur code.
 
@@ -11,4 +11,4 @@ Où : `sources/apercus/mario/`, sur `proto/mario`. La table `CRACHATS` d'`apercu
 
 ## Fait quand
 
-- [ ] la page n'a plus les six crachats ni leurs duels, et en montre d'autres, aux seules teintes de l'eau de la planche, dans les huit directions et dans les deux duels ; `verifier.py` passe
+- [x] la page n'a plus les six crachats ni leurs duels, et en montre d'autres, aux seules teintes de l'eau de la planche, dans les huit directions et dans les deux duels ; `verifier.py` passe
