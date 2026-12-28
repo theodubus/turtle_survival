@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0193-lever-la-consigne-du-3-decembre-sur-les-credits.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-28"
+canal = "conversation"
+citation = "Oui on lève C0016, mais on passe le quota hebdo a 85% si c'est pas deja le cas"
+empreinte = "sha256:d661c76946a5b0a780645e943461b60a90549f0c7f60ca65108c38cddb0a0230"

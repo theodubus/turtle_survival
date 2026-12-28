@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0191-je-note-le-mode-manuel-comme-mode-par-defaut-pour.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-28"
+canal = "conversation"
+citation = "Par defaut : mais normalement avec le socle c'est deja le par defaut non ??"
+empreinte = "sha256:49de087e41daf7995505d0ea6c6f7e0d3743fbaee83e31896e326664d26668fb"
