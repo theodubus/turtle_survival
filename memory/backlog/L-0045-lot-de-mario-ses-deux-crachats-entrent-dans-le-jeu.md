@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0045 — Lot de Mario : ses deux crachats entrent dans le jeu, et sa page se vide
 
-> statut : ouvert · origine : J-2026-12-28-AK · lu : backlog@53128869 · après : T-0115, T-0125
+> statut : en cours · origine : J-2026-12-28-AK · lu : backlog@53128869 · après : T-0115, T-0125 · utilisation-début : 1 % @ 2026-12-29T02:10:00Z, 7 % @ 2027-01-03T20:00:00Z
 
 Ce que l'humain a validé de la planche 10 (D-0200@735d12c3, D-0201@941696f7) quitte `proto/mario` : T-0115@c2c30b0a puis T-0125@e22f8bc2, un commit chacune. Les deux touchent les scripts de `sources/apercus/mario`, `assets/mario` et ses tests. Un relecteur sans contexte avant le push. Une fois le lot fusionné, `proto/mario` peut se supprimer.
 
@@ -13,8 +13,7 @@ La voie choisie après lecture du code ; rien n'en est écrit.
 
 1. Copier depuis la branche jetable, sans la fusionner :
    `git checkout origin/proto/mario -- sources/apercus/mario/{crache,jets,imposants,face_a_bowser,apercus}.py sources/apercus/mario/{31-gros-crache,38-crache-lance,39-un-mario,40-trois-mario}.gif sources/apercus/flammes/filmer.mjs`
-   (`mario-luigi-overworld.png` et `cases.py` sont déjà pareils dans la branche principale ; ne pas copier `remarque-aisselles.jpg`, ni les fichiers de
-   dark-bowser, ni explications.md/README.md des flammes : la branche jetable en est restée à une vieille version.)
+   (`mario-luigi-overworld.png` et `cases.py` y sont déjà ; ne pas copier `remarque-aisselles.jpg`, ni dark-bowser, ni les pages des flammes : ils y sont vieux.)
    Leurs en-têtes, qui parlent de « cette branche » ou d'« à valider », se mettent à jour.
 2. `apercus.py`, `ecrire_page` : `README.md` devient une page courte comme `sources/apercus/dark-bowser/README.md` (plus rien à retravailler, les quarante
    validés, dans `assets/mario`, lien vers `explications.md`, aucun .gif). `explications.md` : une introduction de 450 caractères au plus (F-0009@0c9142a8 : un long texte
