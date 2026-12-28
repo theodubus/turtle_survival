@@ -13,6 +13,6 @@ Les animations d'abord ; ni ennemis ni question d'usage avant la fin (C-0023@cd2
 
 ## Prochaines étapes
 
-1. La revue de cap, due avant le lot suivant (skill `socle-direction-review`).
-2. 31 rangé dans `assets/`, et la page vidée (T-0115) ; la lance jouée par son nom (T-0125).
-3. B-0028 finie, la suite du jeu (JA-0003) : par où commencer, l'humain le dit.
+1. L-0045 : les deux crachats de Mario dans `assets/`, sa page vidée (T-0115), la lance d'eau jouée par son nom (T-0125). Sa consigne est dans son entrée ; les deux tests à changer sont acceptés (D-0202@6a1df86c).
+2. La réponse de l'humain aux trois suggestions de la revue de cap (J-2026-12-28-AK) : à consigner, puis au backlog ce qu'il retient.
+3. B-0028 finie, la suite du jeu (JA-0003) : par où commencer, l'humain le dit. Il a mis B-0015, les tests par mutation, juste après ses animations (D-0037@ad251f06).
