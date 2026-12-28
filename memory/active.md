@@ -5,6 +5,8 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
+Le socle 0.6.0 est posé, pas encore approuvé : D-0192 attend l'humain (J-2026-12-28-D). Validée, la pull request se fusionne, CI verte.
+
 B-0028 : les planches une à une (C-0014@ff8d2779) ; les 1 à 9 et la 11 faites, dans `assets/`, avec le feu des deux Bowser (L-0039). L'étape finit avec les planches 12 et 10, une fois tout validé (C-0029).
 
 L-0040 : vider les pages de la planche 9 et des flammes de leurs aperçus validés (T-0106, D-0188). Il n'attend personne.

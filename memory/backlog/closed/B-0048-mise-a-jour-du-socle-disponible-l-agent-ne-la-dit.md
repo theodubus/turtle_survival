@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0048 — Mise à jour du socle disponible : l'agent ne la dit qu'une fois par session, sous « Ensuite : », jamais sous « Pour toi : » ; l'humain ne la voit pas
 
-> statut : ouvert · origine : J-2026-12-28-C · pour : socle · lu : backlog@49202089
+> statut : fait · origine : J-2026-12-28-C · pour : socle · lu : backlog@49202089 · ref : ce commit
 
 Une nouvelle version du socle sort, que l'état juge importante. L'humain attend d'en être prévenu ; il ne l'a pas vu, et l'a découvert en passant, le lendemain, dans une réponse sur un autre sujet.
 
@@ -21,4 +21,4 @@ Vu avec le socle 0.5.0.
 
 ## Satisfait quand
 
-- [ ] l'humain a envoyé l'issue
+- [x] l'humain a envoyé l'issue

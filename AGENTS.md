@@ -4,24 +4,23 @@ Jeu de survie pour navigateur : une tortue survit à des vagues d'ennemis.
 JavaScript pur, canvas 2D, modules ES servis tels quels, sans dépendance ni
 construction ; publié sur GitHub Pages.
 
-**Lancer** : un serveur statique à la racine (`python3 -m http.server`, puis
-http://localhost:8000).
+**Lancer** : `python3 -m http.server` à la racine, puis http://localhost:8000.
 
 **Tester** : `npm ci`, puis `npm test` (vitest, jsdom) et `npm run
-test:fumee` (Playwright) (dépendances de test).
+test:fumee` (Playwright).
 `tests/preparation.js` bouche ce que jsdom n'a pas (`FontFace`, un contexte
 2D qui compte ses appels) et crée le canvas d'`index.html` ; un test charge
 le jeu par `game.js`.
 
-**Structure** : `index.html` crée le canvas et charge `game.js`, l'entrée.
+**Structure** : `index.html` crée le canvas et charge `game.js`.
 
 - `game.js` : les boucles (menu, transition, partie, mort, fin), le temps, la difficulté ;
-- `settings.js` : les constantes du jeu ;
+- `settings.js` : les constantes ;
 - `player.js` : la tortue, ses barres, le score, le mode fantôme ;
 - `elements.js` : ennemis, nourriture, étoile, fantôme (apparitions, collisions, flèches) ;
 - `projecteur.js` : les projecteurs du mode fantôme ;
 - `world.js` : le décor ; `canvas.js` : le canvas, le chrono, le score ;
-- `input.js`, `joystick.js` : le clavier, le joystick et la souris ;
+- `input.js`, `joystick.js` : le clavier, le joystick, la souris ;
 - `menu.js`, `pause.js` : le menu, la pause, leurs boutons ;
 - `utils.js` : le temps de jeu, les tirages, la géométrie ;
 - `animations.js` : jouer une animation par son nom (`assets/bowser`, `assets/dark_bowser`) ; `flammes.js` : un souffle ou un geyser de feu (`assets/flammes`).
@@ -31,10 +30,10 @@ le jeu par `game.js`.
 - la tortue reste au centre, le monde bouge (`world.x`, `world.y`) ; deux
   repères : une entité est à l'écran en `x - world.x`, un projecteur en
   `x + world.x` ;
-- `now()` donne le temps de jeu, gelé pendant la pause : les durées s'y mesurent ;
-- les modules s'importent en boucle et agissent dès leur chargement : hors
+- `now()` : le temps de jeu, gelé en pause ; les durées s'y mesurent ;
+- les modules s'importent en boucle et agissent au chargement : hors
   `settings.js`, seul `game.js` se charge en premier ;
-- les commentaires du code sont en français.
+- le code se commente en français.
 
 <!-- socle:debut — section posée par l'installeur, régénérée à chaque mise à jour -->
 
@@ -68,6 +67,9 @@ Une consigne de l'humain donnée dans la conversation, qui vaut au-delà du tour
 (une règle, une préférence, une interdiction), s'écrit dans la mémoire avant de
 continuer, dans les consignes (`socle new directive`), avec son texte exact, et
 au journal ; une décision s'écrit en décision, une attente en besoin `bloqué`.
+Une parole qui ne vaut que pour la session s'écrit, datée, au chantier actif et
+au journal, jamais en consigne ; la session finie, elle ne vaut plus et quitte
+le chantier actif.
 Avant de s'appuyer sur une consigne, son texte exact se lit.
 
 ### La mémoire, dans `memory/`
@@ -201,6 +203,7 @@ des garde-fous (`proto/` par défaut).
 - `python3 .socle/socle verify --fast` passe ; `verify` exécute tout.
 - Si du code a changé, la mémoire aussi : chantier actif, journal, backlog.
 - Si du code associé à une doc a changé (`[[docmap]]` des garde-fous), la doc change dans le même travail, ou le commit qui change ce code porte le trailer `Dispense-doc: <raison>`, qui ne vaut que pour lui.
+- Un seul commit par commande, `git revert` compris : le second est refusé.
 - Un correctif (titre `fix:` ou trailer `Corrige: T-NNNN`) livre un test qui échoue sur le commit parent.
 - Une fonction publique ajoutée ou modifiée est nommée par au moins un test, ou un commit la dispense nommément avec sa raison (`Dispense-test: f, g — <raison>`). Du code existant découvert sans test : le test s'écrit tout de suite s'il est dans le périmètre du travail, sinon un besoin va au backlog.
 - Une action que seul l'humain peut faire (refusée par le hook, réglage d'un service, fichier qu'il détient) va au backlog avec `pour : humain`.
