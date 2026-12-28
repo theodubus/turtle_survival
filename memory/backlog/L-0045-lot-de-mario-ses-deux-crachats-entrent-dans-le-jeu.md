@@ -11,10 +11,7 @@ La voie choisie après lecture du code ; rien n'en est écrit.
 
 **D'abord T-0115, et le corps de la lance.**
 
-1. Copier depuis la branche jetable, sans la fusionner :
-   `git checkout origin/proto/mario -- sources/apercus/mario/{crache,jets,imposants,face_a_bowser,apercus}.py sources/apercus/mario/{31-gros-crache,38-crache-lance,39-un-mario,40-trois-mario}.gif sources/apercus/flammes/filmer.mjs`
-   (`mario-luigi-overworld.png` et `cases.py` y sont déjà ; ne pas copier `remarque-aisselles.jpg`, ni dark-bowser, ni les pages des flammes : ils y sont vieux.)
-   Leurs en-têtes, qui parlent de « cette branche » ou d'« à valider », se mettent à jour.
+1. Copier depuis la branche jetable, sans la fusionner, les scripts et les GIF de Mario, et `filmer.mjs` ; leurs en-têtes se mettent à jour. (Fait.)
 2. `apercus.py`, `ecrire_page` : `README.md` devient une page courte comme `sources/apercus/dark-bowser/README.md` (plus rien à retravailler, les quarante
    validés, dans `assets/mario`, lien vers `explications.md`, aucun .gif). `explications.md` : une introduction de 450 caractères au plus (F-0009@0c9142a8 : un long texte
    avant les animations fait clignoter la page dans l'application GitHub), puis toutes les sections d'aperçus, 01 à 40, dans l'ordre, celles que README avait,
@@ -70,3 +67,9 @@ Un vrai canvas la dessine aussi, dans Chromium : un ajout à `tests/fumee.spec.j
 Une décision : `python3 .socle/socle new adr "…"` — une lance d'eau se calcule au pixel, dans `jets.js`, sans image, et son Mario est une animation à part ;
 l'autre voie écartée (dérouler en images). Elle cite `ADR-0010@520026e5`, `T-0125@e22f8bc2`, `C-0024@42c57b2b` et l'index (`socle show --index decisions`).
 `AGENTS.md`, partie du projet seulement (avant « ## Socle ») : une demi-ligne pour `jets.js` à côté de `flammes.js`.
+
+## Revues
+
+### Passe 1 — 2026-12-28
+
+Commits : a6454b1..a0f8293
