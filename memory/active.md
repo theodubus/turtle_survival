@@ -14,4 +14,4 @@ B-0015, les tests par mutation, se prépare (T-0127) : la configuration et le br
 ## Prochaines étapes
 
 1. L'humain regarde la page de l'eau (T-0131, T-0132) et répond : l'aspect, lacs ou rivières, les questions 2 et 3 de B-0051, le nom `court`. Validé, le lot se relit et se livre.
-2. Pendant qu'il regarde : la demande des tests par mutation (T-0127) et leur pose (T-0128) ; le dossier `passation/` se retire à l'intégration.
+2. Pendant qu'il regarde, L-0047, en cours : un sous-agent prépare la demande des tests par mutation (T-0127) ; leur pose (T-0128) attend sa réponse ; le dossier `passation/` se retire à l'intégration.
