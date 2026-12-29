@@ -1,6 +1,6 @@
 # Aperçus de l'eau
 
-L'eau est calculée, sans image. Rien n'est encore dans le jeu. Tous les aperçus sont refaits avec les deux eaux : claire, on y a pied ; sombre, on y nage.
+L'eau est calculée, sans image. Rien n'est encore dans le jeu. Claire, on y a pied ; sombre, on y nage. À choisir : la rivière, dans l'aperçu 11.
 
 ## 01 — La surface : l'eau peu profonde à gauche, la profonde à droite
 
@@ -18,19 +18,19 @@ Le lac a une forme nouvelle. À gauche, une anse en pente douce, où l'on a pied
 
 ![Bowser entre dans l'eau à pied, saute dans la profonde, y nage et en ressort, dans les huit directions](03-bowser-nage.gif)
 
-Sa nage n'a pas changé. Ce qui est nouveau : il marche dans l'eau claire avant et après, et une petite éclaboussure quand il y retombe.
+Les pauses sont coupées : il reste au sol un quart de seconde avant son saut, au lieu de trois, et autant une fois ressorti. Le saut et la nage n'ont pas changé.
 
 ## 04 — Mario fait de même, dans les huit directions
 
 ![Mario fait de même, dans les huit directions](04-mario-nage.gif)
 
-Même règle que Bowser. Là où il a pied, l'eau lui couvre les chaussures et le bas des jambes. Sa nage n'a pas changé.
+Il saute presque sans s'arrêter : moins d'un dixième de seconde, au lieu d'un quart. Le saut et la nage n'ont pas changé.
 
 ## 05 — Une rivière, au même écran : Bowser y entre par la plage, et le courant l'emporte dans le chenal
 
 ![Une rivière, au même écran : Bowser y entre par la plage, et le courant l'emporte dans le chenal](05-riviere.gif)
 
-La rivière est refaite comme une vraie : le chenal profond est continu et passe d'une rive à l'autre ; dans un virage, il se serre contre la rive extérieure, et une large plage lui fait face ; entre deux virages, il se resserre, ou disparaît, et c'est un gué. Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.
+C'est la rivière A de l'aperçu 11 : le même tracé, mais profond sur 61 % de sa surface, au lieu de 39 %. Il reste une plage à l'intérieur de chaque virage, et un gué à droite. Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.
 
 ## 06 — Des lacs de formes différentes, au même écran, et là où chacun est profond
 
@@ -61,4 +61,17 @@ Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vagu
 ![La boule à pics dans la rivière : elle flotte dans le chenal et roule au gué](10-boule-riviere.gif)
 
 Dans le chenal, elle flotte, et le courant l'emporte dans le virage ; au gué, elle roule de nouveau et sort. Au retour, elle passe le gué tout droit, puis le chenal, qui la déporte.
+
+## 11 — À choisir : six rivières, chacune à l'écran du jeu, en réduction
+
+![À choisir : six rivières, chacune à l'écran du jeu, en réduction](11-rivieres.gif)
+
+Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.
+
+- **A**, 61 % de profond : le tracé d'avant, celui des aperçus 05, 07, 08 et 10.
+- **B**, 81 % : le même, où l'on nage presque dès la rive ; on ne passe à pied qu'au gué.
+- **C**, 83 % : large et presque droit ; pas de gué, mais des bancs où reprendre pied au milieu.
+- **D**, 68 % : plus étroit, avec beaucoup de virages et des gués rapprochés.
+- **E**, 69 % : large et profond dans les fosses, étroit et à pied entre deux.
+- **F**, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.
 
