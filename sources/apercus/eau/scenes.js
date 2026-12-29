@@ -33,19 +33,20 @@ export const NAGEURS = {
 const DEGRE = Math.PI / 180;
 const MEANDRE = { cours: meandre({ x: 225, y: 300, angle: 62 * DEGRE, tour: 1200, avant: 700, apres: 1500 }), demi: 100, graine: 2, gues: [1300] };
 // Trois virages : les deux premiers ont un croissant d'eau peu profonde contre leur rive intérieure, le troisième n'a que du profond
-const VIRAGES = { cours: meandre({ x: 0, y: 300, angle: 58 * DEGRE, tour: 860, avant: 500, apres: 1900 }), demi: 100, graine: 7, gues: [], chenal: { large: 1.2, serre: 1.2, decale: 0 } };
+const PROFOND = { gues: [], chenal: { large: 1.2, serre: 1.2, decale: 0 } }; // d'une rive à l'autre
+const VIRAGES = { ...PROFOND, cours: meandre({ x: 0, y: 300, angle: 58 * DEGRE, tour: 860, avant: 500, apres: 1900 }), demi: 100, graine: 7 };
+const DOUX = { ...VIRAGES, cours: meandre({ x: 0, y: 300, angle: 36 * DEGRE, tour: 860, avant: 500, apres: 1900 }) }; // les mêmes, qui tournent moins
 export const RIVIERES = Object.entries({
     'Le tracé actuel, une plage dans chaque virage, un gué': MEANDRE,
-    'Le même, profond presque d’une rive à l’autre, un gué': { ...MEANDRE, chenal: { large: 1.1, serre: 1.1, decale: 0 } },
-    'Un fleuve, presque droit, avec des bancs de sable': { cours: meandre({ x: 0, y: 130, angle: 16 * DEGRE, tour: 1300, avant: 300, apres: 1500, vers: 17 * DEGRE }), demi: 150, graine: 5, gues: [], chenal: { large: 1.1, serre: 1.1, decale: 0 }, bancs: [[560, -45, 95, 36], [850, 60, 120, 40], [1130, -40, 90, 34]] },
-    'Des méandres serrés, un gué sur deux passages': { cours: meandre({ x: 90, y: 300, angle: 92 * DEGRE, tour: 860, avant: 500, apres: 2600 }), demi: 62, graine: 3, gues: [930, 1790], chenal: { large: 0.75, serre: 0.62, decale: 0.18 } },
-    'Des fosses profondes, reliées par des gués': { cours: meandre({ x: 0, y: 400, angle: 20 * DEGRE, tour: 900, avant: 300, apres: 1500, vers: -10 * DEGRE }), demi: 62, graine: 4, gues: [330, 720, 1110], chenal: { large: 0.85, serre: 0.85, decale: 0 }, fosses: [[525, 190, 85], [915, 190, 85], [1300, 190, 85]] },
+    'Un fleuve plus large, des bancs, de petites îles': { ...PROFOND, cours: meandre({ x: 0, y: 235, angle: 12 * DEGRE, tour: 1300, avant: 300, apres: 1500, vers: 6 * DEGRE }), demi: 185, graine: 5,
+        bancs: [['croissant', 440, -75, 105], ['goutte', 640, 55, 150, 34], ['haricot', 880, -70, 100], ['ruban', 1052, 96, 130], ['trefle', 1205, -50, 118, 35]] },
     'Une île : un bras profond, un bras où l’on a pied': { cours: meandre({ x: 0, y: 300, angle: 14 * DEGRE, tour: 1500, avant: 400, apres: 1500 }), demi: 95, graine: 6, gues: [], chenal: { large: 0.8, serre: 0.8, decale: 0 }, ile: { au: 900, long: 270, demi: 62, bras: 1 } },
-    'Peu profond dans certains virages, profond ailleurs': { ...VIRAGES, plages: [[735, 290, 112, 0], [1165, 290, 112, 0]] },
-    'Le même, avec du sable avant l’eau peu profonde': { ...VIRAGES, plages: [[735, 300, 118, 52], [1165, 300, 118, 52]] },
+    'Peu profond dans certains virages': { ...VIRAGES, plages: [[735, 290, 112], [1165, 290, 112]] },
+    'La même, avec moins de sable': { ...VIRAGES, plages: [[735, 290, 112, 32, 130], [1165, 290, 112, 32, 130]] },
+    'Des virages plus doux, avec une plage de sable': { ...DOUX, plages: [[735, 290, 112, 50, 210], [1165, 290, 112, 50, 210]] },
 }).map(([titre, forme]) => [titre, { largeur: ECRAN[0], hauteur: ECRAN[1], ...forme }]);
 export const RIVIERE = RIVIERES[0][1];
-export const SUR_LA_RIVE = [[460, 290], [460, 290], [660, 130], [392, 580], [800, 560], [500, 375], [830, 230], [830, 230]]; // où Bowser se tient dans chacune, pour l'échelle
+export const SUR_LA_RIVE = [[460, 290], [760, 565], [500, 375], [830, 230], [830, 230], [880, 190]]; // où Bowser se tient dans chacune, pour l'échelle
 // Le grand lac montré, au même écran : une anse à gauche, en pente douce, une petite île devant elle, et le large à droite, où la rive descend vite
 export const GRAND_LAC = [{ bassins: [[0.3, 0, 0.72], [-0.35, 0.1, 0.56], [-0.85, 0.3, 0.3]], iles: [[-0.3, -0.12, 0.11]] }, { rayon: 400, plat: 0.66, graine: 9, profonde: 0.5, pente: 0.5, vers: -0.2 }];
 const DU_LAC = [-ECRAN[0] / 2 + 10, -ECRAN[1] / 2 - 10]; // le point du monde au coin de l'image, le lac au milieu
@@ -218,6 +219,18 @@ export function parLeMilieu(nageur, d, tours, forme) {
     throw new Error(`${nageur.dossier}, ${d} : aucun lac ne tombe juste`);
 }
 
+// Les huit directions ensemble : tous partent, sautent, ressortent et s'arrêtent au même instant. L'eau peu profonde n'est pas aussi large de tous les côtés : qui la passe plus vite part de plus loin, sur l'herbe, et marche plus longtemps après.
+export function lesHuit(nageur, tours, forme) {
+    const passages = Object.keys(VERS).map((d) => [d, parLeMilieu(nageur, d, tours, forme)]);
+    const [avant, apres] = ['avant', 'apres'].map((marche) => Math.max(...passages.map(([, passage]) => passage[marche].duree)));
+    return passages.map(([d, { eau, avant: marche }]) => {
+        const [[dx, dy], [x, y]] = [sens(d), marche.ou(0)];
+        const loin = ((avant - marche.duree) * nageur.aPied.terre) / 1000;
+        const essais = suite(loin - 1, loin + 2, 0.1).map((recul) => traversee(nageur, eau, { depart: [x - dx * recul, y - dy * recul], caps: d, tours, puis: [[d, (px, py, ms) => ms >= apres]] }));
+        return essais.filter((passage) => passage.avant.duree === avant).reduce((a, b) => (Math.abs(b.manque) < Math.abs(a.manque) ? b : a));
+    });
+}
+
 // Dans la rivière, il entre à gauche par la plage, saute dans le chenal et s'y laisse porter : il descend, prend le virage et remonte, puis nage vers la plage d'en face, à l'intérieur du virage, et en sort à pied. Les essais sont serrés autour d'un bon réglage.
 const AU_MILIEU = ([x, y]) => x > 330 && x < 560 && y < 430; // la langue d'herbe, à l'intérieur du virage
 const A_FLOT = NAGEURS.bowser.entree[2]; // ms : quand il a fini d'entrer dans l'eau
@@ -237,9 +250,23 @@ const passerAuGue = (nageur, eau, hauteurs, tours) => laBonne(hauteurs.flatMap((
     traversee(nageur, eau, { depart: [-40, y], caps: 'd', tours: n, puis: [['d', (x) => x > 340], ['bd', (x, ici) => ici > 250], ['d', (x) => x > (nageur === NAGEURS.mario ? 815 : 885)]] })); // Mario s'arrête derrière lui
 export const auGue = (eau) => [passerAuGue(NAGEURS.bowser, eau, suite(182, 190, 2), [1]), passerAuGue(NAGEURS.mario, eau, suite(162, 170, 2), [1.5])];
 
-// Dans la rivière au sable, d'une plage à l'autre : il descend la première, a pied, saute dans le profond, le suit avec le courant jusqu'au virage d'après, et remonte par la plage de celui-ci, jusqu'à l'herbe.
-export const dUnePlageALAutre = (eau) => laBonne(suite(5400, 5350, -50).flatMap((ms) => suite(120, 110, -10).map((x) => [x, ms])), ([x, ms]) =>
-    traversee(NAGEURS.bowser, eau, { depart: [x, 285], caps: [[0, 'b'], [A_FLOT, 'aval'], [A_FLOT + ms, 'b']], tours: 3.5, puis: [['b', (px, y) => y > 345]] }), ([x], duree) => x > 455 && x < 540 && duree <= 2 * COURS - 600);
+// Dans une rivière au sable, d'une plage à l'autre : il descend la première, a pied, saute dans le profond, le suit avec le courant jusqu'au virage d'après, et remonte par la plage de celui-ci, jusqu'à l'herbe. departs : où il part ; puis combien de temps il suit le courant, ms, et où il finit : à cette hauteur, entre ces deux points.
+export const PLAGES = {
+    sable: [4, { departs: suite(136, 144, 2), y: 285, suivre: suite(5200, 5400, 50), tours: 3.5, fin: 330, entre: [485, 525] }],
+    'sable-doux': [5, { departs: suite(180, 190, 5), y: 250, suivre: suite(4400, 4600, 50), tours: 3, fin: 372, entre: [570, 610] }],
+};
+export const dUnePlageALAutre = (eau, { departs, y, suivre, tours, fin, entre: [gauche, droite] }) => laBonne(suivre.flatMap((ms) => departs.map((x) => [x, ms])), ([x, ms]) =>
+    traversee(NAGEURS.bowser, eau, { depart: [x, y], caps: [[0, 'b'], [A_FLOT, 'aval'], [A_FLOT + ms, 'b']], tours, puis: [['b', (px, py) => py > fin]] }), ([x], duree) => x > gauche && x < droite && duree <= 2 * COURS - 600);
+
+// Dans le fleuve aux bancs, il nage de la rive à la petite île, contre le courant, la passe à pied, en repart à la nage et reprend pied sur un banc, au milieu : deux traversées, l'une après l'autre.
+export function parLIle(eau) {
+    let premiere;
+    const seconde = laBonne(suite(376, 392, 2), (y) => {
+        premiere = laBonne(suite(424, 440, 2), (x) => traversee(NAGEURS.bowser, eau, { depart: [x, 80], caps: 'bg', tours: 2, puis: [['b', (px, py) => py >= y]] }));
+        return traversee(NAGEURS.bowser, eau, { depart: premiere.apres.ou(premiere.apres.duree), caps: 'd', tours: 0.5, puis: [['bd', (px, py) => py >= 398], ['d', (px) => px >= 760]] });
+    });
+    return [premiere, seconde];
+}
 
 // Le grand lac, traversé d'un bord à l'autre : l'anse à pied, longtemps, puis le large à la nage, et la rive raide.
 const passerLeLac = (nageur, eau, hauteurs) => laBonne(hauteurs.flatMap((y) => suite(3, 6, nageur.brasse).map((n) => [y, n])), ([y, n]) => traversee(nageur, eau, { depart: [eau.x0 - 30, y], caps: 'd', tours: n, puis: [['d', (x) => x > (nageur === NAGEURS.mario ? 400 : 460)]] }));
@@ -429,11 +456,11 @@ export async function preparer(nom) {
     const quiEst = (nageur) => (nageur === NAGEURS.mario ? mario : bowser);
     // l'écran du jeu, immobile ; la durée est un nombre entier de boucles de l'eau
     const enGrand = (boucle, duree, dessiner, dire) => ({ largeur: ECRAN[0], hauteur: ECRAN[1], images: (boucle * Math.ceil(duree / boucle)) / 80, pas: 80, dessiner, dire });
-    // ceux qui traversent, chacun parti `depuis` ms, le plus haut dessiné d'abord ; l'aperçu dit ce que fait le premier
+    // ceux qui traversent, chacun parti `depuis` ms, le plus haut dessiné d'abord ; l'aperçu dit ce que fait le premier ; visible(t) : celui qui ne se montre pas toujours
     const DITS = { herbe: '', peu: 'Eau peu profonde : il a pied', profond: 'Eau profonde : il nage' };
     const traverser = (eau, boucle, coin, passages, dire = (t) => DITS[ouEst(passages[0].passage, t - passages[0].depuis).fait]) => enGrand(boucle, Math.max(...passages.map(({ passage, depuis }) => depuis + passage.duree)) + 300, (ctx, t) => {
         dessinerLesLieux(ctx, sol, eau, t, coin);
-        for (const { passage, depuis } of [...passages].sort((a, b) => ouEst(a.passage, t - a.depuis).ici[1] - ouEst(b.passage, t - b.depuis).ici[1])) dessinerTraversee(ctx, quiEst(passage.nageur), passage, t - depuis, t, coin);
+        for (const { passage, depuis } of passages.filter(({ visible = () => true }) => visible(t)).sort((a, b) => ouEst(a.passage, t - a.depuis).ici[1] - ouEst(b.passage, t - b.depuis).ici[1])) dessinerTraversee(ctx, quiEst(passage.nageur), passage, t - depuis, t, coin);
     }, dire);
     const lUnPuisLAutre = ([premier, second], apres) => [{ passage: premier, depuis: 300 }, { passage: second, depuis: apres }];
 
@@ -459,10 +486,20 @@ export async function preparer(nom) {
             return fait === 'profond' ? passage.dits.findLast(([de]) => la >= de)?.[1] ?? 'Eau profonde : il saute' : DITS[fait];
         });
     }
-    if (nom === 'sable') {
-        const eau = creerRiviere(RIVIERES.at(-1)[1]);
-        const passage = dUnePlageALAutre(eau);
+    if (PLAGES[nom]) {
+        const [n, trajet] = PLAGES[nom];
+        const eau = creerRiviere(RIVIERES[n][1]);
+        const passage = dUnePlageALAutre(eau, trajet);
         return traverser(eau, COURS, [0, 0], [{ passage, depuis: 300 }], (t) => { const { ici, fait } = ouEst(passage, t - 300); return eau.surLeSable(...ici) && fait === 'herbe' ? 'Sur le sable : il est au sec' : DITS[fait]; });
+    }
+    if (nom === 'bancs') { // le même Bowser, deux fois
+        const eau = creerRiviere(RIVIERES[1][1]);
+        const [premiere, seconde] = parLIle(eau);
+        const repart = 300 + premiere.duree;
+        return traverser(eau, COURS, [0, 0], [{ passage: premiere, depuis: 300, visible: (t) => t < repart }, { passage: seconde, depuis: repart, visible: (t) => t >= repart }], (t) => {
+            const { ici, fait } = t < repart ? ouEst(premiere, t - 300) : ouEst(seconde, t - repart);
+            return fait === 'herbe' && ici[1] > 250 ? 'Une petite île : il est au sec' : fait === 'peu' && t > repart && ici[0] > 560 ? 'Un banc : il reprend pied au milieu du fleuve' : DITS[fait];
+        });
     }
     if (nom === 'gue') {
         const eau = creerRiviere(RIVIERE);
@@ -495,14 +532,16 @@ export async function preparer(nom) {
         const pinceau = grande.getContext('2d');
         return { largeur: 2 * large + ECART, hauteur: Math.ceil(eaux.length / 2) * (haute + bande), images: COURS / 160, pas: 160, dessiner: (ctx, t) => {
             ctx.imageSmoothingQuality = 'high';
-            ctx.font = 'bold 17px sans-serif';
             eaux.forEach((eau, n) => {
                 const [x, y] = [(n % 2) * (large + ECART), Math.floor(n / 2) * (haute + bande)];
                 dessinerLesLieux(pinceau, sol, eau, t, [0, 0]);
                 const [bx, by] = SUR_LA_RIVE[n];
                 dessinerAnimation(pinceau, bowser, 'debout', { serie: 'b', temps: t, x: bx, y: by });
                 ctx.fillStyle = '#222';
-                ctx.fillText(`${'ABCDEFGH'[n]} — ${RIVIERES[n][0]}`, x + 2, y + 19);
+                ctx.font = 'bold 17px sans-serif';
+                ctx.fillText(`${'ABCDEF'[n]} — ${RIVIERES[n][0]}`, x + 2, y + 19);
+                ctx.font = '13px sans-serif';
+                ctx.fillText(...((dit) => [dit, x + large - 4 - ctx.measureText(dit).width, y + 19])(['', 'avant : C', 'avant : F', 'avant : G', 'avant : H', 'nouvelle'][n]));
                 ctx.drawImage(grande, x, y + bande, large, haute);
             });
         } };
@@ -510,7 +549,7 @@ export async function preparer(nom) {
     // une direction par case, qui le suit
     const nageur = NAGEURS[nom];
     const [large, haute] = nageur.case;
-    const passages = Object.keys(ROSE).map((d) => parLeMilieu(nageur, d, PAR_LE_MILIEU[nom], { graine: 4 }));
+    const passages = lesHuit(nageur, PAR_LE_MILIEU[nom], { graine: 4 });
     const pas = nom === 'bowser' ? 80 : 60;
     return { largeur: 3 * large + 2 * ECART, hauteur: 3 * haute + 2 * ECART, images: Math.ceil((Math.max(...passages.map(({ duree }) => duree)) + 200) / pas), pas, dessiner: (ctx, t) => {
         for (const passage of passages) {

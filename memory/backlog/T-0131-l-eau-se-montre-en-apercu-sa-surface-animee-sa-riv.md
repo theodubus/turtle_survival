@@ -13,7 +13,7 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Une rivière de plus** (D-0221@c3be93ec), avec un croquis : « utilise les certains bords de tournant pour faire du peu profond (et profond ailleurs) », « avec ou sans sable dans le tournant avant l'eau peu profonde puis profonde ». Fait (J-2026-12-29-AG) : G, sans sable, et H, avec, dans l'aperçu 11 ; H en taille réelle dans le 12.
 
-**Ses retours sur le huitième jet** (D-0222@f3e97625), à faire sur `proto/eau`, le neuvième :
+**Ses retours sur le huitième jet** (D-0222@f3e97625), **faits au neuvième** (J-2026-12-29-AK) ; les lettres sont celles du huitième :
 
 - « 3 : ne sont pas sync », « 4 : non plus » : les huit directions ne sautent pas au même instant. Mesuré : Bowser quitte le sol entre 880 et 1 470 ms selon la direction, Mario entre 790 et 1 370, parce que chacun marche plus ou moins longtemps avant l'eau profonde (`parLeMilieu`, `nageDe`). La nage dure pareil pour toutes : que chacun parte de façon à sauter au même instant, et ils sortiront ensemble ; `verifier.mjs` le contrôle ;
 - « Rivieres : oublie les variantes B, D, et E » : elles s'enlèvent, avec les réglages qu'elles seules lisent (`fosses` pour E). Les lettres se suivent alors, comme les numéros (C-0021@ef0ae50d) ; la page dit l'ancienne lettre de chacune. Il n'a rien dit de A, F ni G : ni gardées ni écartées, à lui redemander ;
@@ -38,7 +38,7 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 - [x] Bowser et Mario sautent presque sans s'arrêter, et Bowser repart de même une fois ressorti
 - [x] la rivière est nettement plus profonde, et d'autres tracés se proposent, côte à côte
 - [x] une rivière a du peu profond à l'intérieur de certains virages et du profond ailleurs, sans sable et avec
-- [ ] les huit directions sautent et ressortent ensemble, dans les aperçus 03 et 04
-- [ ] B, D et E n'y sont plus ; C est plus large, ses poches ont des formes différentes, et de petites îles s'y voient ; la plage de H est refaite, et se voit aussi sur une rivière moins courbée
+- [x] les huit directions sautent et ressortent ensemble, dans les aperçus 03 et 04
+- [x] B, D et E n'y sont plus ; C est plus large, ses poches ont des formes différentes, et de petites îles s'y voient ; la plage de H est refaite, et se voit aussi sur une rivière moins courbée
 - [ ] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit
 - [ ] l'humain l'a validé
