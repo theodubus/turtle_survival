@@ -62,9 +62,9 @@ Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vagu
 
 Dans le chenal, elle flotte, et le courant l'emporte dans le virage ; au gué, elle roule de nouveau et sort. Au retour, elle passe le gué tout droit, puis le chenal, qui la déporte.
 
-## 11 — À choisir : six rivières, chacune à l'écran du jeu, en réduction
+## 11 — À choisir : huit rivières, chacune à l'écran du jeu, en réduction
 
-![À choisir : six rivières, chacune à l'écran du jeu, en réduction](11-rivieres.gif)
+![À choisir : huit rivières, chacune à l'écran du jeu, en réduction](11-rivieres.gif)
 
 Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.
 
@@ -74,4 +74,12 @@ Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.
 - **D**, 68 % : plus étroit, avec beaucoup de virages et des gués rapprochés.
 - **E**, 69 % : large et profond dans les fosses, étroit et à pied entre deux.
 - **F**, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.
+- **G**, 72 % : d'après ton croquis. De l'eau peu profonde en croissant à l'intérieur de certains virages, ici les deux premiers ; du profond d'une rive à l'autre partout ailleurs.
+- **H**, 74 % : la même, avec une plage de sable avant l'eau peu profonde ; l'aperçu 12 la montre de près.
+
+## 12 — La rivière H en taille réelle : Bowser nage d'une plage de sable à l'autre
+
+![La rivière H en taille réelle : Bowser nage d'une plage de sable à l'autre](12-sable.gif)
+
+De l'herbe au profond : le sable, au sec, où il marche comme sur l'herbe, puis l'eau peu profonde, puis le profond, serré contre la rive d'en face. Le bord du sable est mouillé par les vagues.
 
