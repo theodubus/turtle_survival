@@ -3,7 +3,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi 
 import { getSettings } from '../settings.js';
 import { avancer, chargerPartie, lancerPartie } from './partie.js';
 
-// Une même partie sert à tous les tests, qui se suivent dans l'ordre. Les
+// Une même partie sert à tous les tests, qui se suivent dans l'ordre ; chacun
+// passe aussi lancé seul, en attendant ce qu'il lui faut (`remplir`). Les
 // plafonds de nourriture, d'étoiles et de fantômes sont ceux des réglages : la
 // boucle de partie fait apparaître ces entités à leur heure. Les vagues
 // d'ennemis sont vides, sauf le temps qu'un test en lance une.
@@ -69,6 +70,12 @@ const attente = (moyenne, ecart) => (moyenne + 6 * ecart) * 1000;
 // soit vraie, sans dépasser `limite` millisecondes.
 function tournerJusqua(condition, limite) {
     for (let temps = 0; temps < limite && !condition(); temps += 1000) avancer(1000);
+}
+
+// Fait tourner la partie jusqu'à ce que `plafond` entités de ce type soient là,
+// chacune née à son heure ; sans attendre si elles y sont déjà.
+function remplir(type, plafond, limite) {
+    tournerJusqua(() => compter(type) === plafond, (plafond + 1) * limite);
 }
 
 // Une entité arrêtée (`stop`) disparaît à la mise à jour suivante : elle ne
@@ -165,6 +172,7 @@ describe('le fantôme', () => {
     });
 
     test('trop loin, disparaît, et sa place se libère pour un autre', () => {
+        remplir('ghost', ghost.max, limite);
         const loin = filtrer('ghost')[0];
         eloigner(loin);
         elements.updateEnemies();
@@ -187,6 +195,7 @@ describe('la nourriture', () => {
     });
 
     test('trop loin, disparaît, et sa place se libère pour une autre', () => {
+        remplir('food', food.max, limite);
         const loin = filtrer('food')[0];
         eloigner(loin);
         elements.updateEnemies();
@@ -203,6 +212,7 @@ describe('les étoiles', () => {
     const limite = attente(star.meanSpawnRate + star.minimumWaitTime / 1000, star.stdSpawnRate);
 
     test("resetStar retire les étoiles ; la suivante apparaît à son heure, dans son anneau, jusqu'au plafond", () => {
+        remplir('star', star.max, limite);
         const avant = filtrer('star');
         expect(avant.length).toBeGreaterThan(0);
         elements.resetStar();
@@ -218,6 +228,7 @@ describe('les étoiles', () => {
     });
 
     test("trop loin, disparaît ; pendant l'invincibilité, aucune ne la remplace, puis la suivante vient", () => {
+        remplir('star', star.max, limite);
         const loin = filtrer('star')[0];
         eloigner(loin);
         elements.updateEnemies();
@@ -743,6 +754,7 @@ describe('les vagues', () => {
 
     test("getWaveEnemy lance une vague une fois l'intervalle des réglages passé depuis la dernière, que resetLastWave remet à zéro", () => {
         expect(elements.enemySpawnInterval).toBe(reglages.entities.enemySpawnInterval);
+        tournerJusqua(() => maintenant() > elements.enemySpawnInterval, 2 * elements.enemySpawnInterval);
         expect(maintenant()).toBeGreaterThan(elements.enemySpawnInterval);
         const n = Math.ceil(PAR_VAGUE * jeu.gameDifficulty());
         const aNaitre = elements.getPendingWaveEnemies();

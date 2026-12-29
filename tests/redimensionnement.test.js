@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { tailleAuChargement } from './page.js';
-import { avancer, chargerPartieVide, lancerPartie } from './partie.js';
+import { avancer, chargerPartieVide, enPartie, lancerPartie } from './partie.js';
 
 // Le redimensionnement de la fenêtre, dans le menu comme en partie (B-0005,
 // T-0026) : le canvas suit la taille de la fenêtre ; chaque bouton se
@@ -11,7 +11,8 @@ import { avancer, chargerPartieVide, lancerPartie } from './partie.js';
 // La page s'ouvre dans une petite fenêtre, puis la fenêtre change de taille
 // comme dans un navigateur : ses dimensions changent, puis l'événement
 // `resize` part. Les tests se suivent sur une même partie, dans l'ordre : le
-// menu, la partie et sa pause, les apparitions, l'écran de fin.
+// menu, la partie et sa pause, les apparitions, l'écran de fin. Chacun passe
+// aussi lancé seul : ceux qui ont besoin d'une partie la lancent.
 
 // Une fenêtre de téléphone en paysage.
 const FENETRE_AU_CHARGEMENT = [568, 320];
@@ -197,6 +198,8 @@ describe('en partie', () => {
 });
 
 describe('les apparitions', () => {
+    beforeAll(() => enPartie(jeu));
+
     // Le hasard fixé par un test est rendu à sa fin (ADR-0001, point 2).
     afterEach(() => {
         if (vi.isMockFunction(Math.random)) Math.random.mockRestore();
@@ -267,6 +270,8 @@ describe('les apparitions', () => {
 });
 
 describe("à l'écran de fin", () => {
+    beforeAll(() => enPartie(jeu));
+
     test('Reload suit la taille de la fenêtre, et répond au clic là où il est dessiné', () => {
         jeu.changeStage('death');
         for (let i = 0; i < 100 && jeu.getStage() !== 'end'; i++) avancer(100);

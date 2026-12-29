@@ -45,6 +45,12 @@ export function lancerPartie(jeu) {
     vi.advanceTimersByTime(500);
 }
 
+// Lance la partie si elle ne l'est pas déjà : un test qui en a besoin passe
+// ainsi lancé seul, sans ceux d'avant (T-0129).
+export function enPartie(jeu) {
+    if (jeu.getStage() !== 'game') lancerPartie(jeu);
+}
+
 // Fait avancer l'horloge et les images de `ms` millisecondes.
 export function avancer(ms) {
     vi.advanceTimersByTime(ms);
