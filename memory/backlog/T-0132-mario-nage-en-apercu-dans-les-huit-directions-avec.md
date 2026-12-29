@@ -15,6 +15,6 @@ Même page et mêmes règles que T-0131.
 
 - [x] l'aperçu montre Mario qui entre dans l'eau, y nage et en sort, dans les huit directions
 - [x] un script du dépôt le refait depuis `assets/mario`
-- [ ] ses mains entrent dans l'eau à chaque brasse, dans les huit directions
+- [x] ses mains entrent dans l'eau à chaque brasse, dans les huit directions
 - [ ] sa nage s'appelle `nage` partout
 - [ ] l'humain l'a validé

@@ -5,6 +5,8 @@ import { hasard } from '../../../flammes.js';
 export const TUILE = 256;   // px : le côté du motif de la surface ; à 128, un grand lac le montrait sept fois côte à côte
 export const BOUCLE = 3200; // ms
 export const COURS = 6400; // ms : le courant d'une rivière avance d'un motif, deux boucles de la surface
+const ETIRE = 1.35;        // les mailles d'une rivière s'allongent dans le sens du courant
+export const COURANT = (1000 * TUILE * ETIRE) / COURS; // px par seconde : ce qu'on voit avancer, et ce qui emporte un nageur
 export const BERGE = 6;     // px : de combien l'eau est plus basse que l'herbe ; la rive du haut montre sa terre
 const TOUR = 2 * Math.PI;
 const quatre = (graine, n) => [0, 1, 2, 3].map((k) => hasard(graine, 4 * n + k));
@@ -15,7 +17,7 @@ export const TEINTES = {
     herbe: [74, 104, 8], terre: [136, 104, 56], sombre: [98, 72, 40], sous: [44, 132, 206],
 };
 
-const borner = (v) => Math.min(1, Math.max(0, v));
+const borner = (v, bas = 0, haut = 1) => Math.min(haut, Math.max(bas, v));
 const reste = (v, n) => ((v % n) + n) % n;
 
 // Les mailles de la surface : des points semés en grille, un peu de travers, qui tournent chacun sur un petit cercle, un tour par boucle.
@@ -85,7 +87,7 @@ export function motifA(temps, pas = 80) {
 // Une étendue d'eau dans un cadre de `largeur` sur `hauteur` px, son coin en (x0, y0) : `dedans(x, y)` dit ce qui est plus bas que l'herbe, `teinteDe(x, y, temps)` la surface au large.
 // Le reste en vient, quelle que soit la forme : la terre de la rive du haut, la distance à la rive, donc l'écume.
 const PRES = 16; // px : au-delà, la rive ne change plus rien
-function creuser({ x0, y0, largeur, hauteur, dedans, coursEn }) {
+function creuser({ x0, y0, largeur, hauteur, dedans, coursEn, courantEn }) {
     const creux = new Uint8Array(largeur * hauteur); // 1 : plus bas que l'herbe
     for (let o = 0; o < creux.length; o++) creux[o] = dedans((o % largeur) + x0, Math.floor(o / largeur) + y0) ? 1 : 0;
     const vaut = (tableau, x, y) => (x < 0 || y < 0 || x >= largeur || y >= hauteur ? -1 : tableau[y * largeur + x]); // -1 : hors du cadre, où l'eau d'une rivière continue
@@ -105,7 +107,7 @@ function creuser({ x0, y0, largeur, hauteur, dedans, coursEn }) {
         }
     }
     const en = (tableau) => (x, y) => vaut(tableau, Math.round(x) - x0, Math.round(y) - y0) > 0;
-    return { x0, y0, largeur, hauteur, creux, terre, profondeur, coursEn, dansLEau: en(mouille), dansLeCreux: en(creux) };
+    return { x0, y0, largeur, hauteur, creux, terre, profondeur, coursEn, courantEn, dansLEau: en(mouille), dansLeCreux: en(creux) };
 }
 
 // Le contour d'un lac, une ellipse cabossée, de `rayon` px de large de chaque côté, aplatie de `plat` : la distance du milieu à la rive, dans une direction (radians).
@@ -127,9 +129,48 @@ export function creerLac(forme) {
     return creuser({ x0: -demi, y0: -demiHaut, largeur: 2 * demi + 1, hauteur: 2 * demiHaut + 1, dedans: (x, y) => Math.hypot(x, y) < rayonDe(Math.atan2(y, x)) });
 }
 
+// Les lacs de formes différentes : des bassins ronds, [x, y, rayon], qui se fondent les uns dans les autres, et des îles, comptés en parts du rayon du lac, (0, 0) en son milieu. Chaque
+// famille tire les siens au hasard : quatre(n) rend quatre nombres de 0 à 1, les mêmes pour la même graine.
+const enRond = (n, f) => Array.from({ length: n }, (_, k) => f(k / (n - 1), k));
+export const FAMILLES = {
+    haricot: (h) => { // un croissant
+        const [a, b, c] = h(0);
+        return { bassins: enRond(7, (u) => { const angle = (0.15 + a * 0.1 + u * 1.15) * Math.PI; return [0.62 * Math.cos(angle), 0.6 * Math.sin(angle) - 0.2, 0.3 + 0.1 * Math.sin(Math.PI * u + b) + 0.04 * c]; }) };
+    },
+    huit: (h) => { // deux bassins, un passage étroit entre eux
+        const [a, b, c] = h(0);
+        const [y, creux] = [0.22 * (a - 0.5) + 0.2, 0.13 + 0.03 * c];
+        return { bassins: [[-0.5, -y, 0.42 + 0.06 * b], [0.55, y, 0.36], ...enRond(5, (u) => [-0.5 + 1.05 * u, -y + 2 * y * u, creux])] };
+    },
+    long: (h) => { // presque un bras de rivière
+        const [a, b, c] = h(0);
+        return { bassins: enRond(9, (u) => [-0.85 + 1.7 * u, 0.3 * Math.sin((u * 1.3 + a) * TOUR), 0.15 + 0.07 * Math.sin(u * 5 + 6 * b) ** 2 + 0.03 * c]) };
+    },
+    trefle: (h) => { // des anses tout autour
+        const tour = h(0)[0];
+        return { bassins: [[0, 0, 0.3], ...[0, 1, 2, 3].map((k) => { const [a, b, c] = h(k + 1); const angle = ((k + 0.35 * a) / 4 + tour) * TOUR; return [(0.5 + 0.14 * b) * Math.cos(angle), 0.55 * Math.sin(angle), 0.23 + 0.12 * c]; })] };
+    },
+    ile: (h) => { // une île au milieu, ou presque
+        const [a, b, c, d] = h(0);
+        return { bassins: [[-0.2, 0.05 * a, 0.66], [0.25, 0.1 * b, 0.6]], iles: [[0.3 * (c - 0.5), 0.1 * (d - 0.5), 0.27]] };
+    },
+};
+
+// Un lac d'une de ces familles, `rayon` px de large de chaque côté, aplati de `plat` : la distance à sa rive, fondue entre ses bassins, que des bosses et des brins d'herbe font varier.
+const FONDU = 9; // px : l'arrondi, là où deux bassins se rejoignent
+export function creerLacDe(famille, { rayon, plat = 0.86, graine = 0 }) {
+    const { bassins, iles = [] } = FAMILLES[famille]((n) => quatre(graine, n + 20));
+    const [a, b, c, d] = quatre(graine, 19);
+    const ecart = ([x, y, r], px, py) => Math.hypot(px - x * rayon, py / plat - y * rayon) - r * rayon;
+    const bosses = (x, y) => 4 * Math.sin(x / 31 + a * TOUR) * Math.sin(y / 27 + b * TOUR) + 1.1 * Math.sin(x / 7 + c * TOUR) * Math.sin(y / 6 + d * TOUR);
+    const dedans = (x, y) => -FONDU * Math.log(bassins.reduce((s, bassin) => s + Math.exp(-ecart(bassin, x, y) / FONDU), 0)) + bosses(x, y) < 0
+        && iles.every((ile) => ecart(ile, x, y) + bosses(y, x) > 0);
+    const [demi, demiHaut] = [0, 1].map((axe) => Math.ceil((axe ? plat : 1) * rayon * Math.max(...bassins.map((bassin) => Math.abs(bassin[axe]) + bassin[2])) + 3 * FONDU));
+    return creuser({ x0: -demi, y0: -demiHaut, largeur: 2 * demi + 1, hauteur: 2 * demiHaut + 1, dedans });
+}
+
 // Une rivière, dans un cadre qu'elle traverse de gauche à droite, (0, 0) en son coin : `milieu(x)` rend la hauteur de son milieu, `demi` sa demi-largeur, en px, que des bosses font varier.
 // Le courant la descend : sa surface se compte le long du cours, et non sur l'écran, donc ses mailles tournent avec elle.
-const ETIRE = 1.35; // les mailles s'allongent dans le sens du courant
 export function creerRiviere({ largeur, hauteur, milieu, demi, graine = 0 }) {
     const [a, b, c, d] = quatre(graine, 2);
     const points = []; // le milieu, tous les px : { x, y, long }, long : le chemin depuis le départ
@@ -151,11 +192,13 @@ export function creerRiviere({ largeur, hauteur, milieu, demi, graine = 0 }) {
         }
     });
     const [longs, travers] = [new Float32Array(largeur * hauteur), new Float32Array(largeur * hauteur).fill(Infinity)];
+    const versOu = new Map(); // au point i du milieu, le sens du courant
     lequel.forEach((i, o) => {
         if (i < 1 || i > points.length - 2) return;
         const [avant, apres] = [points[i - 1], points[i + 1]];
         const pas = Math.hypot(apres.x - avant.x, apres.y - avant.y);
-        const [sx, sy] = [(apres.x - avant.x) / pas, (apres.y - avant.y) / pas]; // le sens du courant
+        const [sx, sy] = [(apres.x - avant.x) / pas, (apres.y - avant.y) / pas];
+        versOu.set(i, [sx, sy]);
         const [dx, dy] = [(o % largeur) - points[i].x, Math.floor(o / largeur) - points[i].y];
         longs[o] = points[i].long + dx * sx + dy * sy;
         travers[o] = dy * sx - dx * sy;
@@ -166,6 +209,7 @@ export function creerRiviere({ largeur, hauteur, milieu, demi, graine = 0 }) {
         x0: 0, y0: 0, largeur, hauteur,
         dedans: (x, y) => Math.abs(travers[y * largeur + x]) < demiA(longs[y * largeur + x], Math.sign(travers[y * largeur + x])),
         coursEn: (o, temps) => [longs[o] / ETIRE - (temps / COURS) * TUILE, travers[o]],
+        courantEn: (x, y) => (versOu.get(lequel[borner(Math.round(y), 0, hauteur - 1) * largeur + borner(Math.round(x), 0, largeur - 1)]) ?? [0, 0]).map((v) => v * COURANT), // px par seconde, à droite et vers le bas
     });
 }
 
@@ -247,6 +291,30 @@ export function gerbeA({ age, force, graine = 0 }) {
         morceaux.push([Math.round(loin * Math.cos(angle)), Math.round(loin * 0.5 * Math.sin(angle) - haut), force > 20 && d > 0.4 && t < 0.45 ? 3 : 2, k % 3 ? 'blanc' : d < 0.5 ? 'pale' : 'bord', Math.sin(angle) < 0]);
     }
     return morceaux;
+}
+
+// La vague que pousse ce qui avance vite, à `large` px devant lui, vers `angle` (radians) : [x, y, côté, teinte, derrière, pied], comme une éclaboussure qui ne retombe pas.
+export function proueA({ large, haut, angle, temps }) {
+    const morceaux = [];
+    for (let k = -60; k <= 60; k++) {
+        const e = (k / 60) * 1.45; // de part et d'autre, presque jusqu'au travers
+        const t = (temps / 400) * TOUR;
+        const dents = 0.65 + 0.22 * Math.sin(7 * e + t) + 0.13 * Math.sin(13 * e - 2 * t);
+        const monte = haut * Math.cos(e) ** 0.7 * dents;
+        const [x, y] = [Math.round((large + 2) * Math.cos(angle + e)), Math.round((large + 2) * 0.5 * Math.sin(angle + e))];
+        for (let j = 0; j <= monte; j++) morceaux.push([x, y - j, 1, j > monte - 2 ? 'blanc' : j > monte * 0.4 ? 'pale' : 'bord', Math.sin(angle + e) < 0, y]);
+    }
+    return morceaux;
+}
+
+// Le sillage qui s'ouvre derrière lui : les deux vagues, là où il est passé il y a `age` ms, à `large` px de chaque côté de sa route au départ ; elles s'écartent et se défont. `n` : le numéro du passage, un toutes les 4 ms, qui place les trous.
+export const SILLAGE = 900; // ms : la vie d'une vague
+export function sillageA({ age, large, angle, n }) {
+    const u = age / SILLAGE;
+    if (u < 0 || u >= 1 || 0.5 + 0.3 * Math.sin(n * 0.13) + 0.2 * Math.sin(n * 0.31) < 1.4 * u - 0.4) return [];
+    const loin = large + 26 * u ** 0.8;
+    return [-1, 1].flatMap((cote) => [0, 1, 2].slice(0, u < 0.3 ? 3 : u < 0.6 ? 2 : 1).map((e) => [
+        Math.round(-loin * cote * Math.sin(angle)), Math.round(loin * 0.5 * cote * Math.cos(angle)) - e, u < 0.35 && e < 2 ? 'blanc' : 'pale']));
 }
 
 // Plonge une image dans l'eau : sous sa ligne, un arc à `ligne` px au-dessus du point au sol, `large` px de chaque côté, plus bas devant lui, on la voit bleue, à travers l'eau, et qui ondule ; sur la ligne, l'écume.

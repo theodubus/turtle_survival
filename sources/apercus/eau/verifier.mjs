@@ -1,8 +1,12 @@
 // Vérifie l'eau des aperçus (T-0131) : la surface se répète sans couture, dans l'espace et dans le temps, la rive et le courant d'une rivière bouclent, les ronds et l'éclaboussure finissent, le corps se bleuit sous l'eau seulement,
-// et l'on entre dans l'eau, on y nage et on en sort au bon endroit, dans les huit directions.
+// l'on entre dans l'eau, on y nage et on en sort au bon endroit, dans les huit directions, le courant emporte un nageur, chaque famille de lacs a la forme qu'elle dit, et la boule à pics touche l'eau et l'herbe où il faut.
 //   node sources/apercus/eau/verifier.mjs
-import { ANNEAU, BERGE, BOUCLE, COURS, GERBE, TUILE, anneauA, creerLac, creerRiviere, eauA, gerbeA, motifA, plonger, surfaceA } from './eau.js';
-import { NAGEURS, RIVIERE, VERS, aLaSurface, chemin, deroule, traverserUnLac, traverserUneRiviere } from './scenes.js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { lirePng } from '../../../outils/planches.js';
+import { poseA } from '../../../animations.js';
+import { ANNEAU, BERGE, BOUCLE, COURANT, COURS, FAMILLES, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, motifA, plonger, proueA, sillageA, surfaceA } from './eau.js';
+import { BOULES, NAGEURS, REMONTE, RIVIERE, VERS, deroule, enfoncement, route, traverserUnLac, traverserUneRiviere } from './scenes.js';
 
 const fautes = [];
 const dire = (vrai, faute) => { if (!vrai) fautes.push(faute); };
@@ -59,15 +63,96 @@ passages.push({ nageur: NAGEURS.bowser, d: 'b', tours: 2, ...traverserUneRiviere
 for (const { nageur, d, tours, eau, x, y } of passages) {
     const { moments } = deroule(nageur, tours);
     const [dx, dy] = VERS[d].map((v) => v / Math.hypot(...VERS[d]));
-    const au = (t, hauteur = 0) => { const s = chemin(nageur, moments, t); return [x + dx * s, y + dy * s + hauteur]; };
+    const { ou: au } = route(nageur, d, tours, { x, y, courantEn: eau.courantEn });
     const qui = `${nageur.dossier}, ${d}, ${tours} tours`;
     dire(!eau.dansLeCreux(...au(moments.quitte)) && !eau.dansLeCreux(...au(moments.pose)), `${qui} : il ne part pas de l'herbe, ou n'y retombe pas`);
-    for (let t = moments.touche; t <= moments.sort; t += 40) dire(eau.dansLeCreux(...au(t, aLaSurface(nageur))), `${qui} : à ${t} ms, il nage hors de l'eau`);
-    const [ex, ey] = au(moments.sort, aLaSurface(nageur));
+    for (let t = moments.touche; t <= moments.sort; t += 40) dire(eau.dansLeCreux(...au(t)), `${qui} : à ${t} ms, il nage hors de l'eau`);
+    const [ex, ey] = au(moments.sort);
     let reste = 0;
     while (eau.dansLeCreux(ex + dx * reste, ey + dy * reste)) reste += 0.5;
     dire(reste > 1 && reste <= 0.7 * nageur.large + 2, `${qui} : il s'élance à ${reste} px de la rive`);
 }
+
+// il s'enfonce en entrant, reste enfoncé tant qu'il nage, et ressort sec
+for (const nageur of Object.values(NAGEURS)) {
+    const { moments } = deroule(nageur, 2);
+    const a = (t) => enfoncement(nageur, moments, t);
+    dire(a(moments.touche - 1) === 0 && a(moments.sort + REMONTE) === 0, `${nageur.dossier} : mouillé hors de l'eau`);
+    for (let t = moments.touche + 400; t < moments.sort; t += 20) dire(Math.abs(a(t) - nageur.enfonce) <= 0.12 * nageur.enfonce, `${nageur.dossier} : enfoncé de ${a(t)} px à ${t} ms`);
+}
+
+// les mains de Mario entrent dans l'eau à chaque brasse, dans les huit directions : ses gants, clairs et gris, sous son visage, coupés par l'eau ou dessous
+{
+    const { mario } = NAGEURS;
+    const dossier = join(import.meta.dirname, '..', '..', '..', 'assets', 'mario');
+    const table = JSON.parse(readFileSync(join(dossier, 'animations.json'), 'utf8'));
+    const feuille = lirePng(readFileSync(join(dossier, 'images.png')));
+    for (const d of Object.keys(VERS)) {
+        for (let t = 0; t < 840; t += 70) {
+            const p = poseA(table, 'nage', d, t);
+            const image = { largeur: p.largeur, hauteur: p.hauteur, pixels: new Uint8ClampedArray(p.largeur * p.hauteur * 4) };
+            const gants = [];
+            for (let j = 0; j < p.hauteur; j++) for (let i = 0; i < p.largeur; i++) {
+                const o = ((p.sy + j) * feuille.largeur + p.sx + (p.retourne ? p.largeur - 1 - i : i)) * 4;
+                const [r, v, b, a] = feuille.pixels.subarray(o, o + 4);
+                image.pixels.set([r, v, b, a], (j * p.largeur + i) * 4);
+                if (a && Math.max(r, v, b) - Math.min(r, v, b) < 24 && r > 110 && p.y + j > -22) gants.push((j * p.largeur + i) * 4);
+            }
+            const mouille = plonger(image, { x: p.x, y: p.y, ligne: mario.enfonce - 1, large: mario.large, temps: t }).pixels;
+            const changes = gants.filter((o) => [0, 1, 2, 3].some((k) => mouille[o + k] !== image.pixels[o + k])).length;
+            dire(gants.length > 5 && changes >= gants.length / 2, `Mario, ${d}, à ${t} ms : l'eau ne touche que ${changes} px de ses gants sur ${gants.length}`);
+        }
+    }
+}
+
+// le courant : il emporte Bowser vers l'aval, et ce qui flotte à la vitesse de l'eau qu'on voit
+{
+    const passage = passages.at(-1);
+    const { moments } = deroule(passage.nageur, passage.tours);
+    const { ou, derive } = route(passage.nageur, passage.d, passage.tours, { ...passage, courantEn: riviere.courantEn });
+    const emporte = ou(moments.sort)[0] - ou(moments.touche)[0];
+    dire(emporte > 100, `le courant n'emporte Bowser que de ${emporte.toFixed(0)} px`);
+    const [x, y] = ou(2500);
+    const [ax, ay] = derive([x, y], 2500, 3000);
+    dire(Math.abs(Math.hypot(ax - x, ay - y) - COURANT / 2) < 1, 'un rond ne dérive pas à la vitesse du courant');
+}
+
+// les familles de lacs, dix graines chacune : l'eau est d'un seul tenant, l'île est entourée d'eau et les autres n'en ont pas
+const taches = (dedans, largeur, hauteur) => { // combien de morceaux, d'un pixel à ses quatre voisins, de plus de 30 px
+    const vu = new Uint8Array(largeur * hauteur);
+    let n = 0;
+    for (let o = 0; o < vu.length; o++) {
+        if (vu[o] || !dedans(o)) continue;
+        const pile = [o];
+        let taille = 0;
+        vu[o] = 1;
+        while (pile.length) {
+            const p = pile.pop();
+            taille++;
+            for (const q of [p % largeur ? p - 1 : -1, (p + 1) % largeur ? p + 1 : -1, p - largeur, p + largeur]) if (q >= 0 && q < vu.length && !vu[q] && dedans(q)) { vu[q] = 1; pile.push(q); }
+        }
+        if (taille > 30) n++;
+    }
+    return n;
+};
+for (const famille of Object.keys(FAMILLES)) {
+    for (let graine = 0; graine < 10; graine++) {
+        const { creux, largeur, hauteur } = creerLacDe(famille, { rayon: 148, graine });
+        const [eaux, terres] = [taches((o) => creux[o], largeur, hauteur), taches((o) => !creux[o], largeur, hauteur)];
+        dire(eaux === 1 && terres === (famille === 'ile' ? 2 : 1), `un lac « ${famille} », graine ${graine} : ${eaux} morceaux d'eau, ${terres} de terre`);
+        dire(![...creux.keys()].some((o) => creux[o] && (o < largeur || o >= largeur * (hauteur - 1) || o % largeur === 0 || o % largeur === largeur - 1)), `un lac « ${famille} », graine ${graine}, déborde de son cadre`);
+    }
+}
+
+// la boule à pics : sèche et au sol sur l'herbe, d'une rive à l'autre, avant la fin de la boucle ; elle ne ricoche que sur l'eau
+for (const [nom, faire] of Object.entries(BOULES)) {
+    const { x, h, e, touches = [] } = faire();
+    dire(x(0) < -200 && x(BOUCLE) > 230, `la boule « ${nom} » ne traverse pas : de ${x(0)} à ${x(BOUCLE)}`);
+    for (let t = 0; t <= BOUCLE; t += 20) if (Math.abs(x(t)) > 185) dire(h(t) === 0 && e(t) === 0, `la boule « ${nom} » n'est pas au sol sur l'herbe, à ${t} ms`);
+    dire(touches.every((px) => Math.abs(px) < 130), `la boule « ${nom} » ricoche hors de l'eau`);
+}
+dire(sillageA({ age: 0, large: 20, angle: 0, n: 1 }).length > 2 && sillageA({ age: SILLAGE, large: 20, angle: 0, n: 1 }).length === 0, 'le sillage ne naît pas, ou ne finit pas');
+dire(proueA({ large: 26, haut: 13, angle: 0, temps: 0 }).every(([px]) => px >= 0), 'la vague de la proue passe derrière');
 
 // un rond et une éclaboussure finissent, et une éclaboussure ne laisse rien en l'air
 dire(anneauA({ age: ANNEAU, taille: 20 }).length === 0 && anneauA({ age: 0, taille: 20 }).length > 40, 'un rond ne naît pas entier, ou ne finit pas');
@@ -86,5 +171,5 @@ dire(bord(28).every((a, x) => x < 10 || a === 0) && bord(17).every((a) => a === 
 dire(gerbeA({ age: 120, force: 30 }).some(([, y, , , , pied]) => pied !== undefined && y < pied - 5), "la couronne ne dit pas d'où elle sort de l'eau");
 dire(plonge.some((_, i) => i % 4 === 0 && plonge[i] === 255 && plonge[i + 1] === 255 && plonge[i + 2] === 255), "la ligne d'eau n'a pas d'écume");
 
-console.log(fautes.join('\n') || `surface, rive, rivière, passages, ronds et éclaboussure : tout est bon (raccord dans le temps : ${dernier} pixels, ${Math.max(...changements)} au plus ailleurs)`);
+console.log(fautes.join('\n') || `surface, rive, rivière et courant, passages, formes des lacs, mains de Mario, boule, ronds et éclaboussure : tout est bon (raccord dans le temps : ${dernier} pixels, ${Math.max(...changements)} au plus ailleurs)`);
 process.exit(fautes.length ? 1 : 0);
