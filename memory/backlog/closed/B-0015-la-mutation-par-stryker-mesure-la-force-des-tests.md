@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0015 — La mutation par Stryker mesure la force des tests
 
-> statut : ouvert · origine : J-2026-11-30-C · lu : backlog@09598492
+> statut : fait · origine : J-2026-11-30-C · lu : backlog@09598492 · ref : ce commit
 
 La mutation modifie le code exprès (un `+` en `-`, un `<` en `<=`) et
 vérifie qu'un test au moins échoue : un mutant qui survit montre du code
@@ -13,4 +13,4 @@ logique de jeu.
 
 ## Satisfait quand
 
-- [ ] un balayage de mutation tourne sur la logique de jeu, et ses mutants survivants sont tenus sous un plafond par module
+- [x] un balayage de mutation tourne sur la logique de jeu, et ses mutants survivants sont tenus sous un plafond par module
