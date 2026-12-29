@@ -5,7 +5,9 @@
 
 Sa nage est l'animation `court` d'`assets/mario`, dans les huit directions (D-0208@110588a4) : aucune pose à créer. La montrer dans l'eau de T-0131, au rythme qu'il a validé, l'eau autour de lui comme autour de Bowser. Il entre par un saut (`saute`) et sort de même.
 
-Son nom trompe. Le changer en `nage`, comme chez Bowser, touche `assets/mario`, la recette, l'aperçu 03, la galerie et trois tests de `tests/mario.test.js`, dont deux valeurs attendues : seulement si l'humain le veut, la question posée dans la conversation.
+**Son nom** : `court` devient `nage`, comme chez Bowser ; l'humain l'a dit (D-0211@451d4d30). Cela touche `assets/mario`, la recette (`sources/apercus/mario/apercus.py`), le nom et le titre de l'aperçu 03, la galerie, `scenes.js`, et trois tests de `tests/mario.test.js` : la liste des trente-huit animations (`court: HUIT` devient `nage: HUIT`), les pieds au point au sol (`['court', 'tombe']` devient `['nage', 'tombe']`), et le raccord d'une marche ou d'une course, qui les choisit par `/marche|court/` et en compte 33. Un commit à part, qui cite D-0211.
+
+**Son retour** (D-0210@1ec5d161) : « Nage mario idem, ses mains touchent meme pas l'eau et donc ne servent pas a nager ». La ligne d'eau de Mario est à 13 px au-dessus de son point au sol, pour un corps de 37 px (`ligne`, dans `NAGEURS` de `scenes.js`) : la monter jusqu'à ses mains, dans les huit directions.
 
 Même page et mêmes règles que T-0131.
 
@@ -13,4 +15,6 @@ Même page et mêmes règles que T-0131.
 
 - [x] l'aperçu montre Mario qui entre dans l'eau, y nage et en sort, dans les huit directions
 - [x] un script du dépôt le refait depuis `assets/mario`
+- [ ] ses mains entrent dans l'eau à chaque brasse, dans les huit directions
+- [ ] sa nage s'appelle `nage` partout
 - [ ] l'humain l'a validé

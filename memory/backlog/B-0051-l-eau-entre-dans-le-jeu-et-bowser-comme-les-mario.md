@@ -13,11 +13,11 @@ Ce qui existe, regardé le 29 décembre :
 
 Rien à chercher : l'agent crée l'eau, et les deux nages existent.
 
-Demandé le 29 décembre, sa réponse attendue avant tout code du jeu (l'intention seulement) :
+Demandé le 29 décembre, et répondu le même jour (D-0210@1ec5d161) :
 
-1. la forme : des lacs semés au hasard sur la carte (conseillé), une rivière, ou les deux. Il veut des lacs plus gros, « sinon pas d'intérêt », et voir ce que donnent des rivières (D-0209@cd104f13) : à lui redemander une fois montrées ;
-2. ce que l'eau change à la partie : un refuge où Bowser nage plus vite que les Mario (conseillé), un danger où il est plus lent, ou un simple décor qu'on traverse ;
-3. dans l'eau, les Mario touchent-ils Bowser comme à terre (conseillé), et que devient la boule à pics de l'étoile.
+1. la forme : des lacs et des rivières, « les deux » ; des lacs gros, « sinon pas d'intérêt » (D-0209@cd104f13), de formes différentes ;
+2. ce que l'eau change à la partie, vitesses comprises : « a decider au moment des constantes », en JA-0004 (B-0052) ; d'ici là, des valeurs provisoires, réunies dans `settings.js` (choix de l'agent) ;
+3. le courant d'une rivière emporte Bowser ; les Mario y font des dégâts comme à terre ; la boule à pics de l'étoile se juge sur propositions (T-0133).
 
 ## Satisfait quand
 
