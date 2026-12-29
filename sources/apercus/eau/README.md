@@ -1,6 +1,6 @@
 # Aperçus de l'eau
 
-L'eau est calculée, sans image. Rien n'est encore dans le jeu.
+L'eau est calculée, sans image. Rien n'est encore dans le jeu. Les deux eaux, peu profonde et profonde, sont dans les aperçus 08 à 11 ; les autres n'en montrent encore qu'une.
 
 ## 01 — La surface de l'eau, au large : le motif, une fois et demie en largeur et en hauteur
 
@@ -38,57 +38,33 @@ La rivière descend, tourne et remonte. Bowser y saute à gauche, nage un peu, p
 
 Six familles, le lac arrondi des autres aperçus, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. Le jeu tirera la famille au hasard, puis la forme dans la famille : deux croissants ne se ressemblent pas. Ils sont petits ici pour tenir côte à côte ; Bowser, sur l'île, donne l'échelle.
 
-## 07 — La boule à pics, proposition A : elle flotte, et tourne comme une roue à aubes
+## 07 — Bowser nage contre le courant, avec lui et en travers
 
-![La boule à pics, proposition A : elle flotte, et tourne comme une roue à aubes](07-boule-flotte.gif)
-
-Un gros quart d'elle est sous l'eau ; elle tourne sur place, et ses pics jettent l'eau derrière elle. Dans le jeu : l'eau la ralentit de moitié, elle écrase les Mario qu'elle touche, comme à terre, et le courant d'une rivière l'emporte comme Bowser.
-
-## 08 — La boule à pics, proposition B : elle roule au fond et fend l'eau
-
-![La boule à pics, proposition B : elle roule au fond et fend l'eau](08-boule-fend.gif)
-
-Seuls ses pics du haut dépassent, comme un aileron ; elle pousse une vague devant elle et laisse un sillage qui s'ouvre. Dans le jeu : l'eau ne la ralentit presque pas, elle écrase les Mario qui nagent sur sa route, et le courant ne l'emporte pas, puisqu'elle roule au fond.
-
-## 09 — Bowser nage contre le courant, avec lui et en travers
-
-![Bowser nage contre le courant, avec lui et en travers](09-courant.gif)
+![Bowser nage contre le courant, avec lui et en travers](07-courant.gif)
 
 Dans la même rivière, le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file à 110 px par seconde environ, vers le bas comme vers la droite, au lieu de 58 dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. Le mot sous le titre dit où il en est.
 
-## 10 — Proposition A, elle flotte : la boule traverse un grand lac
+## 08 — Les deux eaux, un grand lac : Bowser marche où il a pied, et nage au large
 
-![Proposition A, elle flotte : la boule traverse un grand lac](10-flotte-grand-lac.gif)
+![Les deux eaux, un grand lac : Bowser marche où il a pied, et nage au large](08-deux-eaux-lac.gif)
 
-Nouveau. Les aperçus 10 à 15 vont par deux, le même trajet pour chaque proposition, à l'écran du jeu. Sur l'herbe, la boule va à 210 px par seconde, sa vitesse dans le jeu ; les vitesses dans l'eau sont proposées et se régleront. Ici, l'eau la ralentit de moitié, 105 px par seconde : elle met neuf secondes à traverser.
+Nouveau. L'eau claire est peu profonde : Bowser y marche, un peu ralenti, l'eau aux chevilles. L'eau sombre est profonde : il y saute, nage, puis ressort d'un saut là où il a pied. Le rond clair, au large, est un haut-fond : on y a pied au milieu du lac.
 
-## 11 — Proposition B, elle fend l'eau : la boule traverse un grand lac
+## 09 — Les deux eaux, une rivière : Bowser la passe à pied, aux gués
 
-![Proposition B, elle fend l'eau : la boule traverse un grand lac](11-fend-grand-lac.gif)
+![Les deux eaux, une rivière : Bowser la passe à pied, aux gués](09-deux-eaux-gue.gif)
 
-Nouveau. Le même trajet : l'eau la ralentit à peine, 190 px par seconde, et elle traverse en cinq secondes.
+Nouveau. La rivière est profonde dans ses virages et peu profonde entre deux : ce sont des gués. Proposé pour le jeu : là où l'on a pied, le courant n'emporte pas ; en eau profonde, il emporte, comme dans l'aperçu 05.
 
-## 12 — Proposition A, elle flotte : la boule franchit la rivière, puis revient
+## 10 — La boule à pics dans un grand lac : elle roule en eau peu profonde, et flotte en eau profonde
 
-![Proposition A, elle flotte : la boule franchit la rivière, puis revient](12-flotte-riviere.gif)
+![La boule à pics dans un grand lac : elle roule en eau peu profonde, et flotte en eau profonde](10-boule-lac.gif)
 
-Nouveau. Elle roule droit vers la droite, puis droit vers la gauche : à chaque passage dans l'eau, le courant la déporte, vers le bas à gauche de l'écran, vers le haut à droite.
+Nouveau, à la place des propositions A et B. En eau peu profonde, elle roule au fond, presque aussi vite que sur l'herbe, une vague devant elle ; en eau profonde, elle flotte, tourne comme une roue à aubes et va deux fois moins vite. Elle roule de nouveau en passant sur le haut-fond.
 
-## 13 — Proposition B, elle fend l'eau : la boule franchit la rivière, puis revient
+## 11 — La boule à pics dans une rivière : elle roule aux gués, et flotte dans le virage
 
-![Proposition B, elle fend l'eau : la boule franchit la rivière, puis revient](13-fend-riviere.gif)
+![La boule à pics dans une rivière : elle roule aux gués, et flotte dans le virage](11-boule-riviere.gif)
 
-Nouveau. Le même aller-retour : elle file droit, le courant ne la déporte pas.
-
-## 14 — Proposition A, elle flotte : la boule suit la rivière, puis la remonte
-
-![Proposition A, elle flotte : la boule suit la rivière, puis la remonte](14-flotte-courant.gif)
-
-Nouveau. Elle suit la rivière à 158 px par seconde, puis la remonte aussi longtemps, à 54 seulement : elle ne refait qu'un tiers du chemin, et sort en haut.
-
-## 15 — Proposition B, elle fend l'eau : la boule suit la rivière, puis la remonte
-
-![Proposition B, elle fend l'eau : la boule suit la rivière, puis la remonte](15-fend-courant.gif)
-
-Nouveau. Le même départ, aussi longtemps dans chaque sens : 190 px par seconde avec le courant comme contre lui, donc elle revient d'où elle est partie.
+Nouveau. Au gué, elle file tout droit ; dans le virage, elle flotte et le courant l'emporte ; au retour, elle repasse les deux gués tout droit.
 
