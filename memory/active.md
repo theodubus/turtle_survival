@@ -14,4 +14,4 @@ B-0028 : les planches sont toutes extraites, et les animations suffisent à l'hu
 ## Prochaines étapes
 
 1. L'eau, neuvième jet (L-0046, T-0131, T-0132) : ses retours ou sa validation, et sa rivière, ou ses rivières, parmi A à F ; de A, C et D (avant : A, F et G), il n'a encore rien dit. Validé, l'eau se fait relire une fois (C-0032), le lot se livre, puis l'entrée de l'eau dans le jeu se découpe (B-0051).
-2. T-0134, prête sans l'humain, avant le balayage de mutation du 5 janvier.
+2. Le balayage de mutation du 5 janvier dira le compte d'`elements.js` depuis T-0134.
