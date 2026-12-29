@@ -182,7 +182,7 @@ function dessinerLesLieux(ctx, sol, eau, t, gauche, haut) {
 }
 
 // Le sol, l'eau, puis le nageur, à un instant. camera(x, y) : le point du monde au coin de l'image, quand il est en (x, y).
-function dessinerPassage(ctx, { nageur, qui, d, tours, porte, eau, x: x0, y: y0 }, sol, t, camera) {
+function dessinerPassage(ctx, { nageur, qui, d, tours, porte, eau, x: x0, y: y0, pied = 0, decale = 0 }, sol, t, camera) { // pied : de combien il est dans l'eau quand il a pied, px ; decale : l'heure de l'eau, en plus de la sienne
     const cap = capA(d, t);
     const { coup, force, large } = nageur;
     const { morceaux, moments } = deroule(nageur, tours, porte);
@@ -190,7 +190,7 @@ function dessinerPassage(ctx, { nageur, qui, d, tours, porte, eau, x: x0, y: y0 
     const { ou, derive } = route(nageur, d, tours, { x: x0, y: y0, porte, courantEn: eau.courantEn });
     const [gauche, haut] = camera(...ou(t)).map(Math.round);
     const ecran = ([x, y]) => [Math.round(x) - gauche, Math.round(y) - haut];
-    dessinerLesLieux(ctx, sol, eau, t, gauche, haut);
+    dessinerLesLieux(ctx, sol, eau, t + decale, gauche, haut);
     const mouille = (x, y) => eau.dansLEau(x + gauche, y + haut); // un point de l'écran
 
     // les ronds restent sur l'eau où ils sont nés, et le courant les emporte, un par coup de bras, un de temps en temps quand il se laisse porter, et deux à l'entrée ; ils ne se dessinent que sur l'eau
@@ -212,7 +212,7 @@ function dessinerPassage(ctx, { nageur, qui, d, tours, porte, eau, x: x0, y: y0 
     let [reste, k] = [t, 0];
     while (k < morceaux.length - 1 && reste >= morceaux[k][2]) reste -= morceaux[k++][2];
     const [animation, depuis, , fige] = morceaux[k];
-    poserDansLEau(ctx, vueDe(qui, animation, cap, depuis + (fige ? 0 : reste)), ecran(ou(t)), { enfonce: enfoncement(nageur, cap, moments, t), large, t, mouille });
+    poserDansLEau(ctx, vueDe(qui, animation, cap, depuis + (fige ? 0 : reste)), ecran(ou(t)), { enfonce: Math.max(enfoncement(nageur, cap, moments, t), t < moments.quitte || t >= moments.pose ? pied : 0), large, t, mouille });
     gouttes(false);
 }
 
@@ -222,38 +222,64 @@ function poserDansLEau(ctx, vue, [x, y], { enfonce, large, t, mouille }) {
     poser(ctx, enfonce ? plonger(vue, { x: vue.x, y: vue.y, ligne: enfonce, large, temps: t, dansLEau: (px, py) => mouille(x + px, bas + py) }) : vue, x + vue.x, bas + vue.y);
 }
 
-// La boule à pics de Bowser sur l'eau : deux façons (T-0133), chacune d'une rive à l'autre, vers la droite, en une boucle de l'eau. x(t), son point au sol ; e(t), de combien elle est enfoncée ; px, t en ms.
-export const BOULE = { cadre: [440, 200], lac: { rayon: 150, plat: 0.44, graine: 9 }, large: 27, duree: BOUCLE };
 const lisse = (u) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
-// Son chemin, d'une vitesse à l'autre : `vitesses`, [px depuis le milieu du lac où elle commence, px par seconde], dans l'ordre ; de gauche à droite du cadre, et au-delà.
-function rouler(vitesses) {
-    const points = [-BOULE.cadre[0] / 2 - 40];
-    for (let t = 0; t < BOULE.duree; t += 10) points.push(points.at(-1) + vitesses.findLast(([de]) => points.at(-1) >= de)[1] / 100);
-    return (t) => { const [n, part] = [Math.floor(t / 10), (t % 10) / 10]; return n + 1 < points.length ? points[n] + part * (points[n + 1] - points[n]) : points.at(-1); };
-}
-export const BOULES = {
-    flotte: () => {
-        const x = rouler([[-Infinity, 260], [-132, 130], [135, 260]]);
-        return { x, e: (t) => Math.round((27 + 1.5 * Math.sin((t / 400) * 2 * Math.PI)) * lisse((x(t) + 146) / 34) * lisse((150 - x(t)) / 34)) };
-    },
-    fend: () => {
-        const x = rouler([[-Infinity, 175]]);
-        return { x, e: (t) => Math.round(45 * lisse((x(t) + 146) / 46) * lisse((150 - x(t)) / 46)) };
-    },
-};
 
-// Le trajet de ces deux aperçus, comme en donne trajetDeBoule.
-function petitTrajet(nom) {
-    const { x, e } = BOULES[nom]();
-    const quand = (px) => { let ms = 0; while (ms < BOULE.duree && x(ms) < px) ms += 10; return ms; };
-    return { ou: (t) => [x(t), 0], cap: () => 'd', e, duree: BOULE.duree, eclats: [[-112, 24], [122, 18]].map(([px, force]) => ({ t: quand(px), force, en: [px, 0] })), derive: (point) => point };
+// Les deux eaux (D-0218) : le grand lac, son eau profonde au large et un haut-fond ; la rivière, profonde dans ses virages, à gué entre deux.
+export const GRAND_LAC = { rayon: 400, plat: 0.62, graine: 4, fonds: { marge: 62, hauts: [[90, -95, 58]] } };
+export const RIVIERE_A_GUE = { ...RIVIERE, deuxEaux: true };
+const DU_LAC = [-ECRAN[0] / 2, -ECRAN[1] / 2 - 10]; // le point du monde au coin de l'image, le lac au milieu
+
+// Bowser à pied : ses vitesses sur l'herbe, celle du jeu sur un ordinateur, et là où il a pied, px par seconde ; de combien il est alors dans l'eau, px. Le courant ne l'emporte que s'il nage.
+export const A_PIED = { terre: 75, eau: 62, pied: 16 };
+
+// Il va tout droit vers la droite, à pied, depuis x, à la hauteur y : où il est à chaque instant, jusqu'à `fin(x)`.
+function marcher(eau, x, y, fin) {
+    const points = [x];
+    while (!fin(points.at(-1))) points.push(points.at(-1) + (eau.dansLeCreux(points.at(-1), y) ? A_PIED.eau : A_PIED.terre) / 100);
+    return { duree: 10 * (points.length - 1), ou: (t) => [points[Math.min(points.length - 1, Math.max(0, Math.round(t / 10)))], y] };
 }
 
-// La même boule en grand, à l'écran du jeu (D-0217). terre : sa vitesse sur l'herbe, celle que l'étoile donne dans le jeu, sur un ordinateur ; eau : sa vitesse dans l'eau, px par seconde ; enfonce : de combien elle s'y enfonce, et
-// monte et descend ; sur : en combien de px elle s'enfonce depuis la rive ; emportee : le courant la porte.
-export const ROULEUSES = {
-    flotte: { terre: 210, eau: 105, enfonce: 27, houle: 1.5, sur: 34, emportee: true },
-    fend: { terre: 210, eau: 190, enfonce: 45, houle: 0, sur: 46, emportee: false },
+// Sa traversée du grand lac : il entre à pied, saute là où il n'a plus pied, nage, ressort d'un saut là où il a pied de nouveau, et finit à pied. La hauteur se cherche pour qu'il arrive au bord du profond au bout de ses tours.
+export function traverserLesDeuxEaux(eau) {
+    const nageur = NAGEURS.bowser;
+    for (let y = 20; y <= 110; y += 2) {
+        let bord = eau.x0;
+        while (!eau.enProfond(bord, y)) bord += 0.5;
+        for (let tours = 5; tours <= 9; tours += 0.5) {
+            const { moments, duree } = deroule(nageur, tours);
+            const x = bord - chemin(nageur, moments, moments.quitte + ENTREE * (moments.touche - moments.quitte));
+            const { ou } = route(nageur, 'd', tours, { x, y });
+            if (Math.abs(tropLoin(nageur, 'd', ...ou(moments.sort), eau.enProfond)) > 3) continue;
+            const avant = marcher(eau, eau.x0 - 60, y, (ici) => ici >= x);
+            const apres = marcher(eau, ou(duree)[0], y, (ici) => ici >= -eau.x0 + 50);
+            return { avant, nage: { d: 'd', tours, eau, x, y, pied: A_PIED.pied, decale: avant.duree }, apres, moments, duree: avant.duree + duree + apres.duree, nageDe: avant.duree, nageA: avant.duree + duree };
+        }
+    }
+    throw new Error("aucune hauteur du lac ne tombe juste");
+}
+
+// Bowser à pied, sur l'herbe ou dans l'eau peu profonde : ses pieds y font de petits ronds, qui restent où ils naissent.
+function dessinerAPied(ctx, { nageur, qui, eau, marche: { ou, duree } }, sol, t, heure, [gauche, haut]) {
+    const { large } = nageur;
+    dessinerLesLieux(ctx, sol, eau, heure, gauche, haut);
+    const mouille = (x, y) => eau.dansLEau(x + gauche, y + haut);
+    const ecran = ([x, y]) => [Math.round(x) - gauche, Math.round(y) - haut];
+    for (let ne = 0; ne <= Math.min(t, duree); ne += 320) { // un pas toutes les 320 ms
+        if (t - ne >= ANNEAU || !eau.dansLeCreux(...ou(ne))) continue;
+        const [x, y] = ecran(ou(ne));
+        for (const [px, py, teinte] of anneauA({ age: t - ne, taille: large - 12, graine: ne })) if (mouille(x + px, y + py)) point(ctx, x + px, y + py, 1, teinte);
+    }
+    const [animation, temps] = t >= 0 && t < duree ? ['marche', t] : ['debout', 0];
+    poserDansLEau(ctx, vueDe(qui, animation, 'd', temps), ecran(ou(t)), { enfonce: eau.dansLeCreux(...ou(t)) ? A_PIED.pied : 0, large, t: heure, mouille });
+}
+
+// La boule à pics de Bowser, à l'écran du jeu : sur l'herbe, dans l'eau peu profonde, où elle roule au fond, sans que le courant l'emporte, et dans la profonde, où elle flotte et où il l'emporte. vite : px par seconde ; sur l'herbe, celle
+// que l'étoile donne dans le jeu, sur un ordinateur ; enfonce : de combien elle est dans l'eau, px. eclat : la force de l'éclaboussure quand elle y passe.
+export const BOULE = {
+    large: 27,
+    herbe: { vite: 210, enfonce: 0, eclat: 10 },
+    peu: { vite: 190, enfonce: 15, eclat: 14 },
+    profond: { vite: 105, enfonce: 28, eclat: 24 },
 };
 
 // Le cap, des huit, de qui suit la rivière, vers l'aval (sens 1) ou l'amont (-1), en revenant vers son milieu ; `avant`, son cap d'avant, qu'il garde tant qu'un autre n'est pas nettement meilleur.
@@ -269,60 +295,50 @@ function capAuFil(eau, [x, y], sensDuFil, avant) {
     return juste(mieux) > juste(avant) + 0.06 ? mieux : avant;
 }
 
-// Un trajet de la boule, depuis (x, y), par étapes : { vers, fini(x, y, ms), dit }, vers : une direction, ou 'aval' et 'amont' ; fini : quand passer à la suivante, ms depuis le début de l'étape. Rend ou(t), cap(t), e(t), de combien elle
-// est enfoncée, ses éclaboussures, derive, et dits, ce que l'aperçu écrit, et depuis quand.
-export function trajetDeBoule({ terre, eau: vite, enfonce, houle, sur, emportee }, eau, [x, y], etapes) {
+// Un trajet de la boule, depuis (x, y), par étapes : { vers, fini(x, y, ms) }, vers : une direction, ou 'aval' et 'amont' ; fini : quand passer à la suivante, ms depuis le début de l'étape. Rend ou(t), cap(t), fond(t), où elle est, e(t), de
+// combien elle est enfoncée, ses éclaboussures et derive.
+export function trajetDeBoule(eau, [x, y], etapes) {
     const PAS = 10; // ms
     const { avancer, derive } = porterDans(eau.courantEn ?? (() => [0, 0]));
-    const points = [{ ici: [x, y], cap: etapes[0].vers, fait: 0 }]; // fait : le chemin fait sur l'écran, px
-    const [bains, dits] = [[], []]; // bains : [de, a], le chemin fait en entrant dans l'eau, et en en sortant
-    let depuis = 0;
-    for (const { vers, fini, dit = '' } of etapes) {
-        const debut = depuis;
-        dits.push([debut, dit]);
-        for (; !fini(...points.at(-1).ici, depuis - debut); depuis += PAS) {
-            if (depuis > 60000) throw new Error('la boule ne finit pas son trajet');
-            const { ici, cap: avant, fait } = points.at(-1);
+    const fondEn = (ici) => (eau.enProfond(...ici) ? 'profond' : eau.dansLeCreux(...ici) ? 'peu' : 'herbe');
+    const points = [{ ici: [x, y], cap: etapes[0].vers, fond: fondEn([x, y]), e: 0, porte: 0 }]; // porte : la part du courant qui l'emporte
+    const eclats = [];
+    for (const { vers, fini } of etapes) {
+        for (const debut = points.length; !fini(...points.at(-1).ici, (points.length - debut) * PAS);) {
+            if (points.length > 6000) throw new Error('la boule ne finit pas son trajet');
+            const { ici, cap: avant, fond: dou, e: dedans, porte } = points.at(-1);
             const cap = VERS[vers] ? vers : capAuFil(eau, ici, vers === 'aval' ? 1 : -1, avant);
-            const dedans = eau.dansLeCreux(...ici);
-            if (dedans && (!bains.length || bains.at(-1)[1] < Infinity)) bains.push([fait, Infinity]);
-            if (!dedans && bains.at(-1)?.[1] === Infinity) bains.at(-1)[1] = fait;
-            const [px, py] = dedans && emportee ? avancer(ici, PAS, lisse((fait - bains.at(-1)[0]) / sur)) : ici;
-            const [dx, dy] = sens(cap).map((v) => (v * (dedans ? vite : terre) * PAS) / 1000);
-            points.push({ ici: [px + dx, py + dy], cap, fait: fait + Math.hypot(px + dx - ici[0], py + dy - ici[1]) });
+            const { vite, enfonce } = BOULE[dou];
+            const [px, py] = avancer(ici, PAS, porte);
+            const [dx, dy] = sens(cap).map((v) => (v * vite * PAS) / 1000);
+            const la = [px + dx, py + dy];
+            const pas = Math.hypot(la[0] - ici[0], la[1] - ici[1]);
+            const fond = fondEn(la);
+            if (fond !== dou && !(eclats.at(-1)?.t > (points.length - 15) * PAS)) eclats.push({ t: points.length * PAS, force: BOULE[fond].eclat, en: la });
+            const vise = BOULE[fond].enfonce;
+            points.push({ ici: la, cap, fond, e: dedans + Math.max(-0.7 * pas, Math.min(0.7 * pas, vise - dedans)), porte: Math.min(1, Math.max(0, porte + (fond === 'profond' ? 0.025 : -0.05))) });
         }
     }
     const a = (t) => points[Math.min(points.length - 1, Math.max(0, Math.round(t / PAS)))];
-    const e = (t) => {
-        const { fait } = a(t);
-        const [de, jusqu] = bains.find(([debut, fin]) => fait >= debut && fait <= fin) ?? [0, 0];
-        return Math.round((enfonce + houle * Math.sin((t / 400) * 2 * Math.PI)) * lisse((fait - de) / sur) * lisse((jusqu - fait) / sur));
-    };
-    const eclats = bains.flatMap(([de, jusqu]) => [[de + sur, 24], [jusqu - 28, 18]]).filter(([fait]) => fait <= points.at(-1).fait)
-        .map(([fait, force]) => { const n = points.findIndex((p) => p.fait >= fait); return { t: n * PAS, force, en: points[n].ici }; });
-    return { ou: (t) => a(t).ici, cap: (t) => a(t).cap, e, duree: depuis, eclats, derive, dits };
+    const e = (t) => { const { e: dedans, fond } = a(t); return Math.round(dedans + (fond === 'profond' ? 1.5 * lisse((dedans - 20) / 8) * Math.sin((t / 400) * 2 * Math.PI) : 0)); };
+    return { ou: (t) => a(t).ici, cap: (t) => a(t).cap, fond: (t) => a(t).fond, e, duree: (points.length - 1) * PAS, eclats, derive };
 }
 
-// Les trois trajets montrés en grand, les mêmes pour les deux boules : la traversée d'un grand lac, avec des virages ; la rivière franchie d'un bord à l'autre de l'écran, puis au retour ; la rivière suivie, puis remontée aussi longtemps.
-export const GRAND_LAC = { rayon: 400, plat: 0.62, graine: 4 };
+// Les deux trajets montrés : le grand lac, avec des virages, son large et son haut-fond ; la rivière, passée à gué, suivie dans son virage profond, quittée au gué d'après, puis repassée tout droit, à gué, au retour.
 export const TRAJETS = {
     lac: { depart: [-540, 60], etapes: () => [
-        { vers: 'd', fini: (x) => x > -170 }, { vers: 'hd', fini: (x, y) => y < -110 }, { vers: 'd', fini: (x) => x > 110 }, { vers: 'bd', fini: (x, y) => y > 70 }, { vers: 'd', fini: (x) => x > 550 }] },
-    traverse: { depart: [-50, 250], etapes: () => [
-        { vers: 'd', fini: (x) => x > 800 }, { vers: 'b', fini: (x, y, ms) => ms >= 300 }, { vers: 'g', fini: (x) => x < -60 }] },
-    courant: { depart: [-50, 200], etapes: (nom, eau) => [
+        { vers: 'd', fini: (x) => x > -170 }, { vers: 'hd', fini: (x, y) => y < -90 }, { vers: 'd', fini: (x) => x > 200 }, { vers: 'bd', fini: (x, y) => y > 40 }, { vers: 'd', fini: (x) => x > 550 }] },
+    riviere: { depart: [-50, 290], etapes: (eau) => [
         { vers: 'd', fini: (x, y) => eau.dansLeCreux(x, y) && eau.coursEn(Math.round(y) * eau.largeur + Math.round(x), 0)[1] < 8 },
-        { vers: 'aval', fini: (x, y, ms) => ms >= 3500, dit: 'Avec le courant' }, { vers: 'amont', fini: (x, y, ms) => ms >= 3500, dit: 'Contre le courant' },
-        // l'une est revenue d'où elle venait, l'autre est restée en bas du virage : chacune sort par la rive la plus proche
-        nom === 'fend' ? { vers: 'g', fini: (x) => x < -60 } : { vers: 'h', fini: (x, y) => y < -20 }] },
+        { vers: 'aval', fini: (x, y) => x > 560 && y < 330 }, { vers: 'd', fini: (x) => x > 800 }, { vers: 'b', fini: (x, y) => y > 330 }, { vers: 'g', fini: (x) => x < -60 }] },
 };
-export const enGrandLaBoule = (nom, ou, eau) => trajetDeBoule(ROULEUSES[nom], eau, TRAJETS[ou].depart, TRAJETS[ou].etapes(nom, eau));
+export const trajetDe = (ou, eau) => trajetDeBoule(eau, TRAJETS[ou].depart, TRAJETS[ou].etapes(eau));
 
 // Les huit directions de la boule, des quatre de la planche : rouler vers la gauche, c'est rouler vers la droite à l'envers.
 const ROULE = { d: ['d', 1], g: ['d', -1], h: ['h', 1], b: ['h', -1], hd: ['hd', 1], bg: ['hd', -1], bd: ['bd', 1], hg: ['bd', -1] };
 
 // La boule, sur son trajet, à un instant ; (gauche, haut) : le point du monde au coin de l'image.
-function dessinerBoule(ctx, qui, sol, eau, nom, { ou, cap, e, eclats, derive }, t, [gauche, haut]) {
+function dessinerBoule(ctx, qui, sol, eau, { ou, cap, fond, e, eclats, derive }, t, [gauche, haut]) {
     const { large } = BOULE;
     dessinerLesLieux(ctx, sol, eau, t, gauche, haut);
     const mouille = (px, py) => eau.dansLEau(px + gauche, py + haut);
@@ -331,24 +347,17 @@ function dessinerBoule(ctx, qui, sol, eau, nom, { ou, cap, e, eclats, derive }, 
     const poserSur = ([cx, cy], points) => points.forEach(([px, py, teinte]) => { if (mouille(cx + px, cy + py)) point(ctx, cx + px, cy + py, 1, teinte); });
     const gerbes = [];
     const gerbe = ([cx, cy], force, ne) => gerbes.push(...gerbeA({ age: t - ne, force, graine: ne }).filter(([px, , , , , pied]) => pied === undefined || mouille(cx + px, cy + pied)).map(([px, py, ...reste]) => [cx + px, cy + py, ...reste]));
-
-    const sillage = (enfoncee, demi) => { // là où elle est passée, assez enfoncée, et où le courant l'a mené
-        for (let ne = 4 * Math.ceil(Math.max(0, t - SILLAGE) / 4); ne <= t; ne += 4) if (e(ne) > enfoncee) poserSur(ecran(derive(ou(ne), ne, t)), sillageA({ age: t - ne, large: demi, angle: angleA(ne), n: ne / 4 }));
-    };
     const ici = ecran(ou(t));
-    // l'éclaboussure de l'entrée et celle de la sortie
+
+    // son sillage : là où elle est passée, et où le courant l'a mené
+    for (let ne = 4 * Math.ceil(Math.max(0, t - SILLAGE) / 4); ne <= t; ne += 4) if (e(ne) > 10) poserSur(ecran(derive(ou(ne), ne, t)), sillageA({ age: t - ne, large: large - 4, angle: angleA(ne), n: ne / 4 }));
     for (const { t: ne, force, en } of eclats) if (t >= ne && t < ne + GERBE) gerbe(ecran(derive(en, ne, t)), force, ne);
-    if (nom === 'fend') {
-        sillage(30, large - 4);
-        if (e(t) > 20) gerbes.push(...proueA({ large: large - 1, haut: 13 * (e(t) / 45), angle: angleA(t), temps: t }).filter(([px, , , , , pied]) => mouille(ici[0] + px, ici[1] + pied)).map(([px, py, ...reste]) => [ici[0] + px, ici[1] + py, ...reste]));
-    }
-    if (nom === 'flotte') {
-        sillage(20, large - 2);
-        // la roue à aubes : ses pics jettent de l'eau derrière elle
-        for (let ne = 80 * Math.ceil(Math.max(0, t - GERBE) / 80); ne <= t; ne += 80) {
-            const [bx, by] = ecran(derive(ou(ne), ne, t));
-            if (e(ne) > 20) gerbe([bx - Math.round(24 * Math.cos(angleA(ne))), by - Math.round(12 * Math.sin(angleA(ne)))], 9, ne + 1);
-        }
+    // au fond, elle pousse une vague devant elle
+    if (fond(t) === 'peu' && e(t) > 6) gerbes.push(...proueA({ large: large - 1, haut: 9, angle: angleA(t), temps: t }).filter(([px, , , , , pied]) => mouille(ici[0] + px, ici[1] + pied)).map(([px, py, ...reste]) => [ici[0] + px, ici[1] + py, ...reste]));
+    // à flot, elle tourne comme une roue à aubes : ses pics jettent de l'eau derrière elle
+    for (let ne = 80 * Math.ceil(Math.max(0, t - GERBE) / 80); ne <= t; ne += 80) {
+        const [bx, by] = ecran(derive(ou(ne), ne, t));
+        if (fond(ne) === 'profond') gerbe([bx - Math.round(24 * Math.cos(angleA(ne))), by - Math.round(12 * Math.sin(angleA(ne)))], 9, ne + 1);
     }
     const gouttes = (derriere) => gerbes.filter((g) => g[4] === derriere).forEach(([px, py, cote, teinte]) => point(ctx, px, py, cote, teinte));
     gouttes(true);
@@ -388,21 +397,34 @@ export async function preparer(nom) {
     }
     if (nom === 'riviere') return enGrand(dansLaRiviere(creerRiviere(RIVIERE)), [0, 0], 3 * COURS);
     if (nom === 'courant') return enGrand(nagerDansLeCourant(creerRiviere(RIVIERE)), [0, 0], 2 * COURS);
-    if (BOULES[nom]) {
-        const pas = 50;
-        const eau = creerLac(BOULE.lac);
-        const [trajet, [largeur, hauteur]] = [petitTrajet(nom), BOULE.cadre];
-        return { largeur, hauteur, images: BOULE.duree / pas, pas, dessiner: (ctx, t) => dessinerBoule(ctx, qui, sol, eau, nom, trajet, t, [-largeur / 2, -hauteur / 2 - 4]) };
+    // les deux eaux, à l'écran du jeu
+    const enDeuxEaux = (eau, boucle, sienne, dessiner, dire) => ({ largeur: ECRAN[0], hauteur: ECRAN[1], images: (boucle * Math.ceil(sienne / boucle)) / 80, pas: 80, dessiner, dire });
+    if (nom === 'boule-lac' || nom === 'boule-riviere') {
+        const lac = nom === 'boule-lac';
+        const eau = lac ? creerLac(GRAND_LAC) : creerRiviere(RIVIERE_A_GUE);
+        const trajet = trajetDe(lac ? 'lac' : 'riviere', eau);
+        return enDeuxEaux(eau, lac ? BOUCLE : COURS, trajet.duree, (ctx, t) => dessinerBoule(ctx, qui, sol, eau, trajet, t, lac ? DU_LAC : [0, 0]),
+            (t) => (t >= trajet.duree ? '' : { herbe: "Sur l'herbe : elle roule", peu: 'Eau peu profonde : elle roule au fond', profond: 'Eau profonde : elle flotte' }[trajet.fond(t)]));
     }
-    const [boule, ou] = nom.split('-');
-    if (ou) { // la boule en grand : flotte-lac, fend-courant…
-        const pas = 80;
-        const eau = ou === 'lac' ? creerLac(GRAND_LAC) : creerRiviere(RIVIERE);
-        const trajet = enGrandLaBoule(boule, ou, eau);
-        const boucle = ou === 'lac' ? BOUCLE : COURS;
-        return { largeur: ECRAN[0], hauteur: ECRAN[1], images: (boucle * Math.ceil(trajet.duree / boucle)) / pas, pas,
-            dessiner: (ctx, t) => dessinerBoule(ctx, qui, sol, eau, boule, trajet, t, ou === 'lac' ? [-ECRAN[0] / 2, -ECRAN[1] / 2 - 10] : [0, 0]),
-            dire: (t) => trajet.dits.findLast(([de]) => t >= de)[1] };
+    if (nom === 'bowser-lac') {
+        const eau = creerLac(GRAND_LAC);
+        const { avant, nage, apres, duree, nageDe, nageA } = traverserLesDeuxEaux(eau);
+        const aPied = (ctx, marche, t, heure) => dessinerAPied(ctx, { nageur, qui, eau, marche }, sol, t, heure, DU_LAC);
+        return enDeuxEaux(eau, BOUCLE, duree, (ctx, t) => {
+            if (t < nageDe) aPied(ctx, avant, t, t);
+            else if (t < nageA) dessinerPassage(ctx, { nageur, qui, ...nage }, sol, t - nageDe, () => DU_LAC);
+            else aPied(ctx, apres, t - nageA, t);
+        }, (t) => {
+            const { quitte, pose } = deroule(nageur, nage.tours).moments;
+            if (t >= nageDe + quitte && t < nageDe + pose) return 'Eau profonde : il nage';
+            return eau.dansLeCreux(...(t < nageDe ? avant.ou(t) : apres.ou(t - nageA))) ? 'Eau peu profonde : il a pied' : '';
+        });
+    }
+    if (nom === 'bowser-riviere') {
+        const eau = creerRiviere(RIVIERE_A_GUE);
+        const marche = marcher(eau, 60, 290, (x) => x >= 820);
+        return enDeuxEaux(eau, COURS, marche.duree, (ctx, t) => dessinerAPied(ctx, { nageur, qui, eau, marche }, sol, t, t, [0, 0]),
+            (t) => (eau.dansLeCreux(...marche.ou(t)) ? "Au gué : il a pied, le courant ne l'emporte pas" : ''));
     }
     if (nom === 'formes') {
         const pas = 80;

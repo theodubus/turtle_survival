@@ -19,9 +19,12 @@ Au quatrième jet, il n'a encore rien dit de la boule : lui redemander entre 07 
 
 **Au sixième jet** (D-0217@07893136) : « 7 et 8, je veux plus de scénarios, rivières, plus grand lacs, pour decider ». Six aperçus de plus, 10 à 15 (J-2026-12-29-Z) ; lui redemander entre les deux, A qui flotte et B qui fend l'eau. Celle qu'il écarte s'enlève avec tous ses aperçus, et la page se renumérote.
 
+**Sa réponse** (D-0218@5818b9c5) : « il roule en peu profond et flotte en profond », avec deux eaux par zones. Les deux propositions, donc, chacune dans son eau ; montrées dans un lac et dans une rivière, aperçus 10 et 11 (J-2026-12-29-AA).
+
 ## Fait quand
 
 - [x] la page de l'eau montre au moins trois propositions, chacune refaite par le script du dépôt
 - [x] la page n'en montre plus que deux, celle qui flotte et celle qui fend l'eau
 - [x] chacune se voit aussi dans un grand lac et dans la rivière, en travers, avec le courant et contre lui
-- [ ] l'humain en a choisi une
+- [x] l'humain a choisi : elle roule en eau peu profonde et flotte en eau profonde
+- [ ] il a validé l'aperçu qui le montre

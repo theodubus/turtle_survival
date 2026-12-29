@@ -1,4 +1,4 @@
-# Les aperçus de l'eau (T-0131, T-0132, T-0133) : la surface, un grand lac, des formes de lacs et une rivière sur le sol du jeu, Bowser puis Mario qui y entrent, y nagent et en sortent, et la boule à pics. scenes.js les dessine avec eau.js, que le jeu
+# Les aperçus de l'eau (T-0131, T-0132, T-0133) : la surface, un grand lac, des formes de lacs et une rivière sur le sol du jeu, Bowser puis Mario qui y entrent, y nagent et en sortent, puis les deux eaux, peu profonde et profonde, et la boule à pics dedans. scenes.js les dessine avec eau.js, que le jeu
 # pourra prendre tel quel, et les images d'assets/ ; filmer.mjs les filme dans Chromium. Après npm ci :
 #   python3 sources/apercus/eau/apercus.py <sortie> [début de nom de GIF…]
 import json, os, subprocess, sys, tempfile
@@ -20,15 +20,11 @@ APERCUS = {
     "04-mario-nage": ("mario", "mario", 2, "Mario entre dans l'eau, nage et en sort, dans les huit directions"),
     "05-riviere": ("riviere", "bowser", 1, "Une rivière, au même écran : Bowser y saute, et le courant lui fait prendre le virage"),
     "06-formes": ("formes", "bowser", 1, "Des lacs de formes différentes, au même écran"),
-    "07-boule-flotte": ("flotte", "bowser", 2, "La boule à pics, proposition A : elle flotte, et tourne comme une roue à aubes"),
-    "08-boule-fend": ("fend", "bowser", 2, "La boule à pics, proposition B : elle roule au fond et fend l'eau"),
-    "09-courant": ("courant", "bowser", 1, "Bowser nage contre le courant, avec lui et en travers"),
-    "10-flotte-grand-lac": ("flotte-lac", "bowser", 1, "Proposition A, elle flotte : la boule traverse un grand lac"),
-    "11-fend-grand-lac": ("fend-lac", "bowser", 1, "Proposition B, elle fend l'eau : la boule traverse un grand lac"),
-    "12-flotte-riviere": ("flotte-traverse", "bowser", 1, "Proposition A, elle flotte : la boule franchit la rivière, puis revient"),
-    "13-fend-riviere": ("fend-traverse", "bowser", 1, "Proposition B, elle fend l'eau : la boule franchit la rivière, puis revient"),
-    "14-flotte-courant": ("flotte-courant", "bowser", 1, "Proposition A, elle flotte : la boule suit la rivière, puis la remonte"),
-    "15-fend-courant": ("fend-courant", "bowser", 1, "Proposition B, elle fend l'eau : la boule suit la rivière, puis la remonte"),
+    "07-courant": ("courant", "bowser", 1, "Bowser nage contre le courant, avec lui et en travers"),
+    "08-deux-eaux-lac": ("bowser-lac", "bowser", 1, "Les deux eaux, un grand lac : Bowser marche où il a pied, et nage au large"),
+    "09-deux-eaux-gue": ("bowser-riviere", "bowser", 1, "Les deux eaux, une rivière : Bowser la passe à pied, aux gués"),
+    "10-boule-lac": ("boule-lac", "bowser", 1, "La boule à pics dans un grand lac : elle roule en eau peu profonde, et flotte en eau profonde"),
+    "11-boule-riviere": ("boule-riviere", "bowser", 1, "La boule à pics dans une rivière : elle roule aux gués, et flotte dans le virage"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -98,7 +94,7 @@ def dessiner(chemin, scene, personnage, k, titre):
 def ecrire_page(sortie):
     """La page que l'on donne à l'humain : une introduction courte (F-0009), puis chaque aperçu."""
     with open(os.path.join(sortie, "README.md"), "w") as f:
-        f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu.\n\n")
+        f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu. Les deux eaux, peu profonde et profonde, sont dans les aperçus 08 à 11 ; les autres n'en montrent encore qu'une.\n\n")
         for nom, note in NOTES.items():
             f.write(f"## {nom[:2]} — {APERCUS[nom][3]}\n\n![{APERCUS[nom][3]}]({nom}.gif)\n\n{note}\n\n")
 
@@ -112,17 +108,12 @@ NOTES = {
                   "Le courant va à 54 px par seconde, un peu moins vite que sa nage, 58 ; cette force se réglera avec les autres constantes.",
     "06-formes": "Six familles, le lac arrondi des autres aperçus, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. Le jeu tirera la famille au hasard, puis la forme dans la famille : deux croissants ne se ressemblent pas. "
                  "Ils sont petits ici pour tenir côte à côte ; Bowser, sur l'île, donne l'échelle.",
-    "07-boule-flotte": "Un gros quart d'elle est sous l'eau ; elle tourne sur place, et ses pics jettent l'eau derrière elle. Dans le jeu : l'eau la ralentit de moitié, elle écrase les Mario qu'elle touche, comme à terre, et le courant d'une rivière l'emporte comme Bowser.",
-    "08-boule-fend": "Seuls ses pics du haut dépassent, comme un aileron ; elle pousse une vague devant elle et laisse un sillage qui s'ouvre. Dans le jeu : l'eau ne la ralentit presque pas, elle écrase les Mario qui nagent sur sa route, et le courant ne l'emporte pas, puisqu'elle roule au fond.",
-    "09-courant": "Dans la même rivière, le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file à 110 px par seconde environ, vers le bas comme vers la droite, au lieu de 58 dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. "
+    "07-courant": "Dans la même rivière, le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file à 110 px par seconde environ, vers le bas comme vers la droite, au lieu de 58 dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. "
                   "Le mot sous le titre dit où il en est.",
-    "10-flotte-grand-lac": "Nouveau. Les aperçus 10 à 15 vont par deux, le même trajet pour chaque proposition, à l'écran du jeu. Sur l'herbe, la boule va à 210 px par seconde, sa vitesse dans le jeu ; les vitesses dans l'eau sont proposées et se régleront. "
-                           "Ici, l'eau la ralentit de moitié, 105 px par seconde : elle met neuf secondes à traverser.",
-    "11-fend-grand-lac": "Nouveau. Le même trajet : l'eau la ralentit à peine, 190 px par seconde, et elle traverse en cinq secondes.",
-    "12-flotte-riviere": "Nouveau. Elle roule droit vers la droite, puis droit vers la gauche : à chaque passage dans l'eau, le courant la déporte, vers le bas à gauche de l'écran, vers le haut à droite.",
-    "13-fend-riviere": "Nouveau. Le même aller-retour : elle file droit, le courant ne la déporte pas.",
-    "14-flotte-courant": "Nouveau. Elle suit la rivière à 158 px par seconde, puis la remonte aussi longtemps, à 54 seulement : elle ne refait qu'un tiers du chemin, et sort en haut.",
-    "15-fend-courant": "Nouveau. Le même départ, aussi longtemps dans chaque sens : 190 px par seconde avec le courant comme contre lui, donc elle revient d'où elle est partie.",
+    "08-deux-eaux-lac": "Nouveau. L'eau claire est peu profonde : Bowser y marche, un peu ralenti, l'eau aux chevilles. L'eau sombre est profonde : il y saute, nage, puis ressort d'un saut là où il a pied. Le rond clair, au large, est un haut-fond : on y a pied au milieu du lac.",
+    "09-deux-eaux-gue": "Nouveau. La rivière est profonde dans ses virages et peu profonde entre deux : ce sont des gués. Proposé pour le jeu : là où l'on a pied, le courant n'emporte pas ; en eau profonde, il emporte, comme dans l'aperçu 05.",
+    "10-boule-lac": "Nouveau, à la place des propositions A et B. En eau peu profonde, elle roule au fond, presque aussi vite que sur l'herbe, une vague devant elle ; en eau profonde, elle flotte, tourne comme une roue à aubes et va deux fois moins vite. Elle roule de nouveau en passant sur le haut-fond.",
+    "11-boule-riviere": "Nouveau. Au gué, elle file tout droit ; dans le virage, elle flotte et le courant l'emporte ; au retour, elle repasse les deux gués tout droit.",
 }
 
 

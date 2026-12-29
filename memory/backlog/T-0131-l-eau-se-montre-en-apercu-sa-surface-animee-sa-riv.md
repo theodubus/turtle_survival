@@ -7,19 +7,7 @@ Un aperçu, avant tout code du jeu : une surface qui s'anime et se répète sans
 
 Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé (C-0028@de354b41) ; ses GIF sortent d'un script du dépôt (C-0018@a033b804). L'introduction de la page est courte (F-0009@0c9142a8).
 
-**Ses retours sur le premier jet** (D-0209@cd104f13), faits le 29 décembre sur `proto/eau`, à lui faire voir (J-2026-12-29-J) :
-
-- « Lacs plus gros sinon pas d'intérêt » : celui de l'aperçu 02 fait 276 px de large (`rayon: 138`, dans `scenes.js`), moins de cinq secondes de nage ; ceux des aperçus 03 et 04 ne tiennent que deux ou trois brasses. Pour nager plus longtemps, Bowser rejoue `nage_entre_et_sort` de 1 280 à 2 880 ms, deux tours entiers de sa brasse ; Mario, `court`.
-- « Montre rivières aussi ce que ca donne » : un aperçu de plus. `creerLac` ne trace que des contours fermés autour d'un milieu ; le reste (terre de la rive, distance, écume) part d'un masque quelconque.
-- « Bowser saute un peu tôt pour sortir de l'eau » : il s'élance à 36 px du bord, les trois quarts de son saut au-dessus de l'eau (`BORD`, le même réglage pour l'entrée, dont il n'a rien dit). Regarder aussi la sortie de Mario, qui a la même règle.
-
-**Ses retours sur le deuxième jet** (D-0210@1ec5d161), faits le 29 décembre sur `proto/eau` (J-2026-12-29-Q) :
-
-- « J'ai l'impression qu'il est pas assez immergé » : la ligne d'eau de Bowser est à 21 px au-dessus de son point au sol (`ligne`, dans `NAGEURS` de `scenes.js`), pour un corps de 62 px ; la monter, son éclaboussure, ses ronds et sa sortie suivent (`aLaSurface`). À sa brasse, ses bras touchent l'eau. Regarder les huit directions, et ce que montrent l'entrée et la sortie au moment où la ligne apparaît.
-- « Lacs : il y en aura de formes differentes ? » : oui, la forme se tire au hasard (`graine`) ; un aperçu de plus en montre plusieurs côte à côte, franchement différentes : aujourd'hui, `contourDe` ne fait que des ellipses cabossées.
-- « bowser n'est pas affecté par le courant, c'est dommage » : dans la rivière, le courant l'emporte pendant qu'il nage, dans le sens du cours là où il est ; il ressort plus bas. Ses ronds dérivent aussi. La force du courant se règle avec les constantes (B-0052) ; l'aperçu en propose une, et la note la dit.
-
-Il n'a rien dit contre la surface, la rive, la taille du lac ni la sortie ; ce n'est pas encore une validation.
+**Ses retours sur les deux premiers jets**, faits le 29 décembre : des lacs plus gros, une rivière, une sortie moins tôt (D-0209@cd104f13, J-2026-12-29-J) ; Bowser plus immergé, plusieurs formes de lacs, le courant qui l'emporte (D-0210@1ec5d161, J-2026-12-29-Q).
 
 **Ses retours sur le troisième jet** (D-0214@3808c2bb), à faire sur `proto/eau` :
 
@@ -40,6 +28,8 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 
 **Ses retours sur le cinquième jet** (D-0216@83b5e7c7), faits au sixième (J-2026-12-29-Y) : « Bowser : haut et bas : un tout petit peu plus haut », 2 px de moins sous l'eau, de dos et de face ; et une question sur l'aperçu 09, où sa vitesse avec le courant est la même vers le bas et sur le côté. Rien contre Mario, le courant, la rivière ni les lacs ; ce n'est pas encore une validation.
 
+**Deux eaux** (D-0218@5818b9c5) : « Eaux et eaux profondes (valable en rivière ou en lacs, avec des zones profondes et des zones non profondes) ». Premier jet, aperçus 08 et 09 (J-2026-12-29-AA). À lui faire dire : l'aspect ; Bowser qui marche là où il a pied ; le courant qui n'emporte qu'en eau profonde. Accepté, refaire avec les deux eaux les aperçus 02 à 07, Mario compris, et écrire l'ADR.
+
 **À corriger avant la fusion de la pull request 82**, vu à la revue de L-0046, corrigé au cinquième jet :
 
 - ADR-0016 décrit encore le premier jet. L'eau y est la même, ses chiffres non : le motif fait 256 px et non 128 (`TUILE`), l'enfoncement se règle par direction, et le motif se calcule en 4,5 s, un lac de 138 px de rayon en 10 ms, un de 400 px en 42. Une ADR la remplace, le choix ne changeant pas ;
@@ -55,4 +45,5 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 - [x] il est un peu moins enfoncé de côté, un peu plus dans les diagonales du bas, et un aperçu le montre nager avec, contre et en travers du courant
 - [x] une ADR à jour remplace ADR-0016 : ADR-0017
 - [x] de dos et de face, il sort de l'eau d'un rien de plus
+- [x] deux eaux se voient, peu profonde et profonde, par zones, dans un lac et dans une rivière, et Bowser qui y a pied, puis nage
 - [ ] l'humain l'a validé
