@@ -1,4 +1,4 @@
-# Les aperçus de l'eau (T-0131, T-0132, T-0133) : la surface, un grand lac, des formes de lacs et une rivière sur le sol du jeu, Bowser puis Mario qui y entrent, y nagent et en sortent, puis les deux eaux, peu profonde et profonde, et la boule à pics dedans. scenes.js les dessine avec eau.js, que le jeu
+# Les aperçus de l'eau (T-0131, T-0132, T-0133) : la surface, un grand lac, des formes de lacs et une rivière sur le sol du jeu, tous avec les deux eaux, peu profonde et profonde ; Bowser et Mario y marchent où ils ont pied, y nagent où ils ne l'ont pas, et la boule à pics y roule, puis y flotte. scenes.js les dessine avec eau.js, que le jeu
 # pourra prendre tel quel, et les images d'assets/ ; filmer.mjs les filme dans Chromium. Après npm ci :
 #   python3 sources/apercus/eau/apercus.py <sortie> [début de nom de GIF…]
 import json, os, subprocess, sys, tempfile
@@ -12,19 +12,18 @@ sys.path.insert(0, os.path.join(ICI, "..", "dark-bowser"))
 from cases import ENCRE, FB, FOND, MARGE
 
 SOL, PLONGE = 44, 60   # les couleurs gardées pour l'herbe, presque une photo, et pour ce qu'on voit à travers l'eau ; celles des personnages et de l'eau restent exactes
-# Par aperçu : sa scène, dans scenes.js, l'image d'où viennent ses couleurs exactes, son agrandissement, et son titre
+# Par aperçu : sa scène, dans scenes.js, les personnages d'où viennent ses couleurs exactes, son agrandissement, et son titre
 APERCUS = {
-    "01-surface": ("surface", None, 2, "La surface de l'eau, au large : le motif, une fois et demie en largeur et en hauteur"),
-    "02-lac": ("lac", "bowser", 1, "Un grand lac, à l'écran du jeu sur un ordinateur : Bowser le traverse à la nage"),
-    "03-bowser-nage": ("bowser", "bowser", 2, "Bowser entre dans l'eau, nage et en sort, dans les huit directions"),
-    "04-mario-nage": ("mario", "mario", 2, "Mario entre dans l'eau, nage et en sort, dans les huit directions"),
-    "05-riviere": ("riviere", "bowser", 1, "Une rivière, au même écran : Bowser y saute, et le courant lui fait prendre le virage"),
-    "06-formes": ("formes", "bowser", 1, "Des lacs de formes différentes, au même écran"),
-    "07-courant": ("courant", "bowser", 1, "Bowser nage contre le courant, avec lui et en travers"),
-    "08-deux-eaux-lac": ("bowser-lac", "bowser", 1, "Les deux eaux, un grand lac : Bowser marche où il a pied, et nage au large"),
-    "09-deux-eaux-gue": ("bowser-riviere", "bowser", 1, "Les deux eaux, une rivière : Bowser la passe à pied, aux gués"),
-    "10-boule-lac": ("boule-lac", "bowser", 1, "La boule à pics dans un grand lac : elle roule en eau peu profonde, et flotte en eau profonde"),
-    "11-boule-riviere": ("boule-riviere", "bowser", 1, "La boule à pics dans une rivière : elle roule aux gués, et flotte dans le virage"),
+    "01-surface": ("surface", None, 2, "La surface : l'eau peu profonde à gauche, la profonde à droite"),
+    "02-lac": ("lac", ("bowser", "mario"), 1, "Un grand lac, à l'écran du jeu sur un ordinateur : Bowser, puis Mario, ont pied dans l'anse et nagent au large"),
+    "03-bowser-nage": ("bowser", ("bowser",), 2, "Bowser entre dans l'eau à pied, saute dans la profonde, y nage et en ressort, dans les huit directions"),
+    "04-mario-nage": ("mario", ("mario",), 2, "Mario fait de même, dans les huit directions"),
+    "05-riviere": ("virage", ("bowser",), 1, "Une rivière, au même écran : Bowser y entre par la plage, et le courant l'emporte dans le chenal"),
+    "06-formes": ("formes", ("bowser",), 1, "Des lacs de formes différentes, au même écran, et là où chacun est profond"),
+    "07-courant": ("courant", ("bowser",), 1, "Bowser nage contre le courant, avec lui, puis en travers"),
+    "08-gue": ("gue", ("bowser", "mario"), 1, "La même rivière, passée deux fois par Bowser, puis Mario : à la nage dans le chenal, à pied au gué"),
+    "09-boule-lac": ("boule-lac", ("bowser",), 1, "La boule à pics dans le grand lac : elle roule dans l'anse et flotte au large"),
+    "10-boule-riviere": ("boule-riviere", ("bowser",), 1, "La boule à pics dans la rivière : elle flotte dans le chenal et roule au gué"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -49,14 +48,25 @@ def reduire(couleurs, poids, combien):
     return np.unique(en_nombre(np.array(ligne.quantize(combien, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB"))))
 
 
-def palette(pages, personnage):
-    """Les 256 couleurs du GIF : exactes, celles de la page, de l'eau et du personnage ; réduites, celles de l'herbe et du corps sous l'eau, plus bleues que rouges."""
-    vues, compte = np.unique(np.concatenate([p.ravel() for p in pages]), return_counts=True)
+def couleurs_de(pages):
+    """Toutes les couleurs des pages, une fois chacune, dans l'ordre : une table de toutes les couleurs va bien plus vite qu'un tri."""
+    vue = np.zeros(1 << 24, bool)
+    for p in pages:
+        vue[p.ravel()] = True
+    return np.flatnonzero(vue)
+
+
+def palette(pages, personnages):
+    """Les 256 couleurs du GIF : exactes, celles de la page, de l'eau et des personnages ; réduites, celles de l'herbe et du corps sous l'eau, plus bleues que rouges."""
+    vues = couleurs_de(pages)
+    rang = np.zeros(1 << 24, np.int32)
+    rang[vues] = np.arange(len(vues))
+    compte = np.maximum(1, sum(np.bincount(rang[p.ravel()], minlength=len(vues)) for p in pages[::8]))   # leur poids, sur une page sur huit
     exactes = [en_nombre(np.array([FOND[:3], ENCRE[:3]]))]
     with open(os.path.join(ICI, "eau.js")) as f:   # TEINTES, tel que le script l'écrit
         lignes = f.read().split("TEINTES = {")[1].split("};")[0]
     exactes.append(en_nombre(np.array([json.loads(m.split(": ", 1)[1] + "]") for m in lignes.replace("\n", " ").split("],") if ": [" in m])))
-    if personnage:
+    for personnage in personnages or ():
         t = np.array(Image.open(os.path.join(RACINE, "assets", personnage, "images.png")).convert("RGBA"))
         exactes.append(np.unique(en_nombre(t[t[..., 3] > 0])))
     exactes = np.intersect1d(np.concatenate(exactes), vues)
@@ -66,7 +76,7 @@ def palette(pages, personnage):
     return np.unique(np.concatenate([exactes, *(reduire(vues[m], compte[m], n) for m, n in ((reste & ~bleu, SOL), (reste & bleu, PLONGE)) if m.any())]))
 
 
-def dessiner(chemin, scene, personnage, k, titre):
+def dessiner(chemin, scene, personnages, k, titre):
     """Un aperçu : le titre, ce que la scène dit à chaque instant, s'il y a lieu, puis la scène, agrandie."""
     film, pas, dits = filmer(scene)
     larg, haut = film[0].width * k, film[0].height * k
@@ -79,12 +89,13 @@ def dessiner(chemin, scene, personnage, k, titre):
         pinceau.text((page.width / 2, 32), dit, font=FB, fill=ENCRE, anchor="ma")
         page.alpha_composite(im.resize((larg, haut), Image.NEAREST), ((page.width - larg) // 2, entete))
         pages.append(en_nombre(np.asarray(page)))
-    couleurs = palette(pages, personnage)
-    vues = np.unique(np.concatenate([p.ravel() for p in pages]))
-    proche = np.array([((en_rvb(couleurs) - v) ** 2).sum(1).argmin() for v in en_rvb(vues)], np.uint8)
+    couleurs = palette(pages, personnages)
+    vues = couleurs_de(pages)
+    proche = np.zeros(1 << 24, np.uint8)
+    proche[vues] = [((en_rvb(couleurs) - v) ** 2).sum(1).argmin() for v in en_rvb(vues)]
     images = []
     for p in pages:
-        image = Image.fromarray(proche[np.searchsorted(vues, p)])
+        image = Image.fromarray(proche[p])
         image.putpalette(en_rvb(couleurs).astype(np.uint8).ravel().tolist())
         images.append(image)
     durees = [pas] * len(images)
@@ -94,26 +105,23 @@ def dessiner(chemin, scene, personnage, k, titre):
 def ecrire_page(sortie):
     """La page que l'on donne à l'humain : une introduction courte (F-0009), puis chaque aperçu."""
     with open(os.path.join(sortie, "README.md"), "w") as f:
-        f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu. Les deux eaux, peu profonde et profonde, sont dans les aperçus 08 à 11 ; les autres n'en montrent encore qu'une.\n\n")
+        f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu. Tous les aperçus sont refaits avec les deux eaux : claire, on y a pied ; sombre, on y nage.\n\n")
         for nom, note in NOTES.items():
             f.write(f"## {nom[:2]} — {APERCUS[nom][3]}\n\n![{APERCUS[nom][3]}]({nom}.gif)\n\n{note}\n\n")
 
 
 NOTES = {
-    "01-surface": "Le motif fait 256 px de côté et recommence toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
-    "02-lac": "L'image est l'écran du jeu sur un ordinateur, 1 000 px sur 600, et le lac en prend les quatre cinquièmes en largeur : Bowser y nage treize secondes.",
-    "03-bowser-nage": "De dos et de face, il sort de l'eau de 2 px de plus qu'au cinquième jet. Les six autres directions n'ont pas bougé.",
-    "04-mario-nage": "Il s'enfonce de 21 px, et de 22 de dos, où ses mains sortiraient de l'eau à 21.",
-    "05-riviere": "La rivière descend, tourne et remonte. Bowser y saute à gauche, nage un peu, puis s'arrête au milieu : pendant douze secondes, le courant seul le fait descendre, prendre le virage et remonter. Il nage enfin vers l'autre rive et en sort. "
-                  "Le courant va à 54 px par seconde, un peu moins vite que sa nage, 58 ; cette force se réglera avec les autres constantes.",
-    "06-formes": "Six familles, le lac arrondi des autres aperçus, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. Le jeu tirera la famille au hasard, puis la forme dans la famille : deux croissants ne se ressemblent pas. "
-                 "Ils sont petits ici pour tenir côte à côte ; Bowser, sur l'île, donne l'échelle.",
-    "07-courant": "Dans la même rivière, le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file à 110 px par seconde environ, vers le bas comme vers la droite, au lieu de 58 dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. "
-                  "Le mot sous le titre dit où il en est.",
-    "08-deux-eaux-lac": "Nouveau. L'eau claire est peu profonde : Bowser y marche, un peu ralenti, l'eau aux chevilles. L'eau sombre est profonde : il y saute, nage, puis ressort d'un saut là où il a pied. Le rond clair, au large, est un haut-fond : on y a pied au milieu du lac.",
-    "09-deux-eaux-gue": "Nouveau. La rivière est profonde dans ses virages et peu profonde entre deux : ce sont des gués. Proposé pour le jeu : là où l'on a pied, le courant n'emporte pas ; en eau profonde, il emporte, comme dans l'aperçu 05.",
-    "10-boule-lac": "Nouveau, à la place des propositions A et B. En eau peu profonde, elle roule au fond, presque aussi vite que sur l'herbe, une vague devant elle ; en eau profonde, elle flotte, tourne comme une roue à aubes et va deux fois moins vite. Elle roule de nouveau en passant sur le haut-fond.",
-    "11-boule-riviere": "Nouveau. Au gué, elle file tout droit ; dans le virage, elle flotte et le courant l'emporte ; au retour, elle repasse les deux gués tout droit.",
+    "01-surface": "C'est le même motif des deux côtés, plus sombre et plus calme dans la profonde. Il recommence tous les 256 px et toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
+    "02-lac": "Le lac a une forme nouvelle. À gauche, une anse en pente douce, où l'on a pied longtemps, et une petite île entourée d'eau claire ; à droite, le large, et une rive raide où l'eau devient profonde tout de suite. Mario suit la même règle que Bowser.",
+    "03-bowser-nage": "Sa nage n'a pas changé. Ce qui est nouveau : il marche dans l'eau claire avant et après, et une petite éclaboussure quand il y retombe.",
+    "04-mario-nage": "Même règle que Bowser. Là où il a pied, l'eau lui couvre les chaussures et le bas des jambes. Sa nage n'a pas changé.",
+    "05-riviere": "La rivière est refaite comme une vraie : le chenal profond est continu et passe d'une rive à l'autre ; dans un virage, il se serre contre la rive extérieure, et une large plage lui fait face ; entre deux virages, il se resserre, ou disparaît, et c'est un gué. "
+                  "Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.",
+    "06-formes": "Un petit lac sans eau profonde, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. L'eau reste basse au fond des anses, au bout des bras, dans les passages étroits et autour de l'île. Bowser donne l'échelle.",
+    "07-courant": "Dans le chenal, le courant et la nage s'ajoutent, comme avant : contre lui, Bowser fait du sur-place ; avec lui, il va presque deux fois plus vite. Dès qu'il a pied, le courant ne l'emporte plus.",
+    "08-gue": "À gauche, le chenal se nage, et le courant déporte celui qui le traverse ; à droite, au gué, on passe à pied.",
+    "09-boule-lac": "Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vague devant elle ; au large, elle flotte et va deux fois moins vite.",
+    "10-boule-riviere": "Dans le chenal, elle flotte, et le courant l'emporte dans le virage ; au gué, elle roule de nouveau et sort. Au retour, elle passe le gué tout droit, puis le chenal, qui la déporte.",
 }
 
 

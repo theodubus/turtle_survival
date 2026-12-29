@@ -30,18 +30,9 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 
 **Deux eaux** (D-0218@5818b9c5) : « Eaux et eaux profondes (valable en rivière ou en lacs, avec des zones profondes et des zones non profondes) ». Premier jet, aperçus 08 et 09 (J-2026-12-29-AA). À lui faire dire : l'aspect ; Bowser qui marche là où il a pied ; le courant qui n'emporte qu'en eau profonde. Accepté, refaire avec les deux eaux les aperçus 02 à 07, Mario compris, et écrire l'ADR.
 
-**Sa réponse aux deux eaux** (D-0219@a7333b2c) : « oui, refais les autres aperçus avec les deux eaux, Mario compris », et « revoir la répartition ». Au septième jet, dans cet ordre :
+**Sa réponse aux deux eaux** (D-0219@a7333b2c) : « oui, refais les autres aperçus avec les deux eaux, Mario compris », et « revoir la répartition ». **Fait au septième jet** (J-2026-12-29-AC, ADR-0018) : le fond se calcule depuis la forme, un chenal continu, des plages et des gués dans la rivière, de vraies zones peu profondes dans les lacs ; dix aperçus, tous avec les deux eaux. Reste son avis sur la page de `proto/eau` : la répartition, le nouveau grand lac, Mario à pied.
 
-1. **La rivière, plus réaliste** (`fondDe`, dans `creerRiviere`). Aujourd'hui, un trou par virage, aux bouts pointus, et un gué à chaque passage d'un virage à l'autre. À essayer : un chenal continu qui passe d'une rive extérieure à l'autre, profond et serré contre elle dans le virage ; une plage large et peu profonde à l'intérieur ; moins de fond entre deux virages, sans que ce soit toujours un gué.
-2. **Les lacs, de vraies zones peu profondes là où elles sont naturelles** (`fondDuLac`). Aujourd'hui, une bande de largeur presque égale partout, et un haut-fond rond. À essayer : large dans les anses, au bout des bras, au passage étroit entre deux bassins et autour de l'île, mince là où la rive avance ; un petit lac parfois sans profond. `creerLacDe`, les six familles, n'a pas encore de fond.
-3. **Les aperçus 02 à 07** avec les deux eaux (C-0025@2df96e2e). Le 02 ferait double emploi avec le 08 : n'en garder qu'un, et renuméroter (C-0021@ef0ae50d). Pour 03, il saute depuis la peu profonde ; pour 05 et 07, il marche au gué et n'est porté que dans le profond : `seLaisserPorter` et `nagerDansLeCourant` le font nager d'une rive à l'autre.
-
-`apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page ; un GIF de rivière prend une minute environ.
-
-**À corriger avant la fusion de la pull request 82**, vu à la revue de L-0046, corrigé au cinquième jet :
-
-- ADR-0016 décrit encore le premier jet. L'eau y est la même, ses chiffres non : le motif fait 256 px et non 128 (`TUILE`), l'enfoncement se règle par direction, et le motif se calcule en 4,5 s, un lac de 138 px de rayon en 10 ms, un de 400 px en 42. Une ADR la remplace, le choix ne changeant pas ;
-- `verifier.mjs` : la boule n'y est contrôlée que sèche sur l'herbe, jamais mouillée dans l'eau ; `lac.demi` n'existe plus, donc « hors de l'eau » n'y est pas contrôlé ; l'enfoncement de Bowser ne l'est que de face et en diagonale du bas.
+`apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
 ## Fait quand
 
@@ -54,6 +45,6 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 - [x] une ADR à jour remplace ADR-0016 : ADR-0017
 - [x] de dos et de face, il sort de l'eau d'un rien de plus
 - [x] deux eaux se voient, peu profonde et profonde, par zones, dans un lac et dans une rivière, et Bowser qui y a pied, puis nage
-- [ ] le profond et le peu profond sont répartis comme dans une vraie rivière et un vrai lac
-- [ ] tous les aperçus montrent les deux eaux, et une ADR les dit
+- [x] le profond et le peu profond sont répartis comme dans une vraie rivière et un vrai lac
+- [x] tous les aperçus montrent les deux eaux, et une ADR les dit
 - [ ] l'humain l'a validé
