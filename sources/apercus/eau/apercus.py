@@ -24,6 +24,7 @@ APERCUS = {
     "08-gue": ("gue", ("bowser", "mario"), 1, "La même rivière, passée deux fois par Bowser, puis Mario : à la nage dans le chenal, à pied au gué"),
     "09-boule-lac": ("boule-lac", ("bowser",), 1, "La boule à pics dans le grand lac : elle roule dans l'anse et flotte au large"),
     "10-boule-riviere": ("boule-riviere", ("bowser",), 1, "La boule à pics dans la rivière : elle flotte dans le chenal et roule au gué"),
+    "11-rivieres": ("rivieres", ("bowser",), 1, "À choisir : six rivières, chacune à l'écran du jeu, en réduction"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -105,7 +106,7 @@ def dessiner(chemin, scene, personnages, k, titre):
 def ecrire_page(sortie):
     """La page que l'on donne à l'humain : une introduction courte (F-0009), puis chaque aperçu."""
     with open(os.path.join(sortie, "README.md"), "w") as f:
-        f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu. Tous les aperçus sont refaits avec les deux eaux : claire, on y a pied ; sombre, on y nage.\n\n")
+        f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu. Claire, on y a pied ; sombre, on y nage. À choisir : la rivière, dans l'aperçu 11.\n\n")
         for nom, note in NOTES.items():
             f.write(f"## {nom[:2]} — {APERCUS[nom][3]}\n\n![{APERCUS[nom][3]}]({nom}.gif)\n\n{note}\n\n")
 
@@ -113,15 +114,22 @@ def ecrire_page(sortie):
 NOTES = {
     "01-surface": "C'est le même motif des deux côtés, plus sombre et plus calme dans la profonde. Il recommence tous les 256 px et toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
     "02-lac": "Le lac a une forme nouvelle. À gauche, une anse en pente douce, où l'on a pied longtemps, et une petite île entourée d'eau claire ; à droite, le large, et une rive raide où l'eau devient profonde tout de suite. Mario suit la même règle que Bowser.",
-    "03-bowser-nage": "Sa nage n'a pas changé. Ce qui est nouveau : il marche dans l'eau claire avant et après, et une petite éclaboussure quand il y retombe.",
-    "04-mario-nage": "Même règle que Bowser. Là où il a pied, l'eau lui couvre les chaussures et le bas des jambes. Sa nage n'a pas changé.",
-    "05-riviere": "La rivière est refaite comme une vraie : le chenal profond est continu et passe d'une rive à l'autre ; dans un virage, il se serre contre la rive extérieure, et une large plage lui fait face ; entre deux virages, il se resserre, ou disparaît, et c'est un gué. "
+    "03-bowser-nage": "Les pauses sont coupées : il reste au sol un quart de seconde avant son saut, au lieu de trois, et autant une fois ressorti. Le saut et la nage n'ont pas changé.",
+    "04-mario-nage": "Il saute presque sans s'arrêter : moins d'un dixième de seconde, au lieu d'un quart. Le saut et la nage n'ont pas changé.",
+    "05-riviere": "C'est la rivière A de l'aperçu 11 : le même tracé, mais profond sur 61 % de sa surface, au lieu de 39 %. Il reste une plage à l'intérieur de chaque virage, et un gué à droite. "
                   "Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.",
     "06-formes": "Un petit lac sans eau profonde, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. L'eau reste basse au fond des anses, au bout des bras, dans les passages étroits et autour de l'île. Bowser donne l'échelle.",
     "07-courant": "Dans le chenal, le courant et la nage s'ajoutent, comme avant : contre lui, Bowser fait du sur-place ; avec lui, il va presque deux fois plus vite. Dès qu'il a pied, le courant ne l'emporte plus.",
     "08-gue": "À gauche, le chenal se nage, et le courant déporte celui qui le traverse ; à droite, au gué, on passe à pied.",
     "09-boule-lac": "Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vague devant elle ; au large, elle flotte et va deux fois moins vite.",
     "10-boule-riviere": "Dans le chenal, elle flotte, et le courant l'emporte dans le virage ; au gué, elle roule de nouveau et sort. Au retour, elle passe le gué tout droit, puis le chenal, qui la déporte.",
+    "11-rivieres": "Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.\n\n"
+                   "- **A**, 61 % de profond : le tracé d'avant, celui des aperçus 05, 07, 08 et 10.\n"
+                   "- **B**, 81 % : le même, où l'on nage presque dès la rive ; on ne passe à pied qu'au gué.\n"
+                   "- **C**, 83 % : large et presque droit ; pas de gué, mais des bancs où reprendre pied au milieu.\n"
+                   "- **D**, 68 % : plus étroit, avec beaucoup de virages et des gués rapprochés.\n"
+                   "- **E**, 69 % : large et profond dans les fosses, étroit et à pied entre deux.\n"
+                   "- **F**, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.",
 }
 
 

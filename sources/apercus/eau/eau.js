@@ -270,9 +270,9 @@ export function creerLacDe(forme, { rayon, plat = 0.86, graine = 0, ...fond }) {
 }
 
 // Le milieu d'une rivière à méandres, un point tous les px : [x, y], de `avant` px en amont de (x, y) à `apres` px en aval. En (x, y), elle descend, penchée de `angle` radians ; elle tourne, remonte
-// d'autant, puis redescend, un méandre tous les `tour` px de cours. C'est la courbe que prennent les vraies rivières, aux virages ronds.
-export function meandre({ x, y, angle, tour, avant, apres }) {
-    const versOu = (s) => { const a = angle * Math.cos((s / tour) * TOUR); return [Math.cos(a), Math.sin(a)]; };
+// d'autant, puis redescend, un méandre tous les `tour` px de cours. C'est la courbe que prennent les vraies rivières, aux virages ronds. vers : où elle va en tout, en radians, 0 vers la droite.
+export function meandre({ x, y, angle, tour, avant, apres, vers = 0 }) {
+    const versOu = (s) => { const a = vers + angle * Math.cos((s / tour) * TOUR); return [Math.cos(a), Math.sin(a)]; };
     const suivre = (combien, sens) => {
         const points = [];
         for (let k = 0, ici = [x, y]; k < combien; k++) { const [dx, dy] = versOu(sens * (k + 0.5)); ici = [ici[0] + sens * dx, ici[1] + sens * dy]; points.push(ici); }
@@ -283,17 +283,23 @@ export function meandre({ x, y, angle, tour, avant, apres }) {
 
 // Une rivière, dans un cadre, (0, 0) en son coin : `cours`, les points de son milieu, d'amont en aval, un tous les px, qui débordent du cadre là où elle continue ; `demi`, sa demi-largeur, en px, que des bosses font varier.
 // Le courant la descend : sa surface se compte le long du cours, et non sur l'écran, donc ses mailles tournent avec elle.
-// Elle est profonde comme une vraie rivière, dans un chenal qui passe d'une rive extérieure à l'autre. Dans un virage, il est large, profond et serré contre elle, un peu après le creux du virage, et une plage lui fait face ; entre deux virages, il se resserre au
-// milieu et perd du fond, ou se perd tout à fait : c'est un gué. gues : pour chacun de ces passages, d'amont en aval, vrai si c'en est un ; au hasard, sinon, un sur trois.
-export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0, gues }) {
+// Elle est profonde dans un chenal qui passe d'une rive extérieure à l'autre, un peu après le creux de chaque virage, et une plage lui fait face. chenal : sa demi-largeur dans un virage (large) et entre deux (serre), et de combien il s'écarte du milieu dans un virage
+// (decale), en parts de `demi`. gues : là où il se perd tout à fait, et où on passe à pied, en px le long du cours ; au hasard, sinon, à un passage sur trois d'un virage à l'autre.
+// Le reste en fait d'autres rivières : fosses, [au, long, plus], là où elle s'élargit de `plus` px de chaque côté, sur `long` px en amont et en aval ; ile, { au, long, demi, bras }, qui la partage en deux bras, le profond à droite du courant (bras : 1) ou à gauche (-1) ;
+// bancs, [au, travers, long, large], des hauts-fonds, comptés de travers depuis le milieu, à droite du courant en plus.
+const CHENAL = { large: 0.7, serre: 0.56, decale: 0.26 };
+export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0, chenal: { large, serre, decale } = CHENAL, gues, fosses = [], ile, bancs = [] }) {
     const [a, b, c, d] = quatre(graine, 2);
     const points = []; // { x, y, long }, long : le chemin depuis le départ
     for (const [x, y] of cours) {
         const avant = points[points.length - 1];
         points.push({ x, y, long: avant ? avant.long + Math.hypot(x - avant.x, y - avant.y) : 0 });
     }
+    const enCloche = (i, au, long) => Math.max(0, 1 - ((i - au) / long) ** 2) ** 1.5; // 1 en `au`, 0 à `long` px de là, sans angle
+    const demis = points.map((_, i) => demi + fosses.reduce((s, [au, long, plus]) => s + plus * enCloche(i, au, long), 0)); // la largeur d'un bras, ou la demi-largeur de la rivière
+    const terres = points.map((_, i) => (ile ? ile.demi * enCloche(i, ile.au, ile.long) : 0)); // la demi-largeur de l'île, qui écarte l'eau de chaque côté
     // chaque pixel, à son point du milieu le plus proche : la distance le long du cours, et de travers, à gauche ou à droite du courant
-    const portee = Math.ceil(demi * 1.25) + 4;
+    const portee = Math.ceil(points.reduce((m, _, i) => Math.max(m, demis[i] + terres[i]), 0) * 1.25) + 4;
     const pres = new Float32Array(largeur * hauteur).fill(portee ** 2);
     const lequel = new Int32Array(largeur * hauteur).fill(-1);
     points.forEach(({ x, y }, i) => {
@@ -304,7 +310,8 @@ export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0, gues }
             }
         }
     });
-    const [longs, travers] = [new Float32Array(largeur * hauteur), new Float32Array(largeur * hauteur).fill(Infinity)];
+    const [longs, travers] = [new Float32Array(largeur * hauteur), new Float32Array(largeur * hauteur).fill(Infinity)]; // travers : sans l'île, comme si les deux bras se touchaient ; moins que 0 à gauche du courant
+    const surLIle = new Uint8Array(largeur * hauteur);
     const versOu = new Map(); // au point i du milieu, le sens du courant
     lequel.forEach((i, o) => {
         if (i < 1 || i > points.length - 2) return;
@@ -314,7 +321,10 @@ export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0, gues }
         versOu.set(i, [sx, sy]);
         const [dx, dy] = [(o % largeur) - points[i].x, Math.floor(o / largeur) - points[i].y];
         longs[o] = points[i].long + dx * sx + dy * sy;
-        travers[o] = dy * sx - dx * sy;
+        const vrai = dy * sx - dx * sy;
+        const bosses = 0.06 * terres[i] * Math.sin(longs[o] / 23 + c * TOUR) + 0.8 * Math.sin(longs[o] / 5 + a * TOUR);
+        if (terres[i] > 3 && Math.abs(vrai) < terres[i] + bosses) surLIle[o] = 1;
+        travers[o] = vrai - Math.sign(vrai) * Math.min(terres[i], Math.abs(vrai));
     });
     // de combien elle tourne à chaque point, sur 60 px, en radians : plus que 0 vers la droite
     const tourne = points.map((_, i) => {
@@ -326,38 +336,47 @@ export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0, gues }
     const passages = []; // là où elle cesse de tourner d'un côté pour tourner de l'autre ; ses bouts ne se jugent pas, il leur manque des voisins
     let cote = 0;
     tourne.forEach((v, i) => { if (Math.abs(v) < 1e-6 || i < 31 || i > tourne.length - 32) return; if (cote && Math.sign(v) !== cote) passages.push(i); cote = Math.sign(v); });
-    const gue = passages.map((_, n) => gues?.[n] ?? hasard(graine, 60 + n) < 1 / 3);
+    const aPied = gues ?? passages.filter((_, n) => hasard(graine, 60 + n) < 1 / 3);
     const chenal = tourne.map((_, i) => {
         const retard = borner(i - Math.round(0.4 * demi), 0, tourne.length - 1);
         const virage = tourne[retard] / plus;
         const creux = lisse(Math.abs(virage) / 0.8);
-        const proche = passages.reduce((m, p, n) => (Math.abs(p - retard) < Math.abs(passages[m] - retard) ? n : m), 0);
-        const large = gue[proche] ? 0.92 * creux - 0.5 : 0.42; // la demi-largeur, en parts de celle de la rivière ; à un gué, moins que 0
-        return { milieu: -Math.sign(virage) * 0.46 * demi * creux, demi: demi * (large > 0 ? Math.sqrt(0.42 * large) : large), fond: 11 + 44 * creux }; // la racine : au gué, il finit en arrondi, pas en pointe
+        const loinDuGue = aPied.reduce((m, au) => Math.min(m, Math.abs(au - retard)), Infinity) - 0.6 * demi; // un gué fait 1,2 fois `demi` de long
+        if (loinDuGue <= 0) return { milieu: 0, demi: loinDuGue, fond: 0, bout: 0 };
+        const enBras = ile ? lisse((1.5 - Math.abs(i - ile.au) / ile.long) / 0.5) : 0; // 1 le long de l'île : il ne prend qu'un bras
+        const entre = (ici, la) => ici * (1 - enBras) + la * enBras;
+        return {
+            milieu: demis[i] * entre(-Math.sign(virage) * decale * creux, 0.5 * (ile?.bras ?? 0)),
+            demi: demis[i] * entre(serre + (large - serre) * creux, 0.43) * Math.sqrt(borner(loinDuGue / (0.6 * demi))), // la racine : au gué, il finit en arrondi, pas en pointe
+            fond: 26 + 29 * creux,
+            bout: 0.8 * loinDuGue, // il remonte aussi vers le gué
+        };
     });
-    const glisse = chenal.map((_, i) => { const [p, q] = [borner(i - 12, 0, chenal.length - 1), borner(i + 12, 0, chenal.length - 1)]; return (chenal[q].milieu - chenal[p].milieu) / (q - p); }); // de combien il se décale de travers, par px
-    const auChenal = (o) => chenal[Math.max(0, lequel[o])];
+    const pente = (de) => points.map((_, i) => { const [p, q] = [borner(i - 12, 0, points.length - 1), borner(i + 12, 0, points.length - 1)]; return (de(q) - de(p)) / (q - p); });
+    const [glisse, ecarte] = [pente((i) => chenal[i].milieu), pente((i) => terres[i])]; // de combien le chenal se décale de travers, et de combien l'île écarte l'eau, par px
+    const auPoint = (o) => Math.max(0, lequel[o]);
     const fondsDe = ({ mouille }) => Float32Array.from(mouille, (m, o) => {
         if (!m) return -PRES;
         const onde = 3 * Math.sin(longs[o] / 31 + a * TOUR) + 2 * Math.sin(longs[o] / 13 + travers[o] / 17);
-        const { milieu, demi: large, fond } = auChenal(o);
+        const { milieu, demi: large, fond, bout } = chenal[auPoint(o)];
         const ecart = travers[o] - milieu;
-        return Math.min(large - Math.abs(ecart), fond - ecart ** 2 / 50) + onde; // ses côtés remontent : là où il a moins de fond, il est aussi plus étroit
+        const banc = bancs.reduce((loin, [au, deCote, long, large]) => Math.min(loin, (Math.hypot((longs[o] - au) / long, (travers[o] - deCote) / large) - 1) * large), Infinity);
+        return Math.min(large - Math.abs(ecart), large > 0 ? fond * (1 - (ecart / large) ** 2) : 0, bout, banc) + onde; // ses côtés remontent
     });
-    const demiA = (long, cote) => demi * (1 + 0.08 * Math.sin(long / 90 + (cote < 0 ? a : b) * TOUR) + 0.05 * Math.sin(long / 41 + (cote < 0 ? c : d) * TOUR))
+    const demiA = (i, long, cote) => demis[i] * (1 + 0.08 * Math.sin(long / 90 + (cote < 0 ? a : b) * TOUR) + 0.05 * Math.sin(long / 41 + (cote < 0 ? c : d) * TOUR))
         + 0.8 * Math.sin(long / 6 + d * TOUR) + 0.4 * Math.sin(long / 3.7 + cote);
     return creuser({
         x0: 0, y0: 0, largeur, hauteur,
-        dedans: (x, y) => Math.abs(travers[y * largeur + x]) < demiA(longs[y * largeur + x], Math.sign(travers[y * largeur + x])),
+        dedans: (x, y) => { const o = y * largeur + x; return !surLIle[o] && Math.abs(travers[o]) < demiA(auPoint(o), longs[o], Math.sign(travers[o])); },
         fondsDe,
         // le courant suit le chenal : ce qui flotte y reste, et la surface qu'on voit glisse avec lui
-        coursEn: (o, temps) => [longs[o] / ETIRE - (temps / COURS) * TUILE, travers[o] - auChenal(o).milieu],
+        coursEn: (o, temps) => [longs[o] / ETIRE - (temps / COURS) * TUILE, travers[o] - chenal[auPoint(o)].milieu],
         courantEn: (x, y) => { // px par seconde, à droite et vers le bas ; il ramène un peu vers le milieu du chenal
             const o = borner(Math.round(y), 0, hauteur - 1) * largeur + borner(Math.round(x), 0, largeur - 1);
             const i = lequel[o];
             if (!versOu.has(i)) return [0, 0];
             const [sx, sy] = versOu.get(i);
-            const deCote = glisse[i] * COURANT - RAPPEL * borner((travers[o] - chenal[i].milieu) / (0.42 * demi), -1, 1);
+            const deCote = (glisse[i] + Math.sign(travers[o]) * ecarte[i]) * COURANT - RAPPEL * borner((travers[o] - chenal[i].milieu) / Math.max(20, chenal[i].demi), -1, 1);
             return [sx * COURANT - sy * deCote, sy * COURANT + sx * deCote];
         },
     });

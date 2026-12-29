@@ -15,6 +15,8 @@ Sa nage est l'animation `court` d'`assets/mario`, dans les huit directions (D-02
 
 **Les deux eaux** (D-0219@a7333b2c) : Mario aussi. Fait au septième jet (J-2026-12-29-AC) : il marche (`marche`) là où il a pied, 11 px dans l'eau au lieu de 16 pour Bowser, saute (`saute`) dans le profond, y nage, et en ressort d'un saut ; le courant ne l'emporte que dans le profond. Il se voit dans les huit directions (04), et derrière Bowser dans le lac (02) et la rivière (08).
 
+**Son retour sur le septième jet** (D-0220@5f1e8114) : trop longtemps arrêté avant son saut. Fait au huitième (J-2026-12-29-AF) : 80 ms au sol au lieu de 240.
+
 Même page et mêmes règles que T-0131.
 
 ## Fait quand

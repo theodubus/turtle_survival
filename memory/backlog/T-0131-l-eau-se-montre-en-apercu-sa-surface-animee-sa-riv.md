@@ -32,6 +32,8 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 
 **Sa réponse aux deux eaux** (D-0219@a7333b2c) : « oui, refais les autres aperçus avec les deux eaux, Mario compris », et « revoir la répartition ». **Fait au septième jet** (J-2026-12-29-AC, ADR-0018) : le fond se calcule depuis la forme, un chenal continu, des plages et des gués dans la rivière, de vraies zones peu profondes dans les lacs ; dix aperçus, tous avec les deux eaux. Reste son avis sur la page de `proto/eau` : la répartition, le nouveau grand lac, Mario à pied.
 
+**Ses retours sur le septième jet** (D-0220@5f1e8114) : « pas obligé de s'arrêter aussi longtemps avant le saut (mario et bowser) », « pour bowser la sortie : pas obligé de resté figé aussi longtemps apres le saut », « la rivière j'aimerais que davantage soit en eau profonde », ou des tracés à proposer. **Fait au huitième jet** (J-2026-12-29-AF) : les pauses coupées, la rivière montrée profonde sur 61 % au lieu de 39, et l'aperçu 11, six rivières à choisir, A à F (`RIVIERES`, dans `scenes.js`). Il peut en garder plusieurs ; son choix s'écrit en ADR, qui complète ADR-0018, et les autres rivières s'enlèvent avec les réglages qu'elles seules lisent.
+
 `apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
 ## Fait quand
@@ -47,4 +49,7 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 - [x] deux eaux se voient, peu profonde et profonde, par zones, dans un lac et dans une rivière, et Bowser qui y a pied, puis nage
 - [x] le profond et le peu profond sont répartis comme dans une vraie rivière et un vrai lac
 - [x] tous les aperçus montrent les deux eaux, et une ADR les dit
+- [x] Bowser et Mario sautent presque sans s'arrêter, et Bowser repart de même une fois ressorti
+- [x] la rivière est nettement plus profonde, et d'autres tracés se proposent, côte à côte
+- [ ] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit
 - [ ] l'humain l'a validé
