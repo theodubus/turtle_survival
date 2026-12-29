@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0217-la-boule-a-pics-sur-l-eau-plus-de-scenarios-rivier.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-29"
+canal = "conversation"
+citation = "7 et 8, je veux plus de scénarios, rivières, plus grand lacs, pour decider"
+empreinte = "sha256:6bd23726bbadc0aaa2586e58e8b2a79b4c4bcb97909bb865e7bd8cc84820e421"

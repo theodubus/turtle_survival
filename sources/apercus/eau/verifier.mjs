@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { lirePng } from '../../../outils/planches.js';
 import { poseA } from '../../../animations.js';
 import { ANNEAU, BERGE, BOUCLE, COURANT, COURS, FAMILLES, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, motifA, plonger, proueA, sillageA, surfaceA } from './eau.js';
-import { BOULE, BOULES, NAGEURS, REMONTE, RIVIERE, VERS, capA, dansLaRiviere, deroule, enfoncement, nagerDansLeCourant, route, traverserUnLac } from './scenes.js';
+import { BOULE, BOULES, GRAND_LAC, NAGEURS, REMONTE, RIVIERE, ROULEUSES, TRAJETS, VERS, capA, dansLaRiviere, deroule, enGrandLaBoule, enfoncement, nagerDansLeCourant, route, traverserUnLac } from './scenes.js';
 
 const fautes = [];
 const dire = (vrai, faute) => { if (!vrai) fautes.push(faute); };
@@ -218,6 +218,32 @@ for (const [nom, faire] of Object.entries(BOULES)) {
         const [tout, sous] = plongee('bowser', 'boule_a_pics', 'd', t, e(t))(() => true);
         const [bas, haut] = nom === 'flotte' ? [0.2, 0.4] : [0.6, 0.9];
         dire(sous > bas * tout && sous < haut * tout, `la boule « ${nom} », à ${t} ms, est mouillée à ${((100 * sous) / tout).toFixed(0)} %`);
+    }
+}
+// la boule en grand : elle part de l'herbe et y finit, sèche sur l'herbe, une éclaboussure en entrant dans l'eau et une en en sortant ; celle qui flotte est portée par le courant, celle qui fend l'eau n'en dévie pas
+{
+    const grandLac = creerLac(GRAND_LAC);
+    for (const nom of Object.keys(ROULEUSES)) for (const ou of Object.keys(TRAJETS)) {
+        const eau = ou === 'lac' ? grandLac : riviere;
+        const trajet = enGrandLaBoule(nom, ou, eau);
+        const qui = `la boule « ${nom} », ${ou}`;
+        for (const t of [0, trajet.duree]) dire(!eau.dansLeCreux(...trajet.ou(t)) && trajet.e(t) === 0, `${qui} : à ${t} ms, elle n'est pas sur l'herbe`);
+        let bains = 0;
+        for (let t = 20; t <= trajet.duree; t += 20) {
+            if (eau.dansLeCreux(...trajet.ou(t)) && !eau.dansLeCreux(...trajet.ou(t - 20))) bains++;
+            if (trajet.e(t) > BERGE) dire(eau.dansLeCreux(...trajet.ou(t)), `${qui} : mouillée sur l'herbe, à ${t} ms`);
+        }
+        dire(bains === { lac: 1, traverse: 4, courant: 1 }[ou] && trajet.eclats.length === 2 * bains, `${qui} : ${bains} bains, ${trajet.eclats.length} éclaboussures`);
+        const vite = (de, a) => { let px = 0; for (let t = de; t < a; t += 10) px += Math.hypot(...[0, 1].map((axe) => trajet.ou(t + 10)[axe] - trajet.ou(t)[axe])); return (px * 1000) / (a - de); };
+        const { eau: seule } = ROULEUSES[nom];
+        if (ou === 'traverse') {
+            const [y0, y1] = [trajet.ou(0)[1], trajet.ou(3000)[1]];
+            dire(nom === 'flotte' ? y1 - y0 > 50 : y1 === y0, `${qui} : le courant la déporte de ${(y1 - y0).toFixed(0)} px`);
+        }
+        if (ou === 'courant') {
+            const [avec, contre] = trajet.dits.slice(1, 3).map(([de]) => [vite(de + 500, de + 3400), nom === 'flotte' ? COURANT : 0]);
+            dire(Math.abs(avec[0] - seule - avec[1]) < 6 && Math.abs(contre[0] - seule + contre[1]) < 6, `${qui} : ${avec[0].toFixed(0)} px par seconde avec le courant, ${contre[0].toFixed(0)} contre lui`);
+        }
     }
 }
 dire(sillageA({ age: 0, large: 20, angle: 0, n: 1 }).length > 2 && sillageA({ age: SILLAGE, large: 20, angle: 0, n: 1 }).length === 0, 'le sillage ne naît pas, ou ne finit pas');

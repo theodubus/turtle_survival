@@ -23,6 +23,12 @@ APERCUS = {
     "07-boule-flotte": ("flotte", "bowser", 2, "La boule à pics, proposition A : elle flotte, et tourne comme une roue à aubes"),
     "08-boule-fend": ("fend", "bowser", 2, "La boule à pics, proposition B : elle roule au fond et fend l'eau"),
     "09-courant": ("courant", "bowser", 1, "Bowser nage contre le courant, avec lui et en travers"),
+    "10-flotte-grand-lac": ("flotte-lac", "bowser", 1, "Proposition A, elle flotte : la boule traverse un grand lac"),
+    "11-fend-grand-lac": ("fend-lac", "bowser", 1, "Proposition B, elle fend l'eau : la boule traverse un grand lac"),
+    "12-flotte-riviere": ("flotte-traverse", "bowser", 1, "Proposition A, elle flotte : la boule franchit la rivière, puis revient"),
+    "13-fend-riviere": ("fend-traverse", "bowser", 1, "Proposition B, elle fend l'eau : la boule franchit la rivière, puis revient"),
+    "14-flotte-courant": ("flotte-courant", "bowser", 1, "Proposition A, elle flotte : la boule suit la rivière, puis la remonte"),
+    "15-fend-courant": ("fend-courant", "bowser", 1, "Proposition B, elle fend l'eau : la boule suit la rivière, puis la remonte"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -100,7 +106,7 @@ def ecrire_page(sortie):
 NOTES = {
     "01-surface": "Le motif fait 256 px de côté et recommence toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
     "02-lac": "L'image est l'écran du jeu sur un ordinateur, 1 000 px sur 600, et le lac en prend les quatre cinquièmes en largeur : Bowser y nage treize secondes.",
-    "03-bowser-nage": "Changé : de dos et de face, il sort de l'eau de 2 px de plus. Les six autres directions ne bougent pas.",
+    "03-bowser-nage": "De dos et de face, il sort de l'eau de 2 px de plus qu'au cinquième jet. Les six autres directions n'ont pas bougé.",
     "04-mario-nage": "Il s'enfonce de 21 px, et de 22 de dos, où ses mains sortiraient de l'eau à 21.",
     "05-riviere": "La rivière descend, tourne et remonte. Bowser y saute à gauche, nage un peu, puis s'arrête au milieu : pendant douze secondes, le courant seul le fait descendre, prendre le virage et remonter. Il nage enfin vers l'autre rive et en sort. "
                   "Le courant va à 54 px par seconde, un peu moins vite que sa nage, 58 ; cette force se réglera avec les autres constantes.",
@@ -110,6 +116,13 @@ NOTES = {
     "08-boule-fend": "Seuls ses pics du haut dépassent, comme un aileron ; elle pousse une vague devant elle et laisse un sillage qui s'ouvre. Dans le jeu : l'eau ne la ralentit presque pas, elle écrase les Mario qui nagent sur sa route, et le courant ne l'emporte pas, puisqu'elle roule au fond.",
     "09-courant": "Dans la même rivière, le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file à 110 px par seconde environ, vers le bas comme vers la droite, au lieu de 58 dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. "
                   "Le mot sous le titre dit où il en est.",
+    "10-flotte-grand-lac": "Nouveau. Les aperçus 10 à 15 vont par deux, le même trajet pour chaque proposition, à l'écran du jeu. Sur l'herbe, la boule va à 210 px par seconde, sa vitesse dans le jeu ; les vitesses dans l'eau sont proposées et se régleront. "
+                           "Ici, l'eau la ralentit de moitié, 105 px par seconde : elle met neuf secondes à traverser.",
+    "11-fend-grand-lac": "Nouveau. Le même trajet : l'eau la ralentit à peine, 190 px par seconde, et elle traverse en cinq secondes.",
+    "12-flotte-riviere": "Nouveau. Elle roule droit vers la droite, puis droit vers la gauche : à chaque passage dans l'eau, le courant la déporte, vers le bas à gauche de l'écran, vers le haut à droite.",
+    "13-fend-riviere": "Nouveau. Le même aller-retour : elle file droit, le courant ne la déporte pas.",
+    "14-flotte-courant": "Nouveau. Elle suit la rivière à 158 px par seconde, puis la remonte aussi longtemps, à 54 seulement : elle ne refait qu'un tiers du chemin, et sort en haut.",
+    "15-fend-courant": "Nouveau. Le même départ, aussi longtemps dans chaque sens : 190 px par seconde avec le courant comme contre lui, donc elle revient d'où elle est partie.",
 }
 
 
