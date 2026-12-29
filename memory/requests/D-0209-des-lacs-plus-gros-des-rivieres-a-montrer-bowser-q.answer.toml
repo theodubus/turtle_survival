@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0209-des-lacs-plus-gros-des-rivieres-a-montrer-bowser-q.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-29"
+canal = "conversation"
+citation = "Lacs plus gros sinon pas d'intérêt \n\nMontre rivières aussi ce que ca donne \n\nBowser saute un peu tôt pour sortir de l'eau\n\nLance la session suivante"
+empreinte = "sha256:563438cfcabc999d648431a1b3963d76d8e68ce735226eb2e69e075f95fd17e0"
