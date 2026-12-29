@@ -273,3 +273,14 @@ plus. Sans cette consigne, la version 0.5.0 du socle programme la session suivan
 
 Dit en levant C-0016@32d11f4c, qui ne mettait pas de limite. Un lot, un sous-agent ou une session programmée part tant que l'utilisation de la semaine, son coût estimé compris, reste sous 85 % ; au-delà, l'agent range et le dit. La fenêtre de cinq heures suit les règles du socle. Le même
 réglage dans la politique, que l'humain seul écrit, est B-0050.
+
+## C-0032 — Un aperçu : une seule revue adversariale, une fois validé, avant que son code entre dans le jeu
+
+> statut : en vigueur · source : J-2026-12-29-AJ · date : 2026-12-29
+
+> « Ok, juste ça sert de faire une revue adversariale a chaque retouche ? »
+>
+> « Ok, transmets la consigne à la session suivante »
+
+Entre ces deux messages, l'agent avait répondu non, et proposé ce texte, que le second accepte : « Consigne : pas de revue adversariale tant qu'un aperçu n'est pas validé. Une seule, à sa validation, avant que son code entre dans le jeu. Elle reste obligatoire pour le code du jeu et les garde-fous. »
+D'ici là, l'agent relit lui-même, et le script de vérification contrôle.
