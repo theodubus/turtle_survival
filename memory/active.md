@@ -14,4 +14,4 @@ B-0015, les tests par mutation : Stryker est prêt et mesuré (T-0127) ; l'adapt
 ## Prochaines étapes
 
 1. L'eau, troisième jet (L-0046) : T-0131, T-0132, dont `court` renommé en `nage` (D-0211@451d4d30), et avec eux T-0133 ; la page refaite entière, à lui montrer. Validé, le lot se relit et se livre.
-2. L-0047, en cours : sa réponse à D-0212, puis la pose et les plafonds (T-0128).
+2. L-0047, en cours, relu : sa réponse à D-0212, puis la pose et les plafonds (T-0128).
