@@ -21,5 +21,5 @@ Même page et mêmes règles que T-0131.
 - [x] un script du dépôt le refait depuis `assets/mario`
 - [x] ses mains entrent dans l'eau à chaque brasse, dans les huit directions
 - [x] sa nage s'appelle `nage` partout
-- [ ] il est moins enfoncé qu'au troisième jet, dans les huit directions, ses mains encore dans l'eau
+- [x] il est moins enfoncé qu'au troisième jet, dans les huit directions, ses mains encore dans l'eau
 - [ ] l'humain l'a validé

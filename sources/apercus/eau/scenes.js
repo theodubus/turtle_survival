@@ -17,12 +17,12 @@ const sens = (d) => VERS[d].map((v) => v / Math.hypot(...VERS[d])); // le vecteu
 export const NAGEURS = {
     // nage_entre_et_sort est d'un seul tenant ; la nage y va de 1 280 à 2 880 ms, deux tours entiers de sa brasse. De face, sa gueule pend plus bas que son menton de profil : il s'enfonce moins, pour qu'elle reste hors de l'eau.
     bowser: {
-        dossier: '/assets/bowser', case: [116, 144], sol: 88, enfonce: (d) => (d.includes('b') ? 24 : d.includes('h') ? 34 : 31), large: 31, force: 30, coup: 400, saute: 100, nage: 58,
+        dossier: '/assets/bowser', case: [116, 144], sol: 88, enfonce: (d) => ({ b: 24, bg: 26, bd: 26, g: 28, d: 28 })[d] ?? 34, large: 31, force: 30, coup: 400, saute: 100, nage: 58,
         entree: ['nage_entre_et_sort', 0, 1280], tour: ['nage_entre_et_sort', 1280, 1600], sortie: ['nage_entre_et_sort', 2880, 1300], quitte: 720, touche: 1200, sort: 80, pose: 560,
     },
-    // il entre et sort par son saut, dont les 440 ms en l'air commencent à 240
+    // il entre et sort par son saut, dont les 440 ms en l'air commencent à 240 ; de dos, ses mains sont plus hautes : il s'enfonce un peu plus, pour qu'elles restent dans l'eau
     mario: {
-        dossier: '/assets/mario', case: [92, 104], sol: 62, enfonce: () => 25, large: 13, force: 17, coup: 420, saute: 95, nage: 55,
+        dossier: '/assets/mario', case: [92, 104], sol: 62, enfonce: (d) => (d === 'h' ? 22 : 21), large: 13, force: 17, coup: 420, saute: 95, nage: 55,
         entree: ['saute', 0, 680], tour: ['nage', 0, 1680], sortie: ['saute', 240, 440 + 700], quitte: 240, touche: 680, sort: 0, pose: 440,
     },
 };
@@ -78,10 +78,12 @@ export function enfoncement({ enfonce, coup }, d, { touche, sort }, t) {
     return Math.round(a * (1 - Math.exp(-dans / 160) * Math.cos(dans / 150)) + 1.4 * Math.min(1, dans / 600) * Math.sin((dans / coup) * 2 * Math.PI));
 }
 
+// Son cap à un instant : `d`, une direction, ou plusieurs l'une après l'autre, [depuis quand, direction], ms, dans l'ordre.
+export const capA = (d, t) => (typeof d === 'string' ? d : (d.findLast(([de]) => t >= de) ?? d[0])[1]);
+
 // Un passage, instant par instant : ou(t), son point au sol, ou à la surface de l'eau ; derive(point, de, a), où le courant a mené ce qui flottait en ce point. Sans courant, il va tout droit.
 export function route(nageur, d, tours, { x, y, porte, courantEn = () => [0, 0] }) {
     const PAS = 10; // ms
-    const [dx, dy] = sens(d);
     const { moments, duree } = deroule(nageur, tours, porte);
     const avancer = ([px, py], ms, part = 1) => { const [vx, vy] = courantEn(px, py); return [px + (vx * part * ms) / 1000, py + (vy * part * ms) / 1000]; };
     const points = [[x, y]];
@@ -89,6 +91,7 @@ export function route(nageur, d, tours, { x, y, porte, courantEn = () => [0, 0] 
         const s = chemin(nageur, moments, t + PAS) - chemin(nageur, moments, t);
         // le courant le prend peu à peu
         const [px, py] = t >= moments.touche && t < moments.sort ? avancer(points.at(-1), PAS, Math.min(1, (t - moments.touche) / 400)) : points.at(-1);
+        const [dx, dy] = sens(capA(d, t));
         points.push([px + dx * s, py + dy * s]);
     }
     const ou = (t) => points[Math.min(points.length - 1, Math.max(0, Math.round(t / PAS)))];
@@ -140,6 +143,29 @@ export function seLaisserPorter(nageur, d, tours, apres, eau, depart, vers) {
 // Celui que montre l'aperçu : Bowser saute dans la rivière là où elle descend, et le courant lui fait prendre le virage.
 export const dansLaRiviere = (eau) => ({ d: 'd', tours: 1, ...seLaisserPorter(NAGEURS.bowser, 'd', 1, 0.5, eau, 210, 12000) });
 
+// Celui que montre l'aperçu du courant : dans la même rivière, au même endroit de son cours, Bowser entre en travers du courant, nage contre lui, puis avec lui, puis en travers encore, jusqu'à l'autre rive. Il tourne comme un joueur le ferait, d'une des
+// huit directions à l'autre ; son dernier virage se règle pour qu'il arrive à la rive au bout de ses tours. dits : ce que l'aperçu écrit, et depuis quand, ms.
+export function nagerDansLeCourant(eau) {
+    const [nageur, tours, depart, contre, dure] = [NAGEURS.bowser, 6, 200, 2400, 2800];
+    const { quitte, touche, sort } = deroule(nageur, tours).moments;
+    const avant = chemin(nageur, deroule(nageur, tours).moments, quitte + ENTREE * (touche - quitte));
+    let rive = 0;
+    while (!eau.dansLeCreux(rive, depart)) rive += 0.5;
+    const avec = contre + dure;
+    for (let vire = 1000; vire <= 1500; vire += 10) {
+        const d = [[0, 'd'], [contre, 'h'], [contre + dure / 2, 'hg'], [avec, 'b'], [avec + vire, 'bd'], [avec + vire + 600, 'd']];
+        const passage = { d, tours, eau, x: rive - avant, y: depart };
+        const { ou } = route(nageur, d, tours, { ...passage, courantEn: eau.courantEn });
+        if (Math.abs(tropLoin(nageur, 'd', ...ou(sort), eau.dansLeCreux)) <= 1) {
+            let travers = d.at(-1)[0]; // la rivière tourne, lui non : en travers, dès que le courant va plus vers le haut que vers la droite
+            const monte = ([vx, vy]) => -vy > vx;
+            while (travers < sort && !monte(eau.courantEn(...ou(travers)))) travers += 10;
+            return { ...passage, dits: [[0, ''], [touche, 'En travers du courant'], [contre, 'Contre le courant'], [avec, 'Avec le courant'], [travers, 'En travers du courant']] };
+        }
+    }
+    throw new Error("il n'arrive nulle part à l'autre rive");
+}
+
 // Le sol, puis l'eau, le point (gauche, haut) du monde au coin de l'image.
 function dessinerLesLieux(ctx, sol, eau, t, gauche, haut) {
     const cote = sol.width;
@@ -151,6 +177,7 @@ function dessinerLesLieux(ctx, sol, eau, t, gauche, haut) {
 
 // Le sol, l'eau, puis le nageur, à un instant. camera(x, y) : le point du monde au coin de l'image, quand il est en (x, y).
 function dessinerPassage(ctx, { nageur, qui, d, tours, porte, eau, x: x0, y: y0 }, sol, t, camera) {
+    const cap = capA(d, t);
     const { coup, force, large } = nageur;
     const { morceaux, moments } = deroule(nageur, tours, porte);
     const { touche, lache, reprend, sort } = moments;
@@ -179,7 +206,7 @@ function dessinerPassage(ctx, { nageur, qui, d, tours, porte, eau, x: x0, y: y0 
     let [reste, k] = [t, 0];
     while (k < morceaux.length - 1 && reste >= morceaux[k][2]) reste -= morceaux[k++][2];
     const [animation, depuis, , fige] = morceaux[k];
-    poserDansLEau(ctx, vueDe(qui, animation, d, depuis + (fige ? 0 : reste)), ecran(ou(t)), { enfonce: enfoncement(nageur, d, moments, t), large, t, mouille });
+    poserDansLEau(ctx, vueDe(qui, animation, cap, depuis + (fige ? 0 : reste)), ecran(ou(t)), { enfonce: enfoncement(nageur, cap, moments, t), large, t, mouille });
     gouttes(false);
 }
 
@@ -190,7 +217,7 @@ function poserDansLEau(ctx, vue, [x, y], { enfonce, large, t, mouille }) {
 }
 
 // La boule à pics de Bowser sur l'eau : deux façons (T-0133), chacune d'une rive à l'autre, vers la droite, en une boucle de l'eau. x(t), son point au sol ; e(t), de combien elle est enfoncée ; px, t en ms.
-const BOULE = { cadre: [440, 200], lac: { rayon: 150, plat: 0.44, graine: 9 }, large: 27, duree: BOUCLE };
+export const BOULE = { cadre: [440, 200], lac: { rayon: 150, plat: 0.44, graine: 9 }, large: 27, duree: BOUCLE };
 const lisse = (u) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 // Son chemin, d'une vitesse à l'autre : `vitesses`, [px depuis le milieu du lac où elle commence, px par seconde], dans l'ordre ; de gauche à droite du cadre, et au-delà.
 function rouler(vitesses) {
@@ -242,7 +269,7 @@ function dessinerBoule(ctx, qui, sol, eau, nom, t) {
     gouttes(false);
 }
 
-// Une scène : { largeur, hauteur, images, pas, dessiner(ctx, t) }, en px du monde, sans l'agrandissement.
+// Une scène : { largeur, hauteur, images, pas, dessiner(ctx, t), dire(t) }, en px du monde, sans l'agrandissement ; dire(t), s'il y en a un : ce que l'aperçu écrit sous son titre à cet instant.
 export async function preparer(nom) {
     const herbe = await image('/assets/ground.jpeg');
     const sol = toile(herbe.width * SOL, herbe.height * SOL);
@@ -263,7 +290,8 @@ export async function preparer(nom) {
         const attend = 400;
         const { duree: sienne } = deroule(nageur, passage.tours, passage.porte);
         if (attend + sienne > duree) throw new Error(`${nom} : il lui faut ${attend + sienne} ms, pas ${duree}`);
-        return { largeur: ECRAN[0], hauteur: ECRAN[1], images: duree / pas, pas, dessiner: (ctx, t) => dessinerPassage(ctx, { nageur, qui, ...passage }, sol, t - attend, () => camera) };
+        return { largeur: ECRAN[0], hauteur: ECRAN[1], images: duree / pas, pas, dessiner: (ctx, t) => dessinerPassage(ctx, { nageur, qui, ...passage }, sol, t - attend, () => camera),
+            dire: (t) => passage.dits?.findLast(([de]) => t - attend >= de)?.[1] ?? '' };
     };
     if (nom === 'lac') {
         const [d, tours] = ['d', 8];
@@ -271,6 +299,7 @@ export async function preparer(nom) {
         return enGrand({ d, tours, ...passage }, [-ECRAN[0] / 2, -ECRAN[1] / 2 - 10], 5 * BOUCLE);
     }
     if (nom === 'riviere') return enGrand(dansLaRiviere(creerRiviere(RIVIERE)), [0, 0], 3 * COURS);
+    if (nom === 'courant') return enGrand(nagerDansLeCourant(creerRiviere(RIVIERE)), [0, 0], 2 * COURS);
     if (BOULES[nom]) {
         const pas = 50;
         const eau = creerLac(BOULE.lac);

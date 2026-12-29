@@ -12,5 +12,5 @@ T-0129 reste prête et n'attend rien de lui : elle se mène pendant qu'il regard
 ### Passe 1 — 2026-12-29
 
 Commits : fdbc472..65799ca
-- Bloquant : ADR-0016 décrit encore le premier jet (motif de 128 px, une seule hauteur d'eau par personnage, vitesses) ; pas encore corrigé, à faire avant la fusion (T-0131)
+- Bloquant : ADR-0016 décrit encore le premier jet (motif de 128 px, une seule hauteur d'eau par personnage, vitesses) ; corrigé, ADR-0017 la remplace (T-0131)
 - Ouvre : rien

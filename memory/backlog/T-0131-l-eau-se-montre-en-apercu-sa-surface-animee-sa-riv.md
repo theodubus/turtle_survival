@@ -36,7 +36,9 @@ Il n'a rien dit contre la surface, le grand lac, les formes de lacs, l'entrée n
 
 Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce n'est pas encore une validation.
 
-**À corriger avant la fusion de la pull request 82**, vu à la revue de L-0046 :
+**Le cinquième jet** (J-2026-12-29-W) les fait tous les trois ; l'aperçu de plus est le 09.
+
+**À corriger avant la fusion de la pull request 82**, vu à la revue de L-0046, corrigé au cinquième jet :
 
 - ADR-0016 décrit encore le premier jet. L'eau y est la même, ses chiffres non : le motif fait 256 px et non 128 (`TUILE`), l'enfoncement se règle par direction, et le motif se calcule en 4,5 s, un lac de 138 px de rayon en 10 ms, un de 400 px en 42. Une ADR la remplace, le choix ne changeant pas ;
 - `verifier.mjs` : la boule n'y est contrôlée que sèche sur l'herbe, jamais mouillée dans l'eau ; `lac.demi` n'existe plus, donc « hors de l'eau » n'y est pas contrôlé ; l'enfoncement de Bowser ne l'est que de face et en diagonale du bas.
@@ -48,6 +50,6 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 - [x] un script du dépôt le refait, et un autre vérifie que la surface se répète sans couture, dans l'espace et dans le temps
 - [x] Bowser y nage plus immergé, le courant d'une rivière l'emporte, et plusieurs formes de lacs se voient
 - [x] Bowser est moins immergé de face, un peu moins de côté, pareil de dos, et on le voit suivre les virages de la rivière
-- [ ] il est un peu moins enfoncé de côté, un peu plus dans les diagonales du bas, et un aperçu le montre nager avec, contre et en travers du courant
-- [ ] une ADR à jour remplace ADR-0016
+- [x] il est un peu moins enfoncé de côté, un peu plus dans les diagonales du bas, et un aperçu le montre nager avec, contre et en travers du courant
+- [x] une ADR à jour remplace ADR-0016 : ADR-0017
 - [ ] l'humain l'a validé

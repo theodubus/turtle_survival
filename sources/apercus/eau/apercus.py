@@ -22,6 +22,7 @@ APERCUS = {
     "06-formes": ("formes", "bowser", 1, "Des lacs de formes différentes, au même écran"),
     "07-boule-flotte": ("flotte", "bowser", 2, "La boule à pics, proposition A : elle flotte, et tourne comme une roue à aubes"),
     "08-boule-fend": ("fend", "bowser", 2, "La boule à pics, proposition B : elle roule au fond et fend l'eau"),
+    "09-courant": ("courant", "bowser", 1, "Bowser nage contre le courant, avec lui et en travers"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -29,12 +30,12 @@ en_rvb = lambda c: np.stack([c >> k & 255 for k in (16, 8, 0)], -1)
 
 
 def filmer(scene):
-    """Les images d'une scène, et le temps de chacune, ms."""
+    """Les images d'une scène, le temps de chacune, ms, et ce que l'aperçu écrit sur chacune."""
     with tempfile.TemporaryDirectory() as d:
         subprocess.run(["node", os.path.join(ICI, "filmer.mjs"), scene, d], check=True)
         with open(os.path.join(d, "film.json")) as f:
             film = json.load(f)
-        return [Image.open(os.path.join(d, f"{i}.png")).convert("RGBA").copy() for i in range(film["images"])], film["pas"]
+        return [Image.open(os.path.join(d, f"{i}.png")).convert("RGBA").copy() for i in range(film["images"])], film["pas"], film["dits"]
 
 
 def reduire(couleurs, poids, combien):
@@ -64,14 +65,16 @@ def palette(pages, personnage):
 
 
 def dessiner(chemin, scene, personnage, k, titre):
-    """Un aperçu : le titre, puis la scène, agrandie."""
-    film, pas = filmer(scene)
+    """Un aperçu : le titre, ce que la scène dit à chaque instant, s'il y a lieu, puis la scène, agrandie."""
+    film, pas, dits = filmer(scene)
     larg, haut = film[0].width * k, film[0].height * k
-    entete = 34
+    entete = 58 if any(dits) else 34
     pages = []
-    for im in film:
+    for im, dit in zip(film, dits):
         page = Image.new("RGBA", (max(larg, round(FB.getlength(titre))) + 2 * MARGE, entete + haut + MARGE), FOND)
-        ImageDraw.Draw(page).text((MARGE, 8), titre, font=FB, fill=ENCRE)
+        pinceau = ImageDraw.Draw(page)
+        pinceau.text((MARGE, 8), titre, font=FB, fill=ENCRE)
+        pinceau.text((page.width / 2, 32), dit, font=FB, fill=ENCRE, anchor="ma")
         page.alpha_composite(im.resize((larg, haut), Image.NEAREST), ((page.width - larg) // 2, entete))
         pages.append(en_nombre(np.asarray(page)))
     couleurs = palette(pages, personnage)
@@ -97,14 +100,16 @@ def ecrire_page(sortie):
 NOTES = {
     "01-surface": "Le motif fait 256 px de côté et recommence toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
     "02-lac": "L'image est l'écran du jeu sur un ordinateur, 1 000 px sur 600, et le lac en prend les quatre cinquièmes en largeur : Bowser y nage treize secondes.",
-    "03-bowser-nage": "Changé : il s'enfonce selon sa direction. De face et dans les deux diagonales du bas, 24 px au lieu de 34 : sa gueule reste hors de l'eau. De côté, 31 px. De dos, rien ne change.",
-    "04-mario-nage": "Changé : il s'enfonce de 2 px de plus dans les huit directions, l'eau à la moustache.",
-    "05-riviere": "Changé : la rivière descend, tourne et remonte. Bowser y saute à gauche, nage un peu, puis s'arrête au milieu : pendant douze secondes, le courant seul le fait descendre, prendre le virage et remonter. Il nage enfin vers l'autre rive et en sort. "
-                  "La force du courant n'a pas changé, 54 px par seconde, un peu moins que sa nage, 58 ; elle se réglera avec les autres constantes.",
+    "03-bowser-nage": "Changé : de côté, il s'enfonce de 3 px de moins, 28 au lieu de 31 ; dans les deux diagonales du bas, de 2 px de plus, 26 au lieu de 24. De face et de dos, rien ne change : si « côté bas » voulait aussi dire de face, dis-le.",
+    "04-mario-nage": "Changé : il s'enfonce moins qu'aux deux jets d'avant, 21 px au lieu de 25, et 22 de dos, où ses mains sortiraient de l'eau à 21.",
+    "05-riviere": "La rivière descend, tourne et remonte. Bowser y saute à gauche, nage un peu, puis s'arrête au milieu : pendant douze secondes, le courant seul le fait descendre, prendre le virage et remonter. Il nage enfin vers l'autre rive et en sort. "
+                  "Le courant va à 54 px par seconde, un peu moins vite que sa nage, 58 ; cette force se réglera avec les autres constantes.",
     "06-formes": "Six familles, le lac arrondi des autres aperçus, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. Le jeu tirera la famille au hasard, puis la forme dans la famille : deux croissants ne se ressemblent pas. "
                  "Ils sont petits ici pour tenir côte à côte ; Bowser, sur l'île, donne l'échelle.",
-    "07-boule-flotte": "Elle plonge à moitié, tourne sur place, et ses pics jettent l'eau derrière elle. Dans le jeu : l'eau la ralentit de moitié, elle écrase les Mario qu'elle touche, comme à terre, et le courant d'une rivière l'emporte comme Bowser.",
-    "08-boule-fend": "L'ancien 09, renuméroté. Seuls ses pics du haut dépassent, comme un aileron ; elle pousse une vague devant elle et laisse un sillage qui s'ouvre. Dans le jeu : l'eau ne la ralentit presque pas, elle écrase les Mario qui nagent sur sa route, et le courant ne l'emporte pas, puisqu'elle roule au fond.",
+    "07-boule-flotte": "Un gros quart d'elle est sous l'eau ; elle tourne sur place, et ses pics jettent l'eau derrière elle. Dans le jeu : l'eau la ralentit de moitié, elle écrase les Mario qu'elle touche, comme à terre, et le courant d'une rivière l'emporte comme Bowser.",
+    "08-boule-fend": "Seuls ses pics du haut dépassent, comme un aileron ; elle pousse une vague devant elle et laisse un sillage qui s'ouvre. Dans le jeu : l'eau ne la ralentit presque pas, elle écrase les Mario qui nagent sur sa route, et le courant ne l'emporte pas, puisqu'elle roule au fond.",
+    "09-courant": "Nouveau, dans la même rivière : le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file, presque deux fois plus vite qu'en nageant dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. "
+                  "Le mot sous le titre dit où il en est.",
 }
 
 

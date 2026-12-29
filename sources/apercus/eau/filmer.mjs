@@ -1,6 +1,6 @@
 // Filme une scène de scenes.js dans Chromium, comme le jeu la dessinerait. Lancé par apercus.py :
 //   node sources/apercus/eau/filmer.mjs <scène> <sortie>
-// La sortie reçoit <n>.png, une image par instant, et film.json : { images, pas }.
+// La sortie reçoit <n>.png, une image par instant, et film.json : { images, pas, dits }, dits : ce que l'aperçu écrit à chaque instant.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { extname, join, resolve } from 'node:path';
@@ -23,14 +23,14 @@ async function tourner(navigateur, page) {
     await vue.goto('http://film.test/');
     return vue.evaluate(async ([scene, n, sur]) => {
         const { preparer } = await import('/sources/apercus/eau/scenes.js');
-        const { largeur, hauteur, images: total, pas: ms, dessiner } = await preparer(scene);
+        const { largeur, hauteur, images: total, pas: ms, dessiner, dire = () => '' } = await preparer(scene);
         const canvas = Object.assign(document.querySelector('canvas'), { width: largeur, height: hauteur });
         const ctx = canvas.getContext('2d');
         const images = [];
         for (let i = n; i < total; i += sur) {
             ctx.clearRect(0, 0, largeur, hauteur);
             dessiner(ctx, i * ms);
-            images.push([i, canvas.toDataURL('image/png').split(',')[1]]);
+            images.push([i, canvas.toDataURL('image/png').split(',')[1], dire(i * ms)]);
         }
         return { total, pas: ms, images };
     }, [nom, page, PAGES]);
@@ -40,5 +40,9 @@ const navigateur = await chromium.launch();
 const parts = await Promise.all(Array.from({ length: PAGES }, (_, page) => tourner(navigateur, page)));
 await navigateur.close();
 mkdirSync(sortie, { recursive: true });
-for (const [i, vue] of parts.flatMap(({ images }) => images)) writeFileSync(join(sortie, `${i}.png`), Buffer.from(vue, 'base64'));
-writeFileSync(join(sortie, 'film.json'), JSON.stringify({ images: parts[0].total, pas: parts[0].pas }));
+const dits = [];
+for (const [i, vue, dit] of parts.flatMap(({ images }) => images)) {
+    writeFileSync(join(sortie, `${i}.png`), Buffer.from(vue, 'base64'));
+    dits[i] = dit;
+}
+writeFileSync(join(sortie, 'film.json'), JSON.stringify({ images: parts[0].total, pas: parts[0].pas, dits }));
