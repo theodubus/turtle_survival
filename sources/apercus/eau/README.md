@@ -18,7 +18,7 @@ L'image est l'écran du jeu sur un ordinateur, 1 000 px sur 600, et le lac en pr
 
 ![Bowser entre dans l'eau, nage et en sort, dans les huit directions](03-bowser-nage.gif)
 
-Changé : de dos et de face, il sort de l'eau de 2 px de plus. Les six autres directions ne bougent pas.
+De dos et de face, il sort de l'eau de 2 px de plus qu'au cinquième jet. Les six autres directions n'ont pas bougé.
 
 ## 04 — Mario entre dans l'eau, nage et en sort, dans les huit directions
 
@@ -55,4 +55,40 @@ Seuls ses pics du haut dépassent, comme un aileron ; elle pousse une vague deva
 ![Bowser nage contre le courant, avec lui et en travers](09-courant.gif)
 
 Dans la même rivière, le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file à 110 px par seconde environ, vers le bas comme vers la droite, au lieu de 58 dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. Le mot sous le titre dit où il en est.
+
+## 10 — Proposition A, elle flotte : la boule traverse un grand lac
+
+![Proposition A, elle flotte : la boule traverse un grand lac](10-flotte-grand-lac.gif)
+
+Nouveau. Les aperçus 10 à 15 vont par deux, le même trajet pour chaque proposition, à l'écran du jeu. Sur l'herbe, la boule va à 210 px par seconde, sa vitesse dans le jeu ; les vitesses dans l'eau sont proposées et se régleront. Ici, l'eau la ralentit de moitié, 105 px par seconde : elle met neuf secondes à traverser.
+
+## 11 — Proposition B, elle fend l'eau : la boule traverse un grand lac
+
+![Proposition B, elle fend l'eau : la boule traverse un grand lac](11-fend-grand-lac.gif)
+
+Nouveau. Le même trajet : l'eau la ralentit à peine, 190 px par seconde, et elle traverse en cinq secondes.
+
+## 12 — Proposition A, elle flotte : la boule franchit la rivière, puis revient
+
+![Proposition A, elle flotte : la boule franchit la rivière, puis revient](12-flotte-riviere.gif)
+
+Nouveau. Elle roule droit vers la droite, puis droit vers la gauche : à chaque passage dans l'eau, le courant la déporte, vers le bas à gauche de l'écran, vers le haut à droite.
+
+## 13 — Proposition B, elle fend l'eau : la boule franchit la rivière, puis revient
+
+![Proposition B, elle fend l'eau : la boule franchit la rivière, puis revient](13-fend-riviere.gif)
+
+Nouveau. Le même aller-retour : elle file droit, le courant ne la déporte pas.
+
+## 14 — Proposition A, elle flotte : la boule suit la rivière, puis la remonte
+
+![Proposition A, elle flotte : la boule suit la rivière, puis la remonte](14-flotte-courant.gif)
+
+Nouveau. Elle suit la rivière à 158 px par seconde, puis la remonte aussi longtemps, à 54 seulement : elle ne refait qu'un tiers du chemin, et sort en haut.
+
+## 15 — Proposition B, elle fend l'eau : la boule suit la rivière, puis la remonte
+
+![Proposition B, elle fend l'eau : la boule suit la rivière, puis la remonte](15-fend-courant.gif)
+
+Nouveau. Le même départ, aussi longtemps dans chaque sens : 190 px par seconde avec le courant comme contre lui, donc elle revient d'où elle est partie.
 
