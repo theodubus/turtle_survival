@@ -9,9 +9,9 @@ La première fonctionnalité que l'humain a choisie : l'eau, puis Bowser et les 
 
 B-0028 : les planches sont toutes extraites, et les animations suffisent à l'humain « pour le moment » (D-0206).
 
-B-0015, les tests par mutation, se prépare (T-0127) : la configuration et le brouillon de la demande sont dans `passation/`. Chaque test du jeu passe désormais lancé seul (T-0129) : les chiffres peuvent se remesurer.
+B-0015, les tests par mutation : Stryker est prêt et mesuré (T-0127) ; l'adaptateur protégé qui le branche attend la réponse de l'humain à D-0212.
 
 ## Prochaines étapes
 
 1. L'eau, troisième jet (L-0046) : T-0131, T-0132, dont `court` renommé en `nage` (D-0211@451d4d30), et avec eux T-0133 ; la page refaite entière, à lui montrer. Validé, le lot se relit et se livre.
-2. L-0047, en cours : un sous-agent prépare la demande des tests par mutation (T-0127) ; leur pose (T-0128) attend sa réponse ; le dossier `passation/` se retire à l'intégration.
+2. L-0047, en cours : sa réponse à D-0212, puis la pose et les plafonds (T-0128).

@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Les tests par mutation (B-0015) : `npx stryker run` modifie le jeu exprès, un détail à la fois, et vérifie qu'un test échoue. Tout module de la logique du jeu, un nouveau compris, sous les seuls tests du jeu : ni `settings.js`, des constantes, ni ceux dont les tests lisent des images. `modules`, dans l'adaptateur, désigne les mêmes. `ignorePatterns` ne copie dans le bac à sable que ce que ces tests lisent.",
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.jeu.config.js" },
+  "coverageAnalysis": "perTest",
+  "mutate": ["*.js", "!*.config.js", "!settings.js", "!animations.js", "!flammes.js", "!jets.js"],
+  "ignorePatterns": ["**", "!*.js", "!index.html", "!package.json", "!tests/*.js"],
+  "reporters": ["json", "clear-text"]
+}

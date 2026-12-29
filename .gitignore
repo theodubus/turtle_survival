@@ -13,3 +13,6 @@ node_modules/
 # Les sorties du test de fumée (Playwright)
 /test-results/
 /playwright-report/
+# Les sorties des tests par mutation (Stryker)
+/reports/
+/.stryker-tmp/

@@ -1,36 +1,31 @@
 # turtle_survival
 
-Jeu de survie pour navigateur : une tortue survit à des vagues d'ennemis.
-JavaScript pur, canvas 2D, modules ES servis tels quels, sans dépendance ni
-construction ; publié sur GitHub Pages.
+Jeu pour navigateur : une tortue survit à des vagues d'ennemis. JavaScript
+pur, canvas 2D, modules ES que GitHub Pages sert tels quels, sans dépendance
+ni construction.
 
-**Lancer** : `python3 -m http.server` à la racine, puis http://localhost:8000.
+**Lancer** : `python3 -m http.server` (port 8000).
 
-**Tester** : `npm ci`, puis `npm test` (vitest, jsdom) et `npm run
-test:fumee` (Playwright).
-`tests/preparation.js` bouche ce que jsdom n'a pas (`FontFace`, un contexte
-2D qui compte ses appels) et crée le canvas d'`index.html` ; un test charge
-le jeu par `game.js`.
+**Tester** : `npm ci` ; `npm test` (vitest, jsdom ; `-- --project jeu` : sans
+les images) ; `npm run test:fumee` (Playwright) ; `npx stryker run` (mutation).
+`tests/preparation.js` ajoute à jsdom `FontFace`, un contexte 2D qui compte
+ses appels et le canvas.
 
 **Structure** : `index.html` crée le canvas et charge `game.js`.
 
-- `game.js` : les boucles (menu, transition, partie, mort, fin), le temps, la difficulté ;
-- `settings.js` : les constantes ;
-- `player.js` : la tortue, ses barres, le score, le mode fantôme ;
+- `game.js` : boucles (menu, transition, partie, mort, fin), temps, difficulté ;
+- `settings.js` : constantes ; `utils.js` : temps de jeu, tirages, géométrie ;
+- `player.js` : tortue, barres, score, mode fantôme ; `projecteur.js` : ses projecteurs ;
 - `elements.js` : ennemis, nourriture, étoile, fantôme (apparitions, collisions, flèches) ;
-- `projecteur.js` : les projecteurs du mode fantôme ;
-- `world.js` : le décor ; `canvas.js` : le canvas, le chrono, le score ;
-- `input.js`, `joystick.js` : le clavier, le joystick, la souris ;
-- `menu.js`, `pause.js` : le menu, la pause, leurs boutons ;
-- `utils.js` : le temps de jeu, les tirages, la géométrie ;
-- `animations.js` : jouer une animation par son nom (`assets/bowser`, `dark_bowser`, `mario`) ; `flammes.js` : le feu (`assets/flammes`) ; `jets.js` : le jet d'eau.
+- `world.js` : décor ; `canvas.js` : canvas, chrono, score ;
+- `input.js`, `joystick.js` : clavier, joystick, souris ; `menu.js`, `pause.js` : menu, pause, boutons ;
+- `animations.js` : une animation par son nom (`assets/bowser`, `dark_bowser`, `mario`) ; `flammes.js` : feu (`assets/flammes`) ; `jets.js` : jet d'eau.
 
 **Conventions** :
 
-- la tortue reste au centre, le monde bouge (`world.x`, `world.y`) ; deux
-  repères : une entité est à l'écran en `x - world.x`, un projecteur en
-  `x + world.x` ;
-- `now()` : le temps de jeu, gelé en pause ; les durées s'y mesurent ;
+- la tortue reste au centre : à l'écran, une entité est en `x - world.x`, un
+  projecteur en `x + world.x` ;
+- `now()`, le temps de jeu, gelé en pause, mesure les durées ;
 - les modules s'importent en boucle et agissent au chargement : hors
   `settings.js`, seul `game.js` se charge en premier ;
 - le code se commente en français.
