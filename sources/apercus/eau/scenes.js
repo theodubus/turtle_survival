@@ -17,7 +17,7 @@ const sens = (d) => VERS[d].map((v) => v / Math.hypot(...VERS[d])); // le vecteu
 export const NAGEURS = {
     // nage_entre_et_sort est d'un seul tenant ; la nage y va de 1 280 à 2 880 ms, deux tours entiers de sa brasse. De face, sa gueule pend plus bas que son menton de profil : il s'enfonce moins, pour qu'elle reste hors de l'eau.
     bowser: {
-        dossier: '/assets/bowser', case: [116, 144], sol: 88, enfonce: (d) => ({ b: 24, bg: 26, bd: 26, g: 28, d: 28 })[d] ?? 34, large: 31, force: 30, coup: 400, saute: 100, nage: 58,
+        dossier: '/assets/bowser', case: [116, 144], sol: 88, enfonce: (d) => ({ h: 32, b: 22, bg: 26, bd: 26, g: 28, d: 28 })[d] ?? 34, large: 31, force: 30, coup: 400, saute: 100, nage: 58,
         entree: ['nage_entre_et_sort', 0, 1280], tour: ['nage_entre_et_sort', 1280, 1600], sortie: ['nage_entre_et_sort', 2880, 1300], quitte: 720, touche: 1200, sort: 80, pose: 560,
     },
     // il entre et sort par son saut, dont les 440 ms en l'air commencent à 240 ; de dos, ses mains sont plus hautes : il s'enfonce un peu plus, pour qu'elles restent dans l'eau

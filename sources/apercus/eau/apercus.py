@@ -100,15 +100,15 @@ def ecrire_page(sortie):
 NOTES = {
     "01-surface": "Le motif fait 256 px de côté et recommence toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
     "02-lac": "L'image est l'écran du jeu sur un ordinateur, 1 000 px sur 600, et le lac en prend les quatre cinquièmes en largeur : Bowser y nage treize secondes.",
-    "03-bowser-nage": "Changé : de côté, il s'enfonce de 3 px de moins, 28 au lieu de 31 ; dans les deux diagonales du bas, de 2 px de plus, 26 au lieu de 24. De face et de dos, rien ne change : si « côté bas » voulait aussi dire de face, dis-le.",
-    "04-mario-nage": "Changé : il s'enfonce moins qu'aux deux jets d'avant, 21 px au lieu de 25, et 22 de dos, où ses mains sortiraient de l'eau à 21.",
+    "03-bowser-nage": "Changé : de dos et de face, il sort de l'eau de 2 px de plus. Les six autres directions ne bougent pas.",
+    "04-mario-nage": "Il s'enfonce de 21 px, et de 22 de dos, où ses mains sortiraient de l'eau à 21.",
     "05-riviere": "La rivière descend, tourne et remonte. Bowser y saute à gauche, nage un peu, puis s'arrête au milieu : pendant douze secondes, le courant seul le fait descendre, prendre le virage et remonter. Il nage enfin vers l'autre rive et en sort. "
                   "Le courant va à 54 px par seconde, un peu moins vite que sa nage, 58 ; cette force se réglera avec les autres constantes.",
     "06-formes": "Six familles, le lac arrondi des autres aperçus, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. Le jeu tirera la famille au hasard, puis la forme dans la famille : deux croissants ne se ressemblent pas. "
                  "Ils sont petits ici pour tenir côte à côte ; Bowser, sur l'île, donne l'échelle.",
     "07-boule-flotte": "Un gros quart d'elle est sous l'eau ; elle tourne sur place, et ses pics jettent l'eau derrière elle. Dans le jeu : l'eau la ralentit de moitié, elle écrase les Mario qu'elle touche, comme à terre, et le courant d'une rivière l'emporte comme Bowser.",
     "08-boule-fend": "Seuls ses pics du haut dépassent, comme un aileron ; elle pousse une vague devant elle et laisse un sillage qui s'ouvre. Dans le jeu : l'eau ne la ralentit presque pas, elle écrase les Mario qui nagent sur sa route, et le courant ne l'emporte pas, puisqu'elle roule au fond.",
-    "09-courant": "Nouveau, dans la même rivière : le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file, presque deux fois plus vite qu'en nageant dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. "
+    "09-courant": "Dans la même rivière, le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file à 110 px par seconde environ, vers le bas comme vers la droite, au lieu de 58 dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. "
                   "Le mot sous le titre dit où il en est.",
 }
 
