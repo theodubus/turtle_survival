@@ -31,7 +31,7 @@ describe('Mario, la planche 10 en une feuille et une table (ADR-0009)', () => {
         const apercus = readdirSync(APERCUS).filter((f) => f.endsWith('.gif')).map((f) => f.slice(0, -4)).sort();
         expect(Object.values(table.animations).map((a) => a.apercu)).toEqual(apercus.filter((f) => !['39-un-mario', '40-trois-mario'].includes(f)));
         expect(Object.fromEntries(Object.entries(table.animations).map(([nom, a]) => [nom, Object.keys(a.series)]))).toEqual({
-            debout: HUIT, marche: HUIT, court: HUIT, saute: HUIT, marteau_au_sol: HUIT, marteau_en_hauteur: HUIT, se_met_en_garde: QUATRE, parle: QUATRE, dit_oui: QUATRE,
+            debout: HUIT, marche: HUIT, nage: HUIT, saute: HUIT, marteau_au_sol: HUIT, marteau_en_hauteur: HUIT, se_met_en_garde: QUATRE, parle: QUATRE, dit_oui: QUATRE,
             dit_non: QUATRE, parle_en_l_air: ['g', 'd'], se_renverse: ['g', 'd'], tombe_a_plat_ventre: ['g', 'd'], panique: QUATRE, saute_de_joie: QUATRE, victoire: ['seule'],
             sursaute: HUIT, tombe: QUATRE, fulmine: ['g', 'd'], essouffle: ['g', 'd'], se_cambre: ['g', 'd'], reflechit: ['seule'], tend_l_oreille: ['seule'], pousse: ['seule'],
             marche_courbe: ['seule'], ramasse: ['seule'], boit: ['cafe', 'verre'], electrocute: ['seule'], gonfle: ['seule'], gros_marche: HUIT, gros_crache: HUIT,
@@ -83,11 +83,11 @@ describe('Mario, la planche 10 en une feuille et une table (ADR-0009)', () => {
 });
 
 describe('la place de Mario au sol', () => {
-    it('a les pieds au point au sol au début de chaque animation, le milieu du corps au-dessus ; il quitte le sol en courant et en tombant', () => {
+    it('a les pieds au point au sol au début de chaque animation, le milieu du corps au-dessus ; il quitte le sol en nageant et en tombant', () => {
         for (const [nom, serie] of series.filter(([n]) => n !== 'goutte_d_eau')) {
             const quoi = `${nom} ${serie}`;
             const p = poseA(table, nom, serie, 0);
-            expect(p.y + p.hauteur, quoi).toBeGreaterThanOrEqual(['court', 'tombe'].includes(nom) ? -2 : 0);
+            expect(p.y + p.hauteur, quoi).toBeGreaterThanOrEqual(['nage', 'tombe'].includes(nom) ? -2 : 0);
             expect(p.y + p.hauteur, quoi).toBeLessThanOrEqual(0);
             expect(Math.abs(p.x + p.largeur / 2), quoi).toBeLessThanOrEqual(5);
             // seul le marteau, qui frappe devant lui, descend plus bas que ses pieds
@@ -154,8 +154,8 @@ describe('Mario, ce que ses aperçus gardent de la planche', () => {
         }
     });
 
-    it('une marche ou une course ne rejoue pas la même image au raccord', () => {
-        const pas = jouees.filter(({ nom }) => /marche|court/.test(nom));
+    it('une marche ou une nage ne rejoue pas la même image au raccord', () => {
+        const pas = jouees.filter(({ nom }) => /marche|nage/.test(nom));
         expect(pas).toHaveLength(33);
         expect(pas.filter(({ suite }) => suite[0] === suite.at(-1)).map(({ nom }) => nom)).toEqual([]);
     });

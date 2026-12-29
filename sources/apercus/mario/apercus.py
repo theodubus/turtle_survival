@@ -109,7 +109,7 @@ BOUCLE = "rien ; la fin, deux images en boucle, se tient aussi longtemps qu'on v
 GROUPES = [("Mario", "", [
     ("debout", "Debout, dans les huit directions (une image chacune)", "boucle", par(HUIT, debout), "il est immobile"),
     ("marche", "Marche, dans les huit directions", "boucle", par(HUIT, lambda d: S("marche", d)), "rien"),
-    ("court", "Court, dans les huit directions", "boucle", par(HUIT, lambda d: S("court", d, 1, 12)), "rien", 70),   # la 13e image est la 1re : au raccord, elle ferait un accroc
+    ("nage", "Nage, dans les huit directions", "boucle", par(HUIT, lambda d: S("nage", d, 1, 12)), "rien", 70),   # la 13e image est la 1re : au raccord, elle ferait un accroc
     ("saute", "Saute, un poing en l'air, dans les huit directions", "action",
      par(HUIT, lambda d: saut(d, S("saute_monte", d)[0], S("saute_retombe", d)[0])),
      "deux images seulement, il monte puis il retombe ; la hauteur du saut est ajoutée", SAUT),
@@ -188,7 +188,7 @@ def dessiner(chemin, forme, titre, mode, seqs, rythme):
             return
 
 
-DIRECTE, PAS = 0.2, 0.45   # la part de sa silhouette qui change : jusqu'à DIRECTE, c'est au plus ce que fait sa marche en partant ; jusqu'à PAS, sa course
+DIRECTE, PAS = 0.2, 0.45   # la part de sa silhouette qui change : jusqu'à DIRECTE, c'est au plus ce que fait sa marche en partant ; jusqu'à PAS, sa nage
 
 
 def changement(a, b):

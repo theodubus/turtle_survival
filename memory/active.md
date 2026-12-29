@@ -5,15 +5,15 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-L'ordre que l'humain a fixé (D-0204) : la fusion de Mario, la mise à jour du socle, puis seulement la suite.
+La première fonctionnalité que l'humain a choisie : l'eau, puis Bowser et les Mario qui y nagent (B-0051, D-0207@3099694c). Le cinquième jet de L-0046, avec ses retours (D-0215@79830724), est sur `proto/eau` : il doit le juger, et choisir la boule entre les aperçus 07 et 08. Le code est dans la pull request 82.
 
-Le socle 0.7.0 est approuvé (D-0205), dans la pull request 81, que la session d'avant fusionne une fois sa CI verte.
+La nage de Mario s'appelle `nage` (D-0211@451d4d30), et ses trois tests sont validés (D-0213@661f1069).
 
-B-0028 : les planches sont toutes extraites, et les animations suffisent à l'humain « pour le moment » (D-0206). Neuf idées de fonctionnalités lui sont données : il choisit par laquelle commencer (T-0126).
+B-0028 : les planches sont toutes extraites, et les animations suffisent à l'humain « pour le moment » (D-0206).
 
-B-0015, les tests par mutation, se prépare (T-0127) : la configuration et le brouillon de la demande sont dans `passation/`. Seize tests du jeu dépendent de leur ordre et faussent les chiffres : les reprendre d'abord (T-0129).
+B-0015, les tests par mutation : l'adaptateur et le workflow validés (D-0212) sont posés, les plafonds à mesurer (T-0128).
 
 ## Prochaines étapes
 
-1. T-0126 : l'humain dit par quelle fonctionnalité commencer. Rien d'autre ne commence en JA-0003 avant sa réponse, sauf B-0015.
-2. T-0129, puis la demande des tests par mutation (T-0127) et leur pose (T-0128) ; le dossier `passation/` se retire à l'intégration.
+1. L'eau, cinquième jet (L-0046) : ses retours, ou sa validation. Validé, le lot se livre, puis l'entrée de l'eau dans le jeu se découpe (B-0051).
+2. L-0047 : la pull request 82 fusionnée et le balayage lancé à la main sur GitHub, recopier les plafonds qu'il imprime sous `[mutation.caps]` (T-0128).

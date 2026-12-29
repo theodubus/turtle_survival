@@ -19,9 +19,9 @@ Vers la pose debout : 🟢 directement ; 🟡 d'un coup ; 🔴 rien ne l'y relie
 - il manque : rien
 - pose debout : 🟢
 
-### 03 — Court, dans les huit directions
+### 03 — Nage, dans les huit directions
 
-![Court, dans les huit directions](03-court.gif)
+![Nage, dans les huit directions](03-nage.gif)
 
 - il manque : rien
 - pose debout : 🟡
@@ -295,7 +295,7 @@ Vers la pose debout : 🟢 directement ; 🟡 d'un coup ; 🔴 rien ne l'y relie
 Faits par `apercus.py`, la lance d'eau par `imposants.py`, les duels par `face_a_bowser.py`. Les animations de Mario sont dans `assets/mario`, où `recette.py` les range ;
 celle de la lance (38) y est Mario sans sa lance, que le jeu calcule (`jets.js`) ; de face et de trois quarts face, il garde l'eau de 31, qui lui cache la bouche. Les duels, des scènes, n'y sont pas.
 
-**Dans les huit directions** : 01 debout ; 02 marche ; 03 court ; 04 saute ; 05 marteau au sol ; 06 marteau en hauteur ; 17 sursaute ; 30 gros marche ; 31 gros crache ; 32 goutte d'eau ; 33 carapace marche ; 34 carapace saute ; 35 carapace rentre ; 38 crache une lance d'eau.
+**Dans les huit directions** : 01 debout ; 02 marche ; 03 nage ; 04 saute ; 05 marteau au sol ; 06 marteau en hauteur ; 17 sursaute ; 30 gros marche ; 31 gros crache ; 32 goutte d'eau ; 33 carapace marche ; 34 carapace saute ; 35 carapace rentre ; 38 crache une lance d'eau.
 
 - **La pose debout** : 🟢 l'action en part, ou y revient, directement ; 🟡 d'un coup, en une image ; 🔴 rien sur la planche ne l'y relie. L'aperçu met la
   pose debout avant et après, quand l'action s'y prête.

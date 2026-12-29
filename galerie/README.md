@@ -123,7 +123,7 @@ Les [scènes](../scenes/README.md) montrent ces animations qui s'enchaînent, co
 
 - [`debout`](../sources/apercus/mario/01-debout.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : debout, dans les huit directions (une image chacune)
 - [`marche`](../sources/apercus/mario/02-marche.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : marche, dans les huit directions
-- [`court`](../sources/apercus/mario/03-court.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : court, dans les huit directions
+- [`nage`](../sources/apercus/mario/03-nage.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : nage, dans les huit directions
 - [`saute`](../sources/apercus/mario/04-saute.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : saute, un poing en l'air, dans les huit directions
 - [`marteau_au_sol`](../sources/apercus/mario/05-marteau-au-sol.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : coup de marteau au sol, dans les huit directions
 - [`marteau_en_hauteur`](../sources/apercus/mario/06-marteau-en-hauteur.gif) · `h`, `hd`, `d`, `bd`, `b`, `bg`, `g`, `hg` : coup de marteau en hauteur, dans les huit directions

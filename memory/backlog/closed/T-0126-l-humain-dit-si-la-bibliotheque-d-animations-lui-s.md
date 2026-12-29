@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0126 — L'humain dit si la bibliothèque d'animations lui suffit, et par quelle fonctionnalité commencer
 
-> statut : ouvert · origine : J-2026-12-28-AL · besoin : B-0028 · pour : humain · après : T-0115, T-0125 · lu : backlog@e82da37c
+> statut : fait · origine : J-2026-12-28-AL · besoin : B-0028 · pour : humain · après : T-0115, T-0125 · lu : backlog@e82da37c · ref : D-0207
 
 Première suggestion de la troisième revue de cap (J-2026-12-28-AK), retenue par l'humain (D-0203). Une fois Mario fini, l'agent lui donne, dans la conversation, une courte liste de ses propres idées, et rien d'autre ne commence en JA-0003 avant sa réponse, sauf B-0015@1e710c15 :
 
@@ -23,6 +23,8 @@ Le 29 décembre, il a dit que les animations lui suffisent « pour le moment »,
 8. **Dark Bowser** (grosse, après le feu) : un boss de temps en temps, les vagues arrêtées ;
 9. **le classement** (petite) : les meilleures parties gardées sur l'appareil, derrière le bouton Leaderboard (B-0025) ; il ne dépend de rien.
 
+Il choisit l'eau, puis la nage, qui n'était pas dans la liste (D-0207@3099694c) : c'est B-0051. Les neuf idées restent ici, pour la suite.
+
 ## Fait quand
 
-- [ ] l'humain a dit, dans la conversation, si la bibliothèque lui suffit et par quoi commencer, sa réponse consignée en séance
+- [x] l'humain a dit, dans la conversation, si la bibliothèque lui suffit et par quoi commencer, sa réponse consignée en séance

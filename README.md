@@ -43,6 +43,7 @@ npm ci
 npm test              # vitest, sous jsdom
 npx playwright install chromium   # une fois : le navigateur du test de fumée
 npm run test:fumee    # une partie de cinq secondes dans Chromium (Playwright)
+npx stryker run       # tests par mutation, longs : le jeu modifié exprès, un test doit échouer (Stryker)
 ```
 
 <div align="right" style="display: flex">

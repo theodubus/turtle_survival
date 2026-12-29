@@ -1,12 +1,11 @@
 import { defineConfig } from 'vitest/config';
+import jeu, { commun, images } from './vitest.jeu.config.js';
 
-// Les tests tournent sous jsdom. Le fichier de préparation pose, avant chaque
-// fichier de test, ce que jsdom n'a pas (les deux bouchons) et le canvas
-// qu'`index.html` crée avant de charger le jeu.
+// `npx vitest run` lance les deux projets, donc tous les tests ;
+// `--project jeu` ne lance que ceux du jeu, en quelques secondes, et
+// `--project images` que ceux qui lisent des images.
 export default defineConfig({
     test: {
-        environment: 'jsdom',
-        setupFiles: ['./tests/preparation.js'],
-        include: ['tests/**/*.test.js'],
+        projects: [jeu, { test: { ...commun, name: 'images', include: images } }],
     },
 });

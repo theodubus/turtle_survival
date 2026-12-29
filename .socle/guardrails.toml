@@ -144,3 +144,14 @@ spec_paths = ["memory/decisions/**"]
 # hebdomadaire l'imprime, à recopier) ;
 # un plafond non nul écrit sans sa raison de mesure assouplit le cliquet.
 # "src/lib.rs" = { max = 0 }
+"canvas.js" = { pending = true }
+"elements.js" = { pending = true }
+"game.js" = { pending = true }
+"input.js" = { pending = true }
+"joystick.js" = { pending = true }
+"menu.js" = { pending = true }
+"pause.js" = { pending = true }
+"player.js" = { pending = true }
+"projecteur.js" = { pending = true }
+"utils.js" = { pending = true }
+"world.js" = { pending = true }

@@ -1,10 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 // `settings.js` est le seul module qui se charge avant `game.js` (ADR-0001).
 import { getSettings } from '../settings.js';
-import { avancer, chargerPartieVide, lancerPartie } from './partie.js';
+import { avancer, chargerPartieVide, enPartie, lancerPartie } from './partie.js';
 
 // Les tests de ce fichier se suivent sur une même partie, dans l'ordre :
 // le menu, le lancement, puis le temps de jeu, la difficulté et la pause.
+// Chacun passe aussi lancé seul : ceux qui ont besoin d'une partie la lancent.
 let jeu;
 let pause;
 let joueur;
@@ -54,6 +55,8 @@ describe('le lancement', () => {
 });
 
 describe('le temps de jeu', () => {
+    beforeAll(() => enPartie(jeu));
+
     test("avance avec l'horloge, image après image", () => {
         const debut = jeu.timerTime;
         avancer(1000);
@@ -109,6 +112,8 @@ describe('le temps de jeu', () => {
 });
 
 describe('la difficulté', () => {
+    beforeAll(() => enPartie(jeu));
+
     test('suit la logistique des réglages : logit(d) = logit(d0) + taux × t', () => {
         for (let i = 0; i < 4; i++) {
             avancer(2500);
@@ -148,6 +153,8 @@ describe('la difficulté', () => {
 // La partie de ces tests n'a pas de vague : qu'aucun ennemi d'une vague ne
 // naisse pendant la pause s'affirme avec les vagues (`elements.test.js`).
 describe('la pause', () => {
+    beforeAll(() => enPartie(jeu));
+
     test('pauseGame arrête le temps de jeu ; unpauseGame le reprend sans compter la pause', () => {
         const debut = jeu.timerTime;
         pause.pauseGame();
