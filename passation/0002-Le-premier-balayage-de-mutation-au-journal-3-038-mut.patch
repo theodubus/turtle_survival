@@ -1,0 +1,63 @@
+From eff971f546de009554d8825d2e914dab84af46c3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 00:02:01 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?Le=20premier=20balayage=20de=20mutation=20a?=
+ =?UTF-8?q?u=20journal=20:=203=20038=20mutants,=20et=20seize=20tests=20d?=
+ =?UTF-8?q?=C3=A9pendants=20des=20pr=C3=A9c=C3=A9dents=20qui=20faussent=20?=
+ =?UTF-8?q?un=20quart=20des=20tu=C3=A9s=20(T-0127)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+La configuration de Stryker dit pourquoi un test doit passer seul. La demande
+de l'adaptateur attend la mise à jour du socle.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01RKTYZvwV6SahQxwEgQUK93
+Socle-Agent: claude-code
+Socle-Hooks: SessionStart=2 PreToolUse=256 Stop=12
+Socle-Hooks-Since-Commit: PreToolUse=70
+---
+ memory/journal/2026-12-11.md | 16 ++++++++++++++++
+ stryker.config.json          |  2 +-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/memory/journal/2026-12-11.md b/memory/journal/2026-12-11.md
+index daf482f..32001e8 100644
+--- a/memory/journal/2026-12-11.md
++++ b/memory/journal/2026-12-11.md
+@@ -520,3 +520,19 @@ Selon la consigne de L-0045. Les scripts de `proto/mario` sont copiés, non fusi
+ Le calcul est passé de 3,5 à 1,6 ms par jet, en sautant les pixels que l’eau ne peut pas toucher, à pixels égaux. Treize fautes injectées dans `jets.js` (cadence, écume, bouche, queue, graine, portée, angle, étoile, ordre, lissage, et trois sur ces pixels sautés) : chacune fait échouer un test.
+ 
+ `hasard`, de `flammes.js`, est exporté pour cela. `verifier.py` ne regarde plus les teintes de la lance, le test le fait. Le bouchon des tests, `tests/preparation.js`, a `createImageData` en plus.
++
++## J-2026-12-29-A — T-0127 : Stryker prêt sur la logique du jeu, les tests en deux projets ; seize tests qui dépendent des précédents faussent un quart des mutants tués ; la demande attend la mise à jour du socle
++
++Stryker 10.3.0, dépendance de développement sous licence Apache 2.0 (F-0006@0b4ad69a tient), avec sa configuration sur les onze modules ; les tests en deux projets de vitest, `jeu` (252) et `images` (443). `npx vitest run` lance les 695 mêmes, comparés nom à nom avant et après. `docs/adaptateur-propose.toml` attend sa demande, non posée : l'humain veut la mise à jour du socle d'abord, et les empreintes en dépendent. L'installeur essayé sur une copie jetable, avec `--adapter`, ne pose pas d'adaptateur Python (C-0007@028bcd81) ; il ajoute à `AGENTS.md` 218 octets, qui y tiennent.
++
++**Les chiffres**, un module à la fois, quatre processus, 42 min 54 en tout : 3 038 mutants, 1 975 tués, 843 survivants, 191 jamais couverts, 26 expirés, 3 en erreur. D'un seul coup, à trois processus sur la machine partagée, le balayage a été coupé à une heure, sans rapport ; le workflow de l'installeur 0.6.0 en accorde 350 minutes. `npx stryker run` d'une traite reste à voir aller au bout.
++
++**Le défaut trouvé** : 493 des 1 975 tués, un quart, ne le sont que par des tests qui échouent aussi seuls, sans mutant. Stryker ne lance que les tests qui passent par la ligne modifiée, et seize tests supposent que ceux d'avant dans leur fichier ont tourné. Son lanceur vitest ne sait pas faire autrement : `coverageAnalysis: all` rend les mêmes chiffres sur `pause.js`. Toute la suite relancée à chaque mutant de `pause.js` (lanceur `command`, 6 min 02 au lieu de 1 min 38) : 77 tués au lieu de 107 ; 30 des 59 douteux survivent, les 119 autres mutants ne changent pas. Des plafonds mesurés avant de rendre ces tests indépendants seraient trop bas.
++
++Les seize :
++
++- `tests/game.test.js`, neuf : tout « le temps de jeu », « la difficulté > croît… », et trois de « la pause » (pauseGame, l'absence de plus de deux secondes, l'absence plus courte) ;
++- `tests/elements.test.js`, cinq : « trop loin, disparaît » du fantôme, des étoiles et de la nourriture, « resetStar retire les étoiles », « getWaveEnemy lance une vague » ;
++- `tests/redimensionnement.test.js`, deux : « après un redimensionnement, les ennemis naissent hors de l'écran », « Reload suit la taille de la fenêtre ».
++
++**Écarté** : `ignoreStatic`. Les 826 mutants statiques sont aussi couverts par des tests ; l'option ne les tait pas, elle les juge sous ces seuls tests, donc à tort ici : `canvas.js` passe de 17 à 64 tués, `world.js` de 15 à 47, par le seul test « Reload… ». Le gain (canvas 152 → 28 s, utils 83 → 54, world 121 → 34) ne le vaut pas.
+diff --git a/stryker.config.json b/stryker.config.json
+index f347f3c..9ec2486 100644
+--- a/stryker.config.json
++++ b/stryker.config.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+-  "_comment": "Les tests par mutation (B-0015) : `npx stryker run` modifie le jeu exprès, un détail à la fois, et vérifie qu'un test échoue. Seuls les onze modules de la logique du jeu, sous les seuls tests du jeu. `ignorePatterns` ne copie dans le bac à sable que ce que ces tests lisent.",
++  "_comment": "Les tests par mutation (B-0015) : `npx stryker run` modifie le jeu exprès, un détail à la fois, et vérifie qu'un test échoue. Seuls les onze modules de la logique du jeu, sous les seuls tests du jeu. `ignorePatterns` ne copie dans le bac à sable que ce que ces tests lisent. Stryker ne relance que les tests qui passent par la ligne modifiée (`perTest`, la seule voie de son lanceur vitest) : un test qui suppose que ceux d'avant ont tourné échoue seul, et tue un mutant à tort.",
+   "testRunner": "vitest",
+   "vitest": { "configFile": "vitest.jeu.config.js" },
+   "coverageAnalysis": "perTest",
+-- 
+2.43.0
+
