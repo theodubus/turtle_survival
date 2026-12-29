@@ -276,7 +276,7 @@ describe('les étoiles', () => {
         expect(compter('star')).toBe(1);
     });
 
-    test("en mode fantôme, l'étoile posée à l'entrée prend une place du plafond", () => {
+    test("une étoile posée à l'entrée du mode fantôme prend une place du plafond", () => {
         joueur.activateGhost();
         try {
             // Les projecteurs ne doivent pas faire sortir la tortue du mode.
