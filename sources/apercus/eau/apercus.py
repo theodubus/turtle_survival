@@ -92,7 +92,7 @@ def ecrire_page(sortie):
 
 
 NOTES = {
-    "01-surface": "Le motif fait 256 px de côté, deux fois plus qu'au premier jet, pour qu'un grand lac ne le montre pas répété ; il recommence toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
+    "01-surface": "Le motif fait 256 px de côté, deux fois plus qu'au premier jet, pour qu'un grand lac le montre moins de fois ; il recommence toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
     "02-lac": "L'image est l'écran du jeu sur un ordinateur, 1 000 px sur 600, et le lac en prend les quatre cinquièmes en largeur : Bowser y nage treize secondes. Il peut être plus grand encore. "
               "La forme est tirée au hasard : chaque lac peut avoir la sienne.",
     "03-bowser-nage": "La caméra le suit, comme dans le jeu. Il nage deux fois plus longtemps qu'au premier jet, et s'élance pour sortir quand son corps touche la rive, plus avant. Son saut et sa brasse sont ceux déjà validés, au même rythme. Sous la surface, son corps se voit bleui, à travers l'eau ; "
