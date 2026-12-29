@@ -218,11 +218,11 @@ export function dansLeCourant(eau) {
 
 // Bowser, puis Mario derrière lui : chacun entre à gauche par la plage, nage en travers du chenal, qui le déporte, et ressort ; plus loin, il passe la même rivière à pied, au gué.
 const passerAuGue = (nageur, eau, hauteurs, tours) => laBonne(hauteurs.flatMap((y) => tours.map((n) => [y, n])), ([y, n]) =>
-    traversee(nageur, eau, { depart: [-40, y], caps: 'd', tours: n, puis: [['d', (x) => x > 340], ['bd', (x, ici) => ici > 250], ['d', (x) => x > 840]] }));
+    traversee(nageur, eau, { depart: [-40, y], caps: 'd', tours: n, puis: [['d', (x) => x > 340], ['bd', (x, ici) => ici > 250], ['d', (x) => x > (nageur === NAGEURS.mario ? 815 : 885)]] })); // Mario s'arrête derrière lui
 export const auGue = (eau) => [passerAuGue(NAGEURS.bowser, eau, suite(120, 260, 2), [0.5, 1]), passerAuGue(NAGEURS.mario, eau, suite(190, 260, 2), [0.25, 0.5, 0.75, 1])];
 
 // Le grand lac, traversé d'un bord à l'autre : l'anse à pied, longtemps, puis le large à la nage, et la rive raide.
-const passerLeLac = (nageur, eau, hauteurs) => laBonne(hauteurs.flatMap((y) => suite(3, 6, nageur.brasse).map((n) => [y, n])), ([y, n]) => traversee(nageur, eau, { depart: [eau.x0 - 30, y], caps: 'd', tours: n }));
+const passerLeLac = (nageur, eau, hauteurs) => laBonne(hauteurs.flatMap((y) => suite(3, 6, nageur.brasse).map((n) => [y, n])), ([y, n]) => traversee(nageur, eau, { depart: [eau.x0 - 30, y], caps: 'd', tours: n, puis: [['d', (x) => x > (nageur === NAGEURS.mario ? 400 : 460)]] }));
 export const dansLeGrandLac = (eau) => [passerLeLac(NAGEURS.bowser, eau, suite(94, 110, 1)), passerLeLac(NAGEURS.mario, eau, suite(80, 95, 1))];
 
 // Le sol, puis l'eau, le point (gauche, haut) du monde au coin de l'image.

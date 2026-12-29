@@ -116,8 +116,28 @@ function creuser({ x0, y0, largeur, hauteur, dedans, coursEn, courantEn, fondsDe
     const en = (tableau) => (x, y) => vaut(tableau, Math.round(x) - x0, Math.round(y) - y0) > 0;
     const loin = loinDuBord(mouille, largeur, hauteur);
     const fonds = fondsDe({ mouille, loin, largeur, hauteur }).map((fond, o) => (mouille[o] ? Math.min(fond, loin[o] - PLAGE) : -PRES));
+    sansPoches(fonds, largeur);
     const aLaRive = (x, y) => Math.max(0, vaut(profondeur, Math.round(x) - x0, Math.round(y) - y0)); // la distance à la rive, PRES au plus, 0 hors de l'eau
     return { x0, y0, largeur, hauteur, creux, terre, profondeur, fonds, coursEn, courantEn, aLaRive, dansLEau: en(mouille), dansLeCreux: en(creux), enProfond: en(fonds) };
+}
+
+// Une poche d'eau profonde qui n'atteint pas le premier palier de SOMBRES ne se verrait pas : on y nagerait dans une eau claire. Elle devient peu profonde.
+const VISIBLE = 7; // px de fond
+function sansPoches(fonds, largeur) {
+    const vu = new Uint8Array(fonds.length);
+    for (let o = 0; o < fonds.length; o++) {
+        if (vu[o] || fonds[o] <= 0) continue;
+        const poche = [o];
+        vu[o] = 1;
+        let plusFond = 0;
+        for (let k = 0; k < poche.length; k++) { // elle s'allonge tant qu'elle a des voisins
+            const p = poche[k];
+            plusFond = Math.max(plusFond, fonds[p]);
+            const x = p % largeur;
+            for (const q of [x ? p - 1 : -1, x < largeur - 1 ? p + 1 : -1, p - largeur, p + largeur]) if (q >= 0 && q < fonds.length && !vu[q] && fonds[q] > 0) { vu[q] = 1; poche.push(q); }
+        }
+        if (plusFond < VISIBLE) for (const p of poche) fonds[p] = -4;
+    }
 }
 
 // La distance de chaque pixel de l'eau à la rive, en px, à peu près : deux passages, de proche en proche. Le bord du cadre n'est pas une rive.
@@ -303,9 +323,9 @@ export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0, gues }
     });
     const plus = tourne.slice(40, -40).reduce((m, v) => Math.max(m, Math.abs(v)), 1e-6);
     // le chenal en chaque point : son milieu, compté de travers, sa demi-largeur, moins que 0 à un gué, et son fond, en px
-    const passages = []; // là où elle cesse de tourner d'un côté pour tourner de l'autre
+    const passages = []; // là où elle cesse de tourner d'un côté pour tourner de l'autre ; ses bouts ne se jugent pas, il leur manque des voisins
     let cote = 0;
-    tourne.forEach((v, i) => { if (Math.abs(v) < 1e-6) return; if (cote && Math.sign(v) !== cote) passages.push(i); cote = Math.sign(v); });
+    tourne.forEach((v, i) => { if (Math.abs(v) < 1e-6 || i < 31 || i > tourne.length - 32) return; if (cote && Math.sign(v) !== cote) passages.push(i); cote = Math.sign(v); });
     const gue = passages.map((_, n) => gues?.[n] ?? hasard(graine, 60 + n) < 1 / 3);
     const chenal = tourne.map((_, i) => {
         const retard = borner(i - Math.round(0.4 * demi), 0, tourne.length - 1);
@@ -359,7 +379,7 @@ function teinteDuBord(profondeur, x, y, temps, large) {
 }
 
 // La même teinte dans l'eau profonde, à `fond` px dedans : plus sombre par paliers, ses mailles plus discrètes.
-const SOMBRES = [[7, { plein: 'fond', bord: 'fond' }], [15, { plein: 'mi', fond: 'mi', bord: 'mi', ligne: 'bord', pale: 'ligne' }], [Infinity, { plein: 'profond', fond: 'gouffre', bord: 'profond', ligne: 'reflet', pale: 'fond' }]];
+const SOMBRES = [[VISIBLE, { plein: 'fond', bord: 'fond' }], [15, { plein: 'mi', fond: 'mi', bord: 'mi', ligne: 'bord', pale: 'ligne' }], [Infinity, { plein: 'profond', fond: 'gouffre', bord: 'profond', ligne: 'reflet', pale: 'fond' }]];
 export const auFond = (teinte, fond) => (fond <= 0 ? teinte : SOMBRES.find(([jusqu]) => fond < jusqu)[1][teinte] ?? teinte);
 
 // Les pixels d'un lac ou d'une rivière à un instant : { x, y, largeur, hauteur, pixels }, le coin compté depuis son (0, 0) ; hors de l'eau et de sa rive, rien.

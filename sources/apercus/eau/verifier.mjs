@@ -76,6 +76,27 @@ function terresDe({ creux, largeur, hauteur }) {
     return [...creux.keys()].filter((o) => !creux[o] && !vu[o] && [o - 1, o + 1, o - largeur, o + largeur].some((q) => creux[q])).map((o) => [o % largeur, Math.floor(o / largeur)]);
 }
 
+// l'eau profonde se voit partout où elle est : chacun de ses morceaux atteint le premier palier sombre, et le large est plus sombre que l'eau où l'on a pied
+function profondVisible(qui, { fonds, profondeur, largeur }, vue) {
+    const vu = new Uint8Array(fonds.length);
+    for (let o = 0; o < fonds.length; o++) {
+        if (vu[o] || fonds[o] <= 0) continue;
+        const [pile, taille] = [[o], [0, 0]]; // ses points, son plus grand fond
+        vu[o] = 1;
+        while (pile.length) {
+            const p = pile.pop();
+            taille[0]++;
+            taille[1] = Math.max(taille[1], fonds[p]);
+            for (const q of [p % largeur ? p - 1 : -1, (p + 1) % largeur ? p + 1 : -1, p - largeur, p + largeur]) if (q >= 0 && q < fonds.length && !vu[q] && fonds[q] > 0) { vu[q] = 1; pile.push(q); }
+        }
+        dire(taille[1] >= 7, `${qui} : une poche profonde ne se voit pas, ${taille[0]} points, ${taille[1].toFixed(1)} px de fond`);
+    }
+    if (!vue) return;
+    const clair = (lesquels) => { let [n, s] = [0, 0]; for (let o = 0; o < fonds.length; o++) if (profondeur[o] >= 16 && lesquels(fonds[o])) { n++; s += vue[4 * o] + vue[4 * o + 1] + vue[4 * o + 2]; } return s / n; };
+    const ecart = clair((f) => f < -4) - clair((f) => f > 15);
+    dire(ecart > 80, `${qui} : l'eau profonde n'est plus sombre que de ${ecart.toFixed(0)}`);
+}
+
 // la part d'une étendue d'eau qui est profonde
 const partProfonde = (eau) => eau.fonds.reduce((n, f) => n + (f > 0 ? 1 : 0), 0) / eau.profondeur.reduce((n, p) => n + (p ? 1 : 0), 0);
 
@@ -137,7 +158,9 @@ PARTIES.fonds = () => {
         const fautif = [...eau.fonds.keys()].filter((o) => eau.fonds[o] > 0 && eau.profondeur[o] < 7);
         dire(fautif.length === 0, `${qui} est profond contre la rive en ${fautif.length} points`);
         dire(partProfonde(eau) > 0.25 && partProfonde(eau) < 0.6, `${qui} est profond à ${(100 * partProfonde(eau)).toFixed(0)} %`);
-        dire(differents(eauA(eau, 400, PAS).pixels, eauA(eau, 400 + boucle, PAS).pixels) === 0, `${qui} aux deux eaux ne boucle pas`);
+        const vue = eauA(eau, 400, PAS).pixels;
+        dire(differents(vue, eauA(eau, 400 + boucle, PAS).pixels) === 0, `${qui} aux deux eaux ne boucle pas`);
+        profondVisible(qui, eau, vue);
     }
 
     // la rivière, coupée en travers tous les 10 px : [de, à], les bords du profond, comptés depuis le milieu, à droite du courant en plus ; rive : ceux de l'eau. Dans le creux d'un virage, le profond serre la rive extérieure, et une plage lui fait face ; entre deux virages, il est
@@ -165,6 +188,7 @@ PARTIES.fonds = () => {
         const petite = { largeur: 500, hauteur: 300, cours: meandre({ x: 112, y: 150, angle: (62 * Math.PI) / 180, tour: 600, avant: 350, apres: 750 }), demi: 50 }; // la même, deux fois plus petite : elle se calcule plus vite
         for (let graine = 0; graine < 12; graine++) {
             const eau = creerRiviere({ ...petite, graine });
+            profondVisible(`la petite rivière, graine ${graine}`, eau);
             for (const i of [350, 650]) { const [x, y] = petite.cours[i]; tous++; let profond = false; for (let k = -20; k <= 20; k++) profond ||= eau.enProfond(x + k, y); if (!profond) gues++; }
         }
         dire(gues >= 3 && gues <= tous / 2, `${gues} gués sur ${tous} passages`);
@@ -198,7 +222,9 @@ PARTIES.lacs = () => {
 
     for (const famille of Object.keys(FAMILLES)) {
         for (let graine = 0; graine < 10; graine++) {
-            const { creux, largeur, hauteur } = creerLacDe(famille, { rayon: 148, graine });
+            const lac = creerLacDe(famille, { rayon: 148, graine });
+            const { creux, largeur, hauteur } = lac;
+            profondVisible(`un lac « ${famille} », graine ${graine}`, lac);
             const [eaux, terres] = [taches((o) => creux[o], largeur, hauteur), taches((o) => !creux[o], largeur, hauteur)];
             dire(eaux === 1 && terres === (famille === 'ile' ? 2 : 1), `un lac « ${famille} », graine ${graine} : ${eaux} morceaux d'eau, ${terres} de terre`);
             dire(![...creux.keys()].some((o) => creux[o] && (o < largeur || o >= largeur * (hauteur - 1) || o % largeur === 0 || o % largeur === largeur - 1)), `un lac « ${famille} », graine ${graine}, déborde de son cadre`);
@@ -364,6 +390,14 @@ PARTIES.boule = () => {
             const [dx, dy] = VERS[trajet.cap(t)].map((v) => (v / Math.hypot(...VERS[trajet.cap(t)])) * BOULE[fond].vite * 0.02);
             const [cx, cy] = fond === 'profond' && eau.courantEn ? eau.courantEn(...ici).map((v) => v * 0.02) : [0, 0];
             dire(Math.hypot(la[0] - ici[0] - dx - cx, la[1] - ici[1] - dy - cy) < 0.2, `la boule, ${ou} : à ${t} ms, sa vitesse n'est pas la bonne`);
+        }
+        // chaque fois qu'elle flotte, c'est dans une eau qui se voit profonde
+        for (let t = 0; t <= trajet.duree;) {
+            let plusFond = -99;
+            const debut = t;
+            for (; t <= trajet.duree && trajet.fond(t) === 'profond'; t += 10) { const [x, y] = trajet.ou(t).map(Math.round); plusFond = Math.max(plusFond, eau.fonds[(y - eau.y0) * eau.largeur + x - eau.x0]); }
+            if (t > debut) dire(plusFond >= 7, `la boule, ${ou} : à ${debut} ms, elle flotte en eau claire`);
+            else t += 10;
         }
         dire(vus.size === 3 && trajet.eclats.length >= 4, `la boule, ${ou} : elle ne passe que par ${[...vus].join(', ')}`);
     }

@@ -10,7 +10,7 @@ ADR-0017@2e10445f reste : l'eau se calcule au pixel, et un nageur garde ses pose
 
 ## Décision
 
-- **Un lac** (`fondDuLac`, dans `eau.js`) a le fond d'une toile tendue sur ses rives et creusée partout par le même poids (∆h = -1). Il descend vite contre une pointe ou une rive droite, doucement au fond d'une anse, au bout d'un bras et dans un passage étroit, sans réglage par forme. Un côté descend plus vite que l'autre, et l'eau reste basse autour d'une île. L'eau profonde prend une part choisie du lac, de 36 à 56 % au hasard ; un petit lac sur deux n'en a pas.
+- **Un lac** (`fondDuLac`, dans `eau.js`) a le fond d'une toile tendue sur ses rives et creusée partout par le même poids (∆h = -1). Il descend vite contre une pointe ou une rive droite, doucement au fond d'une anse, au bout d'un bras et dans un passage étroit, sans réglage par forme. Un côté descend plus vite que l'autre, et l'eau reste basse autour d'une île. L'eau profonde vise une part choisie du lac, de 36 à 56 % au hasard, un peu moins dans un petit lac, que sa rive rogne ; une poche trop peu profonde pour se voir redevient peu profonde ; un petit lac sur deux n'en a pas.
 - **Une rivière** (`creerRiviere`) a un chenal d'un seul tenant, qui passe d'une rive extérieure à l'autre, serré contre elle un peu après le creux du virage, avec une plage en face. Entre deux virages, il se resserre et perd du fond ; un passage sur trois, au hasard, est un gué. Le courant suit le chenal, à la même vitesse qu'avant.
 - **Qui a pied marche**, un peu ralenti, et le courant ne l'emporte pas ; il saute dans la profonde, y nage, et en ressort d'un saut. La règle vaut pour Bowser et pour les Mario ; la boule roule au fond de l'une et flotte dans l'autre.
 
