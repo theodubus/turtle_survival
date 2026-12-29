@@ -1,6 +1,8 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 // `settings.js` est le seul module qui se charge avant `game.js` (ADR-0001).
 import { getSettings } from '../settings.js';
+// `flammes.js` n'importe rien : son hasard à graine ne charge pas le jeu.
+import { hasard } from '../flammes.js';
 import { avancer, chargerPartie, lancerPartie } from './partie.js';
 
 // Une même partie sert à tous les tests, qui se suivent dans l'ordre ; chacun
@@ -32,7 +34,18 @@ let utils;
 let canvas;
 let pause;
 
+// Le hasard de la partie suit une graine, reprise au chargement et au début de
+// chaque test : tiré pour de bon, un mutant survivait ou non selon les heures
+// d'apparition, et le compte des survivants changeait d'un tir de Stryker à
+// l'autre (T-0134).
+const vraiHasard = Math.random;
+function semer() {
+    let n = 0;
+    Math.random = () => hasard(1, n++);
+}
+
 beforeAll(async () => {
+    semer();
     jeu = await chargerPartie(({ entities }) => {
         entities.maxEnemiesPerWave = 0;
     });
@@ -46,9 +59,12 @@ beforeAll(async () => {
     lancerPartie(jeu);
 });
 
+beforeEach(semer);
+
 afterAll(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
+    Math.random = vraiHasard;
 });
 
 // Le hasard fixé par un test est rendu à sa fin (ADR-0001, point 2).
@@ -244,6 +260,36 @@ describe('les étoiles', () => {
         }
         tournerJusqua(() => compter('star') === star.max, limite);
         expect(compter('star')).toBe(star.max);
+    });
+
+    test("resetStar oublie l'heure de la prochaine étoile : la suivante vient à la moyenne des réglages, pas avant", () => {
+        elements.resetStar();
+        elements.updateEnemies();
+        // Un tirage normal centré (u1 = 1) : l'attente vaut sa moyenne.
+        tirages(1, 0);
+        elements.spawnStar();
+        Math.random.mockRestore();
+        const moyenne = (star.meanSpawnRate - star.meanSpawnRateReduction * jeu.gameDifficulty()) * 1000;
+        avancer(moyenne - 100);
+        expect(compter('star')).toBe(0);
+        avancer(200);
+        expect(compter('star')).toBe(1);
+    });
+
+    test("une étoile posée à l'entrée du mode fantôme prend une place du plafond", () => {
+        joueur.activateGhost();
+        try {
+            // Les projecteurs ne doivent pas faire sortir la tortue du mode.
+            player.ghostHp = Infinity;
+            const attenteFantome = attente(star.meanGhostSpawnRate, star.stdSpawnRate);
+            tournerJusqua(() => compter('star') === star.max, (star.max + 1) * attenteFantome);
+            expect(compter('star')).toBe(star.max);
+            avancer(3 * attenteFantome);
+            expect(joueur.getGhostStatus()).toBe(true);
+            expect(compter('star')).toBe(star.max);
+        } finally {
+            joueur.deactivateGhost();
+        }
     });
 });
 

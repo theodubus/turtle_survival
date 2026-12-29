@@ -17,6 +17,8 @@ Sa nage est l'animation `court` d'`assets/mario`, dans les huit directions (D-02
 
 **Son retour sur le septième jet** (D-0220@5f1e8114) : trop longtemps arrêté avant son saut. Fait au huitième (J-2026-12-29-AF) : 80 ms au sol au lieu de 240.
 
+**Son retour sur le huitième jet** (D-0222@f3e97625) : « 4 : non plus », les huit directions ne sont pas synchronisées. Fait au neuvième (J-2026-12-29-AK), avec l'aperçu 03.
+
 Même page et mêmes règles que T-0131.
 
 ## Fait quand

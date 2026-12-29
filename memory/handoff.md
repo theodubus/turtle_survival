@@ -1,6 +1,6 @@
 <!-- socle: couche=passation zone=publique -->
 # Passation
 
-> écrite : 2026-12-29T22:15:38Z · branche : claude/vibrant-hamilton-x1tusv · chaîne : 0
+> écrite : 2026-12-29T23:09:17Z · branche : claude/vibrant-hamilton-x1tusv · chaîne : 0
 
-Ce qui attend : L'eau, huitième jet (L-0046, T-0131, T-0132, T-0133) : l'humain a la page de proto/eau et doit dire quelles rivières il garde, de A à H, une ou plusieurs (aperçus 11 et 12), et si les sauts raccourcis lui vont (03 et 04) ; ne pas commencer l'eau dans le jeu sans son accord. T-0134 est prête sans lui, avant le balayage de mutation du 5 janvier. La relecture du lot (passe 4) est faite, aucun bloquant. La pull request 83 est fusionnée par la session qui écrit cette passation, à CI verte ; si elle est encore ouverte, la fusionner. proto/eau ne reçoit que README.md et les GIF.
+Ce qui attend : La réponse de l'humain sur le neuvième jet de l'eau (page de proto/eau) : 03 et 04 synchronisés lui vont-ils, quelle rivière garder parmi A à F, et que faire de A, C et D (A, F et G au huitième jet), dont il n'a rien dit. Ses retours se rangent dans T-0131 et T-0132 ; validé, une seule revue adversariale de l'eau (C-0032@a69cf124), l'ADR de la rivière choisie, puis le lot L-0046 se livre et l'entrée de l'eau dans le jeu se découpe. T-0134 est close. La pull request de la branche est fusionnée par l'agent dès sa CI verte ; sinon, la fusionner d'abord. proto/eau ne reçoit que README.md et les GIF.

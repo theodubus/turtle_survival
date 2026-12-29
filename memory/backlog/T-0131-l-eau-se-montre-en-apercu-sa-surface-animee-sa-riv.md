@@ -7,34 +7,18 @@ Un aperçu, avant tout code du jeu : une surface qui s'anime et se répète sans
 
 Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé (C-0028@de354b41) ; ses GIF sortent d'un script du dépôt (C-0018@a033b804). L'introduction de la page est courte (F-0009@0c9142a8).
 
-**Ses retours sur les deux premiers jets**, faits le 29 décembre : des lacs plus gros, une rivière, une sortie moins tôt (D-0209@cd104f13, J-2026-12-29-J) ; Bowser plus immergé, plusieurs formes de lacs, le courant qui l'emporte (D-0210@1ec5d161, J-2026-12-29-Q).
-
-**Ses retours sur le troisième jet** (D-0214@3808c2bb), à faire sur `proto/eau` :
-
-- « Nage bowser j'ai l'impression qu'il est bien en haut, un tout petit peu trop immergé sur les côtés et carrément trop immergé devant » : l'immersion se règle par direction. Aujourd'hui, `enfonce: 34` vaut pour les huit (`NAGEURS`, dans `scenes.js`). Vers le haut, ne rien changer ; à gauche et à droite, un peu moins ; vers le bas, nettement moins, les deux diagonales du bas avec. De face, la ligne d'eau lui coupe la bouche. À essayer d'abord : 34, 31 et 24 px. `verifier.mjs` compare l'enfoncement à `enfonce` : le suivre.
-- « Rivières j'ai l'impression que l'effet d'entraînement est juste vers la droite, et pas vraiment dans le sens de la rivière » : mesuré, le calcul suit bien le cours, mais la scène ne le montre pas. Bowser traverse vers le bas là où la rivière monte vers la droite : le courant le pousse de 44 à 51 px par seconde à droite, et de 18 à 31 px vers le haut, ce qui ne fait que ralentir sa nage. Il avance de 148 px à droite et de 112 px vers le bas, au lieu de 195. Le montrer là où le courant se voit : une traversée où la rivière descend, ou Bowser qui se laisse porter dans un virage, ou les deux.
-
-Il n'a rien dit contre la surface, le grand lac, les formes de lacs, l'entrée ni la sortie ; ce n'est pas encore une validation.
-
-**Ses retours sur le quatrième jet** (D-0215@79830724), à faire sur `proto/eau` :
-
-- « Bowser côté : un tout petit peu moins enfoncé (qq px) » : à gauche et à droite, 31 px aujourd'hui (`enfonce`, dans `scenes.js`) ; 28 à essayer d'abord ;
-- « Côté bas : un tout petit peu plus enfoncé » : l'agent lit les deux diagonales du bas (`bg`, `bd`), 24 px aujourd'hui, 26 à essayer, et laisse la face (`b`) à 24. Lui dire cette lecture dans la note de l'aperçu 03, qu'il corrige s'il parlait aussi de la face. À 28, l'eau couvre un bout de la langue, et `verifier.mjs` refuse ;
-- « s'il nage pendant la traversée, la vitesse/direction de la rivière se combine avec sa nage ? » : oui, `route` additionne déjà les deux à chaque instant, et l'agent le lui a dit : 112 px par seconde dans le sens du courant, 4 à contre-courant, en biais sinon. Aucun aperçu ne le montre : en ajouter un, dans la même rivière, où il nage avec le courant, contre lui et en travers. Le jeu fera pareil ; la force du courant reste à régler (B-0052).
-
-Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce n'est pas encore une validation.
-
-**Le cinquième jet** (J-2026-12-29-W) les fait tous les trois ; l'aperçu de plus est le 09.
-
-**Ses retours sur le cinquième jet** (D-0216@83b5e7c7), faits au sixième (J-2026-12-29-Y) : « Bowser : haut et bas : un tout petit peu plus haut », 2 px de moins sous l'eau, de dos et de face ; et une question sur l'aperçu 09, où sa vitesse avec le courant est la même vers le bas et sur le côté. Rien contre Mario, le courant, la rivière ni les lacs ; ce n'est pas encore une validation.
-
-**Deux eaux** (D-0218@5818b9c5) : « Eaux et eaux profondes (valable en rivière ou en lacs, avec des zones profondes et des zones non profondes) ». Premier jet, aperçus 08 et 09 (J-2026-12-29-AA). À lui faire dire : l'aspect ; Bowser qui marche là où il a pied ; le courant qui n'emporte qu'en eau profonde. Accepté, refaire avec les deux eaux les aperçus 02 à 07, Mario compris, et écrire l'ADR.
-
-**Sa réponse aux deux eaux** (D-0219@a7333b2c) : « oui, refais les autres aperçus avec les deux eaux, Mario compris », et « revoir la répartition ». **Fait au septième jet** (J-2026-12-29-AC, ADR-0018) : le fond se calcule depuis la forme, un chenal continu, des plages et des gués dans la rivière, de vraies zones peu profondes dans les lacs ; dix aperçus, tous avec les deux eaux. Reste son avis sur la page de `proto/eau` : la répartition, le nouveau grand lac, Mario à pied.
+**Ses retours sur les six premiers jets**, tous faits le 29 décembre, dans l'ordre : D-0209@cd104f13, D-0210@1ec5d161, D-0214@3808c2bb, D-0215@79830724, D-0216@83b5e7c7, D-0218@5818b9c5 (les deux eaux), D-0219@a7333b2c (la répartition du profond, ADR-0018). Ce qu'ils ont changé est au journal, de J-2026-12-29-J à J-2026-12-29-AC ; les réglages font foi dans `scenes.js`.
 
 **Ses retours sur le septième jet** (D-0220@5f1e8114) : « pas obligé de s'arrêter aussi longtemps avant le saut (mario et bowser) », « pour bowser la sortie : pas obligé de resté figé aussi longtemps apres le saut », « la rivière j'aimerais que davantage soit en eau profonde », ou des tracés à proposer. **Fait au huitième jet** (J-2026-12-29-AF) : les pauses coupées, la rivière montrée profonde sur 61 % au lieu de 39, et l'aperçu 11, des rivières à choisir, par lettre (`RIVIERES`, dans `scenes.js`). Il peut en garder plusieurs ; son choix s'écrit en ADR, qui complète ADR-0018, et les autres rivières s'enlèvent avec les réglages qu'elles seules lisent.
 
 **Une rivière de plus** (D-0221@c3be93ec), avec un croquis : « utilise les certains bords de tournant pour faire du peu profond (et profond ailleurs) », « avec ou sans sable dans le tournant avant l'eau peu profonde puis profonde ». Fait (J-2026-12-29-AG) : G, sans sable, et H, avec, dans l'aperçu 11 ; H en taille réelle dans le 12.
+
+**Ses retours sur le huitième jet** (D-0222@f3e97625), **faits au neuvième** (J-2026-12-29-AK) ; les lettres sont celles du huitième :
+
+- « 3 : ne sont pas sync », « 4 : non plus » : les huit directions ne sautent pas au même instant. Mesuré : Bowser quitte le sol entre 880 et 1 470 ms selon la direction, Mario entre 790 et 1 370, parce que chacun marche plus ou moins longtemps avant l'eau profonde (`parLeMilieu`, `nageDe`). La nage dure pareil pour toutes : que chacun parte de façon à sauter au même instant, et ils sortiront ensemble ; `verifier.mjs` le contrôle ;
+- « Rivieres : oublie les variantes B, D, et E » : elles s'enlèvent, avec les réglages qu'elles seules lisent (`fosses` pour E). Les lettres se suivent alors, comme les numéros (C-0021@ef0ae50d) ; la page dit l'ancienne lettre de chacune. Il n'a rien dit de A, F ni G : ni gardées ni écartées, à lui redemander ;
+- « C : j'aime bien l'idee, on peut etendre le concept » : un peu plus large, des poches peu profondes de formes différentes (elles sont toutes des ellipses, `bancs`), et « de temps en temps » de petites îles. Elles ne sont pas `ile`, qui partage la rivière en deux bras : une poche dont le milieu sort de l'eau, comme le haut-fond autour de l'île du grand lac ;
+- « H : la position du sable fait pas naturel, soit trop loin soit il faudrait tester sur une riviere moins courbée » : montrer les deux, le sable moins avancé dans la rivière et moins remonté sur les côtés du virage, et la même plage sur une rivière moins courbée. L'agent lit « trop loin » comme trop avancé dans l'eau ; le dire dans la note, qu'il corrige.
 
 `apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
@@ -54,5 +38,7 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 - [x] Bowser et Mario sautent presque sans s'arrêter, et Bowser repart de même une fois ressorti
 - [x] la rivière est nettement plus profonde, et d'autres tracés se proposent, côte à côte
 - [x] une rivière a du peu profond à l'intérieur de certains virages et du profond ailleurs, sans sable et avec
+- [x] les huit directions sautent et ressortent ensemble, dans les aperçus 03 et 04
+- [x] B, D et E n'y sont plus ; C est plus large, ses poches ont des formes différentes, et de petites îles s'y voient ; la plage de H est refaite, et se voit aussi sur une rivière moins courbée
 - [ ] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit
 - [ ] l'humain l'a validé
