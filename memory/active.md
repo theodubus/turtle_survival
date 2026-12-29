@@ -14,3 +14,4 @@ B-0028 : les planches sont toutes extraites, et les animations suffisent à l'hu
 ## Prochaines étapes
 
 1. L'eau, huitième jet (L-0046) : son choix de rivières, ses retours ou sa validation. Validé, le lot se livre, puis l'entrée de l'eau dans le jeu se découpe (B-0051).
+2. T-0134, prête sans l'humain, avant le balayage de mutation du 5 janvier.
