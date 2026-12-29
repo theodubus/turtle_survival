@@ -16,4 +16,4 @@ B-0015, les tests par mutation : l'adaptateur et le workflow validés (D-0212) s
 ## Prochaines étapes
 
 1. L'eau, cinquième jet (L-0046) : ses retours, ou sa validation. Validé, le lot se livre, puis l'entrée de l'eau dans le jeu se découpe (B-0051).
-2. L-0047 : la pull request 82 relue et fusionnée, lancer le balayage à la main sur GitHub, puis recopier les plafonds qu'il imprime (T-0128).
+2. L-0047 : la pull request 82 fusionnée et le balayage lancé à la main sur GitHub, recopier les plafonds qu'il imprime sous `[mutation.caps]` (T-0128).
