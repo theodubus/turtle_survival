@@ -11,6 +11,18 @@ Première suggestion de la troisième revue de cap (J-2026-12-28-AK), retenue pa
 - le geyser de feu, un piège au sol (D-0180@15e97c41, B-0046@c6db17ab) ;
 - le classement des parties, déjà au jalon, sans animation (B-0025).
 
+Le 29 décembre, il a dit que les animations lui suffisent « pour le moment », et demandé des suggestions (D-0206@5a4d821c). Celles que l'agent lui a données, avec leur taille, dans l'ordre conseillé (J-2026-12-29-D) ; il choisit, les questions de conception viennent ensuite :
+
+1. **le souffle de feu** (moyenne) : une touche, un bouton sur mobile, une jauge qui se vide, puis se recharge avec le temps ou en mangeant un Toad ; plusieurs autres idées s'appuient dessus ;
+2. **les Mario à la lance d'eau** (moyenne, après le feu) : à distance, leur jet éteint le feu et repousse Bowser ;
+3. **la cage des goombas** (moyenne) : au loin, une flèche comme pour l'étoile ; frappée ou brûlée jusqu'à casser, elle libère des goombas qui chassent les Mario un moment ;
+4. **les blocs « ? »** (moyenne) : un bonus au hasard, la carapace de koopa qui fauche une ligne de Mario, le magikoopa allié, la pluie de goombas en feu ;
+5. **le Mario au marteau** (petite) : plus lent, il frappe le sol autour de lui, son geste prévient ;
+6. **le geyser de feu** (petite) : un piège au sol qui brûle tout le monde, Mario compris ;
+7. **la chenille** (moyenne) : calme, elle traverse ; touchée, elle devient rouge et fonce sur tout le monde ;
+8. **Dark Bowser** (grosse, après le feu) : un boss de temps en temps, les vagues arrêtées ;
+9. **le classement** (petite) : les meilleures parties gardées sur l'appareil, derrière le bouton Leaderboard (B-0025) ; il ne dépend de rien.
+
 ## Fait quand
 
 - [ ] l'humain a dit, dans la conversation, si la bibliothèque lui suffit et par quoi commencer, sa réponse consignée en séance
