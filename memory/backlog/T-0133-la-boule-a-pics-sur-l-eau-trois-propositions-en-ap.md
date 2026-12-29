@@ -13,7 +13,10 @@ Un aperçu par proposition, sur la même page que l'eau, chacun à travers une r
 
 Dire dans la note de chacune ce qu'elle suppose pour le jeu : ce qu'elle fait aux Mario qui nagent, et si le courant d'une rivière l'emporte.
 
+**Sa réponse** (D-0214@3808c2bb) : « Enlève la 8, bowser boule se jouera entre 7 et 9 ». Celle qui ricoche s'enlève : son aperçu, sa note, sa scène (`BOULES.ricoche`, dans `scenes.js`) et ce que `verifier.mjs` en dit. Restent celle qui flotte (07) et celle qui fend l'eau (09), qui devient 08 (C-0021@ef0ae50d) ; lui dire ce changement de numéro, il choisit entre les deux.
+
 ## Fait quand
 
 - [x] la page de l'eau montre au moins trois propositions, chacune refaite par le script du dépôt
+- [ ] la page n'en montre plus que deux, celle qui flotte et celle qui fend l'eau
 - [ ] l'humain en a choisi une

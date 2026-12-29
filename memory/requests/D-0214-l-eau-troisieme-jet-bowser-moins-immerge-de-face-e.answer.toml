@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0214-l-eau-troisieme-jet-bowser-moins-immerge-de-face-e.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-29"
+canal = "conversation"
+citation = "Nage bowser j'ai l'impression qu'il est bien en haut, un tout petit peu trop immergé sur les côtés et carrément trop immergé devant\n\nMario un tout petit peu trop émergé partout\n\nRivières j'ai l'impression que l'effet d'entraînement est juste vers la droite, et pas vraiment dans le sens de la rivière\n\nEnlève la 8, bowser boule se jouera entre 7 et 9 \n\nPrépare passation manuelle"
+empreinte = "sha256:21865fff0c4c22c1e449d14054ba1a7adfbff05368b520a8ca5535d717b1083f"
