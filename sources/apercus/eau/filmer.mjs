@@ -10,27 +10,35 @@ const RACINE = resolve(import.meta.dirname, '..', '..', '..');
 const TYPES = { '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpeg': 'image/jpeg' };
 const [, , nom, sortie] = process.argv;
 
+const PAGES = 4; // les images se partagent entre autant de pages, chacune dans son processus : la rivière se calcule pixel par pixel
+
+async function tourner(navigateur, page) {
+    const vue = await (await navigateur.newContext()).newPage();
+    await vue.route('**/*', (route) => {
+        const chemin = decodeURIComponent(new URL(route.request().url()).pathname);
+        if (chemin === '/') return route.fulfill({ contentType: 'text/html', body: '<!DOCTYPE html><canvas></canvas>' });
+        return route.fulfill({ contentType: TYPES[extname(chemin)], body: readFileSync(join(RACINE, chemin)) });
+    });
+    vue.on('pageerror', (erreur) => { throw erreur; });
+    await vue.goto('http://film.test/');
+    return vue.evaluate(async ([scene, n, sur]) => {
+        const { preparer } = await import('/sources/apercus/eau/scenes.js');
+        const { largeur, hauteur, images: total, pas: ms, dessiner } = await preparer(scene);
+        const canvas = Object.assign(document.querySelector('canvas'), { width: largeur, height: hauteur });
+        const ctx = canvas.getContext('2d');
+        const images = [];
+        for (let i = n; i < total; i += sur) {
+            ctx.clearRect(0, 0, largeur, hauteur);
+            dessiner(ctx, i * ms);
+            images.push([i, canvas.toDataURL('image/png').split(',')[1]]);
+        }
+        return { total, pas: ms, images };
+    }, [nom, page, PAGES]);
+}
+
 const navigateur = await chromium.launch();
-const page = await navigateur.newPage();
-await page.route('**/*', (route) => {
-    const chemin = decodeURIComponent(new URL(route.request().url()).pathname);
-    if (chemin === '/') return route.fulfill({ contentType: 'text/html', body: '<!DOCTYPE html><canvas></canvas>' });
-    return route.fulfill({ contentType: TYPES[extname(chemin)], body: readFileSync(join(RACINE, chemin)) });
-});
-page.on('pageerror', (erreur) => { throw erreur; });
-await page.goto('http://film.test/');
-const { images, pas } = await page.evaluate(async (scene) => {
-    const { preparer } = await import('/sources/apercus/eau/scenes.js');
-    const { largeur, hauteur, images: total, pas: ms, dessiner } = await preparer(scene);
-    const canvas = Object.assign(document.querySelector('canvas'), { width: largeur, height: hauteur });
-    const ctx = canvas.getContext('2d');
-    return { pas: ms, images: Array.from({ length: total }, (_, i) => {
-        ctx.clearRect(0, 0, largeur, hauteur);
-        dessiner(ctx, i * ms);
-        return canvas.toDataURL('image/png').split(',')[1];
-    }) };
-}, nom);
+const parts = await Promise.all(Array.from({ length: PAGES }, (_, page) => tourner(navigateur, page)));
 await navigateur.close();
 mkdirSync(sortie, { recursive: true });
-images.forEach((vue, i) => writeFileSync(join(sortie, `${i}.png`), Buffer.from(vue, 'base64')));
-writeFileSync(join(sortie, 'film.json'), JSON.stringify({ images: images.length, pas }));
+for (const [i, vue] of parts.flatMap(({ images }) => images)) writeFileSync(join(sortie, `${i}.png`), Buffer.from(vue, 'base64'));
+writeFileSync(join(sortie, 'film.json'), JSON.stringify({ images: parts[0].total, pas: parts[0].pas }));

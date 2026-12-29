@@ -3,7 +3,7 @@
 
 > statut : ouvert · origine : J-2026-12-29-E · lu : backlog@a7c84806
 
-L'humain choisit l'eau pour commencer les fonctionnalités, « (puis les marins et bowser qui nage) » (D-0207@3099694c). L'agent lit « les Mario et Bowser qui nagent » ; à lui confirmer dès le premier message.
+L'humain choisit l'eau pour commencer les fonctionnalités, « (puis les marins et bowser qui nage) » (D-0207@3099694c). Les marins sont les Mario : l'agent le lui a dit, et il a répondu en parlant de la nage de Mario (D-0208@110588a4).
 
 Ce qui existe, regardé le 29 décembre :
 
@@ -13,9 +13,9 @@ Ce qui existe, regardé le 29 décembre :
 
 Rien à chercher : l'agent crée l'eau, et les deux nages existent.
 
-À lui demander, avant tout code du jeu (l'intention seulement) :
+Demandé le 29 décembre, sa réponse attendue avant tout code du jeu (l'intention seulement) :
 
-1. la forme : des lacs semés au hasard sur la carte (conseillé), une rivière, ou les deux ;
+1. la forme : des lacs semés au hasard sur la carte (conseillé), une rivière, ou les deux. Il veut des lacs plus gros, « sinon pas d'intérêt », et voir ce que donnent des rivières (D-0209@cd104f13) : à lui redemander une fois montrées ;
 2. ce que l'eau change à la partie : un refuge où Bowser nage plus vite que les Mario (conseillé), un danger où il est plus lent, ou un simple décor qu'on traverse ;
 3. dans l'eau, les Mario touchent-ils Bowser comme à terre (conseillé), et que devient la boule à pics de l'étoile.
 

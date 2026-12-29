@@ -1,6 +1,8 @@
-// Vérifie l'eau des aperçus (T-0131) : la surface se répète sans couture, dans l'espace et dans le temps, la rive boucle, les ronds et l'éclaboussure finissent, le corps se bleuit sous l'eau seulement.
+// Vérifie l'eau des aperçus (T-0131) : la surface se répète sans couture, dans l'espace et dans le temps, la rive et le courant d'une rivière bouclent, les ronds et l'éclaboussure finissent, le corps se bleuit sous l'eau seulement,
+// et l'on entre dans l'eau, on y nage et on en sort au bon endroit, dans les huit directions.
 //   node sources/apercus/eau/verifier.mjs
-import { ANNEAU, BERGE, BOUCLE, GERBE, TUILE, anneauA, creerLac, gerbeA, lacA, motifA, plonger, surfaceA } from './eau.js';
+import { ANNEAU, BERGE, BOUCLE, COURS, GERBE, TUILE, anneauA, creerLac, creerRiviere, eauA, gerbeA, motifA, plonger, surfaceA } from './eau.js';
+import { NAGEURS, RIVIERE, VERS, aLaSurface, chemin, deroule, traverserUnLac, traverserUneRiviere } from './scenes.js';
 
 const fautes = [];
 const dire = (vrai, faute) => { if (!vrai) fautes.push(faute); };
@@ -35,9 +37,37 @@ dire(Math.min(...changements) > 0, 'la surface se fige');
 
 // un lac : l'écume boucle comme la surface, et la rive du haut montre BERGE px de terre
 const lac = creerLac({ rayon: 60, graine: 4 });
-dire(differents(lacA(lac, 400, PAS).pixels, lacA(lac, 400 + BOUCLE, PAS).pixels) === 0, 'la rive ne boucle pas');
+dire(differents(eauA(lac, 400, PAS).pixels, eauA(lac, 400 + BOUCLE, PAS).pixels) === 0, 'la rive ne boucle pas');
 dire(Math.max(...lac.terre) === BERGE, 'la rive du haut ne montre pas toute sa terre');
 dire(lac.dansLEau(0, 0) && !lac.dansLEau(0, -lac.demi) && !lac.dansLEau(1000, 0), 'dansLEau se trompe');
+
+// une rivière : elle boucle au bout de COURS, son courant avance, vers la droite, et l'eau continue au bord du cadre, sans rive
+const riviere = creerRiviere(RIVIERE);
+const auFil = (t) => eauA(riviere, t, PAS).pixels;
+dire(differents(auFil(400), auFil(400 + COURS)) === 0, 'la rivière ne boucle pas');
+dire(differents(auFil(400), auFil(400 + BOUCLE)) > 1000, 'la rivière ne coule pas');
+const milieu = Array.from({ length: 200 }, (_, i) => riviere.largeur * Math.round(RIVIERE.milieu(400 + i)) + 400 + i);
+const [avant, apres] = [milieu.map((o) => riviere.coursEn(o, 0)[0]), milieu.map((o) => riviere.coursEn(o, 100)[0])];
+dire(avant.every((u, i) => apres[i] < u && (i === 0 || u > avant[i - 1])), 'le courant ne va pas vers la droite');
+for (const x of [0, riviere.largeur - 1]) dire(riviere.profondeur[Math.round(RIVIERE.milieu(x)) * riviere.largeur + x] > 10, `la rivière a une rive au bord du cadre, à x = ${x}`);
+dire(riviere.terre.reduce((a, b) => Math.max(a, b), 0) === BERGE, 'la rive du haut de la rivière ne montre pas toute sa terre');
+
+// chacun, dans chaque direction : il quitte l'herbe, tombe dans l'eau assez loin de la rive, s'élance contre elle, le milieu du corps encore sur l'eau, et retombe sur l'herbe
+const passages = Object.values(NAGEURS).flatMap((nageur) => Object.keys(VERS).map((d) => ({ nageur, d, tours: 2, ...traverserUnLac(nageur, d, 2, { graine: 4 }) })));
+passages.push({ nageur: NAGEURS.bowser, d: 'd', tours: 8, ...traverserUnLac(NAGEURS.bowser, 'd', 8, { plat: 0.62, graine: 4 }) });
+passages.push({ nageur: NAGEURS.bowser, d: 'b', tours: 2, ...traverserUneRiviere(NAGEURS.bowser, 'b', 2, riviere, 500) });
+for (const { nageur, d, tours, eau, x, y } of passages) {
+    const { moments } = deroule(nageur, tours);
+    const [dx, dy] = VERS[d].map((v) => v / Math.hypot(...VERS[d]));
+    const au = (t, hauteur = 0) => { const s = chemin(nageur, moments, t); return [x + dx * s, y + dy * s + hauteur]; };
+    const qui = `${nageur.dossier}, ${d}, ${tours} tours`;
+    dire(!eau.dansLeCreux(...au(moments.quitte)) && !eau.dansLeCreux(...au(moments.pose)), `${qui} : il ne part pas de l'herbe, ou n'y retombe pas`);
+    for (let t = moments.touche; t <= moments.sort; t += 40) dire(eau.dansLeCreux(...au(t, aLaSurface(nageur))), `${qui} : à ${t} ms, il nage hors de l'eau`);
+    const [ex, ey] = au(moments.sort, aLaSurface(nageur));
+    let reste = 0;
+    while (eau.dansLeCreux(ex + dx * reste, ey + dy * reste)) reste += 0.5;
+    dire(reste > 1 && reste <= 0.7 * nageur.large + 2, `${qui} : il s'élance à ${reste} px de la rive`);
+}
 
 // un rond et une éclaboussure finissent, et une éclaboussure ne laisse rien en l'air
 dire(anneauA({ age: ANNEAU, taille: 20 }).length === 0 && anneauA({ age: 0, taille: 20 }).length > 40, 'un rond ne naît pas entier, ou ne finit pas');
@@ -50,7 +80,11 @@ const plonge = plonger(corps, { x: -10, y: -30, ligne: 12, large: 13, temps: 130
 const rang = (y) => Array.from({ length: large }, (_, x) => plonge.subarray((y * large + x) * 4, (y * large + x) * 4 + 4));
 dire(rang(17).every((c) => c.join() === '200,80,40,255'), "l'eau touche le corps au-dessus de sa ligne");
 dire(rang(28).every((c) => c[3] === 0 || c[2] > c[0]) && rang(28).filter((c) => c[3]).length >= large - 3, "sous la ligne, le corps n'est pas bleui, ou se perd");
+const contreLaRive = plonger(corps, { x: -10, y: -30, ligne: 12, large: 13, temps: 130, dansLEau: (px) => px < 0 }).pixels;
+const bord = (y) => Array.from({ length: large }, (_, x) => contreLaRive[(y * large + x) * 4 + 3]);
+dire(bord(28).every((a, x) => x < 10 || a === 0) && bord(17).every((a) => a === 255), 'la rive ne cache pas ce qui est sous la ligne, ou cache ce qui est dessus');
+dire(gerbeA({ age: 120, force: 30 }).some(([, y, , , , pied]) => pied !== undefined && y < pied - 5), "la couronne ne dit pas d'où elle sort de l'eau");
 dire(plonge.some((_, i) => i % 4 === 0 && plonge[i] === 255 && plonge[i + 1] === 255 && plonge[i + 2] === 255), "la ligne d'eau n'a pas d'écume");
 
-console.log(fautes.join('\n') || `surface, rive, ronds et éclaboussure : tout est bon (raccord dans le temps : ${dernier} pixels, ${Math.max(...changements)} au plus ailleurs)`);
+console.log(fautes.join('\n') || `surface, rive, rivière, passages, ronds et éclaboussure : tout est bon (raccord dans le temps : ${dernier} pixels, ${Math.max(...changements)} au plus ailleurs)`);
 process.exit(fautes.length ? 1 : 0);

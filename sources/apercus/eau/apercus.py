@@ -1,4 +1,4 @@
-# Les aperçus de l'eau (T-0131, T-0132) : la surface, un lac sur le sol du jeu, Bowser puis Mario qui y entrent, y nagent et en sortent. scenes.js les dessine avec eau.js, que le jeu
+# Les aperçus de l'eau (T-0131, T-0132) : la surface, un grand lac et une rivière sur le sol du jeu, Bowser puis Mario qui y entrent, y nagent et en sortent. scenes.js les dessine avec eau.js, que le jeu
 # pourra prendre tel quel, et les images d'assets/ ; filmer.mjs les filme dans Chromium. Après npm ci :
 #   python3 sources/apercus/eau/apercus.py <sortie> [début de nom de GIF…]
 import json, os, subprocess, sys, tempfile
@@ -11,14 +11,14 @@ RACINE = os.path.join(ICI, "..", "..", "..")
 sys.path.insert(0, os.path.join(ICI, "..", "dark-bowser"))
 from cases import ENCRE, FB, FOND, MARGE
 
-K = 2             # l'agrandissement
 SOL, PLONGE = 44, 60   # les couleurs gardées pour l'herbe, presque une photo, et pour ce qu'on voit à travers l'eau ; celles des personnages et de l'eau restent exactes
-# Par aperçu : sa scène, dans scenes.js, l'image d'où viennent ses couleurs exactes, et son titre
+# Par aperçu : sa scène, dans scenes.js, l'image d'où viennent ses couleurs exactes, son agrandissement, et son titre
 APERCUS = {
-    "01-surface": ("surface", None, "La surface de l'eau, au large : le motif, trois fois en largeur et deux en hauteur"),
-    "02-lac": ("lac", None, "Un lac, posé sur le sol du jeu : la rive, l'écume et les vagues du bord"),
-    "03-bowser-nage": ("bowser", "bowser", "Bowser entre dans l'eau, nage et en sort, dans les huit directions"),
-    "04-mario-nage": ("mario", "mario", "Mario entre dans l'eau, nage et en sort, dans les huit directions"),
+    "01-surface": ("surface", None, 2, "La surface de l'eau, au large : le motif, une fois et demie en largeur et en hauteur"),
+    "02-lac": ("lac", "bowser", 1, "Un grand lac, à l'écran du jeu sur un ordinateur : Bowser le traverse à la nage"),
+    "03-bowser-nage": ("bowser", "bowser", 2, "Bowser entre dans l'eau, nage et en sort, dans les huit directions"),
+    "04-mario-nage": ("mario", "mario", 2, "Mario entre dans l'eau, nage et en sort, dans les huit directions"),
+    "05-riviere": ("riviere", "bowser", 1, "Une rivière, au même écran : son courant, et Bowser qui la traverse"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -60,10 +60,10 @@ def palette(pages, personnage):
     return np.unique(np.concatenate([exactes, *(reduire(vues[m], compte[m], n) for m, n in ((reste & ~bleu, SOL), (reste & bleu, PLONGE)) if m.any())]))
 
 
-def dessiner(chemin, scene, personnage, titre):
+def dessiner(chemin, scene, personnage, k, titre):
     """Un aperçu : le titre, puis la scène, agrandie."""
     film, pas = filmer(scene)
-    larg, haut = film[0].width * K, film[0].height * K
+    larg, haut = film[0].width * k, film[0].height * k
     entete = 34
     pages = []
     for im in film:
@@ -88,23 +88,24 @@ def ecrire_page(sortie):
     with open(os.path.join(sortie, "README.md"), "w") as f:
         f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu.\n\n")
         for nom, note in NOTES.items():
-            f.write(f"## {nom[:2]} — {APERCUS[nom][2]}\n\n![{APERCUS[nom][2]}]({nom}.gif)\n\n{note}\n\n")
+            f.write(f"## {nom[:2]} — {APERCUS[nom][3]}\n\n![{APERCUS[nom][3]}]({nom}.gif)\n\n{note}\n\n")
 
 
 NOTES = {
-    "01-surface": "Le motif fait 128 px de côté et recommence toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
-    "02-lac": "Au sol du jeu, à sa taille sur un ordinateur. L'eau est un peu plus basse que l'herbe : la rive du haut montre sa terre. L'écume avance et recule, et une vague s'en détache. "
+    "01-surface": "Le motif fait 256 px de côté, deux fois plus qu'au premier jet, pour qu'un grand lac ne le montre pas répété ; il recommence toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
+    "02-lac": "L'image est l'écran du jeu sur un ordinateur, 1 000 px sur 600, et le lac en prend les quatre cinquièmes en largeur : Bowser y nage treize secondes. Il peut être plus grand encore. "
               "La forme est tirée au hasard : chaque lac peut avoir la sienne.",
-    "03-bowser-nage": "La caméra le suit, comme dans le jeu. Son saut et sa brasse sont ceux déjà validés, au même rythme. Sous la surface, son corps se voit bleui, à travers l'eau ; "
+    "03-bowser-nage": "La caméra le suit, comme dans le jeu. Il nage deux fois plus longtemps qu'au premier jet, et s'élance pour sortir quand son corps touche la rive, plus avant. Son saut et sa brasse sont ceux déjà validés, au même rythme. Sous la surface, son corps se voit bleui, à travers l'eau ; "
                       "un rond part de lui à chaque coup de bras et reste derrière.",
-    "04-mario-nage": "Sa brasse est l'animation nommée « court », au rythme déjà validé. Il entre et sort par son saut, le poing en l'air.",
+    "04-mario-nage": "Sa brasse est l'animation nommée « court », au rythme déjà validé. Il entre et sort par son saut, le poing en l'air, et s'élance lui aussi contre la rive.",
+    "05-riviere": "Elle est large de 200 px environ : trois secondes de nage. Le courant va vers la droite, un peu moins vite que Bowser ne nage ; ici, il ne l'emporte pas.",
 }
 
 
 if __name__ == "__main__":
     sortie, debuts = sys.argv[1], tuple(sys.argv[2:]) or ("",)
     os.makedirs(sortie, exist_ok=True)
-    with ProcessPoolExecutor() as p:
+    with ProcessPoolExecutor(2) as p:   # chaque tournage prend déjà quatre processus
         faits = [p.submit(dessiner, os.path.join(sortie, f"{nom}.gif"), *a) for nom, a in APERCUS.items() if nom.startswith(debuts)]
         for f in faits:
             f.result()
