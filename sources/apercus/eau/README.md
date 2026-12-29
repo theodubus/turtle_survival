@@ -18,13 +18,13 @@ L'image est l'écran du jeu sur un ordinateur, 1 000 px sur 600, et le lac en pr
 
 ![Bowser entre dans l'eau, nage et en sort, dans les huit directions](03-bowser-nage.gif)
 
-Changé : de côté, il s'enfonce de 3 px de moins, 28 au lieu de 31 ; dans les deux diagonales du bas, de 2 px de plus, 26 au lieu de 24. De face et de dos, rien ne change : si « côté bas » voulait aussi dire de face, dis-le.
+Changé : de dos et de face, il sort de l'eau de 2 px de plus. Les six autres directions ne bougent pas.
 
 ## 04 — Mario entre dans l'eau, nage et en sort, dans les huit directions
 
 ![Mario entre dans l'eau, nage et en sort, dans les huit directions](04-mario-nage.gif)
 
-Changé : il s'enfonce moins qu'aux deux jets d'avant, 21 px au lieu de 25, et 22 de dos, où ses mains sortiraient de l'eau à 21.
+Il s'enfonce de 21 px, et de 22 de dos, où ses mains sortiraient de l'eau à 21.
 
 ## 05 — Une rivière, au même écran : Bowser y saute, et le courant lui fait prendre le virage
 
@@ -54,5 +54,5 @@ Seuls ses pics du haut dépassent, comme un aileron ; elle pousse une vague deva
 
 ![Bowser nage contre le courant, avec lui et en travers](09-courant.gif)
 
-Nouveau, dans la même rivière : le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file, presque deux fois plus vite qu'en nageant dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. Le mot sous le titre dit où il en est.
+Dans la même rivière, le courant et la nage s'ajoutent. Contre le courant, Bowser fait du sur-place ; avec lui, il file à 110 px par seconde environ, vers le bas comme vers la droite, au lieu de 58 dans un lac ; en travers, il avance vers la rive pendant que le courant le fait remonter. Le mot sous le titre dit où il en est.
 
