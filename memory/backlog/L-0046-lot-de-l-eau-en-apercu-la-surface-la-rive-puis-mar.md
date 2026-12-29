@@ -25,3 +25,7 @@ Commits : 3dbeb07..8ed00e6
 Commits : 1b443195..bd87e6fd
 - Bloquant : une poche d'eau comptée profonde sans se voir, dans l'anse du grand lac ; corrigé dans `eau.js`, et contrôlé (T-0131)
 - Ouvre : rien
+
+### Passe 4 — 2026-12-29
+
+Commits : 0f66fa0..c81eb6e

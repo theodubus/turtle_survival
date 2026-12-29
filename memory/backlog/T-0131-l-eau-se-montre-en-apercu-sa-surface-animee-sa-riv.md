@@ -32,7 +32,9 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 
 **Sa réponse aux deux eaux** (D-0219@a7333b2c) : « oui, refais les autres aperçus avec les deux eaux, Mario compris », et « revoir la répartition ». **Fait au septième jet** (J-2026-12-29-AC, ADR-0018) : le fond se calcule depuis la forme, un chenal continu, des plages et des gués dans la rivière, de vraies zones peu profondes dans les lacs ; dix aperçus, tous avec les deux eaux. Reste son avis sur la page de `proto/eau` : la répartition, le nouveau grand lac, Mario à pied.
 
-**Ses retours sur le septième jet** (D-0220@5f1e8114) : « pas obligé de s'arrêter aussi longtemps avant le saut (mario et bowser) », « pour bowser la sortie : pas obligé de resté figé aussi longtemps apres le saut », « la rivière j'aimerais que davantage soit en eau profonde », ou des tracés à proposer. **Fait au huitième jet** (J-2026-12-29-AF) : les pauses coupées, la rivière montrée profonde sur 61 % au lieu de 39, et l'aperçu 11, six rivières à choisir, A à F (`RIVIERES`, dans `scenes.js`). Il peut en garder plusieurs ; son choix s'écrit en ADR, qui complète ADR-0018, et les autres rivières s'enlèvent avec les réglages qu'elles seules lisent.
+**Ses retours sur le septième jet** (D-0220@5f1e8114) : « pas obligé de s'arrêter aussi longtemps avant le saut (mario et bowser) », « pour bowser la sortie : pas obligé de resté figé aussi longtemps apres le saut », « la rivière j'aimerais que davantage soit en eau profonde », ou des tracés à proposer. **Fait au huitième jet** (J-2026-12-29-AF) : les pauses coupées, la rivière montrée profonde sur 61 % au lieu de 39, et l'aperçu 11, des rivières à choisir, par lettre (`RIVIERES`, dans `scenes.js`). Il peut en garder plusieurs ; son choix s'écrit en ADR, qui complète ADR-0018, et les autres rivières s'enlèvent avec les réglages qu'elles seules lisent.
+
+**Une rivière de plus** (D-0221@c3be93ec), avec un croquis : « utilise les certains bords de tournant pour faire du peu profond (et profond ailleurs) », « avec ou sans sable dans le tournant avant l'eau peu profonde puis profonde ». Fait (J-2026-12-29-AG) : G, sans sable, et H, avec, dans l'aperçu 11 ; H en taille réelle dans le 12.
 
 `apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
@@ -51,5 +53,6 @@ Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce 
 - [x] tous les aperçus montrent les deux eaux, et une ADR les dit
 - [x] Bowser et Mario sautent presque sans s'arrêter, et Bowser repart de même une fois ressorti
 - [x] la rivière est nettement plus profonde, et d'autres tracés se proposent, côte à côte
+- [x] une rivière a du peu profond à l'intérieur de certains virages et du profond ailleurs, sans sable et avec
 - [ ] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit
 - [ ] l'humain l'a validé

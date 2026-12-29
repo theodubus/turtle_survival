@@ -24,7 +24,8 @@ APERCUS = {
     "08-gue": ("gue", ("bowser", "mario"), 1, "La même rivière, passée deux fois par Bowser, puis Mario : à la nage dans le chenal, à pied au gué"),
     "09-boule-lac": ("boule-lac", ("bowser",), 1, "La boule à pics dans le grand lac : elle roule dans l'anse et flotte au large"),
     "10-boule-riviere": ("boule-riviere", ("bowser",), 1, "La boule à pics dans la rivière : elle flotte dans le chenal et roule au gué"),
-    "11-rivieres": ("rivieres", ("bowser",), 1, "À choisir : six rivières, chacune à l'écran du jeu, en réduction"),
+    "11-rivieres": ("rivieres", ("bowser",), 1, "À choisir : huit rivières, chacune à l'écran du jeu, en réduction"),
+    "12-sable": ("sable", ("bowser",), 1, "La rivière H en taille réelle : Bowser nage d'une plage de sable à l'autre"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -129,7 +130,10 @@ NOTES = {
                    "- **C**, 83 % : large et presque droit ; pas de gué, mais des bancs où reprendre pied au milieu.\n"
                    "- **D**, 68 % : plus étroit, avec beaucoup de virages et des gués rapprochés.\n"
                    "- **E**, 69 % : large et profond dans les fosses, étroit et à pied entre deux.\n"
-                   "- **F**, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.",
+                   "- **F**, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.\n"
+                   "- **G**, 72 % : d'après ton croquis. De l'eau peu profonde en croissant à l'intérieur de certains virages, ici les deux premiers ; du profond d'une rive à l'autre partout ailleurs.\n"
+                   "- **H**, 74 % : la même, avec une plage de sable avant l'eau peu profonde ; l'aperçu 12 la montre de près.",
+    "12-sable": "De l'herbe au profond : le sable, au sec, où il marche comme sur l'herbe, puis l'eau peu profonde, puis le profond, serré contre la rive d'en face. Le bord du sable est mouillé par les vagues.",
 }
 
 

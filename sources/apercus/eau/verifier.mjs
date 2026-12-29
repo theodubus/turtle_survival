@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { lirePng } from '../../../outils/planches.js';
 import { poseA } from '../../../animations.js';
 import { ANNEAU, BERGE, BOUCLE, COURANT, COURS, FAMILLES, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, meandre, motifA, plonger, proueA, sillageA, surfaceA } from './eau.js';
-import { BOULE, FORMES, GRAND_LAC, NAGEURS, PAR_LE_MILIEU, REMONTE, RIVIERE, RIVIERES, SUR_LA_RIVE, VERS, auGue, dansLeCourant, dansLeGrandLac, dansLeVirage, deroule, enfoncement, ouEst, parLeMilieu, porterDans, trajetDe } from './scenes.js';
+import { BOULE, FORMES, GRAND_LAC, NAGEURS, PAR_LE_MILIEU, REMONTE, RIVIERE, RIVIERES, SUR_LA_RIVE, VERS, auGue, dUnePlageALAutre, dansLeCourant, dansLeGrandLac, dansLeVirage, deroule, enfoncement, ouEst, parLeMilieu, porterDans, trajetDe } from './scenes.js';
 
 const fautes = [];
 const dire = (vrai, faute) => { if (!vrai) fautes.push(faute); };
@@ -201,11 +201,11 @@ PARTIES.fonds = () => {
     }
 };
 
-// les six rivières proposées : chacune a ce que dit son titre
+// les rivières proposées : chacune a ce que dit son titre
 PARTIES.rivieres = () => {
     const eaux = RIVIERES.map(([, forme]) => creerRiviere(forme));
     const coupes = eaux.map((eau, n) => coupeDe(eau, RIVIERES[n][1]));
-    const lettre = (n) => `la rivière ${'ABCDEF'[n]}`;
+    const lettre = (n) => `la rivière ${'ABCDEFGH'[n]}`;
     eaux.forEach((eau, n) => {
         const { creux, fonds, profondeur, largeur, hauteur } = eau;
         profondVisible(lettre(n), eau);
@@ -214,17 +214,23 @@ PARTIES.rivieres = () => {
         dire([...fonds.keys()].every((o) => fonds[o] <= 0 || profondeur[o] >= 7), `${lettre(n)} est profonde contre la rive`);
         dire(partProfonde(eau) > 0.5, `${lettre(n)} n'est profonde qu'à ${(100 * partProfonde(eau)).toFixed(0)} %`);
         const [bx, by] = SUR_LA_RIVE[n];
-        for (let x = bx - 28; x <= bx + 28; x += 4) for (let y = by - 8; y <= by + 4; y += 4) dire(!eau.dansLeCreux(x, y), `${lettre(n)} : Bowser, debout, a les pieds dans l'eau en (${x}, ${y})`);
+        for (let x = bx - 28; x <= bx + 28; x += 4) for (let y = by - 8; y <= by + 4; y += 4) dire(!eau.dansLeCreux(x, y) && !eau.surLeSable(x, y), `${lettre(n)} : Bowser, debout, a les pieds dans l'eau en (${x}, ${y})`);
         for (const au of RIVIERES[n][1].gues) { const [x, y] = RIVIERES[n][1].cours[au].map(Math.round); if (x > 0 && x < largeur && y > 0 && y < hauteur) dire(!coupes[n](au + Math.round(0.4 * RIVIERES[n][1].demi)).profond, `${lettre(n)} : on n'a pas pied au gué ${au}`); }
         dire(taches((o) => !creux[o], largeur, hauteur) >= 2, `${lettre(n)} n'a pas deux rives`);
     });
-    // ce qui flotte, parti d'un bord du cadre, ressort à l'autre sans toucher une rive ; le courant contourne l'île par le bras profond, sans jamais en sortir
+    // ce qui flotte, parti d'un bord du cadre, ressort à l'autre sans toucher une rive ; le courant contourne l'île par le bras profond, et les plages, sans jamais sortir du profond
     eaux.forEach((eau, n) => {
         const { avancer } = porterDans(eau);
-        let ici = RIVIERES[n][1].cours.find(([x, y]) => x >= 2 && y >= 0 && y < eau.hauteur);
+        // il part du milieu du cours, ou du milieu du profond, qu'une plage en écarte
+        const { cours, plages } = RIVIERES[n][1];
+        let debut = cours.findIndex(([x, y]) => x >= (plages ? 140 : 2) && y >= 0 && y < eau.hauteur);
+        while (!coupes[n](debut).profond) debut++;
+        const [de, a] = plages ? coupes[n](debut).profond : [0, 0]; // à 140 px du bord, la coupe est entière
+        const [[ax, ay], [bx, by]] = [cours[debut - 1], cours[debut + 1]];
+        let ici = [cours[debut][0] - ((by - ay) * (de + a)) / 4, cours[debut][1] + ((bx - ax) * (de + a)) / 4]; // de + a, sur 2, et bx - ax sur 2 px
         let [ms, dehors, aPied] = [0, 0, 0];
         for (; ici[0] < eau.largeur - 3 && ms < 60000; ms += 40) { if (!eau.dansLEau(...ici)) dehors++; else if (!eau.enProfond(...ici)) aPied++; ici = avancer(ici, 40); }
-        dire(ms < 60000 && dehors === 0 && aPied <= (RIVIERES[n][1].ile ? 0 : 0.3 * ms / 40), `${lettre(n)} : ce qui flotte touche terre à ${dehors} instants, et l'eau claire à ${aPied} sur ${ms / 40}`);
+        dire(ms < 60000 && dehors === 0 && aPied <= (RIVIERES[n][1].ile || RIVIERES[n][1].plages ? 0 : 0.3 * ms / 40), `${lettre(n)} : ce qui flotte touche terre à ${dehors} instants, et l'eau claire à ${aPied} sur ${ms / 40}`);
     });
     const [a, b, c, d, e, f] = eaux;
     dire(partProfonde(b) > partProfonde(a) + 0.12, `B n'est pas plus profonde que A : ${partProfonde(b).toFixed(2)} contre ${partProfonde(a).toFixed(2)}`);
@@ -237,6 +243,36 @@ PARTIES.rivieres = () => {
     // D et E : l'eau profonde se coupe à chaque gué ; E s'élargit à chaque fosse
     for (const [n, eau, au] of [[3, d, 3], [4, e, 3]]) dire(taches((o) => eau.fonds[o] > 0, eau.largeur, eau.hauteur) >= au, `${lettre(n)} : son eau profonde n'est qu'en ${taches((o) => eau.fonds[o] > 0, eau.largeur, eau.hauteur)} morceaux`);
     for (const [au] of RIVIERES[4][1].fosses.slice(0, 2)) dire(coupes[4](au).rive[2] > 1.7 * coupes[4](au + 190).rive[2] && coupes[4](au).profond[2] > 0.75 * coupes[4](au).rive[2], `E : la fosse du point ${au} n'est ni large ni profonde`);
+    // G et H : contre la rive intérieure des deux premiers virages, l'eau est peu profonde sur la moitié de la rivière à peu près, et profonde de là à l'autre rive ; dans le troisième, elle est profonde d'une rive à l'autre. Dans H, le sable vient d'abord, au sec, entre l'herbe et l'eau
+    for (const [n, eau] of [[6, eaux[6]], [7, eaux[7]]]) {
+        const { cours, plages } = RIVIERES[n][1];
+        for (const [k, [au, , peu, sable]] of plages.entries()) {
+            const dedans = k ? 1 : -1; // le premier virage tourne à gauche, le second à droite
+            const [[ax, ay], [bx, by], [x, y]] = [cours[au - 1], cours[au + 1], cours[au]];
+            const long = Math.hypot(bx - ax, by - ay);
+            let suite = ''; // ce qu'on traverse, de l'herbe du dedans à celle du dehors
+            const large = {};
+            for (let t = 135; t >= -135; t--) {
+                const la = [x - (dedans * t * (by - ay)) / long, y + (dedans * t * (bx - ax)) / long];
+                const quoi = eau.surLeSable(...la) ? 's' : eau.enProfond(...la) ? 'P' : eau.dansLEau(...la) ? 'p' : 'h';
+                if (suite.at(-1) !== quoi) suite += quoi;
+                large[quoi + (quoi === 'p' && suite.includes('P') ? "'" : '')] = (large[quoi + (quoi === 'p' && suite.includes('P') ? "'" : '')] ?? 0) + 1;
+                if (quoi === 's') dire(!eau.dansLeCreux(...la), `${lettre(n)} : le sable est mouillé en ${la.map(Math.round)}`);
+            }
+            dire(/^hs?p?P/.test(suite) && suite.includes('s') === sable > 0 && (large.s ?? 0) >= 0.7 * sable && (large.s ?? 0) + large.p > 0.8 * peu && (large.s ?? 0) + large.p < 1.15 * peu && large.p > 40 && large.P > 45 && large["p'"] < 20, `${lettre(n)}, plage ${k + 1} : ${suite}, ${JSON.stringify(large)}`);
+        }
+        const troisieme = coupes[n](1595);
+        dire(troisieme.profond[2] > 0.8 * troisieme.rive[2], `${lettre(n)} : le troisième virage n'est profond que sur ${troisieme.profond[2]} px de ${troisieme.rive[2]}`);
+    }
+    {
+        const h = eaux[7];
+        dire(h.sable.some((v) => v) && !eaux[6].sable.some((v) => v) && !h.sable.some((v, o) => v && (h.profondeur[o] || h.fonds[o] > 0)), 'H : son sable est dans l’eau, ou G en a');
+        dire(differents(eauA(h, 400, PAS).pixels, eauA(h, 400 + COURS, PAS).pixels) === 0, 'H : le sable mouillé ne boucle pas');
+        const passage = dUnePlageALAutre(h);
+        const vus = []; // sur son trajet
+        for (let t = 0; t <= passage.duree; t += 20) { const { ici, fait } = ouEst(passage, t); const quoi = fait === 'herbe' && h.surLeSable(...ici) ? 'sable' : fait; if (vus.at(-1) !== quoi) vus.push(quoi); }
+        dire(vus.join() === 'herbe,sable,peu,profond,peu,sable,herbe', `H : Bowser passe par ${vus.join(', ')}`);
+    }
     // F : l'île est de la terre entourée d'eau ; à droite du courant, son bras est profond, à gauche, on y a pied d'un bout à l'autre
     dire(terresDe(f).length > 300, "F n'a pas d'île");
     for (let i = 680; i <= 1120; i += 20) { const { profond, rive } = coupes[5](i); dire(profond && profond[0] > 0 && rive[0] < -60, `F : au point ${i}, le profond va de ${profond?.[0]} à ${profond?.[1]}, l'eau commence à ${rive[0]}`); }
@@ -288,7 +324,7 @@ PARTIES.traversees = () => {
     const courant = dansLeCourant(riviere);
     const traversees = [
         ...Object.entries(PAR_LE_MILIEU).flatMap(([qui, tours]) => Object.keys(VERS).map((d) => [`${qui}, ${d}`, parLeMilieu(NAGEURS[qui], d, tours, { graine: 4 })])),
-        ...dansLeGrandLac(grandLac).map((passage, n) => [`le grand lac, ${n ? 'mario' : 'bowser'}`, passage]), ...auGue(riviere).map((passage, n) => [`le gué, ${n ? 'mario' : 'bowser'}`, passage]), ['le virage', virage], ['le courant', courant],
+        ...dansLeGrandLac(grandLac).map((passage, n) => [`le grand lac, ${n ? 'mario' : 'bowser'}`, passage]), ...auGue(riviere).map((passage, n) => [`le gué, ${n ? 'mario' : 'bowser'}`, passage]), ['le virage', virage], ['le courant', courant], ['les plages', dUnePlageALAutre(creerRiviere(RIVIERES.at(-1)[1]))],
     ];
     for (const [qui, { nageur, eau, avant, nage, apres, nageDe, nageA, duree }] of traversees) {
         const { moments: { quitte, touche, sort, pose }, ou } = nage;
