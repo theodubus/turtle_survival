@@ -11,6 +11,6 @@ Même page et mêmes règles que T-0131.
 
 ## Fait quand
 
-- [ ] l'aperçu montre Mario qui entre dans l'eau, y nage et en sort, dans les huit directions
-- [ ] un script du dépôt le refait depuis `assets/mario`
+- [x] l'aperçu montre Mario qui entre dans l'eau, y nage et en sort, dans les huit directions
+- [x] un script du dépôt le refait depuis `assets/mario`
 - [ ] l'humain l'a validé
