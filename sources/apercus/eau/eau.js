@@ -169,15 +169,26 @@ export function creerLacDe(famille, { rayon, plat = 0.86, graine = 0 }) {
     return creuser({ x0: -demi, y0: -demiHaut, largeur: 2 * demi + 1, hauteur: 2 * demiHaut + 1, dedans });
 }
 
-// Une rivière, dans un cadre qu'elle traverse de gauche à droite, (0, 0) en son coin : `milieu(x)` rend la hauteur de son milieu, `demi` sa demi-largeur, en px, que des bosses font varier.
+// Le milieu d'une rivière à méandres, un point tous les px : [x, y], de `avant` px en amont de (x, y) à `apres` px en aval. En (x, y), elle descend, penchée de `angle` radians ; elle tourne, remonte
+// d'autant, puis redescend, un méandre tous les `tour` px de cours. C'est la courbe que prennent les vraies rivières, aux virages ronds.
+export function meandre({ x, y, angle, tour, avant, apres }) {
+    const versOu = (s) => { const a = angle * Math.cos((s / tour) * TOUR); return [Math.cos(a), Math.sin(a)]; };
+    const suivre = (combien, sens) => {
+        const points = [];
+        for (let k = 0, ici = [x, y]; k < combien; k++) { const [dx, dy] = versOu(sens * (k + 0.5)); ici = [ici[0] + sens * dx, ici[1] + sens * dy]; points.push(ici); }
+        return points;
+    };
+    return [...suivre(avant, -1).reverse(), [x, y], ...suivre(apres, 1)];
+}
+
+// Une rivière, dans un cadre, (0, 0) en son coin : `cours`, les points de son milieu, d'amont en aval, un tous les px, qui débordent du cadre là où elle continue ; `demi`, sa demi-largeur, en px, que des bosses font varier.
 // Le courant la descend : sa surface se compte le long du cours, et non sur l'écran, donc ses mailles tournent avec elle.
-export function creerRiviere({ largeur, hauteur, milieu, demi, graine = 0 }) {
+export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0 }) {
     const [a, b, c, d] = quatre(graine, 2);
-    const points = []; // le milieu, tous les px : { x, y, long }, long : le chemin depuis le départ
-    for (let x = -2 * demi, long = 0; x <= largeur + 2 * demi; x++) {
-        const [avant, y] = [points[points.length - 1], milieu(x)];
-        if (avant) long += Math.hypot(x - avant.x, y - avant.y);
-        points.push({ x, y, long });
+    const points = []; // { x, y, long }, long : le chemin depuis le départ
+    for (const [x, y] of cours) {
+        const avant = points[points.length - 1];
+        points.push({ x, y, long: avant ? avant.long + Math.hypot(x - avant.x, y - avant.y) : 0 });
     }
     // chaque pixel, à son point du milieu le plus proche : la distance le long du cours, et de travers, à gauche ou à droite du courant
     const portee = Math.ceil(demi * 1.25) + 4;
@@ -185,7 +196,7 @@ export function creerRiviere({ largeur, hauteur, milieu, demi, graine = 0 }) {
     const lequel = new Int32Array(largeur * hauteur).fill(-1);
     points.forEach(({ x, y }, i) => {
         for (let py = Math.max(0, Math.ceil(y - portee)); py <= Math.min(hauteur - 1, y + portee); py++) {
-            for (let px = Math.max(0, x - portee); px <= Math.min(largeur - 1, x + portee); px++) {
+            for (let px = Math.max(0, Math.ceil(x - portee)); px <= Math.min(largeur - 1, x + portee); px++) {
                 const [loin, o] = [(px - x) ** 2 + (py - y) ** 2, py * largeur + px];
                 if (loin < pres[o]) [pres[o], lequel[o]] = [loin, i];
             }

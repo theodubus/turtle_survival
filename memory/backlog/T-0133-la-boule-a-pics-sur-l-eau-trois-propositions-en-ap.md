@@ -18,5 +18,5 @@ Dire dans la note de chacune ce qu'elle suppose pour le jeu : ce qu'elle fait au
 ## Fait quand
 
 - [x] la page de l'eau montre au moins trois propositions, chacune refaite par le script du dépôt
-- [ ] la page n'en montre plus que deux, celle qui flotte et celle qui fend l'eau
+- [x] la page n'en montre plus que deux, celle qui flotte et celle qui fend l'eau
 - [ ] l'humain en a choisi une
