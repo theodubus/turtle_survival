@@ -6,3 +6,11 @@
 Les deux tâches montrent la même eau, sur la même page d'aperçus, sur une branche `proto/` : rien du jeu ne change. Les questions d'intention de B-0051 se posent au premier message du lot, sans l'attendre : l'aspect de l'eau n'en dépend pas. L'entrée de l'eau dans le jeu fera un autre lot, une fois l'humain d'accord sur les deux.
 
 T-0129 reste prête et n'attend rien de lui : elle se mène pendant qu'il regarde les aperçus.
+
+## Revues
+
+### Passe 1 — 2026-12-29
+
+Commits : fdbc472..65799ca
+- Bloquant : ADR-0016 décrit encore le premier jet (motif de 128 px, une seule hauteur d'eau par personnage, vitesses) ; pas encore corrigé, à faire avant la fusion (T-0131)
+- Ouvre : rien

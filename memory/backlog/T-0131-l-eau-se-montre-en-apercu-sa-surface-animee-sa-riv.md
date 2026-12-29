@@ -28,6 +28,19 @@ Il n'a rien dit contre la surface, la rive, la taille du lac ni la sortie ; ce n
 
 Il n'a rien dit contre la surface, le grand lac, les formes de lacs, l'entrée ni la sortie ; ce n'est pas encore une validation.
 
+**Ses retours sur le quatrième jet** (D-0215@79830724), à faire sur `proto/eau` :
+
+- « Bowser côté : un tout petit peu moins enfoncé (qq px) » : à gauche et à droite, 31 px aujourd'hui (`enfonce`, dans `scenes.js`) ; 28 à essayer d'abord ;
+- « Côté bas : un tout petit peu plus enfoncé » : l'agent lit les deux diagonales du bas (`bg`, `bd`), 24 px aujourd'hui, 26 à essayer, et laisse la face (`b`) à 24. Lui dire cette lecture dans la note de l'aperçu 03, qu'il corrige s'il parlait aussi de la face. À 28, l'eau couvre un bout de la langue, et `verifier.mjs` refuse ;
+- « s'il nage pendant la traversée, la vitesse/direction de la rivière se combine avec sa nage ? » : oui, `route` additionne déjà les deux à chaque instant, et l'agent le lui a dit : 112 px par seconde dans le sens du courant, 4 à contre-courant, en biais sinon. Aucun aperçu ne le montre : en ajouter un, dans la même rivière, où il nage avec le courant, contre lui et en travers. Le jeu fera pareil ; la force du courant reste à régler (B-0052).
+
+Il n'a rien dit contre le dos, la rivière ni Bowser qui s'y laisse porter ; ce n'est pas encore une validation.
+
+**À corriger avant la fusion de la pull request 82**, vu à la revue de L-0046 :
+
+- ADR-0016 décrit encore le premier jet. L'eau y est la même, ses chiffres non : le motif fait 256 px et non 128 (`TUILE`), l'enfoncement se règle par direction, et le motif se calcule en 4,5 s, un lac de 138 px de rayon en 10 ms, un de 400 px en 42. Une ADR la remplace, le choix ne changeant pas ;
+- `verifier.mjs` : la boule n'y est contrôlée que sèche sur l'herbe, jamais mouillée dans l'eau ; `lac.demi` n'existe plus, donc « hors de l'eau » n'y est pas contrôlé ; l'enfoncement de Bowser ne l'est que de face et en diagonale du bas.
+
 ## Fait quand
 
 - [x] l'aperçu montre l'eau, sa rive, et Bowser qui y entre, y nage et en sort dans les huit directions
@@ -35,4 +48,6 @@ Il n'a rien dit contre la surface, le grand lac, les formes de lacs, l'entrée n
 - [x] un script du dépôt le refait, et un autre vérifie que la surface se répète sans couture, dans l'espace et dans le temps
 - [x] Bowser y nage plus immergé, le courant d'une rivière l'emporte, et plusieurs formes de lacs se voient
 - [x] Bowser est moins immergé de face, un peu moins de côté, pareil de dos, et on le voit suivre les virages de la rivière
+- [ ] il est un peu moins enfoncé de côté, un peu plus dans les diagonales du bas, et un aperçu le montre nager avec, contre et en travers du courant
+- [ ] une ADR à jour remplace ADR-0016
 - [ ] l'humain l'a validé

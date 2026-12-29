@@ -15,6 +15,8 @@ Dire dans la note de chacune ce qu'elle suppose pour le jeu : ce qu'elle fait au
 
 **Sa réponse** (D-0214@3808c2bb) : « Enlève la 8, bowser boule se jouera entre 7 et 9 ». Celle qui ricoche s'enlève : son aperçu, sa note, sa scène (`BOULES.ricoche`, dans `scenes.js`) et ce que `verifier.mjs` en dit. Restent celle qui flotte (07) et celle qui fend l'eau (09), qui devient 08 (C-0021@ef0ae50d) ; lui dire ce changement de numéro, il choisit entre les deux.
 
+Au quatrième jet, il n'a encore rien dit de la boule : lui redemander entre 07 et 08.
+
 ## Fait quand
 
 - [x] la page de l'eau montre au moins trois propositions, chacune refaite par le script du dépôt

@@ -11,6 +11,8 @@ Sa nage est l'animation `court` d'`assets/mario`, dans les huit directions (D-02
 
 **Son retour sur le troisième jet** (D-0214@3808c2bb) : « Mario un tout petit peu trop émergé partout ». L'enfoncer un peu plus, dans les huit directions : `enfonce: 23` aujourd'hui, 25 ou 26 à essayer d'abord, le visage de face encore hors de l'eau.
 
+**Son retour sur le quatrième jet** (D-0215@79830724) : « Les marios étaient trop enfoncés et tu les as encore plus enfoncés ». Il voulait donc dire « immergé » dans D-0214 : les 23 px du troisième jet étaient déjà un peu trop, et les 25 d'aujourd'hui (`enfonce`, dans `scenes.js`) vont dans le mauvais sens. Essayer 20 ou 21. Ses mains doivent rester dans l'eau à chaque brasse (D-0210@1ec5d161) : à 21, celles de dos en sortaient (J-2026-12-29-Q) ; régler alors le dos à part, comme pour Bowser.
+
 Même page et mêmes règles que T-0131.
 
 ## Fait quand
@@ -19,5 +21,5 @@ Même page et mêmes règles que T-0131.
 - [x] un script du dépôt le refait depuis `assets/mario`
 - [x] ses mains entrent dans l'eau à chaque brasse, dans les huit directions
 - [x] sa nage s'appelle `nage` partout
-- [x] il est un peu plus enfoncé, dans les huit directions
+- [ ] il est moins enfoncé qu'au troisième jet, dans les huit directions, ses mains encore dans l'eau
 - [ ] l'humain l'a validé
