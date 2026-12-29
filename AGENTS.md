@@ -219,6 +219,7 @@ des garde-fous (`proto/` par défaut).
 | `.claude/settings.json` | hooks de Claude Code : `SessionStart` (état dérivé ; en session cloud, les outils de l'adaptateur), `PreToolUse` (refus), `Stop` (contrôles de fin de tour) |
 | `.socle/git-hooks/` | hooks git : `pre-commit` (contrôles rapides), `prepare-commit-msg` (trailers `Socle-Hooks`, `Socle-Hooks-Since-Commit`), `commit-msg` (en avertissement, une fonction sans test ni dispense, un correctif sans test, un commit d'agent sans ses hooks), `pre-push` (`verify --fast` sur le dernier commit, la plage qui part jugée comme en CI) |
 | `.github/workflows/socle.yml` | CI : capacités de l'adaptateur, tous les contrôles contre la base, auto-test du socle, la suite du projet en résumé |
+| `.github/workflows/socle-mutation.yml` | balayage de mutation, chaque semaine : les survivants de chaque module contre son plafond ; une issue s'ouvre quand le cliquet casse, et la CI dit quand il cesse de tourner |
 | `.git/socle/hooks.log` | trace locale de chaque hook qui tire, non versionnée, commune aux worktrees |
 
 Liste des contrôles : `python3 .socle/socle checks`.

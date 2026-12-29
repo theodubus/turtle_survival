@@ -11,9 +11,9 @@ La nage de Mario s'appelle `nage` (D-0211@451d4d30), et ses trois tests sont val
 
 B-0028 : les planches sont toutes extraites, et les animations suffisent à l'humain « pour le moment » (D-0206).
 
-B-0015, les tests par mutation : Stryker est prêt et mesuré (T-0127) ; l'humain a validé l'adaptateur qui le branche et son workflow (D-0212).
+B-0015, les tests par mutation : l'adaptateur et le workflow validés (D-0212) sont posés, les plafonds à mesurer (T-0128).
 
 ## Prochaines étapes
 
 1. L'eau, quatrième jet (L-0046) : l'humain le regarde (T-0131, T-0132, T-0133). Validé, le lot se relit et se livre, puis l'entrée de l'eau dans le jeu se découpe (B-0051).
-2. L-0047 : la pose de l'adaptateur et du workflow, validés, puis la mesure des plafonds, seule sur la machine (T-0128).
+2. L-0047 : la pull request 82 relue et fusionnée, lancer le balayage à la main sur GitHub, puis recopier les plafonds qu'il imprime (T-0128).
