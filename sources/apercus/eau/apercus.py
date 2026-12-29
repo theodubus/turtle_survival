@@ -97,7 +97,7 @@ NOTES = {
               "La forme est tirée au hasard : chaque lac peut avoir la sienne.",
     "03-bowser-nage": "La caméra le suit, comme dans le jeu. Il nage deux fois plus longtemps qu'au premier jet, et s'élance pour sortir quand son corps touche la rive, plus avant. Son saut et sa brasse sont ceux déjà validés, au même rythme. Sous la surface, son corps se voit bleui, à travers l'eau ; "
                       "un rond part de lui à chaque coup de bras et reste derrière.",
-    "04-mario-nage": "Sa brasse est l'animation nommée « court », au rythme déjà validé. Il entre et sort par son saut, le poing en l'air, et s'élance lui aussi contre la rive.",
+    "04-mario-nage": "Sa brasse est celle de la planche, au rythme déjà validé. Il entre et sort par son saut, le poing en l'air, et s'élance lui aussi contre la rive.",
     "05-riviere": "Elle est large de 200 px environ : trois secondes de nage. Le courant va vers la droite, un peu moins vite que Bowser ne nage ; ici, il ne l'emporte pas.",
 }
 

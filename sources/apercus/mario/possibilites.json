@@ -13,7 +13,7 @@
         {"nom": "marche", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
                 {"x": 10, "y": 167, "largeur": 42, "hauteur": 40, "colonnes": 8, "lignes": 8, "pasY": 41}
         ]},
-        {"nom": "court", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
+        {"nom": "nage", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [
                 {"x": 10, "y": 506, "largeur": 42, "hauteur": 40, "colonnes": 13, "lignes": 8, "pasY": 41}
         ]},
         {"nom": "marteau_frappe", "directions": ["h", "hd", "d", "bd", "b", "bg", "g", "hg"], "grilles": [

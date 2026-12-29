@@ -8,7 +8,7 @@ L'humain choisit l'eau pour commencer les fonctionnalités, « (puis les marins 
 Ce qui existe, regardé le 29 décembre :
 
 - **Bowser** : `nage` et `nage_entre_et_sort`, dans les huit directions, validées, dans `assets/bowser` ; l'eau n'y est pas dessinée ;
-- **Mario** : sa nage est l'animation nommée `court` dans `assets/mario`, dans les huit directions, dit l'humain (D-0208@110588a4) ; image par image, c'est bien une brasse : le corps couché, les deux bras qui partent ensemble en avant puis s'ouvrent, les jambes qui battent. L'agent l'avait prise pour une course. Rien ne montre l'entrée ni la sortie : son saut, `saute`, les fait ;
+- **Mario** : sa nage est l'animation `nage` d'`assets/mario`, dans les huit directions, d'abord appelée `court`, dit l'humain (D-0208@110588a4, D-0211@451d4d30) ; image par image, c'est bien une brasse : le corps couché, les deux bras qui partent ensemble en avant puis s'ouvrent, les jambes qui battent. L'agent l'avait prise pour une course. Rien ne montre l'entrée ni la sortie : son saut, `saute`, les fait ;
 - **l'eau** : aucune image. Les teintes de l'eau de la planche sont dans `jets.js`, calculée au pixel, sans image (ADR-0015) ; le sol du jeu est une image qui se répète, `assets/ground.jpeg`.
 
 Rien à chercher : l'agent crée l'eau, et les deux nages existent.

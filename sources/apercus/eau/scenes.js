@@ -20,10 +20,10 @@ export const NAGEURS = {
         dossier: '/assets/bowser', case: [116, 144], sol: 96, ligne: 21, large: 31, force: 30, coup: 400, saute: 85, nage: 58,
         entree: ['nage_entre_et_sort', 0, 1280], tour: ['nage_entre_et_sort', 1280, 1600], sortie: ['nage_entre_et_sort', 2880, 1300], quitte: 720, touche: 1280, sort: 80, pose: 640,
     },
-    // la nage de Mario s'appelle « court » (D-0208) ; il entre et sort par son saut, dont les 440 ms en l'air commencent à 240
+    // il entre et sort par son saut, dont les 440 ms en l'air commencent à 240
     mario: {
         dossier: '/assets/mario', case: [92, 104], sol: 68, ligne: 13, large: 13, force: 17, coup: 420, saute: 95, nage: 55,
-        entree: ['saute', 0, 680], tour: ['court', 0, 1680], sortie: ['saute', 240, 440 + 700], quitte: 240, touche: 680, sort: 0, pose: 440,
+        entree: ['saute', 0, 680], tour: ['nage', 0, 1680], sortie: ['saute', 240, 440 + 700], quitte: 240, touche: 680, sort: 0, pose: 440,
     },
 };
 
