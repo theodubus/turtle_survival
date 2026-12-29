@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0128 — L'adaptateur validé se pose par l'installeur, et chaque module du jeu reçoit son plafond de mutants survivants, mesuré
 
-> statut : ouvert · origine : J-2026-12-28-AL · besoin : B-0015 · après : T-0127 · lu : backlog@d75e925e
+> statut : fait · origine : J-2026-12-28-AL · besoin : B-0015 · après : T-0127 · lu : backlog@d75e925e · ref : ce commit
 
 Une fois la demande de T-0127 validée : l'installeur, relancé avec l'adaptateur proposé, pose l'adaptateur et le workflow du balayage ; les plafonds se mesurent (`socle mutation-run --record`), et ne peuvent plus que baisser. Puis le balayage hebdomadaire se lance une fois à la main sur GitHub, pour voir qu'il va au bout.
 
@@ -13,9 +13,11 @@ Une fois la demande de T-0127 validée : l'installeur, relancé avec l'adaptateu
 
 **Fait le 29 décembre** (J-2026-12-29-U) : l'adaptateur et le workflow posés, aux empreintes de D-0212, les copies à lire de `docs/` retirées, le délai réglé, les onze modules inscrits. **Reste** : la pull request 82 fusionnée, lancer le workflow à la main ; il mesure, imprime les plafonds, et ils se recopient sous `[mutation.caps]`.
 
-Écrire les tests qui tuent les survivants est un autre travail : il se découpe après, sur les plafonds mesurés, les plus hauts d'abord.
+**Mesuré** : l'exécution 52591388870, lancée à la main, a réussi le 29 décembre à 22 h 20 (heure de Paris), en 2 h 21 ; 1 335 survivants sur les onze modules, dont 405 dans `elements.js` et 240 dans `player.js`. Ses plafonds sont recopiés tels quels sous `[mutation.caps]`.
+
+Écrire les tests qui tuent les survivants est un autre travail : B-0054.
 
 ## Fait quand
 
-- [ ] `socle mutation-run` rend son verdict sur les onze modules, chacun sous son plafond mesuré
-- [ ] le balayage hebdomadaire a tourné une fois sur GitHub, et réussi
+- [x] `socle mutation-run` rend son verdict sur les onze modules, chacun sous son plafond mesuré
+- [x] le balayage hebdomadaire a tourné une fois sur GitHub, et réussi

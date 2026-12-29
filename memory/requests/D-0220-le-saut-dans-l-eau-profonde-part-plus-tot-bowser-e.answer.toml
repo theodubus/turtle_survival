@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0220-le-saut-dans-l-eau-profonde-part-plus-tot-bowser-e.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-29"
+canal = "conversation"
+citation = "Arrivée dans l'eau profonde : pas obligé de s'arrêter aussi longtemps avant le saut (mario et bowser) \n\nEt pour bowser la sortie : pas obligé de resté figé aussi longtemps apres le saut de sortie \n\n\nAussi, la rivière j'aimerais que davantage soit en eau profonde, tu peux potentiellement sinon me proposer des patterns d'eau/eau profonde de rivière, avec celle actuelle ou d'autres tracés"
+empreinte = "sha256:e9db873030c3749112032654893c8356fb3f60281dd23227340e5b5f0f06c4e1"

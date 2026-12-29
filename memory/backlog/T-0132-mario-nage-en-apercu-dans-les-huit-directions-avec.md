@@ -13,6 +13,10 @@ Sa nage est l'animation `court` d'`assets/mario`, dans les huit directions (D-02
 
 **Son retour sur le quatrième jet** (D-0215@79830724) : « Les marios étaient trop enfoncés et tu les as encore plus enfoncés ». Il voulait donc dire « immergé » dans D-0214 : les 23 px du troisième jet étaient déjà un peu trop, et les 25 d'aujourd'hui (`enfonce`, dans `scenes.js`) vont dans le mauvais sens. Essayer 20 ou 21. Ses mains doivent rester dans l'eau à chaque brasse (D-0210@1ec5d161) : à 21, celles de dos en sortaient (J-2026-12-29-Q) ; régler alors le dos à part, comme pour Bowser.
 
+**Les deux eaux** (D-0219@a7333b2c) : Mario aussi. Fait au septième jet (J-2026-12-29-AC) : il marche (`marche`) là où il a pied, 11 px dans l'eau au lieu de 16 pour Bowser, saute (`saute`) dans le profond, y nage, et en ressort d'un saut ; le courant ne l'emporte que dans le profond. Il se voit dans les huit directions (04), et derrière Bowser dans le lac (02) et la rivière (08).
+
+**Son retour sur le septième jet** (D-0220@5f1e8114) : trop longtemps arrêté avant son saut. Fait au huitième (J-2026-12-29-AF) : 80 ms au sol au lieu de 240.
+
 Même page et mêmes règles que T-0131.
 
 ## Fait quand
@@ -22,4 +26,5 @@ Même page et mêmes règles que T-0131.
 - [x] ses mains entrent dans l'eau à chaque brasse, dans les huit directions
 - [x] sa nage s'appelle `nage` partout
 - [x] il est moins enfoncé qu'au troisième jet, dans les huit directions, ses mains encore dans l'eau
+- [x] il marche dans l'eau peu profonde et ne nage que dans la profonde
 - [ ] l'humain l'a validé

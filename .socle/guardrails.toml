@@ -144,14 +144,14 @@ spec_paths = ["memory/decisions/**"]
 # hebdomadaire l'imprime, à recopier) ;
 # un plafond non nul écrit sans sa raison de mesure assouplit le cliquet.
 # "src/lib.rs" = { max = 0 }
-"canvas.js" = { pending = true }
-"elements.js" = { pending = true }
-"game.js" = { pending = true }
-"input.js" = { pending = true }
-"joystick.js" = { pending = true }
-"menu.js" = { pending = true }
-"pause.js" = { pending = true }
-"player.js" = { pending = true }
-"projecteur.js" = { pending = true }
-"utils.js" = { pending = true }
-"world.js" = { pending = true }
+"canvas.js" = { max = 50, reason = "mesuré le 2026-12-29 : 50 survivant(s)" }
+"elements.js" = { max = 405, reason = "mesuré le 2026-12-29 : 405 survivant(s)" }
+"game.js" = { max = 88, reason = "mesuré le 2026-12-29 : 88 survivant(s)" }
+"input.js" = { max = 46, reason = "mesuré le 2026-12-29 : 46 survivant(s)" }
+"joystick.js" = { max = 58, reason = "mesuré le 2026-12-29 : 58 survivant(s)" }
+"menu.js" = { max = 174, reason = "mesuré le 2026-12-29 : 174 survivant(s)" }
+"pause.js" = { max = 101, reason = "mesuré le 2026-12-29 : 101 survivant(s)" }
+"player.js" = { max = 240, reason = "mesuré le 2026-12-29 : 240 survivant(s)" }
+"projecteur.js" = { max = 66, reason = "mesuré le 2026-12-29 : 66 survivant(s)" }
+"utils.js" = { max = 48, reason = "mesuré le 2026-12-29 : 48 survivant(s)" }
+"world.js" = { max = 59, reason = "mesuré le 2026-12-29 : 59 survivant(s)" }

@@ -7,6 +7,7 @@ export const BOUCLE = 3200; // ms
 export const COURS = 6400; // ms : le courant d'une rivière avance d'un motif, deux boucles de la surface
 const ETIRE = 1.35;        // les mailles d'une rivière s'allongent dans le sens du courant
 export const COURANT = (1000 * TUILE * ETIRE) / COURS; // px par seconde : ce qu'on voit avancer, et ce qui emporte un nageur
+const RAPPEL = 8;            // px par seconde : ce que le courant ramène vers le milieu du chenal, au plus
 export const BERGE = 6;     // px : de combien l'eau est plus basse que l'herbe ; la rive du haut montre sa terre
 const TOUR = 2 * Math.PI;
 const quatre = (graine, n) => [0, 1, 2, 3].map((k) => hasard(graine, 4 * n + k));
@@ -14,11 +15,14 @@ const quatre = (graine, n) => [0, 1, 2, 3].map((k) => hasard(graine, 4 * n + k))
 // Les teintes : celles de la lance d'eau, et deux bleus plus profonds dessous
 export const TEINTES = {
     fond: [52, 160, 236], plein: [66, 178, 246], bord: [98, 208, 255], ligne: [130, 226, 255], pale: [180, 255, 255], blanc: [255, 255, 255],
+    mi: [40, 138, 218], profond: [28, 116, 198], gouffre: [20, 100, 180], reflet: [58, 146, 220], // l'eau profonde, du bord au large, et ses mailles
     herbe: [74, 104, 8], terre: [136, 104, 56], sombre: [98, 72, 40], sous: [44, 132, 206],
+    sable: [230, 204, 140], sableClair: [242, 222, 166], grain: [204, 174, 110], sableMouille: [190, 156, 98],
 };
 
 const borner = (v, bas = 0, haut = 1) => Math.min(haut, Math.max(bas, v));
 const reste = (v, n) => ((v % n) + n) % n;
+const lisse = (u) => { const v = borner(u); return v * v * (3 - 2 * v); };
 
 // Les mailles de la surface : des points semés en grille, un peu de travers, qui tournent chacun sur un petit cercle, un tour par boucle.
 const [COLONNES, LIGNES, PLAT] = [8, 14, 1.7]; // PLAT : le sol se voit de biais, les mailles sont plus larges que hautes
@@ -86,8 +90,11 @@ export function motifA(temps, pas = 80) {
 
 // Une étendue d'eau dans un cadre de `largeur` sur `hauteur` px, son coin en (x0, y0) : `dedans(x, y)` dit ce qui est plus bas que l'herbe, `teinteDe(x, y, temps)` la surface au large.
 // Le reste en vient, quelle que soit la forme : la terre de la rive du haut, la distance à la rive, donc l'écume.
+// Où elle est profonde, `fondsDe({ mouille, loin, largeur, hauteur })` le dit, point par point : de combien il est dans l'eau profonde, en px, moins que 0 là où l'on a pied ; loin : sa distance à la rive.
 const PRES = 16; // px : au-delà, la rive ne change plus rien
-function creuser({ x0, y0, largeur, hauteur, dedans, coursEn, courantEn }) {
+const PLAGE = 8; // px : l'eau n'est jamais profonde plus près de la rive
+// Le sable d'une plage, là où sableEn(x, y) le dit : plus bas que l'herbe, au sec, il descend dans l'eau sans marche.
+function creuser({ x0, y0, largeur, hauteur, dedans, coursEn, courantEn, fondsDe, sableEn }) {
     const creux = new Uint8Array(largeur * hauteur); // 1 : plus bas que l'herbe
     for (let o = 0; o < creux.length; o++) creux[o] = dedans((o % largeur) + x0, Math.floor(o / largeur) + y0) ? 1 : 0;
     const vaut = (tableau, x, y) => (x < 0 || y < 0 || x >= largeur || y >= hauteur ? -1 : tableau[y * largeur + x]); // -1 : hors du cadre, où l'eau d'une rivière continue
@@ -96,18 +103,107 @@ function creuser({ x0, y0, largeur, hauteur, dedans, coursEn, courantEn }) {
         if (plein) for (let k = 1; k <= BERGE; k++) if (vaut(creux, o % largeur, Math.floor(o / largeur) - k) === 0) return k;
         return 0;
     });
+    const sable = creux.map((plein, o) => (plein && sableEn?.((o % largeur) + x0, Math.floor(o / largeur) + y0) ? 1 : 0));
     // profondeur : 0 hors de l'eau, sinon la distance à la rive, en px, PRES au plus
-    const profondeur = Float32Array.from(creux, (plein, o) => (plein && !terre[o] ? PRES : 0));
+    const profondeur = Float32Array.from(creux, (plein, o) => (plein && !terre[o] && !sable[o] ? PRES : 0));
     const mouille = Uint8Array.from(profondeur, (p) => (p ? 1 : 0));
     for (let o = 0; o < creux.length; o++) {
-        const [x, y] = [o % largeur, Math.floor(o / largeur)];
-        if (mouille[o] || ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => vaut(mouille, x + i, y + j) === 1)) continue;
+        if (mouille[o]) continue;
+        const x = o % largeur;
+        if (!((x > 0 && mouille[o - 1]) || (x < largeur - 1 && mouille[o + 1]) || mouille[o - largeur] || mouille[o + largeur])) continue;
+        const y = Math.floor(o / largeur);
         for (let j = -PRES; j <= PRES; j++) for (let i = -PRES; i <= PRES; i++) {
             if (vaut(mouille, x + i, y + j) === 1) profondeur[o + j * largeur + i] = Math.min(profondeur[o + j * largeur + i], Math.hypot(i, j));
         }
     }
     const en = (tableau) => (x, y) => vaut(tableau, Math.round(x) - x0, Math.round(y) - y0) > 0;
-    return { x0, y0, largeur, hauteur, creux, terre, profondeur, coursEn, courantEn, dansLEau: en(mouille), dansLeCreux: en(creux) };
+    const loin = loinDuBord(mouille, largeur, hauteur);
+    const fonds = fondsDe({ mouille, loin, largeur, hauteur }).map((fond, o) => (mouille[o] ? Math.min(fond, loin[o] - PLAGE) : -PRES));
+    sansPoches(fonds, largeur);
+    const aLaRive = (x, y) => Math.max(0, vaut(profondeur, Math.round(x) - x0, Math.round(y) - y0)); // la distance à la rive, PRES au plus, 0 hors de l'eau
+    return {
+        x0, y0, largeur, hauteur, creux, terre, sable, profondeur, fonds, coursEn, courantEn, aLaRive,
+        loinDeLEau: sableEn && loinDuBord(mouille.map((m) => 1 - m), largeur, hauteur), // en px, sur le sable
+        dansLEau: en(mouille), dansLeCreux: en(creux.map((plein, o) => plein && !sable[o])), enProfond: en(fonds), surLeSable: en(sable),
+    };
+}
+
+// Une poche d'eau profonde qui n'atteint pas le premier palier de SOMBRES ne se verrait pas : on y nagerait dans une eau claire. Elle devient peu profonde.
+const VISIBLE = 7; // px de fond
+function sansPoches(fonds, largeur) {
+    const vu = new Uint8Array(fonds.length);
+    for (let o = 0; o < fonds.length; o++) {
+        if (vu[o] || fonds[o] <= 0) continue;
+        const poche = [o];
+        vu[o] = 1;
+        let plusFond = 0;
+        for (let k = 0; k < poche.length; k++) { // elle s'allonge tant qu'elle a des voisins
+            const p = poche[k];
+            plusFond = Math.max(plusFond, fonds[p]);
+            const x = p % largeur;
+            for (const q of [x ? p - 1 : -1, x < largeur - 1 ? p + 1 : -1, p - largeur, p + largeur]) if (q >= 0 && q < fonds.length && !vu[q] && fonds[q] > 0) { vu[q] = 1; poche.push(q); }
+        }
+        if (plusFond < VISIBLE) for (const p of poche) fonds[p] = -4;
+    }
+}
+
+// La distance de chaque pixel de l'eau à la rive, en px, à peu près : deux passages, de proche en proche. Le bord du cadre n'est pas une rive.
+function loinDuBord(mouille, largeur, hauteur) {
+    const loin = Float32Array.from(mouille, (m) => (m ? 1e4 : 0));
+    const passer = (o, sens) => { // le voisin d'à côté, puis les trois de la ligne d'avant ; dans l'autre sens, d'après
+        const x = o % largeur;
+        const [gauche, droite, ligne] = [x > 0, x < largeur - 1, o - sens * largeur];
+        let v = loin[o];
+        if (sens > 0 ? gauche : droite) v = Math.min(v, loin[o - sens] + 1);
+        if (ligne >= 0 && ligne < loin.length) {
+            v = Math.min(v, loin[ligne] + 1);
+            if (gauche) v = Math.min(v, loin[ligne - 1] + Math.SQRT2);
+            if (droite) v = Math.min(v, loin[ligne + 1] + Math.SQRT2);
+        }
+        loin[o] = v;
+    };
+    for (let o = 0; o < loin.length; o++) if (loin[o]) passer(o, 1);
+    for (let o = loin.length - 1; o >= 0; o--) if (loin[o]) passer(o, -1);
+    return loin;
+}
+
+// Où un lac est profond. Son fond est celui d'une toile tendue sur ses rives, et qu'un même poids creuse partout (∆h = -1, 0 sur la rive) : il descend vite contre une pointe qui avance dans l'eau, et doucement au fond d'une anse, au bout d'un bras
+// ou dans un passage étroit. `profonde` : la part du lac qui l'est, 0 s'il ne l'est nulle part ; `pente` et `vers` : de combien un côté descend plus vite que l'autre, et lequel, en radians ; loinDUneIle(x, y), s'il y en a : autour d'elle, l'eau reste basse.
+const MAILLE = 6;     // px : la toile se calcule en gros, puis se lisse
+const HAUT_FOND = 46; // px : autour d'une île
+function fondDuLac({ x0, y0, rayon, graine, profonde, pente = 0, vers = 0, loinDUneIle }) {
+    return ({ mouille, largeur, hauteur }) => {
+        const [colonnes, lignes] = [Math.ceil(largeur / MAILLE) + 1, Math.ceil(hauteur / MAILLE) + 1];
+        const eau = (i, j) => i * MAILLE < largeur && j * MAILLE < hauteur && mouille[j * MAILLE * largeur + i * MAILLE];
+        const toile = new Float32Array(colonnes * lignes);
+        const mailles = Int32Array.from(toile.keys()).filter((k) => eau(k % colonnes, Math.floor(k / colonnes)));
+        const elan = 2 / (1 + Math.sin(Math.PI / Math.max(colonnes, lignes))); // la surrelaxation : chaque maille dépasse la moyenne de ses voisines, et la toile se tend en peu de tours
+        for (let tour = 0; tour < 1.6 * Math.max(colonnes, lignes); tour++) {
+            for (const k of mailles) toile[k] += elan * ((toile[k - 1] + toile[k + 1] + toile[k - colonnes] + toile[k + colonnes] + MAILLE ** 2) / 4 - toile[k]);
+        }
+        const [a, b, c] = quatre(graine, 31);
+        const onde = (x, y) => 4 * Math.sin(x / 43 + a * TOUR) * Math.sin(y / 34 + b * TOUR) + 2.5 * Math.sin(x / 17 + y / 21 + c * TOUR);
+        const creuse = Float32Array.from(mouille, (m, o) => {
+            if (!m) return 0;
+            const [x, y] = [o % largeur, Math.floor(o / largeur)];
+            const [i, j, u, v] = [Math.floor(x / MAILLE), Math.floor(y / MAILLE), (x % MAILLE) / MAILLE, (y % MAILLE) / MAILLE];
+            const k = j * colonnes + i;
+            const h = (toile[k] * (1 - u) + toile[k + 1] * u) * (1 - v) + (toile[k + colonnes] * (1 - u) + toile[k + colonnes + 1] * u) * v;
+            const versLeCreux = 1 + (pente * ((x + x0) * Math.cos(vers) + (y + y0) * Math.sin(vers))) / rayon;
+            return h * Math.max(0.1, versLeCreux) * (loinDUneIle ? lisse(loinDUneIle(x + x0, y + y0) / HAUT_FOND) : 1);
+        });
+        if (!profonde) return creuse.fill(-PRES);
+        // le seuil qui laisse sa part à l'eau profonde ; puis la pente à cet endroit, qui change une différence de fond en px
+        const triees = creuse.filter((_, o) => mouille[o] && o % 3 === 0).sort();
+        const seuil = triees[Math.min(triees.length - 1, Math.floor(triees.length * (1 - profonde)))];
+        let [somme, combien] = [0, 0];
+        for (let o = largeur; o < creuse.length - largeur; o++) {
+            if (!mouille[o] || Math.abs(creuse[o] - seuil) > 0.05 * seuil) continue;
+            somme += Math.hypot(creuse[o + 1] - creuse[o - 1], creuse[o + largeur] - creuse[o - largeur]) / 2;
+            combien++;
+        }
+        return creuse.map((h, o) => ((h - seuil) * combien) / somme + onde((o % largeur) + x0, Math.floor(o / largeur) + y0));
+    };
 }
 
 // Le contour d'un lac, une ellipse cabossée, de `rayon` px de large de chaque côté, aplatie de `plat` : la distance du milieu à la rive, dans une direction (radians).
@@ -122,11 +218,20 @@ export function contourDe({ rayon, plat = 0.86, graine = 0 }) {
     };
 }
 
-// Un lac, (0, 0) en son milieu.
-export function creerLac(forme) {
-    const rayonDe = contourDe(forme);
-    const [demi, demiHaut] = [1, forme.plat ?? 0.86].map((part) => Math.ceil(forme.rayon * part * 1.2) + 8);
-    return creuser({ x0: -demi, y0: -demiHaut, largeur: 2 * demi + 1, hauteur: 2 * demiHaut + 1, dedans: (x, y) => Math.hypot(x, y) < rayonDe(Math.atan2(y, x)) });
+// La part d'eau profonde d'un lac et sa pente, tirées au hasard : un petit lac sur deux n'en a pas.
+const PETIT = 110; // px : le rayon, en dessous
+function fondAuHasard({ rayon, graine }) {
+    const [a, b, c, d] = quatre(graine, 37);
+    return { profonde: rayon < PETIT && d < 0.5 ? 0 : 0.36 + 0.2 * a, pente: 0.25 + 0.4 * b, vers: c * TOUR };
+}
+
+// Un lac, (0, 0) en son milieu ; profonde, pente et vers : son fond (fondDuLac), au hasard s'ils ne sont pas dits.
+export function creerLac({ rayon, plat = 0.86, graine = 0, ...fond }) {
+    const rayonDe = contourDe({ rayon, plat, graine });
+    const [demi, demiHaut] = [1, plat].map((part) => Math.ceil(rayon * part * 1.2) + 8);
+    const [x0, y0] = [-demi, -demiHaut];
+    return creuser({ x0, y0, largeur: 2 * demi + 1, hauteur: 2 * demiHaut + 1, dedans: (x, y) => Math.hypot(x, y) < rayonDe(Math.atan2(y, x)),
+        fondsDe: fondDuLac({ x0, y0, rayon, graine, ...fondAuHasard({ rayon, graine }), ...fond }) });
 }
 
 // Les lacs de formes différentes : des bassins ronds, [x, y, rayon], qui se fondent les uns dans les autres, et des îles, comptés en parts du rayon du lac, (0, 0) en son milieu. Chaque
@@ -156,23 +261,25 @@ export const FAMILLES = {
     },
 };
 
-// Un lac d'une de ces familles, `rayon` px de large de chaque côté, aplati de `plat` : la distance à sa rive, fondue entre ses bassins, que des bosses et des brins d'herbe font varier.
+// Un lac d'une de ces familles, ou d'une forme donnée, { bassins, iles }, `rayon` px de large de chaque côté, aplati de `plat` : la distance à sa rive, fondue entre ses bassins, que des bosses et des brins d'herbe font varier ; son fond, comme celui de creerLac.
 const FONDU = 9; // px : l'arrondi, là où deux bassins se rejoignent
-export function creerLacDe(famille, { rayon, plat = 0.86, graine = 0 }) {
-    const { bassins, iles = [] } = FAMILLES[famille]((n) => quatre(graine, n + 20));
+export function creerLacDe(forme, { rayon, plat = 0.86, graine = 0, ...fond }) {
+    const { bassins, iles = [] } = typeof forme === 'string' ? FAMILLES[forme]((n) => quatre(graine, n + 20)) : forme;
     const [a, b, c, d] = quatre(graine, 19);
     const ecart = ([x, y, r], px, py) => Math.hypot(px - x * rayon, py / plat - y * rayon) - r * rayon;
     const bosses = (x, y) => 4 * Math.sin(x / 31 + a * TOUR) * Math.sin(y / 27 + b * TOUR) + 1.1 * Math.sin(x / 7 + c * TOUR) * Math.sin(y / 6 + d * TOUR);
     const dedans = (x, y) => -FONDU * Math.log(bassins.reduce((s, bassin) => s + Math.exp(-ecart(bassin, x, y) / FONDU), 0)) + bosses(x, y) < 0
         && iles.every((ile) => ecart(ile, x, y) + bosses(y, x) > 0);
     const [demi, demiHaut] = [0, 1].map((axe) => Math.ceil((axe ? plat : 1) * rayon * Math.max(...bassins.map((bassin) => Math.abs(bassin[axe]) + bassin[2])) + 3 * FONDU));
-    return creuser({ x0: -demi, y0: -demiHaut, largeur: 2 * demi + 1, hauteur: 2 * demiHaut + 1, dedans });
+    const [x0, y0] = [-demi, -demiHaut];
+    const loinDUneIle = iles.length ? (x, y) => Math.min(...iles.map((ile) => ecart(ile, x, y))) : undefined;
+    return creuser({ x0, y0, largeur: 2 * demi + 1, hauteur: 2 * demiHaut + 1, dedans, fondsDe: fondDuLac({ x0, y0, rayon, graine, loinDUneIle, ...fondAuHasard({ rayon, graine }), ...fond }) });
 }
 
 // Le milieu d'une rivière à méandres, un point tous les px : [x, y], de `avant` px en amont de (x, y) à `apres` px en aval. En (x, y), elle descend, penchée de `angle` radians ; elle tourne, remonte
-// d'autant, puis redescend, un méandre tous les `tour` px de cours. C'est la courbe que prennent les vraies rivières, aux virages ronds.
-export function meandre({ x, y, angle, tour, avant, apres }) {
-    const versOu = (s) => { const a = angle * Math.cos((s / tour) * TOUR); return [Math.cos(a), Math.sin(a)]; };
+// d'autant, puis redescend, un méandre tous les `tour` px de cours. C'est la courbe que prennent les vraies rivières, aux virages ronds. vers : où elle va en tout, en radians, 0 vers la droite.
+export function meandre({ x, y, angle, tour, avant, apres, vers = 0 }) {
+    const versOu = (s) => { const a = vers + angle * Math.cos((s / tour) * TOUR); return [Math.cos(a), Math.sin(a)]; };
     const suivre = (combien, sens) => {
         const points = [];
         for (let k = 0, ici = [x, y]; k < combien; k++) { const [dx, dy] = versOu(sens * (k + 0.5)); ici = [ici[0] + sens * dx, ici[1] + sens * dy]; points.push(ici); }
@@ -183,15 +290,24 @@ export function meandre({ x, y, angle, tour, avant, apres }) {
 
 // Une rivière, dans un cadre, (0, 0) en son coin : `cours`, les points de son milieu, d'amont en aval, un tous les px, qui débordent du cadre là où elle continue ; `demi`, sa demi-largeur, en px, que des bosses font varier.
 // Le courant la descend : sa surface se compte le long du cours, et non sur l'écran, donc ses mailles tournent avec elle.
-export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0 }) {
+// Elle est profonde dans un chenal qui passe d'une rive extérieure à l'autre, un peu après le creux de chaque virage, et une plage lui fait face. chenal : sa demi-largeur dans un virage (large) et entre deux (serre), et de combien il s'écarte du milieu dans un virage
+// (decale), en parts de `demi`. gues : là où il se perd tout à fait, et où on passe à pied, en px le long du cours ; au hasard, sinon, à un passage sur trois d'un virage à l'autre.
+// Le reste en fait d'autres rivières : fosses, [au, long, plus], là où elle s'élargit de `plus` px de chaque côté, sur `long` px en amont et en aval ; ile, { au, long, demi, bras }, qui la partage en deux bras, le profond à droite du courant (bras : 1) ou à gauche (-1) ;
+// bancs, [au, travers, long, large], des hauts-fonds, comptés de travers depuis le milieu, à droite du courant en plus ;
+// plages, [au, long, peu, sable], un croissant d'eau peu profonde contre la rive intérieure d'un virage, `peu` px au plus large, dont les `sable` premiers sont une plage au sec, un peu plus courte ; le chenal s'en écarte.
+const CHENAL = { large: 0.7, serre: 0.56, decale: 0.26 };
+export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0, chenal: { large, serre, decale } = CHENAL, gues, fosses = [], ile, bancs = [], plages = [] }) {
     const [a, b, c, d] = quatre(graine, 2);
     const points = []; // { x, y, long }, long : le chemin depuis le départ
     for (const [x, y] of cours) {
         const avant = points[points.length - 1];
         points.push({ x, y, long: avant ? avant.long + Math.hypot(x - avant.x, y - avant.y) : 0 });
     }
+    const enCloche = (i, au, long) => Math.max(0, 1 - ((i - au) / long) ** 2) ** 1.5; // 1 en `au`, 0 à `long` px de là, sans angle
+    const demis = points.map((_, i) => demi + fosses.reduce((s, [au, long, plus]) => s + plus * enCloche(i, au, long), 0)); // la largeur d'un bras, ou la demi-largeur de la rivière
+    const terres = points.map((_, i) => (ile ? ile.demi * enCloche(i, ile.au, ile.long) : 0)); // la demi-largeur de l'île, qui écarte l'eau de chaque côté
     // chaque pixel, à son point du milieu le plus proche : la distance le long du cours, et de travers, à gauche ou à droite du courant
-    const portee = Math.ceil(demi * 1.25) + 4;
+    const portee = Math.ceil(points.reduce((m, _, i) => Math.max(m, demis[i] + terres[i]), 0) * 1.25) + 4;
     const pres = new Float32Array(largeur * hauteur).fill(portee ** 2);
     const lequel = new Int32Array(largeur * hauteur).fill(-1);
     points.forEach(({ x, y }, i) => {
@@ -202,7 +318,8 @@ export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0 }) {
             }
         }
     });
-    const [longs, travers] = [new Float32Array(largeur * hauteur), new Float32Array(largeur * hauteur).fill(Infinity)];
+    const [longs, travers] = [new Float32Array(largeur * hauteur), new Float32Array(largeur * hauteur).fill(Infinity)]; // travers : sans l'île, comme si les deux bras se touchaient ; moins que 0 à gauche du courant
+    const surLIle = new Uint8Array(largeur * hauteur);
     const versOu = new Map(); // au point i du milieu, le sens du courant
     lequel.forEach((i, o) => {
         if (i < 1 || i > points.length - 2) return;
@@ -212,15 +329,72 @@ export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0 }) {
         versOu.set(i, [sx, sy]);
         const [dx, dy] = [(o % largeur) - points[i].x, Math.floor(o / largeur) - points[i].y];
         longs[o] = points[i].long + dx * sx + dy * sy;
-        travers[o] = dy * sx - dx * sy;
+        const vrai = dy * sx - dx * sy;
+        const bosses = 0.06 * terres[i] * Math.sin(longs[o] / 23 + c * TOUR) + 0.8 * Math.sin(longs[o] / 5 + a * TOUR);
+        if (terres[i] > 3 && Math.abs(vrai) < terres[i] + bosses) surLIle[o] = 1;
+        travers[o] = vrai - Math.sign(vrai) * Math.min(terres[i], Math.abs(vrai));
     });
-    const demiA = (long, cote) => demi * (1 + 0.08 * Math.sin(long / 90 + (cote < 0 ? a : b) * TOUR) + 0.05 * Math.sin(long / 41 + (cote < 0 ? c : d) * TOUR))
+    // de combien elle tourne à chaque point, sur 60 px, en radians : plus que 0 vers la droite
+    const tourne = points.map((_, i) => {
+        const vers = (k) => { const [p, q] = [points[borner(k - 1, 0, points.length - 1)], points[borner(k + 1, 0, points.length - 1)]]; return Math.atan2(q.y - p.y, q.x - p.x); };
+        return reste(vers(i + 30) - vers(i - 30) + Math.PI, TOUR) - Math.PI;
+    });
+    const plus = tourne.slice(40, -40).reduce((m, v) => Math.max(m, Math.abs(v)), 1e-6);
+    // le chenal en chaque point : son milieu, compté de travers, sa demi-largeur, moins que 0 à un gué, et son fond, en px
+    const passages = []; // là où elle cesse de tourner d'un côté pour tourner de l'autre ; ses bouts ne se jugent pas, il leur manque des voisins
+    let cote = 0;
+    tourne.forEach((v, i) => { if (Math.abs(v) < 1e-6 || i < 31 || i > tourne.length - 32) return; if (cote && Math.sign(v) !== cote) passages.push(i); cote = Math.sign(v); });
+    const aPied = gues ?? passages.filter((_, n) => hasard(graine, 60 + n) < 1 / 3);
+    const chenal = tourne.map((_, i) => {
+        const retard = borner(i - Math.round(0.4 * demi), 0, tourne.length - 1);
+        const virage = tourne[retard] / plus;
+        const creux = lisse(Math.abs(virage) / 0.8);
+        const loinDuGue = aPied.reduce((m, au) => Math.min(m, Math.abs(au - retard)), Infinity) - 0.6 * demi; // un gué fait 1,2 fois `demi` de long
+        if (loinDuGue <= 0) return { milieu: 0, demi: loinDuGue, fond: 0, bout: 0 };
+        const enBras = ile ? lisse((1.5 - Math.abs(i - ile.au) / ile.long) / 0.5) : 0; // 1 le long de l'île : il ne prend qu'un bras
+        const entre = (ici, la) => ici * (1 - enBras) + la * enBras;
+        return {
+            milieu: plages.reduce((s, [au, long, peu]) => s - (Math.sign(tourne[au]) * peu * enCloche(i, au, long)) / 2, 0) + demis[i] * entre(-Math.sign(virage) * decale * creux, 0.5 * (ile?.bras ?? 0)),
+            demi: demis[i] * entre(serre + (large - serre) * creux, 0.43) * Math.sqrt(borner(loinDuGue / (0.6 * demi))), // la racine : au gué, il finit en arrondi, pas en pointe
+            fond: 26 + 29 * creux,
+            bout: 0.8 * loinDuGue, // il remonte aussi vers le gué
+        };
+    });
+    const pente = (de) => points.map((_, i) => { const [p, q] = [borner(i - 12, 0, points.length - 1), borner(i + 12, 0, points.length - 1)]; return (de(q) - de(p)) / (q - p); });
+    const [glisse, ecarte] = [pente((i) => chenal[i].milieu), pente((i) => terres[i])]; // de combien le chenal se décale de travers, et de combien l'île écarte l'eau, par px
+    const auPoint = (o) => Math.max(0, lequel[o]);
+    const demiA = (i, long, cote) => demis[i] * (1 + 0.08 * Math.sin(long / 90 + (cote < 0 ? a : b) * TOUR) + 0.05 * Math.sin(long / 41 + (cote < 0 ? c : d) * TOUR))
         + 0.8 * Math.sin(long / 6 + d * TOUR) + 0.4 * Math.sin(long / 3.7 + cote);
+    // de combien un point est au-delà d'une plage, en px, moins que 0 dessus ; large(plage, i) : sa largeur au point i du cours, comptée depuis la rive du côté où la rivière tourne, et qui peut passer son milieu
+    const auDela = (o, large) => plages.reduce((loin, plage) => {
+        const [i, cote] = [auPoint(o), Math.sign(tourne[plage[0]])];
+        const l = large(plage, i);
+        return l > 0 ? Math.min(loin, demiA(i, longs[o], cote) - cote * travers[o] - l) : loin;
+    }, Infinity);
+    const fondsDe = ({ mouille }) => Float32Array.from(mouille, (m, o) => {
+        if (!m) return -PRES;
+        const onde = 3 * Math.sin(longs[o] / 31 + a * TOUR) + 2 * Math.sin(longs[o] / 13 + travers[o] / 17);
+        const { milieu, demi: large, fond, bout } = chenal[auPoint(o)];
+        const ecart = travers[o] - milieu;
+        const banc = bancs.reduce((loin, [au, deCote, long, large]) => Math.min(loin, (Math.hypot((longs[o] - au) / long, (travers[o] - deCote) / large) - 1) * large), Infinity);
+        return Math.min(large - Math.abs(ecart), large > 0 ? fond * (1 - (ecart / large) ** 2) : 0, bout, banc, auDela(o, ([au, long, peu], i) => peu * enCloche(i, au, long))) + onde; // ses côtés remontent
+    });
     return creuser({
         x0: 0, y0: 0, largeur, hauteur,
-        dedans: (x, y) => Math.abs(travers[y * largeur + x]) < demiA(longs[y * largeur + x], Math.sign(travers[y * largeur + x])),
-        coursEn: (o, temps) => [longs[o] / ETIRE - (temps / COURS) * TUILE, travers[o]],
-        courantEn: (x, y) => (versOu.get(lequel[borner(Math.round(y), 0, hauteur - 1) * largeur + borner(Math.round(x), 0, largeur - 1)]) ?? [0, 0]).map((v) => v * COURANT), // px par seconde, à droite et vers le bas
+        dedans: (x, y) => { const o = y * largeur + x; return !surLIle[o] && Math.abs(travers[o]) < demiA(auPoint(o), longs[o], Math.sign(travers[o])); },
+        fondsDe,
+        sableEn: plages.some(([, , , sable]) => sable) ? (x, y) => { const o = y * largeur + x; return auDela(o, ([au, long, , sable], i) => { const l = sable * enCloche(i, au, 0.8 * long); return l > 3 ? l + 1.5 * Math.sin(longs[o] / 9 + b * TOUR) : 0; }) < 0; } : undefined,
+        // le courant suit le chenal : ce qui flotte y reste, et la surface qu'on voit glisse avec lui
+        coursEn: (o, temps) => [longs[o] / ETIRE - (temps / COURS) * TUILE, travers[o] - chenal[auPoint(o)].milieu],
+        courantEn: (x, y) => { // px par seconde, à droite et vers le bas ; il ramène un peu vers le milieu du chenal
+            const o = borner(Math.round(y), 0, hauteur - 1) * largeur + borner(Math.round(x), 0, largeur - 1);
+            const i = lequel[o];
+            if (!versOu.has(i)) return [0, 0];
+            const [sx, sy] = versOu.get(i);
+            const detour = Math.max(0.4, 1 - (tourne[i] / 60) * travers[o]); // du dehors d'un virage au dedans, le même bout de cours est plus long ou plus court : le chenal s'y décale moins vite, ou plus vite
+            const deCote = ((glisse[i] + Math.sign(travers[o]) * ecarte[i]) * COURANT) / detour - RAPPEL * borner((travers[o] - chenal[i].milieu) / Math.max(20, chenal[i].demi), -1, 1);
+            return [sx * COURANT - sy * deCote, sy * COURANT + sx * deCote];
+        },
     });
 }
 
@@ -239,19 +413,33 @@ function teinteDuBord(profondeur, x, y, temps, large) {
     return large;
 }
 
+// La même teinte dans l'eau profonde, à `fond` px dedans : plus sombre par paliers, ses mailles plus discrètes.
+const SOMBRES = [[VISIBLE, { plein: 'fond', bord: 'fond' }], [15, { plein: 'mi', fond: 'mi', bord: 'mi', ligne: 'bord', pale: 'ligne' }], [Infinity, { plein: 'profond', fond: 'gouffre', bord: 'profond', ligne: 'reflet', pale: 'fond' }]];
+export const auFond = (teinte, fond) => (fond <= 0 ? teinte : SOMBRES.find(([jusqu]) => fond < jusqu)[1][teinte] ?? teinte);
+
 // Les pixels d'un lac ou d'une rivière à un instant : { x, y, largeur, hauteur, pixels }, le coin compté depuis son (0, 0) ; hors de l'eau et de sa rive, rien.
-export function eauA({ x0, y0, largeur, hauteur, creux, terre, profondeur, coursEn }, temps, pas = 80) {
+// Le sable en (x, y), à `loin` px de l'eau : ses grains, et le bord que la vague mouille et laisse sécher.
+function teinteDuSable(o, x, y, loin, temps) {
+    if (loin < 5 + 2 * Math.sin((2 * TOUR * temps) / BOUCLE + 1) + Math.sin(x / 11 + y / 7)) return 'sableMouille';
+    const grain = hasard(8, o);
+    if (grain < 0.05) return 'grain';
+    return grain > 0.96 || Math.sin(x / 19 + 2 * Math.sin(y / 23)) + Math.sin(y / 9 + x / 31) > 1.4 ? 'sableClair' : 'sable';
+}
+
+export function eauA({ x0, y0, largeur, hauteur, creux, terre, sable, loinDeLEau, profondeur, fonds, coursEn }, temps, pas = 80) {
     const pixels = new Uint8ClampedArray(largeur * hauteur * 4);
     const motif = motifA(temps, pas);
     for (let o = 0; o < creux.length; o++) {
         const [x, y] = [o % largeur, Math.floor(o / largeur)];
         let teinte = null;
         if (terre[o]) teinte = terre[o] === 1 ? 'herbe' : terre[o] === 2 || terre[o] === BERGE || hasard(5, o) < 0.18 ? 'sombre' : 'terre';
+        else if (sable[o]) teinte = teinteDuSable(o, x, y, loinDeLEau[o], temps);
         else if (creux[o] && coursEn) {
             const [u, v] = coursEn(o, temps);
             teinte = teinteDuBord(profondeur[o], u, v, temps, surfaceA(u, v, temps));
         } else if (creux[o]) teinte = teinteDuBord(profondeur[o], x, y, temps, motif[(y % TUILE) * TUILE + (x % TUILE)]);
         else if ((x > 0 && creux[o - 1]) || (x < largeur - 1 && creux[o + 1]) || creux[o - largeur] || creux[o + largeur]) teinte = 'herbe'; // l'ombre de l'herbe au bord
+        if (fonds[o] > -4) teinte = auFond(teinte, fonds[o] + 3 * houle(x, y, temps, 0.4)); // sa limite bouge avec la houle
         if (teinte) pixels.set([...TEINTES[teinte], 255], o * 4);
     }
     return { x: x0, y: y0, largeur, hauteur, pixels };

@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0216-l-eau-cinquieme-jet-bowser-un-tout-petit-peu-plus.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-29"
+canal = "conversation"
+citation = "Bowser : haut et bas : un tout petit peu plus haut (qq px vraiment a peine)\n\n9 : quand il nage avec le courant vers le bas il est beaucoup accéléré, mais a un moment il nage avec le courant sur le côté et il est pas plus accéléré que ça, normal ?"
+empreinte = "sha256:28f62970dacaf2d2378ad907b9ba2f7b5c25a98fc9e4765fe89ed03c915ae60b"

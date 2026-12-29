@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0218-deux-eaux-peu-profonde-et-profonde-en-riviere-comm.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-29"
+canal = "conversation"
+citation = "Ok, et sinon on peut faire 2 eaux ? Eaux et eaux profondes (valable en rivière ou en lacs, avec des zones profondes et des zones non profondes)\n\nEt genre il roule en peu profond et flotte en profond"
+empreinte = "sha256:4b4bcbeca9732fdb37f91c0ecb0dfb2432f68ffe3f8d742f409e5a3c8b969bd2"
