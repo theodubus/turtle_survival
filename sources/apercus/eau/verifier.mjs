@@ -1,6 +1,6 @@
 // Vérifie l'eau des aperçus (T-0131, T-0132) : la surface se répète sans couture, dans l'espace et dans le temps, la rive et le courant d'une rivière bouclent, les ronds et l'éclaboussure finissent, le corps se bleuit sous l'eau seulement ;
 // l'eau est profonde là où elle l'est dans un vrai lac et une vraie rivière ; dans chaque aperçu, on marche là où l'on a pied, on saute dans la profonde, on y nage et on en sort au bon endroit, le visage hors de l'eau et les membres dedans ; le courant n'emporte que qui nage, lui
-// fait suivre le chenal et se combine avec sa nage ; il sort de l'eau d'un saut plus bas que celui de son animation ; chaque famille de lacs a la forme qu'elle dit ; une rivière tirée au hasard passe par toutes les sortes de morceaux, chacune comme elle le dit, et ne se traverse jamais à pied ; personne ne reste figé avant ni après un saut ; la boule à pics roule au fond, puis flotte.
+// fait suivre le chenal et se combine avec sa nage ; il sort de l'eau d'un saut plus bas que celui de son animation ; chaque famille de lacs a la forme qu'elle dit ; une rivière tirée au hasard a des détails de toutes les forces, qui se mêlent, et ne se traverse jamais à pied ; personne ne reste figé avant ni après un saut ; la boule à pics roule au fond, puis flotte.
 // Ses parties se lancent ensemble, chacune dans son processus, ou une seule par son nom :
 //   node sources/apercus/eau/verifier.mjs [surface | fonds | hasard0 à hasard3 | tirage | bancs | lacs | traversees | corps | boule]
 import { execFile } from 'node:child_process';
@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lirePng } from '../../../outils/planches.js';
 import { poseA } from '../../../animations.js';
-import { ANNEAU, BANCS, BERGE, BOUCLE, COURANT, COURS, FAMILLES, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, motifA, plonger, proueA, riviereAuHasard, sillageA, surfaceA } from './eau.js';
+import { ANNEAU, BANCS, BERGE, BOUCLE, COURANT, COURS, FAMILLES, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, motifA, plonger, proueA, riviereAuHasard, sillageA } from './eau.js';
 import { BOULE, DESCENTE, FORMES, GRAND_LAC, LONGUE, NAGEURS, PAR_LE_MILIEU, RIVIERE, VERS, dansLeCourant, dansLeGrandLac, dansLeVirage, deroule, descendre, enfoncement, lUnDerriereLAutre, lesHuit, ouEst, porterDans, rangee, sautDeSortie, trajetDe } from './scenes.js';
 
 const fautes = [];
@@ -101,9 +101,9 @@ function profondVisible(qui, { fonds, profondeur, largeur }, vue) {
 const partProfonde = (eau) => eau.fonds.reduce((n, f) => n + (f > 0 ? 1 : 0), 0) / eau.profondeur.reduce((n, p) => n + (p ? 1 : 0), 0);
 
 // une rivière coupée en travers au point i de son cours : [de, à, combien], les bords de l'eau (rive) et du profond, comptés en px depuis le milieu, à droite du courant en plus, et son plus grand fond
-function coupeDe(eau, { cours, demi, iles = [] }) {
+function coupeDe(eau, { cours, demi }) {
     return (i) => {
-        const loin = Math.ceil(1.3 * ((typeof demi === 'function' ? demi(i) : demi) + Math.max(0, ...iles.filter(({ au, long }) => Math.abs(i - au) < long).map((ile) => ile.demi))));
+        const loin = Math.ceil(1.3 * (typeof demi === 'number' ? demi : Math.max(demi[0][i], demi[1][i])));
         const [[ax, ay], [bx, by], [x, y]] = [cours[i - 1], cours[i + 1], cours[i]];
         const [sx, sy] = [(bx - ax) / Math.hypot(bx - ax, by - ay), (by - ay) / Math.hypot(bx - ax, by - ay)];
         const points = Array.from({ length: 2 * loin + 1 }, (_, k) => k - loin).map((k) => [k, x - sy * k, y + sx * k]);
@@ -117,14 +117,7 @@ const PARTIES = {};
 
 // la surface, sa rive, et le cours d'une rivière
 PARTIES.surface = () => {
-    // dans l'espace : la formule rend la même teinte un motif plus loin, et sur toute la boucle, le raccord ne se voit pas plus que la rangée de mailles la plus marquée du motif
-    for (const t of [0, 720, 2000]) {
-        for (let k = 0; k < 400; k++) {
-            const [x, y] = [(k * 37) % TUILE, (k * 53) % TUILE];
-            const ici = surfaceA(x, y, t);
-            dire(ici === surfaceA(x + TUILE, y, t) && ici === surfaceA(x, y - TUILE, t) && ici === surfaceA(x, y, t + BOUCLE), `à ${t} ms, (${x}, ${y}) change un motif ou une boucle plus loin`);
-        }
-    }
+    // dans l'espace, le raccord ne se voit pas plus que la rangée de mailles la plus marquée du motif
     for (const [quoi, prendre] of [['colonnes', colonne], ['lignes', ligne]]) {
         const change = Array(TUILE).fill(0); // d'un rang au suivant, en moyenne sur la boucle ; le dernier : le raccord
         for (const t of instants) {
@@ -192,17 +185,19 @@ PARTIES.fonds = () => {
 };
 
 // les rivières tirées au hasard : celles que les aperçus montrent, puis d'autres
-const TIRAGES = [0, 1, 2, 3].map((n) => [`la longue rivière, rangée ${n + 1}`, () => rangee(riviereAuHasard(LONGUE), n)]).concat([11, 12, 13, 14].map((graine) => [`la rivière ${graine}`, () => riviereAuHasard({ graine, largeur: 3000, hauteur: LONGUE.hauteur })]));
+const TIRAGES = [0, 1, 2, 3].map((n) => [`la longue rivière, rangée ${n + 1}`, () => rangee(riviereAuHasard(LONGUE), n)]).concat([[6, 1], [36, 2], [197, 0], [235, 3]].map(([graine, n]) => [`la rivière ${graine}, rangée ${n + 1}`, () => rangee(riviereAuHasard({ ...LONGUE, graine }), n)]));
 for (let part = 0; part < 4; part++) PARTIES[`hasard${part}`] = () => TIRAGES.filter((_, n) => n % 4 === part).forEach(([qui, forme]) => jugerUneRiviere(qui, forme()));
 function jugerUneRiviere(qui, forme) {
-    const { cours, demi, morceaux, plages, bancs, iles, largeur, hauteur } = forme;
+    const { cours, traits, bancs, iles, peu, sable, voie, largeur, hauteur } = forme;
     const eau = creerRiviere(forme);
     const { profondeur, fonds, creux } = eau;
     const coupe = coupeDe(eau, forme);
     profondVisible(qui, eau);
-    dire(!qui.includes('longue') || cours.every(([, y]) => y > 90 && y < hauteur - 90), `${qui} sort de son cadre`);
+    dire([...Array(largeur).keys()].every((x) => !creux[x] && !creux[(hauteur - 1) * largeur + x]), `${qui} sort de son cadre`);
     dire(taches((o) => profondeur[o], largeur, hauteur, 0) === 1, `${qui} : son eau est en ${taches((o) => profondeur[o], largeur, hauteur, 0)} morceaux`);
     dire([...fonds.keys()].every((o) => fonds[o] <= 0 || profondeur[o] >= 7), `${qui} est profonde contre la rive`);
+    const part = partProfonde(eau);
+    dire(part > 0.7 && part < 0.93, `${qui} est profonde à ${(100 * part).toFixed(0)} %`);
     // on ne la traverse pas à pied : parti de l'herbe du haut, en ne passant que là où l'on a pied, coins compris, on n'atteint jamais le bas
     {
         const vu = new Uint8Array(fonds.length);
@@ -218,101 +213,86 @@ function jugerUneRiviere(qui, forme) {
                 if (x + i >= 0 && x + i < largeur && y + j >= 0 && y + j < hauteur && !vu[q] && fonds[q] <= 0) { vu[q] = 1; pile.push(q); }
             }
         }
-        dire(!creux[Math.floor(largeur / 2)] && plusBas === 0, `${qui} : on la traverse à pied`);
+        dire(plusBas === 0, `${qui} : on la traverse à pied`);
     }
     // ce qui flotte la descend d'un bout à l'autre sans toucher ni rive, ni île, ni eau claire
     {
         const { avancer } = porterDans(eau);
-        let debut = cours.findIndex(([x]) => x >= 150);
-        while (!coupe(debut).profond) debut++;
-        const v = (coupe(debut).profond[0] + coupe(debut).profond[1]) / 2; // le milieu du profond, compté depuis celui du cours
+        const debut = cours.findIndex(([x]) => x >= 150);
         const [[ax, ay], [bx, by]] = [cours[debut - 1], cours[debut + 1]];
-        let ici = [cours[debut][0] - ((by - ay) * v) / 2, cours[debut][1] + ((bx - ax) * v) / 2];
+        let ici = [cours[debut][0] - ((by - ay) * voie[debut]) / 2, cours[debut][1] + ((bx - ax) * voie[debut]) / 2];
         let [ms, claire] = [0, 0];
         for (; ici[0] < largeur - 3 && ms < 120000; ms += 40) { if (!eau.enProfond(...ici)) claire++; ici = avancer(ici, 40); }
         dire(ms < 120000 && claire === 0, `${qui} : ce qui flotte quitte le profond à ${claire} instants sur ${ms / 40}`);
     }
-    // chacun de ses morceaux est ce qu'il dit, là où il est en entier dans le cadre
-    const dansLeCadre = (de, a) => { const bouts = cours.slice(Math.max(0, de), a); return de > 0 && bouts.every(([x, y]) => x > 130 && x < largeur - 130 && y > 130 && y < hauteur - 130); };
-    for (const { sorte, de, a } of morceaux) {
-        const milieu = Math.round((de + a) / 2);
-        if (!dansLeCadre(milieu - 150, milieu + 150)) continue;
-        const { rive, profond } = coupe(milieu);
-        const [eauLa, part] = [`${qui}, ${sorte} au point ${milieu}`, profond[2] / rive[2]];
-        if (sorte === 'calme') dire(part > 0.72, `${eauLa} : profonde sur ${profond[2]} px de ${rive[2]}`);
-        if (sorte === 'chenal') { const peu = Math.max(profond[0] - rive[0], rive[1] - profond[1]); dire(peu > 45 && part < 0.75, `${eauLa} : ${peu} px d'eau peu profonde`); }
-        if (sorte === 'bancs') dire(rive[1] - rive[0] > 290 && bancs.filter(([, au]) => au > de && au < a).length === 3 && new Set(bancs.filter(([, au]) => au > de && au < a).map(([nom]) => nom)).size === 3, `${eauLa} : ${rive[1] - rive[0]} px de large`);
-        if (sorte === 'ile') { const { bras } = iles.find(({ au }) => Math.abs(au - milieu) < 5); dire(rive[2] < rive[1] - rive[0] - 60 && (bras > 0 ? profond[0] > 0 : profond[1] < 0), `${eauLa} : l'eau va de ${rive[0]} à ${rive[1]}, le profond de ${profond[0]} à ${profond[1]}, pour le bras ${bras}`); }
+    const enPlace = (i, v) => { const [[ax, ay], [bx, by], [x, y]] = [cours[i - 1], cours[i + 1], cours[i]]; const pas = Math.hypot(bx - ax, by - ay); return [x - (v * (by - ay)) / pas, y + (v * (bx - ax)) / pas]; }; // le point à v px du milieu, à droite du courant en plus
+    const dansLeCadre = (de, a) => de > 0 && a < cours.length && cours.slice(Math.max(0, Math.floor(de)), Math.ceil(a)).every(([x]) => x > 130 && x < largeur - 130);
+    // tout le long de la voie, un couloir profond ; et le sable, au sec, est loin de l'eau profonde
+    for (let i = 5; i < cours.length - 5; i += 5) if (dansLeCadre(i, i + 1)) dire([-18, 0, 18].every((v) => eau.enProfond(...enPlace(i, voie[i] + v))), `${qui} : la voie se coupe au point ${i}`);
+    {
+        let contre = 0;
+        for (let o = 9 * largeur; o < eau.sable.length - 9 * largeur; o++) if (eau.sable[o] && o % largeur >= 9 && o % largeur < largeur - 9) for (const q of [o - 9, o + 9, o - 9 * largeur, o + 9 * largeur]) if (fonds[q] > 0) contre++;
+        dire(contre === 0, `${qui} : du sable contre l'eau profonde, en ${contre} points`);
     }
-    for (const [, au, deCote, , marge] of bancs) { // au milieu d'un banc, on a pied, ou une île
-        const [[ax, ay], [bx, by], [x, y]] = [cours[au - 1], cours[au + 1], cours[au]];
-        const pas = Math.hypot(bx - ax, by - ay);
-        const autour = [-40, -20, 0, 20, 40].flatMap((u) => [-10, 0, 10].map((v) => [x + (u * (bx - ax) - (deCote + v) * (by - ay)) / pas, y + (u * (by - ay) + (deCote + v) * (bx - ax)) / pas]));
-        if (autour.every(([px, py]) => px > 2 && py > 2 && px < largeur - 3 && py < hauteur - 3)) dire(autour.some((la) => !eau.enProfond(...la)) && (marge || autour.every((la) => eau.dansLEau(...la))), `${qui} : pas de banc au point ${au}`);
+    // l'eau claire et le sable d'une rive sont larges comme le tirage le dit, là où aucun banc ni aucune île ne s'y ajoute
+    for (const { sorte, au, force } of traits) {
+        if (sorte !== 'virage' || force < 0.35 || !dansLeCadre(au - 40, au + 40) || [...iles.map((ile) => [ile.au, ile.aval + 200]), ...bancs.map((banc) => [banc.au, 2 * banc.long])].some(([la, loin]) => Math.abs(la - au) < loin)) continue;
+        const k = peu[1][au] > peu[0][au] ? 1 : 0;
+        const { rive, profond } = coupe(au);
+        const clair = k ? rive[1] - profond[1] : profond[0] - rive[0];
+        const voulu = peu[k][au] - (sable[k][au] > 3 ? sable[k][au] : 0);
+        dire(clair > 0.6 * voulu - 4 && clair < 1.4 * voulu + 14, `${qui}, virage au point ${au} : ${clair} px d'eau claire, pour ${voulu.toFixed(0)}`);
+        if (sable[k][au] > 6) dire(eau.surLeSable(...enPlace(au, k ? rive[1] + 3 : rive[0] - 3)), `${qui}, virage au point ${au} : pas de sable, pour ${sable[k][au].toFixed(0)} px`);
     }
-    // une île a sa plage, ou n'en a pas : au sec, entre l'herbe et l'eau où l'on a pied
-    for (const { au, demi: large, bras, plage } of iles) {
-        const la = plage?.au ?? au;
-        if (!dansLeCadre(la - 60, la + 60)) continue;
-        const [[ax, ay], [bx, by], [x, y]] = [cours[la - 1], cours[la + 1], cours[la]];
-        const pas = Math.hypot(bx - ax, by - ay);
-        let suite = '';
-        for (let t = 0; t < large + 45; t++) { const ici = [x + (bras * t * (by - ay)) / pas, y - (bras * t * (bx - ax)) / pas]; const quoi = eau.surLeSable(...ici) ? 's' : eau.enProfond(...ici) ? 'P' : eau.dansLEau(...ici) ? 'p' : 'h'; if (suite.at(-1) !== quoi) suite += quoi; }
-        dire(suite === (plage ? 'hsp' : 'hp'), `${qui}, île au point ${au} : ${suite}`);
+    // une île est de la terre au milieu de l'eau ; son grand bras est profond, le petit l'est moins ; au milieu d'un banc, on a pied, ou une île
+    for (const { au, amont, aval, axe, bras, large } of iles) {
+        if (!dansLeCadre(au - amont, au + aval)) continue;
+        dire(!eau.dansLeCreux(...enPlace(au, axe)), `${qui} : pas d'île au point ${au}`);
+        if (amont < 60) continue;
+        const partDuBras = (cote) => { let [profonds, tous] = [0, 0]; for (let i = Math.round(au - 0.6 * amont); i < au + 0.5 * aval; i += 5) for (let v = 0; v < 200; v += 3) { const la = enPlace(i, axe + cote * v); if (eau.dansLEau(...la)) { tous++; if (eau.enProfond(...la)) profonds++; } } return profonds / tous; };
+        const [grand, petit] = [partDuBras(bras), partDuBras(-bras)];
+        dire(grand > 0.6 && petit < grand, `${qui}, île de ${(large[0] + large[1]).toFixed(0)} px de large au point ${au} : son grand bras est profond à ${(100 * grand).toFixed(0)} %, le petit à ${(100 * petit).toFixed(0)}`);
     }
-    for (const [, au, deCote, long, marge, plage] of bancs) {
-        if (!marge || !dansLeCadre(au - 60, au + 60)) continue;
-        const [[ax, ay], [bx, by], [x, y]] = [cours[au - 1], cours[au + 1], cours[au]];
-        const pas = Math.hypot(bx - ax, by - ay);
-        const [cx, cy] = [x - (deCote * (by - ay)) / pas, y + (deCote * (bx - ax)) / pas];
-        let [sable, contre] = [0, 0];
-        for (let o = 0; o < eau.sable.length; o++) if (eau.sable[o] && Math.hypot(o % largeur - cx, Math.floor(o / largeur) - cy) < long) { sable++; for (const q of [o - 9, o + 9, o - 9 * largeur, o + 9 * largeur]) if (fonds[q] > 0) contre++; }
-        dire(plage ? sable > 80 && contre === 0 : sable === 0, `${qui}, petite île au point ${au} : ${sable} px de sable, dont ${contre} contre l'eau profonde`);
-    }
-    // l'eau peu profonde longe la rive intérieure du virage, à peu près à la même distance, et le sable de même, au sec, entre l'herbe et elle
-    for (const [au, , peu, sable = 0] of plages) {
-        if (!dansLeCadre(au - 110, au + 110)) continue;
-        const tourne = (cours[au + 60][0] - cours[au][0]) * (cours[au][1] - cours[au - 60][1]) - (cours[au + 60][1] - cours[au][1]) * (cours[au][0] - cours[au - 60][0]);
-        const dedans = tourne < 0 ? 1 : -1; // elle tourne à droite, ou à gauche
-        const bande = [];
-        for (let i = au - 90; i <= au + 90; i += 10) {
-            const [[ax, ay], [bx, by], [x, y]] = [cours[i - 1], cours[i + 1], cours[i]];
-            const pas = Math.hypot(bx - ax, by - ay);
-            const la = (t) => [x - (dedans * t * (by - ay)) / pas, y + (dedans * t * (bx - ax)) / pas]; // à t px du milieu, vers l'intérieur du virage
-            let t = 130; // on vient de l'herbe
-            while (t > 0 && !eau.dansLeCreux(...la(t)) && !eau.surLeSable(...la(t))) t--;
-            let s = t;
-            while (eau.surLeSable(...la(s))) s--;
-            let p = s;
-            while (p > -130 && !eau.enProfond(...la(p))) p--;
-            bande.push([t - s, t - p]);
-        }
-        const larges = bande.map(([, l]) => l);
-        dire(Math.min(...larges) > 0.68 * peu && Math.max(...larges) < 1.3 * peu, `${qui}, plage au point ${au} : de ${Math.min(...larges)} à ${Math.max(...larges)} px, pour ${peu.toFixed(0)}`);
-        dire(bande.every(([s, l]) => (sable ? s > 0.5 * sable && s < 1.5 * sable && l - s > 22 : !s)), `${qui}, plage au point ${au} : ${bande.map(([s]) => s)} px de sable, pour ${sable.toFixed(0)}`);
+    for (const { au, deCote, long } of bancs) {
+        if (!dansLeCadre(au - 50, au + 50)) continue;
+        const autour = [-0.35, -0.18, 0, 0.18, 0.35].flatMap((u) => [-0.12, 0, 0.12].map((v) => enPlace(au + Math.round(u * long), deCote + v * long)));
+        dire(autour.some((la) => !eau.enProfond(...la)), `${qui} : pas de banc au point ${au}`);
     }
 }
 PARTIES.tirage = () => {
-    // le même hasard rend la même rivière, un autre une autre ; les cinq détails passent avant qu'un seul ne revienne ; entre deux, de la rivière calme, sur près des trois quarts de sa longueur
+    // le même hasard rend la même rivière, un autre une autre ; les cinq thèmes passent avant qu'un seul ne revienne
     const toutes = Array.from({ length: 100 }, (_, graine) => riviereAuHasard({ ...LONGUE, graine }));
-    const sortes = ({ morceaux }) => morceaux.map(({ sorte, a, de }) => `${sorte} ${a - de}`).join();
-    dire(sortes(toutes[4]) === sortes(riviereAuHasard({ ...LONGUE, graine: 4 })) && new Set(toutes.map(sortes)).size === 100, 'deux hasards rendent la même rivière, ou un même hasard deux rivières');
-    const long = (lesquels) => toutes.reduce((s, { morceaux }) => s + morceaux.filter(lesquels).reduce((somme, { de, a }) => somme + a - de, 0), 0);
-    const calme = long(({ sorte }) => sorte === 'calme') / long(() => true);
-    dire(calme > 0.65 && calme < 0.8, `de la rivière calme sur ${(100 * calme).toFixed(0)} % de la longueur`);
-    for (const { morceaux, graine } of toutes) {
-        const details = morceaux.filter(({ sorte }) => sorte !== 'calme');
-        dire(new Set(details.slice(0, 5).map(({ sorte }) => sorte)).size === Math.min(5, details.length) && details.length >= 3, `la rivière ${graine} : ${details.map(({ sorte }) => sorte).join(', ')}`);
-        dire(details.every(({ de }, n) => !n || de - details[n - 1].a >= 700), `la rivière ${graine} : deux détails se suivent de trop près`);
+    const enBref = ({ traits }) => traits.map(({ sorte, au, force }) => `${sorte} ${au} ${force.toFixed(3)}`).join();
+    dire(enBref(toutes[4]) === enBref(riviereAuHasard({ ...LONGUE, graine: 4 })) && new Set(toutes.map(enBref)).size === 100, 'deux hasards rendent la même rivière, ou un même hasard deux rivières');
+    for (const { foyers, graine } of toutes) dire(foyers.length >= 5 && new Set(foyers.slice(0, 5).map(({ theme }) => theme)).size === 5, `la rivière ${graine} : ${foyers.map(({ theme }) => theme).join(', ')}`);
+    // rien n'est tout ou rien : chaque sorte de détail a toutes les forces, des faibles, des moyens et des forts
+    for (const sorte of ['virage', 'banc', 'large', 'ile']) {
+        const forces = toutes.flatMap(({ traits }) => traits.filter((trait) => trait.sorte === sorte).map(({ force }) => force));
+        const tiers = [0, 1, 2].map((n) => forces.filter((f) => f >= n / 3 && (n === 2 || f < (n + 1) / 3)).length / forces.length);
+        dire(tiers.every((part) => part > 0.05), `${sorte} : ${tiers.map((part) => `${(100 * part).toFixed(0)} %`).join(', ')} de faibles, de moyens et de forts`);
     }
-    const ileOuPas = toutes.flatMap(({ iles, bancs }) => [...iles.map(({ plage }) => !!plage), ...bancs.filter(([, , , , marge]) => marge).map(([, , , , , plage]) => !!plage)]);
-    dire(ileOuPas.filter((plage) => plage).length > 0.45 * ileOuPas.length && ileOuPas.filter((plage) => plage).length < 0.75 * ileOuPas.length, `${ileOuPas.filter((plage) => plage).length} îles sur ${ileOuPas.length} ont une plage`);
+    // l'eau claire prend de presque rien à une bonne part de la largeur, avec tous les degrés entre les deux, et l'ordinaire reste le plus courant
+    {
+        const parts = toutes.flatMap(({ demi, peu }) => Array.from({ length: Math.floor(demi[0].length / 50) }, (_, n) => 50 * n).map((i) => (peu[0][i] + peu[1][i]) / (demi[0][i] + demi[1][i])));
+        const degres = [[0, 0.06], [0.06, 0.14], [0.14, 0.25], [0.25, 1]].map(([de, a]) => parts.filter((part) => part >= de && part < a).length / parts.length);
+        dire(degres.every((part) => part > 0.05) && degres[0] + degres[1] > 0.55, `l'eau claire des rives : ${degres.map((part) => `${(100 * part).toFixed(0)} %`).join(', ')} de la longueur, de presque rien à beaucoup`);
+    }
+    // les détails se mêlent : autour d'un foyer, au moins deux sortes qui se voient ; et loin d'eux, jamais longtemps sans rien
+    {
+        const autour = toutes.flatMap(({ foyers, traits, cours }) => foyers.filter(({ au }) => au > 700 && au < cours.length - 700).map((foyer) => new Set(traits.filter(({ au, force, sorte }) => Math.abs(au - foyer.au) < 620 && force > 0.25 && sorte !== 'anse').map(({ sorte }) => sorte)).size));
+        dire(autour.filter((n) => n >= 2).length > 0.85 * autour.length, `${autour.filter((n) => n < 2).length} foyers sur ${autour.length} n'ont qu'une sorte de détail`);
+        const vides = toutes.flatMap(({ traits }) => traits.slice(1).map(({ au }, n) => au - traits[n].au));
+        dire(Math.max(...vides) < 1300, `${Math.max(...vides)} px sans aucun détail`);
+    }
+    const ileOuPas = toutes.flatMap(({ iles, bancs }) => [...iles.filter(({ amont }) => amont > 30).map(({ plage }) => !!plage), ...bancs.filter(({ ile }) => ile).map(({ ile }) => !!ile.plage)]);
+    const aPlage = ileOuPas.filter((plage) => plage).length / ileOuPas.length;
+    dire(aPlage > 0.45 && aPlage < 0.75, `${(100 * aPlage).toFixed(0)} % des îles ont une plage`);
     // elle ne se recoupe pas et ne tourne jamais plus serré qu'elle n'est large
-    for (const { cours, graine } of toutes) {
+    for (const { cours, demi, graine } of toutes) {
         const angle = (i) => Math.atan2(cours[i + 1][1] - cours[i][1], cours[i + 1][0] - cours[i][0]);
-        let plusVif = 0;
-        for (let i = 0; i + 21 < cours.length; i += 10) plusVif = Math.max(plusVif, Math.abs(angle(i + 20) - angle(i)) / 20);
-        dire(1 / plusVif > 125 && cours.every(([x], i) => !i || x > cours[i - 1][0]), `la rivière ${graine} : un virage de ${(1 / plusVif).toFixed(0)} px de rayon, ou elle revient en arrière`);
+        let serre = Infinity;
+        for (let i = 0; i + 21 < cours.length; i += 10) { const tourne = (angle(i + 20) - angle(i)) / 20; serre = Math.min(serre, 1 / Math.abs(tourne) - demi[tourne > 0 ? 1 : 0][i + 10]); }
+        dire(serre > 0 && cours.every(([x], i) => !i || x > cours[i - 1][0]), `la rivière ${graine} : une rive se replie de ${(-serre).toFixed(0)} px, ou elle revient en arrière`);
     }
     // Bowser en descend une rangée, à la nage, et ressort sur la rive
     const passage = descendre(creerRiviere(rangee(riviereAuHasard(LONGUE), DESCENTE.n)));
@@ -323,10 +303,12 @@ PARTIES.tirage = () => {
 
 // un fleuve droit, un banc au milieu et son île, chaque forme au hasard : l'eau claire et l'île sont chacune d'un seul tenant, sans miettes
 PARTIES.bancs = () => {
+    const MARGES = { goutte: 35, haricot: 25, trefle: 40 }; // celles qui portent une île
+    const RIEN = { peu: [0, 1].map(() => new Float32Array(700)), voie: new Float32Array(700).fill(-90) }; // rien d'autre que lui
     for (const forme of Object.keys(BANCS)) for (let graine = 0; graine < 5; graine++) {
-        const { profondeur, fonds, creux, largeur, hauteur } = creerRiviere({ largeur: 420, hauteur: 480, cours: Array.from({ length: 700 }, (_, k) => [k - 140, 240]), demi: 178, graine, chenal: { large: 1.5, serre: 1.5, decale: 0 }, bancs: [[forme, 350, 70, 115, 30]] });
+        const { profondeur, fonds, creux, largeur, hauteur } = creerRiviere({ largeur: 420, hauteur: 480, cours: Array.from({ length: 700 }, (_, k) => [k - 140, 240]), demi: 178, graine, ...RIEN, bancs: [{ forme, au: 350, deCote: 70, long: 115, ile: MARGES[forme] && { marge: MARGES[forme] } }] });
         const [clairs, terres] = [taches((o) => profondeur[o] && fonds[o] <= 0, largeur, hauteur, 0), taches((o) => !creux[o], largeur, hauteur, 0)];
-        dire((clairs === 3 || clairs === 2) && (terres === 3 || (terres === 2 && 'croissant ruban'.includes(forme))), `un banc « ${forme} », graine ${graine} : ${clairs} morceaux d'eau claire, ${terres} de terre, pour deux rives`); // un banc peut toucher l'eau claire de sa rive ; ces deux-là sont trop minces pour toujours porter une île
+        dire((clairs === 3 || clairs === 2) && terres === (MARGES[forme] ? 3 : 2), `un banc « ${forme} », graine ${graine} : ${clairs} morceaux d'eau claire, ${terres} de terre, pour deux rives`); // un banc peut toucher l'eau claire de sa rive
     }
 };
 

@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0020 — Une rivière espace ses détails, un tous les deux écrans à peu près, et certaines îles ont une plage ; complète ADR-0019
 
-> statut : proposée · date : 2026-12-30 · lu : decisions@16566225
+> statut : abandonnée · date : 2026-12-30 · lu : decisions@16566225 · remplacée-par : ADR-0021@431be55f
 
 ## Contexte
 

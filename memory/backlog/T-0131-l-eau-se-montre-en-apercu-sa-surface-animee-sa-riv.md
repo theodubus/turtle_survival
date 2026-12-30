@@ -23,7 +23,9 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Son retour sur le onzième jet** (D-0225@7b3745a8) : de petites plages à certaines îles, des détails moins serrés ; « Je valide les lacs et les nages, la on regarde juste les formes des rivières ». Fait au douzième (J-2026-12-30-F, ADR-0020) : aperçus 11 à 13. La page ne montre plus que ce qui reste à juger (C-0022@803b3c10).
 
-`apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
+**Son retour sur le douzième jet** (D-0226@789b8a23) : une rivière « très "soit tout soit rien" », un seul détail à la fois, l'île aux deux bras à rendre plus naturelle, et le poids de l'eau pour le processeur. Fait au treizième (J-2026-12-30-H, ADR-0021, ADR-0022) : aperçus 11 à 13.
+
+`apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en deux minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
 ## Fait quand
 
@@ -49,4 +51,6 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 - [x] une rivière se tire au hasard, combine les détails de A à E, avec de la rivière ordinaire entre eux, et ne se traverse jamais à pied
 - [x] l'humain a validé les lacs et les nages
 - [x] certaines îles ont une petite plage, et les détails d'une rivière sont espacés comme dans le jeu
+- [x] une rivière n'est plus « soit tout soit rien » : ses détails ont toutes les forces, plusieurs se mêlent, et l'île aux deux bras est plus naturelle
+- [x] le coût de l'eau pour le processeur est mesuré, et dit à l'humain
 - [ ] l'humain a validé les formes des rivières

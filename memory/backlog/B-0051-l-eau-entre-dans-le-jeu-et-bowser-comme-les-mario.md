@@ -13,6 +13,8 @@ Ce qui existe, regardé le 29 décembre :
 
 Rien à chercher : l'agent crée l'eau, et les deux nages existent.
 
+Pour que l'eau reste légère dans une partie, une rivière se crée à l'avance et en arrière-plan, le dessin d'une image d'eau s'étale sur plusieurs images du jeu, et le tout se mesure sur un vrai téléphone (ADR-0022).
+
 Demandé le 29 décembre, et répondu le même jour (D-0210@1ec5d161) :
 
 1. la forme : des lacs et des rivières, « les deux » ; des lacs gros, « sinon pas d'intérêt » (D-0209@cd104f13), de formes différentes ;

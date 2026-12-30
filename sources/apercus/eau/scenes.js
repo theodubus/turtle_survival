@@ -1,6 +1,6 @@
 // Les scènes des aperçus de l'eau, dessinées sur un canvas comme le jeu le ferait : le sol du jeu, l'eau d'eau.js, Bowser et Mario d'assets/ par animations.js. filmer.mjs les ouvre.
 import { chargerPersonnage, dessinerAnimation, poseA } from '../../../animations.js';
-import { ANNEAU, BOUCLE, COURS, GERBE, SILLAGE, TEINTES, TUILE, anneauA, auFond, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, meandre, motifA, plonger, proueA, riviereAuHasard, sillageA } from './eau.js';
+import { ANNEAU, BOUCLE, COURS, GERBE, SILLAGE, NOMS, TEINTES, TUILE, anneauA, auFond, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, meandre, motifA, plonger, proueA, riviereAuHasard, sillageA } from './eau.js';
 
 const SOL = 0.8; // l'échelle du sol dans le jeu, sur une fenêtre de 860 px de haut
 const ECART = 6; // px entre deux cases
@@ -31,11 +31,22 @@ export const NAGEURS = {
 
 // La rivière de la plupart des aperçus, à l'écran du jeu : un méandre, qui descend à gauche, remonte à droite, et redescend au bord ; elle est profonde sur plus des deux tiers.
 export const RIVIERE = { largeur: ECRAN[0], hauteur: ECRAN[1], cours: meandre({ x: 225, y: 300, angle: (62 * Math.PI) / 180, tour: 1200, avant: 700, apres: 1500 }), demi: 100, graine: 2 };
-// Une rivière tirée au hasard, douze écrans de long, que montrent les trois derniers aperçus : en entier, coupée en quatre rangées, puis ses îles de près, puis Bowser qui en descend une rangée
-export const LONGUE = { graine: 39, largeur: 12 * ECRAN[0], hauteur: 780 };
+// Une rivière tirée au hasard, douze écrans de long, que montrent deux aperçus : en entier, coupée en quatre rangées, puis Bowser qui en descend une
+export const LONGUE = { graine: 187, largeur: 12 * ECRAN[0], hauteur: 780 };
 const RANGEE = 3 * ECRAN[0];
+const DEBUT = 250; // px : où commence la première rangée ; aucune île n'est coupée en deux
 export const cadrer = (forme, gauche, haut, largeur, hauteur) => ({ ...forme, largeur, hauteur, cours: forme.cours.map(([x, y]) => [x - gauche, y - haut]) }); // la même rivière, vue dans ce cadre
-export const rangee = (forme, n) => cadrer(forme, n * RANGEE, 0, RANGEE, LONGUE.hauteur);
+export const rangee = (forme, n) => cadrer(forme, DEBUT + n * RANGEE, 0, RANGEE, LONGUE.hauteur);
+// Les îles montrées de près, chacune avec un petit bras à elle : [la graine de sa rivière, laquelle de ses îles]
+const HAUTE = 380;
+export const ILES = [[8, 0], [15, 0], [7, 0]];
+export const vueDIle = ([graine, n]) => {
+    const forme = riviereAuHasard({ graine, largeur: 6000, hauteur: LONGUE.hauteur });
+    const ile = forme.iles[n];
+    const [x, y] = forme.cours[ile.au + 40];
+    const coin = [Math.round(x - ECRAN[0] / 2), Math.round(y - HAUTE / 2)];
+    return { coin, ile, forme: cadrer(forme, ...coin, ECRAN[0], HAUTE) };
+};
 // Le grand lac montré, au même écran : une anse à gauche, en pente douce, une petite île devant elle, et le large à droite, où la rive descend vite
 export const GRAND_LAC = [{ bassins: [[0.3, 0, 0.72], [-0.35, 0.1, 0.56], [-0.85, 0.3, 0.3]], iles: [[-0.3, -0.12, 0.11]] }, { rayon: 400, plat: 0.66, graine: 9, profonde: 0.5, pente: 0.5, vers: -0.2 }];
 const DU_LAC = [-ECRAN[0] / 2 + 10, -ECRAN[1] / 2 - 10]; // le point du monde au coin de l'image, le lac au milieu
@@ -245,8 +256,8 @@ const passerLaRiviere = (nageur, eau, hauteurs, tours) => laBonne(hauteurs.flatM
     traversee(nageur, eau, { depart: [-40, y], caps: 'd', tours: n, puis: [['d', (x) => x > (nageur === NAGEURS.mario ? 370 : 440)]] })); // Mario s'arrête derrière lui
 export const lUnDerriereLAutre = (eau) => [passerLaRiviere(NAGEURS.bowser, eau, suite(182, 190, 2), [1]), passerLaRiviere(NAGEURS.mario, eau, suite(162, 170, 2), [1.5])];
 
-// Bowser descend une rangée de la longue rivière : il part de la langue d'herbe d'un virage, saute dans le profond, suit le chenal, que le courant pousse, et ressort sur la rive. departs : où il part ; tours : combien de tours il nage ; avant : combien de temps avant la fin il tourne vers la rive, ms.
-export const DESCENTE = { n: 1, departs: [480], y: 420, tours: [14.5], avant: suite(1400, 1600, 50), vers: 'b', entre: [2700, 2900] };
+// Bowser descend une rangée de la longue rivière : il part de l'herbe, saute dans le profond, suit le chenal, que le courant pousse, et ressort sur la rive. departs : où il part ; tours : combien de tours il nage ; avant : combien de temps avant la fin il tourne vers la rive, ms.
+export const DESCENTE = { n: 1, departs: [120], y: 160, tours: [16.5], avant: suite(1280, 1320, 20), vers: 'h', entre: [2600, 2750] };
 export const descendre = (eau, { departs, y, tours, avant, vers, entre: [gauche, droite] } = DESCENTE) => laBonne(tours.flatMap((n) => departs.flatMap((x) => avant.map((ms) => [n, x, ms]))), ([n, x, ms]) =>
     traversee(NAGEURS.bowser, eau, { depart: [x, y], caps: [[0, 'b'], [A_FLOT, 'aval'], [A_FLOT + n * NAGEURS.bowser.tour[2] - ms, vers]], tours: n }), ([x]) => x > gauche && x < droite);
 
@@ -431,7 +442,7 @@ export async function preparer(nom) {
             const motif = motifA(t);
             const pixels = new Uint8ClampedArray(large * haute * 4);
             for (let y = 0; y < haute; y++) for (let x = 0; x < large; x++) {
-                const [teinte, f] = [motif[(y % TUILE) * TUILE + (x % TUILE)], fond(x, y, t)];
+                const [teinte, f] = [NOMS[motif[(y % TUILE) * TUILE + (x % TUILE)]], fond(x, y, t)];
                 pixels.set([...TEINTES[f > -4 ? auFond(teinte, f) : teinte], 255], (y * large + x) * 4);
             }
             poser(ctx, { largeur: large, hauteur: haute, pixels }, 0, 0);
@@ -527,22 +538,16 @@ export async function preparer(nom) {
             });
         } };
     }
-    if (nom === 'iles') { // de près, à la taille du jeu : deux petites îles sur leurs bancs, puis une longue île, Bowser sur sa plage
-        const forme = riviereAuHasard(LONGUE);
-        const haute = 460;
-        const [petites, longue] = [forme.bancs.filter(([, , , , , plage]) => plage).slice(0, 2).map(([, au]) => au), forme.iles.find(({ plage }) => plage)];
-        const vues = [(petites[0] + petites[1]) / 2, longue.au].map((au) => {
-            const [x, y] = forme.cours[Math.round(au)];
-            const [gauche, haut] = [Math.round(x - ECRAN[0] / 2), Math.round(y - haute / 2)];
-            return { coin: [gauche, haut], eau: { ...creerRiviere(cadrer(forme, gauche, haut, ECRAN[0], haute)), x0: gauche, y0: haut } };
-        });
-        const plage = [...vues[1].eau.sable.keys()].filter((o) => vues[1].eau.sable[o]).map((o) => [o % ECRAN[0], Math.floor(o / ECRAN[0])]);
-        const [px, py] = [0, 1].map((axe) => Math.round(plage.reduce((somme, point) => somme + point[axe], 0) / plage.length));
-        return { largeur: ECRAN[0], hauteur: 2 * haute + ECART, images: COURS / 160, pas: 160, dessiner: (ctx, t) => vues.forEach(({ coin, eau }, n) => {
-            const vue = toile(ECRAN[0], haute);
+    if (nom === 'iles') { // de près, à la taille du jeu ; Bowser, debout sur la première, donne l'échelle
+        const vues = ILES.map((laquelle) => { const { coin, ile, forme } = vueDIle(laquelle); return { coin, ile, forme, eau: { ...creerRiviere(forme), x0: coin[0], y0: coin[1] } }; });
+        const { ile, forme } = vues[0];
+        const [[ax, ay], [bx, by]] = [forme.cours[ile.au - 1], forme.cours[ile.au + 1]];
+        const [x, y] = [ax - ((by - ay) * ile.axe) / 2, ay + ((bx - ax) * ile.axe) / 2]; // le milieu de l'île
+        return { largeur: ECRAN[0], hauteur: vues.length * (HAUTE + ECART) - ECART, images: COURS / 160, pas: 160, dessiner: (ctx, t) => vues.forEach(({ coin, eau }, n) => {
+            const vue = toile(ECRAN[0], HAUTE);
             dessinerLesLieux(vue.getContext('2d'), sol, eau, t, coin);
-            if (n) dessinerAnimation(vue.getContext('2d'), bowser, 'debout', { serie: 'b', temps: t, x: px, y: py });
-            ctx.drawImage(vue, 0, n * (haute + ECART));
+            if (!n) dessinerAnimation(vue.getContext('2d'), bowser, 'debout', { serie: 'b', temps: t, x: Math.round(x), y: Math.round(y) + 14 });
+            ctx.drawImage(vue, 0, n * (HAUTE + ECART));
         }) };
     }
     // une direction par case, qui le suit

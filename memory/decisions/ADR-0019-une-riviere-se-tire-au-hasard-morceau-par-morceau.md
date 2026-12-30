@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0019 — Une rivière se tire au hasard, morceau par morceau : cinq sortes de détails, et de la rivière ordinaire entre eux ; elle ne se passe jamais à pied
 
-> statut : proposée · date : 2026-12-30 · lu : decisions@19b2c221
+> statut : abandonnée · date : 2026-12-30 · lu : decisions@19b2c221 · remplacée-par : ADR-0021@431be55f
 
 ## Contexte
 
