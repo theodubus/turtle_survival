@@ -1,4 +1,4 @@
-// Vérifie les aperçus des biomes, en moins d'une minute : les sols se répètent sans couture, chaque scène boucle sans saut et reste calme, et les limites du passage ne sont ni droites ni floues. Chaque mesure se fait aussi sur un cas faux, qu'elle doit refuser.
+// Vérifie les aperçus des biomes, en moins d'une minute : les sols se répètent sans couture, chaque scène boucle sans saut et reste calme, les limites du passage ne sont ni droites ni floues, et chaque élément fait ce que la page en dit, à pied, en boule, au feu et aux Mario. Chaque mesure se fait aussi sur un cas faux, qu'elle doit refuser.
 // Avec un dossier, celui où apercus.py a écrit, elle lit aussi les GIF (taille, durée, boucle, poids) et la page.
 //   node sources/apercus/biomes/verifier.mjs [dossier des GIF]
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -50,24 +50,88 @@ const mesurer = (vue, noms) => vue.evaluate(async (scenes) => {
         const debut = vueA(0);
         let [avant, auPlus, coupee] = [debut, 0, 0];
         for (let n = 1; n < images; n++) { const ici = vueA(n); auPlus = Math.max(auPlus, change(avant, ici)); if (n === Math.floor(images / 3)) coupee = change(ici, debut); avant = ici; }
-        // sa charge : la part des pixels où la clarté saute, contour ou détail ; du sol d'aujourd'hui, à gauche dans `prairies`, seulement
+        // sa charge : la part des pixels où la clarté saute, contour ou détail
         const vue = new Uint8ClampedArray(debut.buffer);
         const clarte = (o) => 0.299 * vue[4 * o] + 0.587 * vue[4 * o + 1] + 0.114 * vue[4 * o + 2];
-        const large = nom === 'prairies' ? largeur / 2 - 4 : largeur - 1;
+        const large = largeur - 1;
         let contours = 0;
         for (let y = 0; y < hauteur - 1; y++) for (let x = 0; x < large; x++) { const o = y * largeur + x; if (Math.hypot(clarte(o + 1) - clarte(o), clarte(o + largeur) - clarte(o)) > 12) contours++; }
         mesures.push({ charge: contours / (large * (hauteur - 1)), nom, images, pas, raccord: change(avant, debut), auPlus, coupee, teintes: new Set(debut).size });
     }
     return mesures;
 }, noms);
-const noms = await une.evaluate(async () => (await import('/sources/apercus/biomes/scenes.js')).NOMS_DES_SCENES);
+// Les interactions et la prairie ne bouclent pas : elles se jugent plus bas, par ce qui s'y passe.
+const INTERACTIONS = ['rocher', 'arbre', 'cactus', 'joncs', 'vase', 'glace', 'lave'];
+const PRAIRIES = ['prairieDAujourdhui', 'prairieCalme'];
+const toutes = await une.evaluate(async () => (await import('/sources/apercus/biomes/scenes.js')).NOMS_DES_SCENES);
+const noms = toutes.filter((nom) => ![...INTERACTIONS, ...PRAIRIES].includes(nom));
 const scenes = (await Promise.all([mesurer(une, noms.filter((_, k) => k % 2 === 0)), mesurer(autre, noms.filter((_, k) => k % 2))])).flat();
 const pourCent = (u) => `${(100 * u).toFixed(1)} %`;
 for (const { nom, raccord, auPlus, coupee } of scenes) dire(raccord <= 1.05 * auPlus && coupee > 1.05 * auPlus, `scène ${nom} : ${pourCent(raccord)} des pixels changent au raccord, ${pourCent(auPlus)} au plus d'une image à la suivante (boucle coupée au tiers : ${pourCent(coupee)})`);
 
 // Le calme : un pixel de contour sur sept au plus. Le cas faux : le sol du jeu d'aujourd'hui, près d'un sur trois.
 const LE_PLUS_CHARGE = 1 / 7;
-for (const { nom, charge } of scenes) dire(nom === 'prairies' ? charge > LE_PLUS_CHARGE : charge <= LE_PLUS_CHARGE, `${nom === 'prairies' ? "le sol d'aujourd'hui, refusé" : `scène ${nom}`} : ${pourCent(charge)} de contours, pour ${pourCent(LE_PLUS_CHARGE)} au plus`);
+const charges = await une.evaluate(async (deux) => {
+    const { preparer } = await import('/sources/apercus/biomes/scenes.js');
+    return Promise.all(deux.map(async (nom) => {
+        const { largeur, hauteur, dessiner } = await preparer(nom);
+        const ctx = Object.assign(document.createElement('canvas'), { width: largeur, height: hauteur }).getContext('2d', { willReadFrequently: true });
+        dessiner(ctx, 0);
+        const { data } = ctx.getImageData(0, 0, largeur, hauteur);
+        const clarte = (o) => 0.299 * data[4 * o] + 0.587 * data[4 * o + 1] + 0.114 * data[4 * o + 2];
+        let contours = 0;
+        for (let y = 0; y < hauteur - 1; y++) for (let x = 0; x < largeur - 1; x++) { const o = y * largeur + x; if (Math.hypot(clarte(o + 1) - clarte(o), clarte(o + largeur) - clarte(o)) > 12) contours++; }
+        return { nom, charge: contours / ((largeur - 1) * (hauteur - 1)) };
+    }));
+}, PRAIRIES);
+for (const { nom, charge } of [...scenes, ...charges]) dire(nom === 'prairieDAujourdhui' ? charge > LE_PLUS_CHARGE : charge <= LE_PLUS_CHARGE, `${nom === 'prairieDAujourdhui' ? "le sol d'aujourd'hui, refusé" : `scène ${nom}`} : ${pourCent(charge)} de contours, pour ${pourCent(LE_PLUS_CHARGE)} au plus`);
+
+// Les interactions, telles que regles.js les joue. Par élément et par case (à pied, en boule, au feu, les Mario) : ce qui arrive à chacun, et à l'élément.
+const jeux = Object.fromEntries(await autre.evaluate(async (elements) => {
+    const { preparer } = await import('/sources/apercus/biomes/scenes.js');
+    const { PLAT } = await import('/sources/apercus/biomes/regles.js');
+    return Promise.all(elements.map(async (nom) => [nom, (await preparer(nom)).jeu.map(({ elements: choses, images }) => {
+        const fin = images.at(-1);
+        return {
+            brule: fin.choses.filter(({ feu }) => feu !== undefined).length, casse: fin.choses.filter(({ brise }) => brise !== undefined).length,
+            gens: fin.gens.map((g, k) => {
+                const vus = images.map((i) => i.gens[k]).filter((v) => v.vu && v.mort === undefined);
+                const dans = vus.filter((v) => v.sol);
+                // au plus près d'un élément encore debout, en parts de son rayon
+                const pres = Math.min(...images.flatMap((i) => i.choses.flatMap(({ feu, brise }, c) => (feu === undefined && brise === undefined && i.gens[k].vu ? [Math.hypot(i.gens[k].x - choses[c].x, (i.gens[k].y - choses[c].y) / PLAT) / choses[c].rayon] : []))));
+                // combien de temps il va de côté quand il regarde ailleurs : il dérape
+                const derape = vus.filter((v) => v.cap === 'b' && v.vx > 12).length * 80;
+                return { qui: g.qui, coups: g.coups.length, mort: g.mort !== undefined, sorti: g.x < 0 || g.x > 497, pres, derape, dans: dans.length * 80, large: dans.length ? Math.max(...dans.map((v) => v.x)) - Math.min(...dans.map((v) => v.x)) : 0 };
+            }),
+        };
+    })]));
+}, INTERACTIONS));
+const [aPied, enBoule, auFeu, lesMario] = [0, 1, 2, 3].map((k) => (nom) => jeux[nom][k]);
+const mario = (nom) => lesMario(nom).gens.filter(({ qui }) => qui === 'mario');
+for (const nom of INTERACTIONS) dire(jeux[nom].every(({ gens }) => gens.every(({ sorti, mort }) => sorti || mort)), `${nom} : personne ne reste coincé, chacun finit hors de sa case`);
+for (const nom of ['rocher', 'arbre', 'cactus']) {
+    dire(aPied(nom).gens[0].pres > 1 && mario(nom).every(({ pres, coups }) => pres > 1 && !coups), `${nom} : à pied, Bowser et les Mario le contournent (au plus près, ${aPied(nom).gens[0].pres.toFixed(2)} fois son rayon)`);
+    const [casse, brule] = nom === 'rocher' ? [0, 0] : [1, 1];
+    dire(enBoule(nom).casse === casse && enBoule(nom).gens[0].coups === 0, `${nom} : la boule ${casse ? 'le casse' : 'le contourne'}`);
+    dire(auFeu(nom).brule === brule, `${nom} : ${brule ? 'il brûle' : 'il ne brûle pas'}`);
+}
+dire(aPied('cactus').gens[0].coups >= 1 && ['arbre', 'rocher', 'joncs', 'vase', 'glace'].every((nom) => aPied(nom).gens[0].coups === 0), `cactus : lui seul pique, ${aPied('cactus').gens[0].coups} point(s)`);
+dire(aPied('joncs').gens[0].pres < 1 && mario('joncs').some(({ pres }) => pres < 1) && enBoule('joncs').casse === 0 && auFeu('joncs').brule > 0, 'joncs : on passe au travers, la boule aussi, et ils brûlent');
+const vitesse = ({ large, dans }) => (1000 * large) / dans;
+dire(Math.abs(vitesse(aPied('vase').gens[0]) - 37.5) < 4 && Math.abs(vitesse(mario('vase')[0]) - 32) < 4, `vase : Bowser y fait ${vitesse(aPied('vase').gens[0]).toFixed(0)} px par seconde au lieu de 75, un Mario ${vitesse(mario('vase')[0]).toFixed(0)} au lieu de 64`);
+dire(aPied('glace').gens[0].derape >= 400 && enBoule('glace').gens[0].derape >= 400, `glace : tourné vers le bas, il glisse encore de côté ${aPied('glace').gens[0].derape} ms, la boule ${enBoule('glace').gens[0].derape}`);
+const enLave = aPied('lave').gens[0];
+dire(enLave.coups === Math.ceil(enLave.dans / 1000) && enBoule('lave').gens[0].coups === 0 && mario('lave').every(({ mort }) => mort), `lave : ${enLave.coups} point(s) en ${enLave.dans} ms à pied, aucun en boule, et les Mario y disparaissent`);
+
+// La prairie : Bowser y passe par tout ce que l'humain voulait voir, et la boule touche des Mario.
+const { faits, fonds, touches, bords } = await autre.evaluate(async () => {
+    const { deroulerLaPrairie } = await import('/sources/apercus/biomes/scenes.js');
+    const { ouEst } = await import('/sources/apercus/eau/scenes.js');
+    const { lui, prise, boule, eux, duree } = deroulerLaPrairie();
+    const instants = (n) => Array.from({ length: Math.floor(n / 80) }, (_, k) => 80 * k);
+    return { faits: [...new Set(instants(lui.duree).map((t) => ouEst(lui, t).fait))], fonds: [...new Set(instants(boule.duree).map((t) => boule.fond(t)))], touches: eux.filter(({ touche }) => touche < duree).length, bords: [lui.avant.ou(0)[0], boule.ou(duree - prise)[0]] };
+});
+dire(faits.length === 3 && fonds.length === 3 && touches >= 2 && bords.every((x) => x < -540), `prairie : à pied, ${faits.join(', ')} ; en boule, ${fonds.join(', ')} ; ${touches} Mario touchés ; il entre et sort hors de l'image`);
 
 // Le passage : chaque limite, suivie d'un bord du monde à l'autre. Une limite droite se verrait à son plus long bout droit ; un fondu, à ses milliers de teintes.
 const { limites, droite } = await une.evaluate(async () => {
@@ -105,7 +169,7 @@ if (dossier) {
         }
         const duree = durees.reduce((a, b) => a + b, 0) / 1000;
         const boucle = g.indexOf('NETSCAPE2.0') > 0 && g.readUInt16LE(g.indexOf('NETSCAPE2.0') + 13) === 0;
-        dire(boucle && duree >= 3 && duree <= 8 && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && g.readUInt16LE(8) === 634, `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur 600 sous son titre, sans fin`);
+        dire(boucle && duree >= 3 && duree <= (fichier.startsWith('14') ? 22 : /^\d\d[abc]/.test(fichier) ? 12 : 8) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && g.readUInt16LE(8) === 634, `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur 600 sous son titre, sans fin`);
     }
     const page = existsSync(join(dossier, 'README.md')) ? readFileSync(join(dossier, 'README.md'), 'utf8') : '';
     const images = [...page.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(([, f]) => f);

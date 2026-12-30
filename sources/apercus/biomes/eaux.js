@@ -1,7 +1,7 @@
 // L'eau de chaque biome. Sa surface, son écume et ses rives viennent d'eau.js, qui les calcule toujours dans les mêmes teintes : ici, on lui donne d'autres étendues que les siennes (une source, un lac où une rivière se jette,
 // un marécage), puis on change ses teintes, une à une, pour la vase, l'oasis, la forêt ou la lave. La mer et ses vagues, et la glace, se calculent à part.
 import { BOUCLE, NOMS, TEINTES, TUILE, eauA, motifA, plonger } from '../eau/eau.js';
-import { TOUR, borner, bruit, enAplats, enMemoire, hexa, lisse, pinceauDe, reste, rvb, toile } from './dessin.js';
+import { borner, bruit, enAplats, enMemoire, hexa, lisse, pinceauDe, reste, rvb, toile } from './dessin.js';
 
 export const TOUR_COMPLET = 6400; // ms : tout ce qui bouge dans une scène recommence au bout de ce temps, deux boucles de la surface de l'eau, un motif du courant
 const PRES = 16; // px : comme dans eau.js, au-delà de cette distance la rive ne change plus rien à la surface
@@ -55,7 +55,6 @@ export const COULEURS = {
     oasis: { fond: '#3bbdd0', plein: '#43c4d6', bord: '#62d0de', ligne: '#62d0de', pale: '#8ce0e8', blanc: '#eafcfa', mi: '#30afc6', profond: '#28a2bc', gouffre: '#249ab4', reflet: '#34b0c6', herbe: '#4d7414', terre: '#c08a4a', sombre: '#9a6a34' },
     foret: { fond: '#2a6688', plein: '#2f6e90', bord: '#3b7f9e', ligne: '#3b7f9e', pale: '#5497b0', blanc: '#9cd4d8', mi: '#265d7e', profond: '#225474', gouffre: '#1f4d6c', reflet: '#2b6484', herbe: '#123632', terre: '#43383e', sombre: '#332a32' },
     lave: { fond: '#f07a22', plein: '#f58428', bord: '#f99632', ligne: '#f99632', pale: '#fdb346', blanc: '#b23a1e', mi: '#f78e2c', profond: '#fa9a34', gouffre: '#f99430', reflet: '#fcaa40', herbe: '#34273a', terre: '#4a2a36', sombre: '#3a2230' },
-    gelee: { fond: '#4a93cc', plein: '#529bd2', bord: '#68abdc', ligne: '#68abdc', pale: '#8cc2e8', blanc: '#eef9ff', mi: '#4086c0', profond: '#387ab4', gouffre: '#3272aa', reflet: '#4688c0', herbe: '#8fb4d8', terre: '#c4def2', sombre: '#a4c8e6' },
 };
 COULEURS.trouble = Object.fromEntries(NOMS.map((nom) => [nom, hexa(TEINTES[nom].map((v, k) => (v + rvb(COULEURS.marais[nom] ?? hexa(TEINTES[nom]))[k]) / 2))])); // là où une rivière entre dans un marécage
 const TABLES = new Map(Object.entries(COULEURS).map(([nom, changees]) => [nom, table(changees)]));
@@ -189,9 +188,9 @@ export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () 
 }
 
 // --- la glace ---
-const GLACE = { creuse: rvb('#9fcdee'), sombre: rvb('#aed7f3'), moyen: rvb('#b9def6'), clair: rvb('#c6e6f9'), reflet: rvb('#dbf2fd'), fente: rvb('#86b6de'), bord: rvb('#8dbbe2'), blanc: rvb('#e8f7ff') };
-// Un lac gelé : dedans(o) ; de grands reflets de biais, des fentes qui se divisent, un liseré plus sombre sous la neige du bord.
-export function creerGlace({ largeur, hauteur, dedans, loin, graine = 4, fentes = [] }) {
+const GLACE = { creuse: rvb('#9fcdee'), sombre: rvb('#aed7f3'), moyen: rvb('#b9def6'), clair: rvb('#c6e6f9'), reflet: rvb('#dbf2fd'), bord: rvb('#8dbbe2') };
+// Un lac gelé : dedans(o) ; de grands reflets de biais, un liseré plus sombre sous la neige du bord.
+export function creerGlace({ largeur, hauteur, dedans, loin, graine = 4 }) {
     const canvas = toile(largeur, hauteur);
     const ctx = pinceauDe(canvas);
     const image = ctx.createImageData(largeur, hauteur);
@@ -208,21 +207,6 @@ export function creerGlace({ largeur, hauteur, dedans, loin, graine = 4, fentes 
         image.data.set([...c, 255], 4 * o);
     }
     ctx.putImageData(image, 0, 0);
-    ctx.globalCompositeOperation = 'source-atop';
-    const tracer = (points, large, teinte, dy = 0) => { ctx.strokeStyle = `rgb(${teinte})`; ctx.lineWidth = large; ctx.lineJoin = 'bevel'; ctx.beginPath(); points.forEach(([x, y], k) => (k ? ctx.lineTo(x, y + dy) : ctx.moveTo(x, y + dy))); ctx.stroke(); };
-    for (const { points, large } of fentes) { tracer(points, large, GLACE.blanc, large * 0.7); tracer(points, large, GLACE.fente); }
-    ctx.globalCompositeOperation = 'source-over';
     return enAplats(canvas, Object.values(GLACE).map(hexa));
 }
 export const TEINTES_DE_GLACE = GLACE;
-// Des fentes qui partent de (x, y) et se divisent.
-export function fendre(de, x, y, combien, long) {
-    const fentes = [];
-    const suivre = (px, py, angle, reste, large) => {
-        const points = [[px, py]];
-        for (let k = 0; k < reste; k++) { angle += de(-0.55, 0.55); const pas = de(14, 26); px += pas * Math.cos(angle); py += pas * 0.7 * Math.sin(angle); points.push([px, py]); if (de() < 0.34 && large > 1.4) suivre(px, py, angle + (de() < 0.5 ? 1 : -1) * de(0.6, 1.1), Math.floor(reste * 0.45), large * 0.65); }
-        fentes.push({ points, large });
-    };
-    for (let k = 0; k < combien; k++) suivre(x, y, (k / combien) * TOUR + de(-0.3, 0.3), long, 2.6);
-    return fentes;
-}
