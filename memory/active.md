@@ -13,8 +13,8 @@ B-0028 : les planches sont toutes extraites, et les animations suffisent à l'hu
 
 ## Prochaines étapes
 
-1. L-0046 : la revue adversariale unique de l'eau (C-0032), ses tests (C-0027@c16fd42a), tous les GIF refaits, puis la livraison par une pull request.
-2. L'eau plus légère : créée à l'avance, en arrière-plan (T-0137), ce que l'humain a rappelé.
-3. Son prochain sujet : des biomes, sur propositions (T-0135), et les débuts et les fins d'une rivière (T-0136).
+1. L-0046 : la revue adversariale unique de l'eau (C-0032@a69cf124), sa cinquième passe, est en cours ; ses vérifications sont dans `tests/`. Restent ses bloquants, les treize GIF et leur page, puis la livraison par une pull request.
+2. L-0048, mené en même temps par un sous-agent : la page des biomes et des bouts d'une rivière (T-0135, T-0136), sur `proto/biomes`, que l'humain juge.
+3. L'eau plus légère : créée à l'avance, en arrière-plan (T-0137), ce que l'humain a rappelé.
 4. L'entrée de l'eau dans le jeu se découpe (B-0051) ; dire à l'humain ce qui gagne à attendre son choix des biomes.
 5. Le balayage de mutation du 5 janvier dira le compte d'`elements.js` depuis T-0134.
