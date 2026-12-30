@@ -55,6 +55,17 @@ export const COULEURS = {
     oasis: { fond: '#3bbdd0', plein: '#43c4d6', bord: '#62d0de', ligne: '#62d0de', pale: '#8ce0e8', blanc: '#eafcfa', mi: '#30afc6', profond: '#28a2bc', gouffre: '#249ab4', reflet: '#34b0c6', herbe: '#4d7414', terre: '#c08a4a', sombre: '#9a6a34' },
     foret: { fond: '#2a6688', plein: '#2f6e90', bord: '#3b7f9e', ligne: '#3b7f9e', pale: '#5497b0', blanc: '#9cd4d8', mi: '#265d7e', profond: '#225474', gouffre: '#1f4d6c', reflet: '#2b6484', herbe: '#123632', terre: '#43383e', sombre: '#332a32' },
     lave: { fond: '#f07a22', plein: '#f58428', bord: '#f99632', ligne: '#f99632', pale: '#fdb346', blanc: '#b23a1e', mi: '#f78e2c', profond: '#fa9a34', gouffre: '#f99430', reflet: '#fcaa40', herbe: '#34273a', terre: '#4a2a36', sombre: '#3a2230' },
+    // des variantes, pour le même biome sous un autre jour
+    brume: { fond: '#3a5668', plein: '#3f5c6e', bord: '#4d6c7c', ligne: '#4d6c7c', pale: '#64828e', blanc: '#a9bfc2', mi: '#344e60', profond: '#2e4657', gouffre: '#2a4051', reflet: '#385465', herbe: '#26343a', terre: '#4a463e', sombre: '#3c3a36' },
+    mangrove: { fond: '#6fb59a', plein: '#78bda2', bord: '#86c7ab', ligne: '#82c4a8', pale: '#94d0b6', blanc: '#d6f0dc', mi: '#62a78e', profond: '#579a84', gouffre: '#50917c', reflet: '#68ac93', herbe: '#4a5e1c', terre: '#7a5c34', sombre: '#634a2a' },
+    tourbe: { fond: '#4a382e', plein: '#523f33', bord: '#64503f', ligne: '#64503f', pale: '#80694f', blanc: '#d8b878', mi: '#413128', profond: '#382a23', gouffre: '#32251f', reflet: '#46352b', herbe: '#5a3c14', terre: '#5a3c22', sombre: '#46301c' },
+    cristal: { fond: '#2fc3c9', plein: '#38cbd0', bord: '#66dcdc', ligne: '#66dcdc', pale: '#9aeae6', blanc: '#ffffff', mi: '#26b4be', profond: '#1fa4b2', gouffre: '#1b9aaa', reflet: '#2ab6c0', herbe: '#c9bca4', terre: '#e6dcc8', sombre: '#cfc2aa' },
+    minuit: { fond: '#3a7cc0', plein: '#4286ca', bord: '#6ea8e0', ligne: '#6ea8e0', pale: '#a2cdf2', blanc: '#eef6ff', mi: '#336fb0', profond: '#2c62a0', gouffre: '#285a94', reflet: '#3674b6', herbe: '#1e3a40', terre: '#38406c', sombre: '#2c345c' },
+    croute: { fond: '#5a1a14', plein: '#4a1613', bord: '#c8361a', ligne: '#f07a22', pale: '#ffb648', blanc: '#8a2416', mi: '#521814', profond: '#5e1c14', gouffre: '#641e14', reflet: '#74241a', herbe: '#16121c', terre: '#241a22', sombre: '#1c141c' },
+    claire: { fond: '#ffb02e', plein: '#ffba3a', bord: '#ffca52', ligne: '#ffca52', pale: '#ffe07a', blanc: '#e2661e', mi: '#ffa826', profond: '#ff9e20', gouffre: '#fc961c', reflet: '#ffb436', herbe: '#5c5a62', terre: '#6e5a58', sombre: '#5a4a4c' },
+    acide: { fond: '#8fc832', plein: '#99d03a', bord: '#b2de52', ligne: '#b2de52', pale: '#cfee7a', blanc: '#f0fbb8', mi: '#84bc2c', profond: '#78b028', gouffre: '#70a626', reflet: '#8ac230', herbe: '#6a5a18', terre: '#8a6a24', sombre: '#6e541e' },
+    rousse: { fond: '#4a7f98', plein: '#5088a0', bord: '#66a0b2', ligne: '#66a0b2', pale: '#8abcc4', blanc: '#dceee6', mi: '#42748e', profond: '#3a6982', gouffre: '#356178', reflet: '#467a94', herbe: '#6a4218', terre: '#6e4c30', sombre: '#583c28' },
+    fee: { fond: '#3f86a8', plein: '#478fb0', bord: '#62a8c2', ligne: '#62a8c2', pale: '#8cc8d6', blanc: '#dff6f2', mi: '#397b9e', profond: '#326f92', gouffre: '#2d678a', reflet: '#3c82a4', herbe: '#2c5a48', terre: '#4c4a4c', sombre: '#3c3a40' },
 };
 COULEURS.trouble = Object.fromEntries(NOMS.map((nom) => [nom, hexa(TEINTES[nom].map((v, k) => (v + rvb(COULEURS.marais[nom] ?? hexa(TEINTES[nom]))[k]) / 2))])); // là où une rivière entre dans un marécage
 const TABLES = new Map(Object.entries(COULEURS).map(([nom, changees]) => [nom, table(changees)]));
@@ -104,15 +115,15 @@ export function tremper(vue, ou, couleurs) {
 }
 
 // --- la mer ---
-// d(x, y) : à combien du trait de côte on est, px, plus que 0 au large ; long(x, y) : où, le long de la côte. Deux vagues par tour : chacune se lève au large, blanchit, se brise, monte sur le sable en festons, et se retire en laissant le sable mouillé.
+// teintes : { mer, mailles, ecume }, celles d'une autre mer que celle du jour. d(x, y) : à combien du trait de côte on est, px, plus que 0 au large ; long(x, y) : où, le long de la côte. Deux vagues par tour : chacune se lève au large, blanchit, se brise, monte sur le sable en festons, et se retire en laissant le sable mouillé.
 // Trois fonds, du bord au large, chacun avec ses mailles d'un ton plus clair.
-const MER = { mince: rvb('#c4ecdf'), rase: rvb('#8fdde6'), basse: rvb('#66c8ec'), large: rvb('#46b0ee'), mouille: rvb('#d8b878'), frange: rvb('#e4c888') };
-const MAILLES = { rase: rvb('#a6e6ec'), basse: rvb('#7fd3f0'), large: rvb('#5cbcf2') };
+const DU_JOUR = { mer: { mince: rvb('#c4ecdf'), rase: rvb('#8fdde6'), basse: rvb('#66c8ec'), large: rvb('#46b0ee'), mouille: rvb('#d8b878'), frange: rvb('#e4c888') }, mailles: { rase: rvb('#a6e6ec'), basse: rvb('#7fd3f0'), large: rvb('#5cbcf2') } };
 const VAGUES = [{ depart: 0, loin: 62, graine: 5 }, { depart: 0.5, loin: 40, graine: 9 }];
 const BRISE = 0.42; // la part de sa vie où elle touche le sable, puis celles où elle est au plus haut, et où elle s'est retirée
 const HAUTE = 0.6;
 const PARTIE = 0.86;
-export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () => false }) {
+export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () => false, teintes = {} }) {
+    const [MER, MAILLES, ECUME] = [{ ...DU_JOUR.mer, ...teintes.mer }, { ...DU_JOUR.mailles, ...teintes.mailles }, teintes.ecume ?? TEINTES.blanc];
     const combien = largeur * hauteur;
     const [ds, us, grain] = [new Float32Array(combien), new Float32Array(combien), new Float32Array(combien)];
     const [flou, fin] = [bruit(graine, 60), bruit(graine + 1, 15)];
@@ -161,7 +172,7 @@ export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () 
                 const maille = teinte === 'ligne' || teinte === 'pale';
                 const dans = dist - bord;
                 let couleur = null;
-                if (!plus[o] && dans < 4 + 2.5 * g) couleur = TEINTES.blanc; // l'écume du bord
+                if (!plus[o] && dans < 4 + 2.5 * g) couleur = ECUME; // l'écume du bord
                 // les vagues qui arrivent : une crête blanche, puis un dos clair
                 for (let v = 0; v < 2 && !couleur; v++) {
                     const p = phases[v];
@@ -172,7 +183,7 @@ export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () 
                     const derriere = dist - devant(p, 0) - (festons[v][k] - VAGUES[v].loin) * 0.35;
                     const blanche = (6 * force * epaisseurs[v][k] + 3 * g) * lisse(u * 1.5 - 0.2);
                     if (derriere < 0 || derriere > 16 * force) continue;
-                    if (derriere < blanche) couleur = TEINTES.blanc;
+                    if (derriere < blanche) couleur = ECUME;
                     else if (derriere < blanche + 8 * force) couleur = MAILLES.rase;
                 }
                 if (!couleur) {
