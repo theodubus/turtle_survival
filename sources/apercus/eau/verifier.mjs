@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { lirePng } from '../../../outils/planches.js';
 import { poseA } from '../../../animations.js';
 import { ANNEAU, BANCS, BERGE, BOUCLE, COURANT, COURS, FAMILLES, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, motifA, plonger, proueA, riviereAuHasard, sillageA, surfaceA } from './eau.js';
-import { BOULE, DESCENDUE, FORMES, GRAND_LAC, NAGEURS, PAR_LE_MILIEU, RIVIERE, TIREES, VERS, dansLeCourant, dansLeGrandLac, dansLeVirage, deroule, descendre, enfoncement, lUnDerriereLAutre, lesHuit, ouEst, porterDans, sautDeSortie, trajetDe } from './scenes.js';
+import { BOULE, DESCENTE, FORMES, GRAND_LAC, LONGUE, NAGEURS, PAR_LE_MILIEU, RIVIERE, VERS, dansLeCourant, dansLeGrandLac, dansLeVirage, deroule, descendre, enfoncement, lUnDerriereLAutre, lesHuit, ouEst, porterDans, rangee, sautDeSortie, trajetDe } from './scenes.js';
 
 const fautes = [];
 const dire = (vrai, faute) => { if (!vrai) fautes.push(faute); };
@@ -192,17 +192,15 @@ PARTIES.fonds = () => {
 };
 
 // les rivières tirées au hasard : celles que les aperçus montrent, puis d'autres
-const TIRAGES = [DESCENDUE, ...TIREES, ...[11, 12, 13].map((graine) => ({ ...DESCENDUE, graine }))];
-for (let part = 0; part < 4; part++) PARTIES[`hasard${part}`] = () => TIRAGES.filter((_, n) => n % 4 === part).forEach(jugerUneRiviere);
-function jugerUneRiviere(tirage) {
-    const qui = `la rivière ${tirage.graine}`;
-    const forme = riviereAuHasard(tirage);
+const TIRAGES = [0, 1, 2, 3].map((n) => [`la longue rivière, rangée ${n + 1}`, () => rangee(riviereAuHasard(LONGUE), n)]).concat([11, 12, 13, 14].map((graine) => [`la rivière ${graine}`, () => riviereAuHasard({ graine, largeur: 3000, hauteur: LONGUE.hauteur })]));
+for (let part = 0; part < 4; part++) PARTIES[`hasard${part}`] = () => TIRAGES.filter((_, n) => n % 4 === part).forEach(([qui, forme]) => jugerUneRiviere(qui, forme()));
+function jugerUneRiviere(qui, forme) {
     const { cours, demi, morceaux, plages, bancs, iles, largeur, hauteur } = forme;
     const eau = creerRiviere(forme);
     const { profondeur, fonds, creux } = eau;
     const coupe = coupeDe(eau, forme);
     profondVisible(qui, eau);
-    dire(tirage.graine > 10 || cours.every(([, y]) => y > 90 && y < hauteur - 90), `${qui}, montrée, sort de son cadre`);
+    dire(!qui.includes('longue') || cours.every(([, y]) => y > 90 && y < hauteur - 90), `${qui} sort de son cadre`);
     dire(taches((o) => profondeur[o], largeur, hauteur, 0) === 1, `${qui} : son eau est en ${taches((o) => profondeur[o], largeur, hauteur, 0)} morceaux`);
     dire([...fonds.keys()].every((o) => fonds[o] <= 0 || profondeur[o] >= 7), `${qui} est profonde contre la rive`);
     // on ne la traverse pas à pied : parti de l'herbe du haut, en ne passant que là où l'on a pied, coins compris, on n'atteint jamais le bas
@@ -234,9 +232,7 @@ function jugerUneRiviere(tirage) {
         for (; ici[0] < largeur - 3 && ms < 120000; ms += 40) { if (!eau.enProfond(...ici)) claire++; ici = avancer(ici, 40); }
         dire(ms < 120000 && claire === 0, `${qui} : ce qui flotte quitte le profond à ${claire} instants sur ${ms / 40}`);
     }
-    // ses morceaux : les cinq détails passent avant qu'un seul ne revienne, et chacun est ce qu'il dit, là où il est en entier dans le cadre
-    const details = morceaux.map(({ sorte }) => sorte).filter((sorte) => sorte !== 'calme');
-    dire(new Set(details.slice(0, 5)).size === Math.min(5, details.length) && details.length >= 4, `${qui} : ${morceaux.map(({ sorte }) => sorte).join(', ')}`);
+    // chacun de ses morceaux est ce qu'il dit, là où il est en entier dans le cadre
     const dansLeCadre = (de, a) => { const bouts = cours.slice(Math.max(0, de), a); return de > 0 && bouts.every(([x, y]) => x > 130 && x < largeur - 130 && y > 130 && y < hauteur - 130); };
     for (const { sorte, de, a } of morceaux) {
         const milieu = Math.round((de + a) / 2);
@@ -252,7 +248,26 @@ function jugerUneRiviere(tirage) {
         const [[ax, ay], [bx, by], [x, y]] = [cours[au - 1], cours[au + 1], cours[au]];
         const pas = Math.hypot(bx - ax, by - ay);
         const autour = [-40, -20, 0, 20, 40].flatMap((u) => [-10, 0, 10].map((v) => [x + (u * (bx - ax) - (deCote + v) * (by - ay)) / pas, y + (u * (by - ay) + (deCote + v) * (bx - ax)) / pas]));
-        if (autour.every(([px, py]) => px > 2 && py > 2 && px < largeur - 3 && py < hauteur - 3)) dire(autour.some((la) => eau.dansLEau(...la) && !eau.enProfond(...la)) && (marge || autour.every((la) => eau.dansLEau(...la))), `${qui} : pas de banc au point ${au}`);
+        if (autour.every(([px, py]) => px > 2 && py > 2 && px < largeur - 3 && py < hauteur - 3)) dire(autour.some((la) => !eau.enProfond(...la)) && (marge || autour.every((la) => eau.dansLEau(...la))), `${qui} : pas de banc au point ${au}`);
+    }
+    // une île a sa plage, ou n'en a pas : au sec, entre l'herbe et l'eau où l'on a pied
+    for (const { au, demi: large, bras, plage } of iles) {
+        const la = plage?.au ?? au;
+        if (!dansLeCadre(la - 60, la + 60)) continue;
+        const [[ax, ay], [bx, by], [x, y]] = [cours[la - 1], cours[la + 1], cours[la]];
+        const pas = Math.hypot(bx - ax, by - ay);
+        let suite = '';
+        for (let t = 0; t < large + 45; t++) { const ici = [x + (bras * t * (by - ay)) / pas, y - (bras * t * (bx - ax)) / pas]; const quoi = eau.surLeSable(...ici) ? 's' : eau.enProfond(...ici) ? 'P' : eau.dansLEau(...ici) ? 'p' : 'h'; if (suite.at(-1) !== quoi) suite += quoi; }
+        dire(suite === (plage ? 'hsp' : 'hp'), `${qui}, île au point ${au} : ${suite}`);
+    }
+    for (const [, au, deCote, long, marge, plage] of bancs) {
+        if (!marge || !dansLeCadre(au - 60, au + 60)) continue;
+        const [[ax, ay], [bx, by], [x, y]] = [cours[au - 1], cours[au + 1], cours[au]];
+        const pas = Math.hypot(bx - ax, by - ay);
+        const [cx, cy] = [x - (deCote * (by - ay)) / pas, y + (deCote * (bx - ax)) / pas];
+        let [sable, contre] = [0, 0];
+        for (let o = 0; o < eau.sable.length; o++) if (eau.sable[o] && Math.hypot(o % largeur - cx, Math.floor(o / largeur) - cy) < long) { sable++; for (const q of [o - 9, o + 9, o - 9 * largeur, o + 9 * largeur]) if (fonds[q] > 0) contre++; }
+        dire(plage ? sable > 80 && contre === 0 : sable === 0, `${qui}, petite île au point ${au} : ${sable} px de sable, dont ${contre} contre l'eau profonde`);
     }
     // l'eau peu profonde longe la rive intérieure du virage, à peu près à la même distance, et le sable de même, au sec, entre l'herbe et elle
     for (const [au, , peu, sable = 0] of plages) {
@@ -278,12 +293,20 @@ function jugerUneRiviere(tirage) {
     }
 }
 PARTIES.tirage = () => {
-    // le même hasard rend la même rivière, un autre une autre ; sur cent, les six sortes passent, et le calme revient de temps en temps, sans jamais dominer
-    const sortes = (graine) => riviereAuHasard({ ...DESCENDUE, graine }).morceaux.map(({ sorte, a, de }) => `${sorte} ${a - de}`).join();
-    dire(sortes(4) === sortes(4) && new Set(Array.from({ length: 20 }, (_, graine) => sortes(graine))).size === 20, 'deux hasards rendent la même rivière, ou un même hasard deux rivières');
-    const toutes = Array.from({ length: 100 }, (_, graine) => riviereAuHasard({ ...DESCENDUE, graine }));
-    const [calmes, total] = [(m) => m.sorte === 'calme', () => true].map((lesquels) => toutes.reduce((s, { morceaux }) => s + morceaux.filter(lesquels).length, 0));
-    dire(calmes / total > 0.2 && calmes / total < 0.45, `${calmes} morceaux calmes sur ${total}`);
+    // le même hasard rend la même rivière, un autre une autre ; les cinq détails passent avant qu'un seul ne revienne ; entre deux, de la rivière calme, sur près des trois quarts de sa longueur
+    const toutes = Array.from({ length: 100 }, (_, graine) => riviereAuHasard({ ...LONGUE, graine }));
+    const sortes = ({ morceaux }) => morceaux.map(({ sorte, a, de }) => `${sorte} ${a - de}`).join();
+    dire(sortes(toutes[4]) === sortes(riviereAuHasard({ ...LONGUE, graine: 4 })) && new Set(toutes.map(sortes)).size === 100, 'deux hasards rendent la même rivière, ou un même hasard deux rivières');
+    const long = (lesquels) => toutes.reduce((s, { morceaux }) => s + morceaux.filter(lesquels).reduce((somme, { de, a }) => somme + a - de, 0), 0);
+    const calme = long(({ sorte }) => sorte === 'calme') / long(() => true);
+    dire(calme > 0.65 && calme < 0.8, `de la rivière calme sur ${(100 * calme).toFixed(0)} % de la longueur`);
+    for (const { morceaux, graine } of toutes) {
+        const details = morceaux.filter(({ sorte }) => sorte !== 'calme');
+        dire(new Set(details.slice(0, 5).map(({ sorte }) => sorte)).size === Math.min(5, details.length) && details.length >= 3, `la rivière ${graine} : ${details.map(({ sorte }) => sorte).join(', ')}`);
+        dire(details.every(({ de }, n) => !n || de - details[n - 1].a >= 700), `la rivière ${graine} : deux détails se suivent de trop près`);
+    }
+    const ileOuPas = toutes.flatMap(({ iles, bancs }) => [...iles.map(({ plage }) => !!plage), ...bancs.filter(([, , , , marge]) => marge).map(([, , , , , plage]) => !!plage)]);
+    dire(ileOuPas.filter((plage) => plage).length > 0.45 * ileOuPas.length && ileOuPas.filter((plage) => plage).length < 0.75 * ileOuPas.length, `${ileOuPas.filter((plage) => plage).length} îles sur ${ileOuPas.length} ont une plage`);
     // elle ne se recoupe pas et ne tourne jamais plus serré qu'elle n'est large
     for (const { cours, graine } of toutes) {
         const angle = (i) => Math.atan2(cours[i + 1][1] - cours[i][1], cours[i + 1][0] - cours[i][0]);
@@ -291,8 +314,8 @@ PARTIES.tirage = () => {
         for (let i = 0; i + 21 < cours.length; i += 10) plusVif = Math.max(plusVif, Math.abs(angle(i + 20) - angle(i)) / 20);
         dire(1 / plusVif > 125 && cours.every(([x], i) => !i || x > cours[i - 1][0]), `la rivière ${graine} : un virage de ${(1 / plusVif).toFixed(0)} px de rayon, ou elle revient en arrière`);
     }
-    // Bowser la descend d'un bout à l'autre, à la nage, et ressort sur la rive
-    const passage = descendre(creerRiviere(riviereAuHasard(DESCENDUE)));
+    // Bowser en descend une rangée, à la nage, et ressort sur la rive
+    const passage = descendre(creerRiviere(rangee(riviereAuHasard(LONGUE), DESCENTE.n)));
     const vus = [];
     for (let t = 0; t <= passage.duree; t += 20) { const { fait } = ouEst(passage, t); if (vus.at(-1) !== fait) vus.push(fait); }
     dire(/^herbe,peu,profond,(peu,)?herbe$/.test(vus.join()) && passage.apres.ou(passage.apres.duree)[0] - passage.avant.ou(0)[0] > 2000, `Bowser descend la rivière par ${vus.join(', ')}`);
@@ -359,7 +382,7 @@ PARTIES.traversees = () => {
     }
     const traversees = [
         ...lesHuits.flatMap(([qui, passages]) => passages.map((passage) => [`${qui}, ${passage.avant.cap(0)}`, passage])),
-        ...dansLeGrandLac(grandLac).map((passage, n) => [`le grand lac, ${n ? 'mario' : 'bowser'}`, passage]), ...lUnDerriereLAutre(riviere).map((passage, n) => [`la rivière, ${n ? 'mario' : 'bowser'}`, passage]), ['le virage', virage], ['le courant', courant], ['la descente', descendre(creerRiviere(riviereAuHasard(DESCENDUE)))],
+        ...dansLeGrandLac(grandLac).map((passage, n) => [`le grand lac, ${n ? 'mario' : 'bowser'}`, passage]), ...lUnDerriereLAutre(riviere).map((passage, n) => [`la rivière, ${n ? 'mario' : 'bowser'}`, passage]), ['le virage', virage], ['le courant', courant], ['la descente', descendre(creerRiviere(rangee(riviereAuHasard(LONGUE), DESCENTE.n)))],
     ];
     for (const [qui, { nageur, eau, avant, nage, apres, nageDe, nageA, duree }] of traversees) {
         const { moments: { quitte, touche, sort, pose }, ou } = nage;

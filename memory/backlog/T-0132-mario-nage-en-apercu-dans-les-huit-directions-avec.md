@@ -21,6 +21,8 @@ Sa nage est l'animation `court` d'`assets/mario`, dans les huit directions (D-02
 
 **Son retour sur le neuvième jet** (D-0223@6861fad2) : il saute « un peu haut en sortant de l'eau », comme Bowser. Fait au dixième (J-2026-12-30-B) : ses pieds passent à 7 px au-dessus de l'eau au lieu de 24.
 
+**Validée** (D-0225@7b3745a8) : « Je valide les lacs et les nages ».
+
 Même page et mêmes règles que T-0131.
 
 ## Fait quand
@@ -31,4 +33,4 @@ Même page et mêmes règles que T-0131.
 - [x] sa nage s'appelle `nage` partout
 - [x] il est moins enfoncé qu'au troisième jet, dans les huit directions, ses mains encore dans l'eau
 - [x] il marche dans l'eau peu profonde et ne nage que dans la profonde
-- [ ] l'humain l'a validé
+- [x] l'humain l'a validé

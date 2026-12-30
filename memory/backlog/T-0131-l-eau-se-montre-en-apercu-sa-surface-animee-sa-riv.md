@@ -19,7 +19,9 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Son croquis**, à garder pour juger la suite : deux fois la même rive, un trait clair qui fait une bosse, et au-dessus, en bleu, la limite du peu profond. Barré de rouge : une cloche haute et étroite, plantée sur le sommet de la bosse, qui retombe presque à pic sur la rive. Coché de vert : une bande qui longe la rive, part de bien avant la bosse et finit bien après, à peu près à la même distance d'elle partout, et la rejoint en pente douce, environ six fois plus longue que haute.
 
-**Son retour sur le dixième jet** (D-0224@1216539a) : des rivières tirées au hasard, qui combinent les détails de A à E, « de la riviere normale de temps en temps », et sans l'endroit de A où l'on traverse sans nager. Fait au onzième (J-2026-12-30-D, ADR-0019) : aperçus 11 et 12. Il n'a rien dit des sauts de sortie ni de D et E refaites.
+**Son retour sur le dixième jet** (D-0224@1216539a) : des rivières tirées au hasard, qui combinent les détails de A à E, « de la riviere normale de temps en temps », et sans l'endroit de A où l'on traverse sans nager. Fait au onzième (J-2026-12-30-D, ADR-0019) : aperçus 11 et 12. Il n'a rien dit alors des sauts de sortie ni de D et E refaites.
+
+**Son retour sur le onzième jet** (D-0225@7b3745a8) : de petites plages à certaines îles, des détails moins serrés ; « Je valide les lacs et les nages, la on regarde juste les formes des rivières ». Fait au douzième (J-2026-12-30-F, ADR-0020) : aperçus 11 à 13. La page ne montre plus que ce qui reste à juger (C-0022@803b3c10).
 
 `apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
@@ -45,4 +47,6 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 - [x] Bowser et Mario sortent de l'eau d'un saut plus bas, dans tous les aperçus
 - [x] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit : toutes, combinées au hasard, ADR-0019
 - [x] une rivière se tire au hasard, combine les détails de A à E, avec de la rivière ordinaire entre eux, et ne se traverse jamais à pied
-- [ ] l'humain l'a validé
+- [x] l'humain a validé les lacs et les nages
+- [x] certaines îles ont une petite plage, et les détails d'une rivière sont espacés comme dans le jeu
+- [ ] l'humain a validé les formes des rivières
