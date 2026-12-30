@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0133 — La boule à pics sur l'eau : trois propositions en aperçu, que l'humain juge
 
-> statut : ouvert · origine : J-2026-12-29-L · besoin : B-0051 · lu : backlog@2dafc3e7
+> statut : fait · origine : J-2026-12-29-L · besoin : B-0051 · lu : backlog@2dafc3e7 · ref : J-2026-12-30-O
 
 « pour la boule, fais moi des propositions de ce que ça donne sur l'eau et je jugerai en conséquence » (D-0210@1ec5d161). La boule est Bowser invincible, roulé en boule à pics quand il prend l'étoile : `boule_a_pics`, dans `assets/bowser`, sept séries.
 
@@ -27,4 +27,4 @@ Au quatrième jet, il n'a encore rien dit de la boule : lui redemander entre 07 
 - [x] la page n'en montre plus que deux, celle qui flotte et celle qui fend l'eau
 - [x] chacune se voit aussi dans un grand lac et dans la rivière, en travers, avec le courant et contre lui
 - [x] l'humain a choisi : elle roule en eau peu profonde et flotte en eau profonde
-- [ ] il a validé l'aperçu qui le montre
+- [x] il a validé l'aperçu qui le montre : D-0228@4ab0c519

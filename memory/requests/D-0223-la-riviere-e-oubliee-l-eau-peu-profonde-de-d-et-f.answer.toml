@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0223-la-riviere-e-oubliee-l-eau-peu-profonde-de-d-et-f.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-30"
+canal = "conversation"
+citation = "E oublie \n\nProblème de D et F est de ne pas assez épouser le virage, j'illustre ça dans la photo \n\nAussi les deux personnages sautent un peu haut en sortant de l'eau\n\n(Tu peux lancer la session suivante)"
+empreinte = "sha256:2dc7df86651a0705609219ad0d3fa14f87cc522142b4f1631fa1eda5fa9e839f"

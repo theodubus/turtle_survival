@@ -1,0 +1,15 @@
+<!-- socle: couche=backlog zone=publique -->
+# T-0135 — Des biomes proposés à l'humain, leurs couleurs, leur paysage et leurs éléments, qu'il choisisse
+
+> statut : ouvert · origine : J-2026-12-30-L · besoin : B-0056 · lu : backlog@37c981c3
+
+Des propositions, avant tout code du jeu, sur une page d'une branche `proto/` (C-0028@de354b41), à l'introduction courte (F-0009@0c9142a8). Pour chaque biome : son sol et ses couleurs, ses éléments, l'eau qu'on y trouve, et ce qu'il pourrait changer à la partie, dit comme une idée. Il a nommé les marécages, et la plage avec la mer ; en proposer d'autres.
+
+Dire aussi ce que chacun demande : calculé comme l'eau, ou des images à créer. Et montrer un passage d'un biome à un autre.
+
+## Fait quand
+
+- [ ] la page montre les marécages, la plage et la mer, et au moins trois autres biomes, chacun à la taille du jeu
+- [ ] un passage de l'un à l'autre s'y voit
+- [ ] un script du dépôt refait la page
+- [ ] l'humain a choisi ceux qu'il garde

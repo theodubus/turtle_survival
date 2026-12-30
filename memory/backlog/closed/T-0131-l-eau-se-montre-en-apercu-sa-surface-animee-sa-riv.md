@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # T-0131 — L'eau se montre en aperçu : sa surface animée, sa rive et ses remous, avec Bowser qui y entre, y nage et en sort
 
-> statut : ouvert · origine : J-2026-12-29-E · besoin : B-0051 · lu : backlog@a7c84806
+> statut : fait · origine : J-2026-12-29-E · besoin : B-0051 · lu : backlog@a7c84806 · ref : J-2026-12-30-O
 
 Un aperçu, avant tout code du jeu : une surface qui s'anime et se répète sans couture, une rive qui va avec l'herbe d'`assets/ground.jpeg` et son écume, l'éclaboussure à l'entrée et à la sortie, les remous autour de ce qui nage. Bowser y entre, y nage et en sort, dans les huit directions (`nage_entre_et_sort`), au rythme validé. Calculée ou en images, l'agent choisit et l'écrit en décision.
 
@@ -13,14 +13,23 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Une rivière de plus** (D-0221@c3be93ec), avec un croquis : « utilise les certains bords de tournant pour faire du peu profond (et profond ailleurs) », « avec ou sans sable dans le tournant avant l'eau peu profonde puis profonde ». Fait (J-2026-12-29-AG) : G, sans sable, et H, avec, dans l'aperçu 11 ; H en taille réelle dans le 12.
 
-**Ses retours sur le huitième jet** (D-0222@f3e97625), **faits au neuvième** (J-2026-12-29-AK) ; les lettres sont celles du huitième :
+**Ses retours sur le huitième jet** (D-0222@f3e97625), faits au neuvième (J-2026-12-29-AK) : 03 et 04 synchronisés ; B, D et E retirées, C étendue, la plage de H refaite, et une rivière aux virages plus doux.
 
-- « 3 : ne sont pas sync », « 4 : non plus » : les huit directions ne sautent pas au même instant. Mesuré : Bowser quitte le sol entre 880 et 1 470 ms selon la direction, Mario entre 790 et 1 370, parce que chacun marche plus ou moins longtemps avant l'eau profonde (`parLeMilieu`, `nageDe`). La nage dure pareil pour toutes : que chacun parte de façon à sauter au même instant, et ils sortiront ensemble ; `verifier.mjs` le contrôle ;
-- « Rivieres : oublie les variantes B, D, et E » : elles s'enlèvent, avec les réglages qu'elles seules lisent (`fosses` pour E). Les lettres se suivent alors, comme les numéros (C-0021@ef0ae50d) ; la page dit l'ancienne lettre de chacune. Il n'a rien dit de A, F ni G : ni gardées ni écartées, à lui redemander ;
-- « C : j'aime bien l'idee, on peut etendre le concept » : un peu plus large, des poches peu profondes de formes différentes (elles sont toutes des ellipses, `bancs`), et « de temps en temps » de petites îles. Elles ne sont pas `ile`, qui partage la rivière en deux bras : une poche dont le milieu sort de l'eau, comme le haut-fond autour de l'île du grand lac ;
-- « H : la position du sable fait pas naturel, soit trop loin soit il faudrait tester sur une riviere moins courbée » : montrer les deux, le sable moins avancé dans la rivière et moins remonté sur les côtés du virage, et la même plage sur une rivière moins courbée. L'agent lit « trop loin » comme trop avancé dans l'eau ; le dire dans la note, qu'il corrige.
+**Ses retours sur le neuvième jet** (D-0223@6861fad2), avec un croquis, faits au dixième (J-2026-12-30-B) : E retirée, F devient E, les aperçus 13 et 14 deviennent 12 et 13 ; l'eau peu profonde de D et E longe la rive du virage au lieu de la coiffer ; les sauts de sortie sont plus bas, pas ceux de l'entrée.
 
-`apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
+**Son croquis**, à garder pour juger la suite : deux fois la même rive, un trait clair qui fait une bosse, et au-dessus, en bleu, la limite du peu profond. Barré de rouge : une cloche haute et étroite, plantée sur le sommet de la bosse, qui retombe presque à pic sur la rive. Coché de vert : une bande qui longe la rive, part de bien avant la bosse et finit bien après, à peu près à la même distance d'elle partout, et la rejoint en pente douce, environ six fois plus longue que haute.
+
+**Son retour sur le dixième jet** (D-0224@1216539a) : des rivières tirées au hasard, qui combinent les détails de A à E, « de la riviere normale de temps en temps », et sans l'endroit de A où l'on traverse sans nager. Fait au onzième (J-2026-12-30-D, ADR-0019) : aperçus 11 et 12. Il n'a rien dit alors des sauts de sortie ni de D et E refaites.
+
+**Son retour sur le onzième jet** (D-0225@7b3745a8) : de petites plages à certaines îles, des détails moins serrés ; « Je valide les lacs et les nages, la on regarde juste les formes des rivières ». Fait au douzième (J-2026-12-30-F, ADR-0020) : aperçus 11 à 13. La page ne montre plus que ce qui reste à juger (C-0022@803b3c10).
+
+**Son retour sur le douzième jet** (D-0226@789b8a23) : une rivière « très "soit tout soit rien" », un seul détail à la fois, l'île aux deux bras à rendre plus naturelle, et le poids de l'eau pour le processeur. Fait au treizième (J-2026-12-30-H, ADR-0021, ADR-0022) : aperçus 11 à 13.
+
+**Son retour sur le treizième jet** (D-0227@74e927a0) : « Les rendus sont beaucoup mieux », et deux doutes. Les îles vont-elles avec les plages : non, mesuré, le hasard des exemples. Les élargissements avec les poches peu profondes : presque, et c'est séparé au quatorzième (J-2026-12-30-J), aperçus 11 à 13.
+
+**Validées** (D-0228@4ab0c519) : « Je valide les formes des rivières et la boule à pics ». Relue ensuite, une seule fois (C-0032@a69cf124, J-2026-12-30-O).
+
+`apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en deux minutes environ quand tout est refait . Les vérifications sont dans `tests/eau.test.js` et ses quatre voisins, `tests/eau-lacs.test.js`, `tests/eau-traversees.test.js`, `tests/eau-rivieres.test.js` et `tests/eau-tirage.test.js`.
 
 ## Fait quand
 
@@ -40,5 +49,13 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 - [x] une rivière a du peu profond à l'intérieur de certains virages et du profond ailleurs, sans sable et avec
 - [x] les huit directions sautent et ressortent ensemble, dans les aperçus 03 et 04
 - [x] B, D et E n'y sont plus ; C est plus large, ses poches ont des formes différentes, et de petites îles s'y voient ; la plage de H est refaite, et se voit aussi sur une rivière moins courbée
-- [ ] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit
-- [ ] l'humain l'a validé
+- [x] E n'y est plus ; dans D et F, l'eau peu profonde et le sable longent la rive du virage, comme sur son croquis coché
+- [x] Bowser et Mario sortent de l'eau d'un saut plus bas, dans tous les aperçus
+- [x] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit : toutes, combinées au hasard, ADR-0019
+- [x] une rivière se tire au hasard, combine les détails de A à E, avec de la rivière ordinaire entre eux, et ne se traverse jamais à pied
+- [x] l'humain a validé les lacs et les nages
+- [x] certaines îles ont une petite plage, et les détails d'une rivière sont espacés comme dans le jeu
+- [x] une rivière n'est plus « soit tout soit rien » : ses détails ont toutes les forces, plusieurs se mêlent, et l'île aux deux bras est plus naturelle
+- [x] le coût de l'eau pour le processeur est mesuré, et dit à l'humain
+- [x] une rivière s'élargit avec de grandes poches peu profondes ou sans elles, et en a aussi sans s'élargir
+- [x] l'humain a validé les formes des rivières

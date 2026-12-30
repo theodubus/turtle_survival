@@ -21,13 +21,12 @@ APERCUS = {
     "05-riviere": ("virage", ("bowser",), 1, "Une rivière, au même écran : Bowser y entre par la plage, et le courant l'emporte dans le chenal"),
     "06-formes": ("formes", ("bowser",), 1, "Des lacs de formes différentes, au même écran, et là où chacun est profond"),
     "07-courant": ("courant", ("bowser",), 1, "Bowser nage contre le courant, avec lui, puis en travers"),
-    "08-gue": ("gue", ("bowser", "mario"), 1, "La même rivière, passée deux fois par Bowser, puis Mario : à la nage dans le chenal, à pied au gué"),
+    "08-traversee": ("traversee", ("bowser", "mario"), 1, "La même rivière, traversée à la nage par Bowser, puis Mario"),
     "09-boule-lac": ("boule-lac", ("bowser",), 1, "La boule à pics dans le grand lac : elle roule dans l'anse et flotte au large"),
-    "10-boule-riviere": ("boule-riviere", ("bowser",), 1, "La boule à pics dans la rivière : elle flotte dans le chenal et roule au gué"),
-    "11-rivieres": ("rivieres", ("bowser",), 1, "À choisir : six rivières, chacune à l'écran du jeu, en réduction"),
-    "12-sable": ("sable", ("bowser",), 1, "La rivière E en taille réelle : moins de sable, au creux des mêmes virages"),
-    "13-sable-doux": ("sable-doux", ("bowser",), 1, "La rivière F en taille réelle : la plage sur une rivière moins courbée"),
-    "14-bancs": ("bancs", ("bowser",), 1, "La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc"),
+    "10-boule-riviere": ("boule-riviere", ("bowser",), 1, "La boule à pics dans la rivière : elle roule au bord et flotte dans le chenal"),
+    "11-rivieres": ("longue", ("bowser",), 1, "Une rivière tirée au hasard, douze écrans de long, à lire rangée après rangée, réduite au tiers"),
+    "12-iles": ("iles", ("bowser",), 1, "Trois îles, en taille réelle : le petit bras tout clair, en partie profond, puis surtout profond"),
+    "13-descente": ("descente", ("bowser",), 1, "En taille réelle, Bowser descend sa deuxième rangée, écran après écran"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -107,35 +106,29 @@ def dessiner(chemin, scene, personnages, k, titre):
 
 
 def ecrire_page(sortie):
-    """La page que l'on donne à l'humain : une introduction courte (F-0009), puis chaque aperçu."""
+    """README.md, vide d'aperçus depuis que l'humain les a tous validés (C-0022, D-0225, D-0228), et explications.md, à côté : une introduction courte (F-0009), puis chaque aperçu et sa note."""
     with open(os.path.join(sortie, "README.md"), "w") as f:
-        f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu. Claire, on y a pied ; sombre, on y nage. À choisir : la rivière, dans l'aperçu 11.\n\n")
-        for nom, note in NOTES.items():
-            f.write(f"## {nom[:2]} — {APERCUS[nom][3]}\n\n![{APERCUS[nom][3]}]({nom}.gif)\n\n{note}\n\n")
+        f.write("# Aperçus de l'eau\n\nPlus rien à retravailler : les treize sont validés. L'eau, elle, n'est pas encore dans le jeu. Chacun, avec sa note : [les explications](explications.md).\n")
+    with open(os.path.join(sortie, "explications.md"), "w") as f:
+        f.write("# Aperçus de l'eau : les explications\n\nTous sont validés, et ne sont donc plus sur [la page de l'eau](README.md). L'eau est calculée, sans image ; claire, on y a pied, sombre, on y nage. `apercus.py`, à côté, les refait tous.\n\n")
+        f.write("\n".join(f"## {nom[:2]} — {titre}\n\n![{titre}]({nom}.gif)\n\n{NOTES[nom]}\n" for nom, (*_, titre) in APERCUS.items()))
 
 
 NOTES = {
-    "01-surface": "C'est le même motif des deux côtés, plus sombre et plus calme dans la profonde. Il recommence tous les 256 px et toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
-    "02-lac": "Le lac a une forme nouvelle. À gauche, une anse en pente douce, où l'on a pied longtemps, et une petite île entourée d'eau claire ; à droite, le large, et une rive raide où l'eau devient profonde tout de suite. Mario suit la même règle que Bowser.",
-    "03-bowser-nage": "Les huit directions sont synchronisées : tous partent, sautent, ressortent et s'arrêtent au même instant. Avant, ils sautaient avec jusqu'à 0,6 seconde d'écart.",
-    "04-mario-nage": "Synchronisés de même. Ni les sauts ni la nage n'ont changé.",
-    "05-riviere": "C'est la rivière A de l'aperçu 11 : le même tracé, mais profond sur 61 % de sa surface, au lieu de 39 %. Il reste une plage à l'intérieur de chaque virage, et un gué à droite. "
-                  "Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.",
+    "01-surface": "C'est le même motif des deux côtés, plus sombre et plus calme dans la profonde. Il recommence tous les 256 px et toutes les 3,2 secondes, sans bord entre deux motifs ni saut quand il recommence.",
+    "02-lac": "À gauche, une anse en pente douce, où l'on a pied longtemps, et une petite île entourée d'eau claire ; à droite, le large, et une rive raide où l'eau devient profonde tout de suite. Mario suit la même règle que Bowser.",
+    "03-bowser-nage": "Il marche où il a pied, saute dans la profonde, y nage, et en ressort d'un saut plus bas que celui de l'entrée : ses pieds passent à 4 px au-dessus de l'eau.",
+    "04-mario-nage": "De même ; en sortant, ses pieds passent à 7 px au-dessus de l'eau.",
+    "05-riviere": "Profonde d'un bout à l'autre. Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.",
     "06-formes": "Un petit lac sans eau profonde, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. L'eau reste basse au fond des anses, au bout des bras, dans les passages étroits et autour de l'île. Bowser donne l'échelle.",
-    "07-courant": "Dans le chenal, le courant et la nage s'ajoutent, comme avant : contre lui, Bowser fait du sur-place ; avec lui, il va presque deux fois plus vite. Dès qu'il a pied, le courant ne l'emporte plus.",
-    "08-gue": "À gauche, le chenal se nage, et le courant déporte celui qui le traverse ; à droite, au gué, on passe à pied.",
+    "07-courant": "Dans le chenal, le courant et la nage s'ajoutent : contre lui, Bowser fait du sur-place ; avec lui, il va presque deux fois plus vite. Dès qu'il a pied, le courant ne l'emporte plus.",
+    "08-traversee": "Le courant déporte celui qui traverse. Aucun endroit ne se passe à pied.",
     "09-boule-lac": "Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vague devant elle ; au large, elle flotte et va deux fois moins vite.",
-    "10-boule-riviere": "Dans le chenal, elle flotte, et le courant l'emporte dans le virage ; au gué, elle roule de nouveau et sort. Au retour, elle passe le gué tout droit, puis le chenal, qui la déporte.",
-    "11-rivieres": "Les anciennes B, D et E sont parties ; les lettres se suivent de nouveau. Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.\n\n"
-                   "- **A**, qui ne change pas, 61 % de profond : le tracé des aperçus 05, 07, 08 et 10.\n"
-                   "- **B**, avant C, 76 % : près d'un quart plus large ; cinq bancs, tous de formes différentes, dont deux portent une petite île. L'aperçu 14 la montre de près.\n"
-                   "- **C**, avant F, qui ne change pas, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.\n"
-                   "- **D**, avant G, qui ne change pas, 72 % : de l'eau peu profonde à l'intérieur de certains virages, sans sable.\n"
-                   "- **E**, avant H, 73 % : le même tracé, avec moins de sable. L'aperçu 12 la montre de près.\n"
-                   "- **F**, nouvelle, 71 % : des virages plus doux, avec une vraie plage. L'aperçu 13 la montre de près.",
-    "12-sable": "J'ai compris « trop loin » comme « trop avancé dans l'eau » : le sable avance de 32 px au lieu de 52, et ne remonte plus sur les côtés du virage. Si tu voulais dire autre chose, dis-le-moi.",
-    "13-sable-doux": "Le sable a presque la même largeur qu'avant, mais le virage est plus rond : la plage s'étale le long de la rive au lieu de coiffer une pointe.",
-    "14-bancs": "Il part de la rive et nage contre le courant jusqu'à l'île, la passe à pied, repart à la nage et reprend pied sur un banc, au milieu du fleuve. L'eau reste claire tout autour des îles.",
+    "10-boule-riviere": "Dans le chenal, elle flotte, et le courant l'emporte dans le virage, jusqu'à l'autre rive. Au retour, elle passe le chenal deux fois, et il la déporte.",
+    "11-rivieres": "Chaque rangée fait trois écrans, et la suivante la prolonge. Chaque détail est plus ou moins marqué, plusieurs se mêlent au même endroit, et entre les endroits forts, il en reste de petites traces, un peu d'eau claire, un petit banc, une anse. "
+                   "Un endroit marqué revient tous les deux écrans à peu près. Elle s'élargit sans grande poche peu profonde (rangée 1), ou a des poches sans s'élargir (rangée 4), ou les deux ensemble, ailleurs. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.",
+    "12-iles": "L'île est ronde là où le courant arrive, effilée derrière, avec une langue d'eau claire dans sa traîne, et quelquefois un îlot. La rivière s'ouvre peu à peu autour d'elle. Le petit bras est plus ou moins clair, selon l'île et selon l'endroit.",
+    "13-descente": "À la vitesse de la nage : une petite île, une plage de sable, des bancs, des virages. L'image change quand il passe d'un écran à l'autre ; dans le jeu, elle le suivrait.",
 }
 
 

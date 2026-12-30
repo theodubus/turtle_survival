@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0017 — L'eau se calcule au pixel, dans eau.js, sans image : surface, lacs, rivière et courant ; un nageur garde ses poses et s'y enfonce selon sa direction ; elle remplace ADR-0016
 
-> statut : proposée · date : 2026-12-29 · lu : decisions@32d8df64
+> statut : acceptée · date : 2026-12-29 · lu : decisions@32d8df64
 
 ## Contexte
 
