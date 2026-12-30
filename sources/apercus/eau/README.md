@@ -6,19 +6,19 @@ L'eau est calculée, sans image. Rien n'est encore dans le jeu. Les lacs et les 
 
 ![Une rivière tirée au hasard, douze écrans de long, à lire rangée après rangée, réduite au tiers](11-rivieres.gif)
 
-C'est l'écartement proposé pour le jeu : un détail tous les deux écrans à peu près, et de la rivière ordinaire entre eux, sur près des trois quarts de sa longueur. Chaque rangée fait trois écrans, et la suivante la prolonge. Dans l'ordre : un élargissement avec trois bancs et deux petites îles ; un chenal contre une rive ; une longue île ; de l'eau peu profonde le long d'un virage ; une plage de sable. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.
+Chaque rangée fait trois écrans, et la suivante la prolonge. Plus rien n'y est tout ou rien : chaque détail est plus ou moins marqué, plusieurs se mêlent au même endroit, et entre les endroits forts, il en reste de petites traces, un peu d'eau claire, un petit banc, une anse. Un endroit marqué revient tous les deux écrans à peu près, comme avant. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.
 
-## 12 — Ses îles, en taille réelle : deux petites et une longue, avec leurs plages
+## 12 — Trois îles, en taille réelle : le petit bras tout clair, en partie profond, puis surtout profond
 
-![Ses îles, en taille réelle : deux petites et une longue, avec leurs plages](12-iles.gif)
+![Trois îles, en taille réelle : le petit bras tout clair, en partie profond, puis surtout profond](12-iles.gif)
 
-Six îles sur dix à peu près ont une plage, d'un seul côté : une longue île du côté où l'on a pied, une petite n'importe où. Les autres gardent leur bord d'herbe.
+L'île est ronde là où le courant arrive, effilée derrière, avec une langue d'eau claire dans sa traîne, et quelquefois un îlot. La rivière s'ouvre peu à peu autour d'elle. Le petit bras n'est plus toujours clair d'un bout à l'autre : il l'est plus ou moins, selon l'île et selon l'endroit.
 
 ## 13 — En taille réelle, Bowser descend sa deuxième rangée, écran après écran
 
 ![En taille réelle, Bowser descend sa deuxième rangée, écran après écran](13-descente.gif)
 
-Pour sentir l'écartement à la vitesse de la nage : un chenal, de la rivière ordinaire, puis la longue île. L'image change quand il passe d'un écran à l'autre ; dans le jeu, elle le suivrait.
+Pour juger à la vitesse de la nage : une petite île, une plage de sable, des bancs, des virages. L'image change quand il passe d'un écran à l'autre ; dans le jeu, elle le suivrait.
 
 ## 09 — La boule à pics dans le grand lac : elle roule dans l'anse et flotte au large
 
