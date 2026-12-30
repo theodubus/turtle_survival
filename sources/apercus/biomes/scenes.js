@@ -1,17 +1,20 @@
-// Les scènes des aperçus des biomes (T-0135) et des bouts d'une rivière (T-0136), à l'écran du jeu : un sol de sols.js, ce qui s'y dresse, de decors.js, son eau, d'eaux.js et d'eau.js, et Bowser, d'assets/, qui y fait sa ronde.
-// Tout recommence au bout de TOUR_COMPLET ms, Bowser compris. Le filmeur de l'eau les ouvre, comme les siennes.
+// Les scènes des aperçus des biomes (T-0135) et des bouts d'une rivière (T-0136), à l'écran du jeu : un sol de sols.js, ce qui s'y dresse, de decors.js, son eau, d'eaux.js et d'eau.js, et Bowser, d'assets/, qui y fait sa ronde, deux Mario derrière lui.
+// Tout y recommence au bout de TOUR_COMPLET ms, Bowser compris. Puis les interactions, une scène par élément, que joue regles.js, et la prairie, avec un lac et l'étoile. Le filmeur de l'eau les ouvre, comme les siennes.
 import { chargerPersonnage, dessinerAnimation, poseA } from '../../../animations.js';
-import { dessinerGeyser, dessinerTrou, hasard } from '../../../flammes.js';
-import { ANNEAU, COURANT, TEINTES, anneauA, creerRiviere, meandre } from '../eau/eau.js';
+import { hasard } from '../../../flammes.js';
+import { ANNEAU, TEINTES, anneauA, creerLacDe, creerRiviere, meandre } from '../eau/eau.js';
+import * as nage from '../eau/scenes.js';
 import * as decors from './decors.js';
 import { OMBRE, TOUR, balancements, bruit, changerSous, enAplats, enMemoire, lisse, pastille, pinceauDe, poserTampon, reste, rvb, tirages, toile } from './dessin.js';
-import { COULEURS, TEINTES_DE_GLACE, TOUR_COMPLET, choisir, creerGlace, creerMer, distanceA, eauDe, eauMelee, enImage, etendue, fendre, tremper } from './eaux.js';
+import { COULEURS, TEINTES_DE_GLACE, TOUR_COMPLET, choisir, creerGlace, creerMer, distanceA, eauDe, eauMelee, enImage, etendue, tremper } from './eaux.js';
+import { PLAT, REGLES, dessinerEnfonce, dessinerMoment, jouer } from './regles.js';
 import { TEINTES_DU_SOL, creerSol } from './sols.js';
 
 export const ECRAN = [1000, 600]; // le plus grand canvas du jeu, sur un ordinateur (canvas.js)
 const [LARGE, HAUTE] = ECRAN;
 const SOL = 0.8;  // l'échelle du sol de la prairie dans le jeu
 const PAS = 80;   // ms par image
+const PAPIER = '#ece8de'; // le fond de la page, d'apercus.py
 // Le sol du jeu, presque une photo, ramené à ses teintes principales, comme les autres sols : l'œil n'y voit pas de différence, et les couleurs d'un GIF suffisent à tout le reste
 const PRAIRIE = ['#5f7a04', '#6a8803', '#709903', '#80ac06', '#94b808', '#b1d118', '#c8de3c', '#7a9d15', '#a0ba32', '#7b8944', '#9ba65f', '#b5be74', '#cfd49a', '#62741f'];
 
@@ -20,9 +23,9 @@ const surTout = (largeur, hauteur, f) => Uint8Array.from({ length: largeur * hau
 
 // --- Bowser ---
 const CAPS = ['d', 'bd', 'b', 'bg', 'g', 'hg', 'h', 'hd'];
-// Une ronde : une courbe fermée, de la forme de celle qui passe par ces points, agrandie ou réduite autour de son milieu pour qu'à l'allure du jeu il la boucle en TOUR_COMPLET ms ; ou(t), et cap(t), l'une des huit directions.
+// Une ronde : une courbe fermée, de la forme de celle qui passe par ces points, agrandie ou réduite autour de son milieu pour qu'à l'allure du jeu il la boucle en TOUR_COMPLET ms ; ou(t), et cap(t), l'une des huit directions. allureEn(x, y) : la part de son allure qu'il garde là.
 const ALLURE = 75; // px par seconde : celle du joueur dans le jeu, sur un ordinateur (settings.js)
-export function ronde(points) {
+export function ronde(points, allureEn = () => 1) {
     const duree = TOUR_COMPLET;
     const n = points.length;
     const passe = points.flatMap((_, k) => Array.from({ length: 40 }, (_v, i) => {
@@ -30,12 +33,14 @@ export function ronde(points) {
         const [p0, p1, p2, p3] = [-1, 0, 1, 2].map((d) => points[(k + d + n) % n]);
         return [0, 1].map((a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * u + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * u * u + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * u ** 3));
     }));
-    const tour = passe.reduce((s, [x, y], k) => s + Math.hypot(passe[(k + 1) % passe.length][0] - x, passe[(k + 1) % passe.length][1] - y), 0);
     const [mx, my] = [0, 1].map((a) => passe.reduce((s, p) => s + p[a], 0) / passe.length);
-    const taille = (ALLURE * duree) / 1000 / tour;
-    const fins = passe.map(([x, y]) => [mx + (x - mx) * taille, my + (y - my) * taille]);
-    const longs = [0];
-    fins.forEach(([x, y], k) => { const [qx, qy] = fins[(k + 1) % fins.length]; longs.push(longs[k] + Math.hypot(qx - x, qy - y)); });
+    let [fins, longs] = [passe, []]; // longs : ce qu'il a déjà fait, en px à pleine allure
+    for (let essai = 0; essai < 12; essai++) {
+        longs = [0];
+        fins.forEach(([x, y], k) => { const [qx, qy] = fins[(k + 1) % fins.length]; longs.push(longs[k] + Math.hypot(qx - x, qy - y) / allureEn(x, y)); });
+        const taille = (ALLURE * duree) / 1000 / longs.at(-1);
+        if (essai < 11) fins = fins.map(([x, y]) => [mx + (x - mx) * taille, my + (y - my) * taille]);
+    }
     const total = longs.at(-1);
     const ou = (t) => {
         const s = reste(t / duree, 1) * total;
@@ -55,12 +60,15 @@ function vueDe(qui, nom, serie, temps) {
     dessinerAnimation(pinceau, qui, nom, { serie, temps, x: -p.x, y: -p.y });
     return { x: p.x, y: p.y, largeur: p.largeur, hauteur: p.hauteur, pixels: pinceau.getImageData(0, 0, p.largeur, p.hauteur).data };
 }
-// Bowser sur sa ronde. enfonce(x, y, t) : de combien il est dans l'eau, px ; mouille(x, y) : là où il y en a ; couleurs : celles de cette eau.
-function dessinerBowser(ctx, qui, trajet, t, { enfonce = () => 0, mouille = () => true, couleurs, allure = 1 } = {}) {
+// Bowser sur sa ronde, ou un Mario, s'il est petit. enfonce(x, y, t) : de combien il est dans l'eau, px ; mouille(x, y) : là où il y en a ; couleurs : celles de cette eau ; solEn(x, y) : le genre du sol, de regles.js.
+function dessinerBowser(ctx, qui, trajet, t, { enfonce = () => 0, mouille = () => true, couleurs, solEn = () => null, allure = 1, petit = false } = {}) {
     const [x, y] = trajet.ou(t).map(Math.round);
-    const vue = vueDe(qui, 'marche', trajet.cap(t), t * allure);
-    const e = Math.round(enfonce(x, y, t));
-    const vu = e > 0 ? tremper(vue, { x: vue.x, y: vue.y, ligne: e, large: 31, temps: t, dansLEau: (px, py) => mouille(x + px, y + e + py) }, couleurs) : vue;
+    const genre = solEn(x, y);
+    const cap = trajet.cap(genre === 'glace' ? t + 420 : t); // sur la glace, il regarde où il veut aller, et y va plus tard
+    if (REGLES[genre]?.enfonce) { dessinerEnfonce(ctx, qui, petit ? 'mario' : 'bowser', genre, { x, y, cap, marche: t * allure }); return; }
+    const vue = vueDe(qui, 'marche', cap, t * allure);
+    const e = Math.round(enfonce(x, y, t) * (petit ? 0.7 : 1));
+    const vu = e > 0 ? tremper(vue, { x: vue.x, y: vue.y, ligne: e, large: petit ? 13 : 31, temps: t, dansLEau: (px, py) => mouille(x + px, y + e + py) }, couleurs) : vue;
     ctx.drawImage(enImage(vu), x + vue.x, y + e + vue.y);
 }
 // Les ronds qu'il laisse dans l'eau à chaque pas.
@@ -161,6 +169,8 @@ function monter({ sol, choses = [], acteurs = [], aPlat = () => {}, dessus = () 
     } };
 }
 const bowserSur = (qui, trajet, options) => ({ yDe: (t) => trajet.ou(t)[1], dessiner: (ctx, t) => dessinerBowser(ctx, qui, trajet, t, options) });
+// Bowser sur sa ronde, et deux Mario qui le suivent.
+const cortege = ({ bowser, mario }, trajet, options) => [bowserSur(bowser, trajet, options), ...[1300, 1840].map((retard) => bowserSur(mario, { ou: (t) => trajet.ou(t - retard), cap: (t) => trajet.cap(t - retard) }, { ...options, petit: true }))];
 // Une forme faite de ronds aplatis qui se fondent, au bord cabossé : moins que 0 dedans, px.
 function ronds(liste, graine, { plat = 0.72, bosses = 13 } = {}) {
     const [gros, fin] = [bruit(graine, 75), bruit(graine + 1, 19)];
@@ -187,17 +197,6 @@ function courbe(passe) {
     }
     return cours;
 }
-// L'écume autour d'un rocher que la mer entoure : un anneau blanc qui respire, un autre plus pâle et troué au-dehors.
-function ecumeAutour(ctx, t, x, y, rx, ry) {
-    const u = (2 * t) / TOUR_COMPLET;
-    for (let k = 0; k < 90; k++) {
-        const a = (k / 90) * TOUR;
-        const r = 1 + 0.05 * Math.sin(3 * a + 1) + 0.05 * Math.sin(5 * a - u * TOUR);
-        const dehors = r + 0.16 + 0.07 * Math.sin(u * TOUR);
-        if (Math.sin(4 * a + 2) + 0.7 * Math.sin(9 * a + u * TOUR) > -0.35) pastille(ctx, x + rx * dehors * Math.cos(a), y + ry * dehors * Math.sin(a), 2, 1.4, '#b4ffff');
-        pastille(ctx, x + rx * r * Math.cos(a), y + ry * r * Math.sin(a), 3.4 + Math.sin(7 * a), 2.6, '#ffffff');
-    }
-}
 // L'eau qui bouillonne en sortant d'un rocher : des bulles blanches qui naissent sur `large` px et s'en vont sur `loin` px.
 function bouillon(ctx, t, x, y, large, loin) {
     for (let k = 0; k < 26; k++) {
@@ -218,46 +217,153 @@ export const LIMITES = (() => {
         plaqueEn: (x, y) => (y < 350 ? 166 - (350 - y) : y < 700 ? 430 - (y - 350) : -260) + 130 * p1(x, y) + 30 * p2(x, y) };
 })();
 
+// Le genre du sol là où il a l'une de ces teintes, celles de `marais` : la vase, par exemple. À lire avant d'y poser des ombres.
+function genreDuSol(sol, genre, noms) {
+    const memoire = new Uint32Array(pinceauDe(sol).getImageData(0, 0, sol.width, sol.height).data.buffer);
+    const [large, teintes] = [sol.width, new Set(noms.map((nom) => enMemoire(rvb(TEINTES_DU_SOL.marais[nom]))))];
+    return (x, y) => (teintes.has(memoire[Math.round(y) * large + Math.round(x)]) && x >= 0 && x < large ? genre : null);
+}
+// Un lac gelé, là où lac(x, y) est moins que 0 : son image, et dedans(x, y).
+function gelerDans(l, h, lac, graine) {
+    const gele = surTout(l, h, (x, y) => (lac(x, y) < 0 ? 1 : 0));
+    const loin = distanceA(gele.map((g) => 1 - g), l, h);
+    const glace = creerGlace({ largeur: l, hauteur: h, dedans: gele, loin, graine });
+    // la neige, plus haute que la glace : son ombre bleue sous la rive du haut
+    changerSous(glace, surTout(l, h, (x, y, o) => { if (gele[o]) for (let k = 1; k <= 7; k++) if (o - k * l >= 0 && !gele[o - k * l]) return 1; return 0; }), () => rvb(TEINTES_DU_SOL.neige.trait));
+    return { glace, dedans: (x, y) => { const [i, j] = [Math.round(x), Math.round(y)]; return i >= 0 && j >= 0 && i < l && j < h && loin[j * l + i] > 3; } };
+}
+
+// --- les interactions ---
+export const CASE = [497, 270]; // px : une case, sous la place de son titre, qu'apercus.py écrit
+export const TITRE = 30;
+const DUREE = 11200; // ms
+const MILIEU = [250, 208];
+const VASE = [312, 942]; // le coin du sol du marécage où une plaque de vase tient au milieu de la case
+// Qui fait quoi, dans chaque case. Un sol n'a rien à contourner : chacun le traverse. Sur la glace, on tourne, pour voir où l'on finit.
+const [GAUCHE, DROITE] = [-34, CASE[0] + 40];
+const ECARTS = [[0, -20], [-14, 20], [-34, 0]]; // où chaque Mario vise, à côté de Bowser : ils ne se cachent pas l'un l'autre
+const PASSAGES = {
+    debout: [
+        [{ qui: 'bowser', chemin: [[GAUCHE, 206], [DROITE, 209]] }],
+        [{ qui: 'bowser', forme: 'boule', depart: 900, chemin: [[GAUCHE, 209], [DROITE, 209], [DROITE, 222], [GAUCHE, 222]] }],
+        [{ qui: 'bowser', chemin: [[GAUCHE, 211], [140, 211], { souffle: 'd' }, [DROITE, 211]] }],
+        [{ qui: 'bowser', chemin: [[60, 211], [DROITE + 60, 203]] }, ...[[-8, 183], [-30, 232], [-56, 207]].map((ou, k) => ({ qui: 'mario', suit: 0, ecart: ECARTS[k], chemin: [ou] }))],
+    ],
+    sol: [
+        [{ qui: 'bowser', chemin: [[GAUCHE, 160], [DROITE, 160]] }],
+        [{ qui: 'bowser', forme: 'boule', depart: 900, chemin: [[GAUCHE, 150], [DROITE, 150], [DROITE, 190], [GAUCHE, 190]] }],
+        [{ qui: 'bowser', chemin: [[GAUCHE, 160], [84, 160], { souffle: 'd' }, [GAUCHE, 160]] }],
+        [{ qui: 'bowser', chemin: [[90, 160], [DROITE + 60, 160]] }, ...[[-8, 130], [-30, 196], [-56, 160]].map((ou, k) => ({ qui: 'mario', suit: 0, ecart: ECARTS[k], chemin: [ou] }))],
+    ],
+};
+// la vase les retarde : ils partent de plus près, pour être sortis à la fin
+PASSAGES.vase = [...PASSAGES.sol.slice(0, 3), [{ qui: 'bowser', chemin: [[172, 160], [DROITE + 60, 160]] }, ...[[100, 134], [78, 192], [58, 160]].map((ou, k) => ({ qui: 'mario', suit: 0, ecart: ECARTS[k], chemin: [ou] }))]];
+PASSAGES.glace = [
+    [{ qui: 'bowser', chemin: [[GAUCHE, 100], { vers: 'd', ms: 3000 }, { vers: 'b', ms: 1500 }, { vers: 'd', ms: 9000 }] }],
+    [{ qui: 'bowser', forme: 'boule', depart: 900, chemin: [[GAUCHE, 90], { vers: 'd', ms: 950 }, { vers: 'b', ms: 720 }, { vers: 'd', ms: 5000 }] }],
+    PASSAGES.sol[2],
+    [{ qui: 'bowser', chemin: [[70, 96], { vers: 'd', ms: 1900 }, { vers: 'b', ms: 1500 }, { vers: 'd', ms: 9000 }] }, ...PASSAGES.sol[3].slice(1).map((a, k) => ({ ...a, chemin: [[[-8, 90], [-30, 120], [-56, 100]][k]] }))],
+];
+// Les quatre cases d'un élément. lieu(k) : ce qu'il y a dans la k-ième, { sol, vue, rayon, teinte : de son ombre, autres : où d'autres sont, depuis le premier, solEn, aPlat }.
+function quatreCases(qui, genre, lieu) {
+    const [l, h] = CASE;
+    let premier;
+    const cases = [0, 1, 2, 3].map((k) => {
+        const { sol, vue, rayon, teinte, autres = [], solEn, aPlat } = (premier && genre !== 'arbre' ? premier : (premier = lieu(k)));
+        const elements = vue ? [[0, 0], ...autres].map(([dx, dy]) => ({ genre, vue, rayon, x: MILIEU[0] + dx, y: MILIEU[1] + dy })) : [];
+        const ombre = etaler(sol, 0, 0, l, h);
+        ombrer(ombre, elements, teinte);
+        return { elements, sols: [sol, ombre], aPlat, images: jouer({ elements, solEn, acteurs: (PASSAGES[genre] ?? PASSAGES[vue ? 'debout' : 'sol'])[k], duree: DUREE, pas: PAS }) };
+    });
+    const calque = toile(l, h);
+    return { largeur: LARGE, hauteur: HAUTE, images: DUREE / PAS, pas: PAS, jeu: cases.map(({ elements, images }) => ({ elements, images })), dessiner: (ctx, temps) => {
+        const n = Math.round(reste(temps, DUREE) / PAS);
+        ctx.fillStyle = PAPIER;
+        ctx.fillRect(0, 0, LARGE, HAUTE);
+        cases.forEach(({ elements, sols, aPlat, images }, k) => {
+            const pinceau = pinceauDe(calque);
+            dessinerMoment(pinceau, images[n], elements, qui, sols, (c) => aPlat?.(c, temps));
+            ctx.drawImage(calque, (k % 2) * (LARGE - l), (k >> 1) * (HAUTE / 2) + TITRE);
+        });
+    } };
+}
+
+// La prairie, un lac au milieu, sur ce sol. Bowser entre à gauche, a pied dans l'anse, nage au large, ressort, prend l'étoile, et revient en boule par le même chemin ; quatre Mario le suivent, deux à la nage et deux par l'herbe, et disparaissent quand elle les touche, comme dans le jeu.
+export const LAC = [{ bassins: [[0.3, 0, 0.7], [-0.32, 0.08, 0.56], [-0.86, 0.22, 0.32]] }, { rayon: 235, plat: 0.74, graine: 9, profonde: 0.55, pente: 0.5, vers: -0.2 }];
+const COIN = [-520, -300]; // le point du monde au coin de l'image, le lac en (0, 0)
+const suite = (de, a, pas) => Array.from({ length: Math.floor((a - de) / pas + 1e-6) + 1 }, (_, n) => de + n * pas);
+export function deroulerLaPrairie() {
+    const eau = creerLacDe(...LAC);
+    const nager = (qui, hauteurs, fin) => nage.laBonne(hauteurs.flatMap((y) => suite(1, 6, qui.brasse).map((n) => [y, n])), ([y, n]) => nage.traversee(qui, eau, { depart: [-560, y], caps: 'd', tours: n, puis: [['d', (x) => x > fin]] }));
+    const { bowser, mario } = nage.NAGEURS;
+    const lui = nager(bowser, suite(20, 60, 1), 372);
+    const prise = 300 + lui.duree; // quand il touche l'étoile
+    const boule = nage.trajetDeBoule(eau, lui.apres.ou(lui.apres.duree), [{ vers: 'd', fini: (_x, _y, ms) => ms > 160 }, { vers: 'g', fini: (x) => x < -570 }]);
+    const nageurs = [[suite(0, 40, 1), 2000], [suite(40, 90, 1), 3300]].map(([hauteurs, depuis]) => ({ passage: nager(mario, hauteurs, 900), depuis }));
+    // ceux qui restent sur l'herbe font le tour du lac, puis vont vers lui
+    const marcheurs = [[[-560, -120], [-330, -190], [60, -222], [250, -150], [312, 0], [318, 36]], [[-560, 150], [-300, 200], [60, 222], [240, 160], [286, 60], [290, 34]]].map((points) => {
+        const chemin = courbe(points);
+        const fait = (t) => Math.floor(((t - prise - 350) * nage.NAGEURS.mario.aPied.terre) / 1000) + chemin.length - 1; // il arrive quand la boule part
+        return { ou: (t) => chemin[Math.min(chemin.length - 1, Math.max(0, fait(t)))], fini: (t) => fait(t) >= chemin.length - 1 };
+    });
+    const eux = [...nageurs.map(({ passage, depuis }) => ({ passage, depuis, ou: (t) => nage.ouEst(passage, Math.min(passage.duree, Math.max(0, t - depuis))).ici })), ...marcheurs];
+    // le premier instant où la boule est sur lui
+    const touches = eux.map(({ ou }) => suite(prise, prise + boule.duree, 40).find((t) => { const [[ax, ay], [bx, by]] = [ou(t), boule.ou(t - prise)]; return Math.hypot(ax - bx, (ay - by) / PLAT) < 38; }) ?? Infinity);
+    return { eau, lui, prise, boule, eux: eux.map((e, k) => ({ ...e, touche: touches[k] })), duree: prise + boule.duree };
+}
+function prairieAuLac({ bowser, mario, etoile }, sol) {
+    const { eau, lui, prise, boule, eux, duree } = deroulerLaPrairie();
+    const depart = lui.apres.ou(lui.apres.duree);
+    const astre = pinceauDe(toile(44, 41));
+    astre.imageSmoothingQuality = 'high';
+    astre.drawImage(etoile, 0, 0, 44, 41);
+    enAplats(astre.canvas, ['#fff7a0', '#ffe14a', '#ffc21a', '#f09a10', '#a85a08', '#3a2206', '#ffffff']);
+    const rocher = decors.rocher(4, 92, 60, decors.PIERRE.grise, { coiffe: decors.MOUSSE });
+    const pierres = [[-420, -90], [395, 215]].map(([x, y]) => ({ vue: rocher, x: x - COIN[0], y: y - COIN[1] }));
+    const dits = { herbe: "Sur l'herbe : il marche", peu: 'Eau peu profonde : il a pied', profond: 'Eau profonde : il nage' };
+    const ditsDeLaBoule = { herbe: "En boule, sur l'herbe : elle roule", peu: 'En boule, eau peu profonde : elle roule au fond', profond: 'En boule, eau profonde : elle flotte' };
+    return { largeur: LARGE, hauteur: HAUTE, images: Math.ceil(duree / PAS), pas: PAS, dire: (t) => (t < prise ? dits[nage.ouEst(lui, Math.max(0, t - 300)).fait] : ditsDeLaBoule[boule.fond(t - prise)]), dessiner: (ctx, t) => {
+        nage.dessinerLesLieux(ctx, sol, eau, t, COIN);
+        const ordre = pierres.map((c) => ({ y: c.y, dessiner: () => { const [large, haut, decale] = c.vue.ombre; ctx.globalAlpha = 0.3; pastille(ctx, c.x + decale, c.y + 1, large, haut, '#000000'); ctx.globalAlpha = 1; poserTampon(ctx, c.vue, c.x, c.y); } }));
+        if (t < prise) {
+            ordre.push({ y: nage.ouEst(lui, t - 300).ici[1] - COIN[1], dessiner: () => nage.dessinerTraversee(ctx, bowser, lui, t - 300, t, COIN) });
+            const [x, y] = [depart[0] + 26 - COIN[0], depart[1] - COIN[1]];
+            ordre.push({ y: y - 1, dessiner: () => ctx.drawImage(astre.canvas, Math.round(x - 22), Math.round(y - 46 - 4 * Math.sin(t / 200))) });
+        } else ordre.push({ y: boule.ou(t - prise)[1] - COIN[1], dessiner: () => nage.dessinerBoule(ctx, bowser, eau, boule, t - prise, COIN) });
+        for (const { passage, depuis, ou, fini, touche } of eux) {
+            const [x, y] = ou(Math.min(t, touche)).map((v, a) => v - COIN[a]);
+            if (t >= touche) { const age = t - touche; if (age < 400) ordre.push({ y, dessiner: () => { for (let k = 0; k < 8; k++) { const a = (k / 8) * TOUR; const r = 6 - age / 80; pastille(ctx, x + (10 + age / 16) * Math.cos(a), y - 20 + (8 + age / 20) * Math.sin(a), r, r, '#ffffff'); } } }); continue; }
+            if (passage) { ordre.push({ y, dessiner: () => nage.dessinerTraversee(ctx, mario, passage, t - depuis, t, COIN) }); continue; }
+            const [[ax, ay], [bx, by]] = [ou(t - 60), ou(t + 60)];
+            const arrive = fini(t);
+            const cap = arrive ? 'd' : CAPS[reste(Math.round((Math.atan2(by - ay, bx - ax) / TOUR) * 8), 8)];
+            ordre.push({ y, dessiner: () => dessinerAnimation(ctx, mario, arrive ? 'debout' : 'marche', { serie: cap, temps: t, x: Math.round(x), y: Math.round(y) }) });
+        }
+        for (const { dessiner } of ordre.sort((a, b) => a.y - b.y)) dessiner();
+    } };
+}
+
 // --- les scènes ---
 const SCENES = {
-    async marais({ bowser }) {
+    async marais({ bowser, mario }) {
         const sol = etaler(creerSol('marais', { graine: 5 }), 180, 90);
+        const solEn = genreDuSol(sol, 'vase', ['vase', 'seche']);
         const bassin = ronds([[690, 300, 150], [850, 400, 140], [560, 420, 95]], 31);
         const onde = bruit(35, 60);
         const eau = etendue({ largeur: LARGE, hauteur: HAUTE, creux: (x, y) => bassin(x, y) < 0, fondEn: (o, d) => (d - 60 + 13 * onde(o % LARGE, Math.floor(o / LARGE))) * 0.8 });
-        const trajet = ronde([[300, 330], [395, 318], [500, 385], [492, 452], [400, 440], [315, 392]]);
+        const auSol = (x, y) => (eau.dansLeCreux(x, y) ? null : solEn(x, y));
+        const trajet = ronde([[180, 372], [260, 330], [350, 372], [352, 452], [262, 492], [176, 446]], (x, y) => REGLES[auSol(x, y)]?.allure ?? 1);
         const choses = [
-            chose(decors.arbreMort(1, 180, decors.GRIS, { mousse: decors.LICHEN }), 150, 300), chose(decors.arbreMort(7, 150, decors.GRIS, { mousse: decors.LICHEN }), 925, 214),
-            ...[[590, 236, 78], [648, 532, 88], [262, 556, 80]].map(([x, y, h], k) => auVent(decors.joncs(k + 1, h), x, y, 5)),
-            chose(decors.champignons(1, 32, 'violet'), 380, 130),
+            chose(decors.arbreMort(1, 180, decors.GRIS, { mousse: decors.LICHEN }), 262, 412), chose(decors.arbreMort(7, 150, decors.GRIS, { mousse: decors.LICHEN }), 925, 214),
+            ...[[590, 236, 78], [648, 532, 88]].map(([x, y, h], k) => auVent(decors.joncs(k + 1, h), x, y, 5)),
         ];
         ombrer(sol, choses);
-        const feuilles = [[740, 262, 27, 1], [790, 292, 21, 0], [880, 440, 26, 0]].map(([x, y, r, fleur], k) => ({ vue: decors.nenuphar(k + 1, r, Boolean(fleur)), x, y, k }));
-        const bulles = [[650, 330], [800, 390], [590, 430]];
-        const lucioles = Array.from({ length: 5 }, (_, k) => { const de = tirages(900 + k); return { x: de(60, 940), y: de(70, 540), a: de(18, 46), b: de(10, 26), f: 1 + Math.floor(de(0, 2)), p: de(), c: de() }; });
         const teintes = COULEURS.marais;
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet, { couleurs: 'marais', mouille: eau.dansLEau, enfonce: (x, y) => (eau.dansLeCreux(x, y) ? 6 + 10 * lisse(eau.loin[y * LARGE + x] / 18) : 0) })],
-            aPlat: (ctx, t) => {
-                ctx.drawImage(enImage(eauDe(eau, t, 'marais')), 0, 0);
-                for (const { vue, x, y, k } of feuilles) poserTampon(ctx, vue, x + 1.6 * Math.sin((t / TOUR_COMPLET + k * 0.37) * TOUR), y + 1.4 * Math.sin((2 * t / TOUR_COMPLET + k * 0.21) * TOUR));
-                dessinerRonds(ctx, trajet, t, eau.dansLEau, [teintes.blanc, teintes.pale]);
-                bulles.forEach(([x, y], k) => { // une bulle gonfle, crève, et laisse un rond
-                    const age = reste(t - k * 1270, TOUR_COMPLET / 2);
-                    const r = 3 + 7 * lisse(age / 1000);
-                    if (age < 1000) { pastille(ctx, x, y - r * 0.4, r, r * 0.9, '#24380f'); pastille(ctx, x, y - r * 0.4, r - 1.6, r * 0.9 - 1.6, teintes.ligne); pastille(ctx, x - r * 0.3, y - r * 0.75, r * 0.3, r * 0.22, '#eef8b8'); } else if (age < 1500) for (const [px, py] of anneauA({ age: (age - 1000) * 1.6, taille: 8, graine: k })) if (eau.dansLEau(x + px, y + py)) { ctx.fillStyle = teintes.blanc; ctx.fillRect(x + px, y + py, 1, 1); }
-                });
-            },
-            dessus: (ctx, t) => lucioles.forEach(({ x, y, a, b, f, p, c }) => {
-                const u = t / TOUR_COMPLET + p;
-                const brille = Math.sin((2 * u + c) * TOUR);
-                if (brille < -0.2) return;
-                const [px, py] = [x + a * Math.sin(f * u * TOUR), y + b * Math.sin((f + 1) * u * TOUR + 1)];
-                if (brille > 0.35) pastille(ctx, px, py, 5, 5, '#c8e85a');
-                pastille(ctx, px, py, 3, 3, '#f4ff9a'); pastille(ctx, px, py, 1, 1, '#ffffff');
-            }) });
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet, { couleurs: 'marais', solEn: auSol, mouille: eau.dansLEau, enfonce: (x, y) => (eau.dansLeCreux(x, y) ? 6 + 10 * lisse(eau.loin[y * LARGE + x] / 18) : 0) }),
+            aPlat: (ctx, t) => { ctx.drawImage(enImage(eauDe(eau, t, 'marais')), 0, 0); dessinerRonds(ctx, trajet, t, eau.dansLEau, [teintes.blanc, teintes.pale]); } });
     },
 
-    async plage({ bowser, prairie }) {
+    async plage({ bowser, mario, prairie }) {
         const sol = etaler(creerSol('plage', { graine: 8 }), 60, 300);
         const [large, moyen] = [bruit(51, 230), bruit(52, 80)];
         const [c, s] = [0.83, 0.56];
@@ -268,188 +374,85 @@ const SCENES = {
         recouvrir(sol, prairie, herbe, { touffes: HERBE, graine: 60, eparses: 26 });
         const mer = creerMer({ largeur: LARGE, hauteur: HAUTE, d: dAu, long, graine: 4 });
         const trajet = ronde([[438, 296], [520, 250], [592, 262], [575, 330], [492, 398], [420, 372]]);
-        const choses = [
-            auVent(decors.palmier(1, 165), 196, 214, 5), auVent(decors.palmier(9, 135), 120, 536, 5), chose(decors.parasol(), 330, 508),
-            chose(decors.rocher(19, 104, 78, decors.PIERRE.grise), 862, 330), chose(decors.etoileDeMer(8, 15), 470, 150),
-        ];
+        const choses = [auVent(decors.palmier(1, 165), 196, 214, 5), auVent(decors.palmier(9, 135), 500, 326, 5), auVent(decors.palmier(2, 150), 130, 520, 5)];
         ombrer(sol, choses, ombreChaude);
-        const crabes = [decors.crabe(0), decors.crabe(1)];
-        const vaEtVient = (t) => 300 + 62 * Math.sin((t / TOUR_COMPLET) * TOUR);
-        return monter({ sol, choses, acteurs: [
-            bowserSur(bowser, trajet, { enfonce: mer.eauEn, mouille: (x, y) => x > 0 && y > 0 && x < LARGE && y < HAUTE }),
-            { yDe: () => 250, dessiner: (ctx, t) => poserTampon(ctx, crabes[Math.floor(t / 160) % 2], vaEtVient(t), 250) },
-        ], aPlat: (ctx, t) => {
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet, { enfonce: mer.eauEn, mouille: (x, y) => x > 0 && y > 0 && x < LARGE && y < HAUTE }), aPlat: (ctx, t) => {
             ctx.drawImage(enImage(mer.dessiner(t)), 0, 0);
-            ecumeAutour(ctx, t, 864, 330, 56, 17);
             dessinerTraces(ctx, trajet, t, ['#dfc07e', '#f6e4b0'], (x, y, quand, ne) => dAu(x, y) < -12 && ![0, 80, 160, 240, 320, 640, 960, 1280, 1600, 1920, 2240, 2560, 2880, 3200, 3520, 3840, 4160].some((k) => k <= reste(quand - ne, TOUR_COMPLET) && mer.eauEn(x, y, ne + k) > 0));
         } });
     },
-    async desert({ bowser, prairie }) {
+
+    async desert({ bowser, mario, prairie }) {
         const sol = etaler(creerSol('desert', { graine: 13 }), 90, 160);
         const bassin = ronds([[720, 330, 128], [830, 296, 96], [615, 372, 66]], 41, { plat: 0.62, bosses: 11 });
         const rive = [bruit(43, 110), bruit(44, 30)];
         recouvrir(sol, prairie, (x, y) => bassin(x, y) < 40 + 26 * rive[0](x, y) + 9 * rive[1](x, y), { touffes: HERBE, graine: 80, eparses: 34 });
         const onde = bruit(45, 50);
         const eau = etendue({ largeur: LARGE, hauteur: HAUTE, creux: (x, y) => bassin(x, y) < 0, fondEn: (o, d) => (d - 34 + 9 * onde(o % LARGE, Math.floor(o / LARGE))) * 0.8 });
-        const trajet = ronde([[330, 372], [420, 330], [505, 372], [500, 446], [405, 474], [325, 440]]);
-        const roches = decors.PIERRE.ocre;
+        const trajet = ronde([[210, 372], [300, 330], [385, 372], [380, 446], [285, 474], [205, 440]]);
         const choses = [
-            auVent(decors.palmier(1, 160), 866, 226, 5), auVent(decors.palmier(3, 140), 612, 256, 5), auVent(decors.joncs(5, 70), 700, 462, 4),
-            chose(decors.cactus(1, 128), 150, 270), chose(decors.cactusRond(3, 25), 214, 300), chose(decors.crane(), 330, 560),
-            chose(decors.colonne(1, 96), 356, 142), chose(decors.colonne(4, 128), 428, 120), chose(decors.rocher(23, 92, 58, roches), 890, 560),
+            auVent(decors.palmier(1, 160), 866, 226, 5), auVent(decors.palmier(3, 140), 612, 256, 5),
+            chose(decors.cactus(1, 128), 296, 410), chose(decors.cactus(4, 104), 120, 206), chose(decors.cactus(7, 116), 470, 150), chose(decors.cactus(9, 110), 560, 560),
         ];
         ombrer(sol, choses, ombreChaude);
-        const boules = Array.from({ length: 16 }, (_, k) => decors.buisson((k / 16) * TOUR, 20));
-        const roule = (t, decale) => { const u = reste(t / TOUR_COMPLET + decale, 1); return { x: -50 + 1100 * u, saut: 20 * Math.abs(Math.sin(u * 7 * Math.PI)), image: boules[Math.floor(u * 80) % 16] }; };
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet), { yDe: () => 505, dessiner: (ctx, t) => {
-            const { x, saut, image } = roule(t, 0.55);
-            pastille(ctx, x + 4, 505, 15 - saut * 0.25, 5 - saut * 0.08, '#b06a2a');
-            poserTampon(ctx, image, x, 505 - saut);
-        } }], aPlat: (ctx, t) => {
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet), aPlat: (ctx, t) => {
             ctx.drawImage(enImage(eauDe(eau, t, 'oasis')), 0, 0);
             dessinerTraces(ctx, trajet, t, ['#d9953f', '#f3c072']);
         } });
     },
 
-    async neige({ bowser }) {
+    async neige({ bowser, mario }) {
         const sol = etaler(creerSol('neige', { graine: 3 }), 40, 60);
-        const lac = ronds([[610, 330, 190], [780, 370, 150], [470, 390, 110]], 61, { plat: 0.66, bosses: 14 });
-        const trou = ronds([[790, 392, 62], [838, 372, 40]], 63, { plat: 0.62, bosses: 9 });
-        const [l, h] = ECRAN;
-        const gele = surTout(l, h, (x, y) => (lac(x, y) < 0 ? 1 : 0));
-        const loin = distanceA(gele.map((g) => 1 - g), l, h);
-        const de = tirages(66);
-        const glace = creerGlace({ largeur: l, hauteur: h, dedans: gele, loin, graine: 64, fentes: fendre(de, 806, 385, 5, 5) });
-        // la neige, plus haute que la glace : son ombre bleue sous la rive du haut
-        changerSous(glace, surTout(l, h, (x, y, o) => { if (gele[o]) for (let k = 1; k <= 7; k++) if (o - k * l >= 0 && !gele[o - k * l]) return 1; return 0; }), () => rvb(TEINTES_DU_SOL.neige.trait));
-        const eau = etendue({ largeur: l, hauteur: h, creux: (x, y) => trou(x, y) < 0, fondEn: (o, d) => d - 12 });
+        const lac = gelerDans(LARGE, HAUTE, ronds([[610, 330, 190], [780, 370, 150], [470, 390, 110]], 61, { plat: 0.66, bosses: 14 }), 64);
         const trajet = ronde([[330, 330], [430, 300], [540, 330], [560, 400], [455, 440], [345, 412]]);
-        const surLaGlace = (x, y) => { const o = Math.round(y) * l + Math.round(x); return gele[o] && loin[o] > 3; };
-        const coiffe = { encre: '#4c6c9c', sombre: '#a9c9ea', moyen: '#dfeefa', clair: '#ffffff' };
-        const froide = decors.PIERRE.froide;
-        const choses = [
-            ...[[84, 200, 165, 1], [196, 150, 145, 2], [930, 196, 170, 5], [120, 590, 165, 9]].map(([x, y, haut, g]) => chose(decors.sapin(g, haut), x, y)),
-            chose(decors.bonhomme(), 250, 400), chose(decors.cristaux(1, 54, decors.GLACE), 720, 176), chose(decors.rocher(9, 78, 50, froide, { coiffe }), 640, 566),
-        ];
+        const solEn = (x, y) => (lac.dedans(x, y) ? 'glace' : null);
+        const choses = [[84, 200, 165, 1], [196, 150, 145, 2], [930, 196, 170, 5], [120, 590, 165, 9], [880, 590, 150, 4]].map(([x, y, haut, g]) => chose(decors.sapin(g, haut), x, y));
         ombrer(sol, choses, ombreBleue);
-        const plaques = [[768, 384, 15, 0], [806, 398, 11, 1], [832, 372, 13, 2]].map(([x, y, r, k]) => ({ x, y, r, k }));
-        const flocons = Array.from({ length: 34 }, (_, k) => { const d = tirages(700 + k); return { x: d(0, l), y: d(0, h), fois: d() < 0.4 ? 2 : 1, derive: d(-40, 40), r: d(1, 3.2), p: d() }; });
-        const reflet = (ctx, t) => { // son reflet, dans les bleus de la glace, là où il y en a
+        const reflet = (ctx, qui, t) => { // un reflet, dans les bleus de la glace, là où il y en a
             const [x, y] = trajet.ou(t).map(Math.round);
-            const vue = vueDe(bowser, 'marche', trajet.cap(t), t);
+            const vue = vueDe(qui, 'marche', trajet.cap(t + 420), t);
             const image = new Uint8ClampedArray(vue.pixels.length);
             for (let o = 0; o < vue.largeur * vue.hauteur; o++) {
                 const [px, py] = [o % vue.largeur, Math.floor(o / vue.largeur)];
                 const s = 4 * ((vue.hauteur - 1 - py) * vue.largeur + px);
-                if (!vue.pixels[s + 3] || py > vue.hauteur * 0.82 || !surLaGlace(x + vue.x + px, y + py - 4)) continue;
+                if (!vue.pixels[s + 3] || py > vue.hauteur * 0.82 || !lac.dedans(x + vue.x + px, y + py - 4)) continue;
                 const jour = (vue.pixels[s] + vue.pixels[s + 1] + vue.pixels[s + 2]) / 3;
                 image.set([...(jour > 150 ? TEINTES_DE_GLACE.sombre : jour > 70 ? TEINTES_DE_GLACE.creuse : TEINTES_DE_GLACE.bord), 255], 4 * o);
             }
             ctx.drawImage(enImage({ largeur: vue.largeur, hauteur: vue.hauteur, pixels: image }), x + vue.x, y - 4);
         };
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet)], aPlat: (ctx, t) => {
-            ctx.drawImage(glace, 0, 0);
-            ctx.drawImage(enImage(eauDe(eau, t, 'gelee')), 0, 0);
-            for (const { x, y, r, k } of plaques) { const [px, py] = [x + 3 * Math.sin((t / TOUR_COMPLET + k / 3) * TOUR), y + 2 * Math.sin((2 * t / TOUR_COMPLET + k / 3) * TOUR)]; pastille(ctx, px, py + 3, r, r * 0.55, '#5a9ad2'); pastille(ctx, px, py, r, r * 0.55, '#abdaf6'); pastille(ctx, px - 2, py - 1, r * 0.66, r * 0.3, '#e6f8ff'); }
-            dessinerTraces(ctx, trajet, t, ['#b9d4ec', '#ffffff'], (x, y) => !gele[Math.round(y) * l + Math.round(x)]);
-            reflet(ctx, t);
-        }, dessus: (ctx, t) => { for (const { x, y, fois, derive, r, p } of flocons) { const u = reste(fois * (t / TOUR_COMPLET) + p, 1); const [px, py] = [reste(x + derive * Math.sin(u * TOUR), l), reste(y + u * h, h)]; pastille(ctx, px, py, r, r, '#ffffff'); if (r > 2.2) { ctx.fillStyle = '#b9d4ec'; ctx.fillRect(Math.round(px) - 1, Math.round(py) + Math.floor(r) + 1, 3, 1); } } } });
-    },
-
-    async volcan({ bowser, flammes }) {
-        const sol = etaler(creerSol('volcan', { graine: 6 }), 30, 200);
-        const cours = meandre({ x: 742, y: 300, angle: 0.95, tour: 900, avant: 620, apres: 700, vers: 2.05 });
-        const lave = creerRiviere({ largeur: LARGE, hauteur: HAUTE, cours, demi: 58, graine: 9 });
-        const trajet = ronde([[272, 380], [362, 338], [450, 380], [442, 456], [357, 494], [272, 460]]);
-        const brulee = decors.PIERRE.brulee;
-        const choses = [
-            chose(decors.cone(1, 230), 190, 240), chose(decors.cristaux(2, 70, decors.OBSIDIENNE), 420, 176), chose(decors.cristaux(6, 52, decors.OBSIDIENNE), 474, 200),
-            chose(decors.arbreMort(5, 120), 900, 470), chose(decors.rocher(14, 88, 60, brulee), 130, 556),
-        ];
-        ombrer(sol, choses, ombreBleue);
-        const trous = [{ x: 660, y: 150, graine: 8, decale: 0 }];
-        const GEYSER = 2250; // ms : un tour du geyser du jeu ; trois tours par tour de la scène
-        // les plaques de croûte que la lave emporte : l'une derrière l'autre, à la distance que le courant parcourt en un tour
-        const parTour = (COURANT * TOUR_COMPLET) / 1000;
-        const croutes = Array.from({ length: 3 }, (_, k) => { const de = tirages(300 + k); return { au: (k / 3) * parTour + de(-14, 14), travers: de(-26, 26), r: de(9, 19), graine: k }; });
-        const vues = croutes.map(({ r, graine }) => decors.croute(graine, r));
-        const braises = Array.from({ length: 16 }, (_, k) => { const de = tirages(500 + k); const [x, y] = cours[Math.floor(de(200, 1150))]; return { x: x + de(-40, 40), y: y + de(-10, 30), monte: de(90, 210), a: de(6, 20), fois: 1 + Math.floor(de(0, 2)), p: de(), r: de(0.6, 2.1) }; });
-        const fumees = Array.from({ length: 4 }, (_, k) => ({ p: k / 4, dx: hasard(41, k) * 20 - 10, r: 9 + 8 * hasard(42, k) }));
-        const dansLaLave = (x, y) => lave.dansLEau(x, y) && lave.aLaRive(x, y) > 5;
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet),
-            ...trous.map(({ x, y, graine, decale }) => ({ yDe: () => y + 4, dessiner: (ctx, t) => dessinerGeyser(ctx, flammes, 'geyser_de_feu', { temps: reste(t / TOUR_COMPLET + decale, 1) * 3 * GEYSER, x, y, graine }) })),
-            { yDe: () => 241, dessiner: (ctx, t) => { // la fumée du volcan, en boules cernées qui montent et rapetissent
-                for (const { p, dx, r } of fumees.map((f) => ({ ...f, p: reste(2 * (t / TOUR_COMPLET) + f.p, 1) })).sort((a, b) => b.p - a.p)) {
-                    const [x, y, R] = [190 + dx + 34 * p * p, 94 - 120 * p, r * (0.5 + 1.1 * Math.sin(Math.PI * Math.min(1, 0.22 + 0.78 * p)))];
-                    if (R < 3) continue;
-                    pastille(ctx, x, y, R + 2, R + 1, '#34273a'); pastille(ctx, x, y, R, R - 1, '#6a5866'); pastille(ctx, x - R * 0.22, y - R * 0.25, R * 0.66, R * 0.62, '#7b6875');
-                }
-            } }],
-        aPlat: (ctx, t) => {
-            ctx.drawImage(enImage(eauDe(lave, t, 'lave')), 0, 0);
-            const n = Math.floor(cours.length / parTour);
-            croutes.forEach(({ au, travers }, k) => { for (let j = 0; j <= n; j++) {
-                const i = Math.round(au + j * parTour + (t / TOUR_COMPLET) * parTour);
-                if (i < 3 || i > cours.length - 4) continue;
-                const [[ax, ay], [bx, by]] = [cours[i - 3], cours[i + 3]];
-                const [x, y] = [cours[i][0] - ((by - ay) / 6) * travers, cours[i][1] + ((bx - ax) / 6) * travers];
-                if (x > -30 && x < LARGE + 30 && y > -30 && y < HAUTE + 30) poserTampon(ctx, vues[k], x, y);
-            } });
-            for (const { x, y } of trous) dessinerTrou(ctx, flammes, 'geyser_de_feu', { x, y });
-        },
-        dessus: (ctx, t) => { for (const { x, y, monte, a, fois, p, r } of braises) { const u = reste(fois * (t / TOUR_COMPLET) + p, 1); if (u > 0.9 || !dansLaLave(Math.round(x), Math.round(y))) continue; pastille(ctx, x + a * Math.sin(u * 2 * TOUR), y - monte * u, r * (1 - 0.5 * u), r * (1 - 0.5 * u), u < 0.35 ? '#fff07c' : u < 0.65 ? '#ffa22a' : '#e0481a'); } } });
-    },
-
-    async foret({ bowser }) {
-        const sol = etaler(creerSol('foret', { graine: 4 }), 100, 40);
-        const cours = meandre({ x: 700, y: 250, angle: 0.8, tour: 620, avant: 640, apres: 620, vers: 1.15 });
-        const eau = creerRiviere({ largeur: LARGE, hauteur: HAUTE, cours, demi: 40, graine: 12 });
-        const trajet = ronde([[330, 352], [425, 320], [520, 356], [508, 430], [415, 462], [326, 424]]);
-        const lueurs = [[230, 350, 34], [560, 520, 34], [912, 440, 30]];
-        const [tremble, fin] = [bruit(71, 60), bruit(72, 16)];
-        // la clairière : plus on s'en éloigne, plus il fait nuit, par paliers aux bords cabossés ; autour des champignons, leur lueur
-        const nuit = surTout(LARGE, HAUTE, (x, y) => {
-            const bosses = 22 * tremble(x, y) + 7 * fin(x, y);
-            for (const [cx, cy] of lueurs) { const d = Math.hypot(x - cx, (y - cy) * 1.45) + bosses * 0.5; if (d < 46) return 4; if (d < 78) return 3; }
-            const d = Math.hypot((x - 420) * 0.8, (y - 385) * 1.35) + bosses;
-            return d > 400 ? 2 : d > 270 ? 1 : 0;
-        });
-        const teinter = ([r, v, b], n) => (n === 4 ? [r * 0.9 + 26, v * 1.12 + 44, b * 1.08 + 52] : n === 3 ? [r * 0.95 + 8, v * 1.06 + 20, b * 1.05 + 26] : n === 2 ? [r * 0.55, v * 0.58, b * 0.74] : [r * 0.77, v * 0.79, b * 0.9]);
-        const choses = [
-            chose(decors.grandArbre(1, 262), 120, 250), chose(decors.grandArbre(2, 268, { visage: true }), 380, 196), chose(decors.grandArbre(5, 258), 900, 316), chose(decors.grandArbre(6, 240), 60, 600),
-            ...lueurs.map(([x, y, r], k) => chose(decors.champignons(k + 3, r, 'lueur'), x, y)),
-            auVent(decors.fougere(1, 46), 330, 566, 3), auVent(decors.fougere(4, 40), 560, 236, 3),
-        ];
-        ombrer(sol, choses);
-        changerSous(sol, nuit, teinter);
-        const lucioles = Array.from({ length: 7 }, (_, k) => { const de = tirages(1200 + k); return { x: de(80, 930), y: de(120, 560), a: de(20, 60), b: de(12, 30), f: 1 + Math.floor(de(0, 2)), p: de(), c: de() }; });
-        const yeux = [[74, 366, 0.1], [936, 134, 0.6]]; // on le regarde
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet)], aPlat: (ctx, t) => { ctx.drawImage(enImage(eauDe(eau, t, 'foret')), 0, 0); }, dessus: (ctx, t) => {
-            for (const [x, y, p] of yeux) { const u = reste(t / TOUR_COMPLET + p, 1); if (u > 0.55) continue; const ouvert = u < 0.03 || u > 0.52 || (u > 0.26 && u < 0.285) ? 1 : 4; for (const c of [-7, 7]) { pastille(ctx, x + c, y, 5, ouvert + 1, '#071c24'); pastille(ctx, x + c, y, 4, ouvert, '#ffd23c'); if (ouvert > 1) pastille(ctx, x + c + 1, y, 1, 2, '#071c24'); } }
-            for (const { x, y, a, b, f, p, c } of lucioles) {
-                const u = t / TOUR_COMPLET + p;
-                const brille = Math.sin((2 * u + c) * TOUR);
-                if (brille < -0.1) continue;
-                const [px, py] = [x + a * Math.sin(f * u * TOUR), y + b * Math.sin((f + 1) * u * TOUR + 1)];
-                if (brille > 0.4) pastille(ctx, px, py, 5, 5, '#4fc49a');
-                pastille(ctx, px, py, 3, 3, '#c8ffb0'); pastille(ctx, px, py, 1, 1, '#ffffff');
-            }
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet, { solEn }), aPlat: (ctx, t) => {
+            ctx.drawImage(lac.glace, 0, 0);
+            reflet(ctx, bowser, t);
+            dessinerTraces(ctx, trajet, t, [TEINTES_DU_SOL.neige.trait, '#ffffff'], (x, y) => !solEn(x, y));
         } });
     },
 
-    async prairies({ bowser, prairie, aujourdhui }) { // à gauche, le sol d'aujourd'hui ; à droite, le même en plus calme
-        const sol = etaler(prairie);
-        pinceauDe(sol).drawImage(etaler(aujourdhui, 420, 250), 0, 0, LARGE / 2, HAUTE, 0, 0, LARGE / 2, HAUTE);
-        const trait = pinceauDe(sol);
-        trait.fillStyle = '#ffffff';
-        trait.fillRect(LARGE / 2 - 2, 0, 4, HAUTE);
-        const trajet = ronde([[380, 330], [470, 268], [580, 280], [640, 350], [560, 410], [440, 404]]);
-        const choses = [0, 500].flatMap((x) => [chose(decors.rocher(4, 92, 60, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 350 + x, 150), chose(decors.fleurs(2), 130 + x, 470), chose(decors.souche(5, undefined, 52), 130 + x, 200)]);
-        ombrer(sol, choses);
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet)] });
+    async volcan({ bowser, mario }) {
+        const sol = etaler(creerSol('volcan', { graine: 6 }), 30, 200);
+        const cours = meandre({ x: 742, y: 300, angle: 0.95, tour: 900, avant: 620, apres: 700, vers: 2.05 });
+        const lave = creerRiviere({ largeur: LARGE, hauteur: HAUTE, cours, demi: 58, graine: 9 });
+        const trajet = ronde([[212, 360], [302, 318], [390, 360], [382, 436], [297, 474], [212, 440]]);
+        const choses = [[14, 88, 60, 302, 402], [5, 110, 76, 150, 170], [23, 92, 58, 470, 210], [9, 84, 56, 900, 500]].map(([g, large, haut, x, y]) => chose(decors.rocher(g, large, haut, decors.PIERRE.brulee), x, y));
+        ombrer(sol, choses, ombreBleue);
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet), aPlat: (ctx, t) => { ctx.drawImage(enImage(eauDe(lave, t, 'lave')), 0, 0); } });
     },
 
-    async passage({ bowser, prairie }) {
+    async foret({ bowser, mario }) {
+        const sol = etaler(creerSol('foret', { graine: 4 }), 100, 40);
+        const cours = meandre({ x: 700, y: 250, angle: 0.8, tour: 620, avant: 640, apres: 620, vers: 1.15 });
+        const eau = creerRiviere({ largeur: LARGE, hauteur: HAUTE, cours, demi: 40, graine: 12 });
+        const trajet = ronde([[330, 392], [425, 350], [520, 392], [508, 466], [415, 498], [326, 460]]);
+        const choses = [[1, 240, 130, 262], [2, 225, 424, 432], [5, 235, 900, 316], [6, 225, 150, 560], [8, 215, 500, 190], [3, 225, 600, 610]].map(([g, haut, x, y]) => chose(decors.grandArbre(g, haut), x, y));
+        ombrer(sol, choses);
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet), aPlat: (ctx, t) => { ctx.drawImage(enImage(eauDe(eau, t, 'foret')), 0, 0); } });
+    },
+
+    // La prairie, en deux aperçus où tout est pareil sauf le sol : celui d'aujourd'hui, puis le plus calme.
+    prairieDAujourdhui: (lieux) => prairieAuLac(lieux, lieux.aujourdhui),
+    prairieCalme: (lieux) => prairieAuLac(lieux, lieux.prairie),
+
+    async passage({ bowser, mario, prairie }) {
         // Un monde qui se répète de haut en bas : la prairie, puis le désert, puis la roche volcanique, puis la prairie. Bowser le descend, la vue sur lui.
         const { l, h, herbeEn, plaqueEn } = LIMITES;
         const sol = etaler(creerSol('desert', { large: l, haute: h, graine: 13 }), 0, 0, l, h);
@@ -460,29 +463,50 @@ const SCENES = {
         const duree = 7000; // il va deux fois plus vite que dans le jeu, pour que le tour tienne en sept secondes
         const ou = (t) => [590 + 66 * Math.sin((t / duree) * TOUR + 0.4) + 22 * Math.sin((2 * t / duree) * TOUR), 691 + (h * t) / duree];
         const cap = (t) => { const [[x, y], [qx, qy]] = [ou(t - 60), ou(t + 60)]; return CAPS[reste(Math.round((Math.atan2(qy - y, qx - x) / TOUR) * 8), 8)]; };
-        const ocre = decors.PIERRE.ocre;
-        const choses = [ // la prairie
-            chose(decors.rocher(4, 96, 62, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 830, 630), chose(decors.fleurs(2), 450, 763), chose(decors.souche(2, undefined, 54), 330, 712),
-            // le désert
-            chose(decors.cactus(1, 130), 410, 998), chose(decors.cactusRond(3, 27), 330, 1019), chose(decors.crane(), 850, 930), chose(decors.colonne(4, 132), 960, 35), chose(decors.rocher(5, 110, 76, ocre), 180, 52),
-            // la roche
-            chose(decors.cristaux(2, 74, decors.OBSIDIENNE), 430, 289), chose(decors.arbreMort(3, 130), 290, 455), chose(decors.cone(1, 190), 905, 411),
+        const choses = [ // la prairie, le désert, puis la roche
+            chose(decors.rocher(4, 96, 62, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 830, 630), chose(decors.rocher(13, 76, 50, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 330, 712),
+            chose(decors.cactus(1, 130), 410, 998), chose(decors.cactus(4, 108), 850, 930), chose(decors.cactus(7, 118), 930, 35),
+            chose(decors.rocher(14, 92, 62, decors.PIERRE.brulee), 400, 300), chose(decors.rocher(5, 112, 76, decors.PIERRE.brulee), 860, 411),
         ];
         ombrer(sol, choses, ombreChaude);
+        const suite = [[bowser, 0, 11 * 1280], [mario, 640, 22 * 640], [mario, 900, 22 * 640]]; // chacun, de combien il est en retard sur Bowser, ms, et autant de tours entiers de sa marche
         return { largeur: LARGE, hauteur: HAUTE, images: 70, pas: duree / 70, dessiner: (ctx, temps) => {
             const t = reste(temps, duree);
             const [x, y] = ou(t).map(Math.round);
             const [gauche, haut] = [x - LARGE / 2, y - HAUTE / 2 - 20];
             for (let dy = -h; dy <= h; dy += h) ctx.drawImage(sol, -gauche, reste(-haut, h) + dy);
             const visibles = choses.flatMap((c) => [-1, 0, 1, 2].map((k) => ({ ...c, x: c.x - gauche, y: c.y - haut + k * h }))).filter((c) => c.y > -20 && c.y < HAUTE + 260);
-            for (const c of [...visibles, { y: y - haut, lui: true }].sort((a, b) => a.y - b.y)) {
-                if (c.lui) dessinerBowser(ctx, bowser, { ou: () => [x - gauche, y - haut], cap: () => cap(t) }, t, { allure: (11 * 1280) / duree }); // onze tours de sa marche
-                else poserTampon(ctx, c.vue, c.x, c.y);
-            }
+            const eux = suite.map(([qui, retard, marche], k) => { const [px, py] = ou(t - retard); return { y: py - haut, dessiner: () => dessinerBowser(ctx, qui, { ou: () => [px - gauche, py - haut], cap: () => cap(t - retard) }, t, { allure: marche / duree, petit: k > 0 }) }; });
+            for (const c of [...visibles, ...eux].sort((a, b) => a.y - b.y)) if (c.dessiner) c.dessiner(); else poserTampon(ctx, c.vue, c.x, c.y);
         } };
     },
 
-    async debuts({ bowser, prairie }) {
+    // --- les interactions : une scène par élément, quatre cases, toujours les mêmes : à pied, en boule, au feu, et les Mario ---
+    rocher: (lieux) => quatreCases(lieux, 'rocher', () => ({ sol: etaler(lieux.prairie, 420, 250, ...CASE), vue: decors.rocher(4, 92, 60, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), rayon: 38 })),
+    // une case par biome : l'arbre change, la règle non
+    arbre: (lieux) => quatreCases(lieux, 'arbre', (k) => [
+        () => ({ sol: etaler(creerSol('marais', { graine: 5 }), 320, 640, ...CASE), vue: decors.arbreMort(1, 145, decors.GRIS, { mousse: decors.LICHEN }), rayon: 15 }),
+        () => ({ sol: etaler(creerSol('plage', { graine: 8 }), 60, 300, ...CASE), vue: decors.palmier(1, 135), rayon: 13, teinte: ombreChaude }),
+        () => ({ sol: etaler(creerSol('neige', { graine: 3 }), 40, 60, ...CASE), vue: decors.sapin(1, 150), rayon: 17, teinte: ombreBleue }),
+        () => ({ sol: etaler(creerSol('foret', { graine: 4 }), 100, 40, ...CASE), vue: decors.grandArbre(1, 172), rayon: 34 }),
+    ][k]()),
+    cactus: (lieux) => quatreCases(lieux, 'cactus', () => ({ sol: etaler(creerSol('desert', { graine: 13 }), 90, 160, ...CASE), vue: decors.cactus(1, 118), rayon: 15, teinte: ombreChaude })),
+    joncs: (lieux) => quatreCases(lieux, 'joncs', () => ({ sol: etaler(creerSol('marais', { graine: 5 }), 320, 640, ...CASE), vue: balancements(decors.joncs(1, 80), 9), rayon: 16, autres: [[-116, 12], [118, -8]] })),
+    vase: (lieux) => quatreCases(lieux, 'vase', () => {
+        const sol = etaler(creerSol('marais', { graine: 5 }), ...VASE, ...CASE);
+        return { sol, solEn: genreDuSol(sol, 'vase', ['vase', 'seche']) };
+    }),
+    glace: (lieux) => quatreCases(lieux, 'glace', () => {
+        const lac = gelerDans(...CASE, ronds([[190, 130, 120], [300, 170, 130]], 67, { plat: 0.62, bosses: 10 }), 64);
+        return { sol: etaler(creerSol('neige', { graine: 3 }), 40, 60, ...CASE), solEn: (x, y) => (lac.dedans(x, y) ? 'glace' : null), aPlat: (ctx) => ctx.drawImage(lac.glace, 0, 0) };
+    }),
+    lave: (lieux) => quatreCases(lieux, 'lave', () => {
+        const [l, h] = CASE;
+        const eau = creerRiviere({ largeur: l, hauteur: h, cours: courbe([[270, -160], [262, -40], [232, 60], [262, 160], [240, 260], [250, 420]]), demi: 48, graine: 9 });
+        return { sol: etaler(creerSol('volcan', { graine: 6 }), 330, 180, l, h), solEn: (x, y) => (eau.dansLeCreux(x, y) ? 'lave' : null), aPlat: (ctx, t) => ctx.drawImage(enImage(eauDe(eau, t, 'lave')), 0, 0) };
+    }),
+
+    async debuts({ bowser, mario, prairie }) {
         const sol = etaler(prairie, 420, 250);
         const [l, h] = ECRAN;
         // à gauche, une source sous un rocher ; à droite, un petit lac
@@ -498,21 +522,19 @@ const SCENES = {
         const trajet = ronde([[430, 330], [500, 270], [585, 300], [610, 385], [540, 440], [455, 420]]);
         const choses = [
             chose(decors.grotte(3), 248, 196), auVent(decors.joncs(2, 76), 596, 196, 4), auVent(decors.joncs(7, 70), 868, 236, 4),
-            chose(decors.rocher(13, 70, 46, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 812, 98), chose(decors.fleurs(2), 560, 540),
+            chose(decors.rocher(13, 70, 46, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 812, 98),
         ];
         ombrer(sol, choses);
-        const feuilles = [[646, 206, 20, 1], [800, 150, 24, 0]].map(([x, y, r, f], k) => ({ vue: decors.nenuphar(k + 3, r, Boolean(f)), x, y, k }));
         const sourd = [[704, 156], [746, 182]]; // là où l'eau sourd du fond du lac
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet)], aPlat: (ctx, t) => {
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet), aPlat: (ctx, t) => {
             ctx.drawImage(enImage(eauMelee(eauDe(eau, t), eauDe(immobile, t), calme)), 0, 0);
-            for (const { vue, x, y, k } of feuilles) poserTampon(ctx, vue, x + 1.4 * Math.sin((t / TOUR_COMPLET + k * 0.3) * TOUR), y + Math.sin((2 * t / TOUR_COMPLET + k * 0.2) * TOUR));
             sourd.forEach(([x, y], k) => [0, 1].forEach((n) => { const age = reste(t - k * 530 - n * 800, 1600); for (const [px, py, teinte] of anneauA({ age: age * 0.68, taille: 3, graine: k + 5 * n })) { ctx.fillStyle = teinte === 'blanc' ? '#ffffff' : '#b4ffff'; ctx.fillRect(x + px, y + py, 1, 1); } }));
             sourd.forEach(([x, y], k) => { for (let n = 0; n < 3; n++) { const u = reste(t / 800 + n / 3 + k * 0.21, 1); pastille(ctx, x + 7 * Math.sin(n * 2.4 + k), y + 5 - 9 * u, 1 + 2 * u, 1 + 1.6 * u, '#ffffff'); } });
             bouillon(ctx, t, 248, 200, 27, 40);
         } });
     },
 
-    async finlac({ bowser, prairie }) {
+    async finlac({ bowser, mario, prairie }) {
         const sol = etaler(prairie, 100, 520);
         const [l, h] = ECRAN;
         const cours = courbe([[-260, 120], [-120, 150], [40, 240], [180, 262], [310, 236], [430, 262], [560, 310], [720, 330], [900, 340], [1080, 350]]);
@@ -530,17 +552,15 @@ const SCENES = {
         const trajet = ronde([[180, 440], [280, 400], [370, 432], [385, 505], [285, 540], [190, 512]]);
         const choses = [
             auVent(decors.joncs(9, 50), 500, 328, 4), auVent(decors.joncs(11, 72), 716, 104, 4), auVent(decors.joncs(6, 78), 640, 560, 4),
-            chose(decors.rocher(4, 98, 64, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 330, 120), chose(decors.fleurs(2), 90, 380),
+            chose(decors.rocher(4, 98, 64, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 330, 120),
         ];
         ombrer(sol, choses);
-        const feuilles = [[596, 440, 26, 1], [640, 470, 21, 0]].map(([x, y, r, f], k) => ({ vue: decors.nenuphar(k + 3, r, Boolean(f)), x, y, k }));
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet)], aPlat: (ctx, t) => {
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet), aPlat: (ctx, t) => {
             ctx.drawImage(enImage(eauMelee(eauDe(eau, t), eauDe(immobile, t), calme)), 0, 0);
-            for (const { vue, x, y, k } of feuilles) poserTampon(ctx, vue, x + 1.4 * Math.sin((t / TOUR_COMPLET + k * 0.3) * TOUR), y + Math.sin((2 * t / TOUR_COMPLET + k * 0.2) * TOUR));
         } });
     },
 
-    async finmer({ bowser, prairie }) {
+    async finmer({ bowser, mario, prairie }) {
         const [l, h] = ECRAN;
         const sol = etaler(creerSol('plage', { graine: 8 }), 300, 120);
         const [large, moyen] = [bruit(151, 230), bruit(152, 80)];
@@ -566,17 +586,17 @@ const SCENES = {
         };
         const trajet = ronde([[180, 330], [262, 300], [345, 345], [352, 425], [262, 462], [178, 415]]);
         const choses = [
-            auVent(decors.palmier(1, 160), 92, 330, 5), auVent(decors.palmier(2, 165), 610, 176, 5), chose(decors.rocher(4, 92, 60, decors.PIERRE.grise), 770, 74), chose(decors.etoileDeMer(5, 15), 230, 540),
+            auVent(decors.palmier(1, 160), 92, 330, 5), auVent(decors.palmier(2, 165), 610, 176, 5), chose(decors.rocher(4, 92, 60, decors.PIERRE.grise), 770, 74),
         ];
         ombrer(sol, choses, ombreChaude);
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet, { enfonce: (x, y, t) => (eau.dansLEau(x, y) ? 0 : mer.eauEn(x, y, t)) })], aPlat: (ctx, t) => {
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet, { enfonce: (x, y, t) => (eau.dansLEau(x, y) ? 0 : mer.eauEn(x, y, t)) }), aPlat: (ctx, t) => {
             ctx.drawImage(enImage(eauDe(eau, t, undefined, repeindre)), 0, 0);
             ctx.drawImage(enImage(mer.dessiner(t)), 0, 0);
             dessinerTraces(ctx, trajet, t, ['#dfc07e', '#f6e4b0'], (x, y) => !herbe[Math.round(y) * l + Math.round(x)] && dAu(x, y) < -70);
         } });
     },
 
-    async finmarais({ bowser, prairie }) {
+    async finmarais({ bowser, mario, prairie }) {
         const [l, h] = ECRAN;
         const sol = etaler(creerSol('marais', { graine: 5 }), 700, 300);
         const lisiere = [bruit(171, 130), bruit(172, 36), bruit(173, 11)];
@@ -598,17 +618,15 @@ const SCENES = {
         const choses = [
             chose(decors.arbreMort(1, 160, decors.GRIS, { mousse: decors.LICHEN }), 610, 124),
             ...[[620, 398, 78], [740, 262, 74]].map(([x, y, haut], k) => auVent(decors.joncs(k + 1, haut), x, y, 5)),
-            chose(decors.champignons(1, 30, 'violet'), 780, 584), chose(decors.rocher(4, 86, 56, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 300, 130),
+            chose(decors.rocher(4, 86, 56, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 300, 130),
         ];
         ombrer(sol, choses);
-        const feuilles = [[880, 140, 25, 1], [905, 350, 24, 0], [850, 510, 24, 1]].map(([x, y, r, f], k) => ({ vue: decors.nenuphar(k + 1, r, Boolean(f)), x, y, k }));
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet)], aPlat: (ctx, t) => {
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet), aPlat: (ctx, t) => {
             ctx.drawImage(enImage(eauMelee(eauMelee(eauDe(eau, t), eauDe(eau, t, 'trouble'), trouble), eauDe(immobile, t, 'marais'), verte)), 0, 0);
-            for (const { vue, x, y, k } of feuilles) poserTampon(ctx, vue, x + 1.4 * Math.sin((t / TOUR_COMPLET + k * 0.3) * TOUR), y + Math.sin((2 * t / TOUR_COMPLET + k * 0.2) * TOUR));
         } });
     },
 
-    async fingouffre({ bowser, prairie }) {
+    async fingouffre({ bowser, mario, prairie }) {
         const [l, h] = ECRAN;
         const trou = ronds([[655, 408, 178], [790, 420, 128], [530, 436, 104]], 191, { plat: 0.62, bosses: 15 });
         const vide = surTout(l, h, (x, y) => (trou(x, y) < 0 ? 1 : 0));
@@ -667,10 +685,10 @@ const SCENES = {
         const trajet = ronde([[180, 350], [280, 312], [372, 350], [366, 424], [270, 462], [182, 424]]);
         const choses = [
             chose(decors.rocher(4, 92, 60, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 770, 262), chose(decors.rocher(17, 60, 42, decors.PIERRE.grise, { coiffe: decors.MOUSSE }), 530, 284),
-            auVent(decors.joncs(2, 76), 440, 220, 4), chose(decors.souche(5, undefined, 52), 108, 540), chose(decors.fleurs(2), 880, 575),
+            auVent(decors.joncs(2, 76), 440, 220, 4),
         ];
         ombrer(sol, choses);
-        return monter({ sol, choses, acteurs: [bowserSur(bowser, trajet)], aPlat: (ctx, t) => {
+        return monter({ sol, choses, acteurs: cortege({ bowser, mario }, trajet), aPlat: (ctx, t) => {
             ctx.drawImage(enImage(eauDe(eau, t, undefined, horsDuTrou)), 0, 0);
             tomber(ctx, t);
         } });
@@ -681,13 +699,13 @@ export const NOMS_DES_SCENES = Object.keys(SCENES);
 let lieux;
 export async function preparer(nom) {
     lieux ??= (async () => {
-        const [herbe, bowser, flammes] = await Promise.all([chargerImage('/assets/ground.jpeg'), chargerPersonnage('/assets/bowser'), chargerPersonnage('/assets/flammes')]);
+        const [herbe, etoile, bowser, mario, flammes] = await Promise.all([...['ground.jpeg', 'star.png'].map((f) => chargerImage(`/assets/${f}`)), ...['bowser', 'mario', 'flammes'].map((d) => chargerPersonnage(`/assets/${d}`))]);
         const aujourdhui = toile(herbe.width * SOL, herbe.height * SOL);
         const ctx = pinceauDe(aujourdhui);
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(herbe, 0, 0, aujourdhui.width, aujourdhui.height);
         enAplats(aujourdhui, PRAIRIE);
-        return { aujourdhui, prairie: creerSol('prairie', { graine: 5 }), bowser, flammes };
+        return { aujourdhui, prairie: creerSol('prairie', { graine: 5 }), etoile, bowser, mario, flammes };
     })();
     return SCENES[nom](await lieux);
 }

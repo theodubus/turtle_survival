@@ -266,7 +266,7 @@ const passerLeLac = (nageur, eau, hauteurs) => laBonne(hauteurs.flatMap((y) => s
 export const dansLeGrandLac = (eau) => [passerLeLac(NAGEURS.bowser, eau, suite(94, 110, 1)), passerLeLac(NAGEURS.mario, eau, suite(80, 95, 1))];
 
 // Le sol, puis l'eau, le point (gauche, haut) du monde au coin de l'image.
-function dessinerLesLieux(ctx, sol, eau, t, [gauche, haut]) {
+export function dessinerLesLieux(ctx, sol, eau, t, [gauche, haut]) {
     const cote = sol.width;
     const debut = (v) => -(((v % cote) + cote) % cote);
     for (let x = debut(gauche); x < ctx.canvas.width; x += cote) for (let y = debut(haut); y < ctx.canvas.height; y += cote) ctx.drawImage(sol, x, y);
@@ -291,7 +291,7 @@ function eauDessinee(eau, t) {
 }
 
 // Celui qui traverse, à un instant t de sa traversée, sur l'eau à son instant `heure` : ses ronds, son éclaboussure, puis lui. Avant de partir et une fois arrivé, il est debout.
-function dessinerTraversee(ctx, qui, passage, t, heure, [gauche, haut]) {
+export function dessinerTraversee(ctx, qui, passage, t, heure, [gauche, haut]) {
     const { nageur, eau, tours, porte, avant, nage, apres, nageDe, nageA, duree } = passage;
     const { coup, force, large } = nageur;
     const { morceaux } = deroule(nageur, tours, porte);
@@ -393,12 +393,11 @@ export const TRAJETS = {
 export const trajetDe = (ou, eau) => trajetDeBoule(eau, TRAJETS[ou].depart, TRAJETS[ou].etapes(eau));
 
 // Les huit directions de la boule, des quatre de la planche : rouler vers la gauche, c'est rouler vers la droite à l'envers.
-const ROULE = { d: ['d', 1], g: ['d', -1], h: ['h', 1], b: ['h', -1], hd: ['hd', 1], bg: ['hd', -1], bd: ['bd', 1], hg: ['bd', -1] };
+export const ROULE = { d: ['d', 1], g: ['d', -1], h: ['h', 1], b: ['h', -1], hd: ['hd', 1], bg: ['hd', -1], bd: ['bd', 1], hg: ['bd', -1] };
 
 // La boule, sur son trajet, à un instant ; (gauche, haut) : le point du monde au coin de l'image.
-function dessinerBoule(ctx, qui, sol, eau, { ou, cap, fond, e, eclats, derive }, t, [gauche, haut]) {
+export function dessinerBoule(ctx, qui, eau, { ou, cap, fond, e, eclats, derive }, t, [gauche, haut]) {
     const { large } = BOULE;
-    dessinerLesLieux(ctx, sol, eau, t, [gauche, haut]);
     const mouille = (px, py) => eau.dansLEau(px + gauche, py + haut);
     const ecran = ([x, y]) => [Math.round(x) - gauche, Math.round(y) - haut];
     const angleA = (ms) => Math.atan2(...[...sens(cap(ms))].reverse());
@@ -506,7 +505,8 @@ export async function preparer(nom) {
         const lac = nom === 'boule-lac';
         const eau = lac ? creerLacDe(...GRAND_LAC) : creerRiviere(RIVIERE);
         const trajet = trajetDe(lac ? 'lac' : 'riviere', eau);
-        return enGrand(lac ? BOUCLE : COURS, trajet.duree, (ctx, t) => dessinerBoule(ctx, bowser, sol, eau, trajet, t, lac ? DU_LAC : [0, 0]),
+        const coin = lac ? DU_LAC : [0, 0];
+        return enGrand(lac ? BOUCLE : COURS, trajet.duree, (ctx, t) => { dessinerLesLieux(ctx, sol, eau, t, coin); dessinerBoule(ctx, bowser, eau, trajet, t, coin); },
             (t) => (t >= trajet.duree ? '' : { herbe: "Sur l'herbe : elle roule", peu: 'Eau peu profonde : elle roule au fond', profond: 'Eau profonde : elle flotte' }[trajet.fond(t)]));
     }
     if (nom === 'formes') {
