@@ -284,3 +284,18 @@ réglage dans la politique, que l'humain seul écrit, est B-0050.
 
 Entre ces deux messages, l'agent avait répondu non, et proposé ce texte, que le second accepte : « Consigne : pas de revue adversariale tant qu'un aperçu n'est pas validé. Une seule, à sa validation, avant que son code entre dans le jeu. Elle reste obligatoire pour le code du jeu et les garde-fous. »
 D'ici là, l'agent relit lui-même, et le script de vérification contrôle.
+
+## C-0033 — Biomes : peu d'éléments, chacun montré avec son interaction ; trop lourde, l'élément sort
+
+> statut : en vigueur · source : J-2026-12-30-T · date : 2026-12-30
+
+> « Biomes : y'a pas mal d'éléments avec lesquels on a pas programmé d'interaction, et l'interaction en soit serait une fonctionnalités (que j'ai pas forcement demandé)
+>
+> Je veux pas qu'il y ait rien dans les biomes mais je veux pas plein d'éléments non demandés non plus
+>
+> Pour chaque élément que tu ajoutes (arbre, feuille, champignon, etc) Je veux aussi voir comment on interagi avec, est ce qu'on le traverse, doit le contourner, est ce que l'arbre se brûle, est ce que la glace fait glisser, etc
+> Et je jugerai ce qui doit rester
+>
+> Si l'interaction avec un objet est trop lourde ça degage »
+
+Un élément d'un biome ne se propose qu'avec son interaction, vue en mouvement : à pied, en boule, au feu, et avec les Mario. L'agent retire de lui-même ce dont l'interaction serait lourde, ou serait une fonctionnalité de plus ; du reste, l'humain juge.
