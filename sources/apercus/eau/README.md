@@ -18,13 +18,13 @@ Le lac a une forme nouvelle. À gauche, une anse en pente douce, où l'on a pied
 
 ![Bowser entre dans l'eau à pied, saute dans la profonde, y nage et en ressort, dans les huit directions](03-bowser-nage.gif)
 
-Les huit directions sont synchronisées : tous partent, sautent, ressortent et s'arrêtent au même instant. Avant, ils sautaient avec jusqu'à 0,6 seconde d'écart.
+Il sort de l'eau d'un saut plus bas : ses pieds passent à 4 px au-dessus de la surface, au lieu de 17. Son saut d'entrée n'a pas changé.
 
 ## 04 — Mario fait de même, dans les huit directions
 
 ![Mario fait de même, dans les huit directions](04-mario-nage.gif)
 
-Synchronisés de même. Ni les sauts ni la nage n'ont changé.
+De même : 7 px au-dessus de la surface en sortant, au lieu de 24.
 
 ## 05 — Une rivière, au même écran : Bowser y entre par la plage, et le courant l'emporte dans le chenal
 
@@ -62,34 +62,27 @@ Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vagu
 
 Dans le chenal, elle flotte, et le courant l'emporte dans le virage ; au gué, elle roule de nouveau et sort. Au retour, elle passe le gué tout droit, puis le chenal, qui la déporte.
 
-## 11 — À choisir : six rivières, chacune à l'écran du jeu, en réduction
+## 11 — À choisir : cinq rivières, chacune à l'écran du jeu, en réduction
 
-![À choisir : six rivières, chacune à l'écran du jeu, en réduction](11-rivieres.gif)
+![À choisir : cinq rivières, chacune à l'écran du jeu, en réduction](11-rivieres.gif)
 
-Les anciennes B, D et E sont parties ; les lettres se suivent de nouveau. Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.
+L'ancienne E est partie, et l'ancienne F devient E. Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.
 
 - **A**, qui ne change pas, 61 % de profond : le tracé des aperçus 05, 07, 08 et 10.
-- **B**, avant C, 76 % : près d'un quart plus large ; cinq bancs, tous de formes différentes, dont deux portent une petite île. L'aperçu 14 la montre de près.
-- **C**, avant F, qui ne change pas, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.
-- **D**, avant G, qui ne change pas, 72 % : de l'eau peu profonde à l'intérieur de certains virages, sans sable.
-- **E**, avant H, 73 % : le même tracé, avec moins de sable. L'aperçu 12 la montre de près.
-- **F**, nouvelle, 71 % : des virages plus doux, avec une vraie plage. L'aperçu 13 la montre de près.
+- **B**, qui ne change pas, 76 % : un fleuve plus large, cinq bancs de formes différentes, dont deux portent une petite île. L'aperçu 13 la montre de près.
+- **C**, qui ne change pas, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.
+- **D**, refaite, 75 % : l'eau peu profonde longe la rive du virage, à peu près à la même distance partout, part de bien avant et finit bien après, comme sur ton croquis coché.
+- **E**, avant F, refaite, 71 % : de même, avec une plage de sable qui suit aussi la rive. L'aperçu 12 la montre de près.
 
-## 12 — La rivière E en taille réelle : moins de sable, au creux des mêmes virages
+## 12 — La rivière E en taille réelle : le sable et l'eau peu profonde longent le virage
 
-![La rivière E en taille réelle : moins de sable, au creux des mêmes virages](12-sable.gif)
+![La rivière E en taille réelle : le sable et l'eau peu profonde longent le virage](12-sable.gif)
 
-J'ai compris « trop loin » comme « trop avancé dans l'eau » : le sable avance de 32 px au lieu de 52, et ne remonte plus sur les côtés du virage. Si tu voulais dire autre chose, dis-le-moi.
+Tout le long du virage, une trentaine de px de sable, puis 45 à peu près d'eau claire, qui s'amincissent de chaque côté. Avant, le sable et l'eau claire formaient une bosse de 112 px au milieu du virage.
 
-## 13 — La rivière F en taille réelle : la plage sur une rivière moins courbée
+## 13 — La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc
 
-![La rivière F en taille réelle : la plage sur une rivière moins courbée](13-sable-doux.gif)
-
-Le sable a presque la même largeur qu'avant, mais le virage est plus rond : la plage s'étale le long de la rive au lieu de coiffer une pointe.
-
-## 14 — La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc
-
-![La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc](14-bancs.gif)
+![La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc](13-bancs.gif)
 
 Il part de la rive et nage contre le courant jusqu'à l'île, la passe à pied, repart à la nage et reprend pied sur un banc, au milieu du fleuve. L'eau reste claire tout autour des îles.
 
