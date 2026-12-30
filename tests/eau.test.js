@@ -53,7 +53,7 @@ describe('L’eau, sa surface et ses rives', LENT, () => {
         expect(fautes).toEqual([]);
     });
 
-    it('une rivière boucle sans saut, coule vers l’aval à la vitesse du courant, ne se déchire pas, et l’eau continue au bord du cadre', () => {
+    it('une rivière boucle, son courant descend son cours sans déchirer la surface, et l’eau continue au bord du cadre', () => {
         const { dire, fautes } = relever();
         // de la dernière image de son cours à la première, pas plus de changement qu'entre deux images qui se suivent
         const change = (t) => differents(eauA(riviere, t, PAS).pixels, eauA(riviere, t + PAS, PAS).pixels);

@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # L-0046 — Lot de l'eau en aperçu : la surface, la rive, puis Mario qui nage
 
-> statut : en cours · origine : J-2026-12-29-E · après : T-0131, T-0132 · lu : backlog@a7c84806 · utilisation-début : 32 % @ 2026-12-29T14:30:00Z, 17 % @ 2027-01-03T20:00:00Z
+> statut : fait · origine : J-2026-12-29-E · après : T-0131, T-0132 · lu : backlog@a7c84806 · utilisation-début : 32 % @ 2026-12-29T14:30:00Z, 17 % @ 2027-01-03T20:00:00Z · ref : J-2026-12-30-O · utilisation-fin : 46 % @ 2026-12-30T15:30:00Z, 64 % @ 2027-01-04T02:00:00Z
 
 Les deux tâches montrent la même eau, sur la même page d'aperçus, sur une branche `proto/` : rien du jeu ne change. Les questions d'intention de B-0051 se posent au premier message du lot, sans l'attendre : l'aspect de l'eau n'en dépend pas. L'entrée de l'eau dans le jeu fera un autre lot, une fois l'humain d'accord sur les deux.
 
