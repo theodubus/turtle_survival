@@ -24,10 +24,9 @@ APERCUS = {
     "08-gue": ("gue", ("bowser", "mario"), 1, "La même rivière, passée deux fois par Bowser, puis Mario : à la nage dans le chenal, à pied au gué"),
     "09-boule-lac": ("boule-lac", ("bowser",), 1, "La boule à pics dans le grand lac : elle roule dans l'anse et flotte au large"),
     "10-boule-riviere": ("boule-riviere", ("bowser",), 1, "La boule à pics dans la rivière : elle flotte dans le chenal et roule au gué"),
-    "11-rivieres": ("rivieres", ("bowser",), 1, "À choisir : six rivières, chacune à l'écran du jeu, en réduction"),
-    "12-sable": ("sable", ("bowser",), 1, "La rivière E en taille réelle : moins de sable, au creux des mêmes virages"),
-    "13-sable-doux": ("sable-doux", ("bowser",), 1, "La rivière F en taille réelle : la plage sur une rivière moins courbée"),
-    "14-bancs": ("bancs", ("bowser",), 1, "La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc"),
+    "11-rivieres": ("rivieres", ("bowser",), 1, "À choisir : cinq rivières, chacune à l'écran du jeu, en réduction"),
+    "12-sable": ("sable", ("bowser",), 1, "La rivière E en taille réelle : le sable et l'eau peu profonde longent le virage"),
+    "13-bancs": ("bancs", ("bowser",), 1, "La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc"),
 }
 
 en_nombre = lambda t: t[..., :3].astype(np.int64) @ (1 << 16, 1 << 8, 1)
@@ -117,8 +116,8 @@ def ecrire_page(sortie):
 NOTES = {
     "01-surface": "C'est le même motif des deux côtés, plus sombre et plus calme dans la profonde. Il recommence tous les 256 px et toutes les 3,2 secondes : on ne doit voir ni bord entre deux motifs, ni saut quand il recommence.",
     "02-lac": "Le lac a une forme nouvelle. À gauche, une anse en pente douce, où l'on a pied longtemps, et une petite île entourée d'eau claire ; à droite, le large, et une rive raide où l'eau devient profonde tout de suite. Mario suit la même règle que Bowser.",
-    "03-bowser-nage": "Les huit directions sont synchronisées : tous partent, sautent, ressortent et s'arrêtent au même instant. Avant, ils sautaient avec jusqu'à 0,6 seconde d'écart.",
-    "04-mario-nage": "Synchronisés de même. Ni les sauts ni la nage n'ont changé.",
+    "03-bowser-nage": "Il sort de l'eau d'un saut plus bas : ses pieds passent à 4 px au-dessus de la surface, au lieu de 17. Son saut d'entrée n'a pas changé.",
+    "04-mario-nage": "De même : 7 px au-dessus de la surface en sortant, au lieu de 24.",
     "05-riviere": "C'est la rivière A de l'aperçu 11 : le même tracé, mais profond sur 61 % de sa surface, au lieu de 39 %. Il reste une plage à l'intérieur de chaque virage, et un gué à droite. "
                   "Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.",
     "06-formes": "Un petit lac sans eau profonde, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. L'eau reste basse au fond des anses, au bout des bras, dans les passages étroits et autour de l'île. Bowser donne l'échelle.",
@@ -126,16 +125,14 @@ NOTES = {
     "08-gue": "À gauche, le chenal se nage, et le courant déporte celui qui le traverse ; à droite, au gué, on passe à pied.",
     "09-boule-lac": "Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vague devant elle ; au large, elle flotte et va deux fois moins vite.",
     "10-boule-riviere": "Dans le chenal, elle flotte, et le courant l'emporte dans le virage ; au gué, elle roule de nouveau et sort. Au retour, elle passe le gué tout droit, puis le chenal, qui la déporte.",
-    "11-rivieres": "Les anciennes B, D et E sont parties ; les lettres se suivent de nouveau. Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.\n\n"
+    "11-rivieres": "L'ancienne E est partie, et l'ancienne F devient E. Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.\n\n"
                    "- **A**, qui ne change pas, 61 % de profond : le tracé des aperçus 05, 07, 08 et 10.\n"
-                   "- **B**, avant C, 76 % : près d'un quart plus large ; cinq bancs, tous de formes différentes, dont deux portent une petite île. L'aperçu 14 la montre de près.\n"
-                   "- **C**, avant F, qui ne change pas, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.\n"
-                   "- **D**, avant G, qui ne change pas, 72 % : de l'eau peu profonde à l'intérieur de certains virages, sans sable.\n"
-                   "- **E**, avant H, 73 % : le même tracé, avec moins de sable. L'aperçu 12 la montre de près.\n"
-                   "- **F**, nouvelle, 71 % : des virages plus doux, avec une vraie plage. L'aperçu 13 la montre de près.",
-    "12-sable": "J'ai compris « trop loin » comme « trop avancé dans l'eau » : le sable avance de 32 px au lieu de 52, et ne remonte plus sur les côtés du virage. Si tu voulais dire autre chose, dis-le-moi.",
-    "13-sable-doux": "Le sable a presque la même largeur qu'avant, mais le virage est plus rond : la plage s'étale le long de la rive au lieu de coiffer une pointe.",
-    "14-bancs": "Il part de la rive et nage contre le courant jusqu'à l'île, la passe à pied, repart à la nage et reprend pied sur un banc, au milieu du fleuve. L'eau reste claire tout autour des îles.",
+                   "- **B**, qui ne change pas, 76 % : un fleuve plus large, cinq bancs de formes différentes, dont deux portent une petite île. L'aperçu 13 la montre de près.\n"
+                   "- **C**, qui ne change pas, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.\n"
+                   "- **D**, refaite, 75 % : l'eau peu profonde longe la rive du virage, à peu près à la même distance partout, part de bien avant et finit bien après, comme sur ton croquis coché.\n"
+                   "- **E**, avant F, refaite, 71 % : de même, avec une plage de sable qui suit aussi la rive. L'aperçu 12 la montre de près.",
+    "12-sable": "Tout le long du virage, une trentaine de px de sable, puis 45 à peu près d'eau claire, qui s'amincissent de chaque côté. Avant, le sable et l'eau claire formaient une bosse de 112 px au milieu du virage.",
+    "13-bancs": "Il part de la rive et nage contre le courant jusqu'à l'île, la passe à pied, repart à la nage et reprend pied sur un banc, au milieu du fleuve. L'eau reste claire tout autour des îles.",
 }
 
 

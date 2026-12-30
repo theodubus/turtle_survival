@@ -1,6 +1,6 @@
 // Vérifie l'eau des aperçus (T-0131, T-0132) : la surface se répète sans couture, dans l'espace et dans le temps, la rive et le courant d'une rivière bouclent, les ronds et l'éclaboussure finissent, le corps se bleuit sous l'eau seulement ;
 // l'eau est profonde là où elle l'est dans un vrai lac et une vraie rivière ; dans chaque aperçu, on marche là où l'on a pied, on saute dans la profonde, on y nage et on en sort au bon endroit, le visage hors de l'eau et les membres dedans ; le courant n'emporte que qui nage, lui
-// fait suivre le chenal et se combine avec sa nage ; chaque famille de lacs et chaque rivière proposée a la forme qu'elle dit ; personne ne reste figé avant ni après un saut ; la boule à pics roule au fond, puis flotte.
+// fait suivre le chenal et se combine avec sa nage ; il sort de l'eau d'un saut plus bas que celui de son animation ; chaque famille de lacs et chaque rivière proposée a la forme qu'elle dit ; personne ne reste figé avant ni après un saut ; la boule à pics roule au fond, puis flotte.
 // Ses parties se lancent ensemble, chacune dans son processus, ou une seule par son nom :
 //   node sources/apercus/eau/verifier.mjs [surface | fonds | rivieres | bancs | lacs | traversees | corps | boule]
 import { execFile } from 'node:child_process';
@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { lirePng } from '../../../outils/planches.js';
 import { poseA } from '../../../animations.js';
 import { ANNEAU, BANCS, BERGE, BOUCLE, COURANT, COURS, FAMILLES, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, meandre, motifA, plonger, proueA, sillageA, surfaceA } from './eau.js';
-import { BOULE, FORMES, GRAND_LAC, NAGEURS, PAR_LE_MILIEU, PLAGES, REMONTE, RIVIERE, RIVIERES, SUR_LA_RIVE, VERS, auGue, dUnePlageALAutre, dansLeCourant, dansLeGrandLac, dansLeVirage, deroule, enfoncement, lesHuit, ouEst, parLIle, porterDans, trajetDe } from './scenes.js';
+import { BOULE, FORMES, GRAND_LAC, NAGEURS, PAR_LE_MILIEU, PLAGES, RIVIERE, RIVIERES, SUR_LA_RIVE, VERS, auGue, dUnePlageALAutre, dansLeCourant, dansLeGrandLac, dansLeVirage, deroule, enfoncement, lesHuit, ouEst, parLIle, porterDans, sautDeSortie, trajetDe } from './scenes.js';
 
 const fautes = [];
 const dire = (vrai, faute) => { if (!vrai) fautes.push(faute); };
@@ -205,7 +205,7 @@ PARTIES.fonds = () => {
 PARTIES.rivieres = () => {
     const eaux = RIVIERES.map(([, forme]) => creerRiviere(forme));
     const coupes = eaux.map((eau, n) => coupeDe(eau, RIVIERES[n][1]));
-    const lettre = (n) => `la rivière ${'ABCDEF'[n]}`;
+    const lettre = (n) => `la rivière ${'ABCDE'[n]}`;
     eaux.forEach((eau, n) => {
         const { creux, fonds, profondeur, largeur, hauteur } = eau;
         profondVisible(lettre(n), eau);
@@ -248,33 +248,51 @@ PARTIES.rivieres = () => {
         dire(vus.join(' ; ') === 'herbe,peu,profond,peu,herbe ; herbe,peu,profond,peu' && premiere.apres.ou(premiere.apres.duree).join() === seconde.avant.ou(0).join(), `B : Bowser passe par ${vus.join(' ; ')}`);
         dire(premiere.duree + seconde.duree <= 2 * COURS - 600, `B : son trajet dure ${premiere.duree + seconde.duree} ms`);
     }
-    // D, E et F : contre la rive intérieure des deux premiers virages, l'eau est peu profonde sur la moitié de la rivière à peu près, et profonde de là à l'autre rive ; dans le troisième, elle est profonde d'une rive à l'autre. Dans E et F, le sable vient d'abord, au sec, entre l'herbe et l'eau
-    for (const n of [3, 4, 5]) {
+    // D et E : dans les deux premiers virages, l'eau peu profonde longe la rive intérieure, à peu près à la même distance partout, au moins cinq fois plus longue que large, et la rejoint en pente douce ; de là à l'autre rive, l'eau est profonde. Dans le troisième, elle est profonde
+    // d'une rive à l'autre. Dans E, le sable vient d'abord, au sec, entre l'herbe et l'eau, et la suit de même, plus mince qu'elle
+    for (const n of [3, 4]) {
         const eau = eaux[n];
-        const { cours, plages } = RIVIERES[n][1];
+        const { cours, demi, plages } = RIVIERES[n][1];
         for (const [k, [au, , peu, sable = 0]] of plages.entries()) {
             const dedans = k ? 1 : -1; // le premier virage tourne à gauche, le second à droite
-            const [[ax, ay], [bx, by], [x, y]] = [cours[au - 1], cours[au + 1], cours[au]];
-            const long = Math.hypot(bx - ax, by - ay);
-            let suite = ''; // ce qu'on traverse, de l'herbe du dedans à celle du dehors
-            const large = {};
-            for (let t = 135; t >= -135; t--) {
-                const la = [x - (dedans * t * (by - ay)) / long, y + (dedans * t * (bx - ax)) / long];
-                const quoi = eau.surLeSable(...la) ? 's' : eau.enProfond(...la) ? 'P' : eau.dansLEau(...la) ? 'p' : 'h';
-                if (suite.at(-1) !== quoi) suite += quoi;
-                large[quoi + (quoi === 'p' && suite.includes('P') ? "'" : '')] = (large[quoi + (quoi === 'p' && suite.includes('P') ? "'" : '')] ?? 0) + 1;
-                if (quoi === 's') dire(!eau.dansLeCreux(...la), `${lettre(n)} : le sable est mouillé en ${la.map(Math.round)}`);
+            const bande = []; // tous les 5 px du cours : [le chemin fait le long de la rive, la largeur du sable, celle du sable et de l'eau peu profonde], px ; vide au bord du cadre
+            for (let i = au - 420, rive = null, chemin = 0; i <= au + 420; i += 5) {
+                const [[ax, ay], [bx, by], [x, y]] = [cours[i - 1], cours[i + 1], cours[i]];
+                const long = Math.hypot(bx - ax, by - ay);
+                const la = (t) => [x - (dedans * t * (by - ay)) / long, y + (dedans * t * (bx - ax)) / long]; // à t px du milieu, vers l'intérieur du virage
+                let t = 1.3 * demi; // on vient de l'herbe
+                while (t > 0 && !eau.dansLeCreux(...la(t)) && !eau.surLeSable(...la(t))) t--;
+                let s = t;
+                while (eau.surLeSable(...la(s))) s--;
+                let p = s;
+                while (p > -demi && !eau.enProfond(...la(p))) p--;
+                let q = p;
+                while (eau.enProfond(...la(q))) q--;
+                const horsDuCadre = ([px, py]) => px < 2 || py < 2 || px > eau.largeur - 3 || py > eau.hauteur - 3;
+                if (horsDuCadre(la(t)) || horsDuCadre(la(p))) { rive = null; continue; }
+                chemin += rive ? Math.hypot(la(t)[0] - rive[0], la(t)[1] - rive[1]) : 0;
+                rive = la(t);
+                bande.push({ i, chemin, sable: t - s, large: t - p, profond: p - q });
             }
-            dire(/^hs?p?P/.test(suite) && suite.includes('s') === sable > 0 && (large.s ?? 0) >= 0.7 * sable && (large.s ?? 0) + large.p > 0.8 * peu && (large.s ?? 0) + large.p < 1.15 * peu && large.p > 40 && large.P > 45 && large["p'"] < 20, `${lettre(n)}, plage ${k + 1} : ${suite}, ${JSON.stringify(large)}`);
+            const milieu = bande.filter(({ i }) => Math.abs(i - au) <= 100); // le virage lui-même
+            const visible = bande.filter(({ large }) => large > 24); // ailleurs, l'eau claire du bord en fait une quinzaine
+            const long = visible.at(-1).chemin - visible[0].chemin;
+            const [mince, epais] = [Math.min, Math.max].map((f) => f(...milieu.map(({ large }) => large)));
+            const pente = Math.max(...bande.slice(2).map(({ large, chemin }, j) => Math.abs(large - bande[j].large) / Math.max(5, chemin - bande[j].chemin)));
+            const qui = `${lettre(n)}, plage ${k + 1}`;
+            dire(mince > 0.75 * peu && epais < 1.2 * peu, `${qui} : dans le virage, l'eau peu profonde va de ${mince} à ${epais} px de la rive`);
+            dire(long > 5 * epais, `${qui} : ${long.toFixed(0)} px de long pour ${epais} de large`);
+            dire(pente < 1.2, `${qui} : elle rejoint la rive d'un coup, ${pente.toFixed(1)} px par px`);
+            dire(milieu.every(({ profond }) => profond > 0.8 * demi), `${qui} : il ne reste que ${Math.min(...milieu.map(({ profond }) => profond))} px d'eau profonde en face`);
+            dire(bande.every((b) => !b.sable || b.large - b.sable > 25), `${qui} : le sable touche presque l'eau profonde`);
+            dire(sable ? milieu.every((b) => b.sable > 0.6 * sable && b.sable < 1.4 * sable) : bande.every((b) => !b.sable), `${qui} : ${milieu.map((b) => b.sable)} px de sable dans le virage`);
         }
         const troisieme = coupes[n](1595);
         dire(troisieme.profond[2] > 0.8 * troisieme.rive[2], `${lettre(n)} : le troisième virage n'est profond que sur ${troisieme.profond[2]} px de ${troisieme.rive[2]}`);
     }
     {
-        // le sable de E reste au creux du virage, et avance peu ; F tourne moins, et a plus de sable
-        const [[, , , sableE, longE], [, , , sableF, longF]] = [4, 5].map((n) => RIVIERES[n][1].plages[0]);
         const ample = (n) => { const ys = RIVIERES[n][1].cours.map(([, y]) => y); return Math.max(...ys) - Math.min(...ys); };
-        dire(!eaux[3].sable.some((v) => v) && sableE < 40 && longE < 150 && sableF > sableE && longF > longE && ample(5) < 0.7 * ample(4), `E et F : ${sableE} et ${sableF} px de sable, sur ${longE} et ${longF}, et ${ample(4).toFixed(0)} et ${ample(5).toFixed(0)} px d'un virage à l'autre`);
+        dire(ample(4) < 0.7 * ample(3), `E : ses virages ne sont pas plus doux que ceux de D, ${ample(4).toFixed(0)} et ${ample(3).toFixed(0)} px de l'un à l'autre`);
         for (const [n, trajet] of Object.values(PLAGES)) {
             const eau = eaux[n];
             dire(eau.sable.some((v) => v) && !eau.sable.some((v, o) => v && (eau.profondeur[o] || eau.fonds[o] > 0)), `${lettre(n)} : son sable est dans l’eau`);
@@ -418,18 +436,34 @@ PARTIES.traversees = () => {
 };
 
 // le corps dans l'eau : de combien il s'enfonce, et ce qui en sort
+const suiteDe = (de, a) => Array.from({ length: Math.round((a - de) / 10) + 1 }, (_, n) => de + 10 * n);
+function poseDe(qui, morceaux, d, t) { // sa pose à cet instant de son déroulé
+    let [reste, k] = [t, 0];
+    while (k < morceaux.length - 1 && reste >= morceaux[k][2]) reste -= morceaux[k++][2];
+    return poseA(images[qui].table, morceaux[k][0], d, morceaux[k][1] + reste);
+}
 PARTIES.corps = () => {
     // il s'enfonce en entrant, reste enfoncé tant qu'il nage, et ressort sec
     for (const [qui, nageur] of Object.entries(NAGEURS)) {
         const { moments, duree, morceaux } = deroule(nageur, 2);
         // ses pieds quittent le sol et le retrouvent dans l'animation à l'instant où sa route le dit
-        const enLAir = (t) => { let [reste, k] = [t, 0]; while (k < morceaux.length - 1 && reste >= morceaux[k][2]) reste -= morceaux[k++][2]; const { y, hauteur } = poseA(images[qui].table, morceaux[k][0], 'd', morceaux[k][1] + reste); return y + hauteur < -4; };
+        const enLAir = (t) => { const { y, hauteur } = poseDe(qui, morceaux, 'd', t); return y + hauteur < -4; };
         for (const [quand, avant, apres] of [['quitte', false, true], ['pose', true, false]]) dire(enLAir(moments[quand] - 10) === avant && enLAir(moments[quand] + 10) === apres, `${qui} : son saut et sa route ne s'accordent pas à « ${quand} », ${moments[quand]} ms`);
         dire(moments.quitte <= 240 && moments.quitte >= 80 && duree - moments.pose <= 240, `${nageur.dossier} : figé ${moments.quitte} ms avant de sauter dans l'eau, ${duree - moments.pose} ms une fois ressorti`);
         dire(nageur.aPied.pied < Math.min(...Object.keys(VERS).map(nageur.enfonce)) - 5, `${nageur.dossier} : aussi enfoncé là où il a pied que là où il nage`);
+        // pour sortir, ses pieds partent d'où il nage, passent juste au-dessus de l'eau et y redescendent jusqu'au fond, deux fois moins haut au moins que dans son animation, et sans à-coup
+        const dansLAnimation = Math.max(...suiteDe(moments.sort, moments.pose).map((t) => { const { y, hauteur } = poseDe(qui, morceaux, 'd', t); return -y - hauteur; }));
+        for (const d of Object.keys(VERS)) for (const fond of [nageur.aPied.pied, 0]) {
+            const { hauteur, retombe } = sautDeSortie(nageur, d, fond, moments);
+            const hauteurs = suiteDe(moments.sort, moments.pose).map(hauteur);
+            dire(Math.abs(hauteurs[0] + nageur.enfonce(d)) < 1 && Math.abs(hauteurs.at(-1) + fond) < 1, `${qui}, ${d} : il sort de ${hauteurs[0].toFixed(0)} px et se pose à ${hauteurs.at(-1).toFixed(0)}`);
+            dire(Math.max(...hauteurs) > 2 && Math.max(...hauteurs) <= dansLAnimation / 2, `${qui}, ${d} : ses pieds montent à ${Math.max(...hauteurs).toFixed(0)} px en sortant, ${dansLAnimation} dans son animation`);
+            dire(Math.max(...hauteurs.slice(1).map((h, k) => Math.abs(h - hauteurs[k]))) < 5, `${qui}, ${d} : son saut de sortie fait un à-coup`);
+            dire(Math.abs(hauteur(retombe)) < 0.01 && retombe > moments.sort && retombe <= moments.pose, `${qui}, ${d} : il éclabousse à ${retombe.toFixed(0)} ms, ses pieds à ${hauteur(retombe).toFixed(1)} px de l'eau`);
+        }
         for (const d of Object.keys(VERS)) {
             const [a, voulu] = [(t) => enfoncement(nageur, d, moments, t), nageur.enfonce(d)];
-            dire(a(moments.touche - 1) === 0 && a(moments.sort + REMONTE) === 0, `${nageur.dossier}, ${d} : mouillé hors de l'eau`);
+            dire(a(moments.touche - 1) === 0 && a(moments.sort) === 0, `${nageur.dossier}, ${d} : enfoncé avant d'entrer dans l'eau, ou une fois son saut parti`);
             for (let t = moments.touche + 400; t < moments.sort; t += 20) dire(Math.abs(a(t) - voulu) <= 0.12 * voulu + 1, `${nageur.dossier}, ${d} : enfoncé de ${a(t)} px à ${t} ms`);
         }
     }

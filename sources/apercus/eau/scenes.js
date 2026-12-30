@@ -13,18 +13,18 @@ const sens = (d) => VERS[d].map((v) => v / Math.hypot(...VERS[d])); // le vecteu
 
 // Chaque nageur : sa case, et la hauteur du sol dedans, qui laisse la place de son saut, px ; de combien il s'enfonce dans l'eau quand il nage, selon sa direction, sa demi-largeur, son éclaboussure, ses vitesses en px par seconde, le temps d'un coup de bras, et le
 // déroulé de sa nage : l'entrée, un tour de nage, autant de fois qu'on veut, puis la sortie, en un ou plusieurs morceaux, chacun [animation, début dans l'animation, durée], ms ; brasse : la part d'un tour au bout de laquelle il peut sortir ; quitte et touche : quand il quitte le sol et
-// touche l'eau, depuis le début de l'entrée ; sort et pose : quand il quitte l'eau et retouche le sol, depuis le début de la sortie. aPied : ses vitesses sur l'herbe et là où il a pied, px par seconde, et de combien il est alors dans l'eau, px.
+// touche l'eau, depuis le début de l'entrée ; sort et pose : quand il quitte l'eau et retouche le sol, depuis le début de la sortie ; bond : de combien ses pieds passent alors au-dessus de l'eau, px, moins haut que dans son animation. aPied : ses vitesses sur l'herbe et là où il a pied, px par seconde, et de combien il est alors dans l'eau, px.
 export const NAGEURS = {
     // nage_entre_et_sort est d'un seul tenant, et il s'y arrête longtemps, avant de sauter et une fois retombé : on n'en garde que 240 ms de chaque côté, accroupi puis qui pousse, retombé puis qui se redresse. La nage y va de 1 280 à 2 880 ms, deux tours entiers de sa brasse. De face, sa gueule pend plus bas que son menton de profil : il s'enfonce moins, pour qu'elle reste hors de l'eau.
     bowser: {
         dossier: '/assets/bowser', case: [116, 144], sol: 88, enfonce: (d) => ({ h: 32, b: 22, bg: 26, bd: 26, g: 28, d: 28 })[d] ?? 34, large: 31, force: 30, coup: 400, saute: 100, nage: 58,
-        entree: ['nage_entre_et_sort', 480, 800], tour: ['nage_entre_et_sort', 1280, 1600], sortie: [['nage_entre_et_sort', 2880, 720], ['nage_entre_et_sort', 4320, 80]], brasse: 0.5, quitte: 240, touche: 720, sort: 80, pose: 560,
+        entree: ['nage_entre_et_sort', 480, 800], tour: ['nage_entre_et_sort', 1280, 1600], sortie: [['nage_entre_et_sort', 2880, 720], ['nage_entre_et_sort', 4320, 80]], brasse: 0.5, quitte: 240, touche: 720, sort: 80, pose: 560, bond: 4,
         aPied: { terre: 75, eau: 62, pied: 16 },
     },
     // il entre et sort par son saut, dont les 440 ms en l'air commencent à 240 ; il y reste debout avant, on n'en garde que 80 ms ; de dos, ses mains sont plus hautes : il s'enfonce un peu plus, pour qu'elles restent dans l'eau
     mario: {
         dossier: '/assets/mario', case: [92, 104], sol: 62, enfonce: (d) => (d === 'h' ? 22 : 21), large: 13, force: 17, coup: 420, saute: 95, nage: 55,
-        entree: ['saute', 160, 520], tour: ['nage', 0, 1680], sortie: [['saute', 240, 480]], brasse: 0.25, quitte: 80, touche: 520, sort: 0, pose: 440,
+        entree: ['saute', 160, 520], tour: ['nage', 0, 1680], sortie: [['saute', 240, 480]], brasse: 0.25, quitte: 80, touche: 520, sort: 0, pose: 440, bond: 7,
         aPied: { terre: 64, eau: 57, pied: 11 },
     },
 };
@@ -32,7 +32,7 @@ export const NAGEURS = {
 // Les rivières proposées, à l'écran du jeu : [ce qu'elle a de particulier, creerRiviere]. La première est celle des autres aperçus : un méandre, qui descend à gauche, remonte à droite, et redescend au bord ; elle est profonde sur les deux tiers, et se passe à gué à droite.
 const DEGRE = Math.PI / 180;
 const MEANDRE = { cours: meandre({ x: 225, y: 300, angle: 62 * DEGRE, tour: 1200, avant: 700, apres: 1500 }), demi: 100, graine: 2, gues: [1300] };
-// Trois virages : les deux premiers ont un croissant d'eau peu profonde contre leur rive intérieure, le troisième n'a que du profond
+// Trois virages : une bande d'eau peu profonde longe la rive intérieure des deux premiers, le troisième n'a que du profond
 const PROFOND = { gues: [], chenal: { large: 1.2, serre: 1.2, decale: 0 } }; // d'une rive à l'autre
 const VIRAGES = { ...PROFOND, cours: meandre({ x: 0, y: 300, angle: 58 * DEGRE, tour: 860, avant: 500, apres: 1900 }), demi: 100, graine: 7 };
 const DOUX = { ...VIRAGES, cours: meandre({ x: 0, y: 300, angle: 36 * DEGRE, tour: 860, avant: 500, apres: 1900 }) }; // les mêmes, qui tournent moins
@@ -41,12 +41,11 @@ export const RIVIERES = Object.entries({
     'Un fleuve plus large, des bancs, de petites îles': { ...PROFOND, cours: meandre({ x: 0, y: 235, angle: 12 * DEGRE, tour: 1300, avant: 300, apres: 1500, vers: 6 * DEGRE }), demi: 185, graine: 5,
         bancs: [['croissant', 440, -75, 105], ['goutte', 640, 55, 150, 34], ['haricot', 880, -70, 100], ['ruban', 1052, 96, 130], ['trefle', 1205, -50, 118, 35]] },
     'Une île : un bras profond, un bras où l’on a pied': { cours: meandre({ x: 0, y: 300, angle: 14 * DEGRE, tour: 1500, avant: 400, apres: 1500 }), demi: 95, graine: 6, gues: [], chenal: { large: 0.8, serre: 0.8, decale: 0 }, ile: { au: 900, long: 270, demi: 62, bras: 1 } },
-    'Peu profond dans certains virages': { ...VIRAGES, plages: [[735, 290, 112], [1165, 290, 112]] },
-    'La même, avec moins de sable': { ...VIRAGES, plages: [[735, 290, 112, 32, 130], [1165, 290, 112, 32, 130]] },
-    'Des virages plus doux, avec une plage de sable': { ...DOUX, plages: [[735, 290, 112, 50, 210], [1165, 290, 112, 50, 210]] },
+    'Peu profond dans certains virages': { ...VIRAGES, plages: [[735, 310, 62], [1165, 310, 62]] },
+    'Des virages plus doux, avec une plage de sable': { ...DOUX, plages: [[735, 330, 78, 32, 230], [1165, 330, 78, 32, 230]] },
 }).map(([titre, forme]) => [titre, { largeur: ECRAN[0], hauteur: ECRAN[1], ...forme }]);
 export const RIVIERE = RIVIERES[0][1];
-export const SUR_LA_RIVE = [[460, 290], [760, 565], [500, 375], [830, 230], [830, 230], [880, 190]]; // où Bowser se tient dans chacune, pour l'échelle
+export const SUR_LA_RIVE = [[460, 290], [760, 565], [500, 375], [830, 230], [880, 190]]; // où Bowser se tient dans chacune, pour l'échelle
 // Le grand lac montré, au même écran : une anse à gauche, en pente douce, une petite île devant elle, et le large à droite, où la rive descend vite
 export const GRAND_LAC = [{ bassins: [[0.3, 0, 0.72], [-0.35, 0.1, 0.56], [-0.85, 0.3, 0.3]], iles: [[-0.3, -0.12, 0.11]] }, { rayon: 400, plat: 0.66, graine: 9, profonde: 0.5, pente: 0.5, vers: -0.2 }];
 const DU_LAC = [-ECRAN[0] / 2 + 10, -ECRAN[1] / 2 - 10]; // le point du monde au coin de l'image, le lac au milieu
@@ -90,13 +89,19 @@ export function chemin({ saute, nage }, { quitte, touche, lache, reprend, sort, 
     return saute * (pendant(quitte, touche) + pendant(sort, pose)) + nage * (pendant(touche, sort) - pendant(lache, reprend));
 }
 
-// De combien il est enfoncé dans l'eau, en px : il y plonge un peu trop, remonte, puis monte et descend à chaque coup de bras ; pour sortir, son saut l'en arrache.
-export const REMONTE = 220; // ms
+// De combien il est enfoncé dans l'eau tant qu'il y nage, en px : il y plonge un peu trop, remonte, puis monte et descend à chaque coup de bras.
 export function enfoncement({ enfonce, coup }, d, { touche, sort }, t) {
-    const [dans, hors, a] = [t - touche, t - sort, enfonce(d)];
-    if (dans < 0 || hors >= REMONTE) return 0;
-    if (hors >= 0) return Math.round(a * (1 - hors / REMONTE) ** 1.5);
+    const [dans, a] = [t - touche, enfonce(d)];
+    if (dans < 0 || t >= sort) return 0;
     return Math.round(a * (1 - Math.exp(-dans / 160) * Math.cos(dans / 150)) + 1.4 * Math.min(1, dans / 600) * Math.sin((dans / coup) * 2 * Math.PI));
+}
+
+// Son saut pour sortir : la hauteur de ses pieds au-dessus de l'eau, en px, de sa profondeur de nage à celle où il a pied, `a` px, en passant `bond` px au-dessus, comme tout ce qui est lancé ; retombe : quand ils retouchent l'eau, ms.
+// Son animation saute plus haut, depuis le sol : ici, il part de plus bas.
+export function sautDeSortie({ bond, enfonce }, d, a, { sort, pose }) {
+    const part = Math.sqrt(bond + enfonce(d)) / (Math.sqrt(bond + enfonce(d)) + Math.sqrt(bond + a)); // la part du saut où il est au plus haut
+    const chute = (bond + a) / (1 - part) ** 2;
+    return { hauteur: (t) => bond - chute * ((t - sort) / (pose - sort) - part) ** 2, retombe: sort + (pose - sort) * (part + Math.sqrt(bond / chute)) };
 }
 
 // Ce que le courant emporte : avancer(point, ms, part), où il mène en `ms`, pris pour cette part ; derive(point, de, a), où il a mené, d'un instant à l'autre, ce qui flottait en ce point.
@@ -252,8 +257,7 @@ export const auGue = (eau) => [passerAuGue(NAGEURS.bowser, eau, suite(182, 190, 
 
 // Dans une rivière au sable, d'une plage à l'autre : il descend la première, a pied, saute dans le profond, le suit avec le courant jusqu'au virage d'après, et remonte par la plage de celui-ci, jusqu'à l'herbe. departs : où il part ; puis combien de temps il suit le courant, ms, et où il finit : à cette hauteur, entre ces deux points.
 export const PLAGES = {
-    sable: [4, { departs: suite(136, 144, 2), y: 285, suivre: suite(5200, 5400, 50), tours: 3.5, fin: 330, entre: [485, 525] }],
-    'sable-doux': [5, { departs: suite(180, 190, 5), y: 250, suivre: suite(4400, 4600, 50), tours: 3, fin: 372, entre: [570, 610] }],
+    sable: [4, { departs: suite(165, 175, 5), y: 250, suivre: suite(4150, 4250, 50), tours: 3, fin: 372, entre: [570, 610] }],
 };
 export const dUnePlageALAutre = (eau, { departs, y, suivre, tours, fin, entre: [gauche, droite] }) => laBonne(suivre.flatMap((ms) => departs.map((x) => [x, ms])), ([x, ms]) =>
     traversee(NAGEURS.bowser, eau, { depart: [x, y], caps: [[0, 'b'], [A_FLOT, 'aval'], [A_FLOT + ms, 'b']], tours, puis: [['b', (px, py) => py > fin]] }), ([x], duree) => x > gauche && x < droite && duree <= 2 * COURS - 600);
@@ -319,7 +323,8 @@ function dessinerTraversee(ctx, qui, passage, t, heure, [gauche, haut]) {
     }
 
     // l'éclaboussure, quand il tombe dans l'eau, quand il s'en arrache, et une petite quand il retombe là où il a pied : ce qui est derrière lui d'abord, puis lui, puis ce qui est devant
-    const gerbes = [{ ne: touche, a: touche, f: force }, { ne: sort - 20, a: sort, f: 0.8 * force }, { ne: pose, a: pose, f: eau.dansLeCreux(...nage.ou(pose)) ? 0.45 * force : 0 }].filter(({ f }) => f).flatMap(({ ne, a, f }) => {
+    const { hauteur, retombe } = sautDeSortie(nageur, nage.cap(sort), aPiedA(nageur, eau, nage.ou(pose)), nage.moments);
+    const gerbes = [{ ne: touche, a: touche, f: force }, { ne: sort - 20, a: sort, f: 0.8 * force }, { ne: retombe, a: pose, f: eau.dansLeCreux(...nage.ou(pose)) ? 0.45 * force : 0 }].filter(({ f }) => f).flatMap(({ ne, a, f }) => {
         const [x, y] = ecran(derive(nage.ou(a), nageDe + a, t));
         return gerbeA({ age: t - nageDe - ne, force: f, graine: ne }).filter(([px, , , , , pied]) => pied === undefined || mouille(x + px, y + pied))
             .map(([px, py, cube, teinte, derriere]) => ({ x: x + px, y: y + py, cube, teinte, derriere }));
@@ -335,15 +340,17 @@ function dessinerTraversee(ctx, qui, passage, t, heure, [gauche, haut]) {
         [animation, serie, temps] = [nom, nage.cap(la), depuis + (fige ? 0 : reste)];
         enfonce = Math.max(enfoncement(nageur, serie, nage.moments, la), la < quitte || la >= pose ? enfonce : 0);
     } else if (t >= 0 && t < duree) [animation, temps] = ['marche', t];
+    const vue = vueDe(qui, animation, serie, temps);
+    if (t >= nageDe + sort && t < nageDe + pose) enfonce = Math.round(-vue.y - vue.hauteur - hauteur(t - nageDe)); // la hauteur de ses pieds dans l'animation, moins celle qu'on veut
     gouttes(true);
-    poserDansLEau(ctx, vueDe(qui, animation, serie, temps), ecran(ou(t)), { enfonce, large, t: heure, mouille });
+    poserDansLEau(ctx, vue, ecran(ou(t)), { enfonce, large, t: heure, mouille });
     gouttes(false);
 }
 
-// Une image enfoncée dans l'eau de `enfonce` px, son point au sol en (x, y) à l'écran, là où l'eau le touche ; à 0, elle est posée au sol.
+// Une image enfoncée dans l'eau de `enfonce` px, son point au sol en (x, y) à l'écran, là où l'eau le touche ; à 0, elle est posée au sol, et en dessous de 0, plus haut.
 function poserDansLEau(ctx, vue, [x, y], { enfonce, large, t, mouille }) {
     const bas = y + enfonce;
-    poser(ctx, enfonce ? plonger(vue, { x: vue.x, y: vue.y, ligne: enfonce, large, temps: t, dansLEau: (px, py) => mouille(x + px, bas + py) }) : vue, x + vue.x, bas + vue.y);
+    poser(ctx, enfonce > 0 ? plonger(vue, { x: vue.x, y: vue.y, ligne: enfonce, large, temps: t, dansLEau: (px, py) => mouille(x + px, bas + py) }) : vue, x + vue.x, bas + vue.y);
 }
 
 const lisse = (u) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
@@ -539,9 +546,9 @@ export async function preparer(nom) {
                 dessinerAnimation(pinceau, bowser, 'debout', { serie: 'b', temps: t, x: bx, y: by });
                 ctx.fillStyle = '#222';
                 ctx.font = 'bold 17px sans-serif';
-                ctx.fillText(`${'ABCDEF'[n]} — ${RIVIERES[n][0]}`, x + 2, y + 19);
+                ctx.fillText(`${'ABCDE'[n]} — ${RIVIERES[n][0]}`, x + 2, y + 19);
                 ctx.font = '13px sans-serif';
-                ctx.fillText(...((dit) => [dit, x + large - 4 - ctx.measureText(dit).width, y + 19])(['', 'avant : C', 'avant : F', 'avant : G', 'avant : H', 'nouvelle'][n]));
+                ctx.fillText(...((dit) => [dit, x + large - 4 - ctx.measureText(dit).width, y + 19])(['', '', '', '', 'avant : F'][n]));
                 ctx.drawImage(grande, x, y + bande, large, haute);
             });
         } };
