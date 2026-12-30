@@ -19,7 +19,7 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Son croquis**, à garder pour juger la suite : deux fois la même rive, un trait clair qui fait une bosse, et au-dessus, en bleu, la limite du peu profond. Barré de rouge : une cloche haute et étroite, plantée sur le sommet de la bosse, qui retombe presque à pic sur la rive. Coché de vert : une bande qui longe la rive, part de bien avant la bosse et finit bien après, à peu près à la même distance d'elle partout, et la rejoint en pente douce, environ six fois plus longue que haute.
 
-Il n'a rien reproché à A, B ni C, ni à la synchronisation de 03 et 04 ; il ne les a pas validées non plus.
+**Son retour sur le dixième jet** (D-0224@1216539a) : des rivières tirées au hasard, qui combinent les détails de A à E, « de la riviere normale de temps en temps », et sans l'endroit de A où l'on traverse sans nager. Fait au onzième (J-2026-12-30-D, ADR-0019) : aperçus 11 et 12. Il n'a rien dit des sauts de sortie ni de D et E refaites.
 
 `apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
@@ -43,5 +43,6 @@ Il n'a rien reproché à A, B ni C, ni à la synchronisation de 03 et 04 ; il ne
 - [x] B, D et E n'y sont plus ; C est plus large, ses poches ont des formes différentes, et de petites îles s'y voient ; la plage de H est refaite, et se voit aussi sur une rivière moins courbée
 - [x] E n'y est plus ; dans D et F, l'eau peu profonde et le sable longent la rive du virage, comme sur son croquis coché
 - [x] Bowser et Mario sortent de l'eau d'un saut plus bas, dans tous les aperçus
-- [ ] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit
+- [x] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit : toutes, combinées au hasard, ADR-0019
+- [x] une rivière se tire au hasard, combine les détails de A à E, avec de la rivière ordinaire entre eux, et ne se traverse jamais à pied
 - [ ] l'humain l'a validé
