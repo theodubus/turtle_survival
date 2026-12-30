@@ -19,12 +19,22 @@ if (voulues.includes('regles')) {
         const { REGLES, pousser } = await import('/sources/apercus/biomes/regles.js');
         const elements = Array.from({ length: 30 }, (_, k) => ({ x: 100 + (k % 6) * 160, y: 80 + Math.floor(k / 6) * 110, rayon: 25, regle: REGLES[['arbre', 'rocher', 'cactus'][k % 3]] }));
         const eux = Array.from({ length: 70 }, (_, k) => ({ forme: 'mario', x: (k * 137) % 1000, y: (k * 89) % 600, vx: 0, vy: 0 }));
-        const images = 6000;
-        const debut = performance.now();
-        for (let n = 0; n < images; n++) for (const g of eux) { const [dx, dy] = [500 - g.x, 300 - g.y]; const loin = Math.hypot(dx, dy) || 1; pousser(g, [(64 * dx) / loin, (64 * dy) / loin], n % 3 ? null : 'glace', elements, 16); if (loin < 30) { g.x = (n * 137) % 1000; g.y = (n * 89) % 600; } }
-        return (performance.now() - debut) / images;
+        const images = 3000;
+        const chrono = (avancer) => {
+            const debut = performance.now();
+            for (let n = 0; n < images; n++) for (const g of eux) { const [dx, dy] = [500 - g.x, 300 - g.y]; const loin = Math.sqrt(dx * dx + dy * dy) || 1; avancer(g, dx / loin, dy / loin, n); if (loin < 30) { g.x = (n * 137) % 1000; g.y = (n * 89) % 600; } }
+            return (performance.now() - debut) / images;
+        };
+        const carte = Uint8Array.from({ length: 1000 * 600 }, (_, o) => (o % 7 ? 0 : 1)); // le genre du sol, un nombre par pixel
+        const cas = {
+            tout: (g, x, y, n) => pousser(g, [64 * x, 64 * y], n % 3 ? null : 'glace', elements, 16),
+            aujourdhui: (g, x, y) => { g.x += x; g.y += y; }, // la formule du jeu : tout droit vers Bowser
+            zones: (g, x, y) => pousser(g, [64 * x, 64 * y], carte[Math.floor(g.y) * 1000 + Math.floor(g.x)] ? 'glace' : null, [], 16),
+        };
+        for (const avancer of Object.values(cas)) chrono(avancer); // une fois pour rien : le navigateur compile
+        return Object.fromEntries(Object.entries(cas).map(([nom, avancer]) => [nom, chrono(avancer)]));
     });
-    console.log(`regles ${ms.toFixed(3)} ms par image du jeu, processeur ralenti ${ralenti} fois`);
+    console.log(`regles ${ms.tout.toFixed(3)} ms par image du jeu, processeur ralenti ${ralenti} fois ; les zones seules ${ms.zones.toFixed(3)} ; la formule d'aujourd'hui ${ms.aujourdhui.toFixed(3)}`);
     await navigateur.close();
     process.exit(0);
 }

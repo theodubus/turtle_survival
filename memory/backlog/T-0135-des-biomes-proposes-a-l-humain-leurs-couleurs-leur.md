@@ -13,10 +13,13 @@ Dire aussi ce que chacun demande : calculé comme l'eau, ou des images à créer
 
 **Son deuxième retour** (C-0033) : trop d'éléments qu'il n'a pas demandés, et dont l'interaction ne se voit pas. Troisième version (J-2026-12-30-T) : huit éléments, l'eau comprise, au lieu d'une trentaine, chacun avec son aperçu d'interaction, de 1a à 5b, que joue `regles.js` ; la prairie est en 14A et 14B, avec un lac, des Mario et la boule. À savoir pour la spécification : le souffle de feu n'est pas dans le jeu, et rien ne brûle sans lui.
 
+**Son troisième retour** (J-2026-12-30-V) : d'accord avec les idées des biomes, « mais pas encore avec certains choix visuels ou d'effets » ; il veut des variantes pour chacun, d'autres biomes si l'idée est bonne, et une prairie libre de ne pas s'inspirer de celle d'aujourd'hui. Quatrième version : quatre aspects et quatre règles par biome, les arbres face à la boule et au feu, 14C à 14F, et les biomes 15 à 17. Pour la spécification : espacer les obstacles d'au moins 90 px, sinon des Mario s'y coincent.
+
 ## Fait quand
 
 - [x] la page montre les marécages, la plage et la mer, et au moins trois autres biomes, chacun à la taille du jeu
 - [x] un passage de l'un à l'autre s'y voit
 - [x] un script du dépôt refait la page
 - [x] chaque élément montre son interaction, à pied, en boule, au feu et avec les Mario
+- [x] chaque biome a des variantes de son aspect et de ses effets, vues en mouvement
 - [ ] l'humain a choisi les éléments, les biomes et la prairie qu'il garde
