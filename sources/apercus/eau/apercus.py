@@ -115,7 +115,7 @@ def ecrire_page(sortie):
 
 NOTES = {   # ce qui reste à juger ; un aperçu validé en sort (C-0022)
     "11-rivieres": "Chaque rangée fait trois écrans, et la suivante la prolonge. Plus rien n'y est tout ou rien : chaque détail est plus ou moins marqué, plusieurs se mêlent au même endroit, et entre les endroits forts, il en reste de petites traces, un peu d'eau claire, un petit banc, une anse. "
-                   "Un endroit marqué revient tous les deux écrans à peu près, comme avant. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.",
+                   "Un endroit marqué revient tous les deux écrans à peu près, comme avant. Elle s'élargit sans grande poche peu profonde (rangée 1), ou a des poches sans s'élargir (rangée 4), ou les deux ensemble, ailleurs. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.",
     "12-iles": "L'île est ronde là où le courant arrive, effilée derrière, avec une langue d'eau claire dans sa traîne, et quelquefois un îlot. La rivière s'ouvre peu à peu autour d'elle. Le petit bras n'est plus toujours clair d'un bout à l'autre : il l'est plus ou moins, selon l'île et selon l'endroit.",
     "13-descente": "Pour juger à la vitesse de la nage : une petite île, une plage de sable, des bancs, des virages. L'image change quand il passe d'un écran à l'autre ; dans le jeu, elle le suivrait.",
     "09-boule-lac": "Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vague devant elle ; au large, elle flotte et va deux fois moins vite.",

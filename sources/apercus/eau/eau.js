@@ -521,7 +521,7 @@ const ELAN = 95;    // px : la voie contourne ce qui la gêne d'aussi loin
 const PENCHE = 1.13; // radians : de combien elle penche, au plus : elle ne revient jamais en arrière
 const THEMES = {    // les virages qu'ils veulent : de combien de degrés elle penche à leurs bouts, et leur longueur, px
     ile: { angle: [8, 20], long: [800, 1000] },
-    large: { angle: [6, 18], long: [800, 1100] },   // elle s'élargit, avec des bancs
+    large: { angle: [6, 18], long: [800, 1100] },   // elle s'élargit, ou des bancs, ou les deux
     plage: { angle: [36, 56], long: [430, 560] },   // de l'eau peu profonde à l'intérieur d'un virage
     sable: { angle: [34, 52], long: [440, 580] },   // la même, avec une plage
     chenal: { angle: [46, 60], long: [560, 680] },  // la même, plus large, en face d'un chenal étroit
@@ -537,7 +537,8 @@ export function riviereAuHasard({ graine, largeur, hauteur }) {
     for (let au = tirer(300, FOYERS[1]); au < 1.6 * largeur + 1500; au += tirer(...FOYERS)) {
         if (!sac.length) sac.push(...melanger(Object.keys(THEMES)));
         const theme = sac.shift();
-        foyers.push({ au: Math.round(au), theme, force: 0.3 + 0.7 * tirer(), aussi: melanger(Object.keys(THEMES).filter((autre) => autre !== theme)).slice(0, tirer() < 0.4 ? 2 : 1) });
+        const sort = hasard(graine, 111 + foyers.length); // une rivière s'élargit avec des bancs, sans eux, ou en a sans s'élargir
+        foyers.push({ au: Math.round(au), ouvre: sort < 0.7, seme: sort < 0.35 || sort >= 0.7, theme, force: 0.3 + 0.7 * tirer(), aussi: melanger(Object.keys(THEMES).filter((autre) => autre !== theme)).slice(0, tirer() < 0.4 ? 2 : 1) });
     }
     const foyerA = (i) => foyers.reduce((a, b) => (Math.abs(b.au - i) < Math.abs(a.au - i) ? b : a));
     const pousse = (i, themes) => { const f = foyerA(i); return themes.includes(f.theme) ? f.force * enCloche((i - f.au) / PORTEE) : f.aussi.some((theme) => themes.includes(theme)) ? 0.6 * f.force * enCloche((i - f.au) / PORTEE) : 0; }; // ce qu'un foyer ajoute à ces détails en ce point, de 0 à 1
@@ -579,9 +580,9 @@ export function riviereAuHasard({ graine, largeur, hauteur }) {
 
     // sa largeur : elle varie partout, chaque rive à son pas ; à un foyer « large », elle s'ouvre ; une anse ici ou là
     const [ampleur, rives] = [bruit(graine, 31, 620), [32, 33].map((k) => bruit(graine, k, 240))];
-    const demi = parCote((i, k) => DEMI * (0.84 + 0.34 * ampleur(i)) * (0.92 + 0.16 * rives[k](i)) + 74 * pousse(i, ['large']));
+    const demi = parCote((i, k) => DEMI * (0.84 + 0.34 * ampleur(i)) * (0.92 + 0.16 * rives[k](i)) + (foyerA(i).ouvre ? 74 * pousse(i, ['large']) : 0));
     const [peu, sable] = [parCote(() => 0), parCote(() => 0)];
-    for (const { au, theme, aussi, force } of foyers) if (au < n && (theme === 'large' || aussi.includes('large'))) traits.push({ sorte: 'large', au, force: force * (theme === 'large' ? 1 : 0.6) });
+    for (const { au, theme, aussi, force, ouvre } of foyers) if (ouvre && au < n && (theme === 'large' || aussi.includes('large'))) traits.push({ sorte: 'large', au, force: force * (theme === 'large' ? 1 : 0.6) });
     const borde = [];  // les bandes d'eau claire, posées plus bas
     for (let au = tirer(200, 1600); au < n; au += tirer(900, 2400)) {
         const [k, creux, long] = [signe() > 0 ? 1 : 0, tirer(12, 38), tirer(85, 170)];
@@ -646,13 +647,13 @@ export function riviereAuHasard({ graine, largeur, hauteur }) {
     const poserLeBanc = (banc, parts) => { const part = poser(banc.au - 1.3 * banc.long, banc.au + 1.3 * banc.long, (bords, p) => sEcarter(bords, { ...banc, long: p * banc.long }), parts); if (part) bancs.push({ ...banc, long: part * banc.long }); return part; };
     for (const langue of langues) poserLeBanc(langue);
 
-    // des bancs : quelques-uns à un foyer « large », dont certains portent une petite île, et de petits, de loin en loin, contre une rive ou non
+    // des bancs : quelques-uns à un foyer « large » qui en sème, dont certains portent une petite île, et de petits, de loin en loin, contre une rive ou non
     const poserUnBanc = (banc) => {
         if (banc.au < 300 || banc.au > n - 300 || iles.some(({ au, amont, aval }) => banc.au > au - amont - banc.long && banc.au < au + aval + banc.long) || bancs.some(({ au, long }) => Math.abs(au - banc.au) < 0.8 * (long + banc.long))) return;
         const part = poserLeBanc(banc, banc.ile ? [1] : undefined);
         if (part) traits.push({ sorte: 'banc', au: banc.au, force: borner((part * banc.long) / 130) });
     };
-    for (const { au, theme, aussi, force } of foyers) {
+    for (const { au, theme, aussi, force, seme } of foyers) {
         const f = theme === 'large' ? force : aussi.includes('large') ? 0.6 * force : 0;
         if (!f) continue;
         const cote1 = signe();
@@ -663,7 +664,8 @@ export function riviereAuHasard({ graine, largeur, hauteur }) {
             const la = Math.round(au + (k - 1) * 290 + tirer(-70, 70));
             const cote2 = cote1 * (k % 2 ? -1 : 1);
             const large = demi[cote2 > 0 ? 1 : 0][la] ?? DEMI;
-            poserUnBanc({ forme, au: la, deCote: cote2 * Math.min(tirer(0.4, 0.62) * large, ile ? 0.87 * large - 52 : Infinity), long: ile ? long : Math.min(long, 56 + 74 * f), voie: -cote2, ile });
+            const banc = { forme, au: la, deCote: cote2 * Math.min(tirer(0.4, 0.62) * large, ile ? 0.87 * large - 52 : Infinity), long: ile ? long : Math.min(long, 56 + 74 * f), voie: -cote2, ile };
+            if (seme) poserUnBanc(banc);
         });
     }
     for (let au = tirer(300, 900); au < n; au += tirer(420, 1300)) {

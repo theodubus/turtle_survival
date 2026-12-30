@@ -284,6 +284,25 @@ PARTIES.tirage = () => {
         const vides = toutes.flatMap(({ traits }) => traits.slice(1).map(({ au }, n) => au - traits[n].au));
         dire(Math.max(...vides) < 1300, `${Math.max(...vides)} px sans aucun détail`);
     }
+    // une rivière s'élargit avec de grands bancs ou sans eux, et de grands bancs viennent aussi là où elle ne s'élargit pas
+    {
+        const lies = [0, 0, 0, 0]; // élargissements avec un grand banc, tous ; grands bancs dans un élargissement, tous
+        for (const { demi, iles, bancs } of toutes) {
+            const large = Array.from(demi[0], (l, i) => l + demi[1][i]);
+            const seuil = 1.2 * [...large].sort((a, b) => a - b)[large.length >> 1];
+            const ouverte = large.map((l, i) => l > seuil && !iles.some(({ au, amont, aval }) => i > au - amont - 230 && i < au + aval + 260));
+            const grands = bancs.filter(({ long }) => long > 65);
+            for (let i = 1; i < large.length; i++) {
+                if (!ouverte[i] || ouverte[i - 1]) continue;
+                let j = i;
+                while (ouverte[j]) j++;
+                if (j - i > 150) { lies[1]++; if (grands.some(({ au }) => au > i - 60 && au < j + 60)) lies[0]++; }
+            }
+            for (const { au } of grands) { lies[3]++; if (ouverte[au]) lies[2]++; }
+        }
+        const [avec, dedans] = [lies[0] / lies[1], lies[2] / lies[3]];
+        dire(avec > 0.35 && avec < 0.7 && dedans > 0.15 && dedans < 0.5, `${(100 * avec).toFixed(0)} % des élargissements ont un grand banc, ${(100 * dedans).toFixed(0)} % des grands bancs sont dans un élargissement`);
+    }
     const ileOuPas = toutes.flatMap(({ iles, bancs }) => [...iles.filter(({ amont }) => amont > 30).map(({ plage }) => !!plage), ...bancs.filter(({ ile }) => ile).map(({ ile }) => !!ile.plage)]);
     const aPlage = ileOuPas.filter((plage) => plage).length / ileOuPas.length;
     dire(aPlage > 0.45 && aPlage < 0.75, `${(100 * aPlage).toFixed(0)} % des îles ont une plage`);

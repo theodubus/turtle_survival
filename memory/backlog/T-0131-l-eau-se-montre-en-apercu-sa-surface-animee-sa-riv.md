@@ -25,6 +25,8 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Son retour sur le douzième jet** (D-0226@789b8a23) : une rivière « très "soit tout soit rien" », un seul détail à la fois, l'île aux deux bras à rendre plus naturelle, et le poids de l'eau pour le processeur. Fait au treizième (J-2026-12-30-H, ADR-0021, ADR-0022) : aperçus 11 à 13.
 
+**Son retour sur le treizième jet** (D-0227@74e927a0) : « Les rendus sont beaucoup mieux », et deux doutes. Les îles vont-elles avec les plages : non, mesuré, le hasard des exemples. Les élargissements avec les poches peu profondes : presque, et c'est séparé au quatorzième (J-2026-12-30-J), aperçus 11 à 13.
+
 `apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en deux minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
 ## Fait quand
@@ -53,4 +55,5 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 - [x] certaines îles ont une petite plage, et les détails d'une rivière sont espacés comme dans le jeu
 - [x] une rivière n'est plus « soit tout soit rien » : ses détails ont toutes les forces, plusieurs se mêlent, et l'île aux deux bras est plus naturelle
 - [x] le coût de l'eau pour le processeur est mesuré, et dit à l'humain
+- [x] une rivière s'élargit avec de grandes poches peu profondes ou sans elles, et en a aussi sans s'élargir
 - [ ] l'humain a validé les formes des rivières

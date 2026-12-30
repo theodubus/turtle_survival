@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0227-les-rendus-des-rivieres-sont-beaucoup-mieux-trois.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-30"
+canal = "conversation"
+citation = "Ce qui reste lourd [...] n'est pas encore fait : c'est noté de le faire ?\n\nLes rendus sont beaucoup mieux \n\nJ'ai l'impression que les îles sont souvent à côté des plages de bord de rivieres/vice versa, c'est le cas ou c'est juste le hasard des exemples donnés ? \n\nAussi, concernant la feature avec les poches moins profondes : j'ai l'impression que :\n- la rivière s'élargit à chaque fois qu'il y a ça \n- la rivière ne s'elargie QUE quand il y a ça \n\nC'est le cas ?"
+empreinte = "sha256:8e533c5053ddcdcaa6b055251a5ec7cecdbbad8d85c75827bca39b867e20dbff"
