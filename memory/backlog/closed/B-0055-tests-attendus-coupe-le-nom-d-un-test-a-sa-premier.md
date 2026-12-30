@@ -1,7 +1,7 @@
 <!-- socle: couche=backlog zone=publique -->
 # B-0055 — tests.attendus coupe le nom d'un test à sa première apostrophe : deux tests entre guillemets doubles qui commencent pareil (« en mode fantôme, l'… ») se confondent, et en ajouter un avertit que l'autre a changé de valeur
 
-> statut : ouvert · origine : J-2026-12-29-AL · pour : socle · lu : backlog@37c981c3
+> statut : fait · origine : J-2026-12-29-AL · pour : socle · lu : backlog@37c981c3 · ref : ce commit
 
 Un fichier de tests en JavaScript avait un test nommé entre guillemets doubles, avec une apostrophe dans son nom. En ajouter un second, dont le nom commence pareil, sans toucher au premier : aucune ligne retirée du diff.
 
@@ -22,4 +22,4 @@ Vu avec le socle 0.7.0.
 
 ## Satisfait quand
 
-- [ ] l'humain a envoyé l'issue
+- [x] l'humain a envoyé l'issue
