@@ -38,7 +38,7 @@ if (voulues.includes('regles')) {
     await navigateur.close();
     process.exit(0);
 }
-for (const nom of voulues.length ? voulues : ['marais', 'plage', 'desert', 'neige', 'volcan', 'foret', 'passage']) {
+for (const nom of voulues.length ? voulues : ['marais', 'desert', 'neige', 'foret', 'passage']) {
     const page = await (await navigateur.newContext()).newPage();
     await page.route('**/*', (route) => {
         const chemin = decodeURIComponent(new URL(route.request().url()).pathname);
