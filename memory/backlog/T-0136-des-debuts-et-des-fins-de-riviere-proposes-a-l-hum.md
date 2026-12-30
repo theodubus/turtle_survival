@@ -7,6 +7,8 @@ Des pistes à montrer, à changer si d'autres sont meilleures : une source qui s
 
 **Fait** (J-2026-12-30-P), sur la même page : aperçus 8 à 12, et 13, « elle ne finit jamais ». Reste son choix.
 
+La fin dans la mer est partie avec la plage (D-0229@aa455fe4). Les autres, qu'il n'a pas commentées, sont dans la prairie 14C, renumérotées : 8A et 8B, puis 9 (un lac), 10 (un marécage), 11 (un gouffre), 12 (jamais).
+
 ## Fait quand
 
 - [x] au moins deux débuts et trois fins se voient, à la taille du jeu

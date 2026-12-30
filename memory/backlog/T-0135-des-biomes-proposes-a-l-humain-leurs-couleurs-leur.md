@@ -15,6 +15,8 @@ Dire aussi ce que chacun demande : calculé comme l'eau, ou des images à créer
 
 **Son troisième retour** (J-2026-12-30-V) : d'accord avec les idées des biomes, « mais pas encore avec certains choix visuels ou d'effets » ; il veut des variantes pour chacun, d'autres biomes si l'idée est bonne, et une prairie libre de ne pas s'inspirer de celle d'aujourd'hui. Quatrième version : quatre aspects et quatre règles par biome, les arbres face à la boule et au feu, 14C à 14F, et les biomes 15 à 17. Pour la spécification : espacer les obstacles d'au moins 90 px, sinon des Mario s'y coincent.
 
+**Ses choix** (D-0229@aa455fe4) : 3A, 4A et 4D, 14C ; la vase 1, le cactus 3, la glace 1. Plage, volcan, 15 et 16 retirés ; 17 gardée, « review plus détaillée plus tard ». Cinquième version (J-2026-12-30-X), renumérotée : restent à choisir le marécage (1E à 1H) et sa boue, la façon de montrer la piqûre, les neiges, la force de la glace, la forêt, les arbres, le passage. À savoir : un aperçu ne montre d'un dégât que ce que le jeu montre, la barre de vie, ou le propose comme un ajout.
+
 ## Fait quand
 
 - [x] la page montre les marécages, la plage et la mer, et au moins trois autres biomes, chacun à la taille du jeu
