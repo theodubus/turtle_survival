@@ -19,6 +19,8 @@ Sa nage est l'animation `court` d'`assets/mario`, dans les huit directions (D-02
 
 **Son retour sur le huitième jet** (D-0222@f3e97625) : « 4 : non plus », les huit directions ne sont pas synchronisées. Fait au neuvième (J-2026-12-29-AK), avec l'aperçu 03.
 
+**Son retour sur le neuvième jet** (D-0223@6861fad2) : il saute « un peu haut en sortant de l'eau », comme Bowser. Se règle avec lui, dans T-0131.
+
 Même page et mêmes règles que T-0131.
 
 ## Fait quand

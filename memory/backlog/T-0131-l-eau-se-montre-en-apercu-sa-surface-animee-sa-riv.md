@@ -13,12 +13,15 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Une rivière de plus** (D-0221@c3be93ec), avec un croquis : « utilise les certains bords de tournant pour faire du peu profond (et profond ailleurs) », « avec ou sans sable dans le tournant avant l'eau peu profonde puis profonde ». Fait (J-2026-12-29-AG) : G, sans sable, et H, avec, dans l'aperçu 11 ; H en taille réelle dans le 12.
 
-**Ses retours sur le huitième jet** (D-0222@f3e97625), **faits au neuvième** (J-2026-12-29-AK) ; les lettres sont celles du huitième :
+**Ses retours sur le huitième jet** (D-0222@f3e97625), faits au neuvième (J-2026-12-29-AK) : 03 et 04 synchronisés ; B, D et E retirées, C étendue, la plage de H refaite, et une rivière aux virages plus doux.
 
-- « 3 : ne sont pas sync », « 4 : non plus » : les huit directions ne sautent pas au même instant. Mesuré : Bowser quitte le sol entre 880 et 1 470 ms selon la direction, Mario entre 790 et 1 370, parce que chacun marche plus ou moins longtemps avant l'eau profonde (`parLeMilieu`, `nageDe`). La nage dure pareil pour toutes : que chacun parte de façon à sauter au même instant, et ils sortiront ensemble ; `verifier.mjs` le contrôle ;
-- « Rivieres : oublie les variantes B, D, et E » : elles s'enlèvent, avec les réglages qu'elles seules lisent (`fosses` pour E). Les lettres se suivent alors, comme les numéros (C-0021@ef0ae50d) ; la page dit l'ancienne lettre de chacune. Il n'a rien dit de A, F ni G : ni gardées ni écartées, à lui redemander ;
-- « C : j'aime bien l'idee, on peut etendre le concept » : un peu plus large, des poches peu profondes de formes différentes (elles sont toutes des ellipses, `bancs`), et « de temps en temps » de petites îles. Elles ne sont pas `ile`, qui partage la rivière en deux bras : une poche dont le milieu sort de l'eau, comme le haut-fond autour de l'île du grand lac ;
-- « H : la position du sable fait pas naturel, soit trop loin soit il faudrait tester sur une riviere moins courbée » : montrer les deux, le sable moins avancé dans la rivière et moins remonté sur les côtés du virage, et la même plage sur une rivière moins courbée. L'agent lit « trop loin » comme trop avancé dans l'eau ; le dire dans la note, qu'il corrige.
+**Ses retours sur le neuvième jet** (D-0223@6861fad2), à faire sur `proto/eau`, le dixième ; les lettres sont celles du neuvième :
+
+- « E oublie » : la rivière E s'enlève, avec son aperçu, le 12, et son trajet (`sable`, dans `PLAGES`). F devient E ; les aperçus 13 et 14 deviennent 12 et 13 (C-0021@ef0ae50d). `ADR-0018` se complétera à son choix ;
+- « Problème de D et F est de ne pas assez épouser le virage, j'illustre ça dans la photo ». **Son croquis**, deux fois la même rive, un trait clair qui fait une bosse, et au-dessus, en bleu, la limite du peu profond. Barré de rouge : une cloche haute et étroite, plantée sur le sommet de la bosse, qui retombe presque à pic sur la rive ; elle monte deux fois et demie plus haut que la bosse. Coché de vert : une bande qui longe la rive, part de bien avant la bosse et finit bien après, à peu près à la même distance d'elle partout, et la rejoint en pente douce. Mesuré le long de la rive intérieure du premier virage : le peu profond passe de 20 à 112 px puis revient à 15, en 320 px de rive pour D, en 380 pour F, sable compris. Il est donc trois à quatre fois plus long que haut ; sur le croquis coché, environ six fois. Cause : `plages` donne une cloche (`enCloche`) comptée depuis le milieu de la rivière, qui se resserre du côté intérieur. À essayer : bien moins large (60 à 70 px au lieu de 112), bien plus long, comptée en distance à la rive, avec un plateau et des bouts qui s'effilent ; le sable de F suit la même règle, plus mince que le peu profond. `verifier.mjs` contrôle alors la forme, et non la moitié de la largeur comme aujourd'hui ;
+- « les deux personnages sautent un peu haut en sortant de l'eau » : baisser le saut de sortie, pas celui de l'entrée, dont il ne dit rien. Mesuré : les pieds montent à 17 px pour Bowser et à 24 pour Mario, autant qu'à l'entrée, alors qu'il sort de 20 à 30 px plus bas que le sol. La hauteur vient des images de l'animation : l'aperçu la réduit à l'affichage, sans toucher aux animations d'`assets/`, qui restent jouables entières (C-0024@42c57b2b).
+
+Il n'a rien reproché à A, B ni C, ni à la synchronisation de 03 et 04 ; il ne les a pas validées non plus.
 
 `apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en quatre minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
@@ -40,5 +43,7 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 - [x] une rivière a du peu profond à l'intérieur de certains virages et du profond ailleurs, sans sable et avec
 - [x] les huit directions sautent et ressortent ensemble, dans les aperçus 03 et 04
 - [x] B, D et E n'y sont plus ; C est plus large, ses poches ont des formes différentes, et de petites îles s'y voient ; la plage de H est refaite, et se voit aussi sur une rivière moins courbée
+- [ ] E n'y est plus ; dans D et F, l'eau peu profonde et le sable longent la rive du virage, comme sur son croquis coché
+- [ ] Bowser et Mario sortent de l'eau d'un saut plus bas, dans tous les aperçus
 - [ ] l'humain a choisi sa rivière, ou ses rivières, et une ADR le dit
 - [ ] l'humain l'a validé
