@@ -2,10 +2,15 @@
 import { describe, expect, it } from 'vitest';
 import { creerRiviere, riviereAuHasard } from '../sources/apercus/eau/eau.js';
 import { LONGUE, porterDans, rangee } from '../sources/apercus/eau/scenes.js';
-import { LENT, coupeDe, partProfonde, profondVisible, relever, taches } from './eau.js';
+import { LENT, coupeDe, ilesDe, partProfonde, profondVisible, relever, taches } from './eau.js';
 
 // les rivières tirées au hasard : celles que les aperçus montrent, puis d'autres
 const TIRAGES = [0, 1, 2, 3].map((n) => [`la longue rivière, rangée ${n + 1}`, () => rangee(riviereAuHasard(LONGUE), n)]).concat([[6, 1], [36, 2], [197, 0], [235, 3]].map(([graine, n]) => [`la rivière ${graine}, rangée ${n + 1}`, () => rangee(riviereAuHasard({ ...LONGUE, graine }), n)]));
+// ses îles, longues, ou petites sur un banc, telles que le tirage les dit : où est leur milieu, si elles ont une plage, et de quel point du cours à quel autre elles vont
+const ilesTirees = ({ iles, bancs }) => [
+    ...iles.map(({ au, axe, plage, amont, aval }) => ({ au, deCote: axe, plage: !!plage, de: au - amont, a: au + aval })),
+    ...bancs.filter(({ ile }) => ile).map(({ au, deCote, long, ile }) => ({ au, deCote, plage: !!ile.plage, de: au - long, a: au + long })),
+];
 
 describe('Une rivière tirée au hasard', LENT, () => {
     it.each(TIRAGES)('%s : on n’y passe jamais à pied, ce qui flotte la descend, et chaque détail est ce que le tirage dit', (qui, faire) => {
@@ -76,11 +81,28 @@ describe('Une rivière tirée au hasard', LENT, () => {
             const [grand, petit] = [partDuBras(bras), partDuBras(-bras)];
             dire(grand > 0.6 && petit < grand, `${qui}, île de ${(large[0] + large[1]).toFixed(0)} px de large au point ${au} : son grand bras est profond à ${(100 * grand).toFixed(0)} %, le petit à ${(100 * petit).toFixed(0)}`);
         }
+        // une île a sa plage, ou pas un grain de sable
+        {
+            const vues = ilesDe(eau);
+            for (const { au, deCote, plage, de, a } of ilesTirees(forme)) {
+                if (!dansLeCadre(de, a)) continue;
+                const [x, y] = enPlace(au, deCote);
+                const loin = (ile) => Math.hypot(ile.x - x, ile.y - y);
+                const ile = vues.reduce((p, q) => (loin(q) < loin(p) ? q : p), { sable: -1, x: Infinity, y: Infinity });
+                dire(plage ? ile.sable > 400 : ile.sable === 0, `${qui}, île au point ${au}, ${plage ? 'avec' : 'sans'} plage : ${ile.sable} px de sable`);
+            }
+        }
         for (const { au, deCote, long } of bancs) {
             if (!dansLeCadre(au - 50, au + 50)) continue;
             const autour = [-0.35, -0.18, 0, 0.18, 0.35].flatMap((u) => [-0.12, 0, 0.12].map((v) => enPlace(au + Math.round(u * long), deCote + v * long)));
             dire(autour.some((la) => !eau.enProfond(...la)), `${qui} : pas de banc au point ${au}`);
         }
         expect(fautes).toEqual([]);
+    });
+
+    it('les rivières jugées ont plusieurs îles à plage, et plusieurs sans', () => {
+        const vues = TIRAGES.flatMap(([, faire]) => { const forme = faire(); return ilesTirees(forme).filter(({ de, a }) => de > 0 && a < forme.cours.length && forme.cours[Math.floor(de)][0] > 130 && forme.cours[Math.ceil(a)][0] < forme.largeur - 130); });
+        expect(vues.filter(({ plage }) => plage).length).toBeGreaterThanOrEqual(3);
+        expect(vues.filter(({ plage }) => !plage).length).toBeGreaterThanOrEqual(3);
     });
 });

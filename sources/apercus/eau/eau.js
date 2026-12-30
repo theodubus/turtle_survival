@@ -497,7 +497,7 @@ export function creerRiviere({ largeur, hauteur, cours, demi, graine = 0, peu, s
             return plageDIle[o] || (sable?.[k][i] > 3 && riveA(o, k) - Math.abs(vrai[o]) < sable[k][i] + 1.5 * Math.sin(longs[o] / 9 + b * TOUR));
         } : undefined,
         // le courant suit la voie : ce qui flotte y reste, et la surface qu'on voit glisse avec lui
-        coursEn: (o, temps) => [longs[o] / ETIRE - (temps / COURS) * TUILE, travers[o] - milieuAuFil[Math.max(0, lequel[o])]],
+        coursEn: (o) => [longs[o] / ETIRE, travers[o] - milieuAuFil[Math.max(0, lequel[o])]],
         courantEn: (x, y) => { // px par seconde, à droite et vers le bas ; il ramène un peu vers le milieu de la voie
             const o = borner(Math.round(y), 0, hauteur - 1) * largeur + borner(Math.round(x), 0, largeur - 1);
             const i = lequel[o];
@@ -739,7 +739,7 @@ function preparerLEau(eau) {
             fixe[o] = COULEURS[RANG[grain < 0.05 ? 'grain' : grain > 0.96 || Math.sin(x / 19 + 2 * Math.sin(y / 23)) + Math.sin(y / 9 + x / 31) > 1.4 ? 'sableClair' : 'sable']];
             if (loinDeLEau[o] < 8) humides.push(o);
         } else if (creux[o]) {
-            const [u, v] = coursEn ? coursEn(o, 0) : [x, y];
+            const [u, v] = coursEn ? coursEn(o) : [x, y];
             us[o] = Math.round(u * PRECIS);
             vs[o] = Math.round(v);
             const [bas, haut] = [-1, 1].map((sens) => palierDe(fonds[o] > -4 ? fonds[o] + sens * HOULE_AU_PLUS : 0));

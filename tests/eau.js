@@ -62,6 +62,30 @@ export const taches = (dedans, largeur, hauteur, petit = 30) => { // combien de 
     return n;
 };
 
+// les îles d'une étendue d'eau, sable compris : ce que l'eau entoure, chacune son milieu et ses pixels de sable
+export function ilesDe({ profondeur, sable, largeur, hauteur }) {
+    const vu = new Uint8Array(profondeur.length);
+    const iles = [];
+    for (let o = 0; o < vu.length; o++) {
+        if (vu[o] || profondeur[o]) continue;
+        const points = [o];
+        const ile = { sable: 0, x: 0, y: 0 };
+        let auBord = false;
+        vu[o] = 1;
+        for (let k = 0; k < points.length; k++) { // il s'allonge tant qu'il a des voisins
+            const p = points[k];
+            const [x, y] = [p % largeur, Math.floor(p / largeur)];
+            auBord ||= !x || !y || x === largeur - 1 || y === hauteur - 1;
+            ile.sable += sable[p];
+            ile.x += x;
+            ile.y += y;
+            for (const q of [x ? p - 1 : -1, x < largeur - 1 ? p + 1 : -1, p - largeur, p + largeur]) if (q >= 0 && q < vu.length && !vu[q] && !profondeur[q]) { vu[q] = 1; points.push(q); }
+        }
+        if (!auBord) iles.push({ sable: ile.sable, x: ile.x / points.length, y: ile.y / points.length });
+    }
+    return iles;
+}
+
 // l'eau profonde se voit partout où elle est : chacun de ses morceaux atteint le premier palier sombre, et le large est plus sombre que l'eau où l'on a pied
 export function profondVisible(dire, qui, { fonds, profondeur, largeur }, vue) {
     const vu = new Uint8Array(fonds.length);

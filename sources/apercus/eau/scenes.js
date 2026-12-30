@@ -118,7 +118,7 @@ function capAuFil(eau, [x, y], sensDuFil, avant) {
     const long = Math.hypot(cx, cy);
     if (!long) return avant;
     const [sx, sy] = [cx / long, cy / long];
-    const ecart = (1.4 * eau.coursEn(Math.round(y) * eau.largeur + Math.round(x), 0)[1]) / RIVIERE.demi;
+    const ecart = (1.4 * eau.coursEn(Math.round(y) * eau.largeur + Math.round(x))[1]) / RIVIERE.demi;
     const [vx, vy] = [sensDuFil * sx + ecart * sy, sensDuFil * sy - ecart * sx];
     const juste = (d) => { const [dx, dy] = sens(d); return (dx * vx + dy * vy) / Math.hypot(vx, vy); };
     const mieux = Object.keys(VERS).reduce((a, d) => (juste(d) > juste(a) ? d : a));
@@ -387,7 +387,7 @@ export const TRAJETS = {
     lac: { depart: [-560, 70], etapes: () => [
         { vers: 'd', fini: (x) => x > 160 }, { vers: 'hd', fini: (x, y) => y < -90 }, { vers: 'g', fini: (x) => x < 60 }, { vers: 'bg', fini: (x, y) => y > 44 }, { vers: 'g', fini: (x) => x < -550 }] },
     riviere: { depart: [-50, 230], etapes: (eau) => [
-        { vers: 'd', fini: (x, y) => eau.enProfond(x, y) && eau.coursEn(Math.round(y) * eau.largeur + Math.round(x), 0)[1] < 6 },
+        { vers: 'd', fini: (x, y) => eau.enProfond(x, y) && eau.coursEn(Math.round(y) * eau.largeur + Math.round(x))[1] < 6 },
         { vers: 'aval', fini: (x, y) => x > 560 && y < 330 }, { vers: 'd', fini: (x) => x > 850 }, { vers: 'h', fini: (x, y, ms) => ms > 200 }, { vers: 'g', fini: (x) => x < -60 }] },
 };
 export const trajetDe = (ou, eau) => trajetDeBoule(eau, TRAJETS[ou].depart, TRAJETS[ou].etapes(eau));

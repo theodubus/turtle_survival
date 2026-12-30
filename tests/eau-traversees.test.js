@@ -60,8 +60,8 @@ describe('Le courant', LENT, () => {
             const [cx, cy] = riviere.courantEn(...ici);
             const [px, py] = [plusLoin[0] - ici[0], plusLoin[1] - ici[1]];
             dire((px * cx + py * cy) / Math.hypot(px, py) / Math.hypot(cx, cy) > 0.98, `à ${t} ms, le courant n'emporte pas Bowser dans le sens de la rivière`);
-            const long = riviere.coursEn(Math.round(ici[1]) * riviere.largeur + Math.round(ici[0]), 0)[0];
-            const apres = riviere.coursEn(Math.round(plusLoin[1]) * riviere.largeur + Math.round(plusLoin[0]), 0)[0];
+            const long = riviere.coursEn(Math.round(ici[1]) * riviere.largeur + Math.round(ici[0]))[0];
+            const apres = riviere.coursEn(Math.round(plusLoin[1]) * riviere.largeur + Math.round(plusLoin[0]))[0];
             dire(apres > long, `à ${t} ms, Bowser remonte la rivière sans nager`);
         }
         const bas = Math.max(...hauteurs);

@@ -34,3 +34,6 @@ Commits : 0f66fa0..8b49aa0
 ### Passe 5 — 2026-12-30
 
 Commits : 1dbc650e..597fd142
+- Bloquant : le test de la boucle et du sens d'une rivière lisait un calcul que le dessin n'utilise plus ; corrigé, il juge l'image (T-0131)
+- Bloquant : aucun test ne prouvait plus qu'une île a sa plage ; corrigé, son sable se compte (T-0131)
+- Ouvre : rien

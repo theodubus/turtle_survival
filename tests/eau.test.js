@@ -2,7 +2,7 @@
 // Les lacs, les traversées et les rivières tirées au hasard ont leurs propres vérifications, dans tests/eau-*.test.js.
 import { describe, expect, it } from 'vitest';
 import { poseA } from '../animations.js';
-import { ANNEAU, BERGE, BOUCLE, COURS, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, motifA, plonger, proueA, sillageA } from '../sources/apercus/eau/eau.js';
+import { ANNEAU, BERGE, BOUCLE, COURANT, COURS, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, motifA, plonger, proueA, sillageA } from '../sources/apercus/eau/eau.js';
 import { BOULE, GRAND_LAC, NAGEURS, RIVIERE, VERS, deroule, enfoncement, sautDeSortie, trajetDe } from '../sources/apercus/eau/scenes.js';
 import { LENT, PAS, coupeDe, differents, images, partProfonde, plongee, profondVisible, relever } from './eau.js';
 
@@ -50,19 +50,32 @@ describe('L’eau, sa surface et ses rives', LENT, () => {
         expect(fautes).toEqual([]);
     });
 
-    it('une rivière boucle, son courant descend son cours sans déchirer la surface, et l’eau continue au bord du cadre', () => {
+    it('une rivière boucle sans saut, coule vers l’aval à la vitesse du courant, ne se déchire pas, et l’eau continue au bord du cadre', () => {
         const { dire, fautes } = relever();
-        // à l'intérieur d'un virage, la surface ne se déchire pas
-        const auFil = (t) => eauA(riviere, t, PAS).pixels;
-        dire(differents(auFil(400), auFil(400 + COURS)) === 0, 'la rivière ne boucle pas');
-        dire(differents(auFil(400), auFil(400 + BOUCLE)) > 1000, 'la rivière ne coule pas');
+        // de la dernière image de son cours à la première, pas plus de changement qu'entre deux images qui se suivent
+        const change = (t) => differents(eauA(riviere, t, PAS).pixels, eauA(riviere, t + PAS, PAS).pixels);
+        const suivantes = Array.from({ length: 10 }, (_, n) => change(n * 640));
+        dire(change(COURS - PAS) <= 1.1 * Math.max(...suivantes), `la rivière saute quand elle recommence : ${change(COURS - PAS)} valeurs changent, ${Math.max(...suivantes)} au plus entre deux images`);
+        // sur un cours droit, le motif arrêté, l'image d'une seconde après est celle d'avant, descendue de COURANT px
+        const droite = creerRiviere({ largeur: 500, hauteur: 300, cours: Array.from({ length: 800 }, (_, k) => [k - 150, 150]), demi: 100, graine: 0, peu: [0, 1].map(() => new Float32Array(800)), voie: new Float32Array(800) });
+        const [avant, apres] = [0, 1000].map((t) => new Uint32Array(eauA(droite, t, BOUCLE).pixels.buffer));
+        const pasLa = (dans, descendue) => { // la part des pixels de cette zone qu'on n'y retrouve pas, descendus d'autant
+            const zone = [...avant.keys()].filter((o) => o % 500 >= 60 && o % 500 < 440 && [o - COURANT, o, o + COURANT].every(dans));
+            dire(zone.length > 900, `une zone où juger le courant ne fait que ${zone.length} px`);
+            return zone.filter((o) => apres[o] !== avant[o - descendue]).length / zone.length;
+        };
+        const large = (o) => droite.fonds[o] > 19; // l'eau y garde la même teinte d'un bout à l'autre
+        dire(pasLa(large, COURANT) < 0.01 && pasLa(large, -COURANT) > 0.3, `au large, l'eau ne descend pas de ${COURANT} px par seconde : ${(100 * pasLa(large, COURANT)).toFixed(0)} % des pixels n'y sont pas, ${(100 * pasLa(large, -COURANT)).toFixed(0)} % vers l'amont`);
+        const limites = (o) => droite.profondeur[o] >= 16 && [0, 7, 15].some((palier) => Math.abs(droite.fonds[o] - palier) < 2.5); // la houle y déplace aussi les teintes
+        dire(pasLa(limites, COURANT) < pasLa(limites, -COURANT) - 0.08, `à la limite des deux eaux, l'eau ne descend pas : ${(100 * pasLa(limites, COURANT)).toFixed(0)} % des pixels n'y sont pas, ${(100 * pasLa(limites, -COURANT)).toFixed(0)} % vers l'amont`);
+        // le long du cours, d'amont en aval, le motif avance, sans se déchirer à l'intérieur d'un virage
         const milieu = RIVIERE.cours.map((point) => point.map(Math.round)).filter(([x, y]) => x >= 0 && y >= 0 && x < riviere.largeur && y < riviere.hauteur);
-        const [avant, apres] = [0, 100].map((t) => milieu.map(([x, y]) => riviere.coursEn(y * riviere.largeur + x, t)[0]));
-        dire(avant.every((u, i) => apres[i] < u && (i < 10 || u > avant[i - 10])), 'le courant ne descend pas le cours de la rivière');
+        const longs = milieu.map(([x, y]) => riviere.coursEn(y * riviere.largeur + x)[0]);
+        dire(longs.every((u, i) => i < 10 || u > longs[i - 10]), 'le motif ne suit pas le cours de la rivière');
         for (const x of [0, riviere.largeur - 1]) dire(milieu.some(([mx, my]) => mx === x && riviere.profondeur[my * riviere.largeur + x] > 10), `la rivière a une rive au bord du cadre, à x = ${x}`);
         {
             let saut = 0;
-            for (let o = 1; o < riviere.creux.length; o++) if (o % riviere.largeur && riviere.creux[o] && riviere.creux[o - 1]) saut = Math.max(saut, Math.abs(riviere.coursEn(o, 0)[0] - riviere.coursEn(o - 1, 0)[0]));
+            for (let o = 1; o < riviere.creux.length; o++) if (o % riviere.largeur && riviere.creux[o] && riviere.creux[o - 1]) saut = Math.max(saut, Math.abs(riviere.coursEn(o)[0] - riviere.coursEn(o - 1)[0]));
             dire(saut < 4, `la surface de la rivière se déchire : ${saut.toFixed(1)} px d'un pixel à l'autre`);
         }
         dire(riviere.terre.reduce((a, b) => Math.max(a, b), 0) === BERGE, 'la rive du haut de la rivière ne montre pas toute sa terre');
