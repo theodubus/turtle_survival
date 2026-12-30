@@ -61,30 +61,35 @@ const mesurer = (vue, noms) => vue.evaluate(async (scenes) => {
     return mesures;
 }, noms);
 // Les interactions et la prairie ne bouclent pas : elles se jugent plus bas, par ce qui s'y passe.
-const INTERACTIONS = ['rocher', 'arbre', 'cactus', 'joncs', 'vase', 'glace', 'lave'];
-const PRAIRIES = ['prairieDAujourdhui', 'prairieCalme'];
+const INTERACTIONS = ['rocher', 'arbre', 'cactus', 'joncs', 'vase', 'glace'];
 const toutes = await une.evaluate(async () => (await import('/sources/apercus/biomes/scenes.js')).NOMS_DES_SCENES);
-const noms = toutes.filter((nom) => ![...INTERACTIONS, ...PRAIRIES].includes(nom));
+const noms = toutes.filter((nom) => ![...INTERACTIONS, 'prairie'].includes(nom));
 const scenes = (await Promise.all([mesurer(une, noms.filter((_, k) => k % 2 === 0)), mesurer(autre, noms.filter((_, k) => k % 2))])).flat();
 const pourCent = (u) => `${(100 * u).toFixed(1)} %`;
 for (const { nom, raccord, auPlus, coupee } of scenes) dire(raccord <= 1.05 * auPlus && coupee > 1.05 * auPlus, `scène ${nom} : ${pourCent(raccord)} des pixels changent au raccord, ${pourCent(auPlus)} au plus d'une image à la suivante (boucle coupée au tiers : ${pourCent(coupee)})`);
 
 // Le calme : un pixel de contour sur sept au plus. Le cas faux : le sol du jeu d'aujourd'hui, près d'un sur trois.
 const LE_PLUS_CHARGE = 1 / 7;
-const charges = await une.evaluate(async (deux) => {
+const charges = await une.evaluate(async () => {
     const { preparer } = await import('/sources/apercus/biomes/scenes.js');
-    return Promise.all(deux.map(async (nom) => {
-        const { largeur, hauteur, dessiner } = await preparer(nom);
-        const ctx = Object.assign(document.createElement('canvas'), { width: largeur, height: hauteur }).getContext('2d', { willReadFrequently: true });
-        dessiner(ctx, 0);
+    const charge = (ctx, largeur, hauteur) => {
         const { data } = ctx.getImageData(0, 0, largeur, hauteur);
         const clarte = (o) => 0.299 * data[4 * o] + 0.587 * data[4 * o + 1] + 0.114 * data[4 * o + 2];
         let contours = 0;
         for (let y = 0; y < hauteur - 1; y++) for (let x = 0; x < largeur - 1; x++) { const o = y * largeur + x; if (Math.hypot(clarte(o + 1) - clarte(o), clarte(o + largeur) - clarte(o)) > 12) contours++; }
-        return { nom, charge: contours / ((largeur - 1) * (hauteur - 1)) };
-    }));
-}, PRAIRIES);
-for (const { nom, charge } of [...scenes, ...charges]) dire(nom === 'prairieDAujourdhui' ? charge > LE_PLUS_CHARGE : charge <= LE_PLUS_CHARGE, `${nom === 'prairieDAujourdhui' ? "le sol d'aujourd'hui, refusé" : `scène ${nom}`} : ${pourCent(charge)} de contours, pour ${pourCent(LE_PLUS_CHARGE)} au plus`);
+        return contours / ((largeur - 1) * (hauteur - 1));
+    };
+    const pinceau = (width, height) => Object.assign(document.createElement('canvas'), { width, height }).getContext('2d', { willReadFrequently: true });
+    const { largeur, hauteur, dessiner } = await preparer('prairie');
+    const ctx = pinceau(largeur, hauteur);
+    dessiner(ctx, 0);
+    const image = Object.assign(new Image(), { src: '/assets/ground.jpeg' });
+    await image.decode();
+    const sol = pinceau(Math.round(0.8 * image.width), Math.round(0.8 * image.height)); // à l'échelle du jeu
+    sol.drawImage(image, 0, 0, sol.canvas.width, sol.canvas.height);
+    return [{ nom: 'prairie', charge: charge(ctx, largeur, hauteur) }, { nom: 'aujourdhui', charge: charge(sol, sol.canvas.width, sol.canvas.height) }];
+});
+for (const { nom, charge } of [...scenes, ...charges]) dire(nom === 'aujourdhui' ? charge > LE_PLUS_CHARGE : charge <= LE_PLUS_CHARGE, `${nom === 'aujourdhui' ? "le sol d'aujourd'hui, refusé" : `scène ${nom}`} : ${pourCent(charge)} de contours, pour ${pourCent(LE_PLUS_CHARGE)} au plus`);
 
 // Les interactions, telles que regles.js les joue. Par élément et par case (à pied, en boule, au feu, les Mario) : ce qui arrive à chacun, et à l'élément.
 const jeux = Object.fromEntries(await autre.evaluate(async (elements) => {
@@ -110,18 +115,17 @@ const [aPied, enBoule, auFeu, lesMario] = [0, 1, 2, 3].map((k) => (nom) => jeux[
 const mario = (nom) => lesMario(nom).gens.filter(({ qui }) => qui === 'mario');
 for (const nom of INTERACTIONS) dire(jeux[nom].every(({ gens }) => gens.every(({ sorti, mort }) => sorti || mort)), `${nom} : personne ne reste coincé, chacun finit hors de sa case`);
 for (const nom of ['rocher', 'arbre', 'cactus']) {
-    dire(aPied(nom).gens[0].pres > 1 && mario(nom).every(({ pres, coups }) => pres > 1 && !coups), `${nom} : à pied, Bowser et les Mario le contournent (au plus près, ${aPied(nom).gens[0].pres.toFixed(2)} fois son rayon)`);
+    dire(aPied(nom).gens[0].pres > 1 && mario(nom).every(({ pres }) => pres > 1), `${nom} : à pied, Bowser et les Mario le contournent (au plus près, ${aPied(nom).gens[0].pres.toFixed(2)} fois son rayon)`);
     const [casse, brule] = nom === 'rocher' ? [0, 0] : [1, 1];
     dire(enBoule(nom).casse === casse && enBoule(nom).gens[0].coups === 0, `${nom} : la boule ${casse ? 'le casse' : 'le contourne'}`);
     dire(auFeu(nom).brule === brule, `${nom} : ${brule ? 'il brûle' : 'il ne brûle pas'}`);
 }
-dire(aPied('cactus').gens[0].coups >= 1 && ['arbre', 'rocher', 'joncs', 'vase', 'glace'].every((nom) => aPied(nom).gens[0].coups === 0), `cactus : lui seul pique, ${aPied('cactus').gens[0].coups} point(s)`);
+dire(aPied('cactus').gens[0].coups >= 1 && ['arbre', 'rocher', 'joncs', 'vase', 'glace'].every((nom) => aPied(nom).gens[0].coups === 0), `cactus : lui seul pique Bowser, ${aPied('cactus').gens[0].coups} point(s)`);
+dire(mario('cactus').some(({ mort }) => mort) && ['arbre', 'rocher', 'joncs', 'vase', 'glace'].every((nom) => mario(nom).every(({ mort }) => !mort)), `cactus : lui seul pique les Mario, ${mario('cactus').filter(({ mort }) => mort).length} sur trois`);
 dire(aPied('joncs').gens[0].pres < 1 && mario('joncs').some(({ pres }) => pres < 1) && enBoule('joncs').casse === 0 && auFeu('joncs').brule > 0, 'joncs : on passe au travers, la boule aussi, et ils brûlent');
 const vitesse = ({ large, dans }) => (1000 * large) / dans;
 dire(Math.abs(vitesse(aPied('vase').gens[0]) - 37.5) < 4 && Math.abs(vitesse(mario('vase')[0]) - 32) < 4, `vase : Bowser y fait ${vitesse(aPied('vase').gens[0]).toFixed(0)} px par seconde au lieu de 75, un Mario ${vitesse(mario('vase')[0]).toFixed(0)} au lieu de 64`);
 dire(aPied('glace').gens[0].derape >= 400 && enBoule('glace').gens[0].derape >= 400, `glace : tourné vers le bas, il glisse encore de côté ${aPied('glace').gens[0].derape} ms, la boule ${enBoule('glace').gens[0].derape}`);
-const enLave = aPied('lave').gens[0];
-dire(enLave.coups === Math.ceil(enLave.dans / 1000) && enBoule('lave').gens[0].coups === 0 && mario('lave').every(({ mort }) => mort), `lave : ${enLave.coups} point(s) en ${enLave.dans} ms à pied, aucun en boule, et les Mario y disparaissent`);
 
 // La prairie : Bowser y passe par tout ce que l'humain voulait voir, et la boule touche des Mario.
 const { faits, fonds, touches, bords } = await autre.evaluate(async () => {
@@ -136,9 +140,7 @@ dire(faits.length === 3 && fonds.length === 3 && touches >= 2 && bords.every((x)
 // Le passage : chaque limite, suivie d'un bord du monde à l'autre. Une limite droite se verrait à son plus long bout droit ; un fondu, à ses milliers de teintes.
 const { limites, droite } = await une.evaluate(async () => {
     const { LIMITES } = await import('/sources/apercus/biomes/scenes.js');
-    const { creerSol } = await import('/sources/apercus/biomes/sols.js');
-    const { l, h, herbeEn, plaqueEn } = LIMITES;
-    const roche = creerSol('volcan', { large: l, haute: h, graine: 6, garder: (x, y) => plaqueEn(x, y) > 0 }).getContext('2d').getImageData(0, 0, l, h).data;
+    const { l, h, herbeEn, neigeEn } = LIMITES;
     const suivre = (la, de, sens) => Array.from({ length: l }, (_, x) => { let k = 0; while (k < h && la(x, (de + sens * k + 2 * h) % h)) k++; return k; }); // du milieu d'un biome à sa fin, colonne par colonne
     const juger = (ys) => {
         let plus = 0; // le plus long bout que l'on peut couvrir d'un trait de 3 px de large de chaque côté
@@ -150,8 +152,8 @@ const { limites, droite } = await une.evaluate(async () => {
         return { bout: plus, hauteur: Math.max(...ys) - Math.min(...ys) };
     };
     const herbe = (x, y) => herbeEn(x, y) > 0;
-    const pierre = (x, y) => roche[4 * (y * l + x) + 3] > 0;
-    return { droite: juger(Array.from({ length: l }, (_, x) => 100 + 0.1 * x)), limites: { 'prairie et désert': juger(suivre(herbe, 700, 1)), 'désert et roche': juger(suivre(pierre, 420, -1)), 'roche et prairie': juger(suivre(herbe, 700, -1)) } };
+    const neige = (x, y) => neigeEn(x, y) > 0;
+    return { droite: juger(Array.from({ length: l }, (_, x) => 100 + 0.1 * x)), limites: { 'prairie et désert': juger(suivre(herbe, 700, 1)), 'désert et neige': juger(suivre(neige, 420, -1)), 'neige et prairie': juger(suivre(herbe, 700, -1)) } };
 });
 for (const [nom, { bout, hauteur }] of Object.entries(limites)) dire(bout < 120 && hauteur > 60, `limite entre ${nom} : elle va et vient sur ${hauteur} px, son plus long bout droit en fait ${bout} sur 1 180 (une ligne droite : ${droite.bout})`);
 const { teintes } = scenes.find(({ nom }) => nom === 'passage');
@@ -169,7 +171,7 @@ if (dossier) {
         }
         const duree = durees.reduce((a, b) => a + b, 0) / 1000;
         const boucle = g.indexOf('NETSCAPE2.0') > 0 && g.readUInt16LE(g.indexOf('NETSCAPE2.0') + 13) === 0;
-        dire(boucle && duree >= 3 && duree <= (/^14[ab]/.test(fichier) ? 22 : 13) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && g.readUInt16LE(8) === 634, `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur 600 sous son titre, sans fin`);
+        dire(boucle && duree >= 3 && duree <= (/^05-prairie/.test(fichier) ? 22 : 13) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && g.readUInt16LE(8) === 634, `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur 600 sous son titre, sans fin`);
     }
     const page = existsSync(join(dossier, 'README.md')) ? readFileSync(join(dossier, 'README.md'), 'utf8') : '';
     const images = [...page.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(([, f]) => f);

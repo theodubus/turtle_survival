@@ -13,7 +13,7 @@ B-0028 : les planches sont toutes extraites, et les animations suffisent à l'hu
 
 ## Prochaines étapes
 
-1. L-0048 : la quatrième version de la page est sur `proto/biomes` (J-2026-12-30-V). Les idées des biomes lui vont ; il choisit, par biome, un aspect (A à D) et une règle (1 à 4), puis les arbres, la prairie (14A à 14F), les biomes de plus (15 à 17), le passage et les rivières (7 à 13). Puis la spécification de ce qu'il garde.
+1. L-0048 : la cinquième version de la page est sur `proto/biomes` (J-2026-12-30-X). Retenus : le désert 3A, la neige 4A et 4D, la prairie 14C, la vase 1, le cactus 3, la glace 1 (D-0229@aa455fe4). Il choisit encore : le marécage et sa boue, la piqûre du cactus, les neiges et la glace, la forêt ; puis les arbres, le passage (7) et les rivières (8 à 12). La lande (6) se revoit plus tard. Ensuite, la spécification ; ses GIF validés vont alors dans la branche principale (C-0028@de354b41).
 2. Sans l'attendre, l'eau plus légère : créée à l'avance, en arrière-plan (T-0137), ce qu'il a rappelé. Choisir aussi la hauteur de son cadre (J-2026-12-30-O).
 3. L'entrée de l'eau dans le jeu se découpe (B-0051) ; dire à l'humain ce qui gagne à attendre son choix des biomes.
 4. Le balayage de mutation du 5 janvier dira le compte d'`elements.js` depuis T-0134.

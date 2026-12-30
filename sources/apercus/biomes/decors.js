@@ -10,10 +10,6 @@ const trait = (ctx, points, large, teinte) => { ctx.strokeStyle = teinte; ctx.li
 
 export const PIERRE = {
     grise: tons('#2f3326', '#6f7458', '#9da27c', '#c9cda4'), // les dalles du sol du jeu
-    ocre: tons('#5c2c14', '#a4552a', '#d07f42', '#f0ad68'),
-    froide: tons('#2f4470', '#5f7ba8', '#8ea9cf', '#c3d6ee'),
-    brulee: tons('#1a1020', '#33253a', '#4c3a50', '#75596e'),
-    moussue: tons('#122626', '#2f4a4a', '#4d6c66', '#7d9a86'),
 };
 
 // Un rocher à facettes : un dessus clair, des flancs plus ou moins sombres selon le côté. coiffe : ce qui le couvre, neige ou mousse.
@@ -54,7 +50,7 @@ export function rocher(graine, large, haut, pierre, { coiffe } = {}) {
     }), large * 0.6, large * 0.2, large * 0.12);
 }
 
-// --- la plage, et l'oasis ---
+// --- l'oasis ---
 export const PALME = { dos: tons('#1d4210', '#2f6f1c', '#3f8c22', '#5aa82c'), face: tons('#1d4210', '#3f8c22', '#6cbc2e', '#a4de44') };
 const TRONC = tons('#4a2a12', '#8a5626', '#b87c3a', '#dba75a');
 // Une palme : une nervure qui retombe, et des folioles en dents tout le long.
@@ -223,42 +219,49 @@ export function grandArbre(graine, haut = 250, feuilles = FEUILLAGE) {
         }
     }), haut * 0.33, haut * 0.085, haut * 0.09);
 }
+const FOUGERE = tons('#08241c', '#1d6a3e', '#2f9150', '#6cc86c');
+// Une touffe de fougères : des frondes en éventail, qui montent jusqu'au cou de Bowser. couchee : de 0 à 1, écrasée par la boule.
+export function fougere(graine, haut = 54, couchee = 0, teintes = FOUGERE) {
+    const de = tirages(graine);
+    const creux = tons(teintes.encre, teintes.encre, teintes.sombre, teintes.moyen);
+    return avec(tampon(haut * 2.6, haut * 1.7, haut * 1.3, haut * 1.45, de4(teintes), (ctx) => {
+        const fronde = (u, long, chute, t) => palme(ctx, u * haut * 0.12, 0, -Math.PI / 2 + u * (0.95 + 0.42 * couchee) + de(-0.08, 0.08), long * de(0.9, 1.06), chute, t);
+        for (const u of [-0.75, 0.75, -0.3, 0.3]) fronde(u, haut * (1.02 - 0.42 * couchee), haut * 0.16, creux);
+        for (const u of [-1.2, 1.2, -0.55, 0.55, 0]) fronde(u, haut * (0.95 - 0.2 * Math.abs(u) - 0.35 * couchee), haut * (0.3 + 0.1 * Math.abs(u)), teintes);
+    }), haut * 0.62, haut * 0.16, 4);
+}
+// Un tuyau vert, comme chez Mario, que la mousse a pris : assez large pour Bowser, son bord à 40 px du sol.
+const VERT = tons('#0a2c10', '#1c7a2c', '#34ac3e', '#8ce45c');
+export function tuyau(graine, large = 74, haut = 40) {
+    const de = tirages(graine);
+    const l = large / 2;
+    return avec(tampon(large + 40, haut + 40, l + 20, haut + 20, [...de4(VERT, MOUSSE), '#04120a', '#0c2412'], (ctx) => {
+        const cylindre = (y, h, demi, plat) => { const c = new Path2D(); c.moveTo(-demi, y - h); c.lineTo(-demi, y); c.ellipse(0, y, demi, plat, 0, Math.PI, 0, true); c.lineTo(demi, y - h); c.ellipse(0, y - h, demi, plat, 0, 0, Math.PI, true); c.closePath(); return c; };
+        volume(ctx, cylindre(2, haut - 14, l - 6, 8), VERT, { ombre: 12, eclat: 3, trait: 2.4 });
+        volume(ctx, cylindre(-haut + 18, 16, l, 9), VERT, { ombre: 9, eclat: 3, trait: 2.4 });
+        for (const [x, y, h] of [[-l + 13, -haut + 7, 14], [-l + 16, -8, 12]]) { ctx.fillStyle = VERT.clair; ctx.fillRect(x, y, 5, h); }
+        rond(ctx, 0, -haut + 2, l, 10, VERT.encre); rond(ctx, 0, -haut + 2, l - 2.4, 8.4, VERT.clair); rond(ctx, 0, -haut + 3, l - 7, 6.4, '#04120a'); rond(ctx, 0, -haut + 5, l - 12, 4, '#0c2412');
+        for (const [x, y, rx, ry] of [[-l * 0.62, 3, 15, 6], [l * 0.5, 5, 19, 6], [l * 0.75, -haut + 16, 9, 6]]) volume(ctx, galet(de, x, y, rx, ry), MOUSSE, { ombre: 3, eclat: 2, trait: 1.6 });
+    }), large * 0.58, 11, 8);
+}
+// Un feuillage seul, vu d'au-dessus : celui d'un arbre plus haut que l'écran.
+export function feuillage(graine, large = 210, feuilles = FEUILLAGE) {
+    const de = tirages(graine);
+    const demi = large / 2;
+    return avec(tampon(large + 60, large * 0.8 + 60, demi + 30, large * 0.4 + 30, de4(feuilles), (ctx) => {
+        for (const [x, y, r] of [[-0.62, 0.05, 0.42], [0.62, 0.02, 0.42], [-0.3, 0.36, 0.42], [0.34, 0.36, 0.42], [-0.3, -0.34, 0.42], [0.32, -0.34, 0.42], [0, 0, 0.5]]) {
+            const [cx, cy, R] = [x * demi, y * demi * 0.8, r * demi];
+            const forme = polygone(Array.from({ length: 34 }, (_, k) => { const a = (k / 34) * TOUR + de(-0.05, 0.05); const rr = R * (k % 2 ? 0.87 : 1.07 + de(-0.04, 0.05)); return [cx + rr * Math.cos(a), cy + rr * 0.8 * Math.sin(a)]; }));
+            volume(ctx, forme, feuilles, { ombre: R * 0.36, eclat: 4, trait: 2.3 });
+            ctx.save(); ctx.clip(forme);
+            for (let k = 0; k < 4; k++) { const [a, d] = [de(0, TOUR), de(0.1, 0.65)]; touffe(ctx, de, cx + R * d * Math.cos(a), cy + R * 0.7 * d * Math.sin(a), R * 0.2, d * Math.sin(a) > 0.1 ? feuilles.sombre : feuilles.clair, { brins: 5, ouvre: 1.2 }); }
+            ctx.restore();
+        }
+    }), demi * 0.9, demi * 0.6, 0);
+}
 export const ROUX = tons('#4a1c0c', '#a8431a', '#d8691f', '#f29a35');
 export const DORE = tons('#54380c', '#b07a1c', '#dba52c', '#f3cb58');
 
-// --- les champignons géants ---
-export const CHAPEAUX = { rouge: tons('#4a0c14', '#b01c24', '#dc3434', '#f4685c'), bleu: tons('#14204a', '#2c4c9c', '#4270c8', '#74a0ea'), violet: tons('#2c1448', '#6a3a9c', '#8c56c4', '#b686e6') };
-const PIED = tons('#4a3a34', '#cbb494', '#ecdcc0', '#fbf4e2');
-// Un champignon plus haut que Bowser : un pied trapu, un chapeau bombé, ses pois clairs. ecrase : de 0 à 1, le chapeau tassé par un choc.
-export function champignon(graine, haut = 120, chapeau = CHAPEAUX.rouge, ecrase = 0) {
-    const de = tirages(graine);
-    const l = haut * 0.62 * (1 + 0.14 * ecrase);
-    const [bas, sommet] = [-haut * (0.4 - 0.06 * ecrase), -haut * (1 - 0.2 * ecrase)];
-    return avec(tampon(haut * 1.6, haut + 26, haut * 0.8, haut + 12, de4(chapeau, PIED), (ctx) => {
-        const p = haut * 0.15;
-        volume(ctx, boucle([[-p * 1.7, 4], [-p * 1.15, -haut * 0.2], [-p, bas + 2], [p, bas + 2], [p * 1.15, -haut * 0.2], [p * 1.7, 4], [p * 0.8, 9], [-p * 0.8, 9]]), PIED, { ombre: 7, eclat: 3, trait: 2.3 });
-        const dome = polygone(Array.from({ length: 33 }, (_, k) => { const a = Math.PI + (k / 32) * Math.PI; return [l * Math.cos(a), bas + (sommet - bas) * Math.abs(Math.sin(a)) ** 0.8]; }).concat(Array.from({ length: 17 }, (_, k) => { const a = (k / 16) * Math.PI; return [l * Math.cos(a), bas + haut * 0.12 * Math.sin(a)]; })));
-        volume(ctx, dome, chapeau, { ombre: haut * 0.12, eclat: 5, trait: 2.6 });
-        ctx.save(); ctx.clip(dome);
-        for (const [x, y, r] of [[-0.02, 0.74, 0.17], [-0.62, 0.36, 0.13], [0.6, 0.4, 0.14], [0.36, 0.86, 0.08], [-0.42, 0.8, 0.07]]) { const [cx, cy, R] = [x * l + de(-3, 3), bas + (sommet - bas) * y, r * haut]; rond(ctx, cx, cy, R * 1.12, R * 0.92, PIED.sombre); rond(ctx, cx - 1, cy - 1.5, R, R * 0.8, PIED.clair); }
-        ctx.restore();
-    }), haut * 0.4, haut * 0.12, haut * 0.1);
-}
-// --- le château ---
-export const MARBRE = tons('#1c1626', '#4e465e', '#756c88', '#a49bb6');
-const OR = tons('#5a3208', '#c07f14', '#f0b428', '#ffe27a');
-export function colonne(haut = 130) {
-    const l = haut * 0.17;
-    return avec(tampon(haut * 0.7, haut + 24, haut * 0.35, haut + 12, de4(MARBRE, OR), (ctx) => {
-        const bloc = (x, y, large, h, teintes, options) => volume(ctx, polygone([[x - large, y], [x - large, y - h], [x + large, y - h], [x + large, y]]), teintes, { ombre: 4, eclat: 3, trait: 2.2, ...options });
-        bloc(0, 8, l * 1.65, haut * 0.13, MARBRE);
-        volume(ctx, polygone([[-l, 0], [-l, -haut * 0.86], [l, -haut * 0.86], [l, 0]]), MARBRE, { ombre: 12, eclat: 5, trait: 2.3 });
-        for (const x of [-0.42, 0.05, 0.5]) trait(ctx, [[x * l, -haut * 0.08], [x * l, -haut * 0.8]], 2.2, MARBRE.sombre);
-        bloc(0, -haut * 0.06, l * 1.3, haut * 0.06, OR, { ombre: 2, eclat: 2, trait: 1.8 });
-        bloc(0, -haut * 0.8, l * 1.3, haut * 0.06, OR, { ombre: 2, eclat: 2, trait: 1.8 });
-        bloc(0, -haut * 0.86, l * 1.7, haut * 0.12, MARBRE);
-    }), haut * 0.28, haut * 0.09, haut * 0.09);
-}
 // --- la lande hantée ---
 export const TOMBE = tons('#1e2030', '#565a72', '#7f849e', '#aeb3c8');
 const MOUSSE_FROIDE = tons('#1c2838', '#34485a', '#466072', '#5e7c8c');
@@ -274,22 +277,6 @@ export function tombe(graine, haut = 74, forme = 0) {
     }), haut * 0.5, haut * 0.13, haut * 0.12);
 }
 
-// --- changer un tampon ---
-// Le même, chaque teinte échangée : f('#rrggbb') rend la nouvelle.
-export function recolorer(vue, f) {
-    const { width: l, height: h } = vue.image;
-    const image = pinceauDe(vue.image).getImageData(0, 0, l, h);
-    const faites = new Map();
-    for (let o = 0; o < image.data.length; o += 4) {
-        if (!image.data[o + 3]) continue;
-        const cle = `#${[0, 1, 2].map((k) => image.data[o + k].toString(16).padStart(2, '0')).join('')}`;
-        if (!faites.has(cle)) { const n = f(cle); faites.set(cle, [1, 3, 5].map((k) => parseInt(n.slice(k, k + 2), 16))); }
-        image.data.set(faites.get(cle), o);
-    }
-    const canvas = toile(l, h);
-    pinceauDe(canvas).putImageData(image, 0, 0);
-    return { ...vue, image: canvas };
-}
 // Ce qui reste d'un arbre abattu : le bas de son tronc.
 export function souche(vue, reste = 26) {
     const image = toile(vue.image.width, vue.image.height);
