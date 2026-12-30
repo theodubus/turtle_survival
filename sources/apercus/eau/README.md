@@ -1,6 +1,6 @@
 # Aperçus de l'eau
 
-L'eau est calculée, sans image. Rien n'est encore dans le jeu. Claire, on y a pied ; sombre, on y nage. À choisir : la rivière, dans l'aperçu 11.
+L'eau est calculée, sans image. Rien n'est encore dans le jeu. Claire, on y a pied ; sombre, on y nage. Nouveau : les rivières tirées au hasard, 11 et 12.
 
 ## 01 — La surface : l'eau peu profonde à gauche, la profonde à droite
 
@@ -30,7 +30,7 @@ De même : 7 px au-dessus de la surface en sortant, au lieu de 24.
 
 ![Une rivière, au même écran : Bowser y entre par la plage, et le courant l'emporte dans le chenal](05-riviere.gif)
 
-C'est la rivière A de l'aperçu 11 : le même tracé, mais profond sur 61 % de sa surface, au lieu de 39 %. Il reste une plage à l'intérieur de chaque virage, et un gué à droite. Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.
+Le gué a disparu : la rivière est maintenant profonde d'un bout à l'autre. Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.
 
 ## 06 — Des lacs de formes différentes, au même écran, et là où chacun est profond
 
@@ -44,11 +44,11 @@ Un petit lac sans eau profonde, puis le croissant, les deux bassins reliés par 
 
 Dans le chenal, le courant et la nage s'ajoutent, comme avant : contre lui, Bowser fait du sur-place ; avec lui, il va presque deux fois plus vite. Dès qu'il a pied, le courant ne l'emporte plus.
 
-## 08 — La même rivière, passée deux fois par Bowser, puis Mario : à la nage dans le chenal, à pied au gué
+## 08 — La même rivière, traversée à la nage par Bowser, puis Mario
 
-![La même rivière, passée deux fois par Bowser, puis Mario : à la nage dans le chenal, à pied au gué](08-gue.gif)
+![La même rivière, traversée à la nage par Bowser, puis Mario](08-traversee.gif)
 
-À gauche, le chenal se nage, et le courant déporte celui qui le traverse ; à droite, au gué, on passe à pied.
+Le courant déporte celui qui traverse. Il n'y a plus d'endroit où passer à pied.
 
 ## 09 — La boule à pics dans le grand lac : elle roule dans l'anse et flotte au large
 
@@ -56,33 +56,29 @@ Dans le chenal, le courant et la nage s'ajoutent, comme avant : contre lui, Bows
 
 Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vague devant elle ; au large, elle flotte et va deux fois moins vite.
 
-## 10 — La boule à pics dans la rivière : elle flotte dans le chenal et roule au gué
+## 10 — La boule à pics dans la rivière : elle roule au bord et flotte dans le chenal
 
-![La boule à pics dans la rivière : elle flotte dans le chenal et roule au gué](10-boule-riviere.gif)
+![La boule à pics dans la rivière : elle roule au bord et flotte dans le chenal](10-boule-riviere.gif)
 
-Dans le chenal, elle flotte, et le courant l'emporte dans le virage ; au gué, elle roule de nouveau et sort. Au retour, elle passe le gué tout droit, puis le chenal, qui la déporte.
+Dans le chenal, elle flotte, et le courant l'emporte dans le virage, jusqu'à l'autre rive. Au retour, elle passe le chenal deux fois, et il la déporte.
 
-## 11 — À choisir : cinq rivières, chacune à l'écran du jeu, en réduction
+## 11 — Quatre rivières tirées au hasard, trois écrans de long chacune, réduites au tiers
 
-![À choisir : cinq rivières, chacune à l'écran du jeu, en réduction](11-rivieres.gif)
+![Quatre rivières tirées au hasard, trois écrans de long chacune, réduites au tiers](11-rivieres.gif)
 
-L'ancienne E est partie, et l'ancienne F devient E. Tu peux en garder plusieurs : le jeu tirerait alors au hasard parmi elles.
+Personne ne les a dessinées : le jeu en tirerait autant qu'il veut, aussi longues qu'il veut. Chacune enchaîne, dans un ordre au hasard, des morceaux de cinq sortes, et de la rivière ordinaire de temps en temps :
 
-- **A**, qui ne change pas, 61 % de profond : le tracé des aperçus 05, 07, 08 et 10.
-- **B**, qui ne change pas, 76 % : un fleuve plus large, cinq bancs de formes différentes, dont deux portent une petite île. L'aperçu 13 la montre de près.
-- **C**, qui ne change pas, 56 % : on contourne l'île à la nage d'un côté, à pied de l'autre.
-- **D**, refaite, 75 % : l'eau peu profonde longe la rive du virage, à peu près à la même distance partout, part de bien avant et finit bien après, comme sur ton croquis coché.
-- **E**, avant F, refaite, 71 % : de même, avec une plage de sable qui suit aussi la rive. L'aperçu 12 la montre de près.
+- de **A** : un chenal contre une rive, et une large eau peu profonde en face ;
+- de **B** : elle s'élargit, avec des bancs de formes différentes, et de petites îles sur certains ;
+- de **C** : une longue île, un bras profond d'un côté, un bras où l'on a pied de l'autre ;
+- de **D** : de l'eau peu profonde le long du virage ;
+- de **E** : la même, avec une plage de sable.
 
-## 12 — La rivière E en taille réelle : le sable et l'eau peu profonde longent le virage
+Les cinq passent avant qu'une sorte ne revienne. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.
 
-![La rivière E en taille réelle : le sable et l'eau peu profonde longent le virage](12-sable.gif)
+## 12 — Une cinquième, en taille réelle : Bowser la descend, écran après écran
 
-Tout le long du virage, une trentaine de px de sable, puis 45 à peu près d'eau claire, qui s'amincissent de chaque côté. Avant, le sable et l'eau claire formaient une bosse de 112 px au milieu du virage.
+![Une cinquième, en taille réelle : Bowser la descend, écran après écran](12-descente.gif)
 
-## 13 — La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc
-
-![La rivière B en taille réelle : Bowser nage jusqu'à une petite île, puis jusqu'à un banc](13-bancs.gif)
-
-Il part de la rive et nage contre le courant jusqu'à l'île, la passe à pied, repart à la nage et reprend pied sur un banc, au milieu du fleuve. L'eau reste claire tout autour des îles.
+Il suit le chenal, et le courant le pousse : un virage peu profond, une plage de sable, un morceau ordinaire, une longue île, puis des bancs. L'image change quand il passe d'un écran à l'autre ; dans le jeu, elle le suivrait.
 
