@@ -9,9 +9,11 @@ Dire aussi ce que chacun demande : calculé comme l'eau, ou des images à créer
 
 **Fait** (J-2026-12-30-P) : aperçus 1 à 7, sur `proto/biomes`. Il répond par numéro ; reste son choix.
 
+**Son retour** sur la première version : « j'aime bien les idées mais je trouve ça un peu chargé visuellement ». Refaits plus calmes (J-2026-12-30-R), avec un aperçu 14, la prairie d'aujourd'hui à côté d'une plus calme : un choix de plus.
+
 ## Fait quand
 
 - [x] la page montre les marécages, la plage et la mer, et au moins trois autres biomes, chacun à la taille du jeu
 - [x] un passage de l'un à l'autre s'y voit
 - [x] un script du dépôt refait la page
-- [ ] l'humain a choisi ceux qu'il garde
+- [ ] l'humain a choisi ceux qu'il garde, et la prairie

@@ -32,6 +32,27 @@ export function bruit(graine, maille, large = 4096, haute = 4096, plat = 1) {
     };
 }
 
+// Le même bruit pour remplir tout un sol, ligne par ligne : calculé un point tous les 4 px, puis tiré en droite entre deux, dix fois plus vite. Rend ligne(y) : la valeur en chaque x. Ses bosses font au moins 30 px, sinon les droites se verraient.
+export function champ(graine, maille, large, haute, plat = 1) {
+    const enVrai = bruit(graine, maille, large, haute, plat);
+    const [colonnes, lignes] = [Math.round(large / 4), Math.round(haute / 4)];
+    const [cx, cy] = [colonnes / large, lignes / haute];
+    const rangees = []; // chaque ligne de la grille, déjà étirée en largeur, quand on en a besoin
+    const rangee = (j) => (rangees[j] ??= (() => {
+        const points = Float32Array.from({ length: colonnes + 1 }, (_, i) => enVrai(i / cx, j / cy));
+        return Float32Array.from({ length: large }, (_, x) => { const u = x * cx; const i = Math.floor(u); return points[i] + (points[i + 1] - points[i]) * (u - i); });
+    })());
+    const ici = new Float32Array(large);
+    return (y) => {
+        const v = y * cy;
+        const j = Math.floor(v);
+        const [haut, bas, part] = [rangee(j), rangee((j + 1) % lignes), v - j];
+        for (let x = 0; x < large; x++) ici[x] = haut[x] + (bas[x] - haut[x]) * part;
+        if (j > 1) rangees[j - 1] = undefined; // passée, et la première garde sa place pour la fin
+        return ici;
+    };
+}
+
 // Des points semés sans grille, jamais à moins de `ecart` px l'un de l'autre, d'un bord à l'autre de la tuile compris ; ou(x, y), de 0 à 1 : la chance qu'un point y reste ; plat : de combien les écarts sont moins grands de haut en bas.
 export function semis(graine, large, haute, ecart, { ou = () => 1, plat = 0.75, essais = 12 } = {}) {
     const de = tirages(graine);
@@ -62,6 +83,7 @@ export function rvb(teinte) {
     if (!lues.has(teinte)) lues.set(teinte, [1, 3, 5].map((k) => parseInt(teinte.slice(k, k + 2), 16)));
     return lues.get(teinte);
 }
+export const enMemoire = ([r, v, b]) => (0xff000000 | (b << 16) | (v << 8) | r) >>> 0; // tel qu'un canvas range un pixel plein
 export const hexa = (couleur) => `#${couleur.map((v) => Math.round(borner(v, 0, 255)).toString(16).padStart(2, '0')).join('')}`;
 export const meler = (a, b, u) => hexa(rvb(a).map((v, k) => v + (rvb(b)[k] - v) * u));
 
@@ -71,38 +93,25 @@ export function enAplats(canvas, teintes) {
     const image = pinceau.getImageData(0, 0, canvas.width, canvas.height);
     const pixels = image.data;
     const liste = [...new Set(teintes)].map(rvb);
+    const memoire = new Uint32Array(pixels.buffer);
     const proches = new Map();
-    for (let o = 0; o < pixels.length; o += 4) {
-        if (pixels[o + 3] < 128) { pixels.fill(0, o, o + 4); continue; }
-        const cle = (pixels[o] << 16) | (pixels[o + 1] << 8) | pixels[o + 2];
-        let choix = proches.get(cle);
-        if (!choix) {
-            choix = liste.reduce((a, b) => (ecartDe(b, pixels, o) < ecartDe(a, pixels, o) ? b : a));
-            proches.set(cle, choix);
+    let [avant, dernier] = [0, 0]; // un pixel ressemble presque toujours à celui d'avant
+    for (let o = 0, k = 0; k < memoire.length; o += 4, k++) {
+        const ici = memoire[k];
+        if (ici === avant) { memoire[k] = dernier; continue; }
+        avant = ici;
+        if (pixels[o + 3] < 128) dernier = 0;
+        else if (proches.has(ici)) dernier = proches.get(ici);
+        else {
+            dernier = enMemoire(liste.reduce((a, b) => (ecartDe(b, pixels, o) < ecartDe(a, pixels, o) ? b : a)));
+            proches.set(ici, dernier);
         }
-        [pixels[o], pixels[o + 1], pixels[o + 2], pixels[o + 3]] = [...choix, 255];
+        memoire[k] = dernier;
     }
     pinceau.putImageData(image, 0, 0);
     return canvas;
 }
 const ecartDe = ([r, v, b], pixels, o) => (r - pixels[o]) ** 2 + (v - pixels[o + 1]) ** 2 + (b - pixels[o + 2]) ** 2;
-
-// Efface les grains d'un pixel ou deux : chaque pixel prend la teinte la plus fréquente autour de lui. Une vue qui défile en pèse un cinquième de moins.
-export function sansGrains(canvas) {
-    const pinceau = pinceauDe(canvas);
-    const { width: l, height: h } = canvas;
-    const image = pinceau.getImageData(0, 0, l, h);
-    const avant = new Uint32Array(image.data.buffer.slice(0));
-    const apres = new Uint32Array(image.data.buffer);
-    for (let y = 0; y < h; y++) for (let x = 0; x < l; x++) {
-        const compte = new Map();
-        for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const c = avant[reste(y + j, h) * l + reste(x + i, l)]; compte.set(c, (compte.get(c) ?? 0) + 1); }
-        const ici = avant[y * l + x];
-        apres[y * l + x] = [...compte].reduce((a, b) => (b[1] > a[1] ? b : a), [ici, compte.get(ici)])[0];
-    }
-    pinceau.putImageData(image, 0, 0);
-    return canvas;
-}
 
 // --- les formes ---
 // Une courbe fermée et ronde qui passe près de tous ces points.

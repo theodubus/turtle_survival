@@ -1,4 +1,4 @@
-// Vérifie les aperçus des biomes, en moins d'une minute : les sols se répètent sans couture, chaque scène boucle sans saut, et les limites du passage ne sont ni droites ni floues. Chaque mesure se fait aussi sur un cas faux, qu'elle doit refuser.
+// Vérifie les aperçus des biomes, en moins d'une minute : les sols se répètent sans couture, chaque scène boucle sans saut et reste calme, et les limites du passage ne sont ni droites ni floues. Chaque mesure se fait aussi sur un cas faux, qu'elle doit refuser.
 // Avec un dossier, celui où apercus.py a écrit, elle lit aussi les GIF (taille, durée, boucle, poids) et la page.
 //   node sources/apercus/biomes/verifier.mjs [dossier des GIF]
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -50,7 +50,13 @@ const mesurer = (vue, noms) => vue.evaluate(async (scenes) => {
         const debut = vueA(0);
         let [avant, auPlus, coupee] = [debut, 0, 0];
         for (let n = 1; n < images; n++) { const ici = vueA(n); auPlus = Math.max(auPlus, change(avant, ici)); if (n === Math.floor(images / 3)) coupee = change(ici, debut); avant = ici; }
-        mesures.push({ nom, images, pas, raccord: change(avant, debut), auPlus, coupee, teintes: new Set(debut).size });
+        // sa charge : la part des pixels où la clarté saute, contour ou détail ; du sol d'aujourd'hui, à gauche dans `prairies`, seulement
+        const vue = new Uint8ClampedArray(debut.buffer);
+        const clarte = (o) => 0.299 * vue[4 * o] + 0.587 * vue[4 * o + 1] + 0.114 * vue[4 * o + 2];
+        const large = nom === 'prairies' ? largeur / 2 - 4 : largeur - 1;
+        let contours = 0;
+        for (let y = 0; y < hauteur - 1; y++) for (let x = 0; x < large; x++) { const o = y * largeur + x; if (Math.hypot(clarte(o + 1) - clarte(o), clarte(o + largeur) - clarte(o)) > 12) contours++; }
+        mesures.push({ charge: contours / (large * (hauteur - 1)), nom, images, pas, raccord: change(avant, debut), auPlus, coupee, teintes: new Set(debut).size });
     }
     return mesures;
 }, noms);
@@ -58,6 +64,10 @@ const noms = await une.evaluate(async () => (await import('/sources/apercus/biom
 const scenes = (await Promise.all([mesurer(une, noms.filter((_, k) => k % 2 === 0)), mesurer(autre, noms.filter((_, k) => k % 2))])).flat();
 const pourCent = (u) => `${(100 * u).toFixed(1)} %`;
 for (const { nom, raccord, auPlus, coupee } of scenes) dire(raccord <= 1.05 * auPlus && coupee > 1.05 * auPlus, `scène ${nom} : ${pourCent(raccord)} des pixels changent au raccord, ${pourCent(auPlus)} au plus d'une image à la suivante (boucle coupée au tiers : ${pourCent(coupee)})`);
+
+// Le calme : un pixel de contour sur sept au plus. Le cas faux : le sol du jeu d'aujourd'hui, près d'un sur trois.
+const LE_PLUS_CHARGE = 1 / 7;
+for (const { nom, charge } of scenes) dire(nom === 'prairies' ? charge > LE_PLUS_CHARGE : charge <= LE_PLUS_CHARGE, `${nom === 'prairies' ? "le sol d'aujourd'hui, refusé" : `scène ${nom}`} : ${pourCent(charge)} de contours, pour ${pourCent(LE_PLUS_CHARGE)} au plus`);
 
 // Le passage : chaque limite, suivie d'un bord du monde à l'autre. Une limite droite se verrait à son plus long bout droit ; un fondu, à ses milliers de teintes.
 const { limites, droite } = await une.evaluate(async () => {

@@ -352,7 +352,7 @@ export function arbreMort(graine, haut, teintes = BRULE, { mousse, feuilles } = 
         trace((a, b, c, gros) => { const e = gros * 0.26; const dec = ([x, y]) => [x + e, y + e * 0.4]; if (gros > 4) trait(ctx, [a, b, c].map(dec), gros * 0.4, teintes.sombre); });
         trace((a, b, c, gros) => { const e = gros * 0.26; const dec = ([x, y]) => [x - e, y - e * 0.5]; if (gros > 3) trait(ctx, [a, b, c].map(dec), Math.max(1.2, gros * 0.22), teintes.clair); });
         if (haut > 90) { rond(ctx, 0, -haut * 0.3, haut * 0.03, haut * 0.045, teintes.encre); }
-        if (mousse) for (const [x, y] of bouts) if (de() < 0.8) { const l = de(16, 34); volume(ctx, polygone([[x - 13, y + l * 0.18], [x - 7, y - 5], [x + 1, y - 7], [x + 9, y - 4], [x + 13, y + l * 0.12], [x + 11, y + l * 0.62], [x + 8, y + l * 0.3], [x + 5, y + l * 0.85], [x + 2, y + l * 0.42], [x - 2, y + l * 1.1], [x - 5, y + l * 0.45], [x - 9, y + l * 0.72], [x - 10, y + l * 0.3]]), mousse, { ombre: 4, eclat: 2.4, trait: 1.8 }); }
+        if (mousse) for (const [x, y] of bouts) if (de() < 0.45) { const l = de(16, 34); volume(ctx, polygone([[x - 13, y + l * 0.18], [x - 7, y - 5], [x + 1, y - 7], [x + 9, y - 4], [x + 13, y + l * 0.12], [x + 11, y + l * 0.62], [x + 8, y + l * 0.3], [x + 5, y + l * 0.85], [x + 2, y + l * 0.42], [x - 2, y + l * 1.1], [x - 5, y + l * 0.45], [x - 9, y + l * 0.72], [x - 10, y + l * 0.3]]), mousse, { ombre: 4, eclat: 2.4, trait: 1.8 }); }
         if (feuilles) for (const [x, y] of bouts) volume(ctx, galet(de, x, y - 2, de(12, 17), de(8, 11)), feuilles, { ombre: 5, eclat: 3, trait: 1.8 });
     }), haut * 0.24, haut * 0.07, haut * 0.1);
 }
@@ -366,13 +366,13 @@ export function joncs(graine, haut = 78, penche = 0) {
     const de = tirages(graine);
     const massette = tons('#2a1408', '#5a2e14', '#86481f', '#b87038');
     return avec(tampon(haut * 1.3, haut * 1.25 + 14, haut * 0.65, haut * 1.25, de4(JONC, massette), (ctx) => {
-        const lames = Array.from({ length: 13 }, (_, k) => { const u = (k / 12) * 2 - 1; return { x: u * haut * 0.2 + de(-3, 3), angle: -Math.PI / 2 + u * 0.42 + de(-0.12, 0.12), long: haut * de(0.55, 0.98) * (1 - 0.2 * Math.abs(u)), rang: de() }; }).sort((a, b) => a.rang - b.rang);
+        const lames = Array.from({ length: 8 }, (_, k) => { const u = (k / 7) * 2 - 1; return { x: u * haut * 0.2 + de(-3, 3), angle: -Math.PI / 2 + u * 0.42 + de(-0.12, 0.12), long: haut * de(0.55, 0.98) * (1 - 0.2 * Math.abs(u)), rang: de() }; }).sort((a, b) => a.rang - b.rang);
         lames.forEach(({ x, angle, long }, k) => {
             const forme = brin(x, de(-3, 3), angle + (penche * long) / haut / 60, long, 8.5, (angle + Math.PI / 2) * 0.32 + penche / 90);
             ctx.lineJoin = 'round'; ctx.strokeStyle = JONC.encre; ctx.lineWidth = 3.4; ctx.stroke(forme);
-            ctx.fillStyle = [JONC.sombre, JONC.moyen, JONC.clair][k < 5 ? 0 : k < 10 ? 1 : 2]; ctx.fill(forme);
+            ctx.fillStyle = [JONC.sombre, JONC.moyen, JONC.clair][k < 3 ? 0 : k < 6 ? 1 : 2]; ctx.fill(forme);
         });
-        for (const [x, a, h] of [[-0.09, -0.1, 1.06], [0.1, 0.09, 1.16], [0.02, -0.01, 0.9]]) {
+        for (const [x, a, h] of [[-0.09, -0.1, 0.98], [0.1, 0.09, 1.16]]) {
             const [bx, by] = [x * haut + Math.sin(a) * haut * h + penche * h, -haut * h];
             trait(ctx, [[x * haut, 0], [x * haut + Math.sin(a) * haut * h * 0.5 + penche * 0.35, -haut * h * 0.5], [bx, by]], 4.6, JONC.encre);
             trait(ctx, [[x * haut, 0], [x * haut + Math.sin(a) * haut * h * 0.5 + penche * 0.35, -haut * h * 0.5], [bx, by]], 1.8, JONC.moyen);
@@ -434,7 +434,7 @@ export function champignons(graine, taille = 34, teinte = 'rouge') {
 }
 
 // --- la forêt sombre ---
-const FEUILLAGE = { nuit: tons('#071c24', '#12403c', '#1c5c4a', '#2f8058'), violet: tons('#170c2c', '#38245a', '#543a7e', '#7e5caa') };
+const FEUILLAGE = { nuit: tons('#071c24', '#12403c', '#1c5c4a', '#2f8058'), violet: tons('#1c1234', '#3a2a5c', '#4d3a74', '#66508e') };
 const VIEUX = tons('#140e18', '#33262e', '#523e42', '#7c6058');
 // Un grand arbre : des racines, un tronc noueux, avec ou sans visage, et un feuillage en boules serrées, chacune finie en pointes.
 export function grandArbre(graine, haut = 250, { teinte = 'nuit', visage = false } = {}) {
@@ -450,7 +450,7 @@ export function grandArbre(graine, haut = 250, { teinte = 'nuit', visage = false
             const b = -haut * 0.15;
             ctx.fillStyle = VIEUX.encre; ctx.fill(polygone([[-l * 0.62, b - 6], [-l * 0.3, b - 1], [-l * 0.14, b - 5], [l * 0.08, b], [l * 0.26, b - 5], [l * 0.62, b - 7], [l * 0.42, b + 8], [l * 0.16, b + 5], [0, b + 12], [-l * 0.2, b + 6], [-l * 0.44, b + 9]]));
         }
-        const boules = [[-0.66, 0.52, 0.32], [0.66, 0.54, 0.31], [0, 0.5, 0.36], [-0.42, 0.7, 0.36], [0.44, 0.71, 0.35], [0, 0.82, 0.4], [-0.2, 0.62, 0.3], [0.24, 0.6, 0.28]];
+        const boules = [[-0.6, 0.53, 0.36], [0.6, 0.55, 0.35], [0, 0.5, 0.36], [0, 0.82, 0.42], [-0.34, 0.68, 0.4], [0.38, 0.69, 0.38]];
         for (const [x, y, r] of boules) {
             const [cx, cy, R] = [x * demi, -haut * y, r * demi * 1.25];
             const n = 15;
@@ -458,7 +458,7 @@ export function grandArbre(graine, haut = 250, { teinte = 'nuit', visage = false
             const forme = polygone(pointes);
             volume(ctx, forme, feuilles, { ombre: R * 0.42, eclat: 4, trait: 2.3 });
             ctx.save(); ctx.clip(forme);
-            for (let k = 0; k < 9; k++) { const [a, d] = [de(0, TOUR), de(0.1, 0.75)]; touffe(ctx, de, cx + R * d * Math.cos(a) - R * 0.12, cy + R * 0.7 * d * Math.sin(a), R * 0.2, d * Math.sin(a) + 0.6 * Math.cos(a) > 0.1 ? feuilles.sombre : feuilles.clair, { brins: 5, ouvre: 1.2 }); }
+            for (let k = 0; k < 3; k++) { const [a, d] = [de(0, TOUR), de(0.1, 0.6)]; touffe(ctx, de, cx + R * d * Math.cos(a) - R * 0.12, cy + R * 0.7 * d * Math.sin(a), R * 0.2, d * Math.sin(a) + 0.6 * Math.cos(a) > 0.1 ? feuilles.sombre : feuilles.clair, { brins: 5, ouvre: 1.2 }); }
             ctx.restore();
         }
     }), haut * 0.33, haut * 0.085, haut * 0.09);
