@@ -106,20 +106,29 @@ def dessiner(chemin, scene, personnages, k, titre):
 
 
 def ecrire_page(sortie):
-    """La page que l'on donne à l'humain : une introduction courte (F-0009), puis chaque aperçu."""
+    """README.md, vide d'aperçus depuis que l'humain les a tous validés (C-0022, D-0225, D-0228), et explications.md, à côté : une introduction courte (F-0009), puis chaque aperçu et sa note."""
     with open(os.path.join(sortie, "README.md"), "w") as f:
-        f.write("# Aperçus de l'eau\n\nL'eau est calculée, sans image. Rien n'est encore dans le jeu. Les lacs et les nages sont validés : leurs aperçus, 01 à 08, restent dans ce dossier sans être montrés ici. À juger : les rivières, 11 à 13.\n\n")
-        for nom, note in NOTES.items():
-            f.write(f"## {nom[:2]} — {APERCUS[nom][3]}\n\n![{APERCUS[nom][3]}]({nom}.gif)\n\n{note}\n\n")
+        f.write("# Aperçus de l'eau\n\nPlus rien à retravailler : les treize sont validés. L'eau, elle, n'est pas encore dans le jeu. Chacun, avec sa note : [les explications](explications.md).\n")
+    with open(os.path.join(sortie, "explications.md"), "w") as f:
+        f.write("# Aperçus de l'eau : les explications\n\nTous sont validés, et ne sont donc plus sur [la page de l'eau](README.md). L'eau est calculée, sans image ; claire, on y a pied, sombre, on y nage. `apercus.py`, à côté, les refait tous.\n\n")
+        f.write("\n".join(f"## {nom[:2]} — {titre}\n\n![{titre}]({nom}.gif)\n\n{NOTES[nom]}\n" for nom, (*_, titre) in APERCUS.items()))
 
 
-NOTES = {   # ce qui reste à juger ; un aperçu validé en sort (C-0022)
-    "11-rivieres": "Chaque rangée fait trois écrans, et la suivante la prolonge. Plus rien n'y est tout ou rien : chaque détail est plus ou moins marqué, plusieurs se mêlent au même endroit, et entre les endroits forts, il en reste de petites traces, un peu d'eau claire, un petit banc, une anse. "
-                   "Un endroit marqué revient tous les deux écrans à peu près, comme avant. Elle s'élargit sans grande poche peu profonde (rangée 1), ou a des poches sans s'élargir (rangée 4), ou les deux ensemble, ailleurs. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.",
-    "12-iles": "L'île est ronde là où le courant arrive, effilée derrière, avec une langue d'eau claire dans sa traîne, et quelquefois un îlot. La rivière s'ouvre peu à peu autour d'elle. Le petit bras n'est plus toujours clair d'un bout à l'autre : il l'est plus ou moins, selon l'île et selon l'endroit.",
-    "13-descente": "Pour juger à la vitesse de la nage : une petite île, une plage de sable, des bancs, des virages. L'image change quand il passe d'un écran à l'autre ; dans le jeu, elle le suivrait.",
+NOTES = {
+    "01-surface": "C'est le même motif des deux côtés, plus sombre et plus calme dans la profonde. Il recommence tous les 256 px et toutes les 3,2 secondes, sans bord entre deux motifs ni saut quand il recommence.",
+    "02-lac": "À gauche, une anse en pente douce, où l'on a pied longtemps, et une petite île entourée d'eau claire ; à droite, le large, et une rive raide où l'eau devient profonde tout de suite. Mario suit la même règle que Bowser.",
+    "03-bowser-nage": "Il marche où il a pied, saute dans la profonde, y nage, et en ressort d'un saut plus bas que celui de l'entrée : ses pieds passent à 4 px au-dessus de l'eau.",
+    "04-mario-nage": "De même ; en sortant, ses pieds passent à 7 px au-dessus de l'eau.",
+    "05-riviere": "Profonde d'un bout à l'autre. Bowser y saute, ne nage plus, et le courant l'emporte le long du chenal ; il nage enfin vers la plage et en sort à pied.",
+    "06-formes": "Un petit lac sans eau profonde, puis le croissant, les deux bassins reliés par un passage, le bras long et étroit, les anses, et l'île. L'eau reste basse au fond des anses, au bout des bras, dans les passages étroits et autour de l'île. Bowser donne l'échelle.",
+    "07-courant": "Dans le chenal, le courant et la nage s'ajoutent : contre lui, Bowser fait du sur-place ; avec lui, il va presque deux fois plus vite. Dès qu'il a pied, le courant ne l'emporte plus.",
+    "08-traversee": "Le courant déporte celui qui traverse. Aucun endroit ne se passe à pied.",
     "09-boule-lac": "Elle roule au fond de l'eau claire, presque aussi vite que sur l'herbe, une vague devant elle ; au large, elle flotte et va deux fois moins vite.",
     "10-boule-riviere": "Dans le chenal, elle flotte, et le courant l'emporte dans le virage, jusqu'à l'autre rive. Au retour, elle passe le chenal deux fois, et il la déporte.",
+    "11-rivieres": "Chaque rangée fait trois écrans, et la suivante la prolonge. Chaque détail est plus ou moins marqué, plusieurs se mêlent au même endroit, et entre les endroits forts, il en reste de petites traces, un peu d'eau claire, un petit banc, une anse. "
+                   "Un endroit marqué revient tous les deux écrans à peu près. Elle s'élargit sans grande poche peu profonde (rangée 1), ou a des poches sans s'élargir (rangée 4), ou les deux ensemble, ailleurs. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.",
+    "12-iles": "L'île est ronde là où le courant arrive, effilée derrière, avec une langue d'eau claire dans sa traîne, et quelquefois un îlot. La rivière s'ouvre peu à peu autour d'elle. Le petit bras est plus ou moins clair, selon l'île et selon l'endroit.",
+    "13-descente": "À la vitesse de la nage : une petite île, une plage de sable, des bancs, des virages. L'image change quand il passe d'un écran à l'autre ; dans le jeu, elle le suivrait.",
 }
 
 

@@ -1,4 +1,4 @@
-// L'eau, calculée au pixel, sans image, comme la lance de Mario (jets.js) : sa surface, sa rive, un lac, une rivière, ce qu'un nageur y fait. Proposée en aperçu (T-0131, T-0132), pas
+// L'eau, calculée au pixel, sans image, comme la lance de Mario (jets.js) : sa surface, sa rive, un lac, une rivière, ce qu'un nageur y fait. Validée en aperçu (T-0131 à T-0133, D-0225, D-0228), pas
 // encore dans le jeu ; scenes.js la met en scène. Tout se répète : la surface tous les TUILE px et toutes les BOUCLE ms, l'écume de la rive toutes les BOUCLE ms, une rivière tous les COURS ms.
 import { hasard } from '../../../flammes.js';
 
