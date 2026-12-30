@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0018 — L'eau profonde se calcule depuis la forme : un lac descend comme une toile tendue sur ses rives, une rivière a un chenal continu et des gués ; on marche où l'on a pied, on nage ailleurs
 
-> statut : proposée · date : 2026-12-29 · lu : decisions@875e5548
+> statut : acceptée · date : 2026-12-29 · lu : decisions@875e5548
 
 ## Contexte
 

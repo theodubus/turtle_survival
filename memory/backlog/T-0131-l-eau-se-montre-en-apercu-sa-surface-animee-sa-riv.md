@@ -27,9 +27,9 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Son retour sur le treizième jet** (D-0227@74e927a0) : « Les rendus sont beaucoup mieux », et deux doutes. Les îles vont-elles avec les plages : non, mesuré, le hasard des exemples. Les élargissements avec les poches peu profondes : presque, et c'est séparé au quatorzième (J-2026-12-30-J), aperçus 11 à 13.
 
-**Validées** (D-0228@4ab0c519) : « Je valide les formes des rivières et la boule à pics ». Reste la revue adversariale (C-0032@a69cf124), puis la livraison.
+**Validées** (D-0228@4ab0c519) : « Je valide les formes des rivières et la boule à pics ». Relue ensuite, une seule fois (C-0032@a69cf124, J-2026-12-30-O).
 
-`apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en deux minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
+`apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en deux minutes environ quand tout est refait . Les vérifications sont dans `tests/eau.test.js` et ses quatre voisins, `tests/eau-lacs.test.js`, `tests/eau-traversees.test.js`, `tests/eau-rivieres.test.js` et `tests/eau-tirage.test.js`.
 
 ## Fait quand
 

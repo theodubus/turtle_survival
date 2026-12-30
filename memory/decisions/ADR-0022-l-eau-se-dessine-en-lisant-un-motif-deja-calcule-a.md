@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0022 — L'eau se dessine en lisant un motif déjà calculé, au lieu de le recalculer à chaque pixel : 7 ms par image au lieu de 450
 
-> statut : proposée · date : 2026-12-30 · lu : decisions@11a11b84
+> statut : acceptée · date : 2026-12-30 · lu : decisions@11a11b84
 
 ## Contexte
 

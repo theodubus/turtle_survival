@@ -23,7 +23,7 @@ Demandé le 29 décembre, et répondu le même jour (D-0210@1ec5d161) :
 
 ## Satisfait quand
 
-- [ ] l'humain a validé l'aspect de l'eau, de sa rive, et des nages de Bowser et de Mario, vues en mouvement
+- [x] l'humain a validé l'aspect de l'eau, de sa rive, et des nages de Bowser et de Mario, vues en mouvement
 - [ ] dans une partie, sur ordinateur et sur mobile, il y a de l'eau, telle que l'humain l'a conçue
 - [ ] Bowser et les Mario y entrent, y nagent et en sortent, chacun par ses animations
 - [ ] l'eau ne ralentit pas une partie, mesuré sur un vrai téléphone : la rivière se crée à l'avance et en arrière-plan, et le dessin de l'eau s'étale sur plusieurs images

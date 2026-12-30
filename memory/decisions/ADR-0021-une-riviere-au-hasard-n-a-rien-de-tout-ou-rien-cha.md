@@ -1,7 +1,7 @@
 <!-- socle: couche=decisions zone=publique -->
 # ADR-0021 — Une rivière au hasard n'a rien de tout ou rien : chaque détail a une force, plusieurs se mêlent autour de foyers espacés, et de petites traces restent entre eux ; remplace ADR-0019 et ADR-0020
 
-> statut : proposée · date : 2026-12-30 · lu : decisions@11a11b84
+> statut : acceptée · date : 2026-12-30 · lu : decisions@11a11b84
 
 ## Contexte
 

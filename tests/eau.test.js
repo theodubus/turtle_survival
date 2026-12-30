@@ -1,10 +1,13 @@
 // L'eau, calculée au pixel (T-0131 à T-0133, ADR-0017, ADR-0018, ADR-0022) : sources/apercus/eau/eau.js, pas encore dans le jeu, et les scènes des aperçus que l'humain a validés. Sa surface, ses deux eaux, ce qu'elle cache d'un nageur, et la boule à pics.
 // Les lacs, les traversées et les rivières tirées au hasard ont leurs propres vérifications, dans tests/eau-*.test.js.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { poseA } from '../animations.js';
 import { ANNEAU, BERGE, BOUCLE, COURANT, COURS, GERBE, SILLAGE, TUILE, anneauA, creerLac, creerLacDe, creerRiviere, eauA, gerbeA, motifA, plonger, proueA, sillageA } from '../sources/apercus/eau/eau.js';
 import { BOULE, GRAND_LAC, NAGEURS, RIVIERE, VERS, deroule, enfoncement, sautDeSortie, trajetDe } from '../sources/apercus/eau/scenes.js';
 import { LENT, PAS, coupeDe, differents, images, partProfonde, plongee, profondVisible, relever } from './eau.js';
+import { RACINE } from './personnage.js';
 
 const instants = Array.from({ length: BOUCLE / PAS }, (_, n) => n * PAS);
 const colonne = (motif, x) => Array.from({ length: TUILE }, (_, y) => motif[y * TUILE + x]);
@@ -238,5 +241,19 @@ describe('La boule à pics et ce qui trouble l’eau', LENT, () => {
         dire(anneauA({ age: ANNEAU, taille: 20 }).length === 0 && anneauA({ age: 0, taille: 20 }).length > 40, 'un rond ne naît pas entier, ou ne finit pas');
         dire(gerbeA({ age: GERBE - 1, force: 30 }).length === 0, `une éclaboussure s'arrête en l'air : ${gerbeA({ age: GERBE - 1, force: 30 }).length} gouttes`);
         expect(fautes).toEqual([]);
+    });
+});
+
+describe('Les aperçus de l’eau', () => {
+    const DOSSIER = join(RACINE, 'sources', 'apercus', 'eau');
+    it('la page n’en montre plus aucun, tous validés, et les explications les montrent tous, dans l’ordre, après une introduction courte (C-0022, F-0009)', () => {
+        const page = readFileSync(join(DOSSIER, 'README.md'), 'utf8');
+        expect(page).not.toContain('![');
+        expect(page).toContain('](explications.md)');
+        const explications = readFileSync(join(DOSSIER, 'explications.md'), 'utf8');
+        const montres = [...explications.matchAll(/!\[[^\]]*\]\(([^)]+\.gif)\)/g)].map((m) => m[1]);
+        expect(montres).toEqual(readdirSync(DOSSIER).filter((f) => f.endsWith('.gif')).sort());
+        expect(montres).toHaveLength(13);
+        expect(explications.split('![')[0].length).toBeLessThanOrEqual(450);
     });
 });
