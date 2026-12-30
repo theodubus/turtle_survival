@@ -6,7 +6,7 @@ L'eau est calculée, sans image. Rien n'est encore dans le jeu. Les lacs et les 
 
 ![Une rivière tirée au hasard, douze écrans de long, à lire rangée après rangée, réduite au tiers](11-rivieres.gif)
 
-Chaque rangée fait trois écrans, et la suivante la prolonge. Plus rien n'y est tout ou rien : chaque détail est plus ou moins marqué, plusieurs se mêlent au même endroit, et entre les endroits forts, il en reste de petites traces, un peu d'eau claire, un petit banc, une anse. Un endroit marqué revient tous les deux écrans à peu près, comme avant. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.
+Chaque rangée fait trois écrans, et la suivante la prolonge. Plus rien n'y est tout ou rien : chaque détail est plus ou moins marqué, plusieurs se mêlent au même endroit, et entre les endroits forts, il en reste de petites traces, un peu d'eau claire, un petit banc, une anse. Un endroit marqué revient tous les deux écrans à peu près, comme avant. Elle s'élargit sans grande poche peu profonde (rangée 1), ou a des poches sans s'élargir (rangée 4), ou les deux ensemble, ailleurs. D'une rive à l'autre, il faut toujours nager. Bowser, en bas à gauche, donne l'échelle.
 
 ## 12 — Trois îles, en taille réelle : le petit bras tout clair, en partie profond, puis surtout profond
 
