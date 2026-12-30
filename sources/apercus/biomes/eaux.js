@@ -1,7 +1,7 @@
 // L'eau de chaque biome. Sa surface, son écume et ses rives viennent d'eau.js, qui les calcule toujours dans les mêmes teintes : ici, on lui donne d'autres étendues que les siennes (une source, un lac où une rivière se jette,
 // un marécage), puis on change ses teintes, une à une, pour la vase, l'oasis, la forêt ou la lave. La mer et ses vagues, et la glace, se calculent à part.
-import { BOUCLE, NOMS, TEINTES, TUILE, auFond, eauA, motifA, plonger } from '../eau/eau.js';
-import { TOUR, borner, bruit, enAplats, hexa, lisse, pinceauDe, reste, rvb, toile } from './dessin.js';
+import { BOUCLE, NOMS, TEINTES, TUILE, eauA, motifA, plonger } from '../eau/eau.js';
+import { TOUR, borner, bruit, enAplats, enMemoire, hexa, lisse, pinceauDe, reste, rvb, toile } from './dessin.js';
 
 export const TOUR_COMPLET = 6400; // ms : tout ce qui bouge dans une scène recommence au bout de ce temps, deux boucles de la surface de l'eau, un motif du courant
 const PRES = 16; // px : comme dans eau.js, au-delà de cette distance la rive ne change plus rien à la surface
@@ -9,10 +9,12 @@ const BERGE = 6; // px : comme dans eau.js, la hauteur de terre que montre la ri
 
 // La distance de chaque pixel au plus proche de ceux que `plein` retient, en px (Felzenszwalb : les lignes, puis les colonnes, une parabole par point).
 export function distanceA(plein, largeur, hauteur) {
-    const carres = Float64Array.from(plein, (p) => (p ? 0 : 1e9));
+    const carres = new Float64Array(plein.length);
+    for (let o = 0; o < plein.length; o++) carres[o] = plein[o] ? 0 : 1e9;
+    const plus = Math.max(largeur, hauteur);
+    const [f, sommets, bornes] = [new Float64Array(plus), new Int32Array(plus), new Float64Array(plus + 1)];
     const passer = (n, debut, pas) => {
-        const f = Float64Array.from({ length: n }, (_, k) => carres[debut + k * pas]);
-        const [sommets, bornes] = [new Int32Array(n), new Float64Array(n + 1)];
+        for (let k = 0, o = debut; k < n; k++, o += pas) f[k] = carres[o];
         let k = 0;
         bornes[0] = -Infinity; bornes[1] = Infinity;
         for (let q = 1; q < n; q++) {
@@ -21,11 +23,13 @@ export function distanceA(plein, largeur, hauteur) {
             sommets[++k] = q; bornes[k] = s; bornes[k + 1] = Infinity;
         }
         k = 0;
-        for (let q = 0; q < n; q++) { while (bornes[k + 1] < q) k++; carres[debut + q * pas] = (q - sommets[k]) ** 2 + f[sommets[k]]; }
+        for (let q = 0; q < n; q++) { while (bornes[k + 1] < q) k++; const e = q - sommets[k]; carres[debut + q * pas] = e * e + f[sommets[k]]; }
     };
     for (let y = 0; y < hauteur; y++) passer(largeur, y * largeur, 1);
     for (let x = 0; x < largeur; x++) passer(hauteur, x, largeur);
-    return Float32Array.from(carres, (c) => Math.min(1e4, Math.sqrt(c)));
+    const loin = new Float32Array(carres.length);
+    for (let o = 0; o < loin.length; o++) loin[o] = Math.min(1e4, Math.sqrt(carres[o]));
+    return loin;
 }
 
 // Une étendue d'eau de n'importe quelle forme, telle qu'eauA la dessine : creux(x, y) dit ce qui est plus bas que l'herbe ; sable(x, y), ce qui en est une plage ; fondEn(o, loin), de combien l'eau est profonde, px, moins que 0 là où l'on a pied ;
@@ -44,14 +48,14 @@ export function etendue({ largeur, hauteur, creux: dedans, sable: auSec = () => 
 }
 
 // --- les teintes ---
-const enMemoire = ([r, v, b]) => (0xff000000 | (b << 16) | (v << 8) | r) >>> 0;
 const table = (changees) => new Map(NOMS.map((nom) => [enMemoire(TEINTES[nom]), enMemoire(changees[nom] ? rvb(changees[nom]) : TEINTES[nom])]));
+// Dans un biome, l'eau reste calme : ses mailles à peine plus claires qu'elle, et le blanc pour le bord seulement.
 export const COULEURS = {
-    marais: { fond: '#367858', plein: '#408664', bord: '#58a26c', ligne: '#7cc070', pale: '#a6d874', blanc: '#d4ee8a', mi: '#2d6852', profond: '#245849', gouffre: '#1d4a40', reflet: '#377862', herbe: '#2a3410', terre: '#75572b', sombre: '#46361c' },
-    oasis: { fond: '#22b4cc', plein: '#36c8da', bord: '#74e0e6', ligne: '#a0f0ee', pale: '#d0fff6', blanc: '#ffffff', mi: '#1a98bc', profond: '#147fa8', gouffre: '#106f98', reflet: '#30a8c4', herbe: '#3c6410', terre: '#c07a3a', sombre: '#8a4e22' },
-    foret: { fond: '#235f86', plein: '#2a6f96', bord: '#3b8fb0', ligne: '#58b8c8', pale: '#8ee6de', blanc: '#d0fff0', mi: '#1e5078', profond: '#1a4268', gouffre: '#16385a', reflet: '#2b6688', herbe: '#0b2428', terre: '#4a3640', sombre: '#2c2030' },
-    lave: { fond: '#f2661a', plein: '#ff7e1e', bord: '#ffa22a', ligne: '#ffcf3c', pale: '#fff07c', blanc: '#a3221a', mi: '#ff9424', profond: '#ffae30', gouffre: '#ff9e28', reflet: '#ffdc54', herbe: '#1a1020', terre: '#4a2030', sombre: '#2c1424' },
-    gelee: { fond: '#2f7fc0', plein: '#3a90d0', bord: '#66b4e6', ligne: '#96d4f4', pale: '#c8f0ff', blanc: '#ffffff', mi: '#286cae', profond: '#215a98', gouffre: '#1c4c86', reflet: '#3a7cba', herbe: '#5f8fc4', terre: '#b8dcf4', sombre: '#7fb2e0' },
+    marais: { fond: '#43826a', plein: '#478870', bord: '#549678', ligne: '#56977a', pale: '#6aa884', blanc: '#a4cf9a', mi: '#3c7864', profond: '#366f5e', gouffre: '#326858', reflet: '#407c68', herbe: '#3d4a18', terre: '#6b5630', sombre: '#594626' },
+    oasis: { fond: '#3bbdd0', plein: '#43c4d6', bord: '#62d0de', ligne: '#62d0de', pale: '#8ce0e8', blanc: '#eafcfa', mi: '#30afc6', profond: '#28a2bc', gouffre: '#249ab4', reflet: '#34b0c6', herbe: '#4d7414', terre: '#c08a4a', sombre: '#9a6a34' },
+    foret: { fond: '#2a6688', plein: '#2f6e90', bord: '#3b7f9e', ligne: '#3b7f9e', pale: '#5497b0', blanc: '#9cd4d8', mi: '#265d7e', profond: '#225474', gouffre: '#1f4d6c', reflet: '#2b6484', herbe: '#123632', terre: '#43383e', sombre: '#332a32' },
+    lave: { fond: '#f07a22', plein: '#f58428', bord: '#f99632', ligne: '#f99632', pale: '#fdb346', blanc: '#b23a1e', mi: '#f78e2c', profond: '#fa9a34', gouffre: '#f99430', reflet: '#fcaa40', herbe: '#34273a', terre: '#4a2a36', sombre: '#3a2230' },
+    gelee: { fond: '#4a93cc', plein: '#529bd2', bord: '#68abdc', ligne: '#68abdc', pale: '#8cc2e8', blanc: '#eef9ff', mi: '#4086c0', profond: '#387ab4', gouffre: '#3272aa', reflet: '#4688c0', herbe: '#8fb4d8', terre: '#c4def2', sombre: '#a4c8e6' },
 };
 COULEURS.trouble = Object.fromEntries(NOMS.map((nom) => [nom, hexa(TEINTES[nom].map((v, k) => (v + rvb(COULEURS.marais[nom] ?? hexa(TEINTES[nom]))[k]) / 2))])); // là où une rivière entre dans un marécage
 const TABLES = new Map(Object.entries(COULEURS).map(([nom, changees]) => [nom, table(changees)]));
@@ -102,7 +106,9 @@ export function tremper(vue, ou, couleurs) {
 
 // --- la mer ---
 // d(x, y) : à combien du trait de côte on est, px, plus que 0 au large ; long(x, y) : où, le long de la côte. Deux vagues par tour : chacune se lève au large, blanchit, se brise, monte sur le sable en festons, et se retire en laissant le sable mouillé.
-const MER = { mince: rvb('#cdeedd'), rase: rvb('#86dfe6'), basse: rvb('#5cccec'), mouille: rvb('#c79a5e'), luisant: rvb('#b58a5a'), frange: rvb('#d8b478') };
+// Trois fonds, du bord au large, chacun avec ses mailles d'un ton plus clair.
+const MER = { mince: rvb('#c4ecdf'), rase: rvb('#8fdde6'), basse: rvb('#66c8ec'), large: rvb('#46b0ee'), mouille: rvb('#d8b878'), frange: rvb('#e4c888') };
+const MAILLES = { rase: rvb('#a6e6ec'), basse: rvb('#7fd3f0'), large: rvb('#5cbcf2') };
 const VAGUES = [{ depart: 0, loin: 62, graine: 5 }, { depart: 0.5, loin: 40, graine: 9 }];
 const BRISE = 0.42; // la part de sa vie où elle touche le sable, puis celles où elle est au plus haut, et où elle s'est retirée
 const HAUTE = 0.6;
@@ -147,7 +153,7 @@ export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () 
                 if (dist < bord) { // le sable
                     if (plus[o]) continue;
                     const m = mouilles[k] + 3 * g;
-                    if (dist > m) poser(o, dist > bord - 7 - 3 * g ? MER.luisant : dist < m + 3 ? MER.frange : MER.mouille);
+                    if (dist > m) poser(o, dist < m + 3 ? MER.frange : MER.mouille);
                     continue;
                 }
                 const [x, y] = [o % largeur, Math.floor(o / largeur)];
@@ -156,10 +162,8 @@ export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () 
                 const maille = teinte === 'ligne' || teinte === 'pale';
                 const dans = dist - bord;
                 let couleur = null;
-                // l'écume du bord, puis sa dentelle, faite des mailles de la surface
-                if (!plus[o] && dans < 4.5 + 3 * g) couleur = TEINTES.blanc;
-                else if (!plus[o] && bord < 13 && maille && dans < 46 + 18 * g) couleur = TEINTES.blanc;
-                // les vagues qui arrivent : une ombre devant, une crête blanche, un dos clair, puis une traîne d'écume
+                if (!plus[o] && dans < 4 + 2.5 * g) couleur = TEINTES.blanc; // l'écume du bord
+                // les vagues qui arrivent : une crête blanche, puis un dos clair
                 for (let v = 0; v < 2 && !couleur; v++) {
                     const p = phases[v];
                     if (p >= BRISE + 0.03 || p < 0.02) continue;
@@ -167,20 +171,15 @@ export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () 
                     const force = borner(2.4 * u + (festons[v][k] / VAGUES[v].loin - 1) * 1.5 - 0.15); // elle se lève par endroits d'abord
                     if (force <= 0.05) continue;
                     const derriere = dist - devant(p, 0) - (festons[v][k] - VAGUES[v].loin) * 0.35;
-                    const blanche = (11 * force * epaisseurs[v][k] + 5 * g) * lisse(u * 1.5 - 0.2);
-                    if (derriere < -9 * force || derriere > 60 * force) continue;
-                    if (derriere < 0) couleur = dist > 130 ? TEINTES.profond : TEINTES.fond;
-                    else if (derriere < blanche) couleur = TEINTES.blanc;
-                    else if (derriere < blanche + 4) couleur = TEINTES.pale;
-                    else if (derriere < blanche + 11 * force) couleur = maille ? TEINTES.pale : TEINTES.bord;
-                    else if (maille && u > 0.45 && derriere < 60 * force * lisse(u * 1.4 - 0.4)) couleur = TEINTES.pale;
+                    const blanche = (6 * force * epaisseurs[v][k] + 3 * g) * lisse(u * 1.5 - 0.2);
+                    if (derriere < 0 || derriere > 16 * force) continue;
+                    if (derriere < blanche) couleur = TEINTES.blanc;
+                    else if (derriere < blanche + 8 * force) couleur = MAILLES.rase;
                 }
                 if (!couleur) {
-                    const large = dist + 16 * g;
-                    if (dans < 13 + 5 * g && bord < 10) couleur = MER.mince;
-                    else if (large < 34) couleur = maille ? TEINTES.pale : MER.rase;
-                    else if (large < 84) couleur = maille ? TEINTES.pale : teinte === 'fond' ? MER.rase : MER.basse;
-                    else couleur = TEINTES[large > 150 ? auFond(teinte, (large - 150) / 6) : teinte];
+                    const large = dist + 20 * g;
+                    const ou = large < 46 ? 'rase' : large < 150 ? 'basse' : 'large';
+                    couleur = dans < 12 + 5 * g && bord < 10 ? MER.mince : maille ? MAILLES[ou] : MER[ou];
                 }
                 poser(o, couleur);
             }
@@ -190,7 +189,7 @@ export function creerMer({ largeur, hauteur, d, long, graine = 3, ailleurs = () 
 }
 
 // --- la glace ---
-const GLACE = { creuse: rvb('#7dbbe8'), sombre: rvb('#93caf0'), moyen: rvb('#abdaf6'), clair: rvb('#c6e9fb'), reflet: rvb('#e6f8ff'), fente: rvb('#5a9ad2'), bord: rvb('#6ea6da'), blanc: rvb('#ffffff') };
+const GLACE = { creuse: rvb('#9fcdee'), sombre: rvb('#aed7f3'), moyen: rvb('#b9def6'), clair: rvb('#c6e6f9'), reflet: rvb('#dbf2fd'), fente: rvb('#86b6de'), bord: rvb('#8dbbe2'), blanc: rvb('#e8f7ff') };
 // Un lac gelé : dedans(o) ; de grands reflets de biais, des fentes qui se divisent, un liseré plus sombre sous la neige du bord.
 export function creerGlace({ largeur, hauteur, dedans, loin, graine = 4, fentes = [] }) {
     const canvas = toile(largeur, hauteur);
@@ -202,8 +201,8 @@ export function creerGlace({ largeur, hauteur, dedans, loin, graine = 4, fentes 
         const [x, y] = [o % largeur, Math.floor(o / largeur)];
         const v = nappe(x, y) + 0.2 * tremble(x, y);
         let c = v > 0.3 ? GLACE.clair : v < -0.28 ? GLACE.sombre : GLACE.moyen;
-        const biais = reste(x + 1.5 * y + 5 * tremble(x, y), 210); // les reflets : des bandes de biais, une large et une fine
-        if (barre(x, y) > 0.02 && ((biais < 30 && loin[o] > 14) || (biais > 40 && biais < 47 && loin[o] > 18))) c = GLACE.reflet;
+        const biais = reste(x + 1.5 * y + 5 * tremble(x, y), 330); // les reflets : des bandes de biais, une large et une fine
+        if (barre(x, y) > 0.12 && loin[o] > 18 && (biais < 26 || (biais > 36 && biais < 42))) c = GLACE.reflet;
         if (loin[o] < 9 + 3 * tremble(x, y)) c = GLACE.creuse;
         if (loin[o] < 3.4) c = GLACE.bord;
         image.data.set([...c, 255], 4 * o);
