@@ -1,5 +1,5 @@
 // Filme une scène de scenes.js dans Chromium, comme le jeu la dessinerait. Lancé par apercus.py :
-//   node sources/apercus/eau/filmer.mjs <scène> <sortie>
+//   node sources/apercus/eau/filmer.mjs <scène> <sortie> [module des scènes, depuis la racine du dépôt] [nombre de pages]
 // La sortie reçoit <n>.png, une image par instant, et film.json : { images, pas, dits }, dits : ce que l'aperçu écrit à chaque instant.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -8,9 +8,9 @@ import { extname, join, resolve } from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const RACINE = resolve(import.meta.dirname, '..', '..', '..');
 const TYPES = { '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpeg': 'image/jpeg' };
-const [, , nom, sortie] = process.argv;
+const [, , nom, sortie, module = '/sources/apercus/eau/scenes.js', pages = '4'] = process.argv;
 
-const PAGES = 4; // les images se partagent entre autant de pages, chacune dans son processus : la rivière se calcule pixel par pixel
+const PAGES = Number(pages); // les images se partagent entre autant de pages, chacune dans son processus : la rivière se calcule pixel par pixel
 
 async function tourner(navigateur, page) {
     const vue = await (await navigateur.newContext()).newPage();
@@ -21,8 +21,8 @@ async function tourner(navigateur, page) {
     });
     vue.on('pageerror', (erreur) => { throw erreur; });
     await vue.goto('http://film.test/');
-    return vue.evaluate(async ([scene, n, sur]) => {
-        const { preparer } = await import('/sources/apercus/eau/scenes.js');
+    return vue.evaluate(async ([scene, n, sur, chemin]) => {
+        const { preparer } = await import(chemin);
         const { largeur, hauteur, images: total, pas: ms, dessiner, dire = () => '' } = await preparer(scene);
         const canvas = Object.assign(document.querySelector('canvas'), { width: largeur, height: hauteur });
         const ctx = canvas.getContext('2d');
@@ -33,7 +33,7 @@ async function tourner(navigateur, page) {
             images.push([i, canvas.toDataURL('image/png').split(',')[1], dire(i * ms)]);
         }
         return { total, pas: ms, images };
-    }, [nom, page, PAGES]);
+    }, [nom, page, PAGES, module]);
 }
 
 const navigateur = await chromium.launch();

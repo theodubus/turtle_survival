@@ -7,9 +7,11 @@ Des propositions, avant tout code du jeu, sur une page d'une branche `proto/` (C
 
 Dire aussi ce que chacun demande : calculé comme l'eau, ou des images à créer. Et montrer un passage d'un biome à un autre.
 
+**Fait** (J-2026-12-30-P) : aperçus 1 à 7, sur `proto/biomes`. Il répond par numéro ; reste son choix.
+
 ## Fait quand
 
-- [ ] la page montre les marécages, la plage et la mer, et au moins trois autres biomes, chacun à la taille du jeu
-- [ ] un passage de l'un à l'autre s'y voit
-- [ ] un script du dépôt refait la page
+- [x] la page montre les marécages, la plage et la mer, et au moins trois autres biomes, chacun à la taille du jeu
+- [x] un passage de l'un à l'autre s'y voit
+- [x] un script du dépôt refait la page
 - [ ] l'humain a choisi ceux qu'il garde
