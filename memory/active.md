@@ -13,7 +13,7 @@ B-0028 : les planches sont toutes extraites, et les animations suffisent à l'hu
 
 ## Prochaines étapes
 
-1. L-0048, mené par un sous-agent : la page des biomes et des bouts d'une rivière (T-0135, T-0136), sur `proto/biomes`, que l'humain juge.
-2. L'eau plus légère : créée à l'avance, en arrière-plan (T-0137), ce que l'humain a rappelé. Choisir aussi la hauteur de son cadre : à 780 px, cinq tirages sur deux cents la coupent (J-2026-12-30-O).
+1. L-0048 : la page des biomes et des bouts d'une rivière, refaite plus calme (J-2026-12-30-R), est sur `proto/biomes` ; elle attend trois choix de l'humain, par numéro (T-0135, T-0136) : les biomes, les bouts d'une rivière, la prairie. Puis la spécification de ce qu'il garde.
+2. Sans l'attendre, l'eau plus légère : créée à l'avance, en arrière-plan (T-0137), ce qu'il a rappelé. Choisir aussi la hauteur de son cadre : à 780 px, cinq tirages sur deux cents la coupent (J-2026-12-30-O).
 3. L'entrée de l'eau dans le jeu se découpe (B-0051) ; dire à l'humain ce qui gagne à attendre son choix des biomes.
 4. Le balayage de mutation du 5 janvier dira le compte d'`elements.js` depuis T-0134.
