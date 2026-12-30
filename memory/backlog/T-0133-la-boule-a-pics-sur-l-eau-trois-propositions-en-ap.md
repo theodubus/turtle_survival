@@ -27,4 +27,4 @@ Au quatrième jet, il n'a encore rien dit de la boule : lui redemander entre 07 
 - [x] la page n'en montre plus que deux, celle qui flotte et celle qui fend l'eau
 - [x] chacune se voit aussi dans un grand lac et dans la rivière, en travers, avec le courant et contre lui
 - [x] l'humain a choisi : elle roule en eau peu profonde et flotte en eau profonde
-- [ ] il a validé l'aperçu qui le montre
+- [x] il a validé l'aperçu qui le montre : D-0228@4ab0c519

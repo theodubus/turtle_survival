@@ -27,6 +27,8 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 
 **Son retour sur le treizième jet** (D-0227@74e927a0) : « Les rendus sont beaucoup mieux », et deux doutes. Les îles vont-elles avec les plages : non, mesuré, le hasard des exemples. Les élargissements avec les poches peu profondes : presque, et c'est séparé au quatorzième (J-2026-12-30-J), aperçus 11 à 13.
 
+**Validées** (D-0228@4ab0c519) : « Je valide les formes des rivières et la boule à pics ». Reste la revue adversariale (C-0032@a69cf124), puis la livraison.
+
 `apercus.py <sortie> 03 09` ne refait que ces GIF, puis toute la page, en deux minutes environ quand tout est refait ; `verifier.mjs fonds` ne lance que cette partie.
 
 ## Fait quand
@@ -56,4 +58,4 @@ Une page par sujet, sur une branche `proto/`, tant que l'humain n'a pas validé 
 - [x] une rivière n'est plus « soit tout soit rien » : ses détails ont toutes les forces, plusieurs se mêlent, et l'île aux deux bras est plus naturelle
 - [x] le coût de l'eau pour le processeur est mesuré, et dit à l'humain
 - [x] une rivière s'élargit avec de grandes poches peu profondes ou sans elles, et en a aussi sans s'élargir
-- [ ] l'humain a validé les formes des rivières
+- [x] l'humain a validé les formes des rivières

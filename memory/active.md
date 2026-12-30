@@ -5,7 +5,7 @@ Réécrit au fil du travail et borné. Ce qui en sort s'archive dans le journal.
 
 ## En cours
 
-La première fonctionnalité que l'humain a choisie : l'eau, puis Bowser et les Mario qui y nagent (B-0051, D-0207@3099694c). Il a validé les lacs et les nages (D-0225@7b3745a8) ; restent les formes des rivières, au quatorzième jet, sur `proto/eau` : des détails de toutes les forces, qui se mêlent, et des îles plus naturelles (D-0226@789b8a23, ADR-0021), que l'humain trouve « beaucoup mieux » (D-0227@74e927a0). L'eau se dessine en 7 ms par image au lieu de 450 (ADR-0022).
+La première fonctionnalité que l'humain a choisie : l'eau, puis Bowser et les Mario qui y nagent (B-0051, D-0207@3099694c). Tout l'aperçu est validé : les lacs et les nages (D-0225@7b3745a8), les rivières et la boule à pics (D-0228@4ab0c519). Rien n'est encore dans le jeu.
 
 La nage de Mario s'appelle `nage` (D-0211@451d4d30), et ses trois tests sont validés (D-0213@661f1069).
 
@@ -13,5 +13,8 @@ B-0028 : les planches sont toutes extraites, et les animations suffisent à l'hu
 
 ## Prochaines étapes
 
-1. Les rivières, quatorzième jet (L-0046, T-0131) : ses retours ou sa validation, et son avis sur la boule à pics (T-0133). Validées, l'eau se fait relire une fois (C-0032), le lot se livre, puis l'entrée de l'eau dans le jeu se découpe (B-0051).
-2. Le balayage de mutation du 5 janvier dira le compte d'`elements.js` depuis T-0134.
+1. L-0046 : la revue adversariale unique de l'eau (C-0032), ses tests (C-0027@c16fd42a), tous les GIF refaits, puis la livraison par une pull request.
+2. L'eau plus légère : créée à l'avance, en arrière-plan (T-0137), ce que l'humain a rappelé.
+3. Son prochain sujet : des biomes, sur propositions (T-0135), et les débuts et les fins d'une rivière (T-0136).
+4. L'entrée de l'eau dans le jeu se découpe (B-0051) ; dire à l'humain ce qui gagne à attendre son choix des biomes.
+5. Le balayage de mutation du 5 janvier dira le compte d'`elements.js` depuis T-0134.
