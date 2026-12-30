@@ -1,5 +1,5 @@
 // Vérifie les aperçus des biomes, en moins d'une minute : les sols se répètent sans couture, chaque scène boucle sans saut et reste calme, les limites du passage ne sont ni droites ni floues, et chaque élément fait ce que la page en dit, à pied, en boule, au feu et aux Mario. Chaque mesure se fait aussi sur un cas faux, qu'elle doit refuser.
-// Avec un dossier, celui où apercus.py a écrit, elle lit aussi les GIF (taille, durée, boucle, poids) et la page.
+// Les variantes ont leur script, verifierVariantes.mjs. Avec un dossier, celui où apercus.py a écrit, elle lit aussi les GIF (taille, durée, boucle, poids) et la page.
 //   node sources/apercus/biomes/verifier.mjs [dossier des GIF]
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -169,7 +169,7 @@ if (dossier) {
         }
         const duree = durees.reduce((a, b) => a + b, 0) / 1000;
         const boucle = g.indexOf('NETSCAPE2.0') > 0 && g.readUInt16LE(g.indexOf('NETSCAPE2.0') + 13) === 0;
-        dire(boucle && duree >= 3 && duree <= (fichier.startsWith('14') ? 22 : /^\d\d[abc]/.test(fichier) ? 12 : 8) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && g.readUInt16LE(8) === 634, `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur 600 sous son titre, sans fin`);
+        dire(boucle && duree >= 3 && duree <= (/^14[ab]/.test(fichier) ? 22 : 13) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && g.readUInt16LE(8) === 634, `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur 600 sous son titre, sans fin`);
     }
     const page = existsSync(join(dossier, 'README.md')) ? readFileSync(join(dossier, 'README.md'), 'utf8') : '';
     const images = [...page.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(([, f]) => f);

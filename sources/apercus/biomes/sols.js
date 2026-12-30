@@ -13,6 +13,10 @@ export const TEINTES_DU_SOL = {
     volcan: { joint: '#34273a', sombre: '#46384a', moyen: '#4d3e50', clair: '#554557', braise: '#8c2c20', feu: '#d9581e' },
     marais: { encre: '#4d5a22', vase: '#7a6236', seche: '#846c3e', sombre: '#5c7a28', moyen: '#66862c', clair: '#729235' },
     foret: { fond: '#1b4a45', sombre: '#205349', moyen: '#255d50', clair: '#2d6a58', roux: '#8a5f42' },
+    fleurie: { ombre: '#63b04c', moyen: '#6dba54', clair: '#78c45d', vif: '#8ad26c', blanche: '#fbfaf0', rose: '#f49ab8', jaune: '#f8d848', coeur: '#d98a28' },
+    damier: { ombre: '#4fa83a', moyen: '#5cb844', clair: '#72c850' },
+    sentiers: { encre: '#5f8f3a', ombre: '#74a648', moyen: '#7db04f', clair: '#88ba58', vif: '#9ac868', terre: '#d6b67c', bord: '#c6a468' },
+    dalles: { joint: '#2c2836', sombre: '#4a4558', moyen: '#534e62', clair: '#5d586c', vif: '#6d687c' },
 };
 
 // Dessine en (x, y) sur une tuile, et de l'autre côté ce qui en dépasse.
@@ -75,8 +79,7 @@ function sable(large, haute, graine, t, lesRides, choses, plus = []) {
 
 const SOLS = {
     // La prairie du jeu, en plus calme : la même herbe et les mêmes dalles, les unes à peine plus claires que l'autre.
-    prairie: (large, haute, graine) => {
-        const t = TEINTES_DU_SOL.prairie;
+    prairie: (large, haute, graine, { t }) => {
         const c = enCouleurs(t);
         const [canvas, ctx] = remplir(large, haute, champsDe(graine, large, haute, [280, 1.4], [80, 1.4]), (x, _y, [nappe, detail]) => { const u = nappe[x] + 0.24 * detail[x]; return u > 0.24 ? c.clair : u < -0.28 ? c.ombre : c.moyen; });
         semer(ctx, large, haute, graine + 9, 330, 120, (p, de) => { // un bout de l'ancien pavage : deux à quatre dalles, sur une ou deux rangées
@@ -93,16 +96,15 @@ const SOLS = {
         return enAplats(canvas, Object.values(t));
     },
 
-    plage: (large, haute, graine) => sable(large, haute, graine, TEINTES_DU_SOL.plage, { tousLes: 250, long: 92, ecart: 13, gros: 2.4 }, (ctx) => {
-        semer(ctx, large, haute, graine + 11, 380, 14, (c, de) => caillou(c, de, de(4, 6), { encre: '#a8864e', sombre: '#b8ab92', moyen: '#cfc4ac', clair: '#e4dcc8' }, TEINTES_DU_SOL.plage.trait));
+    plage: (large, haute, graine, { t }) => sable(large, haute, graine, t, { tousLes: 250, long: 92, ecart: 13, gros: 2.4 }, (ctx) => {
+        semer(ctx, large, haute, graine + 11, 380, 14, (c, de) => caillou(c, de, de(4, 6), { encre: t.encre, sombre: '#b8ab92', moyen: '#cfc4ac', clair: '#e4dcc8' }, t.trait));
     }, ['#b8ab92', '#cfc4ac', '#e4dcc8']),
 
-    desert: (large, haute, graine) => sable(large, haute, graine, TEINTES_DU_SOL.desert, { tousLes: 215, long: 130, ecart: 15, gros: 2.8 }, (ctx) => {
-        semer(ctx, large, haute, graine + 11, 360, 18, (c, de) => caillou(c, de, de(4.5, 7), { encre: '#9a5a26', sombre: '#b8703a', moyen: '#cc8448', clair: '#dd9a5e' }, TEINTES_DU_SOL.desert.trait));
-    }, ['#b8703a', '#cc8448', '#dd9a5e']),
+    desert: (large, haute, graine, { t, cailloux = ['#b8703a', '#cc8448', '#dd9a5e'] }) => sable(large, haute, graine, t, { tousLes: 215, long: 130, ecart: 15, gros: 2.8 }, (ctx) => {
+        semer(ctx, large, haute, graine + 11, 360, 18, (c, de) => caillou(c, de, de(4.5, 7), { encre: t.encre, sombre: cailloux[0], moyen: cailloux[1], clair: cailloux[2] }, t.trait));
+    }, cailloux),
 
-    neige: (large, haute, graine) => {
-        const t = TEINTES_DU_SOL.neige;
+    neige: (large, haute, graine, { t }) => {
         const c = enCouleurs(t);
         const [canvas, ctx] = remplir(large, haute, champsDe(graine, large, haute, [300, 1.7], [80, 1.7]), (x, _y, [nappe, grain]) => { const v = nappe[x] + 0.2 * grain[x]; return v > 0.02 ? c.clair : v < -0.42 ? c.ombre : c.moyen; });
         semer(ctx, large, haute, graine + 10, 270, 100, (p, de) => rides(p, de, { combien: 2, ecart: 16, long: 120, gros: 3, teinte: t.ombre }));
@@ -110,9 +112,8 @@ const SOLS = {
         return enAplats(canvas, Object.values(t));
     },
 
-    // De grandes plaques de roche ; là où elle est chaude, un filet de braise entre elles. garder(x, y), par le milieu d'une plaque : les autres manquent, et l'on voit ce qui est dessous.
-    volcan: (large, haute, graine, garder) => {
-        const t = TEINTES_DU_SOL.volcan;
+    // De grandes plaques de roche ; là où elle est chaude, un filet de braise entre elles. garder(x, y), par le milieu d'une plaque : les autres manquent, et l'on voit ce qui est dessous ; fente : la même ouverture partout, px.
+    volcan: (large, haute, graine, { t, garder, fente }) => {
         const c = enCouleurs(t);
         const PLAT = 0.72; // vues de biais, les plaques sont plus larges que hautes
         const germes = semis(graine, large, haute, 122, { plat: PLAT, essais: 20 });
@@ -141,7 +142,7 @@ const SOLS = {
             if (!gardees[qui]) return 0;
             const bord = (d2 - d1) / (2 * Math.sqrt((vx - wx) ** 2 + (vy - wy) ** 2)); // px, jusqu'au joint
             const chaleur = chaud[x] - 0.3;
-            const ouvre = chaleur > 0 ? 1.2 + 3.4 * lisse(chaleur / 0.4) : 0; // le joint s'ouvre sur la braise
+            const ouvre = fente ?? (chaleur > 0 ? 1.2 + 3.4 * lisse(chaleur / 0.4) : 0); // le joint s'ouvre sur la braise
             if (bord < ouvre) return bord < ouvre * 0.55 && ouvre > 2 ? c.feu : c.braise;
             return bord < ouvre + 2 ? c.joint : teintes[qui];
         });
@@ -149,8 +150,7 @@ const SOLS = {
     },
 
     // De la mousse, et des plaques de vase nue.
-    marais: (large, haute, graine) => {
-        const t = TEINTES_DU_SOL.marais;
+    marais: (large, haute, graine, { t }) => {
         const c = enCouleurs(t);
         const bruits = () => champsDe(graine, large, haute, [260, 1.4], [70, 1.4], [170, 1.5]);
         const nu = new Uint8Array(large * haute); // là où la vase est nue
@@ -165,17 +165,74 @@ const SOLS = {
         return enAplats(canvas, Object.values(t));
     },
 
-    foret: (large, haute, graine) => {
-        const t = TEINTES_DU_SOL.foret;
+    foret: (large, haute, graine, { t, feuilles = 250, tons = [t.roux] }) => {
         const c = enCouleurs(t);
         const [canvas, ctx] = remplir(large, haute, champsDe(graine, large, haute, [280, 1.4], [80, 1.4]), (x, _y, [nappe, detail]) => { const u = nappe[x] + 0.24 * detail[x]; return u > 0.2 ? c.moyen : u < -0.3 ? c.fond : c.sombre; });
         semer(ctx, large, haute, graine + 10, 92, 26, (p, de) => touffe(p, de, 0, 0, de(13, 17), t.clair, { brins: 7, ouvre: 1.3 }));
-        semer(ctx, large, haute, graine + 14, 250, 14, (p, de) => { p.rotate(de(0, TOUR)); const l = de(8, 11); p.fillStyle = t.roux; p.fill(brin(-l / 2, 0, 0, l, l * 0.6, 0.12)); }); // une feuille morte
+        semer(ctx, large, haute, graine + 14, feuilles, 14, (p, de) => { p.rotate(de(0, TOUR)); const l = de(8, 11); p.fillStyle = tons[Math.floor(de(0, tons.length))]; p.fill(brin(-l / 2, 0, 0, l, l * 0.6, 0.12)); }); // une feuille morte
+        return enAplats(canvas, [...Object.values(t), ...tons]);
+    },
+
+    // --- d'autres prairies, qui ne doivent rien à celle d'aujourd'hui ---
+    // Fleurie : une herbe tendre, et des bouquets de petites fleurs.
+    fleurie: (large, haute, graine, { t }) => {
+        const c = enCouleurs(t);
+        const [canvas, ctx] = remplir(large, haute, champsDe(graine, large, haute, [300, 1.4], [84, 1.4]), (x, _y, [nappe, detail]) => { const u = nappe[x] + 0.24 * detail[x]; return u > 0.26 ? c.clair : u < -0.26 ? c.ombre : c.moyen; });
+        semer(ctx, large, haute, graine + 10, 104, 26, (p, de) => touffe(p, de, 0, 0, de(12, 16), de() < 0.5 ? t.ombre : t.vif, { brins: 7, ouvre: 1.3 }));
+        semer(ctx, large, haute, graine + 11, 168, 60, (p, de) => {
+            const teinte = [t.blanche, t.rose, t.jaune][Math.floor(de(0, 3))];
+            for (let k = 0; k < 6; k++) {
+                const [x, y, s] = [de(-40, 40), de(-26, 26), de(2.6, 3.6)];
+                p.fillStyle = teinte;
+                for (let n = 0; n < 5; n++) { const a = (n / 5) * TOUR; p.beginPath(); p.arc(x + s * Math.cos(a), y + s * 0.8 * Math.sin(a), s * 0.72, 0, TOUR); p.fill(); }
+                p.fillStyle = teinte === t.jaune ? t.coeur : t.jaune;
+                p.beginPath(); p.arc(x, y, s * 0.6, 0, TOUR); p.fill();
+            }
+        });
+        return enAplats(canvas, Object.values(t));
+    },
+    // En damier, comme les collines des jeux de Mario : de grands losanges de deux verts voisins.
+    damier: (large, haute, graine, { t }) => {
+        const c = enCouleurs(t);
+        const [canvas, ctx] = remplir(large, haute, champsDe(graine, large, haute, [120, 1.2], [120, 1.2]), (x, y, [tordX, tordY]) => {
+            const [u, v] = [(x + 5 * tordX[x]) / 128, (y + 4 * tordY[x]) / 85.333];
+            return (Math.floor(u + v) + Math.floor(u - v + 64)) % 2 ? c.clair : c.moyen;
+        });
+        semer(ctx, large, haute, graine + 10, 150, 26, (p, de) => touffe(p, de, 0, 0, de(11, 15), t.ombre, { brins: 5, ouvre: 1.1 }));
+        return enAplats(canvas, Object.values(t));
+    },
+    // Des sentiers de terre battue qui se croisent dans l'herbe.
+    sentiers: (large, haute, graine, { t }) => {
+        const c = enCouleurs(t);
+        const [canvas, ctx] = remplir(large, haute, champsDe(graine, large, haute, [340, 1.4], [70, 1.4], [260, 1.4]), (x, _y, [trace, detail, nappe]) => {
+            const loin = Math.abs(trace[x]) + 0.035 * detail[x]; // le sentier suit là où le champ change de signe
+            if (loin < 0.115) return loin < 0.07 ? c.terre : c.bord;
+            const u = nappe[x] + 0.2 * detail[x];
+            return loin < 0.135 ? c.encre : u > 0.2 ? c.clair : u < -0.3 ? c.ombre : c.moyen;
+        });
+        semer(ctx, large, haute, graine + 10, 120, 26, (p, de) => touffe(p, de, 0, 0, de(12, 16), de() < 0.5 ? t.encre : t.vif, { brins: 7, ouvre: 1.3 }));
+        return enAplats(canvas, Object.values(t));
+    },
+    // Les dalles d'un château : de grands carreaux, une rangée décalée sur deux, usés aux coins.
+    dalles: (large, haute, graine, { t }) => {
+        const canvas = toile(large, haute);
+        const p = pinceauDe(canvas);
+        p.fillStyle = t.joint; p.fillRect(0, 0, large, haute);
+        const [L, H] = [128, 64];
+        for (let j = 0; j < haute / H; j++) for (let i = -1; i <= large / L; i++) {
+            const n = ((i + large / L) % (large / L)) + 97 * j;
+            const de = tirages(graine * 1000 + n);
+            const [x, y] = [i * L + (j % 2 ? L / 2 : 0), j * H];
+            p.fillStyle = [t.sombre, t.moyen, t.moyen, t.clair][Math.floor(de(0, 4))];
+            p.beginPath(); p.roundRect(x + 2, y + 2, L - 4, H - 4, 5); p.fill();
+            p.fillStyle = t.vif; p.fillRect(x + 7, y + 4, L - 14, 2);
+            if (de() < 0.22) { p.strokeStyle = t.joint; p.lineWidth = 2; p.beginPath(); p.moveTo(x + de(20, 100), y + 3); p.lineTo(x + de(30, 90), y + de(18, 30)); p.lineTo(x + de(20, 100), y + de(34, 48)); p.stroke(); }
+        }
         return enAplats(canvas, Object.values(t));
     },
 };
 export const NOMS_DES_SOLS = Object.keys(SOLS);
 
 // La tuile d'un sol, de large sur haute px, qui se répète dans les deux sens.
-// garder(x, y), pour la roche seulement : les plaques qui restent, chacune entière, selon son milieu.
-export const creerSol = (nom, { large = COTE, haute = COTE, graine = 1, garder } = {}) => SOLS[nom](large, haute, graine, garder);
+// teintes : celles qui changent, pour une variante du même sol ; garder(x, y), pour la roche seulement : les plaques qui restent, chacune entière, selon son milieu.
+export const creerSol = (nom, { large = COTE, haute = COTE, graine = 1, teintes, ...options } = {}) => SOLS[nom](large, haute, graine, { ...options, t: { ...TEINTES_DU_SOL[nom], ...teintes } });
