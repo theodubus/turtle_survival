@@ -1,4 +1,4 @@
-// Vérifie les variantes des biomes, en moins d'une minute : chaque aspect boucle sans saut et reste calme, et chaque règle fait ce que dit le titre de sa case, en la comparant aux trois autres ; les empreintes se voient sans rien faire bouger d'autre, le marécage va peu à peu de la terre à l'eau, il neige puis il ne neige plus. Puis la réponse donnée à l'humain : des obstacles assez espacés ne coincent aucun Mario, et des obstacles collés, si.
+// Vérifie les variantes des biomes, en moins d'une minute : chaque aspect boucle sans saut et reste calme, et chaque règle fait ce que dit le titre de sa case, en la comparant aux autres ; la boule roule dans la vase sans à-coups, le marécage va peu à peu de la terre à l'eau, la promenade va à l'allure du jeu, il neige puis il ne neige plus. Puis la réponse donnée à l'humain : des obstacles assez espacés ne coincent aucun Mario, et des obstacles collés, si.
 //   node sources/apercus/biomes/verifierVariantes.mjs
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -51,14 +51,17 @@ const effets = (await ouvrir()).evaluate(async () => {
     const vues = {};
     for (const nom of NOMS_DES_SCENES) vues[nom] = (await preparer(nom)).jeu.map(({ elements, images }) => {
         const gens = images.at(-1).gens.map((fin, k) => ({ qui: fin.qui, coups: fin.coups.length, repas: fin.repas.length, mort: fin.mort !== undefined,
-            suite: images.map((i) => i.gens[k]).filter((g) => g.vu && g.mort === undefined).map(({ x, y, vx, sol, cap, perdu, elan, haut = 0, etape, forme, tourne, cache, chocs = [], dansTuyau = 0 }) => ({ x, y, vx, sol, cap, perdu: Boolean(perdu), elan: Boolean(elan), haut, etape, forme, tourne, cache: Boolean(cache), chocs, dansTuyau })),
-            pres: Math.min(...images.flatMap((i) => elements.map((e, c) => (i.choses[c].brise === undefined && i.choses[c].rentre === undefined && (i.choses[c].feu === undefined || i.choses[c].tronc) && i.gens[k].vu ? Math.hypot(i.gens[k].x - e.x, (i.gens[k].y - e.y) / PLAT) / e.rayon : Infinity)))) }));
-        return { gens, choses: images.at(-1).choses, uses: images.some((i) => i.choses.some(({ use }) => use >= 1)), rentres: images.map((i) => i.choses[0]?.rentre !== undefined && i.choses[0].rentre < i.choses[0].revient), plies: images.some((i) => i.choses.some(({ plie }) => plie !== undefined)) };
+            suite: images.map((i) => i.gens[k]).filter((g) => g.vu && g.mort === undefined).map(({ x, y, vx, sol, perdu, elan, haut = 0, forme, tourne, cache, chocs = [], dansTuyau = 0, profond, etourdi, avale }) => ({ x, y, vx, sol, perdu: Boolean(perdu), elan: Boolean(elan), haut, forme, tourne, cache: Boolean(cache), chocs, dansTuyau, profond, etourdi: etourdi !== undefined, avale: avale !== undefined })),
+            pres: Math.min(...images.flatMap((i) => elements.map((e, c) => (i.choses[c].brise === undefined && i.choses[c].rentre === undefined && i.choses[c].feu === undefined && i.gens[k].vu ? Math.hypot(i.gens[k].x - e.x, (i.gens[k].y - e.y) / PLAT) / e.rayon : Infinity)))) }));
+        return { gens, choses: images.at(-1).choses, massifs: images.at(-1).fourres, spores: images.filter((i, n) => n && i.fourres.some((m, k) => m.spores !== undefined && images[n - 1].fourres[k].spores === undefined)).length, rentres: images.map((i) => i.choses[0]?.rentre !== undefined && i.choses[0].rentre < i.choses[0].revient) };
     });
     // de plus près, une image toutes les 10 ms : le premier recul de chacun, et la chute du Toad
     const pres = async (nom) => (await preparer(nom)).jeu.map(({ rejouer }) => rejouer(10).map(({ gens }) => gens));
     const reculs = (cases) => cases.map((images) => { const lui = images.map(([g]) => g); const k = lui.findIndex(({ elan }) => elan); const fin = lui.findIndex((g, n) => n > k && !g.elan); const elan = lui.slice(k, fin); return { px: Math.hypot(lui[fin].x - lui[k].x, lui[fin].y - lui[k].y), haut: Math.max(...elan.map(({ haut = 0 }) => haut)) }; });
-    vues.reculs = { cactus: reculs((await pres('cactus')).slice(0, 2)), rebonds: reculs(await pres('rebonds')) };
+    vues.reculs = { cactus: reculs((await pres('cactus')).slice(0, 1)), rebonds: reculs(await pres('rebonds')) };
+    const { trou } = await import('/sources/apercus/biomes/effets.js');
+    const { jouer } = await import('/sources/apercus/biomes/regles.js');
+    vues.toutDroit = jouer({ ...trou(false), acteurs: [{ qui: 'bowser', chemin: [[60, 146], [440, 146]] }], duree: 11200 }).map(({ gens: [g] }) => g);
     vues.chute = (await pres('surprises'))[0].map((gens) => gens[1]).filter((g) => g.vu && g.tombe).map(({ haut = 0 }) => haut);
     return vues;
 });
@@ -85,50 +88,57 @@ const coincer = (ecarts) => ouvrir().then((vue) => vue.evaluate(async (liste) =>
     });
 }, ecarts));
 
-// Ce qu'on voit de la vase : loin de tous, d'une image à la suivante, rien n'y bouge, et ce que ses empreintes y changent. La neige qui tombe, à chaque instant. Et la carte du marécage : la part d'eau de chaque zone, d'après son humidité, et de combien l'humidité change d'un pixel au suivant.
+// La boule dans la vase : d'une image à la suivante, de combien elle avance, tourne et s'enfonce. La neige qui tombe, à chaque instant. La carte du marécage : la part d'eau de chaque zone, d'après son humidité, et de combien l'humidité change d'un pixel au suivant. La promenade : son allure, sur la terre et dans l'eau, et si la seconde partie reprend où la première finit. Et les poses allongées de Mario.
 const visibles = ouvrir().then((vue) => vue.evaluate(async () => {
-    const [effets, scenes, variantes] = await Promise.all(['effets', 'scenes', 'variantes'].map((nom) => import(`/sources/apercus/biomes/${nom}.js`)));
-    const pinceau = (width, height) => Object.assign(document.createElement('canvas'), { width, height }).getContext('2d', { willReadFrequently: true });
-    const { largeur, hauteur, dessiner, jeu } = await effets.preparer('boue');
-    const ctx = pinceau(largeur, hauteur);
-    const [l, h] = scenes.CASE;
-    const caseA = (k, n) => { dessiner(ctx, 80 * n); return new Uint32Array(ctx.getImageData(k * (largeur - l), scenes.TITRE, l, h).data.buffer); };
-    const boue = [0, 1].map((k) => {
-        const [vide, avant, apres] = [caseA(k, 0), caseA(k, 69), caseA(k, 70)];
-        const eux = [69, 70].flatMap((n) => jeu[k].images[n].gens);
-        let [traces, bouge] = [0, 0];
-        for (let o = 0; o < apres.length; o++) { const [x, y] = [o % l, Math.floor(o / l)]; if (eux.some((g) => Math.abs(x - g.x) < 50 && y > g.y - 80 && y < g.y + 20)) continue; if (apres[o] !== vide[o]) traces++; if (apres[o] !== avant[o]) bouge++; }
-        return { traces, bouge };
-    });
-    const marais = variantes.MELANGES.map((reglages) => {
-        const { humide, mouille } = variantes.carteDuMarais(reglages);
-        const zones = [0, 1, 2].map(() => [0, 0]);
-        let pente = 0;
-        for (let k = 0; k < 40000; k++) { const [x, y] = [(k * 7919) % 6000, (k * 104729) % 6100]; const u = humide(x, y); const z = zones[u < 0.25 ? 0 : u > 0.75 ? 2 : 1]; z[0]++; if (mouille(x, y)) z[1]++; pente = Math.max(pente, Math.abs(humide(x + 1, y) - u)); }
-        return { parts: zones.map(([n, eau]) => eau / n), tailles: zones.map(([n]) => n / 40000), pente };
-    });
-    return { boue, marais, neige: [0, 0.1, 0.5, 0.9].map((u) => variantes.averse(u * 12800)) };
+    const [effets, scenes, variantes, boue] = await Promise.all(['effets', 'scenes', 'variantes', 'boue'].map((nom) => import(`/sources/apercus/biomes/${nom}.js`)));
+    const { jeu } = await scenes.preparer('vase');
+    const dansLaVase = scenes.genreDuSol(scenes.etaler((await import('/sources/apercus/biomes/sols.js')).creerSol('marais', { graine: 5 }), ...scenes.VASE, ...scenes.CASE), 'vase', ['vase', 'seche']);
+    const profondeur = boue.profondeurDe(...scenes.CASE, (x, y) => dansLaVase(x, y) === 'vase');
+    const suite = jeu[1].images.map(({ gens: [g] }) => g).filter((g) => g.vu);
+    const paires = suite.slice(1).map((g, k) => [suite[k], g]).filter(([a, b]) => a.cap === b.cap && [a, b].every(({ x }) => x > 0 && x < scenes.CASE[0]));
+    const boule = { tourne: paires.map(([a, b]) => b.marche - a.marche), chute: Math.max(...paires.map(([a, b]) => Math.abs((b.sol === 'vase' ? profondeur(b.x, b.y) : 0) - (a.sol === 'vase' ? profondeur(a.x, a.y) : 0)))) };
+    const { humide, mouille } = variantes.carteDuMarais();
+    const zones = [0, 1, 2].map(() => [0, 0]);
+    let pente = 0;
+    for (let k = 0; k < 40000; k++) { const [x, y] = [(k * 7919) % 6000, (k * 104729) % 6100]; const u = humide(x, y); const z = zones[u < 0.25 ? 0 : u > 0.75 ? 2 : 1]; z[0]++; if (mouille(x, y)) z[1]++; pente = Math.max(pente, Math.abs(humide(x + 1, y) - u)); }
+    const marais = { parts: zones.map(([n, eau]) => eau / n), tailles: zones.map(([n]) => n / 40000), pente };
+    const droit = variantes.marcher([[0, 0], [300, 0], [600, 0]], (x) => (x < 300 ? 1 : 62 / 75));
+    const [un, deux] = [await variantes.preparer('promenade1'), await variantes.preparer('promenade2')];
+    const pinceau = Object.assign(document.createElement('canvas'), { width: un.largeur, height: un.hauteur }).getContext('2d', { willReadFrequently: true });
+    const image = ({ dessiner }, t) => { dessiner(pinceau, t); return new Uint32Array(pinceau.getImageData(0, 0, un.largeur, un.hauteur).data.buffer); };
+    const [fin, reprise] = [image(un, un.images * un.pas), image(deux, 0)];
+    const { mario } = await scenes.chargerLieux();
+    const hauteDe = (canvas) => { const { width, height } = canvas; const { data } = canvas.getContext('2d').getImageData(0, 0, width, height); const lignes = Array.from({ length: height }, (_, y) => data.subarray(4 * y * width, 4 * (y + 1) * width).some((v, k) => k % 4 === 3 && v > 0)); return lignes.filter(Boolean).length; };
+    return { boule, marais, neige: [0, 0.1, 0.5, 0.9].map((u) => variantes.averse(u * 12800)), allonge: ['h', 'b', 'd'].map((cap) => hauteDe(effets.coucher(mario, cap).image)),
+        promenade: { terre: droit.ou(2000)[0] / 2, eau: (droit.ou(6000)[0] - droit.ou(5000)[0]), suite: fin.every((v, o) => v === reprise[o]), fini: deux.trajet.duree - 2000 - 2 * 6400 } };
 }));
 
-const toutes = ['promenade', 'neiges', 'neigeParfois', 'aspectsForet', 'ambiances', 'lande'];
-const [moitie, autre, vues, [espaces, colles], { boue, marais, neige }] = await Promise.all([aspects(toutes.filter((_, k) => k % 2 === 0)), aspects(toutes.filter((_, k) => k % 2)), effets, coincer([90, 45]), visibles]);
+const toutes = ['neiges', 'neigeParfois', 'aspectsForet', 'ambiances', 'lande'];
+const [moitie, autre, vues, [espaces, colles], { boule, marais, neige, allonge, promenade }] = await Promise.all([aspects(toutes.filter((_, k) => k % 2 === 0)), aspects(toutes.filter((_, k) => k % 2)), effets, coincer([90, 45]), visibles]);
 await navigateur.close();
 
 for (const { nom, raccord, auPlus, charge } of [...moitie, ...autre]) dire(raccord <= 1.05 * auPlus && charge <= 1 / 7, `${nom} : ${pourCent(raccord)} des pixels changent au raccord, ${pourCent(auPlus)} au plus d'une image à la suivante ; ${pourCent(charge)} de contours, pour 14,3 % au plus`);
 
 const bowser = (nom) => vues[nom].map(({ gens }) => gens[0]);
 const mario = (nom) => vues[nom].map(({ gens }) => gens.filter(({ qui }) => qui === 'mario'));
-const vitesse = (suite) => { const [a, b] = [suite[0], suite.at(-1)]; return (1000 * Math.hypot(b.x - a.x, b.y - a.y)) / (80 * (suite.length - 1)); };
-const dans = ({ suite }) => suite.filter(({ sol }) => sol);
-dire(bowser('boue').every((g) => Math.abs(vitesse(dans(g)) - 37.5) < 3) && mario('boue').every((m) => m.every((g) => Math.abs(vitesse(dans(g)) - 32) < 4)), `vase : dans les deux, Bowser y fait ${vitesse(dans(bowser('boue')[0])).toFixed(0)} px par seconde au lieu de 75, et les Mario la moitié aussi`);
-dire(boue.every(({ traces, bouge }) => traces > 400 && bouge < 0.12 * traces), `vase : loin d'eux, les empreintes couvrent ${boue.map(({ traces }) => traces).join(' et ')} px, et ${boue.map(({ bouge }) => bouge).join(' et ')} changent d'une image à la suivante`);
-for (const [k, { parts, tailles, pente }] of marais.entries()) dire(parts[0] < parts[1] && parts[1] < parts[2] && parts[2] - parts[0] > 0.45 && tailles.every((n) => n > 0.12) && pente < 0.02, `marécage ${k + 1} : ${parts.map(pourCent).join(', ')} d'eau dans les zones sèches, entre les deux et mouillées, qui font ${tailles.map(pourCent).join(', ')} du monde ; d'un pixel au suivant, l'humidité change de ${pourCent(pente)} au plus`);
+dire(boule.tourne.every((ms) => ms === 80) && boule.chute < 0.55, `vase : la boule change de pose à chaque image, et s'enfonce d'une image à la suivante de ${pourCent(boule.chute)} de sa profondeur au plus, jamais d'un coup`);
+{ const { parts, tailles, pente } = marais; dire(parts[0] < parts[1] && parts[1] < parts[2] && parts[2] - parts[0] > 0.45 && tailles.every((n) => n > 0.12) && pente < 0.02, `marécage : ${parts.map(pourCent).join(', ')} d'eau dans les zones sèches, entre les deux et mouillées, qui font ${tailles.map(pourCent).join(', ')} du monde ; d'un pixel au suivant, l'humidité change de ${pourCent(pente)} au plus`); }
+dire(Math.abs(promenade.terre - 75) < 1 && Math.abs(promenade.eau - 62) < 1 && promenade.suite && promenade.fini > 0, `promenade : ${promenade.terre.toFixed(0)} px par seconde sur la terre et ${promenade.eau.toFixed(0)} dans l'eau, comme dans le jeu ; la seconde partie reprend à l'image où la première finit`);
 dire(neige[0] === 0 && neige[1] === 0 && neige[2] === 1 && neige[3] === 0, `neige : rien, puis tout, puis rien (${neige.join(', ')})`);
 {
-    const [une, deux, cote, partout] = vues.cactus;
-    const recul = vues.reculs.cactus;
-    dire([une, deux].every(({ gens: [g] }) => g.coups === 2) && recul[0].px < 12 && recul[1].px < 22 && recul[0].haut === 0 && recul[1].haut < 6, `cactus : Bowser s'y pique deux fois, et recule de ${recul.map(({ px, haut }) => `${px.toFixed(0)} px, d'un saut de ${haut.toFixed(0)}`).join(' ; ')} (avant : 44 px, un saut de 20)`);
-    dire([cote, partout, ...vues.fins].every(({ gens }) => gens.length === 4 && gens.every(({ mort }) => mort)), 'cactus : les quatre Mario s\'y piquent, de chaque côté, dans la chute 1, la chute 2 et les quatre fins');
+    const [aPied, enBoule, auFeu, eux] = vues.cactus;
+    const [recul] = vues.reculs.cactus;
+    dire(aPied.gens[0].coups === 2 && recul.px > 14 && recul.px < 22 && recul.haut < 6 && enBoule.choses[0].brise !== undefined && enBoule.gens[0].coups === 0 && auFeu.choses[0].feu !== undefined, `cactus : Bowser s'y pique deux fois et recule de ${recul.px.toFixed(0)} px, d'un saut de ${recul.haut.toFixed(0)} ; la boule le casse, et il brûle`);
+    dire([eux, ...vues.fins].every(({ gens }) => gens.length === 4 && gens.every(({ mort }) => mort)), 'cactus : les quatre Mario s\'y piquent, de chaque côté, dans les deux fins');
+    dire(allonge[0] === allonge[1] && allonge[0] >= 34 && allonge[2] < 24, `Mario allongé : ${allonge[0]} px vers le haut et ${allonge[1]} vers le bas, autant que debout quand il nage ; de côté, il en fait ${allonge[2]} de haut`);
+}
+{
+    const [un, deux, enBoule, eux] = vues.sables;
+    const fond = (c) => Math.max(...c.gens[0].suite.map(({ profond }) => profond));
+    dire(fond(un) === 44 && un.gens[0].coups >= 1 && un.gens[0].suite.at(-1).x > 440, `sables 1 : arrêté, il s'enfonce jusqu'au cou, y perd ${un.gens[0].coups} point(s), puis en sort`);
+    dire(vues.toutDroit.at(-1).coups.length === 0 && vues.toutDroit.at(-1).x > 430, `sables 1 : tout droit, par le milieu, il s'enfonce de ${Math.max(...vues.toutDroit.map(({ profond }) => profond)).toFixed(0)} px sur 44, et en sort sans perdre de point`);
+    dire(deux.gens[0].coups === 1 && deux.gens[0].suite.filter(({ avale }, k, s) => avale && !s[k - 1].avale).length === 1 && deux.gens[0].suite.at(-1).x < 150, 'sables 2 : arrêté, il est tiré au milieu, avalé une fois et recraché ; au bord, il traverse');
+    dire(fond(enBoule) === 0 && enBoule.gens[0].suite.some(({ sol }) => sol) && eux.gens.slice(1).every(({ mort }) => mort) && eux.gens[0].coups === 0, `sables : la boule ne s'enfonce pas, et les ${eux.gens.length - 1} Mario y disparaissent`);
 }
 {
     // depuis où la touche a changé : de combien il va encore dans l'ancienne direction, px, et combien de temps, ms
@@ -137,8 +147,8 @@ dire(neige[0] === 0 && neige[1] === 0 && neige[2] === 1 && neige[3] === 0, `neig
 }
 {
     const chocs = vues.rebonds.map(({ gens: [{ suite }] }) => suite.at(-1).chocs.length);
-    const recul = vues.reculs.rebonds.map(({ px }) => px);
-    dire(chocs.every((n) => n === 2) && vues.rebonds.every(({ gens: [{ pres, suite }] }) => pres > 1 && suite.at(-1).x > 497) && recul[1] > recul[0] && recul[3] < 8, `boule : deux chocs dans les quatre, sans jamais traverser un arbre ; elle recule de ${recul.map((r) => r.toFixed(0)).join(', ')} px`);
+    const recul = vues.reculs.rebonds.map(({ px }) => Math.round(px));
+    dire(vues.rebonds.every(({ gens: [{ pres, suite }] }) => pres > 1 && suite.at(-1).x > 497) && chocs.join() === '2,1,1,1' && Math.abs(recul[2] - 30) <= 2 && Math.abs(recul[3] - 75) <= 2 && recul[1] > 1.8 * recul[0], `boule : elle ne traverse jamais l'arbre ; de côté, elle recule de ${recul[0]} et ${recul[1]} px, et bute ${chocs[0]} et ${chocs[1]} fois ; de face, de ${recul[2]} et ${recul[3]} px`);
 }
 {
     const [toad, etoile, fantome, rien] = vues.surprises;
@@ -149,28 +159,24 @@ dire(neige[0] === 0 && neige[1] === 0 && neige[2] === 1 && neige[3] === 0, `neig
     dire(Math.abs(10 * sol - 430) < 40 && saut > 10 && saut < 16 && chute.at(-1) === 0, `arbre : le Toad tombe de 92 px en ${(10 * sol / 1000).toFixed(2)} s, rebondit de ${saut.toFixed(0)} px, puis ne bouge plus`);
 }
 {
-    const [couchees, fouille, pres, score] = vues.limiteDesFougeres;
+    const [freine, cachent, spores, mord] = vues.fougeres;
     const cache = (c) => (c.gens[0].suite.filter((g) => g.cache).length * 80) / 1000;
-    const touches = (c) => c.gens[0].coups;
-    dire(cache(couchees) < cache(score) - 1 && couchees.uses && !score.uses, `fougères 1 : elles se couchent, et il n'est caché que ${cache(couchees).toFixed(1)} s, au lieu de ${cache(score).toFixed(1)}`);
-    dire(touches(score) === 0 && touches(fouille) >= 1 && touches(pres) >= 1 && cache(score) > 4, `fougères 2 et 3 : les Mario l'y trouvent, ${touches(fouille)} et ${touches(pres)} fois ; en 4, jamais, mais le score s'arrête ${cache(score).toFixed(1)} s`);
-    const [suivent, rentre] = vues.limiteDesTuyaux;
-    dire(suivent.gens.every(({ suite }) => suite.some(({ dansTuyau }) => dansTuyau === 1)), 'tuyaux 1 : les deux Mario passent par le tuyau après lui');
-    dire(rentre.rentres.some(Boolean) && !rentre.rentres.at(-1) && rentre.gens.slice(1).every(({ suite }) => suite.every(({ dansTuyau }) => !dansTuyau)) && rentre.gens[0].suite.filter((g, k, tous) => k && g.dansTuyau === 1 && tous[k - 1].dansTuyau !== 1).length === 1, 'tuyaux 2 : il y passe une fois, le tuyau rentre dans le sol, puis ressort');
+    const dedans = ({ x, y }) => ((x - 262) / 90) ** 2 + ((y - 168) / 36) ** 2 < 1;
+    const allure = (g) => { const la = g.suite.filter(dedans); return Math.max(...la.slice(1).map((b, k) => 12.5 * Math.hypot(b.x - la[k].x, b.y - la[k].y))); };
+    dire(cache(freine) === 0 && freine.gens.slice(1).some((g) => g.suite.some(dedans)) && freine.gens.slice(1).every((g) => allure(g) < 24) && allure(freine.gens[0]) > 70, `fougères 1 : Bowser y va à ${allure(freine.gens[0]).toFixed(0)} px par seconde, les Mario à ${allure(freine.gens[1]).toFixed(0)}, et il n'est jamais caché`);
+    dire(cachent.gens[0].repas === 1 && cachent.gens[0].coups === 1 && cache(cachent) === 0, 'fougères 2 : Bowser mange le Toad qui en sort, et le Mario le touche');
+    dire(spores.spores === 1 && spores.gens.slice(1).every(({ suite }) => suite.some(({ etourdi }) => etourdi)) && cache(spores) === 0, 'fougères 3 : elles lâchent leurs spores une fois, et les trois Mario en sont étourdis');
+    dire(cache(mord) > 1.8 && cache(mord) < 2.5 && mord.gens[0].coups === 1 && mord.gens.slice(1).every(({ suite }) => suite.some(({ perdu }) => perdu)), `fougères 4 : il y est caché ${cache(mord).toFixed(1)} s, puis mordu`);
 }
 {
-    const [aPied, enBoule, auFeu, eux] = vues.fougeres;
-    dire(aPied.gens.slice(1).every(({ suite }) => suite.some(({ perdu }) => perdu)) && enBoule.plies && !aPied.plies && enBoule.choses.every(({ feu }) => feu === undefined) && auFeu.choses.every(({ feu }) => feu !== undefined) && eux.gens.slice(1).every(({ pres }) => pres < 1), `fougères : on s'y cache, la boule les couche, les ${auFeu.choses.length} touffes brûlent, et les Mario y passent`);
-    const [un, deux, trois, quatre] = vues.tuyaux;
-    dire([un, deux].every(({ gens }) => gens[0].suite.some(({ dansTuyau }) => dansTuyau === 1)) && [trois, quatre].every(({ gens, choses }) => gens.every(({ suite, pres }) => suite.every(({ dansTuyau }) => !dansTuyau) && pres > 1) && choses.every(({ feu }) => feu === undefined)), 'tuyau : Bowser et la boule y passent, il ne brûle pas, et les Mario le contournent');
+    const passages = ({ suite }) => suite.filter(({ dansTuyau }, k) => k && dansTuyau === 1 && suite[k - 1].dansTuyau !== 1).length;
+    dire(vues.tuyau.every(({ gens }) => passages(gens[0]) === 2 && gens.slice(1).every((g) => passages(g) === 0)), 'tuyau : Bowser et la boule le prennent deux fois, les Mario jamais');
+    const absent = vues.tuyau.map(({ rentres }) => { const de = rentres.indexOf(true); const a = rentres.indexOf(false, de); return [de, a]; });
+    dire(absent.every(([de, a]) => de > 0 && a > de && a < 100), `tuyau : il rentre dans le sol, et en ressort ${absent.map(([de, a]) => ((80 * (a - de)) / 1000).toFixed(1)).join(' et ')} s après, bien avant la fin`);
 }
 {
     const perdus = mario('cachette').map((m) => m.reduce((s, { suite }) => s + suite.filter(({ perdu }) => perdu).length, 0));
     dire(perdus.slice(0, 3).every((n) => n === 0) && perdus[3] > 40, `cachette : en 4 seulement, les Mario le perdent de vue, ${((80 * perdus[3]) / 2000).toFixed(1)} s chacun`);
-}
-{
-    const brules = vues.feu.map(({ choses }) => choses.filter(({ feu }) => feu !== undefined).length);
-    dire(brules.join() === '1,1,3,0' && bowser('feu')[1].pres > 1 && vues.feu[1].choses[0].tronc, `feu : ${brules.join(', ')} arbre(s) brûlé(s) sur trois ; en 2, il contourne encore le tronc`);
 }
 dire(vues.tombe.map(({ choses: [e] }) => e.brise !== undefined).join() === 'false,true,false,false' && vues.tombe[2].choses[0].feu === undefined && [0, 3].every((k) => vues.tombe[k].gens.every(({ pres }) => pres > 1)), 'tombe : on la contourne, la boule la brise, le feu ne lui fait rien');
 dire(espaces.coinces === 0 && colles.coinces > 0, `obstacles espacés de ${espaces.ecart} px : ${espaces.coinces} Mario coincé sur ${espaces.total} ; de ${colles.ecart} px seulement : ${colles.coinces}`);

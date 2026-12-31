@@ -61,7 +61,7 @@ const mesurer = (vue, noms) => vue.evaluate(async (scenes) => {
     return mesures;
 }, noms);
 // Les interactions et la prairie ne bouclent pas : elles se jugent plus bas, par ce qui s'y passe.
-const INTERACTIONS = ['rocher', 'arbre', 'cactus', 'joncs', 'vase'];
+const INTERACTIONS = ['rocher', 'arbre', 'joncs', 'vase'];
 const toutes = await une.evaluate(async () => (await import('/sources/apercus/biomes/scenes.js')).NOMS_DES_SCENES);
 const noms = toutes.filter((nom) => ![...INTERACTIONS, 'prairie'].includes(nom));
 const scenes = (await Promise.all([mesurer(une, noms.filter((_, k) => k % 2 === 0)), mesurer(autre, noms.filter((_, k) => k % 2))])).flat();
@@ -112,14 +112,13 @@ const jeux = Object.fromEntries(await autre.evaluate(async (elements) => {
 const [aPied, enBoule, auFeu, lesMario] = [0, 1, 2, 3].map((k) => (nom) => jeux[nom][k]);
 const mario = (nom) => lesMario(nom).gens.filter(({ qui }) => qui === 'mario');
 for (const nom of INTERACTIONS) dire(jeux[nom].every(({ gens }) => gens.every(({ sorti, mort }) => sorti || mort)), `${nom} : personne ne reste coincé, chacun finit hors de sa case`);
-for (const nom of ['rocher', 'arbre', 'cactus']) {
+for (const nom of ['rocher', 'arbre']) {
     dire(aPied(nom).gens[0].pres > 1 && mario(nom).every(({ pres }) => pres > 1), `${nom} : à pied, Bowser et les Mario le contournent (au plus près, ${aPied(nom).gens[0].pres.toFixed(2)} fois son rayon)`);
-    const [casse, brule] = { rocher: [0, 0], arbre: [0, 1], cactus: [1, 1] }[nom];
-    dire(enBoule(nom).casse === casse && enBoule(nom).gens[0].coups === 0, `${nom} : la boule ${{ rocher: 'le contourne', arbre: 'rebondit dessus', cactus: 'le casse' }[nom]}`);
+    const brule = { rocher: 0, arbre: 1 }[nom];
+    dire(enBoule(nom).casse === 0 && enBoule(nom).gens[0].coups === 0, `${nom} : la boule ${{ rocher: 'le contourne', arbre: 'rebondit dessus' }[nom]}`);
     dire(auFeu(nom).brule === brule, `${nom} : ${brule ? 'il brûle' : 'il ne brûle pas'}`);
 }
-dire(aPied('cactus').gens[0].coups >= 1 && ['arbre', 'rocher', 'joncs', 'vase'].every((nom) => aPied(nom).gens[0].coups === 0), `cactus : lui seul pique Bowser, ${aPied('cactus').gens[0].coups} point(s)`);
-dire(mario('cactus').some(({ mort }) => mort) && ['arbre', 'rocher', 'joncs', 'vase'].every((nom) => mario(nom).every(({ mort }) => !mort)), `cactus : lui seul pique les Mario, ${mario('cactus').filter(({ mort }) => mort).length} sur trois`);
+dire(INTERACTIONS.every((nom) => aPied(nom).gens[0].coups === 0 && mario(nom).every(({ mort }) => !mort)), 'aucun de ceux-là ne pique ni ne blesse personne');
 dire(aPied('joncs').gens[0].pres < 1 && mario('joncs').some(({ pres }) => pres < 1) && enBoule('joncs').casse === 0 && auFeu('joncs').brule > 0, 'joncs : on passe au travers, la boule aussi, et ils brûlent');
 const vitesse = ({ large, dans }) => (1000 * large) / dans;
 dire(Math.abs(vitesse(aPied('vase').gens[0]) - 37.5) < 4 && Math.abs(vitesse(mario('vase')[0]) - 32) < 4, `vase : Bowser y fait ${vitesse(aPied('vase').gens[0]).toFixed(0)} px par seconde au lieu de 75, un Mario ${vitesse(mario('vase')[0]).toFixed(0)} au lieu de 64`);
@@ -168,7 +167,7 @@ if (dossier) {
         }
         const duree = durees.reduce((a, b) => a + b, 0) / 1000;
         const boucle = g.indexOf('NETSCAPE2.0') > 0 && g.readUInt16LE(g.indexOf('NETSCAPE2.0') + 13) === 0;
-        dire(boucle && duree >= 3 && duree <= (/^05-prairie/.test(fichier) ? 22 : 13) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && [334, 634].includes(g.readUInt16LE(8)), `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur ${g.readUInt16LE(8) - 34} sous son titre, sans fin`);
+        dire(boucle && duree >= (/decor/.test(fichier) ? 1 : 3) && duree <= (/^0[57]-/.test(fichier) ? 22 : 13) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && [334, 634].includes(g.readUInt16LE(8)), `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur ${g.readUInt16LE(8) - 34} sous son titre, sans fin`);
     }
     const page = existsSync(join(dossier, 'README.md')) ? readFileSync(join(dossier, 'README.md'), 'utf8') : '';
     const images = [...page.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(([, f]) => f);
