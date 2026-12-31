@@ -78,6 +78,14 @@ export function eauDe(eau, temps, couleurs, repeindre) {
     return vue;
 }
 
+// La même étendue, en plusieurs teintes à la fois : tons[o], le rang de la teinte de ce pixel dans `noms`.
+export function eauEnTons(eau, temps, noms, tons) {
+    const vue = eauA(eau, reste(temps, TOUR_COMPLET));
+    const memoire = new Uint32Array(vue.pixels.buffer);
+    const tables = noms.map((nom) => TABLES.get(nom));
+    for (let o = 0; o < memoire.length; o++) if (memoire[o]) memoire[o] = tables[tons[o]].get(memoire[o]);
+    return vue;
+}
 // Deux eaux de même forme, l'une qui coule et l'autre immobile, ou de deux couleurs : la seconde où part(o) dépasse le grain de hasard de l'endroit, si bien que l'une finit en langues dans l'autre.
 export function eauMelee(premiere, seconde, choix) {
     const [a, b] = [premiere, seconde].map(({ pixels }) => new Uint32Array(pixels.buffer));

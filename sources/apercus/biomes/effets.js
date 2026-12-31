@@ -1,9 +1,9 @@
-// Ce qu'un même geste fait, ou pourrait faire, dans chaque biome (T-0135) : quatre cases par aperçu, jouées par regles.js, les mêmes gens au même endroit. Rien n'est joué d'avance : d'une case à l'autre, on ne change que les réglages d'une règle, ou ce qu'on en voit.
+// Ce qu'un même geste fait, ou pourrait faire, dans chaque biome (T-0135) : deux ou quatre cases par aperçu, jouées par regles.js, les mêmes gens au même endroit. Rien n'est joué d'avance : d'une case à l'autre, on ne change que les réglages d'une règle, ou ce qu'on en voit.
 import * as decors from './decors.js';
-import { TOUR, balancements, pastille, tirages } from './dessin.js';
+import { REGLES, dessinerUn } from './regles.js';
+import { TOUR, balancements, pastille, pinceauDe, poserTampon, tirages, toile } from './dessin.js';
 import { hasard } from '../../../flammes.js';
-import { dessinerAnimation } from '../../../animations.js';
-import { REGLES, bouffee, dessinerUn } from './regles.js';
+import { dessinerAnimation, poseA } from '../../../animations.js';
 import { CASE, VASE, chargerLieux, etaler, gelerDans, genreDuSol, ombreBleue, ombreChaude, quatreJouees, ronds, vaseVisible } from './scenes.js';
 import { LANDE } from './variantes.js';
 import { creerSol } from './sols.js';
@@ -20,62 +20,74 @@ function boue(qui) {
     const sol = etaler(creerSol('marais', { graine: 5 }), ...VASE, L, H);
     const solEn = genreDuSol(sol, 'vase', ['vase', 'seche']);
     const acteurs = [{ qui: 'bowser', chemin: [[74, 160], [DROITE + 60, 160]] }, ...suivis([[20, 134], [-4, 192], [-30, 160]])];
-    return quatreJouees(qui, [{ trace: true }, { jets: true }, { creve: true }, { salit: true }].map((effets) => ({ sol, solEn, acteurs, ...vaseVisible(solEn, effets) })));
+    return quatreJouees(qui, [{ garde: 3600, legeres: true }, { garde: 9000 }].map((traces) => ({ sol, solEn, acteurs, ...vaseVisible(solEn, traces) })));
 }
 
 // --- le cactus : il pique tout le monde ; comment on le voit ---
-// Une épine, plantée ou qui tombe : un trait clair cerné de sombre.
-function epine(ctx, x, y, angle, long) {
-    for (const [large, teinte] of [[3.4, '#3a2a10'], [1.6, '#fbf2c4']]) { ctx.strokeStyle = teinte; ctx.lineWidth = large; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(Math.round(x), Math.round(y)); ctx.lineTo(Math.round(x + long * Math.cos(angle)), Math.round(y + long * Math.sin(angle))); ctx.stroke(); }
-}
-// Celles qu'il a sur lui, du côté du cactus, `age` ms après : elles tombent l'une après l'autre. haut : sa taille, px.
-function epinesSur(ctx, { x, y, pique }, age, haut, combien, tient = 2600) {
-    for (let k = 0; k < combien; k++) {
-        const [a, b, c] = [0, 1, 2].map((n) => hasard(51, 3 * k + n));
-        const chute = (age - tient * (0.45 + 0.55 * (k / combien))) / 1000;
-        const cote = -pique * (0.26 + 0.12 * a) * haut;
-        const [px, py] = [x + cote * (chute > 0 ? 1 + 0.5 * chute : 1), y - haut * (0.18 + 0.62 * ((k + b) / combien))];
-        const bas = Math.min(y + 2, py + (chute > 0 ? 420 * chute * chute : 0));
-        if (chute > 0.7) continue;
-        epine(ctx, px, bas, (pique < 0 ? 0 : Math.PI) + 0.9 * (c - 0.5) + (chute > 0 ? 3 * chute : 0), 0.07 * haut + 3);
-    }
-}
-// Un éclat, là où l'on se cogne : une étoile blanche et jaune qui s'ouvre et s'en va.
-function eclat(ctx, x, y, age, taille = 20) {
-    if (age < 0 || age >= 320) return;
-    const u = age / 320;
-    const r = taille * (0.5 + 0.7 * u);
-    for (const [part, teinte] of [[1, '#d8401c'], [0.8, '#ffd23a'], [0.5, '#ffffff']]) {
-        ctx.fillStyle = teinte;
-        ctx.beginPath();
-        for (let k = 0; k < 16; k++) { const a = (k / 16) * TOUR; const l = r * part * (k % 2 ? 0.42 + 0.3 * u : 1); ctx.lineTo(Math.round(x + l * Math.cos(a)), Math.round(y + l * Math.sin(a))); }
-        ctx.fill();
-    }
-}
 const dernier = (coups) => coups.findLast((c) => c >= 0) ?? Infinity; // ms depuis le dernier point perdu
-// Un Mario piqué : il sursaute, tombe à plat ventre, clignote et s'en va.
-const TOMBE = { sursaute: 400, sol: 1000, fini: 1500 };
-function tomber(ctx, mario, g, plus = () => {}) {
-    const age = g.mort;
-    const cap = g.pique < 0 ? 'd' : 'g'; // il regarde le cactus
-    if (age >= TOMBE.fini) { bouffee(ctx, g.x + 12 * g.pique, g.y + 6, age - TOMBE.fini); return; }
-    if (age > TOMBE.sol && Math.floor(age / 80) % 2) return;
-    const saut = age < TOMBE.sursaute ? 4 * 12 * (age / TOMBE.sursaute) * (1 - age / TOMBE.sursaute) : 0;
-    const x = g.x + 12 * g.pique * Math.min(1, age / TOMBE.sursaute);
-    dessinerAnimation(ctx, mario, age < TOMBE.sursaute ? 'sursaute' : 'tombe_a_plat_ventre', { serie: cap, temps: age < TOMBE.sursaute ? 260 : 120 + age - TOMBE.sursaute, x: Math.round(x), y: Math.round(g.y - saut) });
-    plus(ctx, { ...g, x, y: g.y - saut }, age);
+// Un Mario piqué : il sursaute, tombe à plat ventre du côté où il allait, puis disparaît, d'une façon ou d'une autre : fin(ctx, pose, x, y, ms), pose : un tampon.
+const TOMBE = { sursaute: 380, sol: 1050 }; // ms
+// Allongé vers le haut ou vers le bas : ses planches ne l'ont que de côté. La pose vient de son dos quand il nage, le torse et les jambes raccourcis, comme on les voit d'en haut ; vers le bas, la même, retournée.
+const couches = new Map();
+function coucher(mario, cap, temps, surLeCote) {
+    const cote = cap === 'g' ? 'g' : 'd';
+    const debout = temps < 120; // il bascule
+    const cle = `${cap}|${surLeCote}|${debout}`;
+    if (couches.has(cle)) return couches.get(cle);
+    const p = pinceauDe(toile(90, 90));
+    let vue;
+    if (surLeCote || cap === 'd' || cap === 'g') {
+        dessinerAnimation(p, mario, 'tombe_a_plat_ventre', { serie: cote, temps: debout ? 300 : 500, x: 45, y: 60 });
+        vue = { image: p.canvas, ax: 45, ay: 60 };
+    } else {
+        const { sx, sy, largeur, hauteur } = poseA(mario, 'nage', 'h', 210);
+        let haut = 0;
+        if (cap === 'b') { p.translate(largeur, 90); p.rotate(Math.PI); }
+        for (let y = 0; y < hauteur; y++) if (debout || y < 0.7 * hauteur || y % 2) p.drawImage(mario.feuille, sx, sy + y, largeur, 1, 0, haut++, largeur, 1);
+        vue = { image: p.canvas, ax: largeur >> 1, ay: cap === 'b' ? 90 - 8 : haut };
+    }
+    couches.set(cle, vue);
+    return vue;
 }
-// Un Mario qui s'envole en tournant, et retombe hors de vue.
-function voler(ctx, mario, g) {
-    const s = g.mort / 1000;
-    const [x, y] = [g.x + g.pique * 120 * s, g.y - 260 * s + 300 * s * s];
-    if (y > H + 60) return;
-    pastille(ctx, x, g.y, Math.max(2, 9 - 6 * s), Math.max(1, 3 - 2 * s), 'rgba(80, 40, 10, 0.35)');
+const DE_COTE = { h: [0, 1], b: [0, -1], d: [-1, 0], g: [1, 0] }; // le côté d'où il venait
+const tomber = ({ surLeCote = false, fin }) => (ctx, mario, g) => {
+    const age = g.mort;
+    const [dx, dy] = DE_COTE[g.contreQuoi];
+    const cap = surLeCote && dy ? (g.pique < 0 ? 'd' : 'g') : g.contreQuoi;
+    const part = Math.min(1, age / TOMBE.sursaute);
+    const [x, y] = [g.x + 12 * dx * part, g.y + 12 * dy * part];
+    if (age < TOMBE.sursaute) { dessinerAnimation(ctx, mario, 'sursaute', { serie: g.contreQuoi, temps: 260, x: Math.round(x), y: Math.round(y - 4 * 7 * part * (1 - part)) }); return; }
+    const pose = coucher(mario, cap, age - TOMBE.sursaute, surLeCote);
+    if (age < TOMBE.sol) poserTampon(ctx, pose, x, y); else fin(ctx, pose, x, y, age - TOMBE.sol);
+};
+// Quatre façons de disparaître, une fois au sol.
+const clignoter = (ctx, pose, x, y, ms) => { if (ms < 800 && Math.floor(ms / 80) % 2) poserTampon(ctx, pose, x, y); };
+function effacer(ctx, pose, x, y, ms) { // il s'en va par petits carrés
+    const u = ms / 640;
+    if (u >= 1) return;
+    const p = pinceauDe(toile(pose.image.width, pose.image.height));
+    p.drawImage(pose.image, 0, 0);
+    for (let j = 0, k = 0; j < pose.image.height; j += 2) for (let i = 0; i < pose.image.width; i += 2, k++) if (hasard(71, k) < u) p.clearRect(i, j, 2, 2);
+    poserTampon(ctx, { ...pose, image: p.canvas }, x, y);
+}
+function etoiler(ctx, _pose, x, y, ms) { // il éclate en petites étoiles
+    if (ms >= 520) return;
+    const u = ms / 520;
+    for (let k = 0; k < 5; k++) {
+        const a = -Math.PI / 2 + (k / 5) * TOUR;
+        const loin = 6 + 26 * (1 - (1 - u) ** 2);
+        const [cx, cy, r] = [x + loin * Math.cos(a), y - 10 + 0.8 * loin * Math.sin(a), 6.5 * (1 - 0.75 * u)];
+        for (const [plus, teinte] of [[1.6, '#7a4a00'], [0, '#ffd23a']]) { ctx.fillStyle = teinte; ctx.beginPath(); for (let n = 0; n < 10; n++) { const b = -Math.PI / 2 + (n / 10) * TOUR; const l = (r + plus) * (n % 2 ? 0.5 : 1); ctx.lineTo(cx + l * Math.cos(b), cy + l * Math.sin(b)); } ctx.fill(); }
+    }
+}
+function rapetisser(ctx, { image, ax, ay }, x, y, ms) { // il rapetisse, par paliers, jusqu'à rien
+    const part = [1, 0.72, 0.48, 0.28, 0.14][Math.floor(ms / 90)];
+    if (!part) return;
     ctx.save();
-    ctx.translate(Math.round(x), Math.round(y - 18));
-    ctx.rotate(g.pique * Math.floor(s * 12) * (Math.PI / 4));
     ctx.imageSmoothingEnabled = false;
-    dessinerAnimation(ctx, mario, 'tombe', { serie: 'b', temps: g.mort, x: 0, y: 18 });
+    ctx.translate(Math.round(x), Math.round(y - 10 * (1 - part)));
+    ctx.scale(part, part);
+    ctx.drawImage(image, -ax, -ay);
     ctx.restore();
 }
 const rougi = (() => { // sa silhouette en rouge, par-dessus lui, le temps d'un battement
@@ -91,23 +103,27 @@ const rougi = (() => { // sa silhouette en rouge, par-dessus lui, le temps d'un 
         return true;
     };
 })();
+const DESERT = () => ({ sol: etaler(creerSol('desert', { graine: 13 }), 90, 160, L, H), teinte: ombreChaude });
+// Quatre Mario qui s'y piquent, l'un après l'autre : par la gauche, par le bas, par la droite et par le haut.
+const PIQUES = [[[96, 201], 0], [[252, 296], 1500], [[438, 203], 1500], [[273, 60], 4300]].map(([ou, depart], k) => ({ qui: 'mario', depart, chemin: [ou, [k === 3 ? ou[0] : MILIEU[0], k % 2 ? MILIEU[1] : ou[1]]] })); // le dernier un peu de côté, sinon le cactus le cacherait
+const unCactus = () => [{ genre: 'cactus', vue: decors.cactus(1, 112), x: MILIEU[0], y: MILIEU[1], rayon: 15 }];
 function cactus(qui) {
-    const sol = etaler(creerSol('desert', { graine: 13 }), 90, 160, L, H);
-    const elements = [{ genre: 'cactus', vue: decors.cactus(1, 112), x: MILIEU[0], y: MILIEU[1], rayon: 15 }];
-// Bowser s'y pique, en fait le tour, et attend plus loin ; deux Mario, qui vont droit vers lui, s'y piquent à leur tour, et le troisième passe à côté
-    const acteurs = [{ qui: 'bowser', chemin: [[110, 204], [250, 204], [250, 252], [410, 206], { attend: 9000 }] }, ...[[-14, 196, 2000], [-40, 208, 2400], [-20, 256, 3300]].map(([x, y, depart], k) => ({ qui: 'mario', suit: 0, depart, ecart: [[0, -14], [-8, 4], [-20, 24]][k], chemin: [[x, y]] }))];
+    const lieu = DESERT();
+    // Bowser s'y pique par la gauche, en fait le tour, et s'y pique par la droite
+    const lui = [{ qui: 'bowser', chemin: [[110, 204], [250, 204], [170, 250], [330, 254], [400, 206], [250, 198], [420, 170], { attend: 9000 }] }];
     const battre = (c) => c < 640 && Math.floor(c / 80) % 2 === 0;
-    const seuls = (faire) => (ctx, images, n) => { for (const g of images[n].gens) if (g.vu && g.qui === 'bowser' && dernier(g.coups) < 4000) faire(ctx, g, dernier(g.coups)); };
-    const facons = [
-        {}, // rien que la barre, comme au contact d'un Mario aujourd'hui
-        { regles: avec('cactus', { recul: true }), mourir: (ctx, mario, g) => tomber(ctx, mario, g), peindre: (ctx, lui, g) => g.qui === 'bowser' && battre(dernier(g.coups)) && rougi(ctx, lui, g) },
-        { mourir: (ctx, mario, g) => tomber(ctx, mario, g, (c, la, age) => { if (age < TOMBE.sursaute + 160) epinesSur(c, la, 0, 34, 4); }), dessus: seuls((ctx, g, age) => epinesSur(ctx, g, age, 58, 6)) },
-        { regles: avec('cactus', { recul: true }), mourir: voler, dessus: (ctx, images, n) => { for (const g of images[n].gens) if (g.vu) { const age = g.qui === 'mario' ? g.mort ?? Infinity : dernier(g.coups); if (age < 320) eclat(ctx, MILIEU[0] + 17 * g.pique, g.y - (g.qui === 'mario' ? 18 : 28), age, g.qui === 'mario' ? 15 : 24); } } },
-    ];
-    return quatreJouees(qui, facons.map((facon) => ({ sol, teinte: ombreChaude, elements, acteurs, regles: REGLES, barre: true, ...facon })), 9600);
+    const peindre = (ctx, elle, g) => g.qui === 'bowser' && battre(dernier(g.coups)) && rougi(ctx, elle, g);
+    return quatreJouees(qui, [
+        ...[{ force: 80, duree: 150 }, { force: 105, duree: 220, saut: 5 }].map((recul) => ({ ...lieu, elements: unCactus(), acteurs: lui, regles: avec('cactus', { recul }), barre: true, peindre })),
+        ...[true, false].map((surLeCote) => ({ ...lieu, elements: unCactus(), acteurs: PIQUES, regles: REGLES, mourir: tomber({ surLeCote, fin: clignoter }) })),
+    ], 9600);
+}
+function fins(qui) {
+    const lieu = DESERT();
+    return quatreJouees(qui, [clignoter, effacer, etoiler, rapetisser].map((fin) => ({ ...lieu, elements: unCactus(), acteurs: PIQUES, regles: REGLES, mourir: tomber({ fin }) })), 9600);
 }
 
-// --- la glace : le demi-tour ---
+// --- la glace, telle qu'il l'a choisie : on y met longtemps à changer de vitesse, moins en boule ---
 // Les deux touches, et celle qu'il tient.
 function touches(ctx, x, y, tenue) {
     for (const [k, cap] of ['g', 'd'].entries()) {
@@ -134,16 +150,15 @@ function rayures(ctx, images, n) {
         }
     });
 }
-export const GLISSES = [{ prise: 0.8 }, { prise: 1.6 }, { prise: 2.4 }, { prise: 0.8, forme: 'boule' }];
-function demiTour(qui) {
+function glace(qui) {
     const lac = gelerDans(L, H, ronds([[300, 146, 178], [210, 150, 110], [430, 150, 130]], 67, { plat: 0.62, bosses: 8 }), 64);
     const sol = etaler(creerSol('neige', { graine: 3 }), 40, 60, L, H);
-    return quatreJouees(qui, GLISSES.map(({ prise, forme }) => {
+    const demiTour = (forme) => {
         const boule = forme === 'boule';
-        // il arrive de la neige, lancé
+        // il arrive de la neige, lancé, puis change de direction
         const chemin = [[boule ? -120 : 20, 160], { vers: 'd', ms: boule ? 1800 : 3200 }, { vers: 'g', ms: 9000 }];
         return {
-            sol, regles: avec('glace', { prise }), acteurs: [{ qui: 'bowser', forme, depart: boule ? 1400 : 0, chemin }], solEn: (x, y) => (lac.dedans(x, y) ? 'glace' : null), aPlat: (ctx) => ctx.drawImage(lac.glace, 0, 0),
+            acteurs: [{ qui: 'bowser', forme, depart: boule ? 1400 : 0, chemin }],
             traces: (ctx, images, n) => {
                 const suite = images.slice(0, n + 1).map(({ gens: [g] }) => g);
                 const { tourne } = suite.at(-1);
@@ -152,7 +167,11 @@ function demiTour(qui) {
             },
             dessus: (ctx, images, n) => touches(ctx, 14, 226, images[n].gens[0].vu ? images[n].gens[0].touche : undefined),
         };
-    }), 8000);
+    };
+    return quatreJouees(qui, [demiTour(), demiTour('boule'),
+        { acteurs: [{ qui: 'bowser', chemin: [[GAUCHE, 160], [84, 160], { souffle: 'd' }, [GAUCHE, 160]] }] },
+        { acteurs: [{ qui: 'bowser', chemin: [[60, 100], [330, 104], [470, 236], [DROITE + 60, 240]] }, ...suivis([[-8, 90], [-30, 130], [-56, 104]])] },
+    ].map((c) => ({ sol, regles: REGLES, solEn: (x, y) => (lac.dedans(x, y) ? 'glace' : null), aPlat: (ctx) => ctx.drawImage(lac.glace, 0, 0), ...c })), 9600);
 }
 
 // --- les arbres ---
@@ -165,13 +184,13 @@ function cachette(qui) {
     const acteurs = [{ qui: 'bowser', chemin: [[60, 172], [270, 166], { attend: 3600 }, [DROITE + 60, 166]] }, ...suivis([[-20, 150], [-44, 196]])];
     return quatreJouees(qui, [['cache'], ['transparent'], ['silhouette'], ['cache', { cachette: true }]].map(([voir, plus]) => ({ sol, elements, acteurs, voir, regles: avec('arbre', plus) })));
 }
-function boule(qui) {
+// la boule bute contre un premier arbre, de face, puis en frôle un second, de côté ; quatre façons d'en revenir
+const REBONDS = [{ part: 0.62, glisse: 0.3, duree: 300 }, { part: 0.8, glisse: 0.4, duree: 380, saut: 9 }, { part: 0.62, glisse: 1, duree: 300, relance: 160 }, { part: 0.14, glisse: 0, duree: 160, relance: 1300 }];
+function rebonds(qui) {
     const sol = solDeForet();
-    const vue = decors.grandArbre(1, 168);
-    const elements = [grand(...MILIEU, { souche: decors.souche(vue) })];
-    const acteurs = [{ qui: 'bowser', forme: 'boule', depart: 700, chemin: [[GAUCHE, 201], [DROITE, 201], [DROITE, 214], [GAUCHE, 214]] }];
-    const parLaDroite = [{ qui: 'bowser', forme: 'boule', depart: 700, chemin: [[GAUCHE, 196], [DROITE, 196], [GAUCHE, 176]] }];
-    return quatreJouees(qui, [{}, { boule: 'rebond' }, { boule: 'secoue' }, { boule: 'couche' }].map((plus) => ({ sol, elements, acteurs: plus.boule === 'rebond' ? parLaDroite : acteurs, regles: avec('arbre', plus) })), 6400);
+    const elements = [[2, 172, 204], [5, 372, 158]].map(([g, x, y]) => ({ genre: 'arbre', vue: decors.grandArbre(g, 136), x, y, rayon: 26 }));
+    const acteurs = [{ qui: 'bowser', forme: 'boule', depart: 500, chemin: [[GAUCHE, 201], [172, 201], [112, 250], [230, 246], [420, 150], [420, 236], [DROITE, 240]] }];
+    return quatreJouees(qui, REBONDS.map((renvoie) => ({ sol, elements, acteurs, regles: avec('arbre', { renvoie }) })), 5600);
 }
 function feu(qui) {
     const sol = solDeForet();
@@ -202,21 +221,41 @@ const GESTES = [
     [{ qui: 'bowser', forme: 'boule', depart: 900, chemin: [[GAUCHE, 192], [DROITE, 196], [DROITE, 214], [GAUCHE, 214]] }],
     [{ qui: 'bowser', chemin: [[GAUCHE, 204], [136, 204], { souffle: 'd' }, [DROITE, 204]] }],
 ];
-// Quatre idées, une par case.
-function idees(qui) {
+// Ce qui tombe d'un arbre où la boule a buté : l'un des trois objets du jeu, ou rien.
+function surprises(qui) {
     const sol = solDeForet();
-    const vue = decors.grandArbre(1, 168);
-    const souche = decors.souche(vue);
+    const lui = (puis) => ({ qui: 'bowser', forme: 'boule', depart: 500, chemin: [[GAUCHE, 201], [250, 201], [168, 246], { devient: 'bowser' }, ...puis] });
+    const dedans = (quoi) => ({ dans: 0, chemin: [[0, 0]], ...quoi });
     return quatreJouees(qui, [
-        // caché dans les fougères, il en sort de l'autre côté ; les Mario cherchent où il est entré
-        { sol, elements: fourre(262, 176, [128, 50]), acteurs: [{ qui: 'bowser', chemin: [[96, 176], [250, 172], { attend: 4200 }, [300, 60], [DROITE + 60, 40]] }, ...suivis([[20, 156], [-6, 200]])] },
-        { sol, elements: deuxTuyaux([150, 206], [404, 122]), acteurs: [{ qui: 'bowser', chemin: [[56, 206], [150, 206], [DROITE + 80, 158]] }, ...suivis([[-14, 186], [-36, 226]])] },
-        { sol, barre: true, elements: [grand(250, 200)], regles: avec('arbre', { boule: 'secoue', toad: true }), acteurs: [
-            { qui: 'bowser', forme: 'boule', depart: 700, chemin: [[GAUCHE, 204], [420, 204], { devient: 'bowser' }, [300, 232], [GAUCHE, 236]] },
-            { qui: 'toad', dans: 0, chemin: [[262, 214], [320, 234], { attend: 9000 }] }] },
-        { sol, elements: [grand(220, 176, { souche })], regles: avec('arbre', { boule: 'couche', ecrase: true }), acteurs: [
-            { qui: 'bowser', forme: 'boule', depart: 1500, chemin: [[GAUCHE, 180], [150, 180], [226, 180], [250, 120], [150, 60], [GAUCHE, 40]] }, ...[[DROITE - 20, 172], [DROITE + 16, 192], [DROITE + 54, 166]].map((ou) => ({ qui: 'mario', chemin: [ou, [GAUCHE - 60, ou[1]]] }))] },
-    ].map((c) => ({ regles: REGLES, ...c })), 9600);
+        [lui([[262, 252], [330, 244], [DROITE + 40, 236]]), dedans({ qui: 'toad', chemin: [[0, 0], [DROITE - 60, 236]] })],
+        [lui([[262, 252], [306, 224], [DROITE, 214]]), dedans({ qui: 'etoile' })],
+        [lui([[262, 256], { attend: 900 }, [330, 224], [DROITE, 220]]), dedans({ qui: 'fantome', flotte: true })],
+        [lui([[262, 252], [DROITE, 230]])],
+    ].map((acteurs) => ({ sol, elements: [grand(250, 204)], acteurs, regles: REGLES, barre: true })), 8000);
+}
+// Se cacher, oui, mais pas sans fin. Il entre dans le fourré, et y reste ; deux ou trois Mario le suivent.
+const SCORE = 1240; // un score de partie, comme le jeu l'écrit ; il y gagne 5 points par seconde
+function limiteDesFougeres(qui) {
+    const sol = solDeForet();
+    const elements = fourre(262, 180, [128, 50]);
+    const acteurs = [{ qui: 'bowser', chemin: [[96, 180], [250, 176], { attend: 5600 }, [330, 60], [DROITE + 60, 40]] }, ...suivis([[52, 176], [-24, 146], [-40, 214]]).map((m) => ({ ...m, mord: true }))];
+    const score = (ctx, images, n) => {
+        const caches = images.slice(0, n + 1).filter(({ gens }) => gens[0].cache).length;
+        const texte = `Score : ${SCORE + Math.floor(((n + 1 - caches) * 80) / 200)}`;
+        ctx.font = '20px Arial'; ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'; ctx.fillRect(L - 142, 0, 142, 32);
+        ctx.fillStyle = images[n].gens[0].cache ? '#ffd23a' : '#ffffff';
+        ctx.fillText(texte, L - 10, 23);
+    };
+    return quatreJouees(qui, [{ use: 3000 }, { fouille: 1500 }, { pres: 90 }, {}].map((plus, k) => ({ sol, elements, acteurs, regles: avec('fougere', plus), barre: true, dessus: k === 3 ? score : undefined })), 9600);
+}
+function limiteDesTuyaux(qui) {
+    const sol = solDeForet();
+    const elements = deuxTuyaux([150, 206], [404, 122]);
+    return quatreJouees(qui, [
+        [{ suivent: true }, [[56, 206], [150, 206], [440, 214], { attend: 700 }, [300, 250], [DROITE + 60, 250]]],
+        [{ rentre: 5200 }, [[56, 206], [150, 206], [440, 190], { attend: 400 }, [404, 128], { attend: 500 }, [300, 60], [120, 70], [60, 120], { attend: 9000 }]],
+    ].map(([plus, chemin]) => ({ sol, elements, acteurs: [{ qui: 'bowser', chemin }, ...suivis([[-14, 186], [-36, 226]])], regles: avec('tuyau', plus) })), 9600);
 }
 function fougeres(qui) {
     const sol = solDeForet();
@@ -241,6 +280,6 @@ function tombe(qui) {
     return quatreJouees(qui, gestes.map((acteurs) => ({ sol, teinte: ombreBleue, elements, acteurs, regles: REGLES })));
 }
 
-const SCENES = { boue, cactus, demiTour, cachette, boule, feu, idees, fougeres, tuyaux, tombe };
+const SCENES = { boue, cactus, fins, glace, cachette, rebonds, feu, surprises, limiteDesFougeres, limiteDesTuyaux, fougeres, tuyaux, tombe };
 export const NOMS_DES_SCENES = Object.keys(SCENES);
 export const preparer = async (nom) => SCENES[nom](await chargerLieux());

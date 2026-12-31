@@ -7,7 +7,7 @@ import * as nage from '../eau/scenes.js';
 import * as decors from './decors.js';
 import { OMBRE, TOUR, balancements, bruit, changerSous, enAplats, enMemoire, lisse, pastille, pinceauDe, poserTampon, reste, rvb, tirages, toile } from './dessin.js';
 import { COULEURS, TEINTES_DE_GLACE, TOUR_COMPLET, choisir, creerGlace, distanceA, eauDe, eauMelee, enImage, etendue, tremper } from './eaux.js';
-import { bulles, eclaboussures, masqueDe, pasBoueux, saleDe, salir, sillon } from './boue.js';
+import { empreintes, masqueDe, pasBoueux, saleDe, salir } from './boue.js';
 import { PLAT, REGLES, dessinerEnfonce, dessinerMoment, jouer } from './regles.js';
 import { TEINTES_DU_SOL, creerSol } from './sols.js';
 
@@ -21,10 +21,9 @@ const surTout = (largeur, hauteur, f) => Uint8Array.from({ length: largeur * hau
 
 // --- Bowser ---
 export const CAPS = ['d', 'bd', 'b', 'bg', 'g', 'hg', 'h', 'hd'];
-// Une ronde : une courbe fermée, de la forme de celle qui passe par ces points, agrandie ou réduite autour de son milieu pour qu'à l'allure du jeu il la boucle en TOUR_COMPLET ms ; ou(t), et cap(t), l'une des huit directions. allureEn(x, y) : la part de son allure qu'il garde là.
+// Une ronde : une courbe fermée, de la forme de celle qui passe par ces points, agrandie ou réduite autour de son milieu pour qu'à l'allure du jeu, ou `vif` fois plus vite, il la boucle en `duree` ms ; ou(t), et cap(t), l'une des huit directions. allureEn(x, y) : la part de son allure qu'il garde là.
 const ALLURE = 75; // px par seconde : celle du joueur dans le jeu, sur un ordinateur (settings.js)
-export function ronde(points, allureEn = () => 1) {
-    const duree = TOUR_COMPLET;
+export function ronde(points, allureEn = () => 1, { duree = TOUR_COMPLET, vif = 1 } = {}) {
     const n = points.length;
     const passe = points.flatMap((_, k) => Array.from({ length: 40 }, (_v, i) => {
         const u = i / 40;
@@ -36,7 +35,7 @@ export function ronde(points, allureEn = () => 1) {
     for (let essai = 0; essai < 12; essai++) {
         longs = [0];
         fins.forEach(([x, y], k) => { const [qx, qy] = fins[(k + 1) % fins.length]; longs.push(longs[k] + Math.hypot(qx - x, qy - y) / allureEn(x, y)); });
-        const taille = (ALLURE * duree) / 1000 / longs.at(-1);
+        const taille = (ALLURE * vif * duree) / 1000 / longs.at(-1);
         if (essai < 11) fins = fins.map(([x, y]) => [mx + (x - mx) * taille, my + (y - my) * taille]);
     }
     const total = longs.at(-1);
@@ -63,7 +62,7 @@ export function dessinerBowser(ctx, qui, trajet, t, { enfonce = () => 0, mouille
     const [x, y] = trajet.ou(t).map(Math.round);
     const genre = solEn(x, y);
     const cap = trajet.cap(genre === 'glace' ? t + 420 : t); // sur la glace, il regarde où il veut aller, et y va plus tard
-    if (REGLES[genre]?.enfonce) { dessinerEnfonce(ctx, qui, petit ? 'mario' : 'bowser', genre, { x, y, cap, marche: t * allure }); return; }
+    if (REGLES[genre]?.enfonce) { dessinerEnfonce(ctx, qui, petit ? 'mario' : 'bowser', { x, y, cap, marche: t * allure }); return; }
     const vue = vueDe(qui, 'marche', cap, t * allure);
     const e = Math.round(enfonce(x, y, t) * (petit ? 0.7 : 1));
     const vu = e > 0 ? tremper(vue, { x: vue.x, y: vue.y, ligne: e, large: petit ? 13 : 31, temps: t, dansLEau: (px, py) => mouille(x + px, y + e + py) }, couleurs) : vue;
@@ -236,7 +235,7 @@ export const TITRE = 30;
 const DUREE = 11200; // ms
 const MILIEU = [250, 208];
 export const VASE = [312, 942]; // le coin du sol du marécage où une plaque de vase tient au milieu de la case
-// Qui fait quoi, dans chaque case. Un sol n'a rien à contourner : chacun le traverse. Sur la glace, on tourne, pour voir où l'on finit.
+// Qui fait quoi, dans chaque case. Un sol n'a rien à contourner : chacun le traverse.
 const [GAUCHE, DROITE] = [-34, CASE[0] + 40];
 const ECARTS = [[0, -20], [-14, 20], [-34, 0]]; // où chaque Mario vise, à côté de Bowser : ils ne se cachent pas l'un l'autre
 const PASSAGES = {
@@ -255,20 +254,15 @@ const PASSAGES = {
 };
 // la vase les retarde : ils partent de plus près, pour être sortis à la fin
 PASSAGES.vase = [...PASSAGES.sol.slice(0, 3), [{ qui: 'bowser', chemin: [[172, 160], [DROITE + 60, 160]] }, ...[[100, 134], [78, 192], [58, 160]].map((ou, k) => ({ qui: 'mario', suit: 0, ecart: ECARTS[k], chemin: [ou] }))]];
-PASSAGES.glace = [
-    [{ qui: 'bowser', chemin: [[GAUCHE, 100], { vers: 'd', ms: 3000 }, { vers: 'b', ms: 1500 }, { vers: 'd', ms: 9000 }] }],
-    [{ qui: 'bowser', forme: 'boule', depart: 900, chemin: [[GAUCHE, 90], { vers: 'd', ms: 950 }, { vers: 'b', ms: 720 }, { vers: 'd', ms: 5000 }] }],
-    PASSAGES.sol[2],
-    [{ qui: 'bowser', chemin: [[70, 96], { vers: 'd', ms: 1900 }, { vers: 'b', ms: 1500 }, { vers: 'd', ms: 9000 }] }, ...PASSAGES.sol[3].slice(1).map((a, k) => ({ ...a, chemin: [[[-8, 90], [-30, 120], [-56, 100]][k]] }))],
-];
-// Quatre cases sur une image, sous la place de leur titre, qu'apercus.py écrit ; chacune, dessiner(ctx, t), sur son propre calque.
+// Deux ou quatre cases sur une image, sous la place de leur titre, qu'apercus.py écrit ; chacune, dessiner(ctx, t), sur son propre calque.
 export function enQuatre(cases, duree = TOUR_COMPLET) {
     const [l, h] = CASE;
     const calque = toile(l, h);
-    return { largeur: LARGE, hauteur: HAUTE, images: duree / PAS, pas: PAS, dessiner: (ctx, temps) => {
+    const hauteur = (HAUTE / 2) * Math.ceil(cases.length / 2);
+    return { largeur: LARGE, hauteur, images: duree / PAS, pas: PAS, dessiner: (ctx, temps) => {
         const t = reste(temps, duree);
         ctx.fillStyle = PAPIER;
-        ctx.fillRect(0, 0, LARGE, HAUTE);
+        ctx.fillRect(0, 0, LARGE, hauteur);
         cases.forEach((dessiner, k) => {
             const p = pinceauDe(calque);
             p.clearRect(0, 0, l, h);
@@ -284,7 +278,8 @@ export function quatreJouees(qui, cases, duree = DUREE) {
     const faites = cases.map(({ sol, teinte, elements = [], solEn, acteurs, regles, ...dessin }) => {
         const ombre = etaler(sol, 0, 0, l, h);
         ombrer(ombre, elements, teinte);
-        return { ...dessin, regles, elements, sols: [sol, ombre], images: jouer({ elements, solEn, acteurs, duree, pas: PAS, regles }) };
+        const rejouer = (pas) => jouer({ elements, solEn, acteurs, duree, pas, regles });
+        return { ...dessin, regles, elements, sols: [sol, ombre], images: rejouer(PAS), rejouer };
     });
     return {
         ...enQuatre(faites.map(({ elements, sols, images, regles, voir, mourir, barre, aPlat, traces, plus, peindre, dessus }) => (ctx, t) => {
@@ -293,26 +288,19 @@ export function quatreJouees(qui, cases, duree = DUREE) {
                 { voir, regles, mourir, barre, enPlus: plus?.(ctx, images, n), peindre: peindre && ((c, lui, g) => peindre(c, lui, g, images, n)) });
             dessus?.(ctx, images, n);
         }), duree),
-        jeu: faites.map(({ elements, images }) => ({ elements, images })),
+        jeu: faites.map(({ elements, images, rejouer }) => ({ elements, images, rejouer })), // rejouer(pas) : une image tous les `pas` ms, pour mesurer
     };
 }
-// Les effets de la vase (boue.js), seuls ou ensemble, prêts pour une case jouée ; solEn : où elle est.
-export function vaseVisible(solEn, { trace = false, jets = false, creve = false, salit = false }) {
+// Ce que la vase laisse voir (boue.js), prêt pour une case jouée ; solEn : où elle est ; traces : comment sont les empreintes.
+export function vaseVisible(solEn, traces) {
     const masque = masqueDe(...CASE, (x, y) => solEn(x, y) === 'vase');
     return {
-        traces: (ctx, images, n) => {
-            if (salit) pasBoueux(ctx, images, n, masque);
-            if (trace) sillon(ctx, images, n, masque);
-            if (creve) bulles(ctx, images, n, masque);
-            if (jets) eclaboussures(ctx, images, n).taches();
-        },
-        plus: (ctx, images, n) => (jets ? eclaboussures(ctx, images, n).mottes : []),
+        traces: (ctx, images, n) => { pasBoueux(ctx, images, n, masque); empreintes(ctx, images, n, masque, traces); },
         peindre: (ctx, lui, g, images, n) => {
-            const part = salit ? saleDe(images, n, images[n].gens.indexOf(g)) : 0;
+            const part = g.forme === 'boule' ? 0 : saleDe(images, n, images[n].gens.indexOf(g));
             if (!part) return false;
-            const [nom, serie, temps] = g.forme === 'boule' ? ['boule_a_pics', ...nage.ROULE[g.cap]] : [g.arrete ? 'debout' : 'marche', g.cap, 1];
-            const vue = salir(lui, nom, serie, temps * g.marche, part, g.forme);
-            if (g.sol === 'vase') dessinerEnfonce(ctx, vue, g.forme, 'vase', g); else poserTampon(ctx, vue, g.x, g.y);
+            const vue = salir(lui, g.arrete ? 'debout' : 'marche', g.cap, g.marche, part, g.forme);
+            if (g.sol === 'vase') dessinerEnfonce(ctx, vue, g.forme, g); else poserTampon(ctx, vue, g.x, g.y);
             return true;
         },
     };
@@ -502,13 +490,8 @@ const SCENES = {
     vase: (lieux) => quatreCases(lieux, 'vase', () => {
         const sol = etaler(creerSol('marais', { graine: 5 }), ...VASE, ...CASE);
         const solEn = genreDuSol(sol, 'vase', ['vase', 'seche']);
-        return { sol, solEn, ...vaseVisible(solEn, { trace: true, jets: true, creve: true, salit: true }) };
+        return { sol, solEn, ...vaseVisible(solEn) };
     }),
-    glace: (lieux) => quatreCases(lieux, 'glace', () => {
-        const lac = gelerDans(...CASE, ronds([[190, 130, 120], [300, 170, 130]], 67, { plat: 0.62, bosses: 10 }), 64);
-        return { sol: etaler(creerSol('neige', { graine: 3 }), 40, 60, ...CASE), solEn: (x, y) => (lac.dedans(x, y) ? 'glace' : null), aPlat: (ctx) => ctx.drawImage(lac.glace, 0, 0) };
-    }),
-
     async debuts({ bowser, mario, prairie }) {
         const sol = etaler(prairie, 420, 250);
         const [l, h] = ECRAN;
@@ -668,7 +651,10 @@ export const chargerLieux = () => {
     lieux ??= (async () => {
         const [etoile, bowser, mario, flammes] = await Promise.all([chargerImage('/assets/star.png'), ...['bowser', 'mario', 'flammes'].map((d) => chargerPersonnage(`/assets/${d}`))]);
         const toads = Object.fromEntries(await Promise.all(CAPS.map(async (cap) => [cap, await Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map((n) => chargerImage(`/assets/food/${cap}_${n}.png`)))])));
-        return { toads, prairie: creerSol('fleurie', { graine: 5 }), oasis: creerSol('prairie', { graine: 5 }), etoile, bowser, mario, flammes };
+        const fantomes = Object.fromEntries(await Promise.all(['d', 'g'].map(async (c) => [c, await Promise.all([1, 2, 3, 4].map((n) => chargerImage(`/assets/fantome/${c}_${n}.png`)))])));
+        // les deux autres objets du jeu, à la taille où il les dessine
+        const objets = { etoile: { vues: [etoile], large: 44, haut: 41 }, fantome: { vues: fantomes.d, large: 57, haut: 46, droit: true } };
+        return { toads, fantomes, objets, prairie: creerSol('fleurie', { graine: 5 }), oasis: creerSol('prairie', { graine: 5 }), etoile, bowser, mario, flammes };
     })();
     return lieux;
 };

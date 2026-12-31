@@ -17,6 +17,8 @@ Dire aussi ce que chacun demande : calculé comme l'eau, ou des images à créer
 
 **Ses choix** (D-0229@aa455fe4) : 3A, 4A et 4D, 14C ; la vase 1, le cactus 3, la glace 1. Plage, volcan, 15 et 16 retirés ; 17 gardée, « review plus détaillée plus tard ». Cinquième version (J-2026-12-30-X), renumérotée : restent à choisir le marécage (1E à 1H) et sa boue, la façon de montrer la piqûre, les neiges, la force de la glace, la forêt, les arbres, le passage. À savoir : un aperçu ne montre d'un dégât que ce que le jeu montre, la barre de vie, ou le propose comme un ajout.
 
+**Son retour sur la cinquième** (D-0230@77d3c958) : gardés, la glace C, les fougères, les tuyaux, les objets dans l'arbre, la boule qui rebondit ; l'arbre abattu retiré ; les neiges et l'allure de la forêt, « plus tard ». Sixième version (J-2026-12-31-B) : il choisit un mélange de marécage (1 à 4), les traces (1 ou 2), la piqûre, la chute et la fin des Mario, le recul de la boule (1 à 4), ce qui tombe des arbres, et de quoi limiter les fougères (1 à 4) et les tuyaux (1 ou 2). À savoir pour la spécification : le score monte avec le temps, donc une cachette sans limite rapporterait.
+
 ## Fait quand
 
 - [x] la page montre les marécages, la plage et la mer, et au moins trois autres biomes, chacun à la taille du jeu
