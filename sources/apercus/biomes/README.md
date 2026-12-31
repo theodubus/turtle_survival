@@ -1,24 +1,20 @@
 # Les biomes, et les bouts d'une rivière
 
-Sixième version. En premier, ce que tu m'as demandé de refaire : le marécage, le cactus et la forêt. Ce que tu verras plus tard est plus bas, replié.
+Septième version. En premier, ce que tu m'as demandé de refaire, et des sables mouvants.
 
 ## 1. Le marécage
 
-![1. Le marécage, vu de haut : quatre façons d'y répartir l'eau](01-melanges.gif)
+![1. Le mélange 1, à la taille et à la vitesse du jeu : dans l'eau](01-promenade-1.gif)
 
-Chaque case montre plus de cinq écrans ; le cadre blanc en est un. Une seule carte décide de tout, de l'eau, de la mousse, de la vase et des arbres : d'une zone à l'autre, rien ne s'arrête d'un coup. Mon avis : **1**, où l'on sent qu'on change d'endroit.
+Oui, l'aperçu d'avant était accéléré, deux fois et demie, pour qu'un tour tienne dans un GIF. Ici, rien ne l'est.
 
-![1. Le mélange 1, à la taille du jeu](01-promenade.gif)
+![1. La suite : de l'eau à la terre](01-promenade-2.gif)
 
-D'une zone d'eau (1C) à une zone de terre (1A), et retour. Bowser va ici deux fois et demie plus vite que dans le jeu.
+Elle reprend où la première finit. Le passage (7), plus bas, était accéléré aussi : il ne l'est plus.
 
-![1. La vase, qui ne bouge plus : deux sortes d'empreintes](01-boue.gif)
+![1a. La vase, où la boule roule sans à-coups](01a-vase.gif)
 
-Plus d'éclaboussures, de bulles ni de sillon qui bouge : des pas, qui restent où ils sont. La boue ne monte plus que jusqu'où il s'enfonçait. Mon avis : **2**.
-
-![1a. La vase, avec les traces 2](01a-vase.gif)
-
-Une fois sorti, elle sèche et tombe en cinq secondes.
+Tu avais raison, c'était un défaut du roulement. Dans la vase, chaque pose de la boule restait affichée deux images de suite, et elle s'enfonçait d'un coup au bord. Elle tourne maintenant juste de ce qu'elle avance, et s'enfonce peu à peu.
 
 <details><summary>Ce que tu avais déjà vu : 1A en grand, et les joncs</summary>
 
@@ -38,51 +34,39 @@ Ils ne gênent personne et s'écartent au passage : le seul élément qui ne ser
 
 ## 2. Le désert
 
-![2. Le cactus : la piqûre de Bowser, et la chute des Mario](02-cactus.gif)
+![2. Le Mario piqué, allongé, puis sa fin : deux façons](02-fins.gif)
 
-Il reculait de 44 px, d'un saut de 20 px. Ta question : non, ses deux planches n'ont Mario allongé que de côté. La chute 2 se sert d'une pose que j'ai refaite : son dos quand il nage, raccourci, et le même à l'envers. Mon avis : **piqûre 1**, **chute 2**.
+Allongé vers le haut ou le bas, il a maintenant ses jambes entières et ses semelles : rien n'est plus raccourci. Mon avis : **1**, le nuage blanc se voit moins bien sur la neige.
 
-![2. Le Mario piqué disparaît : quatre façons](02-fins.gif)
+![2. Des sables mouvants, dans le désert](02-sables.gif)
 
-Celle que tu choisis servirait partout où un Mario disparaît. Mon avis : **1**, la plus claire en pleine mêlée ; **3** est la plus gaie.
+Ta question : oui, le désert. Il n'avait que le cactus, alors que les autres biomes ont un sol à eux ; et dans le marécage, la vase fait déjà ce travail. **1** : jusqu'au cou, il perd un point par seconde ; en marchant tout droit, il s'en sort. **2** : au milieu, il est avalé, perd un point et ressort plus loin ; au bord, on passe. Mon avis : **1**, un piège où attirer les Mario.
 
 ## 4. La forêt
 
-![4. La boule contre un arbre : quatre reculs](04-rebonds.gif)
+![4. La boule contre un arbre : deux reculs, et leur trace](04-rebonds.gif)
 
-Un premier arbre de face, un second de côté. Mon avis : **3**, la plus naturelle : la boule doit alors se faufiler. **4** la punit le plus. Je ferais pareil sur les rochers, qu'elle contourne aujourd'hui.
+Tu avais raison, ils se ressemblaient trop : je les ai écartés. Pointillés jaunes, son chemin ; orange, son recul ; croix, le choc. **1** la repousse loin du tronc et la freine. **2** (le 3 d'avant) la renvoie de biais, plus loin, et elle garde son élan. Mon avis : **2** en pleine course, **1** si tu veux une forêt où la boule est plus difficile.
 
-![4. Ce qui tombe d'un arbre, quand la boule y bute](04-surprises.gif)
+![4. Les fougères : quatre autres idées](04-fougeres.gif)
 
-La boule ne traverse plus l'arbre. Le Toad se décroche, rebondit deux fois, reste sonné un instant, puis s'enfuit. Les deux autres objets sont ceux du jeu ; le fantôme, lui, descend.
+Plus moyen de s'y cacher sans fin. **1** : il n'y est plus caché, mais les Mario y vont trois fois moins vite. **2** : ce sont elles qui cachent quelque chose, et la touffe remue. **3** : elles ne servent qu'une fois, puis refont leurs spores, en vingt secondes dans le jeu. **4** : une plante piranha y vit. Mon avis : **1**, la plus simple ; **4** garde la cachette que tu aimais.
 
-![4. Les fougères : quatre façons de ne pas s'y cacher sans fin](04-limite-fougeres.gif)
+![4. Le tuyau 2 : il rentre dans le sol, puis revient](04-tuyau.gif)
 
-Tu as raison, et c'est même pire : le score monte de 5 points par seconde, se cacher rapporterait. Mon avis : **1**, qui se voit sans rien expliquer ; elles se relèvent au bout de vingt secondes. **3** s'y ajoute bien : il faut semer les Mario avant d'entrer.
+Il revenait bien, mais à la toute fin du GIF, une seconde et demie : on ne le voyait pas. Ici, il revient au bout de quatre secondes, vingt dans le jeu ; la terre tremble juste avant.
 
-![4. Les tuyaux : deux façons de ne pas y fuir sans fin](04-limite-tuyaux.gif)
+![4. Le tuyau redessiné, deux fois plus grand : quatre décors](04-tuyau-decor.gif)
 
-Mon avis : **2**, plus d'aller-retour possible ; il ressort au bout de vingt secondes, cinq ici. Avec 1, les Mario sortent juste derrière lui, mais l'aller-retour reste possible.
+Les boules de mousse sont parties ; le tuyau a des reflets, un rebord épais et un vrai fond. Mon avis : **3** dans la forêt ; **1** irait partout.
 
-<details><summary>Ce que tu avais déjà vu : les fougères, le tuyau et les arbres, à pied, en boule, au feu et avec les Mario</summary>
-
-**4a. Les fougères**
-
-![4a. Les fougères](04a-fougeres.gif)
-
-Les Mario s'arrêtent où ils ont perdu Bowser, et cherchent, de la tête.
-
-**4b. Le tuyau**
-
-![4b. Le tuyau](04b-tuyaux.gif)
-
-Sous terre, il est à l'abri une demi-seconde.
+<details><summary>Ce que tu avais déjà vu : les arbres, à pied, en boule, au feu et avec les Mario</summary>
 
 **1c. Les arbres : arbre mort, palmier, sapin, grand arbre**
 
 ![1c. Les arbres : arbre mort, palmier, sapin, grand arbre](01c-arbres.gif)
 
-La même règle pour les quatre arbres, un par case. Brûlé, il ne revient pas.
+La même règle pour les quatre arbres. Le feu 1, que tu as choisi, attendra le souffle de feu ; tu reverras alors à quoi ressemble ce qui brûle.
 
 </details>
 
@@ -128,11 +112,7 @@ Le grand arbre (1c), et le ruisseau, qui suit la règle des rivières.
 
 </details>
 
-## Pas encore commenté : le feu, le rocher, le passage et les rivières
-
-![Les arbres et le feu : quatre règles possibles](arbres-feu.gif)
-
-Mon avis : **1**. La 3 est la plus spectaculaire, mais une forêt entière y passe. Le souffle de feu n'est toujours pas dans le jeu.
+## Pas encore commenté : le rocher, le passage et les rivières
 
 ![5a. Le rocher](05a-rocher.gif)
 
@@ -140,7 +120,7 @@ Le plus simple : il ne craint rien.
 
 ![7. D'un biome à l'autre : la prairie, le désert, la neige](07-passage.gif)
 
-Bowser va ici deux fois plus vite que dans le jeu, et chaque biome est bien plus petit qu'il ne le serait.
+À la vitesse du jeu ; chaque biome est bien plus petit qu'il ne le serait.
 
 ![8. Deux débuts de rivière : A, une source sous un rocher ; B, un petit lac](08-debuts.gif)
 
@@ -178,11 +158,10 @@ Comme un arbre, sauf qu'elle ne brûle pas.
 
 ## Déjà choisi
 
-Ces aperçus restent, hors de la page : [le désert 3A](02-desert.gif), [le cactus](02a-cactus.gif), [la glace, avec le demi-tour C](03a-glace.gif), [la prairie](05-prairie.gif).
+Ces aperçus restent, hors de la page : [le désert 3A](02-desert.gif), [le cactus, avec la piqûre 2](02a-cactus.gif), [la glace, avec le demi-tour C](03a-glace.gif), [ce qui tombe d'un arbre](04-surprises.gif), [la prairie](05-prairie.gif). Et le mélange 1, les traces 2, le tuyau 2 et le feu 1.
 
 ## À toi de choisir
 
-1. **Le marécage** : un mélange, 1 à 4 ; les traces, 1 ou 2.
-2. **Le cactus** : la piqûre, 1 ou 2 ; la chute, 1 ou 2 ; la fin, 1 à 4.
-3. **La forêt** : le recul de la boule, 1 à 4 ; ce qui tombe des arbres, un, deux ou les trois objets ; les fougères, 1 à 4, une ou plusieurs ; les tuyaux, 1 ou 2.
-4. Et, quand tu voudras : **la neige**, **l'allure de la forêt**, **le feu** (1 à 4), **le passage** (7), et **les rivières** : un début (8A ou 8B), une ou plusieurs fins (9 à 11), ou bien **12, elle ne finit jamais**.
+1. **Le désert** : la fin des Mario, 1 ou 2 ; les sables mouvants, 1, 2 ou aucun.
+2. **La forêt** : le recul de la boule, 1 ou 2 ; les fougères, 1 à 4 ; le décor du tuyau, 1 à 4.
+3. Et, quand tu voudras : **la neige**, **l'allure de la forêt**, **le rocher**, **le passage** (7), et **les rivières** : un début (8A ou 8B), une ou plusieurs fins (9 à 11), ou bien **12, elle ne finit jamais**.
