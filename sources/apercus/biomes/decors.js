@@ -220,29 +220,90 @@ export function grandArbre(graine, haut = 250, feuilles = FEUILLAGE) {
     }), haut * 0.33, haut * 0.085, haut * 0.09);
 }
 const FOUGERE = tons('#08241c', '#1d6a3e', '#2f9150', '#6cc86c');
-// Une touffe de fougères : des frondes en éventail, qui montent jusqu'au cou de Bowser. couchee : de 0 à 1, écrasée par la boule.
-export function fougere(graine, haut = 54, couchee = 0, teintes = FOUGERE) {
+// Une touffe de fougères : des frondes en éventail, qui montent jusqu'au cou de Bowser. couchee : de 0 à 1, écrasée par la boule ; spores : des grains dorés, prêts à s'envoler.
+export function fougere(graine, haut = 54, couchee = 0, { spores = false, teintes = FOUGERE } = {}) {
     const de = tirages(graine);
     const creux = tons(teintes.encre, teintes.encre, teintes.sombre, teintes.moyen);
-    return avec(tampon(haut * 2.6, haut * 1.7, haut * 1.3, haut * 1.45, de4(teintes), (ctx) => {
+    return avec(tampon(haut * 2.6, haut * 1.7, haut * 1.3, haut * 1.45, [...de4(teintes), ...(spores ? ['#fff2a0', '#e8b820', '#6a4a08'] : [])], (ctx) => {
         const fronde = (u, long, chute, t) => palme(ctx, u * haut * 0.12, 0, -Math.PI / 2 + u * (0.95 + 0.42 * couchee) + de(-0.08, 0.08), long * de(0.9, 1.06), chute, t);
         for (const u of [-0.75, 0.75, -0.3, 0.3]) fronde(u, haut * (1.02 - 0.42 * couchee), haut * 0.16, creux);
         for (const u of [-1.2, 1.2, -0.55, 0.55, 0]) fronde(u, haut * (0.95 - 0.2 * Math.abs(u) - 0.35 * couchee), haut * (0.3 + 0.1 * Math.abs(u)), teintes);
+        if (spores) for (const u of [-1.1, -0.55, 0, 0.55, 1.1]) for (const v of [0.5, 0.78]) { const a = -Math.PI / 2 + 0.95 * u; const [x, y] = [u * haut * 0.12 + Math.cos(a) * haut * 0.9 * v, Math.sin(a) * haut * 0.9 * v + haut * 0.32 * v * v]; rond(ctx, x, y, 3.6, 3.6, '#6a4a08'); rond(ctx, x, y, 2.6, 2.6, '#e8b820'); rond(ctx, x - 0.8, y - 0.8, 1.3, 1.3, '#fff2a0'); }
     }), haut * 0.62, haut * 0.16, 4);
 }
-// Un tuyau vert, comme chez Mario, que la mousse a pris : assez large pour Bowser, son bord à 40 px du sol.
-const VERT = tons('#0a2c10', '#1c7a2c', '#34ac3e', '#8ce45c');
-export function tuyau(graine, large = 74, haut = 40) {
+// Un tuyau vert, comme chez Mario : un cylindre luisant, un rebord épais, et le noir au fond ; assez large pour Bowser, son bord à 40 px du sol. deco : ce qui pousse dessus et autour, 'rien', 'herbe', 'lierre' ou 'champignons'.
+const VERT = { encre: '#062410', nuit: '#0c4a1e', sombre: '#157030', moyen: '#22a03c', vif: '#3cc64e', clair: '#86ec70', blanc: '#dcffc0' };
+const LIERRE = tons('#1a2c08', '#4a7a14', '#74a820', '#b4d84a');
+const BRINS = ['#12402c', '#2f8a4c', '#56b862'];
+const ROUGE = tons('#5a0c10', '#b81e1e', '#ea3a2e', '#ff8a70');
+const PIED = tons('#5a4630', '#c8a878', '#eed8a8', '#fff6dc');
+// Un champignon rouge à pois blancs.
+function champignon(ctx, de, x, y, taille) {
+    volume(ctx, boucle([[x - taille * 0.24, y], [x - taille * 0.2, y - taille * 0.55], [x + taille * 0.2, y - taille * 0.55], [x + taille * 0.26, y], [x, y + 2]]), PIED, { ombre: 3, eclat: 1, trait: 1.6 });
+    const chapeau = polygone([[x - taille * 0.62, y - taille * 0.42], ...Array.from({ length: 13 }, (_, k) => { const a = Math.PI + (k / 12) * Math.PI; return [x + taille * 0.62 * Math.cos(a), y - taille * 0.48 + taille * 0.62 * Math.sin(a)]; }), [x + taille * 0.62, y - taille * 0.42], [x, y - taille * 0.3]]);
+    volume(ctx, chapeau, ROUGE, { ombre: taille * 0.22, eclat: 2, trait: 1.8 });
+    for (const [dx, dy, r] of [[-0.3, -0.66, 0.13], [0.12, -0.84, 0.15], [0.36, -0.58, 0.11]]) rond(ctx, x + dx * taille, y + dy * taille, r * taille, r * taille * 0.9, '#ffffff');
+}
+export function tuyau(graine, deco = 'lierre', large = 74, haut = 40) {
     const de = tirages(graine);
     const l = large / 2;
-    return avec(tampon(large + 40, haut + 40, l + 20, haut + 20, [...de4(VERT, MOUSSE), '#04120a', '#0c2412'], (ctx) => {
-        const cylindre = (y, h, demi, plat) => { const c = new Path2D(); c.moveTo(-demi, y - h); c.lineTo(-demi, y); c.ellipse(0, y, demi, plat, 0, Math.PI, 0, true); c.lineTo(demi, y - h); c.ellipse(0, y - h, demi, plat, 0, 0, Math.PI, true); c.closePath(); return c; };
-        volume(ctx, cylindre(2, haut - 14, l - 6, 8), VERT, { ombre: 12, eclat: 3, trait: 2.4 });
-        volume(ctx, cylindre(-haut + 18, 16, l, 9), VERT, { ombre: 9, eclat: 3, trait: 2.4 });
-        for (const [x, y, h] of [[-l + 13, -haut + 7, 14], [-l + 16, -8, 12]]) { ctx.fillStyle = VERT.clair; ctx.fillRect(x, y, 5, h); }
-        rond(ctx, 0, -haut + 2, l, 10, VERT.encre); rond(ctx, 0, -haut + 2, l - 2.4, 8.4, VERT.clair); rond(ctx, 0, -haut + 3, l - 7, 6.4, '#04120a'); rond(ctx, 0, -haut + 5, l - 12, 4, '#0c2412');
-        for (const [x, y, rx, ry] of [[-l * 0.62, 3, 15, 6], [l * 0.5, 5, 19, 6], [l * 0.75, -haut + 16, 9, 6]]) volume(ctx, galet(de, x, y, rx, ry), MOUSSE, { ombre: 3, eclat: 2, trait: 1.6 });
-    }), large * 0.58, 11, 8);
+    const [corps, rebord] = [l - 6, 17]; // la demi-largeur du cylindre, et la hauteur du rebord
+    const plus = { lierre: Object.values(LIERRE), champignons: [...Object.values(ROUGE), ...Object.values(PIED), '#ffffff'] }[deco] ?? [];
+    return avec(tampon(large + 60, haut + 44, l + 30, haut + 22, [...Object.values(VERT), '#04120a', ...BRINS, ...plus], (ctx) => {
+        // la lumière sur un cylindre : des bandes tout du long, claires à gauche, sombres à droite, un reflet au bord
+        const BANDES = [[0, VERT.sombre], [0.06, VERT.moyen], [0.13, VERT.vif], [0.19, VERT.clair], [0.235, VERT.blanc], [0.275, VERT.clair], [0.33, VERT.vif], [0.4, VERT.moyen], [0.66, VERT.sombre], [0.86, VERT.nuit], [0.955, VERT.sombre]];
+        const cylindre = (y, h, demi, plat) => {
+            const c = new Path2D(); c.moveTo(-demi, y - h); c.lineTo(-demi, y); c.ellipse(0, y, demi, plat, 0, Math.PI, 0, true); c.lineTo(demi, y - h); c.ellipse(0, y - h, demi, plat, 0, 0, Math.PI, true); c.closePath();
+            ctx.strokeStyle = VERT.encre; ctx.lineWidth = 4.8; ctx.lineJoin = 'round'; ctx.stroke(c);
+            ctx.save(); ctx.clip(c);
+            BANDES.forEach(([de1, teinte], k) => { ctx.fillStyle = teinte; ctx.fillRect(-demi + 2 * demi * de1, y - h - plat, 2 * demi * ((BANDES[k + 1]?.[0] ?? 1) - de1) + 0.5, h + 2 * plat + 2); });
+            ctx.restore();
+        };
+        const dansLeBas = () => { const c = new Path2D(); c.moveTo(-corps, -haut); c.lineTo(-corps, 1); c.ellipse(0, 1, corps, 8, 0, Math.PI, 0, true); c.lineTo(corps, -haut); c.closePath(); return c; };
+        cylindre(1, haut - 14, corps, 8);
+        ctx.save(); ctx.clip(dansLeBas()); // l'ombre du rebord sur le corps
+        ctx.fillStyle = VERT.encre; ctx.beginPath(); ctx.ellipse(0, -haut + rebord + 5, corps + 2, 9, 0, 0, TOUR); ctx.fill();
+        ctx.restore();
+        cylindre(-haut + rebord, rebord - 2, l, 9);
+        // le dessus : l'épaisseur du rebord, la paroi du fond, puis le noir
+        const haute = -haut + 2;
+        rond(ctx, 0, haute, l + 2.2, 11.4, VERT.encre); rond(ctx, 0, haute, l, 9.4, VERT.vif);
+        ctx.save(); ctx.beginPath(); ctx.ellipse(0, haute, l, 9.4, 0, 0, TOUR); ctx.clip(); rond(ctx, -l * 0.5, haute - 3, l * 0.5, 7, VERT.clair); rond(ctx, l * 0.75, haute + 4, l * 0.5, 7, VERT.moyen); ctx.restore();
+        rond(ctx, 0, haute + 0.4, l - 5.4, 7.2, VERT.encre); rond(ctx, 0, haute + 0.8, l - 7, 6, VERT.nuit); rond(ctx, 0, haute + 3, l - 9, 4.6, '#04120a');
+        const herbe = (points) => { for (const [x, y, s] of points) BRINS.forEach((teinte, n) => touffe(ctx, de, x + de(-1, 1), y - n, s * (1.1 - 0.2 * n), teinte, { brins: 9 - 2 * n, ouvre: 1.35 - 0.12 * n })); };
+        if (deco === 'lierre') {
+            const feuille = (x, y, s, a) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); volume(ctx, boucle([[0, s * 0.95], [-s * 0.62, s * 0.2], [-s * 0.9, -s * 0.5], [-s * 0.35, -s * 0.62], [0, -s * 0.3], [s * 0.35, -s * 0.62], [s * 0.9, -s * 0.5], [s * 0.62, s * 0.2]]), LIERRE, { ombre: s * 0.4, eclat: s * 0.3, trait: 1.3 }); ctx.restore(); };
+            const tiges = [[[-l - 7, 7], [-l * 0.72, -4], [-l * 0.86, -16], [-l * 0.5, -haut + 11], [-l * 0.62, -haut - 1]], [[l * 0.96, 7], [l * 0.62, 0], [l * 0.78, -12], [l * 0.98, -haut + 18], [l * 0.74, -haut + 8]]];
+            for (const points of tiges) { trait(ctx, points, 3.6, LIERRE.encre); trait(ctx, points, 1.6, LIERRE.moyen); }
+            for (const points of tiges) points.slice(0, -1).forEach(([x, y], k) => { const [qx, qy] = points[k + 1]; for (const u of [0.2, 0.7]) feuille(x + (qx - x) * u + (u < 0.5 ? -4 : 4), y + (qy - y) * u, de(4.6, 6), de(-0.7, 0.7)); });
+            herbe([[-l * 0.95, 9, 9], [l * 1.02, 9, 10]]);
+        }
+        if (deco === 'champignons') { herbe([[-l * 0.98, 9, 10], [l * 1.05, 8, 9]]); champignon(ctx, de, -l * 0.66, 12, 18); champignon(ctx, de, -l * 1.08, 11, 12); champignon(ctx, de, l * 0.86, 13, 14); }
+        if (deco === 'herbe') herbe([[-l * 1.04, 7, 11], [-l * 0.78, 11, 13], [-l * 0.36, 13, 9], [l * 0.1, 14, 8], [l * 0.55, 12, 11], [l * 0.9, 9, 14], [l * 1.12, 6, 9]]);
+    }), large * 0.6, 12, 9);
+}
+// Une plante piranha : une tête rouge à pois blancs, une grande gueule, une tige et deux feuilles ; tournée vers la gauche. ouverte : 0 ou 1.
+export function piranha(ouverte, haut = 74) {
+    const [cx, cy, R] = [-3, -haut + 22, 20];
+    const TIGE = tons('#06280e', '#1c7a2c', '#34ac3e', '#8ce45c');
+    return avec(tampon(90, haut + 24, 48, haut + 12, [...de4(ROUGE, TIGE), '#ffffff', '#d8d8e0', '#1c0408'], (ctx) => {
+        tube(ctx, [[2, 4], [5, -haut * 0.2], [3, -haut * 0.4], [1, -haut + 34]], 8, TIGE, { bouts: false });
+        for (const c of [-1, 1]) volume(ctx, boucle([[c * 3, 0], [c * 13, -17], [c * 27, -20], [c * 24, -7], [c * 12, 2]]), TIGE, { ombre: 4, eclat: 2, trait: 1.8 });
+        const angle = 0.12 + 0.62 * ouverte; // la moitié de l'ouverture de sa gueule
+        const vers = Math.PI; // elle mord à gauche
+        const tete = new Path2D(); tete.moveTo(cx + 5, cy); tete.arc(cx, cy, R, vers + angle, vers - angle + TOUR); tete.closePath();
+        ctx.save();
+        if (ouverte) rond(ctx, cx - 2, cy, R * 0.8, R * 0.62, '#1c0408');
+        volume(ctx, tete, ROUGE, { ombre: 7, eclat: 3, trait: 2.2 });
+        for (const [x, y, r] of [[5, -11, 4.4], [13, 1, 4], [4, 11, 4], [-7, -14, 2.6]]) rond(ctx, cx + x, cy + y, r, r * 0.9, '#ffffff');
+        for (const c of [-1, 1]) { // les deux lèvres, et leurs dents
+            const a = vers + c * angle;
+            const [bx, by] = [cx + (R + 2) * Math.cos(a), cy + (R + 2) * Math.sin(a)];
+            if (ouverte) for (const u of [0.45, 0.7, 0.93]) { const [x, y] = [cx + 4 + (bx - cx - 4) * u, cy + (by - cy) * u]; const forme = polygone([[x - 3.4, y], [x + 3.4, y], [x - 1, y + c * 7]]); ctx.fillStyle = '#ffffff'; ctx.fill(forme); }
+            trait(ctx, [[cx + 4, cy], [bx, by]], 7.4, ROUGE.encre); trait(ctx, [[cx + 4, cy], [bx, by]], 4.4, '#ffffff');
+        }
+        ctx.restore();
+    }), 24, 8, 4);
 }
 // Un feuillage seul, vu d'au-dessus : celui d'un arbre plus haut que l'écran.
 export function feuillage(graine, large = 210, feuilles = FEUILLAGE) {

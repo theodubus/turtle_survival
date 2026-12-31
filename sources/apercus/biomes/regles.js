@@ -5,30 +5,31 @@ import { dessinerSouffles, gueuleDe, hasard, momentDuSouffle } from '../../../fl
 import { ROULE, VERS } from '../eau/scenes.js';
 import { TOUR, bruit, enMemoire, pastille, pinceauDe, poserTampon, reste, rvb, toile } from './dessin.js';
 
-// bloque : on le contourne ; casse : la boule à pics le brise ; brule : le feu le consume ; pique : qui le touche s'y pique, Bowser y perd un point, puis un autre à chaque seconde, comme au contact d'un ennemi, et un Mario y disparaît. allure : la part de sa vitesse qu'on y garde ; enfonce : de combien on y entre, px ; prise : le temps d'y changer de vitesse, s.
-// renvoie : la boule à pics y rebondit ; touffu : on y passe, et qui y est ne se voit plus : les Mario y perdent Bowser ; tuyau : Bowser y entre, et ressort par l'autre.
-// La glace a deux prises, celle de qui marche et celle de la boule : celles que l'humain a choisies (D-0230).
+// bloque : on le contourne ; casse : la boule à pics le brise ; brule : le feu le consume ; pique : qui le touche s'y pique, Bowser y perd un point, puis un autre à chaque seconde, comme au contact d'un ennemi, et un Mario y disparaît ; recul, piqué, Bowser recule : { force, px par seconde ; duree, ms ; saut, px }.
+// allure : la part de sa vitesse qu'on y garde ; enfonce : de combien on y entre, px ; prise : le temps d'y changer de vitesse, s, et enBoule, celui de la boule.
+// renvoie : la boule à pics y rebondit, { part : de sa vitesse, ce qu'elle en garde ; ricoche : comme une bille, de biais si elle l'a touché de biais, sinon tout droit en arrière du tronc ; duree, ms ; relance : le temps de reprendre son élan, ms }.
+// tuyau : Bowser y entre, et ressort par l'autre ; puis les deux disparaissent dans le sol, `rentre` ms : vingt secondes dans le jeu, bien moins ici.
+// Ce que l'humain a choisi y est : la vase 1, le cactus 3 et sa piqûre 2, la glace C, le feu 1, le tuyau 2 (D-0229, D-0230, D-0231).
 export const REGLES = {
     rocher: { bloque: true },
-    arbre: { bloque: true, brule: true, renvoie: { part: 0.62, glisse: 0.3, duree: 300 } },
-    cactus: { bloque: true, casse: true, brule: true, pique: true },
+    arbre: { bloque: true, brule: true, renvoie: { part: 0.6, duree: 320, relance: 300 } },
+    cactus: { bloque: true, casse: true, brule: true, pique: true, recul: { force: 105, duree: 220, saut: 5 } },
     tombe: { bloque: true, casse: true },
     joncs: { brule: true },
-    fougere: { brule: true, feu: 'gagne', touffu: true },
-    tuyau: { bloque: true, tuyau: true },
+    fougere: {},
+    tuyau: { bloque: true, tuyau: true, rentre: 3600 },
     vase: { allure: 0.5, enfonce: 13 },
     glace: { prise: 2.4, enBoule: 0.8 },
+    sables: { allure: 0.75, enlise: true },
 };
-// Les variantes (effets.js) en changent un ou plusieurs réglages, par `regles` : renvoie, { part : de sa vitesse vers l'arbre, ce que la boule en rend ; glisse : ce qu'elle garde le long ; duree, ms ; saut, px ; relance : le temps de reprendre son élan, ms } ;
-// feu, ce qu'il en reste ('cendre', 'tronc' ou 'gagne', qui passe aux voisins) ; cachette, les Mario perdent Bowser de vue derrière lui ; recul, piqué, Bowser recule : { force, px par seconde ; duree, ms ; saut, px }.
-// Ce qui empêche de se cacher sans fin. Des fougères : use, le temps qu'une touffe tient sous lui avant de se coucher, ms ; fouille, celui que les Mario attendent avant d'y entrer le chercher, ms ; pres, la distance d'où un Mario le voit y entrer, et ne le perd pas, px. Des tuyaux : suivent, les Mario le prennent après lui ; rentre, il disparaît dans le sol après un passage, tant de ms.
+// Les variantes (effets.js) en changent un ou plusieurs réglages, par `regles`. Un arbre : cachette, les Mario perdent Bowser de vue derrière lui.
+// Un fourré de fougères : freine, la part de leur vitesse que les Mario y gardent ; spores, le temps qu'il met à en refaire, ms, une fois que Bowser y est entré et les a soulevées ; piranha, le temps que Bowser y reste caché avant qu'elle le morde, ms.
+// Des sables mouvants : enlise, on s'y enfonce peu à peu ; tourbillon, ils tirent vers leur milieu, qui avale.
 export const VITESSES = { bowser: 75, boule: 210, mario: 64, toad: 60 }; // px par seconde : Bowser, la boule et Toad, que l'on mange, comme dans le jeu, sur un ordinateur ; Mario comme dans les aperçus de l'eau
 const CORPS = { bowser: 17, boule: 22, mario: 10, toad: 9, etoile: 9, fantome: 9 }; // px
 export const VIE = { max: 10, debut: 7, repas: 3 }; // ses points de vie, comme dans le jeu ; celle d'un aperçu commence entamée
 export const PLAT = 0.6;
 export const COMBUSTION = 1600; // ms : le temps que met un élément à brûler
-const GAGNE = 700;             // ms : celui que met le feu à passer au voisin
-const VOISIN = 150;            // px
 const SECOUSSE = 700;   // ms
 const SONNE = 620;      // ms : le temps qu'il reste sonné, une fois au sol
 export const ECLATS = 720;      // ms : celui que ses morceaux mettent à retomber
@@ -62,56 +63,68 @@ export function pousser(g, [vx, vy], sol, elements, ms, touche = () => {}, regle
     }
 }
 
-// Joue une petite scène : les éléments, { genre, vue, x, y, rayon } ; solEn(x, y), le genre du sol ; et chacun, { qui, forme, depart, chemin }, chemin : des points où aller, [x, y], { vers: direction, ms }, { attend: ms }, { devient: forme } et { souffle: direction }, où il s'arrête cracher ; suit : le rang de celui qu'il poursuit, ecart, où il vise à côté de lui, et mord, s'il lui fait mal en le touchant ;
-// dans : le rang de l'arbre où il se cache. regles : celles d'une variante. Rend une image tous les `pas` ms.
-export function jouer({ elements = [], solEn = () => null, acteurs, duree, pas = 80, regles = REGLES }) {
+// Joue une petite scène : les éléments, { genre, vue, x, y, rayon } ; massifs : les fourrés, { x, y, rx, ry } ; solEn(x, y), le genre du sol, et solEn.loin(x, y), à combien de px de son bord on est ; et chacun, { qui, forme, depart, chemin }, chemin : des points où aller, [x, y], { vers: direction, ms }, { attend: ms }, { devient: forme } et { souffle: direction }, où il s'arrête cracher ; suit : le rang de celui qu'il poursuit, ecart, où il vise à côté de lui, et mord, s'il lui fait mal en le touchant ;
+// dans : le rang de l'arbre où il se cache ; tapi : il attend dans les fougères que Bowser passe. regles : celles d'une variante. Rend une image tous les `pas` ms.
+export function jouer({ elements = [], massifs = [], solEn = () => null, acteurs, duree, pas = 80, regles = REGLES }) {
     const choses = elements.map((e) => ({ ...e, regle: regles[e.genre] }));
-    const gens = acteurs.map((a) => ({ depart: a.dans === undefined ? 0 : Infinity, etape: 1, vx: 0, vy: 0, cap: 'd', marche: 0, coup: -1e9, coups: [], repas: [], ...a, forme: a.forme ?? a.qui, x: a.chemin[0][0], y: a.chemin[0][1] }));
+    const fourres = massifs.map((m) => ({ ...m, cache: 0 }));
+    const gens = acteurs.map((a) => ({ depart: a.dans === undefined && !a.tapi ? 0 : Infinity, etape: 1, vx: 0, vy: 0, cap: 'd', marche: 0, coup: -1e9, coups: [], repas: [], profond: 0, ...a, forme: a.forme ?? a.qui, x: a.chemin[0][0], y: a.chemin[0][1] }));
     const images = [];
+    const monde = { gens, choses, fourres, solEn, regles };
     for (let t = 0; t < duree; t += PAS) {
         const depuis = (quand) => (quand === undefined ? undefined : t - quand);
-        if (t % pas === 0) images.push({ t, choses: choses.map(({ feu, brise, vers, secoue, plie, use = 0, rentre, regle }) => ({ feu: depuis(feu), brise: depuis(brise), secoue: depuis(secoue), plie: depuis(plie), use: regle.use ? use / regle.use : 0, rentre: depuis(rentre), revient: regle.rentre, vers, tronc: regle.feu === 'tronc' })), gens: gens.map((g) => ({ ...g, vu: t >= g.depart, mort: depuis(g.mort), coups: g.coups.map(depuis), repas: g.repas.map(depuis) })) });
+        if (t % pas === 0) images.push({ t, choses: choses.map(({ feu, brise, vers, secoue, plie, rentre, regle }) => ({ feu: depuis(feu), brise: depuis(brise), secoue: depuis(secoue), plie: depuis(plie), rentre: depuis(rentre), revient: regle.rentre, vers })), fourres: fourres.map((m) => ({ ...m, spores: depuis(m.spores), mord: depuis(m.mord) })), gens: gens.map((g) => ({ ...g, vu: t >= g.depart, mort: depuis(g.mort), etourdi: depuis(g.etourdi), coups: g.coups.map(depuis), repas: g.repas.map(depuis) })) });
         choses.forEach((e, k) => {
             if (e.secoue === t - PAS) for (const g of gens) if (g.dans === k && g.depart === Infinity) { g.depart = t; g.tombe = { debut: t + RETARD, x: e.x + e.vers * 40, y: e.y + 12, vers: e.vers }; } // ce qui s'y cachait en tombe
-            if (e.regle.use) { if (gens.some((g) => g.qui === 'bowser' && ((g.x - e.x) / 60) ** 2 + ((g.y + 14 - e.y) / 40) ** 2 < 1)) { e.use = (e.use ?? 0) + PAS; e.quitte = t; } else if (e.use && t - e.quitte > REPOUSSE) e.use = 0; }
-            if (e.rentre !== undefined) { e.parti = t - e.rentre > 300 && t - e.rentre < e.regle.rentre; if (t - e.rentre >= e.regle.rentre + SORTIE) e.rentre = undefined; }
-            if (e.feu === undefined) return;
-            if (t - e.feu >= COMBUSTION && e.regle.feu !== 'tronc') e.parti = true;
-            if (e.regle.feu === 'gagne' && t - e.feu >= GAGNE) for (const v of choses) if (v.regle.brule && v.feu === undefined && !v.parti && Math.hypot(v.x - e.x, v.y - e.y) < VOISIN) v.feu = t;
+            if (e.rentre !== undefined) { e.parti = t - e.rentre > SOUS_TERRE.descend && t - e.rentre < e.regle.rentre; if (t - e.rentre >= e.regle.rentre + SOUS_TERRE.remonte) e.rentre = undefined; }
+            if (e.feu !== undefined && t - e.feu >= COMBUSTION) e.parti = true;
         });
-        for (const g of gens) if (g.qui === 'bowser') g.cache = cachePar(g, choses);
-        for (const g of gens) if (t >= g.depart && g.mort === undefined) vivre(g, t, { gens, choses, solEn, regles });
+        for (const m of fourres) vivreFourre(m, t, monde);
+        for (const g of gens) {
+            if (g.qui === 'bowser') g.cache = cachePar(g, monde);
+            if (g.tapi && g.depart === Infinity && t % 1200 === 0) { const e = choses.filter((c) => c.genre === 'fougere').reduce((a, c) => (Math.hypot(c.x - g.x, c.y - g.y) < Math.hypot(a.x - g.x, a.y - g.y) ? c : a)); [e.secoue, e.vers] = [t, 1]; } // la touffe où il est remue
+            if (g.tapi && g.depart === Infinity && gens.some((lui) => lui.qui === 'bowser' && Math.hypot(lui.x - g.x, (lui.y - g.y) / PLAT) < 66)) { g.depart = t; g.bond = t; } // il en sort d'un bond
+        }
+        for (const g of gens) if (t >= g.depart && g.mort === undefined) vivre(g, t, monde);
     }
     return images;
 }
 const blesser = (g, t) => { if (g.qui !== 'bowser' || g.forme === 'boule' || t - g.coup < REPIT) return false; g.coup = t; g.coups.push(t); return true; };
 // Renvoyé, il ne se dirige plus : `duree` ms, de moins en moins vite ; haut : de combien il décolle, px.
 const lancer = (g, t, [vx, vy], duree, haut = 0) => { g.sol = null; g.elan = { debut: t, duree, vx, vy, haut, versX: vx, versY: vy }; };
-// Ce qui le cache aux Mario : un arbre devant lui, un tuyau, ou des touffes tout autour, tant qu'elles tiennent debout.
-const dansLaTouffe = (g, e) => ((g.x - e.x) / 42) ** 2 + ((g.y + 6 - e.y) / 26) ** 2 < 1;
-const cachePar = (g, choses) => Boolean(g.passe) || choses.some((e) => e.regle.cachette && !e.parti && Math.abs(g.x - e.x) < 44 && g.y < e.y + 2 && g.y > e.y - 92)
-    || choses.filter((e) => e.regle.touffu && !e.parti && (e.feu ?? 0) === 0 && !((e.use ?? 0) >= e.regle.use) && dansLaTouffe(g, e)).length >= 2;
-const REPOUSSE = 9000; // ms : une touffe quittée se redresse, plus vite ici que dans le jeu
-const SORTIE = 500; // ms : un tuyau rentré ressort du sol
-// Un Mario qui suit Bowser : où il va. Il le perd de vue s'il se cache, et cherche là où il l'a vu pour la dernière fois.
-function suivre(g, t, { gens, choses, regles }) {
-    const lui = gens[g.suit];
-    const loin = Math.hypot(lui.x - g.x, (lui.y - g.y) / PLAT);
-    const { fouille, pres = 0 } = regles.fougere;
-    if (lui.passe && lui.passe.de.regle.suivent) g.vise ??= lui.passe.de; // il l'a vu y entrer
-    if (g.vise) return [g.vise.x, g.vise.y];
-    if (g.mord && loin < 27 && !lui.passe && blesser(lui, t)) g.mort = t; // comme dans le jeu : au contact, Bowser perd un point, et le Mario disparaît
-    if (!lui.cache) g.perdu = g.tient = undefined;
-    else if (!g.perdu && !g.tient) { if (!lui.passe && loin < pres) g.tient = true; else [g.perdu, g.depuis] = [[lui.x, lui.y], t]; }
-    if (g.perdu && fouille && !lui.passe && t - g.depuis > fouille) {
-        if (loin < 34) { g.perdu = undefined; g.tient = true; } else { // il entre dans le fourré, d'un endroit à l'autre
-            const touffes = choses.filter((e) => e.regle.touffu);
-            const e = touffes[Math.floor(hasard(33 + gens.indexOf(g), Math.floor((t - g.depuis) / 1100)) * touffes.length)];
-            g.fouille = true;
-            return [e.x, e.y];
+// Ce qui le cache aux Mario : un arbre devant lui, un tuyau, ou un fourré où une plante guette, tant qu'elle n'a pas mordu.
+const dansLeFourre = (g, m) => ((g.x - m.x) / m.rx) ** 2 + ((g.y - m.y) / m.ry) ** 2 < 1;
+const cachePar = (g, { choses, fourres, regles }) => Boolean(g.passe) || choses.some((e) => e.regle.cachette && !e.parti && Math.abs(g.x - e.x) < 44 && g.y < e.y + 2 && g.y > e.y - 92)
+    || Boolean(regles.fougere.piranha) && fourres.some((m) => m.mord === undefined && dansLeFourre(g, m));
+// Le temps d'un tuyau qui descend dans le sol, puis qui en ressort, ms.
+const SOUS_TERRE = { tremble: 260, descend: 860, annonce: 700, remonte: 640 };
+const SPORES = 2600;   // ms : un nuage de spores, et un Mario étourdi
+const PIRANHA = { annonce: 700, monte: 240, reste: 1100 }; // ms : elle remue avant de mordre, se dresse, puis rentre
+// Ce qu'un fourré fait de lui-même.
+function vivreFourre(m, t, { gens, choses, regles: { fougere: { spores, piranha } } }) {
+    const lui = gens.find((g) => g.qui === 'bowser' && t >= g.depart);
+    const la = lui && !lui.passe && dansLeFourre(lui, m);
+    if (spores) {
+        if (m.spores !== undefined && t - m.spores >= spores) m.spores = undefined;
+        if (la && m.spores === undefined) m.spores = t;
+        if (m.spores !== undefined && t - m.spores < SPORES - 400) for (const g of gens) if (g.qui === 'mario' && g.etourdi === undefined && t >= g.depart && ((g.x - m.x) / (m.rx + 24)) ** 2 + ((g.y - m.y) / (m.ry + 22)) ** 2 < 1) g.etourdi = t;
+    }
+    if (piranha) {
+        if (m.mord !== undefined && t - m.mord > PIRANHA.monte + PIRANHA.reste + 600) { m.mord = undefined; m.cache = 0; }
+        m.cache = la && m.mord === undefined ? m.cache + PAS : 0;
+        if (m.cache > piranha - PIRANHA.annonce) { const e = choses.filter((c) => c.genre === 'fougere').reduce((a, c) => (Math.hypot(c.x - lui.x - 44, c.y - lui.y) < Math.hypot(a.x - lui.x - 44, a.y - lui.y) ? c : a)); if (m.cache % 700 < 2 * PAS || e.secoue === undefined) [e.secoue, e.vers] = [t, 1]; }
+        if (m.cache >= piranha) {
+            Object.assign(m, { mord: t, plante: [lui.x + 46, lui.y + 3] });
+            if (blesser(lui, t + PIRANHA.monte)) { lancer(lui, t + PIRANHA.monte, [-150, 0], 260, 8); lui.etape++; lui.arrete = true; }
         }
     }
-    g.fouille = false;
+}
+// Un Mario qui suit Bowser : où il va. Il le perd de vue s'il se cache, et cherche là où il l'a vu pour la dernière fois.
+function suivre(g, t, { gens }) {
+    const lui = gens[g.suit];
+    const loin = Math.hypot(lui.x - g.x, (lui.y - g.y) / PLAT);
+    if (g.mord && loin < 27 && !lui.passe && blesser(lui, t)) g.mort = t; // comme dans le jeu : au contact, Bowser perd un point, et le Mario disparaît
+    if (!lui.cache) g.perdu = undefined; else if (!g.perdu) g.perdu = [lui.x, lui.y];
     if (g.mord && !g.perdu && loin < 70) return [lui.x, lui.y];
     const [[x, y], large] = [g.perdu ?? [lui.x, lui.y], g.perdu ? 1.9 : 1];
     return [x + (g.ecart?.[0] ?? 0) * large, y + (g.ecart?.[1] ?? 0) * large];
@@ -134,7 +147,7 @@ function hauteurDeChute(ms) {
 // Le passage d'un tuyau, ms : il saute sur le bord, y descend, n'est plus là, remonte dans l'autre, et en descend d'un saut.
 export const TUYAU = { bord: 280, dedans: 600, sort: 1200, dehors: 1520, fini: 1800, haut: 40 };
 function vivre(g, t, monde) {
-    const { gens, choses, solEn, regles } = monde;
+    const { gens, choses, fourres, solEn, regles } = monde;
     if (g.passe) {
         const { debut, de, a, d } = g.passe;
         const ms = t - debut;
@@ -146,11 +159,11 @@ function vivre(g, t, monde) {
         g.haut = monte(Math.max(0, u));
         g.dansTuyau = ms < TUYAU.bord ? 0 : ms < TUYAU.dedans ? (ms - TUYAU.bord) / (TUYAU.dedans - TUYAU.bord) : ms < TUYAU.sort ? 1 : ms < TUYAU.dehors ? 1 - (ms - TUYAU.sort) / (TUYAU.dehors - TUYAU.sort) : 0;
         g.tuyau = [ou.x, ou.y];
-        if (ms >= TUYAU.sort) g.cap = 'd';
-        if (ms >= TUYAU.fini) { g.passe = g.tuyau = g.vise = undefined; g.haut = 0; g.dansTuyau = 0; g.etape++; if (de.regle.rentre && g.qui === 'bowser') de.rentre = a.rentre = t; }
+        if (ms >= TUYAU.sort) g.cap = 'b';
+        if (ms >= TUYAU.fini) { g.passe = g.tuyau = undefined; g.haut = 0; g.dansTuyau = 0; g.etape++; de.rentre = a.rentre = t; }
         return;
     }
-    if (g.elan) {
+    if (g.elan && t >= g.elan.debut) {
         const u = (t - g.elan.debut) / g.elan.duree;
         const part = 1.6 * (1 - u);
         g.haut = 4 * g.elan.haut * u * (1 - u);
@@ -159,6 +172,15 @@ function vivre(g, t, monde) {
         if (u < 1) { g.x += (g.elan.vx * part * PAS) / 1000; g.y += (g.elan.vy * part * PAS) / 1000; return; }
         g.elan = undefined;
         g.haut = 0;
+    }
+    if (g.avale !== undefined) { // au fond du tourbillon : un instant sous le sable, puis il est recraché vers où il allait
+        if (t - g.avale < ENGLOUTI) return;
+        const but = g.chemin.slice(g.etape).find((b) => Array.isArray(b)) ?? [g.x + 100, g.y];
+        const loin = Math.hypot(but[0] - g.x, but[1] - g.y);
+        g.avale = undefined;
+        g.profond = 0;
+        lancer(g, t, [(250 * (but[0] - g.x)) / loin, (250 * (but[1] - g.y)) / loin], 620, 58);
+        return;
     }
     if (g.tombe) { // d'un arbre : il touche le sol, reste un instant sonné, puis s'en va
         const ms = t - g.tombe.debut;
@@ -170,7 +192,8 @@ function vivre(g, t, monde) {
         if (ms >= AU_SOL + SONNE && g.chemin.length > 1) { g.tombe = undefined; g.haut = 0; }
         return;
     }
-    if (g.qui === 'bowser') for (const eux of gens) if (eux.dans !== undefined && t >= eux.depart && (!eux.tombe || t - eux.tombe.debut > 900) && eux.mort === undefined && Math.hypot(eux.x - g.x, (eux.y - g.y) / PLAT) < 34) { eux.mort = t; if (eux.qui === 'toad') g.repas.push(t); if (eux.qui === 'etoile') g.forme = 'boule'; } // un Toad se mange, l'étoile donne la boule
+    if (g.etourdi !== undefined) { if (t - g.etourdi < SPORES) { g.arrete = true; g.marche += PAS; return; } g.etourdi = undefined; }
+    if (g.qui === 'bowser') for (const eux of gens) if ((eux.dans !== undefined || (eux.tapi && t - eux.bond > 420)) && eux.qui !== 'mario' && t >= eux.depart && (!eux.tombe || t - eux.tombe.debut > 900) && eux.mort === undefined && Math.hypot(eux.x - g.x, (eux.y - g.y) / PLAT) < 34) { eux.mort = t; if (eux.qui === 'toad') g.repas.push(t); if (eux.qui === 'etoile') g.forme = 'boule'; } // un Toad se mange, l'étoile donne la boule
     let but = g.chemin[g.etape];
     if (g.suit !== undefined) but = suivre(g, t, monde);
     g.arrete = false;
@@ -184,31 +207,34 @@ function vivre(g, t, monde) {
     }
     const compter = (ms) => { g.reste = (g.reste ?? ms) - PAS; if (g.reste <= 0) { g.reste = undefined; g.etape++; } };
     if (but.devient) { g.forme = but.devient; g.etape++; return; } // l'étoile a fini son effet
-    if (but.attend) { g.arrete = true; g.marche += PAS; compter(but.attend); return; }
+    if (but.attend) { g.arrete = true; g.marche += PAS; compter(but.attend); if (!regles[g.sol]?.enlise) return; } // dans le sable, il s'enfonce sans bouger
     if (but.vers) compter(but.ms); // il va d'un côté, un temps, comme on tient une touche
     if (but.vers && g.touche && but.vers !== g.touche) g.tourne = g.x; // là où la touche a changé
     g.touche = but.vers;
-    const [dx, dy] = but.vers ? VERS[but.vers].map((v) => v * 100) : [but[0] - g.x, but[1] - g.y];
-    const loin = Math.hypot(dx, dy);
-    if (g.suit === undefined && loin < 4) { g.etape++; return; }
-    if (g.suit !== undefined && !g.vise && loin < (g.fouille ? 12 : g.perdu ? 6 : g.mord ? 24 : 40)) { g.arrete = true; g.marche += PAS; return; }
-    const vite = VITESSES[g.forme] * (g.relance ? Math.min(1, 0.1 + (t - g.relance.debut) / g.relance.duree) : 1); // après un choc, il reprend son élan
+    const [dx, dy] = but.attend ? [0, 0] : but.vers ? VERS[but.vers].map((v) => v * 100) : [but[0] - g.x, but[1] - g.y];
+    const loin = Math.hypot(dx, dy) || 1;
+    if (g.suit === undefined && !but.attend && loin < 4) { g.etape++; return; }
+    if (g.suit !== undefined && loin < (g.perdu ? 6 : g.mord ? 14 : 40)) { g.arrete = true; g.marche += PAS; return; }
+    const empetre = g.qui === 'mario' && regles.fougere.freine && fourres.some((m) => dansLeFourre(g, m)) ? regles.fougere.freine : 1;
+    const vite = VITESSES[g.forme] * empetre * (g.relance ? Math.min(1, 0.1 + (t - g.relance.debut) / g.relance.duree) : 1); // après un choc, elle reprend son élan
     if (g.relance && t - g.relance.debut >= g.relance.duree) g.relance = undefined;
     const [ax, ay] = [g.x, g.y];
     g.sol = solEn(g.x, g.y);
     const regle = regles[g.sol] ?? {};
-    const veut = [(dx / loin) * vite, (dy / loin) * vite];
+    let veut = [(dx / loin) * vite, (dy / loin) * vite];
+    if (regle.enlise) veut = senliser(g, t, veut, solEn, regle); else g.profond = 0;
+    if (g.mort !== undefined || g.avale !== undefined) return;
     let contre = false;
     pousser(g, veut, g.sol, choses, PAS, (e) => {
         const boule = g.forme === 'boule';
-        if (e.regle.tuyau && e.mene !== undefined && (g.qui === 'bowser' || g.vise === e)) { g.passe = { debut: t, de: e, a: choses[e.mene], d: [g.x, g.y] }; g.sol = null; return true; }
-        if (boule && e.regle.renvoie) { // ce qui va vers l'arbre repart en arrière, ce qui va le long continue
-            const { part, glisse, duree, saut = 0, relance = 260 } = e.regle.renvoie;
+        if (e.regle.tuyau && e.mene !== undefined && e.rentre === undefined && g.qui === 'bowser') { g.passe = { debut: t, de: e, a: choses[e.mene], d: [g.x, g.y] }; g.sol = null; return true; }
+        if (boule && e.regle.renvoie) { // ce qui va vers l'arbre repart en arrière ; si elle ricoche, ce qui va le long continue
+            const { part, ricoche = false, duree, relance } = e.regle.renvoie;
             const [nx, ny] = [g.x - e.x, (g.y - e.y) / PLAT].map((v, _, [a, b]) => v / Math.hypot(a, b));
             const [vx, vy] = [veut[0], veut[1] / PLAT];
             const vers = vx * nx + vy * ny;
             const [lx, ly] = [vx - vers * nx, vy - vers * ny];
-            lancer(g, t, [glisse * lx - part * vers * nx, (glisse * ly - part * vers * ny) * PLAT], duree, saut);
+            lancer(g, t, [part * (ricoche * lx - vers * nx), part * (ricoche * ly - vers * ny) * PLAT], duree);
             [g.elan.versX, g.elan.versY] = veut;
             [e.secoue, e.vers, g.relance] = [t, Math.sign(e.x - g.x) || 1, { debut: t + duree, duree: relance }];
             [g.vx, g.vy] = [0, 0];
@@ -226,11 +252,35 @@ function vivre(g, t, monde) {
         contre = true;
         return false;
     }, regles);
-    if (g.forme === 'boule') for (const e of choses) if (e.regle.touffu && Math.abs(g.x - e.x) < 34 && Math.abs(g.y - e.y) < 20) [e.plie, e.vers] = [t, Math.sign(g.vx) || 1]; // elle les couche
+    if (g.forme === 'boule') for (const e of choses) if (e.genre === 'fougere' && Math.abs(g.x - e.x) < 34 && Math.abs(g.y - e.y) < 20) [e.plie, e.vers] = [t, Math.sign(g.vx) || 1]; // elle les couche
     if (!contre) g.contre = undefined;
     g.cap = contre && !g.elan ? capDe(g.x - ax, g.y - ay) : capDe(...veut); // en reculant, il regarde encore ce qui l'a arrêté
-    g.marche += PAS * Math.min(1, regle.allure ?? 1);
-    if (g.suit !== undefined) g.haut = g.fouille ? 22 * Math.abs(Math.sin((t - g.depuis) / 190)) : 0; // il saute, pour voir par-dessus les fougères
+    g.marche += PAS * (g.forme === 'boule' ? 1 : empetre * Math.min(1, regle.allure ?? 1)); // la boule tourne de 19 degrés par pose : dans la vase, à 105 px par seconde, c'est juste ce qu'elle roule
+    g.haut = t - g.bond < 420 ? 4 * 26 * ((t - g.bond) / 420) * (1 - (t - g.bond) / 420) : 0;
+}
+// Dans les sables : de combien il s'y enfonce, et ce qu'il lui reste d'allure. Le trou est en pente : près du bord, on n'y entre pas plus que de quelques px. La boule va trop vite pour s'enfoncer.
+const AU_COU = { bowser: 44, mario: 32 }; // px : on n'en voit plus que la tête, et un Mario disparaît
+const ENLISE = { bowser: [9, 26], mario: [12, 26] }; // px par seconde : en marchant, puis à l'arrêt
+const ENGLOUTI = 700; // ms
+function senliser(g, t, veut, { loin, milieu, rayon }, { tourbillon }) {
+    const boule = g.forme === 'boule';
+    if (!tourbillon) {
+        if (boule) return veut;
+        const fond = AU_COU[g.forme];
+        g.profond = Math.min(fond, 3 + 1.1 * loin(g.x, g.y), g.profond + (ENLISE[g.forme][veut[0] || veut[1] ? 0 : 1] * PAS) / 1000);
+        if (g.profond >= fond) { if (g.qui === 'mario') g.mort = t; else blesser(g, t); }
+        return veut.map((v) => v * (1 - (0.5 * g.profond) / fond));
+    }
+    const [dx, dy] = [milieu[0] - g.x, (milieu[1] - g.y) / PLAT];
+    const d = Math.hypot(dx, dy) || 1;
+    const pres = Math.max(0, 1 - d / rayon);
+    if (d < 13 && !boule) {
+        if (g.qui === 'mario') g.mort = t; else { g.avale = t; blesser(g, t); g.etape += g.chemin[g.etape]?.attend ? 1 : 0; g.reste = undefined; }
+        return [0, 0];
+    }
+    g.profond = boule ? 0 : 26 * pres ** 1.6;
+    const tire = (boule ? 40 : 30 + 46 * pres);
+    return [veut[0] + (tire * dx) / d, veut[1] + (tire * dy * PLAT) / d];
 }
 // Son souffle, `ms` après qu'il s'est arrêté : il allume ce qui brûle devant lui, et s'arrête à ce qui bloque ; rien une fois sa gueule refermée. La table des flammes n'est pas chargée ici : ses temps sont ceux d'assets/flammes.
 const OUVRE = 1360;
@@ -310,14 +360,14 @@ function barreDeVie(ctx, g) {
     ctx.fillStyle = 'rgb(0, 255, 0)'; ctx.fillRect(x, y, Math.round((33 * pv) / VIE.max), 5);
 }
 // Une petite bouffée : de quoi faire disparaître quelqu'un.
-function bouffee(ctx, x, y, age, teintes = ['#ffffff', '#e8e4da']) {
+export function bouffee(ctx, x, y, age, teintes = ['#ffffff', '#e8e4da']) {
     if (age < 0 || age >= 480) return;
     for (let k = 0; k < 9; k++) { const a = (k / 9) * TOUR; const r = 6 * (1 - age / 480) + 1; pastille(ctx, x + (8 + age / 22) * Math.cos(a), y - 16 + (6 + age / 30) * Math.sin(a) - age / 26, r, r, teintes[k % 2]); }
 }
 // L'un d'eux, un personnage ou sa pose déjà prête, un tampon, son point au sol en (x, y) ; enfonce : de combien le sol le cache, px, et large : la demi-largeur de ce qui se referme devant lui, en arc.
-export function dessinerUn(ctx, qui, forme, { x, y, cap, marche, enfonce = 0, large = 21, arrete = false, haut = 0, perdu, geste }) {
+export function dessinerUn(ctx, qui, forme, { x, y, cap, marche, enfonce = 0, large = 21, arrete = false, haut = 0, perdu, etourdi, geste }) {
     const [px, py] = [Math.round(x), Math.round(y)];
-    const [nom, serie, temps] = geste ?? (forme === 'boule' ? ['boule_a_pics', ROULE[cap][0], ROULE[cap][1] * marche] : haut > 0 ? ['saute', cap, 420] : perdu && arrete ? ['dit_non', 'b', marche] : [arrete ? 'debout' : 'marche', cap, marche]); // il l'a perdu de vue : il cherche, de la tête
+    const [nom, serie, temps] = geste ?? (forme === 'boule' ? ['boule_a_pics', ROULE[cap][0], ROULE[cap][1] * marche] : haut > 0 ? ['saute', cap, 420] : (perdu || etourdi !== undefined) && arrete ? ['dit_non', 'b', marche] : [arrete ? 'debout' : 'marche', cap, marche]); // il l'a perdu de vue : il cherche, de la tête
     ctx.save();
     if (enfonce) { // ligne par ligne, pour que rien ne soit flou
         ctx.beginPath();
@@ -330,14 +380,18 @@ export function dessinerUn(ctx, qui, forme, { x, y, cap, marche, enfonce = 0, la
 }
 // Le même, dans la vase, où ses jambes s'enfoncent : un creux à peine plus sombre autour d'elles, un bord clair devant.
 const TEINTES_DE_VASE = { creux: '#66502a', bord: '#94794a' };
-export const largeurDe = (forme) => (forme === 'mario' ? 11 : forme === 'boule' ? 24 : 22);
-export const enfonceDe = (forme) => (forme === 'mario' ? 0.6 : 1) * REGLES.vase.enfonce;
-export function dessinerEnfonce(ctx, qui, forme, ou) {
-    const large = largeurDe(forme);
+const largeurDe = (forme) => (forme === 'mario' ? 11 : forme === 'boule' ? 24 : 22);
+export const enfonceDe = (forme) => ({ mario: 0.6, boule: 0.7 }[forme] ?? 1) * REGLES.vase.enfonce;
+// La demi-largeur du creux autour de lui : il s'ouvre quand il y entre, et suit son ventre quand il y descend.
+export const largeurA = (forme, px) => Math.round(largeurDe(forme) * (0.7 + 0.3 * Math.min(1, px / enfonceDe(forme))) + (forme === 'mario' ? 0 : Math.max(0, px - 13) * 0.3));
+// px : de combien il y est, moins au bord qu'au milieu.
+export function dessinerEnfonce(ctx, qui, forme, ou, { px: enfonce = enfonceDe(forme), teintes = TEINTES_DE_VASE } = {}) {
+    if (enfonce < 1.5) { dessinerUn(ctx, qui, forme, ou); return; }
+    const large = largeurA(forme, enfonce);
     const [px, py] = [Math.round(ou.x), Math.round(ou.y)];
-    pastille(ctx, px, py, large + 1, 5.4, TEINTES_DE_VASE.creux);
-    dessinerUn(ctx, qui, forme, { ...ou, enfonce: Math.round(enfonceDe(forme)), large });
-    for (let l = -large; l <= large; l++) { ctx.fillStyle = TEINTES_DE_VASE.bord; ctx.fillRect(px + l, py + Math.round(6 * Math.sqrt(1 - (l / (large + 0.5)) ** 2)), 1, 1); }
+    pastille(ctx, px, py, large + 1, 5.4, teintes.creux);
+    dessinerUn(ctx, qui, forme, { ...ou, enfonce: Math.round(enfonce), large });
+    for (let l = -large; l <= large; l++) { ctx.fillStyle = teintes.bord; ctx.fillRect(px + l, py + Math.round(6 * Math.sqrt(1 - (l / (large + 0.5)) ** 2)), 1, 1); }
 }
 // Bowser qui passe un tuyau : au-dessus du bord, on le voit ; dessous, non.
 function dansLeTuyau(ctx, qui, g) {
@@ -367,6 +421,7 @@ function dessinerObjet(ctx, { toads, objets = {} }, g, t) {
 }
 // Quelques feuilles qui tombent de l'arbre secoué, `age` ms après.
 const FEUILLES = 1500; // ms
+export const SABLE = { creux: '#b9792f', bord: '#f6cf8c' };
 function effeuiller(ctx, e, { ax, ay }, age, combien = 7) {
     for (let k = 0; k < combien; k++) {
         const [a, b, c, d] = [0, 1, 2, 3].map((n) => hasard(97 + Math.round(e.x), 4 * k + n));
@@ -379,13 +434,58 @@ function effeuiller(ctx, e, { ax, ay }, age, combien = 7) {
         pastille(ctx, x, y, 3, Math.max(1, 2 * Math.abs(Math.cos(9 * u + 6 * a))), k % 3 ? '#2f7a52' : '#4a9a60');
     }
 }
-// Un tuyau qui s'enfonce dans le sol, ou en ressort : u, de 0, sorti, à 1, rentré ; puis la terre remuée.
-function enfoncer(ctx, vue, x, y, u) {
-    pastille(ctx, x, y - 3, 36, 11, '#2a2330');
-    if (u >= 1) { pastille(ctx, x, y - 4, 32, 8, '#3c3d40'); pastille(ctx, x - 6, y - 5, 14, 3, '#4a4a48'); return; }
+// Un tuyau qui s'enfonce dans le sol, `ms` après, ou en ressort au bout de `revient` : la terre tremble d'abord, et ses mottes sautent ; entre les deux, il en reste un rond de terre remuée.
+function enfoncer(ctx, vue, x, y, ms, revient) {
+    const { tremble, descend, annonce, remonte } = SOUS_TERRE;
+    const w = (ms - revient) / remonte;
+    const u = ms < tremble ? 0 : ms < descend ? ((ms - tremble) / (descend - tremble)) ** 1.6 : ms < revient ? 1 : 1 - (w < 0.7 ? (w / 0.7) * 1.08 : 1.08 - 0.08 * ((w - 0.7) / 0.3)); // il dépasse un peu, puis se pose
+    const remue = ms < descend || ms > revient - annonce;
+    const cote = remue && ms < revient + 0.7 * remonte ? 2 * Math.sign(Math.sin(ms / 22)) : 0;
+    const [large, plat] = [40, 11];
+    pastille(ctx, x, y - 2, large, plat, '#1d2a26');
+    pastille(ctx, x, y - 3, large - 3, plat - 2, '#4a3a2c');
+    if (u >= 1) for (const [dx, dy, l] of [[-14, -5, 13], [12, -2, 16], [-4, 1, 9]]) pastille(ctx, x + dx + cote / 2, y + dy, l, 2, '#654f3a');
+    else {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(x - 90, y - 170, 180, 168); ctx.ellipse(x, y - 3, large - 2, plat - 1, 0, 0, TOUR); ctx.clip();
+        poserTampon(ctx, vue, x + cote, y + Math.round(u * 62));
+        ctx.restore();
+    }
+    if (remue) for (let k = 0; k < 12; k++) { // des mottes, qui sautent tout autour
+        const [a, b, c] = [0, 1, 2].map((n) => hasard(57, 3 * k + n));
+        const v = (ms / 420 + a) % 1;
+        const angle = (k / 12) * TOUR;
+        pastille(ctx, x + (large + 7 * v) * Math.cos(angle), y - 2 + (plat + 3 * v) * Math.sin(angle) - (10 + 12 * b) * 4 * v * (1 - v) * 0.7, 2 + 2 * c, 1.6 + 1.4 * c, k % 2 ? '#654f3a' : '#4a3a2c');
+    }
+}
+// Le nuage de spores qu'un fourré lâche quand Bowser y entre.
+function nuage(ctx, m, age) {
+    const u = age / SPORES;
+    for (let k = 0; k < 150; k++) {
+        const [a, b, c, d] = [0, 1, 2, 3].map((n) => hasard(63, 4 * k + n));
+        const v = (age - 420 * a) / (SPORES - 900 + 440 * d);
+        if (v <= 0 || v >= 1) continue;
+        const [angle, loin] = [b * TOUR, Math.sqrt(c) * (0.75 + 0.45 * v)];
+        const [x, y] = [m.x + (m.rx + 12) * loin * Math.cos(angle) + 6 * Math.sin(age / 300 + k), m.y + (m.ry + 8) * loin * Math.sin(angle) - 14 - 40 * v];
+        if (k < 26) { // une brume claire, puis les grains dedans
+            const r = (15 + 15 * d) * Math.min(1, 5 * v) * (1 - 0.5 * v);
+            ctx.globalAlpha = v < 0.55 ? 0.42 : v < 0.8 ? 0.26 : 0.12;
+            pastille(ctx, x, y, r, r * 0.72, '#e2ea9c');
+            ctx.globalAlpha = 1;
+        } else { const r = (1.3 + 1.7 * d) * (1 - 0.6 * v); pastille(ctx, x, y - 14 * u, r, r, k % 3 ? '#f4eda0' : '#e8b820'); }
+    }
+}
+// Trois étoiles qui tournent au-dessus d'un Mario étourdi.
+const etoiles = (ctx, x, y, t) => { for (let k = 0; k < 3; k++) { const a = t / 170 + (k / 3) * TOUR; pastille(ctx, x + 12 * Math.cos(a), y - 44 + 4 * Math.sin(a), 2.4, 2.4, '#7a4a00'); pastille(ctx, x + 12 * Math.cos(a), y - 44 + 4 * Math.sin(a), 1.4, 1.4, '#ffe14a'); } };
+// La plante piranha, `age` ms après avoir surgi : elle se dresse, claque deux fois, puis rentre.
+function surgir(ctx, [ouverte, fermee], [x, y], age) {
+    const { monte, reste: tient } = PIRANHA;
+    const u = age < monte ? age / monte : age < monte + tient ? 1 : 1 - (age - monte - tient) / 600;
+    if (u <= 0) return;
+    const claque = age > monte && age < monte + 900 && Math.floor((age - monte) / 160) % 2 === 0;
     ctx.save();
-    ctx.beginPath(); ctx.rect(x - 90, y - 160, 180, 160); ctx.ellipse(x, y - 3, 38, 11, 0, 0, TOUR); ctx.clip();
-    poserTampon(ctx, vue, x, y + Math.round(u * 58));
+    ctx.beginPath(); ctx.rect(x - 60, y - 150, 120, 154); ctx.clip();
+    poserTampon(ctx, claque || age > monte + 900 ? fermee : ouverte, x, y + Math.round((1 - u) * 74));
     ctx.restore();
 }
 // Un tampon incliné autour de son pied : `angle`, en radians.
@@ -398,35 +498,37 @@ function pencher(ctx, vue, x, y, angle) {
     ctx.restore();
 }
 // Une image de `jouer`. sols : [nu, ombré], le même sol sans puis avec l'ombre des éléments, qui s'en va avec eux ; aPlat(ctx) : ce qui est au sol, l'eau, la glace.
-// voir : ce que devient l'arbre qui cache quelqu'un, 'cache', 'transparent' ou 'silhouette' ; regles : celles de la variante ; peindre(ctx, qui, g) : dessine quelqu'un à sa façon, ou rend faux ; enPlus : ce qui se dresse en plus, { y, dessiner() } ;
+// voir : ce que devient l'arbre qui cache quelqu'un, 'cache', 'transparent' ou 'silhouette' ; peindre(ctx, qui, g) : dessine quelqu'un à sa façon, ou rend faux ; enPlus : ce qui se dresse en plus, { y, dessiner() } ;
 // mourir(ctx, mario, g) : comment un Mario disparaît, d'habitude une bouffée ; barre : montrer la barre de vie.
-export function dessinerMoment(ctx, { choses, gens, t }, elements, { bowser, mario, flammes, toads, objets }, [nu, ombre], aPlat = () => {}, { voir = 'cache', regles = REGLES, peindre = () => false, enPlus = [], mourir = (c, _qui, g) => bouffee(c, g.x, g.y, g.mort), barre = false } = {}) {
+export function dessinerMoment(ctx, { choses, fourres = [], gens, t }, elements, { bowser, mario, flammes, toads, objets, piranha }, [nu, ombre], aPlat = () => {}, { voir = 'cache', peindre = () => false, enPlus = [], mourir = (c, _qui, g) => bouffee(c, g.x, g.y, g.mort), barre = false } = {}) {
     ctx.drawImage(nu, 0, 0);
     aPlat(ctx);
     const debout = [...enPlus];
     const presents = gens.filter((g) => g.vu && g.mort === undefined && !g.dansTuyau);
+    for (const m of fourres) {
+        if (m.spores < SPORES) debout.push({ y: m.y + m.ry + 12, dessiner: () => nuage(ctx, m, m.spores) });
+        if (m.mord !== undefined) debout.push({ y: m.plante[1] + 1, dessiner: () => surgir(ctx, piranha, m.plante, m.mord) });
+    }
     elements.forEach((e, k) => {
-        const { feu, brise, vers, secoue, plie, use, rentre, revient, tronc } = choses[k];
-        const vues = Array.isArray(e.vue) ? e.vue : [e.vue];
+        const { feu, brise, vers, secoue, plie, rentre, revient } = choses[k];
+        const vue = e.nue && fourres[e.massif]?.spores !== undefined ? e.nue : e.vue; // ses spores parties, une fougère est nue
+        const vues = Array.isArray(vue) ? vue : [vue];
         const milieu = vues[vues.length >> 1];
         if (brise !== undefined) { if (brise < ECLATS) debout.push({ y: e.y, dessiner: () => voler(ctx, milieu, e.x, e.y, brise, vers) }); return; }
-        if (feu >= COMBUSTION && tronc) { debout.push({ y: e.y, dessiner: () => poserTampon(ctx, e.brulee, e.x, e.y) }); return; }
-        if (feu >= COMBUSTION && e.genre === 'fougere') { pastille(ctx, e.x, e.y, 27, 10, '#26302e'); if (k % 3 === 0) pastille(ctx, e.x + 5, e.y - 1, 9, 3, '#3c4644'); return; }
         if (feu >= COMBUSTION) { pastille(ctx, e.x, e.y, 24, 7, '#4a4244'); pastille(ctx, e.x - 4, e.y - 1, 14, 4, '#6a6062'); return; }
-        const cache = rentre === undefined ? 0 : rentre < revient ? Math.min(1, rentre / 600) : 1 - Math.min(1, (rentre - revient) / SORTIE);
-        if (cache > 0) { debout.push({ y: e.y, dessiner: () => enfoncer(ctx, milieu, e.x, e.y, cache) }); return; }
+        if (rentre !== undefined) { const dessiner = () => enfoncer(ctx, milieu, e.x, e.y, rentre, revient); if (rentre > SOUS_TERRE.descend && rentre < revient) dessiner(); else debout.push({ y: e.y, dessiner }); return; } // rentré, on marche dessus
         const [large, haut, decale] = milieu.ombre;
         const [ox, oy, ol, oh] = [e.x + decale - large - 2, e.y - haut - 2, 2 * large + 5, 2 * haut + 6].map(Math.round);
         ctx.drawImage(ombre, ox, oy, ol, oh, ox, oy, ol, oh);
-        if (feu !== undefined) { debout.push({ y: e.y, dessiner: () => { if (tronc && feu > 0.6 * COMBUSTION) poserTampon(ctx, e.brulee, e.x, e.y); flamber(ctx, milieu, e.x, e.y, feu, e.genre === 'fougere' ? 12 : 46); } }); return; }
+        if (feu !== undefined) { debout.push({ y: e.y, dessiner: () => flamber(ctx, milieu, e.x, e.y, feu) }); return; }
         // ce qu'on traverse s'écarte de qui passe
         const pres = vues.length > 1 && presents.find((g) => Math.abs(g.x - e.x) < 34 && Math.abs(g.y - e.y) < 24);
         const tremble = secoue < SECOUSSE ? Math.sin(secoue / 45) * (1 - secoue / SECOUSSE) : 0;
         const derriere = voir === 'cache' ? [] : presents.filter((g) => g.y < e.y && g.y > e.y - milieu.ay && Math.abs(g.x - e.x) < milieu.ax * 0.8);
         if (secoue < FEUILLES && e.genre === 'arbre') debout.push({ y: e.y + 14, dessiner: () => effeuiller(ctx, { ...e, versFeuille: vers }, milieu, secoue) });
         debout.push({ y: e.y, dessiner: () => {
-            if ((plie < 2600 || use > 0.45) && e.pliees) { poserTampon(ctx, e.pliees[plie < 2200 || use >= 1 ? 1 : 0], e.x, e.y); return; }
-            if (tremble) { pencher(ctx, milieu, e.x, e.y, 0.04 * tremble); return; }
+            if (plie < 2600 && e.pliees) { poserTampon(ctx, e.pliees[plie < 2200 ? 1 : 0], e.x, e.y); return; }
+            if (tremble) { pencher(ctx, milieu, e.x, e.y, (e.genre === 'fougere' ? 0.14 : 0.04) * tremble); return; }
             if (derriere.length && voir === 'transparent') ctx.globalAlpha = 0.35;
             poserTampon(ctx, pres ? vues.at(pres.x < e.x ? -1 : 0) : milieu, e.x, e.y);
             ctx.globalAlpha = 1;
@@ -434,7 +536,7 @@ export function dessinerMoment(ctx, { choses, gens, t }, elements, { bowser, mar
         } });
     });
     for (const g of gens) {
-        if (!g.vu) continue;
+        if (!g.vu || g.avale !== undefined) continue;
         const qui = g.qui === 'mario' ? mario : bowser;
         if (g.mort !== undefined) { if (g.qui === 'mario') debout.push({ y: g.y, dessiner: () => mourir(ctx, qui, g) }); continue; }
         if (g.qui !== 'mario' && g.qui !== 'bowser') { debout.push({ y: g.haut > 58 ? g.tombe.y - 14 : g.y, dessiner: () => dessinerObjet(ctx, { toads, objets }, g, t) }); continue; } // tant qu'il est haut, le feuillage le cache
@@ -446,7 +548,8 @@ export function dessinerMoment(ctx, { choses, gens, t }, elements, { bowser, mar
             if (feux.length) dessinerAnimation(ctx, qui, 'souffle_de_feu', { serie: g.cap, temps: momentDuSouffle(flammes, FEU.nom, { serie: g.cap, temps: g.crache, duree: FEU.duree }).corps, x: Math.round(g.x), y: Math.round(g.y) });
             else if (!peindre(ctx, qui, g)) {
                 if (g.haut > 0) pastille(ctx, g.x, g.y, g.qui === 'mario' ? 9 : 18, 4, 'rgba(20, 10, 20, 0.35)');
-                if (regles[g.sol]?.enfonce) dessinerEnfonce(ctx, qui, g.forme, g); else dessinerUn(ctx, qui, g.forme, g);
+                if (g.profond > 0 && !g.haut) dessinerEnfonce(ctx, qui, g.forme, g, { px: g.profond, teintes: SABLE }); else dessinerUn(ctx, qui, g.forme, g);
+                if (g.etourdi !== undefined) etoiles(ctx, g.x, g.y, g.etourdi);
             }
             if (feux.length && !derriere) dessinerSouffles(ctx, flammes, feux);
         } });
