@@ -13,7 +13,7 @@ B-0028 : les planches sont toutes extraites, et les animations suffisent à l'hu
 
 ## Prochaines étapes
 
-1. L-0048 : la sixième version de la page est sur `proto/biomes` (J-2026-12-31-B) ; ses choix faits, et ceux qu'il doit faire, sont dans T-0135. Ensuite, la spécification ; ses GIF validés vont alors dans la branche principale (C-0028@de354b41).
+1. L-0048 : la septième version de la page est sur `proto/biomes` (J-2026-12-31-E) ; ses choix faits, et ceux qu'il doit faire, sont dans T-0135. Ensuite, la spécification ; ses GIF validés vont alors dans la branche principale (C-0028@de354b41).
 2. Sans l'attendre, l'eau plus légère : créée à l'avance, en arrière-plan (T-0137), ce qu'il a rappelé. Choisir aussi la hauteur de son cadre (J-2026-12-30-O).
 3. L'entrée de l'eau dans le jeu se découpe (B-0051) ; dire à l'humain ce qui gagne à attendre son choix des biomes.
 4. Le balayage de mutation du 5 janvier dira le compte d'`elements.js` depuis T-0134.

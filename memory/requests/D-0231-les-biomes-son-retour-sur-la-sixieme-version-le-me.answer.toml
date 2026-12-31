@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0231-les-biomes-son-retour-sur-la-sixieme-version-le-me.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-31"
+canal = "conversation"
+citation = "1. \nMélange 1\nPour l'appercu melange 1 taille du jeu, tout est en accéléré, normal ? Je veux le voir a vitesse normale\n\nBoue : traces 2, marquées \n\nPour la boule, ok pour l'ornière, mais le gif bug, ou alors c'est le roulement sur boue qui est pas naturel\n\n2. Desert piqûre 2 chute 2, en revanche mario allongé haut et bas est rapetissé au niveau des jambes, ça fait bizarre \n\nFin mario : mets fin 1 et a côté l'ancien pouf en nuage\n\n4. Enleve recul 2 et 4 \nEt la difference entre recul 1 et 3 est pas claire\n\n4: ce qui tombe d'un arbre : ok, on devra penser a faire pareil pour le coup de poing quand on l'implementera dans le jeu pour faire tomber des trucs, ça peut attendre \n\nFougeres : propose autre chose \n\nTuyau : base toi sur tuyau 2 et améliore le design de la déco du tuyau, aussi, le tuyau ne réapparaît pas du tout\n\nArbre feu 1, (pour le moment pas de feu, le brûlage d'arbre viendra quand on implementera le feu, et je devrais revalider l'aspect d'un objet en train de brûler)\n\nAussi, un biome est il propice aux Sables mouvants ?\n\n\nPour les constantes du jeu pour plus tard faudra aussi qu'on règle la taille de biomes, frequence d'apparition etc mais plus tard"
+empreinte = "sha256:ae0ff7f879426e45285f39d28bf980d9625d7c90f14d93e5a4b86a06f2c26b1e"
