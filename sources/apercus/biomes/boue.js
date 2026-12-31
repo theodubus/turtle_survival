@@ -1,7 +1,8 @@
 // La vase, et ce qui s'en voit (T-0135) : des empreintes, qui ne bougent pas et se referment peu à peu ; la boue sur les jambes, là où il s'est enfoncé et pas plus haut ; et quelques pas boueux sur l'herbe, une fois sorti. Elle est épaisse : rien n'y éclabousse, rien n'y bout (D-0230).
 // Tout se lit dans le chemin déjà fait, une position toutes les 80 ms, sans rien garder d'une image à l'autre.
 import { dessinerAnimation } from '../../../animations.js';
-import { bruit, pastille, pinceauDe, toile } from './dessin.js';
+import { bruit, lisse, pastille, pinceauDe, toile } from './dessin.js';
+import { distanceA } from './eaux.js';
 import { enfonceDe } from './regles.js';
 
 const PAS = 80; // ms entre deux positions
@@ -19,6 +20,11 @@ export function masqueDe(l, h, dans) {
     ctx.putImageData(image, 0, 0);
     return canvas;
 }
+// De combien on s'y enfonce, de 0, à son bord, à 1 : on y entre peu à peu, sans tomber d'un coup.
+export function profondeurDe(l, h, dans) {
+    const loin = distanceA(Uint8Array.from({ length: l * h }, (_, o) => (dans(o % l, Math.floor(o / l)) ? 0 : 1)), l, h);
+    return (x, y) => { const [i, j] = [Math.round(x), Math.round(y)]; return i < 0 || j < 0 || i >= l || j >= h ? 1 : lisse(loin[j * l + i] / 26); };
+}
 const ici = (images, i, k) => { const g = images[i]?.gens[k]; return g && g.vu && g.mort === undefined ? g : undefined; };
 // Où se pose son pied à cette image, le gauche puis le droit, ou rien s'il ne s'y pose pas.
 function piedDe(g, i) {
@@ -28,26 +34,27 @@ function piedDe(g, i) {
     return [g.x - (g.vy / avant) * cote, g.y + (g.vx / avant) * cote * 0.6 - 1];
 }
 
-// Les empreintes : un creux par pas, un bord clair dessous ; la boule laisse une ornière. Elles se referment en `garde` ms ; legeres : un seul ton, à peine plus sombre que la vase. (n : l'image où l'on est.)
-export function empreintes(ctx, images, n, masque, { garde = 8000, legeres = false } = {}) {
+// Les empreintes : un creux par pas, un bord clair dessous ; la boule laisse une ornière. Elles se referment en neuf secondes. (n : l'image où l'on est.)
+const GARDE = 9000; // ms
+export function empreintes(ctx, images, n, masque) {
     const calque = toile(masque.width, masque.height);
     const p = pinceauDe(calque);
     const ornieres = [];
     images[n].gens.forEach((_, k) => {
-        for (let i = Math.max(0, Math.ceil(n - garde / PAS)); i <= n; i++) {
+        for (let i = Math.max(0, Math.ceil(n - GARDE / PAS)); i <= n; i++) {
             const g = ici(images, i, k);
             if (g?.sol !== 'vase') continue;
-            const u = ((n - i) * PAS) / garde; // de 0, fraîche, à 1, refermée
-            if (g.forme === 'boule') { ornieres.push([g.x, g.y, u]); continue; }
+            const u = ((n - i) * PAS) / GARDE; // de 0, fraîche, à 1, refermée
+            if (g.forme === 'boule') { const avant = ici(images, i - 1, k); const pas = avant ? Math.max(1, Math.round(Math.hypot(g.x - avant.x, g.y - avant.y) / 2)) : 1; for (let n1 = 0; n1 < pas; n1++) ornieres.push([g.x + ((avant?.x ?? g.x) - g.x) * (n1 / pas), g.y + ((avant?.y ?? g.y) - g.y) * (n1 / pas), u]); continue; } // un point tous les 2 px : un sillon sans dents, quelle que soit sa direction
             const pied = piedDe(g, i);
             if (!pied) continue;
             const [rx, ry] = PIED[g.forme].map((v) => v * (1 - 0.45 * u * u));
-            if (!legeres && u < 0.75) pastille(p, pied[0], pied[1] + 1, rx + 1, ry, TONS.clair);
-            pastille(p, ...pied, rx, ry, u > 0.7 || legeres ? TONS.pale : TONS.sombre);
-            if (!legeres && u < 0.45) pastille(p, pied[0], pied[1] - 1, rx - 2, ry - 1.4, TONS.creux);
+            if (u < 0.75) pastille(p, pied[0], pied[1] + 1, rx + 1, ry, TONS.clair);
+            pastille(p, ...pied, rx, ry, u > 0.7 ? TONS.pale : TONS.sombre);
+            if (u < 0.45) pastille(p, pied[0], pied[1] - 1, rx - 2, ry - 1.4, TONS.creux);
         }
     });
-    for (const [plus, teinte, jusqua] of legeres ? [[0, TONS.pale, 1]] : [[1.4, TONS.clair, 0.6], [0, TONS.pale, 1], [0, TONS.sombre, 0.6]]) for (const [x, y, u] of ornieres) if (u < jusqua) pastille(p, x, y + (plus ? 1 : 0), 11 * (1 - 0.6 * u) + plus, 5 * (1 - 0.6 * u) + plus / 2, teinte);
+    for (const [plus, teinte, jusqua] of [[1.4, TONS.clair, 0.6], [0, TONS.pale, 1], [0, TONS.sombre, 0.6]]) for (const [x, y, u] of ornieres) if (u < jusqua) pastille(p, x, y + (plus ? 1 : 0), 11 * (1 - 0.6 * u) + plus, 5 * (1 - 0.6 * u) + plus / 2, teinte);
     p.globalCompositeOperation = 'destination-in';
     p.drawImage(masque, 0, 0);
     ctx.drawImage(calque, 0, 0);

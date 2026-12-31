@@ -19,6 +19,8 @@ Dire aussi ce que chacun demande : calculé comme l'eau, ou des images à créer
 
 **Son retour sur la cinquième** (D-0230@77d3c958) : gardés, la glace C, les fougères, les tuyaux, les objets dans l'arbre, la boule qui rebondit ; l'arbre abattu retiré ; les neiges et l'allure de la forêt, « plus tard ». Sixième version (J-2026-12-31-B) : il choisit un mélange de marécage (1 à 4), les traces (1 ou 2), la piqûre, la chute et la fin des Mario, le recul de la boule (1 à 4), ce qui tombe des arbres, et de quoi limiter les fougères (1 à 4) et les tuyaux (1 ou 2). À savoir pour la spécification : le score monte avec le temps, donc une cachette sans limite rapporterait.
 
+**Son retour sur la sixième** (D-0231@bd71294f) : choisis, le mélange 1, les traces 2 et l'ornière, la piqûre 2, la chute 2, les trois objets qui tombent d'un arbre, le tuyau 2, et le feu 1 pour plus tard (B-0058). Septième version (J-2026-12-31-E) : restent à choisir la fin des Mario (1 ou 2), les sables mouvants (1, 2 ou aucun), le recul de la boule (1 ou 2), les fougères (1 à 4) et le décor du tuyau (1 à 4) ; puis, quand il voudra, la neige, l'allure de la forêt, le rocher, le passage et la lande. À savoir : il veut voir un aperçu à la vitesse du jeu ; et pour la spécification, la boule change de pose à la même cadence dans la vase que sur l'herbe.
+
 ## Fait quand
 
 - [x] la page montre les marécages, la plage et la mer, et au moins trois autres biomes, chacun à la taille du jeu

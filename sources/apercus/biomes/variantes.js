@@ -3,11 +3,11 @@
 import { OMBRE, TOUR, bruit, changerSous, enMemoire, lisse, pastille, pinceauDe, poserTampon, reste, rvb, semis, tirages, toile } from './dessin.js';
 import * as decors from './decors.js';
 import { COULEURS, TOUR_COMPLET, eauDe, eauEnTons, enImage, etendue } from './eaux.js';
-import { CASE, ECRAN, auVent, chargerLieux, chose, cortege, courbe, dessinerBowser, dessinerRonds, dessinerTraces, enQuatre, etaler, gelerDans, ombreBleue, ombrer, poserChose, ronde, ronds } from './scenes.js';
-import { empreintes, masqueDe, pasBoueux, saleDe, salir } from './boue.js';
-import { REGLES, dessinerEnfonce, dessinerUn } from './regles.js';
+import { CAPS, CASE, ECRAN, auVent, chargerLieux, chose, cortege, courbe, dessinerBowser, dessinerTraces, enQuatre, etaler, gelerDans, ombreBleue, ombrer, poserChose, ronde, ronds } from './scenes.js';
+import { empreintes, masqueDe, pasBoueux, profondeurDe, saleDe, salir } from './boue.js';
+import { REGLES, dessinerEnfonce, enfonceDe } from './regles.js';
 import { TEINTES_DU_SOL, creerSol } from './sols.js';
-import { creerRiviere } from '../eau/eau.js';
+import { ANNEAU, anneauA, creerRiviere } from '../eau/eau.js';
 import { hasard } from '../../../flammes.js';
 
 const [LARGE, HAUTE] = ECRAN;
@@ -121,24 +121,18 @@ const MOUSSES = [VIEILLE, moitie(VIEILLE, TENDRE), TENDRE];
 const EAUX = ['marais', 'entre', 'mangrove'];
 const VERTES = { encre: '#1c3a14', sombre: '#3c7a2a', moyen: '#58a038', clair: '#86c452' };
 const MONDE = 6144; // px : ses cartes se répètent au bout de cette distance
-// maille : la taille d'une zone, px ; eau : la part d'eau, de la zone la plus sèche à la plus mouillée ; bras : l'eau s'étire en bras qui relient les flaques, au lieu de rester en mares.
-export const MELANGES = [{ maille: 1000, eau: [0.05, 0.8] }, { maille: 560, eau: [0.05, 0.8] }, { maille: 1000, eau: [0.06, 0.72], bras: true }, { maille: 780, eau: [0.18, 0.86] }];
-export function carteDuMarais({ maille, eau: [peu, beaucoup], bras = false }) {
+// Le mélange 1, celui qu'il a choisi (D-0231) : la taille d'une zone, px, et la part d'eau, de la zone la plus sèche à la plus mouillée.
+const [ZONE, PEU, BEAUCOUP] = [1000, 0.05, 0.8];
+export function carteDuMarais() {
     const plat = 1.3;
-    const [grande, moyenne] = [bruit(301, maille, MONDE, MONDE, plat), bruit(302, maille / 2.6, MONDE, MONDE, plat)];
+    const [grande, moyenne] = [bruit(301, ZONE, MONDE, MONDE, plat), bruit(302, ZONE / 2.6, MONDE, MONDE, plat)];
     const [mares, bosses, rive] = [bruit(303, 210, MONDE, MONDE, plat), bruit(304, 88, MONDE, MONDE, plat), bruit(305, 30, MONDE, MONDE)];
-    const [cours, detours] = [bruit(306, 330, MONDE, MONDE, plat), bruit(307, 120, MONDE, MONDE, plat)];
     const humide = (x, y) => lisse(0.5 + 1.15 * grande(x, y) + 0.3 * moyenne(x, y)); // de 0, sec, à 1
     const relief = (x, y) => mares(x, y) + 0.42 * bosses(x, y) + 0.07 * rive(x, y); // ses creux se remplissent les premiers
     // jusqu'où l'eau monte pour couvrir telle part du monde : lu une fois sur le relief lui-même
     const tires = Array.from({ length: 6000 }, (_, k) => relief(hasard(311, 2 * k) * MONDE, hasard(311, 2 * k + 1) * MONDE)).sort((a, b) => a - b);
-    const niveau = Array.from({ length: 65 }, (_, k) => tires[Math.min(5999, Math.floor((peu + (beaucoup - peu) * (k / 64)) * 6000))]);
-    const mouille = (x, y) => {
-        const h = humide(x, y);
-        const manque = relief(x, y) - niveau[Math.round(64 * h)];
-        if (!bras) return manque < 0;
-        return manque < 0 || Math.abs(cours(x, y) + 0.3 * detours(x, y) + 0.05 * rive(x, y)) < 0.035 + 0.06 * h;
-    };
+    const niveau = Array.from({ length: 65 }, (_, k) => tires[Math.min(5999, Math.floor((PEU + (BEAUCOUP - PEU) * (k / 64)) * 6000))]);
+    const mouille = (x, y) => relief(x, y) < niveau[Math.round(64 * humide(x, y))];
     return { humide, mouille };
 }
 // Sans les miettes : une île ou une flaque de moins de `moins` px de surface rejoint ce qui l'entoure.
@@ -179,8 +173,8 @@ function vaseDe(sol, eau, teintes) {
     return (x, y) => { const [i, j] = [Math.round(x), Math.round(y)]; const o = j * sol.width + i; return i >= 0 && j >= 0 && i < sol.width && j < sol.height && !eau.creux[o] && siennes.has(memoire[o]) ? 'vase' : null; };
 }
 // Un bout de ce monde, de l sur h px, à partir de (cx, cy) : son sol, ses arbres posés, son eau, et la même eau en trois teintes, choisies d'après l'humidité.
-function boutDeMarais(l, h, [cx, cy], reglages) {
-    const { humide, mouille } = carteDuMarais(reglages);
+function boutDeMarais(l, h, [cx, cy]) {
+    const { humide, mouille } = carteDuMarais();
     const [gros, fin] = [bruit(221, 130, MONDE, MONDE), bruit(222, 34, MONDE, MONDE)];
     const ton = (x, y) => { const v = humide(x, y) + 0.22 * gros(x, y) + 0.07 * fin(x, y); return v < 0.36 ? 0 : v < 0.64 ? 1 : 2; }; // en trois fois, par nappes
     const tons = Uint8Array.from({ length: l * h }, (_, o) => ton(o % l + cx, Math.floor(o / l) + cy));
@@ -210,69 +204,65 @@ function boutDeMarais(l, h, [cx, cy], reglages) {
     const teinter = (t) => enImage(eauEnTons(eau, t, EAUX, tons));
     return { sol, eau, solEn, choses, tons, teinter };
 }
-// Vu de haut, cinq fois plus petit : plus de cinq écrans du jeu, et le cadre de l'un d'eux.
-const LOIN = 5;
-function vusDeHaut() {
-    return { ...enQuatre(MELANGES.map((reglages) => {
-        const [l, h] = [L * LOIN, H * LOIN];
-        const { sol, choses, teinter } = boutDeMarais(l, h, [660, 1360], reglages);
-        ombrer(sol, choses);
-        const ctx = pinceauDe(sol);
-        ctx.drawImage(teinter(0), 0, 0);
-        for (const c of choses.toSorted((a, b) => a.y - b.y)) poserChose(ctx, c, 0);
-        return (p) => {
-            p.imageSmoothingQuality = 'high';
-            p.drawImage(sol, 0, 0, L, H);
-            const [x, y, cl, ch] = [(L - LARGE / LOIN) / 2, (H - HAUTE / LOIN) / 2, LARGE / LOIN, HAUTE / LOIN].map(Math.round);
-            for (const [plus, teinte] of [[1, '#1c1c1c'], [0, '#ffffff']]) { p.strokeStyle = teinte; p.lineWidth = 2; p.strokeRect(x - plus, y - plus, cl + 2 * plus, ch + 2 * plus); }
-        };
-    }), PAS), pas: 4000 };
-}
 const SUITE = [0, 1300, 1840]; // ms : le retard de chacun sur Bowser
-// À la taille du jeu, la vue sur Bowser, qui fait un tour du marécage, deux Mario derrière lui ; il va deux fois et demie plus vite que dans le jeu, pour que le tour tienne en six secondes.
-const [TOUR_DU_MARAIS, VIF] = [TOUR_COMPLET, 2.5];
-const PROMENADE = { coin: [780, 1700], monde: [1800, 900], points: [[560, 440], [720, 392], [900, 380], [1090, 392], [1240, 440], [1110, 490], [900, 506], [700, 496]] };
-function promenade({ bowser, mario }) {
+// À la taille et à l'allure du jeu : Bowser va d'une zone d'eau à une zone de terre, la vue sur lui, deux Mario derrière lui. Un GIF n'en montre qu'une partie : la seconde reprend où la première finit.
+const PROMENADE = { coin: [40, 2780], monde: [2120, 800], points: [[400, 420], [540, 400], [680, 372], [820, 410], [960, 436], [1100, 400], [1240, 372], [1380, 404], [1520, 420], [1610, 410]] };
+const [AVANT, PARTIE] = [2000, 6400]; // ms : ce qu'il a déjà marché quand la première commence, et la durée de chacune
+// Une marche le long d'une courbe, à l'allure du jeu, ou moins, selon le sol : ou(t), et cap(t).
+export function marcher(points, allureEn) {
+    const cours = courbe(points);
+    const quand = [0]; // ms : l'instant où il passe à chaque px
+    cours.forEach(([x, y], k) => quand.push(quand[k] + 1000 / (75 * allureEn(x, y))));
+    const ou = (t) => { let [a, b] = [0, cours.length - 1]; while (b - a > 1) { const m = (a + b) >> 1; if (quand[m] <= t) a = m; else b = m; } const u = Math.min(1, Math.max(0, (t - quand[a]) / (quand[a + 1] - quand[a]))); return [0, 1].map((n) => cours[a][n] + (cours[b][n] - cours[a][n]) * u); };
+    const cap = (t) => { const [[x, y], [qx, qy]] = [ou(t - 60), ou(t + 60)]; return CAPS[reste(Math.round((Math.atan2(qy - y, qx - x) / TOUR) * 8), 8)]; };
+    return { ou, cap, duree: quand[cours.length - 1] };
+}
+let marais; // ce que les deux parties ont en commun
+const promenade = (partie) => ({ bowser, mario }) => {
     const { coin, monde: [l, h], points } = PROMENADE;
-    const { sol, eau, solEn, choses: toutes, tons, teinter } = boutDeMarais(l, h, coin, MELANGES[0]);
-    const allureEn = (x, y) => (eau.dansLEau(x, y) ? 62 / 75 : REGLES[solEn(x, y)]?.allure ?? 1);
-    const trajet = ronde(points, allureEn, { duree: TOUR_DU_MARAIS, vif: VIF });
-    const combien = TOUR_DU_MARAIS / PAS;
-    const chemin = Array.from({ length: combien }, (_, n) => trajet.ou(n * PAS));
-    const choses = toutes.filter((c) => c.phase !== undefined || chemin.every(([x, y]) => Math.hypot(c.x - x, (c.y - y) / 0.6) > 62)); // aucun tronc sur son chemin ; dans le jeu, il le contournerait
-    ombrer(sol, choses);
-    const masque = masqueDe(l, h, (x, y) => solEn(x, y) === 'vase');
-    // le tour d'avant aussi : ce qu'il a laissé se voit encore quand la boucle reprend
-    const images = Array.from({ length: 2 * combien }, (_, n) => ({ gens: SUITE.map((retard, k) => {
-        const t = n * PAS - retard / VIF;
-        const [[x, y], [ax, ay]] = [trajet.ou(t), trajet.ou(t - 40)];
-        return { qui: k ? 'mario' : 'bowser', forme: k ? 'mario' : 'bowser', vu: true, x, y, vx: 25 * (x - ax), vy: 25 * (y - ay), cap: trajet.cap(t), marche: VIF * t, sol: eau.dansLEau(x, y) ? null : solEn(x, y) };
-    }) }));
-    const debout = choses.map((c) => ({ y: c.y, dessiner: (ctx, t) => poserChose(ctx, c, t) }));
-    return { largeur: LARGE, hauteur: HAUTE, images: combien, pas: PAS, trajet, tons, dessiner: (ctx, temps) => {
-        const t = reste(temps, TOUR_DU_MARAIS);
-        const n = combien + Math.round(t / PAS);
+    marais ??= (() => {
+        const { choses: toutes, ...lieu } = boutDeMarais(l, h, coin);
+        const { sol, eau, solEn } = lieu;
+        const trajet = marcher(points, (x, y) => (eau.dansLEau(x, y) ? 62 / 75 : REGLES[solEn(x, y)]?.allure ?? 1));
+        const combien = (AVANT + 2 * PARTIE) / PAS;
+        const chemin = Array.from({ length: combien }, (_, n) => trajet.ou(n * PAS));
+        const choses = toutes.filter((c) => c.phase !== undefined || chemin.every(([x, y]) => Math.hypot(c.x - x, (c.y - y) / 0.6) > 62)); // aucun tronc sur son chemin ; dans le jeu, il le contournerait
+        ombrer(sol, choses);
+        const [masque, profondeur] = [masqueDe, profondeurDe].map((f) => f(l, h, (x, y) => solEn(x, y) === 'vase'));
+        const images = Array.from({ length: combien }, (_, n) => ({ gens: SUITE.map((retard, k) => {
+            const t = n * PAS - retard;
+            const [[x, y], [ax, ay]] = [trajet.ou(t), trajet.ou(t - 40)];
+            return { qui: k ? 'mario' : 'bowser', forme: k ? 'mario' : 'bowser', vu: t >= 0, x, y, vx: 25 * (x - ax), vy: 25 * (y - ay), cap: trajet.cap(t), marche: n * PAS, sol: eau.dansLEau(x, y) ? null : solEn(x, y) };
+        }) }));
+        return { ...lieu, trajet, choses, masque, profondeur, images };
+    })();
+    const { sol, eau, tons, teinter, trajet, choses, masque, profondeur, images } = marais;
+    return { largeur: LARGE, hauteur: HAUTE, images: PARTIE / PAS, pas: PAS, trajet, tons, dessiner: (ctx, temps) => {
+        const t = AVANT + partie * PARTIE + temps;
+        const n = Math.round(t / PAS);
         const [bx, by] = trajet.ou(t);
-        const [vx, vy] = [Math.round(bx - LARGE / 2), Math.round(by - HAUTE / 2)];
         ctx.save();
-        ctx.translate(-vx, -vy);
+        ctx.translate(-Math.round(bx - LARGE / 2), -Math.round(by - HAUTE / 2));
         ctx.drawImage(sol, 0, 0);
-        pasBoueux(ctx, images.slice(0, n + 1), n, masque);
+        pasBoueux(ctx, images, n, masque);
         empreintes(ctx, images, n, masque);
         ctx.drawImage(teinter(t), 0, 0);
+        for (let ne = 320 * Math.ceil(Math.max(0, t - ANNEAU + 1) / 320); ne <= t; ne += 320) { // les ronds de ses pas, dans l'eau
+            const [x, y] = trajet.ou(ne);
+            if (eau.dansLEau(x, y)) for (const [px, py, teinte] of anneauA({ age: t - ne, taille: 19, graine: ne })) if (eau.dansLEau(x + px, y + py)) { ctx.fillStyle = teinte === 'blanc' ? COULEURS.entre.blanc : COULEURS.entre.pale; ctx.fillRect(Math.round(x + px), Math.round(y + py), 1, 1); }
+        }
         const eux = images[n].gens.map((g, k) => ({ y: g.y, dessiner: () => {
             const qui = k ? mario : bowser;
-            const nom = EAUX[tons[Math.round(g.y) * l + Math.round(g.x)]];
-            if (eau.dansLEau(g.x, g.y)) { dessinerBowser(ctx, qui, { ou: () => [g.x, g.y], cap: () => g.cap }, VIF * t, { couleurs: nom, mouille: eau.dansLEau, petit: k > 0, enfonce: (x, y) => 5 + 8 * lisse(eau.loin[Math.round(y) * l + Math.round(x)] / 18) }); return; } // l'eau le lave
+            if (!g.vu) return;
+            if (eau.dansLEau(g.x, g.y)) { dessinerBowser(ctx, qui, { ou: () => [g.x, g.y], cap: () => g.cap }, t, { couleurs: EAUX[tons[Math.round(g.y) * l + Math.round(g.x)]], mouille: eau.dansLEau, petit: k > 0, enfonce: (x, y) => 5 + 8 * lisse(eau.loin[Math.round(y) * l + Math.round(x)] / 18) }); return; } // l'eau le lave
             const sale = saleDe(images, n, k);
             const pose = sale ? salir(qui, 'marche', g.cap, g.marche, sale, g.forme) : qui;
-            if (g.sol) dessinerEnfonce(ctx, pose, g.forme, g); else dessinerUn(ctx, pose, g.forme, g);
+            dessinerEnfonce(ctx, pose, g.forme, g, { px: g.sol ? enfonceDe(g.forme) * profondeur(g.x, g.y) : 0 });
         } }));
-        dessinerRonds(ctx, trajet, t, eau.dansLEau, [COULEURS.entre.blanc, COULEURS.entre.pale]);
-        for (const { dessiner } of [...debout, ...eux].sort((a, b) => a.y - b.y)) dessiner(ctx, t);
+        for (const { dessiner } of [...choses.map((c) => ({ y: c.y, dessiner: () => poserChose(ctx, c, t) })), ...eux].sort((a, b) => a.y - b.y)) dessiner();
         ctx.restore();
     } };
-}
+};
 
 // --- la neige, 4A : tantôt il neige, tantôt non, et de plusieurs façons ---
 const LACS = [[[352, 158, 82], [420, 176, 58], [286, 182, 48]], 61, { plat: 0.6, bosses: 9 }];
@@ -417,8 +407,8 @@ const flotter = (fantomes) => {
 };
 
 const SCENES = {
-    vusDeHaut,
-    promenade,
+    promenade1: promenade(0),
+    promenade2: promenade(1),
     neiges: (qui) => enQuatre([
         neige(qui, { teintes: GRISE, vie: 4300, dessus: (ctx, t) => tombe(ctx, t, L, H, BLANCS, { combien: 74, taille: 3.9, tours: 1, derive: 36 }) }),
         neige(qui, { teintes: GRISE, vie: 2600, dessus: (ctx, t) => tombe(ctx, t, L, H, BLANCS, { combien: 230, taille: 2.3 }) }),
