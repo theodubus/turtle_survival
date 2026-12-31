@@ -1,0 +1,10 @@
+# Réponse humaine donnée dans la conversation, consignée par l'agent avec
+# le texte exact de l'humain (`citation`). Relue avec le diff.
+# Elle porte sur le texte exact de D-0230-les-biomes-son-retour-sur-la-cinquieme-version-un.md, dont l'empreinte suit.
+reponse = "valider"
+texte = ""
+par = "Théo"
+date = "2026-12-31"
+canal = "conversation"
+citation = "Reprends\n\n1 marécage : \nAucun des 4, mais plus proche de 1F \nJ'aimerais un biome avec des zones plus denses, 1A (terre avec quelques flaques), et quelques zones plus eau (1C), mais que ce soit plus harmonieux que juste tout d'un côté ou tout de l'autre + séparé par une ligne droite (puis il peut aussi y avoir des endroits entre les 2)\n\nPois les animations boue revois ça, tu en fais un peu des caisses ça bouge pas autant la boue \nJ'aime bien l'idée que ça reste un peu sur ses jambes et que ça fasse des empreintes mais bizarre de le salir la moitié du corps alors qu'il s'enfonce que les jambes \n\n2. J'aime bien B mais un recul/saut aussi grand c'est un peu beaucoup pour un cactus \nMario qui s'allonge j'aime bien mais tu as les assets pour le faire en mode haut/bas ? \nEt propose des alternatives au \"pouf\" de fumée pour quand il disparaît \n\n3. Neige Je verrai plus tard, juste la neige qui tombe c'est pas trop lourd a gérer ?\nGlace : ok pour la C, la boule me va aussi comme ça \n\n4 foret :\nJ'aime bien fougère et tuyau mais ce qui me dérange c'est qu'en restant dans les fougères ou aller retour tuyau on peu éviter sans limite les marios, comment éviter ça ?\nDes objets dans l'arbre j'aime bien, par contre la boule contre l'arbre ne la traverse pas, et le toad fais le tomber plus naturellement\nForet 4 arbre abbatu on oublie\n\nLe reste de la forêt sur les ambiances et animations je répondrais plus tard \n\nBoule 2, elle rebondit dessus, mais ici c'est pas naturel, propose d'autres façon de rebondir (juste un knockback de recul naturel), et ça peut être le jeu justement que la boule est plus difficile en forêt"
+empreinte = "sha256:e0ef671da0f4b588c14bcafadb16c55cbba4f9200f111d67b40e95f0078ca3a5"
