@@ -277,13 +277,6 @@ export function tombe(graine, haut = 74, forme = 0) {
     }), haut * 0.5, haut * 0.13, haut * 0.12);
 }
 
-// Ce qui reste d'un arbre abattu : le bas de son tronc.
-export function souche(vue, reste = 26) {
-    const image = toile(vue.image.width, vue.image.height);
-    const y = vue.ay - reste;
-    pinceauDe(image).drawImage(vue.image, 0, y, vue.image.width, vue.image.height - y, 0, y, vue.image.width, vue.image.height - y);
-    return { ...vue, image };
-}
 // --- les bouts d'une rivière ---
 export const MOUSSE = tons('#26400c', '#4c7400', '#7dac00', '#a6cf18');
 // Un gros rocher creusé d'une bouche noire, d'où l'eau sort : le pied de la bouche est au point au sol.

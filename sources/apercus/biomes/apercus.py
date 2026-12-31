@@ -19,34 +19,35 @@ LE_PLUS = 6_000_000  # octets : au-delà, un GIF est trop lourd pour la page
 # Par aperçu : sa scène, dans scenes.js, ou dans le module qu'elle nomme avant une barre, son titre, et, s'il a quatre cases, ce qu'on voit dans chacune
 APERCUS = {
     # ce qui est neuf : des aspects (variantes.js), et ce qu'un geste fait, ou ce qu'on en voit (effets.js)
-    "01-melanges": ("variantes/melanges", "1. Le marécage : quatre façons de mêler 1A et 1C", ("1E. Entre les deux : des bras d'eau, et de la vase", "1F. On entre par 1A, on s'enfonce dans 1C", "1G. La crue : tantôt 1A, tantôt 1C", "1H. 1C, et un chenal profond, où l'on nage")),
-    "01-entre-deux": ("variantes/entreDeux", "1E, en grand : entre 1A et 1C"),
-    "01-lisiere": ("variantes/lisiere", "1F, en grand : de 1A à 1C"),
-    "01-boue": ("effets/boue", "1. La vase : quatre façons de la voir", ("Boue A. Un sillon, qui se referme", "Boue B. Des éclaboussures, à chaque pas", "Boue C. Des bulles, qui crèvent", "Boue D. Elle reste sur les jambes")),
-    "01a-vase": ("vase", "1a. La vase, avec les quatre effets à la fois", ("À pied : il en ressort sale", "En boule : elle en jette derrière elle", "Au feu : rien", "Les Mario : la même chose")),
-    "02-cactus": ("effets/cactus", "2. Le cactus pique tout le monde : quatre façons de le montrer", ("Cactus A. La barre baisse, et c'est tout", "Cactus B. On sursaute, et Bowser rougit", "Cactus C. Les épines restent plantées", "Cactus D. Un éclat, et le Mario s'envole")),
+    "01-melanges": ("variantes/vusDeHaut", "1. Le marécage, vu de haut : quatre façons d'y répartir l'eau", ("Mélange 1. De grandes zones", "Mélange 2. Des zones plus petites", "Mélange 3. Des bras d'eau relient les flaques", "Mélange 4. Plus d'eau partout")),
+    "01-promenade": ("variantes/promenade", "1. Le mélange 1, à la taille du jeu"),
+    "01-boue": ("effets/boue", "1. La vase, qui ne bouge plus : deux sortes d'empreintes", ("Traces 1. Légères : elles s'effacent en 4 secondes", "Traces 2. Marquées : elles s'effacent en 9 secondes")),
+    "01a-vase": ("vase", "1a. La vase, avec les traces 2", ("À pied : ses pas restent, ses jambes sont sales", "En boule : elle laisse une ornière", "Au feu : rien", "Les Mario : la même chose")),
+    "02-cactus": ("effets/cactus", "2. Le cactus : la piqûre de Bowser, et la chute des Mario", ("Piqûre 1. Il recule à peine : 10 px", "Piqûre 2. Un petit sursaut : 18 px", "Chute 1. Toujours de côté", "Chute 2. Vers le haut et le bas aussi")),
+    "02-fins": ("effets/fins", "2. Le Mario piqué disparaît : quatre façons", ("Fin 1. Il clignote", "Fin 2. Il s'efface, carré par carré", "Fin 3. Il éclate en étoiles", "Fin 4. Il rapetisse")),
+    "04-rebonds": ("effets/rebonds", "4. La boule contre un arbre : quatre reculs", ("Recul 1. Court : elle bute, puis repart", "Recul 2. Plus long, avec un petit bond", "Recul 3. Elle ricoche : de côté, elle dévie", "Recul 4. Elle s'arrête net, et perd son élan")),
+    "04-surprises": ("effets/surprises", "4. Ce qui tombe d'un arbre, quand la boule y bute", ("Un Toad", "L'étoile", "Le fantôme", "Le plus souvent : rien")),
+    "04-limite-fougeres": ("effets/limiteDesFougeres", "4. Les fougères : quatre façons de ne pas s'y cacher sans fin", ("Fougère 1. Elles se couchent sous lui, en 3 s", "Fougère 2. Les Mario y entrent le chercher", "Fougère 3. Un Mario tout près le suit dedans", "Fougère 4. Caché, le score s'arrête")),
+    "04-limite-tuyaux": ("effets/limiteDesTuyaux", "4. Les tuyaux : deux façons de ne pas y fuir sans fin", ("Tuyau 1. Les Mario le prennent après lui", "Tuyau 2. Il rentre dans le sol après un passage")),
+    # ce qu'il a déjà vu, au choix ou choisi
     "03-neige": ("variantes/neigeParfois", "3. La neige : parfois il neige, parfois non"),
     "03-neiges": ("variantes/neiges", "3. Quatre neiges", ("Neige A. Douce : de gros flocons, lents", "Neige B. Drue : beaucoup de petits flocons", "Neige C. Le blizzard", "Neige D. Le vent, qui la soulève du sol")),
-    "03-demi-tour": ("effets/demiTour", "3. La glace : le demi-tour", ("Glace A. Celle que tu as vue : 18 px de trop", "Glace B. Deux fois plus : 36 px", "Glace C. Trois fois plus : 55 px", "La boule, sur la glace A : 50 px")),
-    "04-idees": ("effets/idees", "4. La forêt : quatre idées pour ce qui s'y passe", ("Forêt 1. Les fougères cachent Bowser", "Forêt 2. Un tuyau mène à un autre", "Forêt 3. Un Toad se cache dans l'arbre", "Forêt 4. L'arbre abattu écrase les Mario")),
-    "04-ambiances": ("variantes/ambiances", "4. La forêt : quatre ambiances de plus", ("4E. Des feuillages au-dessus de tout", "4F. Des taches de soleil, qui bougent", "4G. Des feuilles mortes, qui se soulèvent", "4H. La nuit, et ses lucioles")),
     "04a-fougeres": ("effets/fougeres", "4a. Les fougères", ("À pied : il s'y cache, les Mario le cherchent", "En boule : elle les couche, elles se relèvent", "Au feu : tout le fourré brûle", "Les Mario : eux aussi, on ne les voit plus")),
     "04b-tuyaux": ("effets/tuyaux", "4b. Le tuyau", ("À pied : il y entre, et ressort par l'autre", "En boule : elle aussi", "Au feu : rien, il arrête le feu", "Les Mario : ils le contournent")),
+    "04-ambiances": ("variantes/ambiances", "4. La forêt : quatre ambiances de plus", ("4E. Des feuillages au-dessus de tout", "4F. Des taches de soleil, qui bougent", "4G. Des feuilles mortes, qui se soulèvent", "4H. La nuit, et ses lucioles")),
     "05-prairie": ("prairie", "5. La prairie que tu as choisie, en grand"),
-    # ce qu'il a déjà vu, au choix ou choisi
     "01-marecage": ("marais", "1A, en grand"),
     "01b-joncs": ("joncs", "1b. Les joncs", ("À pied : il passe au travers", "En boule : elle passe au travers", "Au feu : ils brûlent", "Les Mario : ils passent au travers")),
-    "01c-arbres": ("arbre", "1c. Les arbres : arbre mort, palmier, sapin, grand arbre", ("À pied : il le contourne", "En boule : elle le casse", "Au feu : il brûle, et l'on passe", "Les Mario : ils le contournent")),
+    "01c-arbres": ("arbre", "1c. Les arbres : arbre mort, palmier, sapin, grand arbre", ("À pied : il le contourne", "En boule : elle rebondit", "Au feu : il brûle, et l'on passe", "Les Mario : ils le contournent")),
     "02-desert": ("desert", "2. Le désert et son oasis"),
     "02a-cactus": ("cactus", "2a. Le cactus", ("À pied : il s'y pique, un point de vie", "En boule : elle le casse", "Au feu : il brûle, et l'on passe", "Les Mario : ils s'y piquent, et disparaissent")),
-    "03a-glace": ("glace", "3a. La glace", ("À pied : il tourne, et dérape", "En boule : elle dérape plus loin", "Au feu : rien, elle ne fond pas", "Les Mario : ils dérapent aussi")),
+    "03a-glace": ("effets/glace", "3a. La glace", ("À pied : au demi-tour, il glisse de 55 px", "En boule : de 50 px", "Au feu : rien, elle ne fond pas", "Les Mario : ils dérapent aussi")),
     "04-aspects": ("variantes/aspectsForet", "4. La forêt : quatre aspects", ("4A. Sombre", "4B. En automne", "4C. Claire, le soleil entre les branches", "4D. La nuit, éclairée autour de Bowser")),
     "04-cachette": ("effets/cachette", "4. Derrière un arbre : quatre règles possibles", ("Cachette 1. L'arbre cache qui est derrière", "Cachette 2. Il devient transparent", "Cachette 3. On voit leur silhouette", "Cachette 4. Les Mario y perdent Bowser de vue")),
     "04-foret": ("foret", "4A, en grand"),
     "05a-rocher": ("rocher", "5a. Le rocher", ("À pied : il le contourne", "En boule : elle le contourne", "Au feu : rien, il arrête le feu", "Les Mario : ils le contournent")),
     "06-lande": ("variantes/lande", "6. La lande hantée"),
     "06a-tombe": ("effets/tombe", "6a. La tombe", ("À pied : il la contourne", "En boule : elle la brise", "Au feu : rien, elle arrête le feu", "Les Mario : ils la contournent")),
-    "arbres-boule": ("effets/boule", "Les arbres et la boule à pics : quatre règles possibles", ("Boule 1. Elle le casse", "Boule 2. Elle rebondit dessus", "Boule 3. Elle passe au travers, il tremble", "Boule 4. Il tombe, il en reste une souche")),
     "arbres-feu": ("effets/feu", "Les arbres et le feu : quatre règles possibles", ("Feu 1. Il brûle, et l'on passe", "Feu 2. Il en reste un tronc, qui bloque", "Feu 3. Le feu passe aux arbres voisins", "Feu 4. Il ne brûle pas")),
     "07-passage": ("passage", "7. D'un biome à l'autre : la prairie, le désert, la neige"),
     "08-debuts": ("debuts", "8. Deux débuts de rivière : A, une source sous un rocher ; B, un petit lac"),
@@ -54,7 +55,7 @@ APERCUS = {
     "10-fin-marecage": ("finmarais", "10. Une fin : elle se perd dans un marécage"),
     "11-fin-gouffre": ("fingouffre", "11. Une fin : elle tombe dans un gouffre"),
 }
-CASE, TITRE = 497, 30   # px : la largeur d'une case et la place de son titre, comme dans scenes.js
+CASE, RANGEE, TITRE = 497, 300, 30   # px : la largeur d'une case, la hauteur d'une rangée et la place du titre de ses cases, comme dans scenes.js
 
 
 def filmer(scene):
@@ -134,7 +135,7 @@ def dessiner(chemin, scene, titre, cases=()):
         pinceau.text((eau.MARGE, 8), titre, font=eau.FB, fill=eau.ENCRE[:3])
         pinceau.text((im.width - eau.MARGE, 8), dit, font=eau.FB, fill=eau.ENCRE[:3], anchor="ra")
         for k, case in enumerate(cases):
-            pinceau.text(((k % 2) * (im.width - CASE) + 8, ENTETE + (k // 2) * im.height // 2 + (TITRE - 18) // 2), case, font=eau.FB, fill=eau.ENCRE[:3])
+            pinceau.text(((k % 2) * (im.width - CASE) + 8, ENTETE + (k // 2) * RANGEE + (TITRE - 18) // 2), case, font=eau.FB, fill=eau.ENCRE[:3])
         pages.append(en_nombre(np.asarray(page)))
     couleurs = palette(pages)
     vues = eau.couleurs_de(pages)
@@ -149,60 +150,57 @@ def dessiner(chemin, scene, titre, cases=()):
 
 # Par aperçu : sa note
 NOTES = {
-    "01-melanges": "Mon avis : **1F**, qui garde les deux, et où l'on sent qu'on s'enfonce. **1E** est la plus simple à semer partout. 1G est la plus vivante, mais la plus lourde à calculer, l'eau changeant de forme. En 1H, on nage comme dans les lacs.",
-    "01-entre-deux": "Chaque sol a sa vitesse : la mousse, l'eau, un peu plus lente, et la vase, deux fois plus lente.",
-    "01-lisiere": "L'eau s'éclaircit et la mousse verdit à mesure qu'on avance.",
-    "01-boue": "La règle est la tienne, deux fois moins vite pour tous. Dans les quatre, on s'enfonce aussi plus qu'avant. Tu peux en garder plusieurs ; mon avis : **les quatre**, comme ci-dessous.",
-    "01a-vase": "Une fois sorti, la boue sèche et tombe en cinq secondes, et ses pas marquent l'herbe.",
-    "02-cactus": "Plus de « -1 » : la seule chose que le jeu montre est la petite barre verte sous Bowser, elle est donc là. Mon avis : **B**, la plus lisible ; **D** est la plus drôle.",
-    "03-neige": "Le ciel se couvre un peu, la neige vient, épaissit, puis s'arrête. Dans le jeu, chaque état durerait bien plus longtemps.",
-    "03-neiges": "Plus il neige, plus vite les traces de pas se comblent. Mon avis : **A** et **B** au hasard, et **C** de temps en temps, comme un événement.",
-    "03-demi-tour": "Ta question : oui, on continue dans l'ancienne direction, mais à peine, une demi-seconde. Trait rouge : là où l'on change de touche ; trait bleu : jusqu'où l'on glisse. Mon avis : **B**, où cela se sent, une seconde pour repartir. En boule, trois fois plus rapide, A suffit.",
-    "04-idees": "Mon avis : **1** et **3**, qui donnent une raison d'y entrer : se cacher, et se nourrir. La 2 est la plus Mario ; il faudrait placer les tuyaux par deux. La 4 remplacerait « Boule 4 », plus bas.",
-    "04-ambiances": "Elles se combinent avec 4A à 4D, plus bas. Mon avis : **4G** ; **4F** est la plus douce. En 4E, les feuillages s'effacent là où l'on passe.",
+    "01-melanges": "Chaque case montre plus de cinq écrans ; le cadre blanc en est un. Une seule carte décide de tout, de l'eau, de la mousse, de la vase et des arbres : d'une zone à l'autre, rien ne s'arrête d'un coup. Mon avis : **1**, où l'on sent qu'on change d'endroit.",
+    "01-promenade": "D'une zone d'eau (1C) à une zone de terre (1A), et retour. Bowser va ici deux fois et demie plus vite que dans le jeu.",
+    "01-boue": "Plus d'éclaboussures, de bulles ni de sillon qui bouge : des pas, qui restent où ils sont. La boue ne monte plus que jusqu'où il s'enfonçait. Mon avis : **2**.",
+    "01a-vase": "Une fois sorti, elle sèche et tombe en cinq secondes.",
+    "02-cactus": "Il reculait de 44 px, d'un saut de 20 px. Ta question : non, ses deux planches n'ont Mario allongé que de côté. La chute 2 se sert d'une pose que j'ai refaite : son dos quand il nage, raccourci, et le même à l'envers. Mon avis : **piqûre 1**, **chute 2**.",
+    "02-fins": "Celle que tu choisis servirait partout où un Mario disparaît. Mon avis : **1**, la plus claire en pleine mêlée ; **3** est la plus gaie.",
+    "04-rebonds": "Un premier arbre de face, un second de côté. Mon avis : **3**, la plus naturelle : la boule doit alors se faufiler. **4** la punit le plus. Je ferais pareil sur les rochers, qu'elle contourne aujourd'hui.",
+    "04-surprises": "La boule ne traverse plus l'arbre. Le Toad se décroche, rebondit deux fois, reste sonné un instant, puis s'enfuit. Les deux autres objets sont ceux du jeu ; le fantôme, lui, descend.",
+    "04-limite-fougeres": "Tu as raison, et c'est même pire : le score monte de 5 points par seconde, se cacher rapporterait. Mon avis : **1**, qui se voit sans rien expliquer ; elles se relèvent au bout de vingt secondes. **3** s'y ajoute bien : il faut semer les Mario avant d'entrer.",
+    "04-limite-tuyaux": "Mon avis : **2**, plus d'aller-retour possible ; il ressort au bout de vingt secondes, cinq ici. Avec 1, les Mario sortent juste derrière lui, mais l'aller-retour reste possible.",
+    "01-marecage": "L'aspect que tu aimes, d'où part tout le reste.",
+    "01b-joncs": "Ils ne gênent personne et s'écartent au passage : le seul élément qui ne sert qu'à habiller. On en trouve aussi au bord des rivières.",
+    "01c-arbres": "La même règle pour les quatre arbres, un par case. Brûlé, il ne revient pas.",
+    "03-neige": "Le ciel se couvre un peu, la neige vient, épaissit, puis s'arrête. Ta question : ce n'est pas lourd. Sur un ordinateur, ces 420 flocons prennent 1 ms sur les 17 d'une image du jeu, moins que le sol ; sur un téléphone simulé, 6 ms, et 3 si on les prépare d'avance.",
+    "03-neiges": "Mon avis : **A** et **B** au hasard, et **C** de temps en temps, comme un événement.",
+    "04-ambiances": "Mon avis : **4G** ; **4F** est la plus douce. En 4E, les feuillages s'effacent là où l'on passe.",
     "04a-fougeres": "Les Mario s'arrêtent où ils ont perdu Bowser, et cherchent, de la tête.",
     "04b-tuyaux": "Sous terre, il est à l'abri une demi-seconde.",
-    "05-prairie": "14C, avec un lac, le rocher (5a), des Mario et la boule. Rien à répondre si elle te va.",
-    "01-marecage": "Celui dont partent les quatre mélanges ; 1C est à droite de 1F.",
-    "01b-joncs": "Ils ne gênent personne et s'écartent au passage : le seul élément qui ne sert qu'à habiller. On en trouve aussi au bord des rivières.",
-    "01c-arbres": "La même règle pour les quatre arbres, un par case. Brûlé ou cassé, il ne revient pas.",
-    "04-aspects": "Les anciens 6A à 6D.",
+    "04-aspects": "Les quatre premiers.",
     "04-cachette": "Mon avis : **2**. Avec la 1, on peut perdre Bowser de vue au milieu des Mario.",
     "04-foret": "Le grand arbre (1c), et le ruisseau, qui suit la règle des rivières.",
     "05a-rocher": "Le plus simple : il ne craint rien.",
     "06-lande": "Aucune règle de plus : des tombes (6a) et des arbres morts. Le fantôme est celui du jeu, et pourrait venir plus souvent ici.",
     "06a-tombe": "Comme un arbre, sauf qu'elle ne brûle pas.",
-    "arbres-boule": "Mon avis : **1** ou **4**. Avec la 2, la boule se bloquerait souvent en forêt.",
     "arbres-feu": "Mon avis : **1**. La 3 est la plus spectaculaire, mais une forêt entière y passe. Le souffle de feu n'est toujours pas dans le jeu.",
-    "07-passage": "Refait avec la prairie, le désert et la neige que tu as choisis. Bowser va ici deux fois plus vite que dans le jeu, et chaque biome est bien plus petit qu'il ne le serait.",
+    "07-passage": "Bowser va ici deux fois plus vite que dans le jeu, et chaque biome est bien plus petit qu'il ne le serait.",
     "08-debuts": "A : l'eau sort d'un rocher creux, qu'on contourne. B : elle sourd au fond d'un petit lac, qui déborde.",
     "09-fin-lac": "Le courant s'éteint peu à peu, et la surface devient calme.",
     "10-fin-marecage": "Elle se divise en trois bras, verdit, et s'arrête dans des mares. Elle ne va qu'avec le marécage (1).",
     "11-fin-gouffre": "Celle dont l'interaction serait la plus lourde : il faudrait décider ce qui arrive à qui tombe. Je l'écarterais, sauf si elle te plaît.",
 }
-INTRODUCTION = "Cinquième version. La plage, la terre volcanique, le château et les champignons sont partis, et les numéros se suivent de nouveau. Le neuf est en premier ; ce que tu n'as pas commenté est replié, ou plus bas."
+INTRODUCTION = "Sixième version. En premier, ce que tu m'as demandé de refaire : le marécage, le cactus et la forêt. Ce que tu verras plus tard est plus bas, replié."
 # La page, dans l'ordre : le titre d'une partie, ce qu'on y voit, puis ce qui s'y replie, qu'il a déjà vu, et comment on l'appelle
 PARTIES = [
-    ("1. Le marécage", ["01-melanges", "01-entre-deux", "01-lisiere", "01-boue", "01a-vase"], ["01-marecage", "01b-joncs"], "1A en grand, et les joncs"),
-    ("2. Le désert (avant, le 3)", ["02-cactus"], [], ""),
-    ("3. La neige (avant, la 4)", ["03-neige", "03-neiges", "03-demi-tour"], [], ""),
-    ("4. La forêt (avant, la 6)", ["04-idees", "04a-fougeres", "04b-tuyaux", "04-ambiances"], ["04-aspects", "04-cachette", "04-foret"], "les quatre premiers aspects, derrière un arbre, et la forêt en grand"),
-    ("5. La prairie (avant, la 14)", ["05-prairie"], ["05a-rocher"], "le rocher"),
-    ("Pas encore commenté : les arbres, dans tous les biomes", ["arbres-boule", "arbres-feu"], ["01c-arbres"], "les quatre arbres"),
-    ("Pas encore commenté : le passage et les rivières", ["07-passage", "08-debuts", "09-fin-lac", "10-fin-marecage", "11-fin-gouffre"], [], ""),
-    ("6. La lande hantée (avant, la 17) : gardée, à revoir plus tard", [], ["06-lande", "06a-tombe"], "la lande, et la tombe"),
+    ("1. Le marécage", ["01-melanges", "01-promenade", "01-boue", "01a-vase"], ["01-marecage", "01b-joncs"], "1A en grand, et les joncs"),
+    ("2. Le désert", ["02-cactus", "02-fins"], [], ""),
+    ("4. La forêt", ["04-rebonds", "04-surprises", "04-limite-fougeres", "04-limite-tuyaux"], ["04a-fougeres", "04b-tuyaux", "01c-arbres"], "les fougères, le tuyau et les arbres, à pied, en boule, au feu et avec les Mario"),
+    ("Pour plus tard : la neige (3), et l'allure de la forêt (4)", [], ["03-neige", "03-neiges", "04-ambiances", "04-aspects", "04-cachette", "04-foret"], "les neiges, les ambiances et les aspects de la forêt, derrière un arbre"),
+    ("Pas encore commenté : le feu, le rocher, le passage et les rivières", ["arbres-feu", "05a-rocher", "07-passage", "08-debuts", "09-fin-lac", "10-fin-marecage", "11-fin-gouffre"], [], ""),
+    ("6. La lande hantée : gardée, à revoir plus tard", [], ["06-lande", "06a-tombe"], "la lande, et la tombe"),
 ]
 FIN = """## Déjà choisi
 
-Ces aperçus restent, hors de la page : [le désert 3A](02-desert.gif), [le cactus](02a-cactus.gif), [la glace](03a-glace.gif).
+Ces aperçus restent, hors de la page : [le désert 3A](02-desert.gif), [le cactus](02a-cactus.gif), [la glace, avec le demi-tour C](03a-glace.gif), [la prairie](05-prairie.gif).
 
 ## À toi de choisir
 
-1. **Le marécage** : 1E à 1H, un ou plusieurs ; et la boue, A à D, une ou plusieurs.
-2. **Le cactus** : A à D.
-3. **La neige** : A à D, une ou plusieurs ; la glace, A, B ou C.
-4. **La forêt** : des idées, 1 à 4 ; une ambiance, 4A à 4H ; la cachette, 1 à 4.
-5. Et, quand tu voudras : **les arbres** (boule 1 à 4, feu 1 à 4), **le passage** (7), et **les rivières** : un début (8A ou 8B), une ou plusieurs fins (9 à 11), ou bien **12, elle ne finit jamais**.
+1. **Le marécage** : un mélange, 1 à 4 ; les traces, 1 ou 2.
+2. **Le cactus** : la piqûre, 1 ou 2 ; la chute, 1 ou 2 ; la fin, 1 à 4.
+3. **La forêt** : le recul de la boule, 1 à 4 ; ce qui tombe des arbres, un, deux ou les trois objets ; les fougères, 1 à 4, une ou plusieurs ; les tuyaux, 1 ou 2.
+4. Et, quand tu voudras : **la neige**, **l'allure de la forêt**, **le feu** (1 à 4), **le passage** (7), et **les rivières** : un début (8A ou 8B), une ou plusieurs fins (9 à 11), ou bien **12, elle ne finit jamais**.
 """
 
 

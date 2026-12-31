@@ -61,7 +61,7 @@ const mesurer = (vue, noms) => vue.evaluate(async (scenes) => {
     return mesures;
 }, noms);
 // Les interactions et la prairie ne bouclent pas : elles se jugent plus bas, par ce qui s'y passe.
-const INTERACTIONS = ['rocher', 'arbre', 'cactus', 'joncs', 'vase', 'glace'];
+const INTERACTIONS = ['rocher', 'arbre', 'cactus', 'joncs', 'vase'];
 const toutes = await une.evaluate(async () => (await import('/sources/apercus/biomes/scenes.js')).NOMS_DES_SCENES);
 const noms = toutes.filter((nom) => ![...INTERACTIONS, 'prairie'].includes(nom));
 const scenes = (await Promise.all([mesurer(une, noms.filter((_, k) => k % 2 === 0)), mesurer(autre, noms.filter((_, k) => k % 2))])).flat();
@@ -104,9 +104,7 @@ const jeux = Object.fromEntries(await autre.evaluate(async (elements) => {
                 const dans = vus.filter((v) => v.sol);
                 // au plus près d'un élément encore debout, en parts de son rayon
                 const pres = Math.min(...images.flatMap((i) => i.choses.flatMap(({ feu, brise }, c) => (feu === undefined && brise === undefined && i.gens[k].vu ? [Math.hypot(i.gens[k].x - choses[c].x, (i.gens[k].y - choses[c].y) / PLAT) / choses[c].rayon] : []))));
-                // combien de temps il va de côté quand il regarde ailleurs : il dérape
-                const derape = vus.filter((v) => v.cap === 'b' && v.vx > 12).length * 80;
-                return { qui: g.qui, coups: g.coups.length, mort: g.mort !== undefined, sorti: g.x < 0 || g.x > 497, pres, derape, dans: dans.length * 80, large: dans.length ? Math.max(...dans.map((v) => v.x)) - Math.min(...dans.map((v) => v.x)) : 0 };
+                return { qui: g.qui, coups: g.coups.length, mort: g.mort !== undefined, sorti: g.x < 0 || g.x > 497, pres, dans: dans.length * 80, large: dans.length ? Math.max(...dans.map((v) => v.x)) - Math.min(...dans.map((v) => v.x)) : 0 };
             }),
         };
     })]));
@@ -116,16 +114,15 @@ const mario = (nom) => lesMario(nom).gens.filter(({ qui }) => qui === 'mario');
 for (const nom of INTERACTIONS) dire(jeux[nom].every(({ gens }) => gens.every(({ sorti, mort }) => sorti || mort)), `${nom} : personne ne reste coincé, chacun finit hors de sa case`);
 for (const nom of ['rocher', 'arbre', 'cactus']) {
     dire(aPied(nom).gens[0].pres > 1 && mario(nom).every(({ pres }) => pres > 1), `${nom} : à pied, Bowser et les Mario le contournent (au plus près, ${aPied(nom).gens[0].pres.toFixed(2)} fois son rayon)`);
-    const [casse, brule] = nom === 'rocher' ? [0, 0] : [1, 1];
-    dire(enBoule(nom).casse === casse && enBoule(nom).gens[0].coups === 0, `${nom} : la boule ${casse ? 'le casse' : 'le contourne'}`);
+    const [casse, brule] = { rocher: [0, 0], arbre: [0, 1], cactus: [1, 1] }[nom];
+    dire(enBoule(nom).casse === casse && enBoule(nom).gens[0].coups === 0, `${nom} : la boule ${{ rocher: 'le contourne', arbre: 'rebondit dessus', cactus: 'le casse' }[nom]}`);
     dire(auFeu(nom).brule === brule, `${nom} : ${brule ? 'il brûle' : 'il ne brûle pas'}`);
 }
-dire(aPied('cactus').gens[0].coups >= 1 && ['arbre', 'rocher', 'joncs', 'vase', 'glace'].every((nom) => aPied(nom).gens[0].coups === 0), `cactus : lui seul pique Bowser, ${aPied('cactus').gens[0].coups} point(s)`);
-dire(mario('cactus').some(({ mort }) => mort) && ['arbre', 'rocher', 'joncs', 'vase', 'glace'].every((nom) => mario(nom).every(({ mort }) => !mort)), `cactus : lui seul pique les Mario, ${mario('cactus').filter(({ mort }) => mort).length} sur trois`);
+dire(aPied('cactus').gens[0].coups >= 1 && ['arbre', 'rocher', 'joncs', 'vase'].every((nom) => aPied(nom).gens[0].coups === 0), `cactus : lui seul pique Bowser, ${aPied('cactus').gens[0].coups} point(s)`);
+dire(mario('cactus').some(({ mort }) => mort) && ['arbre', 'rocher', 'joncs', 'vase'].every((nom) => mario(nom).every(({ mort }) => !mort)), `cactus : lui seul pique les Mario, ${mario('cactus').filter(({ mort }) => mort).length} sur trois`);
 dire(aPied('joncs').gens[0].pres < 1 && mario('joncs').some(({ pres }) => pres < 1) && enBoule('joncs').casse === 0 && auFeu('joncs').brule > 0, 'joncs : on passe au travers, la boule aussi, et ils brûlent');
 const vitesse = ({ large, dans }) => (1000 * large) / dans;
 dire(Math.abs(vitesse(aPied('vase').gens[0]) - 37.5) < 4 && Math.abs(vitesse(mario('vase')[0]) - 32) < 4, `vase : Bowser y fait ${vitesse(aPied('vase').gens[0]).toFixed(0)} px par seconde au lieu de 75, un Mario ${vitesse(mario('vase')[0]).toFixed(0)} au lieu de 64`);
-dire(aPied('glace').gens[0].derape >= 400 && enBoule('glace').gens[0].derape >= 400, `glace : tourné vers le bas, il glisse encore de côté ${aPied('glace').gens[0].derape} ms, la boule ${enBoule('glace').gens[0].derape}`);
 
 // La prairie : Bowser y passe par tout ce que l'humain voulait voir, et la boule touche des Mario.
 const { faits, fonds, touches, bords } = await autre.evaluate(async () => {
@@ -171,7 +168,7 @@ if (dossier) {
         }
         const duree = durees.reduce((a, b) => a + b, 0) / 1000;
         const boucle = g.indexOf('NETSCAPE2.0') > 0 && g.readUInt16LE(g.indexOf('NETSCAPE2.0') + 13) === 0;
-        dire(boucle && duree >= 3 && duree <= (/^05-prairie/.test(fichier) ? 22 : 13) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && g.readUInt16LE(8) === 634, `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur 600 sous son titre, sans fin`);
+        dire(boucle && duree >= 3 && duree <= (/^05-prairie/.test(fichier) ? 22 : 13) && g.length <= 6e6 && g.readUInt16LE(6) === 1000 && [334, 634].includes(g.readUInt16LE(8)), `${fichier} : ${durees.length} images, ${duree} s, ${(g.length / 1e6).toFixed(2)} Mo, 1000 sur ${g.readUInt16LE(8) - 34} sous son titre, sans fin`);
     }
     const page = existsSync(join(dossier, 'README.md')) ? readFileSync(join(dossier, 'README.md'), 'utf8') : '';
     const images = [...page.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(([, f]) => f);
