@@ -11,8 +11,6 @@ La nage de Mario s'appelle `nage` (D-0211@451d4d30), et ses trois tests sont val
 
 B-0028 : les planches sont toutes extraites, et les animations suffisent à l'humain « pour le moment » (D-0206).
 
-La mise à jour du socle 0.8.1 attend D-0232 ; validée, poser l'adaptateur proposé par l'installeur, puis fusionner.
-
 ## Prochaines étapes
 
 1. L-0048 : la septième version de la page est sur `proto/biomes` (J-2026-12-31-E) ; ses choix faits, et ceux qu'il doit faire, sont dans T-0135. Ensuite, la spécification ; ses GIF validés vont alors dans la branche principale (C-0028@de354b41).
